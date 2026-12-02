@@ -1,5 +1,5 @@
 (() => {
-  const presets = {
+  const basicPresets = {
     'hip-fracture': {label: '髋部骨折', region: '髋部'},
     'knee-replacement': {
       label: '膝关节置换', region: '膝关节',
@@ -15,6 +15,8 @@
     },
     general: {label: '其他部位', region: '患肢'}
   };
+  const scenarios = globalThis.HajimiOrthoExamScenarios || [];
+  const presets = {...basicPresets, ...Object.fromEntries(scenarios.map(item => [item.id, item]))};
   const sides = {left: '左侧', right: '右侧'};
   const fields = [
     ['inspection', '视诊'], ['palpation', '触诊'],
@@ -32,6 +34,16 @@
     pulse: ['可触及', '减弱', '未触及']
   };
   const text = value => typeof value === 'string' ? value.trim().replace(/[。；\s]+$/u, '') : '';
+  const itemChoices = {
+    finding: ['未见异常', '异常'],
+    test: ['阴性', '阳性'],
+    sensation: choicesByField.sensation,
+    motor: choicesByField.motor,
+    movement: ['可完成', '受限', '不能完成'],
+    pulse: choicesByField.pulse,
+    present: ['无', '有']
+  };
+  const deferred = ['暂缓检查', '无法评估'];
   const specialResults = {'阳性': '＋', '阴性': '－'};
 
   function formatExam(presetId, selection, exams) {
@@ -55,7 +67,14 @@
       const tests = (preset.tests || []).filter(name => Object.hasOwn(specialResults, exam[name]))
         .map(name => name + '（' + specialResults[exam[name]] + '）');
       if (tests.length) findings.push('特殊试验：' + tests.join('、'));
-      for (const [key, label] of fields.slice(2)) {
+      for (const [index, item] of (preset.items || []).entries()) {
+        const result = text(exam['item-' + index]);
+        const allowed = [...(itemChoices[item.kind] || []), ...deferred];
+        const detail = text(exam['item-detail-' + index]);
+        const values = [allowed.includes(result) ? result : '', detail].filter(Boolean);
+        if (values.length) findings.push(item.name + '：' + values.join('，'));
+      }
+      for (const [key, label] of (preset.items ? fields.slice(-1) : fields.slice(2))) {
         const finding = text(exam[key]);
         if (finding) findings.push(label + '：' + finding);
       }
@@ -85,6 +104,12 @@
     return control;
   }
 
+  function matchesScenario(scenario, query) {
+    const searchable = [scenario.label, scenario.region, scenario.group, scenario.aliases, ...(scenario.items || []).map(item => item.name)]
+      .join(' ').normalize('NFKC').toLowerCase();
+    return query.normalize('NFKC').toLowerCase().trim().split(/\s+/u).every(term => searchable.includes(term));
+  }
+
   function open({apply} = {}) {
     if (document.getElementById('orthoExamDialog')) return;
     const dialog = element('dialog');
@@ -100,14 +125,22 @@
 
     const form = element('div');
     const instructions = element('p', '只填已核实的查体结果。请输入虚构教学资料。');
-    const preset = addField(form, '查体模板', select([
-      ['', '请选择'], ...Object.entries(presets).map(([id, item]) => [id, item.label])
-    ]));
+    const search = element('input');
+    search.type = 'search';
+    search.placeholder = '例如 ACL、踝骨折、足下垂';
+    if (scenarios.length) addField(form, '搜索病种或查体项目', search);
+    const preset = addField(form, '查体模板', select([]));
+    const guidance = element('details');
+    guidance.className = 'ortho-exam-reference';
+    guidance.hidden = true;
     const side = addField(form, '检查侧别', select([
       ['', '请选择'], ...Object.entries(sides), ['both', '双侧（分别填写）']
     ]));
     const entries = element('div');
     const output = element('textarea');
+    const jump = button('查看生成正文');
+    jump.addEventListener('click', () => output.focus());
+    if (scenarios.length) form.append(jump);
     output.readOnly = true;
     output.rows = 5;
     output.placeholder = '选择模板和侧别，填写实际结果后生成正文';
@@ -118,10 +151,28 @@
     status.setAttribute('role', 'status');
     actions.append(copy);
     if (apply) actions.append(insert);
-    dialog.append(header, instructions, form, entries);
+    dialog.append(header, instructions, form, guidance, entries);
     addField(dialog, '生成正文', output);
     dialog.append(actions, status);
     let activePreset = '';
+
+    function refreshTemplates() {
+      const query = search.value.trim();
+      const matches = Object.entries(presets).filter(([id, item]) => id === activePreset || matchesScenario(item, query));
+      preset.replaceChildren(new Option(matches.length ? '请选择' : '未找到匹配情境', ''));
+      const groups = new Map();
+      for (const [id, item] of matches) {
+        const groupName = item.group || '常用模板';
+        if (!groups.has(groupName)) {
+          const group = element('optgroup');
+          group.label = groupName;
+          groups.set(groupName, group);
+          preset.append(group);
+        }
+        groups.get(groupName).append(new Option(item.label, id));
+      }
+      preset.value = activePreset;
+    }
 
     function update() {
       const exams = {left: {}, right: {}};
@@ -145,17 +196,38 @@
     }
     function buildFields() {
       entries.replaceChildren();
+      guidance.replaceChildren();
+      guidance.open = false;
+      guidance.hidden = true;
       if (!activePreset) return updateSides();
       const selected = presets[activePreset];
+      if (selected.guidance) {
+        guidance.hidden = false;
+        guidance.append(element('summary', '查体要点与来源'),
+          element('p', selected.guidance));
+        const refs = element('ul');
+        selected.sources.forEach(source => {
+          const item = element('li', source.label);
+          if (source.url) {
+            const link = element('a', '查阅来源');
+            link.href = source.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            item.append(' ', link);
+          }
+          refs.append(item);
+        });
+        guidance.append(refs);
+      }
       for (const [id, label] of Object.entries(sides)) {
         const panel = element('fieldset');
         panel.dataset.examSide = id;
         panel.append(element('legend', label + selected.region));
-        const add = (key, name, control = element('input')) => {
+        const add = (key, name, control = element('input'), parent = panel) => {
           if (control.tagName === 'INPUT') control.maxLength = 200;
           control.dataset.examSide = id;
           control.dataset.examField = key;
-          addField(panel, name, control);
+          return addField(parent, name, control);
         };
         for (const [key, name] of fields.slice(0, 2)) {
           add(key, name + '补充');
@@ -183,7 +255,22 @@
         for (const name of selected.tests || []) {
           add(name, name, select([['', '未检查'], ['阳性', '阳性'], ['阴性', '阴性']]));
         }
-        for (const [key, name] of fields.slice(2)) {
+        for (const [index, item] of (selected.items || []).entries()) {
+          const row = element('div');
+          row.className = 'ortho-exam-item';
+          const options = [...(itemChoices[item.kind] || []), ...deferred].map(value => [value, value]);
+          const result = add('item-' + index, item.name, select([['', '未记录'], ...options]), row);
+          const detail = add('item-detail-' + index, item.name + (item.kind ? '补充' : ''), element('input'), row);
+          if (item.help) {
+            const explain = element('small', item.help);
+            explain.id = 'ortho-exam-help-' + id + '-' + index;
+            result.setAttribute('aria-describedby', explain.id);
+            detail.setAttribute('aria-describedby', explain.id);
+            row.append(explain);
+          }
+          panel.append(row);
+        }
+        for (const [key, name] of (selected.items ? fields.slice(-1) : fields.slice(2))) {
           const choices = choicesByField[key];
           add(key, name, choices ? select([['', '未记录'], ...choices.map(item => [item, item])]) : undefined);
         }
@@ -191,6 +278,7 @@
       }
       updateSides();
     }
+    search.addEventListener('input', refreshTemplates);
     preset.addEventListener('change', () => {
       const hasEntries = Array.from(entries.querySelectorAll('[data-exam-field]'))
         .some(control => control.type === 'checkbox' ? control.checked : text(control.value));
@@ -216,12 +304,13 @@
     });
     insert.addEventListener('click', () => { if (output.value && apply?.(output.value)) dialog.close(); });
     dialog.addEventListener('close', () => dialog.remove(), {once: true});
+    refreshTemplates();
     update();
     document.body.append(dialog);
     dialog.showModal();
     preset.focus();
   }
 
-  globalThis.HajimiOrthoExam = Object.freeze({formatExam, open});
+  globalThis.HajimiOrthoExam = Object.freeze({formatExam, matchesScenario, open});
   document.getElementById('openOrthoExam')?.addEventListener('click', () => open());
 })();
