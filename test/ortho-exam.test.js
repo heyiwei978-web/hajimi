@@ -7,11 +7,11 @@ const context = {
   document: {getElementById: () => null},
   HajimiOrthoExamScenarios: [{
     id: 'fixture-exam', label: '示例情境', region: '示例部位', group: '示例分组', aliases: 'ACL',
-    items: [{name: '触诊项目', kind: 'present'}, {name: '活动项目', kind: 'movement'}]
+    example: '可见局部肿胀。', items: [{name: '触诊项目', kind: 'present'}, {name: '活动项目', kind: 'movement'}]
   }]
 };
 runInNewContext(readFileSync(new URL('../js/ortho-exam.js', import.meta.url), 'utf8'), context);
-const {formatExam, matchesScenario} = context.HajimiOrthoExam;
+const {exampleExam, formatExam, matchesScenario} = context.HajimiOrthoExam;
 
 test('空白查体和未选侧别无正文；不会写入拟诊或默认正常结果', () => {
   assert.equal(formatExam('hip-fracture', 'left', {left: {inspection: '   '}}), '');
@@ -49,4 +49,13 @@ test('情境搜索支持全角关键词和检查项目，全部搜索词均需�
   const [scenario] = context.HajimiOrthoExamScenarios;
   assert.equal(matchesScenario(scenario, 'ａｃｌ 触诊'), true);
   assert.equal(matchesScenario(scenario, 'ａｃｌ 不存在'), false);
+});
+
+
+test('选择病种立即返回查体范例，单侧标记跟随选择且双侧只保留单份范例', () => {
+  assert.equal(exampleExam('fixture-exam', ''), '患侧示例部位查体：可见局部肿胀。');
+  assert.equal(exampleExam('fixture-exam', 'right'), '右侧示例部位查体：可见局部肿胀。');
+  assert.equal(exampleExam('fixture-exam', 'both'), '患侧示例部位查体：可见局部肿胀。');
+  assert.equal(exampleExam('other', 'left'), '');
+  assert.equal(formatExam('fixture-exam', 'left', {left: {}}), '');
 });
