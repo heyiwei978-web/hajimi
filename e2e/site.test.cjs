@@ -3451,3 +3451,43 @@ test('orthopedic exam keeps sides and templates separate and fills only the exam
     } finally {await context.close();}
   }
 });
+
+test('orthopedic exam scenarios support finding-based search, source review and explicit results', async () => {
+  for (const width of [390, 1280]) {
+    const {page, context, errors} = await pageFor(width);
+    try {
+      await page.goto(base + '/tools');
+      await page.locator('#openOrthoExam').click();
+      const dialog = page.getByRole('dialog', {name: '骨科专科查体'});
+      const search = dialog.getByLabel('搜索病种或查体项目');
+      const preset = dialog.getByLabel('查体模板');
+      const output = dialog.getByLabel('生成正文');
+      await search.fill('thompson');
+      assert.equal(await preset.locator('option[value="scenario-achilles"]').count(), 1);
+      assert.equal(await preset.locator('option[value="scenario-postop-tka"]').count(), 0);
+      await search.fill('ａｃｌ');
+      await preset.selectOption('scenario-acl');
+      await dialog.getByLabel('检查侧别').selectOption('both');
+      await dialog.getByText('查体要点与来源').click();
+      assert.match(await dialog.locator('.ortho-exam-reference').innerText(), /Berg.*PDF/s);
+      assert.equal(await output.inputValue(), '');
+      const left = dialog.locator('fieldset[data-exam-side="left"]');
+      const right = dialog.locator('fieldset[data-exam-side="right"]');
+      await left.getByLabel('Lachman 试验', {exact:true}).selectOption('阳性');
+      await left.getByLabel('Lachman 试验补充', {exact:true}).fill('终点感较软');
+      await left.getByLabel('轴移试验', {exact:true}).selectOption('暂缓检查');
+      await left.getByLabel('轴移试验补充', {exact:true}).fill('疼痛明显');
+      const copy = dialog.getByRole('button', {name:'复制正文'});
+      assert(await copy.isDisabled());
+      await right.getByLabel('Lachman 试验', {exact:true}).selectOption('阴性');
+      assert.equal(await output.inputValue(),
+        '左侧膝关节查体：Lachman 试验：阳性，终点感较软；轴移试验：暂缓检查，疼痛明显。\n右侧膝关节查体：Lachman 试验：阴性。');
+      await dialog.getByRole('button', {name:'查看生成正文'}).click();
+      assert.equal(await output.evaluate(field => document.activeElement === field), true);
+      assert.equal(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth), true);
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
+  }
+});
