@@ -227,6 +227,7 @@
           if (control.tagName === 'INPUT') control.maxLength = 200;
           control.dataset.examSide = id;
           control.dataset.examField = key;
+          if (parent !== panel) control.setAttribute('aria-label', name);
           return addField(parent, name, control);
         };
         for (const [key, name] of fields.slice(0, 2)) {
