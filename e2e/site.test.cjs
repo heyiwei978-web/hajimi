@@ -3401,6 +3401,8 @@ test('orthopedic exam keeps sides and templates separate and fills only the exam
       assert(await copy.isDisabled());
       assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
       await preset.selectOption('ankle-fracture');
+      const recording=dialog.getByText('逐项录入实际查体', {exact:true});
+      if (!await output.isVisible()) await recording.click();
       await side.selectOption('left');
       await dialog.locator('fieldset[data-exam-side="left"]').getByLabel('远端动脉搏动').selectOption('减弱');
       assert.equal(await output.inputValue(),'左侧踝部查体：远端动脉搏动：减弱。');
@@ -3435,6 +3437,7 @@ test('orthopedic exam keeps sides and templates separate and fills only the exam
       await page.locator('#noteFrameConfirmed').check();
       await page.locator('#noteFrameOrthoExam').click();
       await preset.selectOption('knee-replacement');
+      if (!await output.isVisible()) await recording.click();
       await side.selectOption('right');
       await dialog.locator('fieldset[data-exam-side="right"]').getByLabel('屈曲（主动 ROM）').fill('0°–90°');
       const insert=dialog.getByRole('button',{name:'填入本章'});
@@ -3449,5 +3452,99 @@ test('orthopedic exam keeps sides and templates separate and fills only the exam
       assert.equal(generated,0);
       assert.deepEqual(errors,[]);
     } finally {await context.close();}
+  }
+});
+
+test('orthopedic exam scenarios support finding-based search, source review and explicit results', async () => {
+  for (const width of [390, 1280]) {
+    const {page, context, errors} = await pageFor(width);
+    try {
+      await page.goto(base + '/tools');
+      await page.locator('#openOrthoExam').click();
+      const dialog = page.getByRole('dialog', {name: '骨科专科查体'});
+      const search = dialog.getByLabel('搜索病种或查体项目');
+      const preset = dialog.getByLabel('查体模板');
+      const output = dialog.getByLabel('生成正文');
+      await search.fill('thompson');
+      assert.equal(await preset.locator('option[value="scenario-achilles"]').count(), 1);
+      assert.equal(await preset.locator('option[value="scenario-postop-tka"]').count(), 0);
+      await search.fill('ａｃｌ');
+      await preset.selectOption('scenario-acl');
+      await dialog.getByLabel('检查侧别').selectOption('both');
+      await dialog.getByText('查体要点与来源').click();
+      assert.match(await dialog.locator('details').filter({hasText: '查体要点与来源'}).innerText(), /Berg.*PDF/s);
+      await dialog.getByText('逐项录入实际查体', {exact:true}).click();
+      assert.equal(await output.inputValue(), '');
+      const left = dialog.locator('fieldset[data-exam-side="left"]');
+      const right = dialog.locator('fieldset[data-exam-side="right"]');
+      await left.getByLabel('Lachman 试验', {exact:true}).selectOption('阳性');
+      await left.getByLabel('Lachman 试验补充', {exact:true}).fill('终点感较软');
+      await left.getByLabel('轴移试验', {exact:true}).selectOption('暂缓检查');
+      await left.getByLabel('轴移试验补充', {exact:true}).fill('疼痛明显');
+      const copy = dialog.getByRole('button', {name:'复制正文'});
+      assert(await copy.isDisabled());
+      await right.getByLabel('Lachman 试验', {exact:true}).selectOption('阴性');
+      assert.equal(await output.inputValue(),
+        '左侧膝关节查体：Lachman 试验：阳性，终点感较软；轴移试验：暂缓检查，疼痛明显。\n右侧膝关节查体：Lachman 试验：阴性。');
+      await dialog.getByRole('button', {name:'查看生成正文'}).click();
+      assert.equal(await output.evaluate(field => document.activeElement === field), true);
+      assert.equal(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth), true);
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+
+test('orthopedic exam shows full editable tibial plateau text on selection and inserts only on request', async () => {
+  for (const width of [390, 1280]) {
+    const {page, context, errors} = await pageFor(width);
+    try {
+      await page.goto(base + '/tools');
+      await page.locator('#openOrthoExam').click();
+      const dialog = page.getByRole('dialog', {name:'骨科专科查体'});
+      const search = dialog.getByLabel('搜索病种或查体项目');
+      const picker = dialog.getByLabel('查体模板');
+      const example = dialog.getByLabel('病种查体正文（范例）');
+      const laterality = dialog.getByLabel('检查侧别');
+      await search.fill('胫骨平台骨折');
+      assert.equal(await picker.getByRole('option', {name:'胫骨平台骨折', exact:true}).count(), 1);
+      await picker.selectOption('scenario-plateau-detail');
+      assert(await example.isVisible());
+      assert.match(await example.inputValue(), /^患侧.*骨筋膜室.*第一趾蹼.*胫后动脉/u);
+      assert.equal(await dialog.getByLabel('生成正文', {exact:true}).isVisible(), false);
+      await laterality.selectOption('right');
+      const fullExample = await example.inputValue();
+      assert.match(fullExample, /^右侧膝与小腿近端查体/u);
+      assert.equal(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth), true);
+      await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+        configurable:true, value:{writeText:async content => {window.__examExample=content;}}
+      }));
+      await dialog.getByRole('button', {name:'复制查体范例'}).click();
+      assert.equal(await page.evaluate(() => window.__examExample), fullExample);
+
+      await page.goto(base + '/note');
+      await page.locator('#noteFrameSettings > summary').click();
+      await page.locator('#noteFrameExtras input[value=specialExam]').check();
+      await page.locator('#noteFrameBuild').click();
+      await page.locator('#noteFrameDirectory .note-frame-row')
+        .filter({has:page.getByRole('heading', {name:'专科检查', exact:true})})
+        .locator('button[aria-expanded]').click();
+      const chapter = page.locator('#noteFrameOutput');
+      await chapter.fill('原有教学记录');
+      await page.locator('#noteFrameOrthoExam').click();
+      await picker.selectOption('scenario-plateau-detail');
+      assert.equal(await chapter.inputValue(), '原有教学记录');
+      const edited = '左侧膝周肿胀，胫骨近端局灶压痛。';
+      await example.fill(edited);
+      page.once('dialog', prompt => prompt.accept());
+      await dialog.getByRole('button', {name:'填入专科检查'}).click();
+      assert.equal(await chapter.inputValue(), edited);
+      assert.equal(await page.locator('#noteFrameConfirmed').isChecked(), false);
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
   }
 });
