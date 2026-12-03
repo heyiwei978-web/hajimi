@@ -31,7 +31,7 @@ test('every shared header is rendered from one template', () => {
 test('page-specific header classes and right-hand slot content are kept', () => {
   const html = renderPageNavigation(read('classification.html'), 'classification.html');
   assert.match(html, /<header class="site-header class-topnav">/);
-  assert.match(html, /<div class="site-header-right"><a class="site-header-action" href="\/bl" aria-label="打开病历模板">病历模板 →<\/a><\/div>/);
+  assert.match(html, /<div class="site-header-right"><!-- records-only --><a class="site-header-action" href="\/bl" aria-label="打开病历模板">病历模板 →<\/a><!-- \/records-only --><\/div>/);
   const home = renderPageNavigation(read('home.html'), 'home.html');
   assert.match(home, /<form class="home-search" action="\/search"/);
   assert.match(home, /<a class="ws-brand" href="\/"/);

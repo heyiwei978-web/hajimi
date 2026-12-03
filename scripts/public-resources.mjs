@@ -27,7 +27,9 @@ export function assertPublicResources(directory,config,manifest){
     if(file.endsWith('.css'))for(const match of fs.readFileSync(path.join(root,file),'utf8').matchAll(/url\(["']?([^"')]+)["']?\)/g))check(match[1],file);
   }
   for(const rule of config.rewrites)check(rule.destination,'vercel.json');
-  for(const entry of Object.values(manifest.departments))check(entry.catalog,'clinical manifest');
-  for(const file of [...Object.values(manifest.bodies),...Object.values(manifest.scripts)])check(file,'clinical manifest');
+  if(manifest){
+    for(const entry of Object.values(manifest.departments))check(entry.catalog,'clinical manifest');
+    for(const file of [...Object.values(manifest.bodies),...Object.values(manifest.scripts)])check(file,'clinical manifest');
+  }
   if(missing.length)throw new Error('Missing public resources:\n'+[...new Set(missing)].join('\n'));
 }

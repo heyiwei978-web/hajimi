@@ -66,7 +66,7 @@ test('normal build consumes registry changes from a clean copy without exposing 
   }
   const dist = path.join(temporary, 'dist');
   assert.ok(!fs.existsSync(dist), 'no previous build is copied');
-  const build = () => promisify(execFile)(process.execPath, ['scripts/build-home.mjs'],
+  const build = () => promisify(execFile)(process.execPath, ['scripts/build-home.mjs', '--with-record-templates'],
     {cwd: temporary, timeout: 60000, maxBuffer: 1024 * 1024});
   function publishedFiles(directory, prefix = '') {
     return fs.readdirSync(directory, {withFileTypes: true}).flatMap(entry => {
