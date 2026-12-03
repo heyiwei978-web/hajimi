@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
+const os = require('node:os');
+const {pathToFileURL} = require('node:url');
 const {test, before, after} = require('node:test');
 const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '..');
@@ -13,10 +15,10 @@ async function openSupplements(page){
   if(!(await fold.evaluate(el=>el.open)))await fold.locator(':scope > summary').click();
 }
 
-before(async () => {
-  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json')));
-  const publicRoot=path.join(root,config.outputDirectory);
-  server = http.createServer((req, res) => {
+const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json')));
+
+async function serveSite(publicRoot) {
+  const site = http.createServer((req, res) => {
     const pathname = new URL(req.url, 'http://localhost').pathname;
     const rewrite = config.rewrites.find(rule => rule.source.endsWith(':path*')
       ? pathname.startsWith(rule.source.slice(0, -':path*'.length)) : pathname === rule.source);
@@ -33,8 +35,14 @@ before(async () => {
     res.setHeader('Content-Type', type+'; charset=utf-8');
     fs.createReadStream(file).pipe(res);
   });
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  base = 'http://127.0.0.1:'+server.address().port;
+  await new Promise(resolve=>site.listen(0,'127.0.0.1',resolve));
+  return site;
+}
+
+const siteOrigin = site => 'http://127.0.0.1:'+site.address().port;
+before(async () => {
+  server = await serveSite(path.join(root,config.outputDirectory));
+  base = siteOrigin(server);
   browser = await chromium.launch({headless:true,
     ...(process.env.CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.CHROMIUM_EXECUTABLE_PATH} : {}),
     args:['--no-sandbox']});
@@ -87,6 +95,55 @@ async function openNoteFrameSection(page, index) {
   const toggle=page.locator('#noteFrameDirectory button[aria-expanded]').nth(index);
   if (await toggle.getAttribute('aria-expanded')==='false') await toggle.click();
 }
+
+test('paused site serves a notice for old template links without publishing the library',async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hajimi-paused-'));
+  const {buildHome,buildSite}=await import('../scripts/build-home.mjs');
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const source=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  buildSite(pathToFileURL(dir+'/'),buildHome(source));
+  assert.ok(fs.readdirSync(dir).every(name=>!(/^(records-|catalog-|library-manifest-|app-runtime-|department-runtime-|note-cases[.]json|workstation-cases[.]js)/.test(name))));
+  const site=await serveSite(dir);
+  t.after(()=>new Promise(resolve=>site.close(resolve)));
+  const origin=siteOrigin(site);
+  for(const width of [390,1280]){
+    const {context,page,errors}=await pageFor(width);
+    try{
+      const fetched=[];
+      page.on('request',request=>fetched.push(new URL(request.url()).pathname));
+      await mockNote(page,route=>route.fulfill({json:{label:'首程',text:'虚构示例'}}));
+      for(const route of ['/bl','/bl/guke/TKA?case=old#record-0','/library.html']){
+        await page.goto(origin+route);
+        await page.getByRole('heading',{name:'病历模板暂时下架'}).waitFor();
+        assert.equal(await page.locator('#libraryShell').count(),0);
+      }
+      const routes=[
+        ['/'],['/clinical'],['/personal'],['/duty'],['/tools'],['/admin'],
+        ['/pathway?p=tha','#dynamicPathway .pathway-title-card'],
+        ['/classification/guke/femoral-neck','.class-more'],
+        ['/search?q=完全无匹配的词','.site-search-empty'],
+        ['/search?q=房颤','section[aria-labelledby="site-search-ecg"] .site-search-hit'],
+        ['/note','#noteSharedInputs']
+      ];
+      for(const [route,ready] of routes){
+        await page.goto(origin+route);
+        if(ready) await page.locator(ready).first().waitFor({state:'visible'});
+        assert.equal(await page.locator('a[href="/bl"],a[href^="/bl/"],a[href^="/bl?"]').count(),0,route);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route);
+      }
+      await openNoteInputs(page,true);
+      assert.equal(await page.locator('#noteTemplateReference').isVisible(),false);
+      assert.equal(await page.locator('[data-type="caseChapter"]').count(),0);
+      await page.locator('[name=complaint]').fill('虚构患者右髋部疼痛三小时');
+      await page.locator('[name=diagnosis]').fill('虚构教学诊断');
+      await page.locator('[data-type=first]').click();
+      await page.locator('#noteResult').waitFor({state:'visible'});
+      assert.equal(await page.locator('#noteOutput').inputValue(),'虚构示例');
+      assert.equal(fetched.includes('/note-cases.json'),false);
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+});
 
 test('note draft preserves edited output and manual selection, and reports copy failure',async()=>{
   for(const width of [390,1280]){

@@ -61,9 +61,9 @@ export function renderClassificationDepartments(source, departments=DEPARTMENTS)
   }, 'classification department list');
 }
 
-export function writeBuiltDepartmentPages(directory) {
+export function writeBuiltDepartmentPages(directory, {recordsEnabled = true} = {}) {
   const rendered = new Map();
-  for (const file of ['index.html','home.html','library.html']) {
+  for (const file of recordsEnabled ? ['index.html','home.html','library.html'] : []) {
     rendered.set(file,renderHomeDepartments(fs.readFileSync(new URL(file,directory),'utf8')));
   }
   rendered.set('classification-data.js',renderClassificationDepartments(

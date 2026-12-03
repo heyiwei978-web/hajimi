@@ -14,6 +14,7 @@
 
   const PREVIEW = 6;
   const sections = data.sections;
+  const hasRecords = sections.some(section => section.id === 'records');
   const engine = engineApi.create(data.documents.map(item =>
     ({type: item.s, title: item.t, aliases: item.a || [], initials: item.p || [], body: [item.d, item.b].filter(Boolean).join(' '), item})));
   const state = {query: '', section: 'all', expanded: new Set()};
@@ -75,10 +76,12 @@
     if (!hits.length) {
       status.textContent = '没有找到“' + query + '”相关的资料。';
       const empty = el('div', 'site-search-empty');
-      empty.append(el('p', '', '可以换一个更短的词、缩写或别名再试；全站搜索不包含病历正文。'));
-      const link = el('a', 'site-search-more', '在病历模板库中搜索“' + query + '” →');
-      link.href = '/bl?q=' + encodeURIComponent(query);
-      empty.append(link);
+      empty.append(el('p', '', '可以换一个更短的词、缩写或别名再试。'));
+      if (hasRecords) {
+        const link = el('a', 'site-search-more', '在病历模板库中搜索“' + query + '” →');
+        link.href = '/bl?q=' + encodeURIComponent(query);
+        empty.append(link);
+      }
       results.append(empty);
       filters.hidden = true;
       return;
