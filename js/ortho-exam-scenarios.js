@@ -1,0 +1,1 @@
+globalThis.HajimiOrthoExamScenarios = Object.freeze([]);
