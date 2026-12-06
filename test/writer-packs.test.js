@@ -302,6 +302,7 @@ test('股骨颈骨折全髋与人工股骨头置换、粗隆间骨折、胫腓�
   assert.doesNotMatch(textOf(hemi), /髋臼杯|磨锉/, '半髋不处理髋臼');
   assert.match(textOf(hemi), /双极人工股骨头/);
   for (const state of [tha, hemi]) assert.match(textOf(state), /骨水泥植入综合征[\s\S]*抗骨质疏松/);
+  for (const state of [tha, hemi]) assert.match(segmentOf(state, 'operation', 'process').text, /压配植入生物型股骨柄/, '股骨柄默认生物型');
   const it = make('pack-guke-intertrochanteric', '右侧');
   assert.equal(it.facts.diagnosis, '右股骨粗隆间骨折');
   assert.match(textOf(it), /31A2型[\s\S]*尖顶距/);
