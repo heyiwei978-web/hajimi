@@ -121,3 +121,20 @@ test('配件段落：有【待填写】时不能核对；分侧配件随主体�
   Core.addSegment(state, doc, 'exam', {text: '另一段【待填写：部位】'});
   assert.deepEqual(Core.checkAll(state, doc, [field]).map(item => item.id), ['exam']);
 });
+
+test('诊疗计划两套固定模板：关节置换与创伤，只用于手术主体，须按本例补完【待填写】', () => {
+  const plans = Modules.all().filter(module => module.category === 'plan');
+  assert.deepEqual(plans.map(module => module.title), ['诊疗计划 · 关节置换', '诊疗计划 · 创伤']);
+  for (const module of plans) {
+    assert.equal(module.treatment, 'surgery');
+    assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['first.plan', 'attending.plan']);
+    const text = Modules.render(module, {}, [], {treatmentName: '虚构术式'});
+    assert.match(text, /^1\. /);
+    assert.match(text, /拟.*行虚构术式/);
+    assert.equal(Modules.hasPlaceholder(text), true, '须按本例补完');
+    assert.doesNotMatch(text, /\d+\s*(mg|g|ml|mL|IU|U|次\/日)/, '不写剂量示例');
+    assert.match(Modules.render(module, {}, [], {}), /【待填写：术式】/);
+  }
+  const medical = caseWith({treatmentKind: 'medical'});
+  assert.ok(Modules.forSlot(medical, 'first', 'plan').filter(option => option.module.category === 'plan').every(option => option.reason === '只适用于手术主体'));
+});
