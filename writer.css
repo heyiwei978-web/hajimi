@@ -112,6 +112,8 @@
 .writer-simple .writer-advanced-only{display:none}
 .writer-pack-pick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin-bottom:12px}
 .writer-pack-pick[hidden]{display:none}
+.writer-pack-related{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:-4px 0 12px;font-size:.875rem;color:var(--ds-muted)}
+.writer-pack-related[hidden]{display:none}
 .writer-pack-pick .writer-field{flex:1 1 240px;margin:0}
 .writer-doc-toggles{display:flex;flex-wrap:wrap;gap:4px 16px}
 .writer-pack-text{padding:10px 12px;border:1px solid var(--ds-line-strong);border-radius:10px;background:var(--ds-surface);font-size:1rem;line-height:2.1;color:var(--ds-ink);white-space:pre-wrap;overflow-wrap:anywhere}

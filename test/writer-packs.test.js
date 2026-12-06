@@ -164,3 +164,25 @@ test('主体时间直接写进文字；同名的空填一次同步到入院至�
   Packs.apply(state, Packs.byId('pack-shared'));
   assert.equal(segmentOf(state, 'first', 'features').text, '病程虚构病程。');
 });
+
+test('关联病种包：伴并发症的病种包按栏覆盖基础包，两者独立生成，并互相列为关联', () => {
+  Packs.register([fixture({id: 'pack-rel-base', title: '虚构骨折', diagnosis: '{side}虚构骨折', docs: {
+    admission: {specialty: '{side}侧肿胀，足背伸{{正常|受限}}。', hpi: '基础现病史。'},
+    first: {plan: '基础计划。'}
+  }})]);
+  assert.deepEqual(Packs.register([{id: 'pack-rel-variant', extends: 'pack-rel-base', title: '虚构骨折伴神经损伤', diagnosis: '{side}虚构骨折伴神经损伤',
+    docs: {admission: {specialty: '{side}侧肿胀，足背伸{{无力|不能}}。', hpi: null}, discharge: {orders: '神经随访。'}},
+    ready: true, source: {author: '测试', review: '测试'}}]), []);
+  const variant = Packs.byId('pack-rel-variant');
+  assert.equal(variant.treatment.kind, 'surgery', '未写的字段沿用基础包');
+  assert.deepEqual(Object.keys(variant.docs), ['admission', 'first', 'discharge']);
+  assert.equal(variant.docs.admission.hpi, undefined, '写 null 表示去掉基础包的这一栏');
+  assert.equal(variant.docs.first.plan, '基础计划。');
+  assert.deepEqual(Packs.relatedOf(variant).map(pack => pack.id), ['pack-rel-base']);
+  assert.deepEqual(Packs.relatedOf(Packs.byId('pack-rel-base')).map(pack => pack.id), ['pack-rel-variant']);
+  const state = freshCase();
+  Packs.apply(state, variant);
+  assert.equal(state.facts.diagnosis, '右虚构骨折伴神经损伤');
+  assert.equal(segmentOf(state, 'admission', 'specialty').text, '右侧肿胀，足背伸无力。');
+  assert.ok(Packs.register([{id: 'pack-rel-orphan', extends: 'pack-nope', title: 'x', docs: {}}]).some(message => message.includes('基础病种包 pack-nope 不存在')));
+});

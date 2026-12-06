@@ -108,18 +108,42 @@ globalThis.HajimiWriterPacks = (() => {
     }
     return list;
   }
+  // 关联病种包：extends 指向基础病种包，只写与基础包不同的栏（按栏覆盖），其余沿用基础包。
+  // 两者是独立的病种包，生成时各自完整；related 列出彼此，方便切换。
+  function resolve(pack) {
+    if (!pack?.extends) return pack;
+    const base = byId(pack.extends);
+    if (!base) return {...pack, docs: pack.docs || {}, missingBase: true};
+    const docs = {};
+    for (const key of new Set([...Object.keys(base.docs), ...Object.keys(pack.docs || {})])) {
+      const merged = {...(base.docs[key] || {}), ...((pack.docs || {})[key] || {})};
+      for (const [slot, text] of Object.entries(merged)) if (text === null) delete merged[slot];
+      if (Object.keys(merged).length) docs[key] = merged;
+    }
+    return {...base, ...pack, treatment: pack.treatment || base.treatment, docs, related: [...new Set([base.id, ...(pack.related || [])])]};
+  }
   function register(packs) {
     const errors = [];
-    for (const pack of packs) {
+    for (const raw of packs) {
+      const pack = resolve(raw);
       const found = problems(pack);
+      if (pack.missingBase) found.push(pack.id + '：extends 的基础病种包 ' + raw.extends + ' 不存在，须先登记基础包');
       if (registry.some(item => item.id === pack.id)) found.push(pack.id + '：id 重复');
       if (found.length) errors.push(...found);
-      else registry.push(Object.freeze({...pack}));
+      else {
+        registry.push(Object.freeze({...pack}));
+        // 基础包反向记下关联的病种包。
+        const base = pack.extends ? registry.findIndex(item => item.id === pack.extends) : -1;
+        if (base >= 0) registry[base] = Object.freeze({...registry[base], related: [...new Set([...(registry[base].related || []), pack.id])]});
+      }
     }
     return errors;
   }
   const all = () => [...registry];
-  const byId = id => registry.find(pack => pack.id === id) || null;
+  function byId(id) {
+    return registry.find(pack => pack.id === id) || null;
+  }
+  const relatedOf = pack => (pack?.related || []).map(byId).filter(item => item?.ready);
   const usesSide = pack => [pack.diagnosis, pack.treatment?.name || '', ...Object.values(pack.docs).flatMap(Object.values)].some(text => String(text).includes('{side}'));
 
   // 按病种包生成整套：设定主体（主要诊断、诊疗方式、术式），装上需要的文书，
@@ -211,5 +235,5 @@ globalThis.HajimiWriterPacks = (() => {
   }
   const docUntouched = doc => Object.values(doc.slots).flatMap(slot => slot.segments).reduce((sum, segment) => sum + untouched(segment.parts), 0);
 
-  return Object.freeze({BUILTIN, parse, render, untouched, problems, register, all, byId, usesSide, apply, refresh, setPart, detach, docUntouched});
+  return Object.freeze({BUILTIN, parse, render, untouched, problems, register, all, byId, relatedOf, usesSide, apply, refresh, setPart, detach, docUntouched});
 })();
