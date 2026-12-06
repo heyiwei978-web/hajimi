@@ -349,6 +349,7 @@
   // 病种包段落：文字中嵌着可点选的选项（默认值标黄）和必须填写的空。
   function packEditor(doc, field, segment, label, slotView) {
     const box = el('div', {className: 'writer-pack-text', role: 'group', 'aria-label': label});
+    box.packSegment = segment;
     segment.parts.forEach((part, index) => {
       if (part.t === 'text') box.append(part.v);
       else if (part.t === 'builtin') box.append(el('span', {className: 'writer-pack-builtin', text: Packs.render([part], state.facts)}));
@@ -366,22 +367,25 @@
       } else {
         const blank = el('input', {className: 'writer-blank', value: part.value, placeholder: part.label, autocomplete: 'off',
           size: Math.max(4, part.label.length + 1), 'aria-label': label + ' ' + part.label});
-        let shared = false;
+        blank.dataset.blank = part.label;
         blank.addEventListener('input', () => {
-          shared = Packs.setPart(state, segment, index, blank.value).length > 1 || shared;
+          const changed = Packs.setPart(state, segment, index, blank.value);
+          // 同名的空已同步到其他栏：就地更新本份文书里显示的其他空，不重绘，避免打断输入。
+          if (changed.length > 1) syncBlanks(changed, part.label, blank);
           slotView.update();
           renderTodo();
-        });
-        // 同名的空已同步到其他栏：离开输入框后刷新本份文书，显示同步后的内容。
-        blank.addEventListener('change', () => {
-          if (!shared) return;
-          shared = false;
-          renderDoc();
         });
         box.append(blank);
       }
     });
     return box;
+  }
+  function syncBlanks(changed, label, source) {
+    for (const box of $('writerFields').querySelectorAll('.writer-pack-text')) {
+      if (!changed.includes(box.packSegment)) continue;
+      for (const input of box.querySelectorAll('.writer-blank')) if (input !== source && input.dataset.blank === label) input.value = source.value;
+    }
+    refreshStatuses();
   }
   function fillPacks() {
     if (!Packs) { $('writerPack').closest('.writer-pack-pick').hidden = true; return; }
