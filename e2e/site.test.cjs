@@ -3508,3 +3508,109 @@ test('orthopedic exam keeps sides and templates separate and fills only the exam
     } finally {await context.close();}
   }
 });
+
+// 病历书写台原型（/writer）：本例只在内存，按栏核对后复制；全部使用虚构输入。
+async function writerStatus(page, pattern) {
+  await page.waitForFunction(source=>new RegExp(source).test(document.getElementById('writerStatus').textContent), pattern.source);
+}
+async function writerPage(width, authenticated=true) {
+  const opened = await pageFor(width, {permissions:['clipboard-read','clipboard-write']});
+  await opened.context.route('**/api/session',route=>route.fulfill({json:{authenticated,user:authenticated?'fixture':null}}));
+  const requests=[];
+  opened.page.on('request',request=>{const url=new URL(request.url());if(url.origin===base&&/^\/api\//.test(url.pathname))requests.push(url.pathname);});
+  await opened.page.goto(base+'/writer',{waitUntil:'networkidle'});
+  return {...opened, requests};
+}
+
+test('writer hides the workspace until signed in', async()=>{
+  const {page, context, errors} = await writerPage(390, false);
+  try {
+    assert.equal(await page.locator('#writerApp').isVisible(), false);
+    assert.equal(await page.locator('#writerLogin').isVisible(), true);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+for (const width of [390, 1280]) test('writer fills, checks and copies a document at '+width+'px', async()=>{
+  const {page, context, errors, requests} = await writerPage(width);
+  try {
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    await page.locator('#writerCase [name=label]').fill('虚构甲床');
+    await page.locator('#writerCase [name=diagnosis]').fill('虚构诊断甲');
+    await page.locator('#writerCase [name=admitAt]').fill('2026-12-06T08:00');
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
+    assert.match(await page.locator('#writerDeadline').innerText(), /入院后 8 小时内（12月6日 16:00 前）/);
+    const card = label => page.locator('.writer-field-card').filter({has:page.locator('label',{hasText:new RegExp('^'+label+'$')})});
+    await card('病例特点').locator('.writer-input').fill('虚构特点');
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /还有待补的栏：拟诊讨论（诊断依据）、鉴别诊断、诊疗计划/);
+    await card('拟诊讨论（诊断依据）').locator('.writer-input').fill('虚构依据');
+    await card('鉴别诊断').locator('.writer-input').fill('虚构鉴别');
+    await card('初步诊断').getByRole('button',{name:'带入入院初步诊断'}).click();
+    await card('诊疗计划').locator('.writer-input').fill('虚构计划第一行\n虚构计划第二行');
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份/);
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),
+      '病例特点：\n虚构特点\n\n拟诊讨论（诊断依据）：\n虚构依据\n\n鉴别诊断：\n虚构鉴别\n\n初步诊断：\n虚构诊断甲\n\n诊疗计划：\n虚构计划第一行\n虚构计划第二行');
+    assert.equal(await card('诊疗计划').getAttribute('data-status'), 'checked');
+    assert.match(await page.locator('#writerTodo [aria-current=true]').innerText(), /已核对 5\/5 · 已复制/);
+    // 改入院诊断后，带入诊断的栏回到待核对，其余保持。
+    await page.locator('#writerCase [name=diagnosis]').fill('虚构诊断乙');
+    assert.equal(await card('初步诊断').getAttribute('data-status'), 'pending');
+    assert.equal(await card('病例特点').getAttribute('data-status'), 'checked');
+    await page.locator('#writerCopyDoc').click();
+    await writerStatus(page, /还有未核对的栏：初步诊断（待核对）/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll after filling');
+    // 病例内容不进入浏览器存储，也不发给接口。
+    const stored = await page.evaluate(()=>JSON.stringify({local:{...localStorage},session:{...sessionStorage}}));
+    assert.doesNotMatch(stored, /虚构/);
+    assert.deepEqual([...new Set(requests)], ['/api/session']);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer keeps hospital field layout across reloads but never the case', async()=>{
+  const {page, context, errors} = await writerPage(1280);
+  try {
+    await page.locator('#writerCase [name=side]').selectOption('左侧');
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('label',{hasText:/^专科情况$/})});
+    await specialty.locator('.writer-input').fill('虚构专科所见');
+    await specialty.getByRole('button',{name:'标为已核对'}).click();
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    assert.equal(await specialty.getAttribute('data-status'), 'pending', '侧别变化后重新核对');
+    await page.locator('#writerLayout > summary').click();
+    const rename = page.getByRole('textbox',{name:'主诉 的院内栏名'});
+    await rename.fill('主诉（院内）');
+    await rename.press('Tab');
+    await page.locator('#writerExtraName').fill('附加栏甲');
+    await page.locator('#writerExtraAdd').click();
+    assert.equal(await page.locator('.writer-field-top label').last().innerText(), '附加栏甲');
+    await page.getByRole('button',{name:'上移 附加栏甲'}).click();
+    let leaving='';
+    page.once('dialog', dialog => {leaving=dialog.type();dialog.accept();});
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(leaving, 'beforeunload', '有未复制的内容时离开前提醒');
+    assert.equal(await page.locator('#writerCase [name=side]').inputValue(), '');
+    assert.equal(await page.locator('.writer-field-card label',{hasText:'主诉（院内）'}).count(), 1);
+    const labels = await page.locator('.writer-field-top label').allInnerTexts();
+    assert.deepEqual(labels.slice(-2), ['附加栏甲', '初步诊断']);
+    assert.equal(await page.locator('.writer-field-card .writer-input').evaluateAll(inputs=>inputs.every(input=>!input.value)), true);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer lists post-operative days and hides surgery documents for medical stays', async()=>{
+  const {page, context, errors} = await writerPage(390);
+  try {
+    await page.locator('#writerCase [name=surgeryEndAt]').fill('2026-12-07T00:20');
+    await page.locator('#writerAddPostop').click();
+    const todo = page.locator('#writerTodo');
+    assert.match(await todo.innerText(), /术后第 1 天病程[\s\S]*12月8日 23:59[\s\S]*术后第 3 天病程[\s\S]*12月10日 23:59/);
+    await page.locator('#writerCase [name=scenario]').selectOption('medical');
+    assert.doesNotMatch(await todo.innerText(), /手术记录|术后第/);
+    assert.equal(await page.locator('#writerAddPostop').isVisible(), false);
+    await page.locator('#writerCase [name=scenario]').selectOption('surgery');
+    assert.match(await todo.innerText(), /术后第 2 天病程/);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
