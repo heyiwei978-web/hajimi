@@ -357,9 +357,12 @@
         const select = el('select', {className: 'writer-chip' + (part.touched ? '' : ' is-default'), 'aria-label': label + ' 选项 ' + (index + 1)},
           ...part.options.map(option => el('option', {value: option, text: option || '（不写）'})));
         select.value = part.value;
+        if (part.name) select.dataset.choice = part.name;
         select.addEventListener('change', () => {
-          Packs.setPart(state, segment, index, select.value);
+          const changed = Packs.setPart(state, segment, index, select.value);
           select.classList.remove('is-default');
+          // 有名称的选项已同步到其他栏：就地更新本份文书里显示的同名选项。
+          if (changed.length > 1) syncChoices(changed, part.name, select);
           slotView.update();
           renderTodo();
         });
@@ -387,11 +390,37 @@
     }
     refreshStatuses();
   }
+  function syncChoices(changed, name, source) {
+    for (const box of $('writerFields').querySelectorAll('.writer-pack-text')) {
+      if (!changed.includes(box.packSegment)) continue;
+      for (const select of box.querySelectorAll('.writer-chip')) {
+        if (select === source || select.dataset.choice !== name || ![...select.options].some(option => option.value === source.value)) continue;
+        select.value = source.value;
+        select.classList.remove('is-default');
+      }
+    }
+    refreshStatuses();
+  }
   function fillPacks() {
     if (!Packs) { $('writerPack').closest('.writer-pack-pick').hidden = true; return; }
+    // 基础病种包在前，关联（伴并发症等）的病种包紧跟在它的基础包下面。
     const packs = Packs.all().filter(pack => pack.ready);
+    const ordered = [];
+    for (const pack of packs.filter(item => !item.extends)) ordered.push(pack, ...packs.filter(item => item.extends === pack.id));
+    ordered.push(...packs.filter(item => item.extends && !ordered.includes(item)));
     $('writerPack').replaceChildren(el('option', {value: '', text: packs.length ? '选择病种包' : '暂无可用病种包'}),
-      ...packs.map(pack => el('option', {value: pack.id, text: pack.title})));
+      ...ordered.map(pack => el('option', {value: pack.id, text: (pack.extends ? '　↳ ' : '') + pack.title})));
+    showRelated();
+  }
+  // 选中的病种包有关联包时列出，点一下即切换。
+  function showRelated() {
+    const box = $('writerPackRelated');
+    const related = Packs.relatedOf(Packs.byId($('writerPack').value));
+    box.hidden = !related.length;
+    box.replaceChildren(...(related.length ? [el('span', {text: '关联病种包：'}), ...related.map(pack => small(pack.title, () => {
+      $('writerPack').value = pack.id;
+      showRelated();
+    }))] : []));
   }
   function applyPack() {
     const pack = Packs?.byId($('writerPack').value);
@@ -630,6 +659,7 @@
     $('writerCase').addEventListener('submit', event => event.preventDefault());
     $('writerClear').addEventListener('click', clearCase);
     $('writerApplyPack').addEventListener('click', applyPack);
+    $('writerPack').addEventListener('change', showRelated);
     $('writerAdvanced').addEventListener('change', event => {
       applyAdvanced(event.target.checked);
       try { localStorage.setItem(UI_KEY, JSON.stringify({advanced: event.target.checked})); } catch { /* 浏览器不允许保存时只在本页有效 */ }
