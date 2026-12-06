@@ -214,3 +214,41 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
   assert.equal(segmentOf(state, 'first', 'features').text, '病程3年，阴性。');
   assert.equal(Packs.problems(fixture({id: 'pack-named-bad', docs: {admission: {hpi: '{{#:甲|乙}}'}}})).length, 0, '空名称按普通选项处理');
 });
+
+test('关节置换病种包（TKA、THA）：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
+  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa'];
+  for (const id of ids) {
+    const pack = Packs.byId(id);
+    assert.ok(pack?.ready, id);
+    assert.equal(pack.treatment.kind, 'surgery');
+    const texts = [pack.diagnosis, pack.treatment.name, ...Object.values(pack.docs).flatMap(Object.values)];
+    for (const text of texts) {
+      assert.doesNotMatch(text, /\{\{\?/, id + ' 不留要填写的空：' + text.slice(0, 30));
+      assert.doesNotMatch(text, /某某|床号|住院号|20\d\d-|\d+月\d+日|\{(plannedDate|surgeryDate|surgeryStart|surgeryEnd|admitDate|dischargeDate)\}/, id + '：' + text.slice(0, 30));
+    }
+    assert.deepEqual(Object.keys(pack.docs), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', 'postday-1', 'postday-2', 'postday-3', 'discharge'], id);
+    assert.equal(pack.docs.operation.intraDiagnosis, undefined, '术中诊断不预填');
+    assert.equal(pack.docs.discharge.dischargeDiagnosis, undefined, '出院诊断不预填');
+    // 只选侧别，生成的整套里没有任何【待填写】。
+    const state = freshCase('左侧');
+    Packs.apply(state, pack);
+    const all = Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text)));
+    assert.ok(all.length >= 30, id);
+    assert.ok(all.every(text => !/【待填写/.test(text)), id + ' 生成后没有待填写');
+  }
+  assert.deepEqual(Packs.relatedOf(Packs.byId('pack-guke-tha-onfh')).map(pack => pack.id), ['pack-guke-tha-oa']);
+  const state = freshCase('右侧');
+  Packs.apply(state, Packs.byId('pack-guke-tha-oa'));
+  assert.equal(state.facts.diagnosis, '右髋关节骨关节炎');
+  assert.equal(state.facts.treatmentName, '右全髋关节置换术');
+  assert.match(segmentOf(state, 'admission', 'aux').text, /Kellgren-Lawrence/);
+  assert.match(segmentOf(state, 'operation', 'process').text, /后外侧入路/);
+  const tka = freshCase('右侧');
+  Packs.apply(tka, Packs.byId('pack-guke-tka'));
+  assert.match(segmentOf(tka, 'admission', 'specialty').text, /^右膝轻度内翻畸形/);
+  // 有名称的选项（病程、麻醉方式、假体类型等）在各份文书里一致。
+  const hpi = segmentOf(tka, 'admission', 'hpi');
+  Packs.setPart(tka, hpi, hpi.parts.findIndex(part => part.name === '病程'), '10年');
+  assert.match(segmentOf(tka, 'first', 'features').text, /活动受限10年/);
+  assert.match(segmentOf(tka, 'discharge', 'admission').text, /活动受限10年/);
+});
