@@ -132,3 +132,35 @@ test('选项可以为空，表示不写', () => {
   assert.equal(segment.text, '1. 拟行右虚构术。另加宣教。');
   assert.equal(Packs.usesSide(Packs.byId('pack-fixture')), true);
 });
+
+test('主体时间直接写进文字；同名的空填一次同步到入院至出院的各份文书，术后各天分开', () => {
+  Packs.register([fixture({id: 'pack-shared', docs: {
+    admission: {hpi: '病程{{?病程}}，拟于{plannedDate}手术。'},
+    first: {features: '病程{{?病程}}。'},
+    postop: {brief: '手术于{surgeryStart}开始、{surgeryEnd}结束。'},
+    'postday-1': {exam: '引流{{?引流情况}}。'},
+    'postday-2': {exam: '引流{{?引流情况}}。'},
+    discharge: {course: '于{surgeryDate}手术，病程{{?病程}}。'}
+  }})]);
+  const state = freshCase();
+  state.facts.plannedAt = '2026-12-08T09:00';
+  Packs.apply(state, Packs.byId('pack-shared'));
+  assert.equal(segmentOf(state, 'admission', 'hpi').text, '病程【待填写：病程】，拟于12月8日手术。');
+  assert.equal(segmentOf(state, 'postop', 'brief').text, '手术于【待填写：手术开始时间】开始、【待填写：手术结束时间】结束。');
+  const hpi = segmentOf(state, 'admission', 'hpi');
+  const changed = Packs.setPart(state, hpi, hpi.parts.findIndex(part => part.t === 'blank'), '虚构病程');
+  assert.equal(changed.length, 3);
+  assert.equal(segmentOf(state, 'first', 'features').text, '病程虚构病程。');
+  Object.assign(state.facts, {surgeryStartAt: '2026-12-08T09:05', surgeryEndAt: '2026-12-08T10:40'});
+  Packs.refresh(state);
+  assert.equal(segmentOf(state, 'postop', 'brief').text, '手术于09:05开始、10:40结束。');
+  assert.equal(segmentOf(state, 'discharge', 'course').text, '于12月8日手术，病程虚构病程。');
+  const [day1, day2] = Core.dailyKeys(state);
+  const drain = segmentOf(state, day1, 'exam');
+  assert.equal(Packs.setPart(state, drain, 1, '虚构引流').length, 1, '术后各天的空不同步');
+  assert.equal(segmentOf(state, day2, 'exam').text, '引流【待填写：引流情况】。');
+  // 之后再加的文书沿用已填的值。
+  Core.removeDoc(state, 'first');
+  Packs.apply(state, Packs.byId('pack-shared'));
+  assert.equal(segmentOf(state, 'first', 'features').text, '病程虚构病程。');
+});

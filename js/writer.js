@@ -125,8 +125,9 @@
       renderAll();
       return;
     }
-    if (['side', 'diagnosis', 'treatmentName'].includes(target.name)) {
-      // 病种包段落里的侧别、诊断、术式随主体更新；仍是病种包生成的主要诊断和术式也随侧别更新。
+    if (['side', 'diagnosis', 'treatmentName', 'admitAt', 'plannedAt', 'surgeryStartAt', 'surgeryEndAt', 'dischargeAt'].includes(target.name)) {
+      // 病种包段落里的侧别、诊断、术式和时间随主体更新；仍是病种包生成的主要诊断和术式也随侧别更新。
+      renderDeadline();
       if (Packs) {
         Packs.refresh(state);
         const form = $('writerCase');
@@ -365,10 +366,17 @@
       } else {
         const blank = el('input', {className: 'writer-blank', value: part.value, placeholder: part.label, autocomplete: 'off',
           size: Math.max(4, part.label.length + 1), 'aria-label': label + ' ' + part.label});
+        let shared = false;
         blank.addEventListener('input', () => {
-          Packs.setPart(state, segment, index, blank.value);
+          shared = Packs.setPart(state, segment, index, blank.value).length > 1 || shared;
           slotView.update();
           renderTodo();
+        });
+        // 同名的空已同步到其他栏：离开输入框后刷新本份文书，显示同步后的内容。
+        blank.addEventListener('change', () => {
+          if (!shared) return;
+          shared = false;
+          renderDoc();
         });
         box.append(blank);
       }

@@ -23,6 +23,10 @@
 | `{side}` | 病例主体侧别：左 / 右 / 双 | `{side}膝` |
 | `{diagnosis}` | 病例主体主要诊断 | `初步诊断：{diagnosis}` |
 | `{treatment}` | 病例主体术式 | `拟行{treatment}` |
+| `{plannedDate}` `{surgeryDate}` `{admitDate}` `{dischargeDate}` | 病例主体里的拟手术日期、手术日期（取手术开始时间）、入院日期、出院日期，显示为「X月X日」 | `拟于{plannedDate}行{treatment}` |
+| `{surgeryStart}` `{surgeryEnd}` | 手术开始、结束时刻，显示为「HH:mm」 | `手术于{surgeryStart}开始` |
+
+**同名的空只填一次**：入院记录、首次病程、查房、术前小结、手术记录、术后首程、出院记录里标签相同的 `{{?标签}}` 共用一个值，在任何一处填写，其他各处同步。术后第 N 天病程里的空每天分开填。所以同一件事请用同一个标签（例如都写 `{{?出血量}}`），每天不同的事放在 `postday-N` 里。
 
 `diagnosis` 和 `treatment.name` 字段本身也可以用 `{side}`，生成时会填进病例主体；之后改侧别，仍是病种包生成的诊断和术式会跟着改。
 

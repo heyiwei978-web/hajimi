@@ -7,13 +7,17 @@
      {{?标签}}      必须按本例填写的空，未填时显示【待填写：标签】，不能核对和复制
      {side}         病例主体侧别（左 / 右 / 双）
      {diagnosis}    病例主体主要诊断
-     {treatment}    病例主体术式 */
+     {treatment}    病例主体术式
+     {plannedDate} {surgeryDate} {surgeryStart} {surgeryEnd} {admitDate} {dischargeDate}
+                    病例主体里的拟手术日期、手术日期、手术开始 / 结束时刻、入院日期、出院日期
+   同名的空在入院至出院的各份文书里只需填一次（术后第 N 天病程里的空各天分开填）。 */
 globalThis.HajimiWriterPacks = (() => {
   'use strict';
   const Core = globalThis.HajimiWriterCore;
-  const BUILTIN = Object.freeze({side: '侧别', diagnosis: '主要诊断', treatment: '术式'});
+  const BUILTIN = Object.freeze({side: '侧别', diagnosis: '主要诊断', treatment: '术式', plannedDate: '拟手术日期',
+    surgeryDate: '手术日期', surgeryStart: '手术开始时间', surgeryEnd: '手术结束时间', admitDate: '入院日期', dischargeDate: '出院日期'});
   const SIDE = Object.freeze({左侧: '左', 右侧: '右', 双侧: '双'});
-  const TOKEN = /\{\{([\s\S]*?)\}\}|\{(side|diagnosis|treatment)\}/g;
+  const TOKEN = new RegExp('\\{\\{([\\s\\S]*?)\\}\\}|\\{(' + Object.keys(BUILTIN).join('|') + ')\\}', 'g');
   const registry = [];
 
   // 把模板拆成文字、选项、空和主体信息四种片段。
@@ -33,10 +37,19 @@ globalThis.HajimiWriterPacks = (() => {
     if (last < String(template).length) parts.push({t: 'text', v: String(template).slice(last)});
     return parts;
   }
+  // 主体时间按北京时间显示：日期为「X月X日」，时刻为「HH:mm」。
+  function timeText(value, part) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(String(value || ''));
+    if (!match) return '';
+    return part === 'date' ? Number(match[2]) + '月' + Number(match[3]) + '日' : match[4] + ':' + match[5];
+  }
   function builtinValue(name, facts) {
     if (name === 'side') return SIDE[facts.side] || '';
     if (name === 'diagnosis') return String(facts.diagnosis || '').trim();
-    return String(facts.treatmentName || '').trim();
+    if (name === 'treatment') return String(facts.treatmentName || '').trim();
+    const [field, part] = {plannedDate: ['plannedAt', 'date'], surgeryDate: ['surgeryStartAt', 'date'], surgeryStart: ['surgeryStartAt', 'time'],
+      surgeryEnd: ['surgeryEndAt', 'time'], admitDate: ['admitAt', 'date'], dischargeDate: ['dischargeAt', 'date']}[name];
+    return timeText(facts[field], part);
   }
   // 由片段生成文字：空和缺少的主体信息变成【待填写：…】。
   function render(parts, facts) {
@@ -83,7 +96,7 @@ globalThis.HajimiWriterPacks = (() => {
     for (const template of templates) {
       const rest = String(template).replace(TOKEN, '');
       if (/\{\{|\}\}/.test(rest)) list.push(where + '有未配对的 {{ }}：' + String(template).slice(0, 30));
-      if (/\{[a-zA-Z]+\}/.test(rest)) list.push(where + '只能引用 {side}、{diagnosis}、{treatment}：' + String(template).slice(0, 30));
+      if (/\{[a-zA-Z]+\}/.test(rest)) list.push(where + '只能引用 ' + Object.keys(BUILTIN).map(name => '{' + name + '}').join('、') + '：' + String(template).slice(0, 30));
       for (const part of parse(template)) {
         if (part.t === 'blank' && !part.label) list.push(where + '{{?标签}} 缺少标签');
         if (part.t === 'choice' && part.options.filter(Boolean).length < 1) list.push(where + '选项不能全为空');
@@ -131,6 +144,8 @@ globalThis.HajimiWriterPacks = (() => {
         const slot = Core.slot(doc, slotId);
         if (slot.segments.some(segment => segment.text.trim())) { skipped += 1; continue; }
         const parts = parse(template);
+        // 同名的空沿用本例已经填过的值（术后第 N 天病程除外）。
+        if (!target.postDay) for (const part of parts) if (part.t === 'blank') part.value = sharedValue(state, part.label);
         slot.segments = [];
         Core.addSegment(state, doc, slotId, {module: 'pack:' + pack.id, parts, text: render(parts, facts)});
         filled += 1;
@@ -153,16 +168,42 @@ globalThis.HajimiWriterPacks = (() => {
       }
     }
   }
-  // 修改片段：选项被点过即视为已看过（不再标为默认）。
+  // 病种包段落所在的文书是否为「共享」范围：术后第 N 天病程里的空各天分开填，其余文书同名的空只填一次。
+  function sharedSegments(state) {
+    const list = [];
+    for (const doc of Object.values(state.docs)) {
+      if (doc.type === 'daily') continue;
+      for (const slot of Object.values(doc.slots)) for (const segment of slot.segments) if (segment.parts) list.push(segment);
+    }
+    return list;
+  }
+  function sharedValue(state, label) {
+    for (const segment of sharedSegments(state)) {
+      const part = segment.parts.find(item => item.t === 'blank' && item.label === label && item.value.trim());
+      if (part) return part.value;
+    }
+    return '';
+  }
+  // 修改片段：选项被点过即视为已看过（不再标为默认）；填空同步到其他文书里同名的空。返回受影响的段落。
   function setPart(state, segment, index, value) {
     const part = segment.parts?.[index];
-    if (!part || part.t === 'text' || part.t === 'builtin') return;
+    if (!part || part.t === 'text' || part.t === 'builtin') return [];
     if (part.t === 'choice') {
-      if (!part.options.includes(value)) return;
+      if (!part.options.includes(value)) return [];
       part.touched = true;
     }
     part.value = String(value);
     segment.text = render(segment.parts, state.facts);
+    const changed = [segment];
+    if (part.t === 'blank' && sharedSegments(state).includes(segment)) {
+      for (const other of sharedSegments(state)) {
+        if (other === segment) continue;
+        let hit = false;
+        for (const item of other.parts) if (item.t === 'blank' && item.label === part.label) { item.value = part.value; hit = true; }
+        if (hit) { other.text = render(other.parts, state.facts); changed.push(other); }
+      }
+    }
+    return changed;
   }
   // 改成自由编辑：保留当前文字，不再按片段生成。
   function detach(segment) {
