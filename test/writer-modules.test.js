@@ -36,19 +36,40 @@ test('每个配件文件都登记成功，格式无误', () => {
   for (const file of ['writer-modules.js', ...pageModules]) assert.match(html, new RegExp('src="/' + file.replace('.', '\\.') + '\\?'), file);
 });
 
-test('骨科查体框架：膝关节和通用查体可用，其余部位待 GPT 补写', () => {
+test('骨科查体配件：七个配件均已可用，新补五个部位已经负责人医学审核', () => {
   const exams = Modules.all().filter(module => module.id.startsWith('ortho-exam-'));
-  assert.deepEqual(exams.filter(module => module.ready).map(module => module.id), ['ortho-exam-knee', 'ortho-exam-limb']);
-  assert.deepEqual(exams.filter(module => !module.ready).map(module => module.title), ['肩关节查体', '肘关节查体', '腕关节与手查体', '髋关节查体', '踝关节与足查体']);
+  assert.ok(exams.every(module => module.ready));
+  const added = exams.filter(module => /#182/.test(module.source.author));
+  assert.deepEqual(added.map(module => module.title), ['肩关节查体', '肘关节查体', '腕关节与手查体', '髋关节查体', '踝关节与足查体']);
   for (const module of exams) {
     assert.equal(module.side, true);
     assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['admission.specialty', 'postop.watch', 'daily.exam', 'discharge.status']);
     // 只有项目与可选值，没有任何参数默认值。
     assert.ok(module.params.every(param => !('default' in param) && !('value' in param)), module.id);
   }
+  for (const module of added) {
+    assert.ok(module.params.some(param => param.id.startsWith('rom') && param.type === 'number' && param.unit === '°'), module.id);
+    const tests = module.params.filter(param => param.id.startsWith('test'));
+    assert.ok(tests.length > 0, module.id);
+    for (const param of tests) assert.deepEqual(param.choices, ['阳性', '阴性'], param.id);
+    assert.match(module.source.review, /负责人 2026-12-06 医学审核通过/, module.id);
+    assert.equal(Modules.render(module, {left: {}}, ['left']), '', module.id);
+  }
   const knee = Modules.byId('ortho-exam-knee');
   assert.deepEqual(knee.params.filter(param => /^(rom|test)/.test(param.id)).map(param => param.label),
     ['屈曲活动度', '伸直活动度', 'Lachman 试验', '前抽屉试验', '后抽屉试验', 'McMurray 试验']);
+});
+
+test('新增查体配件只输出已选侧别的实测项目，不自动填充未查试验', () => {
+  const ankle = Modules.byId('ortho-exam-ankle-foot');
+  const values = {left: {romDF: 0, testThompson: '阴性'}, right: {romPF: 25}};
+  assert.equal(Modules.render(ankle, values, ['left', 'right']),
+    '左踝部及足：踝背伸0°，Thompson 小腿挤压试验阴性。\n右踝部及足：踝跖屈25°。');
+  const state = caseWith({side: '左侧'});
+  const options = Modules.forSlot(state, 'admission', 'specialty');
+  const reviewed = options.filter(option => /医学审核通过/.test(option.module.source?.review || ''));
+  assert.equal(reviewed.length, 5);
+  for (const {module, reason} of reviewed) assert.equal(reason, '', module.id);
 });
 
 test('格式校验能指出常见错误', () => {
@@ -92,7 +113,9 @@ test('槽位旁只列出能装的配件，并说明不能装的原因', () => {
   const options = Modules.forSlot(state, 'admission', 'specialty');
   const reason = id => options.find(option => option.module.id === id)?.reason;
   assert.equal(reason('ortho-exam-knee'), '');
-  assert.equal(reason('ortho-exam-shoulder'), '内容待补，暂不可用');
+  assert.equal(reason('ortho-exam-shoulder'), '');
+  Modules.register([sample({id: 'sample-draft'})]);
+  assert.equal(Modules.forSlot(state, 'admission', 'specialty').find(option => option.module.id === 'sample-draft').reason, '内容待补，暂不可用');
   assert.equal(Modules.forSlot(state, 'admission', 'hpi').length, 0);
   state.facts.side = '';
   assert.equal(Modules.forSlot(state, 'admission', 'specialty').find(option => option.module.id === 'ortho-exam-knee').reason, '请先在病例主体里填写左侧、右侧或双侧');
