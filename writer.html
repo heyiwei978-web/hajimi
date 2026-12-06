@@ -58,6 +58,7 @@
         <legend>实际时间（北京时间）</legend>
         <label class="writer-field">入院<input type="datetime-local" name="admitAt"></label>
         <label class="writer-field" data-surgery>拟手术<input type="datetime-local" name="plannedAt"></label>
+        <label class="writer-field" data-surgery>手术开始（实际）<input type="datetime-local" name="surgeryStartAt"></label>
         <label class="writer-field" data-surgery>手术结束<input type="datetime-local" name="surgeryEndAt"></label>
         <label class="writer-field">出院<input type="datetime-local" name="dischargeAt"></label>
       </fieldset>
@@ -119,6 +120,7 @@
   <p id="writerStatus" class="writer-status" role="status" aria-live="polite"></p>
 </main>
 <script defer src="/writer-core.js?v=1"></script>
+<script defer src="/writer-values.js?v=1"></script>
 <script defer src="/writer.js?v=1"></script>
 <script defer src="/workspace.js?v=20261009-layout1"></script>
 </body>

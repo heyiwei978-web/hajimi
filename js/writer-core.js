@@ -158,8 +158,10 @@ globalThis.HajimiWriterCore = (() => {
 
   function createCase() {
     return {
-      facts: {label: '', scenario: 'surgery', side: '', severity: 'stable', diagnosis: '', admitAt: '', plannedAt: '', surgeryEndAt: '', dischargeAt: ''},
+      facts: {label: '', scenario: 'surgery', side: '', severity: 'stable', diagnosis: '', admitAt: '', plannedAt: '', surgeryStartAt: '', surgeryEndAt: '', dischargeAt: ''},
       docs: {},
+      values: [],
+      valueSeq: 0,
       seq: 0
     };
   }
@@ -209,12 +211,30 @@ globalThis.HajimiWriterCore = (() => {
   }
 
   function entry(doc, id) {
-    if (!doc.entries[id]) doc.entries[id] = {text: '', checkedSig: '', na: false};
+    if (!doc.entries[id]) doc.entries[id] = {text: '', checkedSig: '', na: false, refs: {}};
+    if (!doc.entries[id].refs) doc.entries[id].refs = {};
     return doc.entries[id];
   }
-  // 核对签名：正文、栏名以及影响该栏的共享信息。任一变化，已核对的栏回到待核对。
-  function signature(state, field, text) {
-    return JSON.stringify([field.label, text, field.side ? state.facts.side : '', field.source ? state.facts.diagnosis : '']);
+  // 本例数值的内容快照；数值改动或删除后，引用它的栏回到待核对（阶段二）。
+  function valueSnapshot(state, id) {
+    const record = (state.values || []).find(item => item.id === id);
+    return record ? JSON.stringify([record.item, record.value, record.unit, record.at, record.source, record.flag, record.period]) : 'deleted';
+  }
+  function refsKey(state, item) {
+    return Object.keys(item?.refs || {}).sort().map(id => id + '=' + valueSnapshot(state, id)).join('|');
+  }
+  // 核对签名：正文、栏名、影响该栏的共享信息以及引用的数值。任一变化，已核对的栏回到待核对。
+  function signature(state, field, text, item) {
+    return JSON.stringify([field.label, text, field.side ? state.facts.side : '', field.source ? state.facts.diagnosis : '', refsKey(state, item)]);
+  }
+  // 插入数值：记下引用的数值及其当时的内容，供之后判断是否已修改。
+  function addRefs(state, doc, id, ids) {
+    const item = entry(doc, id);
+    for (const ref of ids) item.refs[ref] = valueSnapshot(state, ref);
+  }
+  function staleRefs(state, doc, id) {
+    const refs = doc.entries[id]?.refs || {};
+    return Object.keys(refs).filter(ref => refs[ref] !== valueSnapshot(state, ref));
   }
   function fieldStatus(state, doc, field) {
     const item = doc.entries[field.id] || {text: '', checkedSig: '', na: false};
@@ -224,16 +244,27 @@ globalThis.HajimiWriterCore = (() => {
       if (field.kind === 'ref') return 'ref';
       return 'missing';
     }
-    return item.checkedSig && item.checkedSig === signature(state, field, item.text) ? 'checked' : 'pending';
+    return item.checkedSig && item.checkedSig === signature(state, field, item.text, item) ? 'checked' : 'pending';
   }
   function setText(doc, id, text) {
     const item = entry(doc, id);
     item.text = String(text);
     if (item.text.trim()) item.na = false;
+    else item.refs = {};
   }
   function setChecked(state, doc, field, checked) {
     const item = entry(doc, field.id);
-    item.checkedSig = checked && item.text.trim() ? signature(state, field, item.text) : '';
+    if (!checked) {
+      item.checkedSig = '';
+      return;
+    }
+    if (!item.text.trim()) return;
+    // 重新核对即确认已按当前数值修改：以当前数值为准，不再提示「已修改」。
+    for (const ref of Object.keys(item.refs)) {
+      if (valueSnapshot(state, ref) === 'deleted') delete item.refs[ref];
+      else item.refs[ref] = valueSnapshot(state, ref);
+    }
+    item.checkedSig = signature(state, field, item.text, item);
   }
   function setNotApplicable(doc, field, na) {
     if (field.required && na) return false;
@@ -289,7 +320,7 @@ globalThis.HajimiWriterCore = (() => {
     admission: {base: 'admitAt', hours: 24, rule: '入院后 24 小时内', need: '入院时间'},
     first: {base: 'admitAt', hours: 8, rule: '入院后 8 小时内', need: '入院时间'},
     attending: {base: 'admitAt', hours: 48, rule: '入院后 48 小时内', need: '入院时间'},
-    preop: {base: 'plannedAt', hours: 0, rule: '手术前完成', need: '拟手术时间'},
+    preop: {base: 'surgeryStartAt', fallback: 'plannedAt', hours: 0, rule: '手术前完成', need: '手术开始或拟手术时间'},
     operation: {base: 'surgeryEndAt', hours: 24, rule: '术后 24 小时内', need: '手术结束时间'},
     postop: {base: 'surgeryEndAt', hours: 0, rule: '术后即时完成', need: '手术结束时间'},
     discharge: {base: 'dischargeAt', hours: 24, rule: '出院后 24 小时内', need: '出院时间'}
@@ -314,7 +345,7 @@ globalThis.HajimiWriterCore = (() => {
       return {level: doc.done ? 'done' : 'none', label: doc.recordAt ? '记录于 ' + formatTime(parseTime(doc.recordAt)) : '待补记录时间'};
     }
     const rule = RULES[type];
-    const base = parseTime(state.facts[rule.base]);
+    const base = parseTime(state.facts[rule.base]) ?? (rule.fallback ? parseTime(state.facts[rule.fallback]) : null);
     if (base === null) return {level: doc.done ? 'done' : 'awaiting', label: '待补' + rule.need};
     const due = base + rule.hours * HOUR;
     return {level: level(due, now, doc.done), due, label: rule.rule + '（' + formatTime(due) + (rule.hours ? ' 前）' : '）')};
@@ -335,6 +366,7 @@ globalThis.HajimiWriterCore = (() => {
     DOCS, docDef, copyable, normalizeLayout, layoutFields, parseTime, formatTime,
     createCase, ensureDoc, addDaily, addPostopDays, removeDaily, dailyKeys, docList,
     fieldStatus, setText, setChecked, setNotApplicable, fillFromCase, progress,
-    fieldText, documentText, checkAll, deadline, nextDaily, SEVERITY
+    fieldText, documentText, checkAll, deadline, nextDaily, SEVERITY,
+    addRefs, staleRefs, endOfDay, DAY, HOUR
   });
 })();
