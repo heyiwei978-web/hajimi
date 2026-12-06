@@ -3661,7 +3661,7 @@ test('writer installs an orthopaedic exam module into a slot and keeps it tied t
     await page.locator('dialog').getByRole('button',{name:'关闭'}).click();
     await page.locator('#writerCase [name=side]').selectOption('左侧');
     await specialty.getByRole('button',{name:'专科情况 装配件'}).click();
-    assert.equal(await page.locator('dialog .writer-module-pick',{hasText:'肩关节查体'}).isDisabled(), true, '内容待补的配件不能装');
+    assert.equal(await page.locator('dialog .writer-module-pick',{hasText:'肩关节查体'}).isDisabled(), false, '审核通过的部位可以装');
     await page.locator('dialog .writer-module-pick',{hasText:'膝关节查体'}).click();
     const dialog = page.locator('dialog');
     assert.equal(await dialog.getByRole('button',{name:'装上'}).isDisabled(), true);

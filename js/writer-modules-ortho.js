@@ -46,7 +46,7 @@
   }
 
   const claude = {author: 'Claude（框架）', review: '待负责人审核'};
-  const draftSource = references => ({author: 'GPT，按专科查体情境清单（#182）整理；' + references, review: '待负责人医学审核'});
+  const reviewedSource = references => ({author: 'GPT，按专科查体情境清单（#182）整理；' + references, review: '负责人 2026-12-06 医学审核通过'});
   const errors = Modules.register([
     // 已有内容：沿用站内骨科查体书写器（#177）膝关节模板的活动度和特殊试验。
     limbExam({id: 'ortho-exam-knee', title: '膝关节查体', region: '膝关节',
@@ -56,38 +56,38 @@
       ready: true, source: {author: 'Claude，按站内骨科查体书写器（#177）膝关节模板整理', review: '待负责人审核'}}),
     // 不分部位的四肢创伤查体：只有共用项目，可直接使用。
     limbExam({id: 'ortho-exam-limb', title: '四肢创伤通用查体', region: '患肢', ready: true, source: claude}),
-    // 按部位选录既有查体情境中的项目，不带入范例结果；医学审核后再启用。
+    // 按部位选录既有查体情境中的项目，不带入范例结果；负责人 2026-12-06 医学审核通过后启用。
     limbExam({id: 'ortho-exam-shoulder', title: '肩关节查体', region: '肩关节',
       motions: [{id: 'Flex', name: '前屈'}, {id: 'Abd', name: '外展'},
         {id: 'ER', name: '外旋'}, {id: 'IR', name: '内旋'}],
       tests: [{id: 'Neer', name: 'Neer 试验'}, {id: 'Hawkins', name: 'Hawkins–Kennedy 试验'},
         {id: 'DropArm', name: '落臂试验'}, {id: 'BellyPress', name: '压腹试验'}],
-      source: draftSource('Berg 第10章；Kendall 第6章')}),
+      ready: true, source: reviewedSource('Berg 第10章；Kendall 第6章')}),
     limbExam({id: 'ortho-exam-elbow', title: '肘关节查体', region: '肘关节',
       motions: [{id: 'Flex', name: '屈曲'}, {id: 'Ext', name: '伸直'},
         {id: 'Pron', name: '前臂旋前'}, {id: 'Sup', name: '前臂旋后'}],
       tests: [{id: 'ResistedWristExt', name: '抗阻伸腕诱发痛'}, {id: 'CubitalTinel', name: '肘管 Tinel 征'},
         {id: 'ElbowFlexion', name: '屈肘诱发试验'}, {id: 'BicepsHook', name: '肱二头肌腱 Hook 试验'}],
-      source: draftSource('Berg 第9章；Kendall 第6章；AAOS OrthoInfo')}),
+      ready: true, source: reviewedSource('Berg 第9章；Kendall 第6章；AAOS OrthoInfo')}),
     limbExam({id: 'ortho-exam-wrist-hand', title: '腕关节与手查体', region: '腕部及手',
       motions: [{id: 'Flex', name: '腕掌屈'}, {id: 'Ext', name: '腕背伸'},
         {id: 'RadialDev', name: '腕桡偏'}, {id: 'UlnarDev', name: '腕尺偏'}],
       tests: [{id: 'Phalen', name: 'Phalen 试验'}, {id: 'CarpalTinel', name: '腕管 Tinel 征'},
         {id: 'Finkelstein', name: 'Finkelstein 试验'}, {id: 'ThumbGrind', name: '拇指腕掌关节研磨试验'}],
-      source: draftSource('Berg 第8章；Kendall 第6章')}),
+      ready: true, source: reviewedSource('Berg 第8章；Kendall 第6章')}),
     limbExam({id: 'ortho-exam-hip', title: '髋关节查体', region: '髋关节',
       motions: [{id: 'Flex', name: '屈曲'}, {id: 'Ext', name: '伸展'},
         {id: 'Abd', name: '外展'}, {id: 'Add', name: '内收'},
         {id: 'IR', name: '内旋'}, {id: 'ER', name: '外旋'}],
       tests: [{id: 'FABER', name: 'FABER（4 字）试验'}, {id: 'FADIR', name: 'FADIR 试验'},
         {id: 'Trendelenburg', name: 'Trendelenburg 征'}],
-      source: draftSource('Berg 第11章；Kendall 第7章')}),
+      ready: true, source: reviewedSource('Berg 第11章；Kendall 第7章')}),
     limbExam({id: 'ortho-exam-ankle-foot', title: '踝关节与足查体', region: '踝部及足',
       motions: [{id: 'DF', name: '踝背伸'}, {id: 'PF', name: '踝跖屈'},
         {id: 'Inv', name: '后足内翻'}, {id: 'Ev', name: '后足外翻'}],
       tests: [{id: 'AnteriorDrawer', name: '踝前抽屉试验'}, {id: 'TalarTilt', name: '距骨倾斜试验'},
         {id: 'Thompson', name: 'Thompson 小腿挤压试验'}, {id: 'TarsalTinel', name: '跗管 Tinel 征'}],
-      source: draftSource('Berg 第13章；Kendall 第7章')})
+      ready: true, source: reviewedSource('Berg 第13章；Kendall 第7章')})
   ]);
   if (errors.length) console.error('骨科查体配件格式有误：', errors);
 })();
