@@ -3650,3 +3650,45 @@ test('writer adds and removes documents and segments around the case core', asyn
     assert.deepEqual(errors, []);
   } finally {await context.close();}
 });
+
+test('writer installs an orthopaedic exam module into a slot and keeps it tied to the case side', async()=>{
+  const {page, context, errors} = await writerPage(390);
+  try {
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科情况$/})});
+    await specialty.getByRole('button',{name:'专科情况 装配件'}).click();
+    // 未填侧别时分侧配件不能装。
+    assert.equal(await page.locator('dialog .writer-module-pick',{hasText:'膝关节查体'}).isDisabled(), true);
+    await page.locator('dialog').getByRole('button',{name:'关闭'}).click();
+    await page.locator('#writerCase [name=side]').selectOption('左侧');
+    await specialty.getByRole('button',{name:'专科情况 装配件'}).click();
+    assert.equal(await page.locator('dialog .writer-module-pick',{hasText:'肩关节查体'}).isDisabled(), true, '内容待补的配件不能装');
+    await page.locator('dialog .writer-module-pick',{hasText:'膝关节查体'}).click();
+    const dialog = page.locator('dialog');
+    assert.equal(await dialog.getByRole('button',{name:'装上'}).isDisabled(), true);
+    await dialog.getByLabel('肿胀').check();
+    await dialog.getByLabel('左侧 屈曲活动度').fill('90');
+    await dialog.getByLabel('左侧 Lachman 试验').selectOption('阴性');
+    assert.equal(await dialog.getByLabel('生成的文字').inputValue(), '左膝关节：视诊：肿胀，屈曲90°，Lachman 试验阴性。');
+    await dialog.getByRole('button',{name:'装上'}).click();
+    const segment = specialty.locator('.writer-segment');
+    assert.equal(await segment.count(), 1, '替换原来的空白段落');
+    assert.match(await segment.innerText(), /配件 · 膝关节查体/);
+    assert.equal(await segment.locator('.writer-input').inputValue(), '左膝关节：视诊：肿胀，屈曲90°，Lachman 试验阴性。');
+    await segment.getByRole('button',{name:/^标为已核对/}).click();
+    assert.equal(await specialty.getAttribute('data-status'), 'checked');
+    // 主体侧别改变后，配件段落回到待核对并提示改参数。
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    assert.equal(await specialty.getAttribute('data-status'), 'pending');
+    assert.match(await segment.locator('.writer-module-note').innerText(), /侧别与主体不一致/);
+    await segment.getByRole('button',{name:'修改膝关节查体的参数'}).click();
+    assert.equal(await dialog.getByLabel('右侧 屈曲活动度').inputValue(), '');
+    await dialog.getByLabel('右侧 屈曲活动度').fill('100');
+    await dialog.getByRole('button',{name:'更新这段'}).click();
+    assert.equal(await segment.locator('.writer-input').inputValue(), '右膝关节：屈曲100°。');
+    assert.equal(await segment.locator('.writer-module-note').innerText(), '');
+    await segment.locator('.writer-input').fill('右膝关节：屈曲100°，手改。');
+    assert.match(await segment.locator('.writer-module-note').innerText(), /已手改/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});

@@ -234,6 +234,8 @@ globalThis.HajimiWriterCore = (() => {
   function addSegment(state, doc, slotId, fields = {}) {
     state.segSeq += 1;
     const segment = {id: 's' + state.segSeq, module: fields.module || 'free', text: String(fields.text || ''), checkedSig: ''};
+    // 配件生成的段落记下参数和生成时的文字，用来判断是否已手改、重新生成。
+    if (segment.module !== 'free') Object.assign(segment, {params: fields.params || {}, generated: segment.text, sideDependent: Boolean(fields.sideDependent)});
     const target = slot(doc, slotId);
     target.segments.push(segment);
     if (segment.text.trim()) target.na = false;
@@ -263,17 +265,19 @@ globalThis.HajimiWriterCore = (() => {
     if (segment.text.trim()) slot(doc, slotId).na = false;
   }
   // 核对签名：段落正文、栏名以及影响该栏的主体信息。任一变化，已核对的段落回到待核对。
-  function signature(state, field, text) {
-    return JSON.stringify([field.label, text, field.side ? state.facts.side : '', field.source ? state.facts.diagnosis : '']);
+  function signature(state, field, text, segment) {
+    return JSON.stringify([field.label, text, field.side || segment?.sideDependent ? state.facts.side : '', field.source ? state.facts.diagnosis : '']);
   }
+  // 段落里还有【待填写…】占位时视为待补，不能核对和复制。
+  const PLACEHOLDER = /【待填写[^】]*】/;
   function segmentStatus(state, field, segment) {
-    if (!segment.text.trim()) return 'missing';
-    return segment.checkedSig && segment.checkedSig === signature(state, field, segment.text) ? 'checked' : 'pending';
+    if (!segment.text.trim() || PLACEHOLDER.test(segment.text)) return 'missing';
+    return segment.checkedSig && segment.checkedSig === signature(state, field, segment.text, segment) ? 'checked' : 'pending';
   }
   function setSegmentChecked(state, doc, field, segmentId, checked) {
     const segment = segmentOf(doc, field.id, segmentId);
     if (!segment) return;
-    segment.checkedSig = checked && segment.text.trim() ? signature(state, field, segment.text) : '';
+    segment.checkedSig = checked && segment.text.trim() && !PLACEHOLDER.test(segment.text) ? signature(state, field, segment.text, segment) : '';
   }
   const filledSegments = (doc, id) => (doc.slots[id]?.segments || []).filter(segment => segment.text.trim());
   // 槽的状态由其中有内容的段落汇总：全部已核对才算已核对。
@@ -284,7 +288,9 @@ globalThis.HajimiWriterCore = (() => {
       if (target?.na) return 'na';
       return field.kind === 'ref' ? 'ref' : 'missing';
     }
-    return filled.every(segment => segmentStatus(state, field, segment) === 'checked') ? 'checked' : 'pending';
+    const statuses = filled.map(segment => segmentStatus(state, field, segment));
+    if (statuses.includes('missing')) return 'missing';
+    return statuses.every(status => status === 'checked') ? 'checked' : 'pending';
   }
   function setChecked(state, doc, field, checked) {
     for (const segment of filledSegments(doc, field.id)) setSegmentChecked(state, doc, field, segment.id, checked);
