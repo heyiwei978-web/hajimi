@@ -4,6 +4,7 @@
 (() => {
   'use strict';
   const Core = globalThis.HajimiWriterCore;
+  const Modules = globalThis.HajimiWriterModules;
   const LAYOUT_KEY = 'hajimi-writer-layout-v1';
   const $ = id => document.getElementById(id);
   const STATUS_TEXT = {missing: '待补', pending: '待核对', checked: '已核对', na: '不适用', ref: '院内引用 · 可不填'};
@@ -228,6 +229,7 @@
           Core.addSegment(state, doc, field.id);
           drawSegments(true);
         }, {'aria-label': field.label + ' 加一段'}),
+        moduleButton(doc, field, () => drawSegments()),
         field.required ? null : naButton,
         field.source ? small('带入主要诊断', () => {
           if (Core.fillFromCase(state, doc, field)) {
@@ -273,7 +275,13 @@
       : el('textarea', {id, className: 'writer-input', rows: field.kind === 'ref' ? 2 : 4, value: segment.text, 'aria-label': label});
     if (field.hint && index === 0) input.placeholder = field.hint;
     const checkButton = el('button', {type: 'button', className: 'writer-small'});
+    const module = segment.module !== 'free' ? Modules?.byId(segment.module) : null;
+    const moduleNote = el('span', {className: 'writer-module-note'});
     const row = el('div', {className: 'writer-segment'},
+      module ? el('div', {className: 'writer-module-tag'},
+        el('span', {className: 'writer-kind', text: '配件 · ' + module.title}),
+        moduleNote,
+        small('改参数', () => openModule(doc, field, module, segment, slotView.drawSegments), {'aria-label': '修改' + module.title + '的参数'})) : null,
       input,
       el('div', {className: 'writer-segment-actions'},
         checkButton,
@@ -286,6 +294,13 @@
         }, {'aria-label': '移除' + label}) : null));
     function refresh() {
       const status = Core.segmentStatus(state, field, segment);
+      if (module) {
+        const notes = [];
+        if (segment.text !== segment.generated) notes.push('已手改');
+        if (module.side && segment.params.sides?.join() !== Modules.sidesOf(state).join()) notes.push('侧别与主体不一致，请改参数');
+        if (Modules.hasPlaceholder(segment.text)) notes.push('有【待填写】未补');
+        moduleNote.textContent = notes.join(' · ');
+      }
       row.dataset.status = status;
       const action = status === 'checked' ? '取消核对' : '标为已核对';
       checkButton.textContent = action;
@@ -306,6 +321,123 @@
     });
     return row;
   }
+  /* ---------- 配件 ---------- */
+  // 槽位旁的「＋配件」：列出能装进这个槽的配件，不兼容的灰显并写明原因。
+  function moduleButton(doc, field, redraw) {
+    if (!Modules) return null;
+    const options = Modules.forSlot(state, doc.type, field.id);
+    if (!options.length) return null;
+    return small('＋配件', () => pickModule(doc, field, redraw), {'aria-label': field.label + ' 装配件'});
+  }
+  function dialogShell(title) {
+    const dialog = el('dialog', {className: 'writer-dialog', 'aria-label': title});
+    const close = small('关闭', () => dialog.close());
+    dialog.append(el('header', {className: 'writer-dialog-head'}, el('h2', {text: title}), close));
+    dialog.addEventListener('close', () => dialog.remove(), {once: true});
+    document.body.append(dialog);
+    return dialog;
+  }
+  function pickModule(doc, field, redraw) {
+    const dialog = dialogShell(field.label + ' · 配件');
+    const groups = new Map();
+    for (const option of Modules.forSlot(state, doc.type, field.id)) {
+      const name = Modules.CATEGORIES[option.module.category];
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(option);
+    }
+    for (const [name, options] of groups) {
+      dialog.append(el('h3', {className: 'writer-dialog-group', text: name}),
+        el('ul', {className: 'writer-module-list'}, ...options.map(option => el('li', {},
+          el('button', {type: 'button', className: 'writer-module-pick', disabled: !option.usable, onclick: () => {
+            dialog.close();
+            openModule(doc, field, option.module, null, redraw);
+          }}, el('strong', {text: option.module.title}), option.reason ? el('span', {text: option.reason}) : null)))));
+    }
+    dialog.showModal();
+  }
+  // 配件参数表：分侧配件按主体侧别分别填写；下方即时显示生成的文字。
+  function openModule(doc, field, module, segment, redraw) {
+    const sides = module.side ? Modules.sidesOf(state) : [];
+    if (module.side && !sides.length) { notify('请先在病例主体里填写左侧、右侧或双侧。'); return; }
+    const saved = segment?.params?.values || {};
+    const dialog = dialogShell(module.title);
+    const form = el('form', {className: 'writer-module-form', novalidate: true});
+    const controls = [];
+    const groups = module.side ? sides.map(side => ({side, title: {left: '左侧', right: '右侧'}[side], values: saved[side] || {}})) : [{side: '', title: '', values: saved}];
+    for (const group of groups) {
+      const box = group.title ? el('fieldset', {className: 'writer-module-side'}, el('legend', {text: group.title})) : el('div');
+      for (const param of module.params) box.append(paramControl(param, group, controls));
+      form.append(box);
+    }
+    const preview = el('textarea', {className: 'writer-input', rows: 4, readOnly: true, 'aria-label': '生成的文字'});
+    const hint = el('p', {className: 'writer-tip', role: 'status'});
+    const insert = el('button', {type: 'button', className: 'writer-button', text: segment ? '更新这段' : '装上'});
+    function collect() {
+      const values = module.side ? Object.fromEntries(sides.map(side => [side, {}])) : {};
+      for (const control of controls) {
+        const target = module.side ? values[control.side] : values;
+        if (control.type === 'multi') {
+          target[control.id] = target[control.id] || [];
+          if (control.node.checked) target[control.id].push(control.node.value);
+        } else target[control.id] = control.node.value;
+      }
+      return values;
+    }
+    function update() {
+      const values = collect();
+      const text = Modules.render(module, values, sides, state.facts);
+      preview.value = text;
+      const empty = module.side ? sides.filter(side => !Modules.render(module, values, [side], state.facts)) : [];
+      insert.disabled = !text || empty.length > 0;
+      hint.textContent = !text ? '至少填写一项。' : empty.length ? '双侧须左右分别填写。' : Modules.hasPlaceholder(text) ? '有【待填写】项，装上后补完才能核对和复制。' : '';
+    }
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', event => event.preventDefault());
+    insert.addEventListener('click', () => {
+      const values = collect();
+      const text = Modules.render(module, values, sides, state.facts);
+      if (segment) {
+        if (segment.text !== segment.generated && !confirm('这段文字已手改，按新参数重新生成会覆盖手改内容。继续？')) return;
+        Core.setSegmentText(doc, field.id, segment.id, text);
+        Object.assign(segment, {params: {values, sides}, generated: text, checkedSig: ''});
+      } else {
+        const slot = Core.slot(doc, field.id);
+        // 槽里只有一段空白自由段落时，用配件替换它。
+        if (slot.segments.length === 1 && slot.segments[0].module === 'free' && !slot.segments[0].text.trim()) slot.segments = [];
+        Core.addSegment(state, doc, field.id, {module: module.id, params: {values, sides}, text, sideDependent: Boolean(module.side)});
+      }
+      dialog.close();
+      redraw();
+      notify((segment ? '已更新' : '已装上') + '「' + module.title + '」，核对后再标为已核对。');
+    });
+    dialog.append(form, el('label', {className: 'writer-field'}, '生成的文字', preview), hint,
+      el('div', {className: 'writer-doc-actions'}, insert));
+    update();
+    dialog.showModal();
+    form.querySelector('input,select')?.focus();
+  }
+  function paramControl(param, group, controls) {
+    const prefix = group.title ? group.title + ' ' : '';
+    const value = group.values[param.id];
+    if (param.type === 'multi') {
+      const box = el('fieldset', {className: 'writer-module-multi'}, el('legend', {text: param.label}));
+      for (const choice of param.choices) {
+        const node = el('input', {type: 'checkbox', value: choice, checked: Array.isArray(value) && value.includes(choice)});
+        controls.push({id: param.id, side: group.side, type: 'multi', node});
+        box.append(el('label', {className: 'writer-check'}, node, choice));
+      }
+      return box;
+    }
+    const node = param.type === 'choice'
+      ? el('select', {}, el('option', {value: '', text: '未记录'}), ...param.choices.map(choice => el('option', {value: choice, text: choice})))
+      : el('input', {autocomplete: 'off', inputMode: param.type === 'number' ? 'decimal' : null, maxLength: 200});
+    node.value = value || '';
+    node.setAttribute('aria-label', prefix + param.label);
+    controls.push({id: param.id, side: group.side, type: param.type, node});
+    return el('label', {className: 'writer-field'}, param.label + (param.unit ? '（' + param.unit + '）' : ''), node);
+  }
+
   function refreshStatuses() {
     for (const card of $('writerFields').children) card.refresh?.();
   }
