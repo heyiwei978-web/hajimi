@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f8f8">
+<title>病历书写台 · 哈基米工作站</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2311697a%22%2F%3E%3Cg%20transform%3D%22translate(4%204)%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206c-2.5-1.7-6-2.2-9-1v13c3-1.2%206.5-1%209%201%202.5-2%206-2.2%209-1V5c-3-1.2-6.5-.7-9%201v13M15%2011h3m-1.5-1.5v3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="/styles.css?v=20261118-merge1">
+<link rel="stylesheet" href="/theme.css?v=20261118-merge1">
+<link rel="stylesheet" href="/writer.css?v=1">
+</head>
+<body class="writer-page">
+<a class="skip-link" href="#writerMain">跳到主要内容</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/"><span class="site-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2.5-1.7-6-2.2-9-1v13c3-1.2 6.5-1 9 1 2.5-2 6-2.2 9-1V5c-3-1.2-6.5-.7-9 1v13M15 11h3m-1.5-1.5v3"/></svg></span><span class="site-brand-text"><strong>哈基米工作站</strong><small>个人医学工作台</small></span></a>
+    <nav class="site-nav" aria-label="主导航"><a href="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1 -1v-7M9 20v-6h6v6"/></svg><span>工作台</span></a><a class="active" href="/clinical" aria-current="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h-2v5a5 5 0 0 0 10 0V4h-2m-3 10v3a4 4 0 0 0 8 0v-2"/><circle cx="17" cy="12" r="3"/></svg><span>临床</span></a><a href="/materials"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14m-9 -3c3.3 -1.5 6.3 -1.5 9 0c2.7 -1.5 5.7 -1.5 9 0V5c-3.3 -1.5 -6.3 -1.5 -9 0c-2.7 -1.5 -5.7 -1.5 -9 0z"/></svg><span>资料</span></a><a href="/study"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -5l-10 5l10 5l10 -5v6M6 11v6a6 3 0 0 0 12 0v-6"/></svg><span>学习</span></a><a href="/personal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg><span>我的</span></a></nav>
+  </div>
+</header>
+<main id="writerMain" class="writer-main">
+  <section class="writer-hero">
+    <h1>病历书写台</h1>
+    <p>按院内栏目逐栏填写、核对，再分栏或整份复制到医院系统。</p>
+  </section>
+
+  <section class="writer-privacy" aria-label="隐私说明">
+    <strong>本例内容只在当前标签页内存中，刷新、关闭或清空即移除</strong>
+    <span>不保存、不上传。患者身份由医院系统带入，这里不需要也请勿填写姓名、住院号；用病例标签区分病例。浏览器只记住院内栏名、顺序和附加栏。</span>
+  </section>
+
+  <p id="writerLogin" class="writer-login" hidden>需要先<a href="/admin">登录管理入口</a>才能使用书写台。</p>
+
+  <div id="writerApp" class="writer-app">
+    <form id="writerCase" class="writer-card writer-case" novalidate>
+      <div class="writer-case-head">
+        <h2>本例</h2>
+        <button type="button" id="writerClear" class="writer-button writer-secondary">清空本例</button>
+      </div>
+      <div class="writer-grid">
+        <label class="writer-field">病例标签
+          <input name="label" maxlength="30" autocomplete="off" placeholder="例如：3 床 TKA">
+        </label>
+        <label class="writer-field">场景
+          <select name="scenario"><option value="surgery">手术住院</option><option value="medical">非手术住院</option></select>
+        </label>
+        <label class="writer-field">适用侧别
+          <select name="side"><option value="">未填</option><option>左侧</option><option>右侧</option><option>双侧</option><option>不适用</option></select>
+        </label>
+        <label class="writer-field">病情等级
+          <select name="severity"><option value="stable">病情稳定</option><option value="serious">病重</option><option value="critical">病危</option></select>
+        </label>
+      </div>
+      <label class="writer-field">入院初步诊断（已确认）
+        <textarea name="diagnosis" rows="2" maxlength="400" placeholder="供各文书的初步诊断、术前诊断、入院诊断栏带入"></textarea>
+      </label>
+      <fieldset class="writer-times">
+        <legend>实际时间（北京时间）</legend>
+        <label class="writer-field">入院<input type="datetime-local" name="admitAt"></label>
+        <label class="writer-field" data-surgery>拟手术<input type="datetime-local" name="plannedAt"></label>
+        <label class="writer-field" data-surgery>手术结束<input type="datetime-local" name="surgeryEndAt"></label>
+        <label class="writer-field">出院<input type="datetime-local" name="dischargeAt"></label>
+      </fieldset>
+    </form>
+
+    <div class="writer-columns">
+      <nav class="writer-card writer-todo" aria-labelledby="writerTodoTitle">
+        <h2 id="writerTodoTitle">本例待写</h2>
+        <ol id="writerTodo" class="writer-todo-list"></ol>
+        <p id="writerNextDaily" class="writer-next"></p>
+        <div class="writer-todo-actions">
+          <button type="button" id="writerAddDaily" class="writer-button writer-secondary">新增日常病程</button>
+          <button type="button" id="writerAddPostop" class="writer-button writer-secondary" data-surgery>添加术后第 1–3 天病程</button>
+        </div>
+      </nav>
+
+      <section id="writerDoc" class="writer-card writer-doc" aria-labelledby="writerDocTitle">
+        <div class="writer-doc-head">
+          <div>
+            <h2 id="writerDocTitle" tabindex="-1"></h2>
+            <p id="writerDeadline" class="writer-deadline"></p>
+          </div>
+          <label class="writer-done"><input type="checkbox" id="writerDone"> 已在医院系统完成</label>
+        </div>
+        <label id="writerRecordAtField" class="writer-field writer-record-at" hidden>本份记录时间
+          <input type="datetime-local" id="writerRecordAt">
+        </label>
+        <details class="writer-locked">
+          <summary>院内系统带入，无需填写（<span id="writerLockedCount">0</span> 栏）</summary>
+          <ul id="writerLocked"></ul>
+        </details>
+        <div id="writerFields" class="writer-fields"></div>
+        <div class="writer-doc-actions">
+          <button type="button" id="writerCheckCopy" class="writer-button">一次核对并复制整份</button>
+          <button type="button" id="writerCopyDoc" class="writer-button writer-secondary">复制已核对的整份</button>
+          <button type="button" id="writerRemoveDaily" class="writer-button writer-danger" hidden>删除这份病程</button>
+        </div>
+        <details class="writer-layout" id="writerLayout">
+          <summary>调整栏目以对齐医院输入框</summary>
+          <p class="writer-tip">栏名、顺序和附加栏保存在本浏览器，供以后每个病例使用，不含病例内容。改栏名会让该栏回到待核对。</p>
+          <ol id="writerLayoutList" class="writer-layout-list"></ol>
+          <div class="writer-layout-add">
+            <label class="writer-field">附加栏名<input id="writerExtraName" maxlength="40" autocomplete="off"></label>
+            <label class="writer-check"><input type="checkbox" id="writerExtraSingle"> 单行</label>
+            <button type="button" id="writerExtraAdd" class="writer-button writer-secondary">添加附加栏</button>
+            <button type="button" id="writerLayoutReset" class="writer-button writer-secondary">恢复本类文书默认栏目</button>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div id="writerManual" class="writer-card writer-manual" hidden>
+      <h2>手动复制</h2>
+      <p class="writer-tip">浏览器不允许自动复制，已选中下方文字，请长按或按 Ctrl+C 复制。</p>
+      <textarea id="writerManualText" rows="8" readonly aria-label="待复制的文字"></textarea>
+      <button type="button" id="writerManualClose" class="writer-button writer-secondary">关闭</button>
+    </div>
+  </div>
+  <p id="writerStatus" class="writer-status" role="status" aria-live="polite"></p>
+</main>
+<script defer src="/writer-core.js?v=1"></script>
+<script defer src="/writer.js?v=1"></script>
+<script defer src="/workspace.js?v=20261009-layout1"></script>
+</body>
+</html>
