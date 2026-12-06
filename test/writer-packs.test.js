@@ -216,7 +216,7 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
 });
 
 test('关节置换与创伤病种包：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
-  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal'];
+  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm'];
   for (const id of ids) {
     const pack = Packs.byId(id);
     assert.ok(pack?.ready, id);
@@ -284,5 +284,37 @@ test('病种包生成的文字没有「术术后」等重复字', () => {
     Packs.apply(state, pack);
     const all = Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
     assert.doesNotMatch(all, /术术后|平台平台|，，|。。|；；|、、/, pack.id);
+  }
+});
+
+test('股骨颈骨折全髋与人工股骨头置换、粗隆间骨折、胫腓骨螺旋形骨折伴后踝骨折：各自独立，差异内容只在对应病种包里', () => {
+  const textOf = state => Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
+  const make = (id, side = '左侧') => { const state = freshCase(side); Packs.apply(state, Packs.byId(id)); return state; };
+  const tha = make('pack-guke-fnf-tha');
+  const hemi = make('pack-guke-fnf-hemi');
+  assert.equal(Packs.byId('pack-guke-fnf-hemi').extends, 'pack-guke-fnf-tha');
+  assert.deepEqual(Packs.relatedOf(Packs.byId('pack-guke-fnf-tha')).map(pack => pack.id), ['pack-guke-fnf-hemi']);
+  assert.equal(tha.facts.diagnosis, '左股骨颈骨折');
+  assert.equal(hemi.facts.diagnosis, '左股骨颈骨折');
+  assert.equal(tha.facts.treatmentName, '左全髋关节置换术');
+  assert.equal(hemi.facts.treatmentName, '左人工股骨头置换术');
+  assert.match(textOf(tha), /髋臼杯/);
+  assert.doesNotMatch(textOf(hemi), /髋臼杯|磨锉/, '半髋不处理髋臼');
+  assert.match(textOf(hemi), /双极人工股骨头/);
+  for (const state of [tha, hemi]) assert.match(textOf(state), /骨水泥植入综合征[\s\S]*抗骨质疏松/);
+  const it = make('pack-guke-intertrochanteric', '右侧');
+  assert.equal(it.facts.diagnosis, '右股骨粗隆间骨折');
+  assert.match(textOf(it), /31A2型[\s\S]*尖顶距/);
+  const tib = make('pack-guke-tibial-spiral');
+  const pm = make('pack-guke-tibial-spiral-pm');
+  assert.deepEqual(Packs.relatedOf(Packs.byId('pack-guke-tibial-spiral-pm')).map(pack => pack.id), ['pack-guke-tibial-spiral']);
+  assert.equal(pm.facts.diagnosis, '左胫腓骨骨折（胫骨下段螺旋形骨折、腓骨上段骨折）伴左后踝骨折');
+  assert.equal(tib.facts.treatmentName, pm.facts.treatmentName);
+  assert.match(segmentOf(tib, 'admission', 'aux').text, /后踝及内外踝未见骨折/);
+  assert.doesNotMatch(textOf(tib), /拉力螺钉|后踝骨折内固定/, '基础包不含后踝固定');
+  assert.match(segmentOf(pm, 'operation', 'process').text, /^[\s\S]*先处理后踝骨折[\s\S]*插入胫骨髓内钉/);
+  for (const state of [tib, pm]) {
+    assert.match(textOf(state), /下胫腓联合/);
+    for (const key of Core.dailyKeys(state)) assert.match(segmentOf(state, key, 'exam').text, /骨筋膜室|小腿软/);
   }
 });
