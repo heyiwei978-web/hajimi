@@ -3,6 +3,7 @@ import {blob as blobClient} from './_blob-auth.js';
 import {guardRequest} from './_security.js';
 import {isAdmin} from './_auth.js';
 import {contentStore} from './_content-store.js';
+import {RECORD_TEMPLATES_ENABLED} from '../config/record-templates.mjs';
 
 const PATH_PATTERN = /^cases\/[A-Za-z0-9_/-]+\.(?:jpe?g|png|webp)$/;
 const PUBLIC_INDEX_TTL_MS = 60 * 1000;
@@ -11,7 +12,7 @@ const discard = stream => { try { stream?.cancel?.()?.catch?.(() => {}); } catch
 
 // Case images are clinical material: anonymous viewers may only load images that a
 // published case references. Drafts, deleted cases and orphaned uploads stay admin-only.
-export function createImageHandler({store = contentStore, blob = blobClient, now = () => Date.now()} = {}) {
+export function createImageHandler({store = contentStore, blob = blobClient, now = () => Date.now(), recordsEnabled = true} = {}) {
   let cached = null;
 
   async function publishedImages() {
@@ -32,7 +33,7 @@ export function createImageHandler({store = contentStore, blob = blobClient, now
     if (typeof pathname !== 'string' || !PATH_PATTERN.test(pathname) || pathname.includes('..')) return res.status(400).end();
     const admin = isAdmin(req);
     try {
-      if (!admin && !(await publishedImages()).has(pathname)) return res.status(404).end();
+      if (!admin && (!recordsEnabled || !(await publishedImages()).has(pathname))) return res.status(404).end();
       const result = await blob.get(pathname, {access: 'private', useCache: true});
       if (!result || result.statusCode !== 200) return res.status(404).end();
       const contentType = result.blob.contentType;
@@ -55,4 +56,4 @@ export function createImageHandler({store = contentStore, blob = blobClient, now
   };
 }
 
-export default withMonitoring('image', createImageHandler());
+export default withMonitoring('image', createImageHandler({recordsEnabled:RECORD_TEMPLATES_ENABLED}));

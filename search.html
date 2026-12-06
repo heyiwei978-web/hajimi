@@ -20,7 +20,7 @@
 </header>
 <main id="searchMain" class="site-search-main">
   <h1>全站搜索</h1>
-  <p class="site-search-lead">一次查找病历模板、疾病分型、心电图、检验解读、临床路径和临床工具。</p>
+  <p class="site-search-lead">一次查找<!-- records-only -->病历模板、<!-- /records-only -->疾病分型、心电图、检验解读、临床路径和临床工具。</p>
   <form id="siteSearchForm" class="site-search-form" action="/search" method="get" role="search">
     <label for="siteSearchInput">搜索全站资料</label>
     <div class="site-search-field">
@@ -43,7 +43,7 @@
       <li><a href="/search?q=TKA">TKA</a></li>
       <li><a href="/search?q=Wells">Wells</a></li>
     </ul>
-    <p class="site-search-scope">搜索范围是各栏目的标题、缩写和别名，不包含病历正文；查找某一份文书请到<a href="/bl">病历模板库</a>搜索。</p>
+    <p class="site-search-scope">搜索范围是各栏目的标题、缩写和别名<!-- records-only -->，不包含病历正文；查找某一份文书请到<a href="/bl">病历模板库</a>搜索<!-- /records-only -->。</p>
   </section>
   <noscript><p class="site-search-status">搜索需要启用 JavaScript；也可以从上方导航进入各栏目。</p></noscript>
   <p class="site-disclaimer" role="note">本站为教学示例与临床参考资料，仅供参考，不替代医生的临床判断。</p>
