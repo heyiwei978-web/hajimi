@@ -791,3 +791,27 @@ main:focus{outline:none}
 }
 .ortho-exam-dialog footer button:last-child { background:var(--ds-blue-50); }
 .ortho-exam-dialog button:disabled { opacity:.55; cursor:default; }
+.ortho-exam-reference {
+  margin:12px 0;
+  padding:8px 12px;
+  border:1px solid var(--ds-line);
+  border-radius:10px;
+}
+.ortho-exam-reference summary { min-height:32px; cursor:pointer; font-weight:650; }
+.ortho-exam-reference ul { margin:0; padding-inline-start:20px; font-size:.875rem; }
+.ortho-exam-reference li { margin:6px 0; overflow-wrap:anywhere; }
+.ortho-exam-item {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));
+  align-items:start;
+  gap:0 12px;
+  padding-block:4px;
+  border-top:1px solid var(--ds-line);
+}
+.ortho-exam-item small {
+  grid-column:1 / -1;
+  margin-bottom:6px;
+  color:var(--ds-muted);
+  overflow-wrap:anywhere;
+  font-size:.875rem;
+}
