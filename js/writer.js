@@ -1,5 +1,5 @@
-/* 病历书写台（/writer）页面。病例内容只在本页内存中；
-   localStorage 只保存院内栏名、顺序和附加栏（不含病例内容）。
+/* 病历书写台（/writer）页面：病例主体＋可加减的文书与段落（改版 M1）。
+   病例内容只在本页内存中；localStorage 只保存院内栏名、顺序和附加栏（不含病例内容）。
    不把栏目内容写进报错信息或控制台（见 docs/record-writer-plan-20261206.md）。 */
 (() => {
   'use strict';
@@ -9,11 +9,16 @@
   const STATUS_TEXT = {missing: '待补', pending: '待核对', checked: '已核对', na: '不适用', ref: '院内引用 · 可不填'};
   const LEVEL_TEXT = {overdue: '已超时', soon: '即将到时', ok: '', done: '已完成', awaiting: '', none: ''};
 
-  let state = Core.createCase();
+  let state = newCase();
   let layout = loadLayout();
   let current = 'admission';
-  let fieldSeq = 0;
+  let inputSeq = 0;
 
+  function newCase() {
+    const fresh = Core.createCase();
+    Core.defaultLoadout(fresh);
+    return fresh;
+  }
   function loadLayout() {
     try {
       return Core.normalizeLayout(JSON.parse(localStorage.getItem(LAYOUT_KEY) || 'null'));
@@ -24,10 +29,8 @@
   function saveLayout() {
     try {
       localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout));
-      return true;
     } catch {
       notify('浏览器不允许保存栏目设置，本次调整仅在本页有效。');
-      return false;
     }
   }
 
@@ -53,22 +56,24 @@
     requestAnimationFrame(() => { status.textContent = message; });
     notifyTimer = setTimeout(() => { status.textContent = ''; }, 8000);
   }
+  const small = (text, onclick, extra = {}) => el('button', {type: 'button', className: 'writer-small writer-ghost', text, onclick, ...extra});
 
-  const docState = key => state.docs[key] || (Core.docDef(key) && !Core.docDef(key).repeat ? Core.ensureDoc(state, key) : null);
-  const typeOf = key => (state.docs[key] || {type: key}).type;
+  const docOf = key => state.docs[key];
+  const typeOf = key => docOf(key).type;
   const fieldsOf = key => Core.layoutFields(layout, typeOf(key));
   function titleOf(key) {
-    const doc = state.docs[key];
-    if (doc?.type !== 'daily') return Core.docDef(key).title;
+    const doc = docOf(key);
+    if (doc.type !== 'daily') return Core.docDef(doc.type).title;
     if (doc.postDay) return '术后第 ' + doc.postDay + ' 天病程';
-    const plain = Core.dailyKeys(state).filter(item => !state.docs[item].postDay);
+    const plain = Core.dailyKeys(state).filter(item => !docOf(item).postDay);
     return '日常病程 ' + (plain.indexOf(key) + 1);
   }
-  const hasText = doc => Object.values(doc.entries).some(item => item.text.trim());
-  const caseHasContent = () => Object.values(state.facts).some(value => typeof value === 'string' && value.trim() && !['surgery', 'stable'].includes(value))
-    || Object.values(state.docs).some(hasText);
+  const docSegments = doc => Object.values(doc.slots).flatMap(slot => slot.segments);
+  const segments = () => Object.values(state.docs).flatMap(docSegments);
+  const caseHasContent = () => Object.entries(state.facts).some(([key, value]) => value.trim() && !['treatmentKind', 'severity'].includes(key))
+    || Object.values(state.docs).some(Core.hasContent);
   // 有改动但还没复制过（单栏或整份）的内容，离开页面前提醒。
-  const uncopied = () => Object.values(state.docs).some(doc => Object.values(doc.entries).some(item => item.text.trim() && item.copied !== item.text));
+  const uncopied = list => list.some(segment => segment.text.trim() && segment.copied !== segment.text);
 
   async function copyText(text) {
     try {
@@ -85,34 +90,37 @@
     }
   }
 
-  /* ---------- 本例 ---------- */
-  function applyScenario() {
-    const surgery = state.facts.scenario === 'surgery';
+  /* ---------- 病例主体 ---------- */
+  function applyTreatment() {
+    const surgery = Core.isSurgery(state);
     for (const node of document.querySelectorAll('[data-surgery]')) node.hidden = !surgery;
-    if (!Core.docList(state).includes(current)) current = 'admission';
+    const list = Core.docList(state);
+    if (!list.includes(current)) current = list[0] || '';
   }
   function fillCaseForm() {
     const form = $('writerCase');
     for (const [key, value] of Object.entries(state.facts)) if (form.elements[key]) form.elements[key].value = value;
-    applyScenario();
+    applyTreatment();
   }
   function onCaseInput(event) {
     const target = event.target;
     if (!target.name || !(target.name in state.facts)) return;
+    if (state.facts[target.name] === target.value) return;
     state.facts[target.name] = target.value;
-    if (target.name === 'scenario') {
-      applyScenario();
-      renderDoc();
-    } else if (['side', 'diagnosis'].includes(target.name)) {
-      refreshStatuses();
-    } else {
-      renderDeadline();
+    if (target.name === 'treatmentKind') {
+      // 改为手术时补上缺少的手术文书；改为非手术时收起手术文书，草稿保留。
+      if (Core.isSurgery(state)) for (const type of ['preop', 'operation', 'postop']) Core.addDoc(state, type);
+      applyTreatment();
+      renderAll();
+      return;
     }
+    if (['side', 'diagnosis'].includes(target.name)) refreshStatuses();
+    else renderDeadline();
     renderTodo();
   }
   function clearCase() {
-    if (caseHasContent() && !confirm('清空本例的全部信息和草稿？清空后无法恢复。')) return;
-    state = Core.createCase();
+    if (caseHasContent() && !confirm('清空本例的主体信息和全部草稿？清空后无法恢复。')) return;
+    state = newCase();
     current = 'admission';
     $('writerManual').hidden = true;
     fillCaseForm();
@@ -120,15 +128,14 @@
     notify('已清空本例。');
   }
 
-  /* ---------- 待写清单 ---------- */
+  /* ---------- 文书清单 ---------- */
   function renderTodo() {
     const now = Date.now();
     const items = Core.docList(state).map(key => {
-      const doc = docState(key);
-      const fields = fieldsOf(key);
-      const progress = Core.progress(state, doc, fields);
+      const doc = docOf(key);
+      const progress = Core.progress(state, doc, fieldsOf(key));
       const due = Core.deadline(state, key, now);
-      const copied = hasText(doc) && !uncopiedIn(doc);
+      const copied = Core.hasContent(doc) && !uncopied(docSegments(doc));
       return el('li', {},
         el('button', {type: 'button', className: 'writer-todo-item', 'aria-current': key === current ? 'true' : null,
           onclick: () => select(key)},
@@ -137,11 +144,15 @@
         el('span', {className: 'writer-due writer-due-' + due.level, text: [LEVEL_TEXT[due.level], due.label].filter(Boolean).join(' · ')})));
     });
     $('writerTodo').replaceChildren(...items);
+    const hidden = Core.hiddenDocs(state);
+    $('writerHidden').hidden = !hidden.length;
+    $('writerHidden').textContent = hidden.length ? '已收起 ' + hidden.length + ' 份手术文书，诊疗方式改回手术后恢复，草稿仍在。' : '';
     const next = Core.nextDaily(state, now);
     $('writerNextDaily').textContent = '下一份日常病程：' + [LEVEL_TEXT[next.level], next.label].filter(Boolean).join(' · ');
     $('writerNextDaily').className = 'writer-next writer-due-' + next.level;
+    $('writerAddDocType').replaceChildren(...Core.addableTypes(state).map(type => el('option', {value: type,
+      text: type === 'daily' ? '日常病程（再加一份）' : Core.docDef(type).title})));
   }
-  const uncopiedIn = doc => Object.values(doc.entries).some(item => item.text.trim() && item.copied !== item.text);
   function select(key) {
     current = key;
     $('writerManual').hidden = true;
@@ -149,16 +160,36 @@
     renderDoc();
     $('writerDocTitle').focus();
   }
+  function addDocument() {
+    const type = $('writerAddDocType').value;
+    if (!type) return;
+    const key = Core.addDoc(state, type);
+    select(key);
+    notify('已添加' + titleOf(key) + (type === 'daily' ? '，请填写本份记录时间。' : '。'));
+  }
+  function removeDocument() {
+    if (!current) return;
+    const title = titleOf(current);
+    const message = Core.hasContent(docOf(current)) ? '移除「' + title + '」及其草稿？移除后无法恢复。' : '移除「' + title + '」？之后可以再添加。';
+    if (!confirm(message)) return;
+    Core.removeDoc(state, current);
+    current = Core.docList(state)[0] || '';
+    renderAll();
+    notify('已移除' + title + '。');
+  }
 
   /* ---------- 当前文书 ---------- */
   function renderDeadline() {
+    if (!current) return;
     const due = Core.deadline(state, current, Date.now());
     const node = $('writerDeadline');
     node.textContent = [LEVEL_TEXT[due.level], due.label].filter(Boolean).join(' · ');
     node.className = 'writer-deadline writer-due-' + due.level;
   }
   function renderDoc() {
-    const doc = docState(current);
+    $('writerDoc').hidden = !current;
+    if (!current) return;
+    const doc = docOf(current);
     const def = Core.docDef(doc.type);
     $('writerDocTitle').textContent = titleOf(current);
     renderDeadline();
@@ -166,92 +197,128 @@
     const daily = doc.type === 'daily';
     $('writerRecordAtField').hidden = !daily;
     $('writerRecordAt').value = daily ? doc.recordAt : '';
-    $('writerRemoveDaily').hidden = !daily;
     const locked = def.fields.filter(field => field.kind === 'lock');
     const selects = def.fields.filter(field => field.input === 'select');
     $('writerLockedCount').textContent = String(locked.length + selects.length);
     $('writerLocked').replaceChildren(
       ...locked.map(field => el('li', {text: field.name})),
       ...selects.map(field => el('li', {text: field.name + '（院内下拉选择）'})));
-    $('writerFields').replaceChildren(...fieldsOf(current).map(field => fieldCard(doc, field)));
+    $('writerFields').replaceChildren(...fieldsOf(current).map(field => slotCard(doc, field)));
     renderLayout();
   }
-  function fieldCard(doc, field) {
-    const id = 'writerInput' + (++fieldSeq);
-    const item = doc.entries[field.id] || {text: ''};
-    const input = field.input === 'single'
-      ? el('input', {id, className: 'writer-input', autocomplete: 'off', value: item.text})
-      : el('textarea', {id, className: 'writer-input', rows: field.kind === 'ref' ? 2 : 4, value: item.text});
-    if (field.hint) input.placeholder = field.hint;
+
+  // 一个槽：栏名、汇总状态、其中的各段落，以及加段落、不适用、带入、复制。
+  function slotCard(doc, field) {
     const badge = el('span', {className: 'writer-badge'});
-    const checkButton = el('button', {type: 'button', className: 'writer-small'});
-    const naButton = el('button', {type: 'button', className: 'writer-small writer-ghost'});
-    const card = el('div', {className: 'writer-field-card'},
-      el('div', {className: 'writer-field-top'},
-        el('label', {for: id, text: field.label}),
-        field.side ? el('span', {className: 'writer-kind', text: '侧别相关'}) : null,
-        field.custom ? el('span', {className: 'writer-kind', text: '附加栏'}) : null,
-        badge),
-      input,
-      el('div', {className: 'writer-field-actions'},
-        checkButton,
-        field.required ? null : naButton,
-        field.source ? el('button', {type: 'button', className: 'writer-small writer-ghost', text: '带入入院初步诊断', onclick: () => {
-          if (Core.fillFromCase(state, doc, field)) {
-            input.value = doc.entries[field.id].text;
-            update();
-            notify('已带入，核对后再标为已核对。');
-          } else notify('本例还没有填写入院初步诊断。');
-        }}) : null,
-        el('button', {type: 'button', className: 'writer-small writer-ghost', text: '复制本栏', onclick: async () => {
-          const text = (doc.entries[field.id]?.text || '').trim();
-          if (!text) { notify(field.label + '为空，没有可复制的内容。'); return; }
-          const done = await copyText(Core.fieldText(field, doc.entries[field.id].text));
-          doc.entries[field.id].copied = doc.entries[field.id].text;
-          renderTodo();
-          notify(done ? '已复制「' + field.label + '」。' : '请手动复制「' + field.label + '」。');
-        }})));
-    function update() {
-      const status = Core.fieldStatus(state, doc, field);
-      card.dataset.status = status;
-      badge.textContent = STATUS_TEXT[status];
-      checkButton.textContent = status === 'checked' ? '取消核对' : '标为已核对';
-      checkButton.setAttribute('aria-pressed', String(status === 'checked'));
-      checkButton.disabled = !['pending', 'checked'].includes(status);
-      naButton.textContent = status === 'na' ? '取消不适用' : '不适用';
-      naButton.disabled = !['missing', 'na', 'ref'].includes(status);
-    }
-    card.refresh = update;
-    input.addEventListener('input', () => {
-      Core.setText(doc, field.id, input.value);
-      update();
-      renderTodo();
-    });
-    checkButton.addEventListener('click', () => {
-      Core.setChecked(state, doc, field, Core.fieldStatus(state, doc, field) !== 'checked');
-      update();
-      renderTodo();
-    });
-    naButton.addEventListener('click', () => {
+    const list = el('div', {className: 'writer-segments'});
+    const naButton = small('不适用', () => {
       Core.setNotApplicable(doc, field, Core.fieldStatus(state, doc, field) !== 'na');
       update();
       renderTodo();
     });
-    update();
+    const card = el('section', {className: 'writer-field-card', 'aria-label': field.label},
+      el('div', {className: 'writer-field-top'},
+        el('h3', {className: 'writer-slot-title', text: field.label}),
+        field.side ? el('span', {className: 'writer-kind', text: '侧别相关'}) : null,
+        field.custom ? el('span', {className: 'writer-kind', text: '附加栏'}) : null,
+        badge),
+      list,
+      el('div', {className: 'writer-field-actions'},
+        small('＋段落', () => {
+          Core.addSegment(state, doc, field.id);
+          drawSegments(true);
+        }, {'aria-label': field.label + ' 加一段'}),
+        field.required ? null : naButton,
+        field.source ? small('带入主要诊断', () => {
+          if (Core.fillFromCase(state, doc, field)) {
+            drawSegments();
+            notify('已带入，核对后再标为已核对。');
+          } else notify('病例主体还没有填写主要诊断。');
+        }) : null,
+        small('复制本栏', async () => {
+          const text = Core.slotText(doc, field);
+          if (!text) { notify(field.label + '为空，没有可复制的内容。'); return; }
+          const done = await copyText(text);
+          for (const segment of Core.slot(doc, field.id).segments) segment.copied = segment.text;
+          renderTodo();
+          notify(done ? '已复制「' + field.label + '」。' : '请手动复制「' + field.label + '」。');
+        })));
+    function update() {
+      const status = Core.fieldStatus(state, doc, field);
+      card.dataset.status = status;
+      badge.textContent = STATUS_TEXT[status];
+      naButton.textContent = status === 'na' ? '取消不适用' : '不适用';
+      naButton.disabled = !['missing', 'na', 'ref'].includes(status);
+      for (const row of list.children) row.refresh?.();
+    }
+    function drawSegments(focusLast = false) {
+      const slot = Core.slot(doc, field.id);
+      if (!slot.segments.length) Core.addSegment(state, doc, field.id);
+      const many = slot.segments.length > 1;
+      list.replaceChildren(...slot.segments.map((segment, index) => segmentRow(doc, field, segment, index, many, {update, drawSegments})));
+      update();
+      renderTodo();
+      if (focusLast) list.lastElementChild?.querySelector('.writer-input')?.focus();
+    }
+    card.refresh = update;
+    drawSegments();
     return card;
+  }
+  function segmentRow(doc, field, segment, index, many, slotView) {
+    const id = 'writerInput' + (++inputSeq);
+    const count = Core.slot(doc, field.id).segments.length;
+    const label = many ? field.label + ' 第 ' + (index + 1) + ' 段' : field.label;
+    const input = field.input === 'single'
+      ? el('input', {id, className: 'writer-input', autocomplete: 'off', value: segment.text, 'aria-label': label})
+      : el('textarea', {id, className: 'writer-input', rows: field.kind === 'ref' ? 2 : 4, value: segment.text, 'aria-label': label});
+    if (field.hint && index === 0) input.placeholder = field.hint;
+    const checkButton = el('button', {type: 'button', className: 'writer-small'});
+    const row = el('div', {className: 'writer-segment'},
+      input,
+      el('div', {className: 'writer-segment-actions'},
+        checkButton,
+        many ? small('上移', () => { Core.moveSegment(doc, field.id, segment.id, -1); slotView.drawSegments(); }, {disabled: index === 0, 'aria-label': '上移' + label}) : null,
+        many ? small('下移', () => { Core.moveSegment(doc, field.id, segment.id, 1); slotView.drawSegments(); }, {disabled: index === count - 1, 'aria-label': '下移' + label}) : null,
+        many ? small('移除', () => {
+          if (segment.text.trim() && !confirm('移除这一段？')) return;
+          Core.removeSegment(doc, field.id, segment.id);
+          slotView.drawSegments();
+        }, {'aria-label': '移除' + label}) : null));
+    function refresh() {
+      const status = Core.segmentStatus(state, field, segment);
+      row.dataset.status = status;
+      const action = status === 'checked' ? '取消核对' : '标为已核对';
+      checkButton.textContent = action;
+      checkButton.setAttribute('aria-label', action + ' ' + label);
+      checkButton.setAttribute('aria-pressed', String(status === 'checked'));
+      checkButton.disabled = status === 'missing';
+    }
+    row.refresh = refresh;
+    input.addEventListener('input', () => {
+      Core.setSegmentText(doc, field.id, segment.id, input.value);
+      slotView.update();
+      renderTodo();
+    });
+    checkButton.addEventListener('click', () => {
+      Core.setSegmentChecked(state, doc, field, segment.id, Core.segmentStatus(state, field, segment) !== 'checked');
+      slotView.update();
+      renderTodo();
+    });
+    return row;
   }
   function refreshStatuses() {
     for (const card of $('writerFields').children) card.refresh?.();
   }
   async function copyDocument(checkFirst) {
-    const doc = docState(current);
+    if (!current) return;
+    const doc = docOf(current);
     const fields = fieldsOf(current);
     if (checkFirst) {
       const missing = Core.checkAll(state, doc, fields);
       refreshStatuses();
+      renderTodo();
       if (missing.length) {
         notify('还有待补的栏：' + missing.map(item => item.label).join('、') + '。可选栏留空时请标为不适用。');
-        renderTodo();
         return;
       }
     }
@@ -262,12 +329,12 @@
     }
     if (!result.text) { notify('这份文书还没有可复制的内容。'); return; }
     const done = await copyText(result.text);
-    for (const item of Object.values(doc.entries)) if (item.text.trim()) item.copied = item.text;
+    for (const segment of docSegments(doc)) if (segment.text.trim()) segment.copied = segment.text;
     renderTodo();
     notify(done ? '已复制整份' + titleOf(current) + '。粘贴到医院系统后请再核对一遍。' : '请手动复制整份' + titleOf(current) + '。');
   }
 
-  /* ---------- 栏目设置 ---------- */
+  /* ---------- 栏目设置（院内栏名、顺序、附加栏） ---------- */
   function renderLayout() {
     const type = typeOf(current);
     const fields = Core.layoutFields(layout, type);
@@ -285,12 +352,9 @@
       });
       return el('li', {className: 'writer-layout-row'},
         nameInput,
-        el('button', {type: 'button', className: 'writer-small writer-ghost', text: '上移', disabled: index === 0, 'aria-label': '上移 ' + field.label,
-          onclick: () => move(type, index, -1)}),
-        el('button', {type: 'button', className: 'writer-small writer-ghost', text: '下移', disabled: index === fields.length - 1, 'aria-label': '下移 ' + field.label,
-          onclick: () => move(type, index, 1)}),
-        field.custom ? el('button', {type: 'button', className: 'writer-small writer-ghost', text: '删除', 'aria-label': '删除附加栏 ' + field.label,
-          onclick: () => removeExtra(type, field)}) : null);
+        small('上移', () => move(type, index, -1), {disabled: index === 0, 'aria-label': '上移 ' + field.label}),
+        small('下移', () => move(type, index, 1), {disabled: index === fields.length - 1, 'aria-label': '下移 ' + field.label}),
+        field.custom ? small('删除', () => removeExtra(type, field), {'aria-label': '删除附加栏 ' + field.label}) : null);
     }));
   }
   function commitLayout(message) {
@@ -309,11 +373,11 @@
     commitLayout('已调整顺序，核对状态保留。');
   }
   // 同类文书里还有内容的附加栏，删除前确认，不静默丢弃。
-  const extraInUse = (type, id) => Object.values(state.docs).some(doc => doc.type === type && doc.entries[id]?.text.trim());
+  const extraInUse = (type, id) => Object.values(state.docs).some(doc => doc.type === type && doc.slots[id]?.segments.some(segment => segment.text.trim()));
   function removeExtra(type, field) {
     if (extraInUse(type, field.id) && !confirm('「' + field.label + '」里还有本例内容，删除这个附加栏会一并移除这些内容。继续？')) return;
     layout[type].extras = layout[type].extras.filter(item => item.id !== field.id);
-    for (const doc of Object.values(state.docs)) if (doc.type === type) delete doc.entries[field.id];
+    for (const doc of Object.values(state.docs)) if (doc.type === type) delete doc.slots[field.id];
     commitLayout('已删除附加栏。');
   }
   function addExtra() {
@@ -332,7 +396,7 @@
     if (layout[type].extras.some(item => extraInUse(type, item.id))
       && !confirm('附加栏里还有本例内容，恢复默认会一并移除这些内容。继续？')) return;
     if (!confirm('把「' + Core.docDef(type).title + '」恢复为默认栏名和顺序？')) return;
-    for (const doc of Object.values(state.docs)) if (doc.type === type) for (const item of layout[type].extras) delete doc.entries[item.id];
+    for (const doc of Object.values(state.docs)) if (doc.type === type) for (const item of layout[type].extras) delete doc.slots[item.id];
     layout[type] = {order: [], names: {}, extras: []};
     commitLayout('已恢复默认栏目。');
   }
@@ -347,32 +411,21 @@
     $('writerCase').addEventListener('change', onCaseInput);
     $('writerCase').addEventListener('submit', event => event.preventDefault());
     $('writerClear').addEventListener('click', clearCase);
-    $('writerAddDaily').addEventListener('click', () => {
-      const key = Core.addDaily(state);
-      select(key);
-      notify('已新增一份日常病程，请填写本份记录时间。');
-    });
+    $('writerAddDoc').addEventListener('click', addDocument);
     $('writerAddPostop').addEventListener('click', () => {
       const result = Core.addPostopDays(state);
       if (!result.added.length) { notify('术后第 1–3 天病程已经在清单里。'); return; }
       select(result.added[0]);
       notify('已添加 ' + result.added.length + ' 份术后病程。' + (result.needsTime ? '补填手术结束时间后显示截止时间。' : ''));
     });
-    $('writerRemoveDaily').addEventListener('click', () => {
-      const doc = state.docs[current];
-      if (hasText(doc) && !confirm('删除「' + titleOf(current) + '」及其草稿？')) return;
-      Core.removeDaily(state, current);
-      current = 'admission';
-      renderAll();
-      notify('已删除这份病程。');
-    });
+    $('writerRemoveDoc').addEventListener('click', removeDocument);
     $('writerRecordAt').addEventListener('change', event => {
-      state.docs[current].recordAt = event.target.value;
+      docOf(current).recordAt = event.target.value;
       renderDeadline();
       renderTodo();
     });
     $('writerDone').addEventListener('change', event => {
-      docState(current).done = event.target.checked;
+      docOf(current).done = event.target.checked;
       renderDeadline();
       renderTodo();
     });
@@ -382,7 +435,7 @@
     $('writerLayoutReset').addEventListener('click', resetLayout);
     $('writerManualClose').addEventListener('click', () => { $('writerManual').hidden = true; });
     window.addEventListener('beforeunload', event => {
-      if (!uncopied()) return;
+      if (!uncopied(segments())) return;
       event.preventDefault();
       event.returnValue = '';
     });

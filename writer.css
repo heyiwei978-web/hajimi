@@ -1,4 +1,5 @@
 /* 病历书写台（/writer）。只管屏幕显示。 */
+.writer-page{--writer-pending:#d39b18}
 .writer-main{max-width:1180px;width:calc(100% - 32px);margin:0 auto;padding:28px 0 calc(56px + env(safe-area-inset-bottom))}
 .writer-hero h1{margin:0;font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.2;color:var(--ds-ink)}
 .writer-hero p{margin:10px 0 18px;font-size:1rem;line-height:1.8;color:var(--ds-muted)}
@@ -16,10 +17,14 @@
 .writer-times legend{margin-bottom:6px;padding:0;font-size:.9375rem;font-weight:650;color:var(--ds-text)}
 .writer-field{display:block;margin:0 0 12px;font-size:.9375rem;font-weight:650;color:var(--ds-text)}
 .writer-field[hidden]{display:none}
+.writer-field em{margin-left:4px;font-style:normal;font-size:.75rem;font-weight:600;color:var(--ds-blue-strong)}
 .writer-field input,.writer-field select,.writer-field textarea,.writer-input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;min-height:46px;border:1px solid var(--ds-line-strong);border-radius:10px;background:var(--ds-surface);font:inherit;font-weight:400;font-size:1rem;line-height:1.6;color:var(--ds-ink)}
 .writer-field textarea,textarea.writer-input{resize:vertical}
 .writer-field input:focus,.writer-field select:focus,.writer-field textarea:focus,.writer-input:focus{border-color:var(--ds-blue);box-shadow:0 0 0 3px var(--ds-ring);outline:none}
 .writer-tip{margin:0 0 12px;font-size:.875rem;line-height:1.6;color:var(--ds-muted)}
+.writer-tip[hidden]{display:none}
+.writer-span{grid-column:1/-1}
+.writer-add-doc{margin:0}
 
 .writer-button{min-height:44px;padding:8px 14px;border:1px solid transparent;border-radius:10px;background:var(--ds-blue);color:#fff;font:inherit;font-size:.9375rem;font-weight:650;cursor:pointer;transition:background-color .15s ease}
 .writer-button:hover{background:var(--ds-blue-strong)}
@@ -55,16 +60,22 @@
 .writer-fields{display:grid;gap:12px}
 .writer-field-card{padding:12px;border:1px solid var(--ds-line);border-left:4px solid var(--ds-line-strong);border-radius:12px;background:var(--ds-surface)}
 .writer-field-card[data-status="missing"]{border-left-color:#d6453d}
-.writer-field-card[data-status="pending"]{border-left-color:#d39b18}
+.writer-field-card[data-status="pending"]{border-left-color:var(--writer-pending)}
 .writer-field-card[data-status="checked"]{border-left-color:var(--ds-blue)}
 .writer-field-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.writer-field-top label{margin-right:auto;font-size:1rem;font-weight:700;color:var(--ds-ink)}
+.writer-slot-title{margin:0 auto 0 0;font-size:1rem;font-weight:700;color:var(--ds-ink)}
 .writer-kind{padding:1px 8px;border-radius:999px;background:var(--ds-bg);font-size:.75rem;color:var(--ds-muted)}
 .writer-badge{padding:2px 10px;border-radius:999px;background:var(--ds-bg);font-size:.8125rem;font-weight:650;color:var(--ds-muted)}
 [data-status="missing"] .writer-badge{background:#fdecec;color:#b42318}
 [data-status="pending"] .writer-badge{background:#fff4d6;color:#8a5a00}
 [data-status="checked"] .writer-badge{background:var(--ds-blue-100);color:var(--ds-blue-strong)}
 .writer-field-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.writer-segments{display:grid;gap:10px;margin-top:8px}
+.writer-segment{padding-left:10px;border-left:3px solid var(--ds-line)}
+.writer-segment[data-status="pending"]{border-left-color:var(--writer-pending)}
+.writer-segment[data-status="checked"]{border-left-color:var(--ds-blue)}
+.writer-segment .writer-input{margin-top:0}
+.writer-segment-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .writer-doc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 
 .writer-layout{margin-top:16px;padding-top:12px;border-top:1px solid var(--ds-line)}

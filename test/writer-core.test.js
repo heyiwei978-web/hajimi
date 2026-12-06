@@ -14,10 +14,13 @@ const at = value => Core.parseTime(value);
 function filled(type) {
   const state = Core.createCase();
   const lay = layout();
-  const doc = Core.ensureDoc(state, type);
+  const doc = state.docs[Core.addDoc(state, type)];
   const fields = fieldsOf(lay, type);
   return {state, lay, doc, fields};
 }
+// 写入某栏第一段（没有时新建）。
+const put = (state, doc, id, text) => Core.setSegmentText(doc, id, Core.firstSegment(state, doc, id).id, text);
+const textOf = (doc, id) => doc.slots[id].segments.map(segment => segment.text);
 
 test('八类文书与模拟院内空白文书的栏目分类一致', () => {
   assert.deepEqual(Core.DOCS.map(doc => doc.title),
@@ -52,19 +55,19 @@ test('栏目状态：待补、待核对、已核对、不适用、院内引用',
   const vitals = byId(fields, 'vitals');
   assert.equal(Core.fieldStatus(state, doc, complaint), 'missing');
   assert.equal(Core.fieldStatus(state, doc, vitals), 'ref');
-  Core.setText(doc, 'complaint', '虚构主诉甲');
+  put(state, doc, 'complaint', '虚构主诉甲');
   assert.equal(Core.fieldStatus(state, doc, complaint), 'pending');
   Core.setChecked(state, doc, complaint, true);
   assert.equal(Core.fieldStatus(state, doc, complaint), 'checked');
-  Core.setText(doc, 'complaint', '虚构主诉乙');
+  put(state, doc, 'complaint', '虚构主诉乙');
   assert.equal(Core.fieldStatus(state, doc, complaint), 'pending', '改正文后回到待核对');
-  Core.setText(doc, 'complaint', '虚构主诉甲');
+  put(state, doc, 'complaint', '虚构主诉甲');
   assert.equal(Core.fieldStatus(state, doc, complaint), 'checked', '改回原文恢复核对');
   // 必填栏不能标为不适用；有内容的栏也不能。
   assert.equal(Core.setNotApplicable(doc, complaint, true), false);
   assert.equal(Core.setNotApplicable(doc, aux, true), true);
   assert.equal(Core.fieldStatus(state, doc, aux), 'na');
-  Core.setText(doc, 'aux', '虚构结果');
+  put(state, doc, 'aux', '虚构结果');
   assert.equal(Core.fieldStatus(state, doc, aux), 'pending', '填写后自动取消不适用');
   assert.equal(Core.setNotApplicable(doc, aux, true), false);
   // 空白栏不能标为已核对。
@@ -77,7 +80,7 @@ test('修改侧别或入院诊断后，只有受影响的栏回到待核对', ()
   state.facts.side = '左侧';
   state.facts.diagnosis = '虚构诊断';
   for (const id of ['specialty', 'hpi', 'diagnosis']) {
-    Core.setText(doc, id, '虚构内容' + id);
+    put(state, doc, id, '虚构内容' + id);
     Core.setChecked(state, doc, byId(fields, id), true);
   }
   state.facts.side = '右侧';
@@ -92,20 +95,23 @@ test('修改侧别或入院诊断后，只有受影响的栏回到待核对', ()
 test('带入入院初步诊断后仍需核对', () => {
   const {state, doc, fields} = filled('first');
   const field = byId(fields, 'diagnosis');
-  assert.equal(Core.fillFromCase(state, doc, field), false, '没有诊断时不带入');
+  assert.equal(Core.fillFromCase(state, doc, field), null, '没有诊断时不带入');
   state.facts.diagnosis = '  虚构诊断  ';
-  assert.equal(Core.fillFromCase(state, doc, field), true);
-  assert.equal(doc.entries.diagnosis.text, '虚构诊断');
+  assert.ok(Core.fillFromCase(state, doc, field));
+  assert.deepEqual(textOf(doc, 'diagnosis'), ['虚构诊断']);
+  put(state, doc, 'diagnosis', '虚构诊断（已改）');
+  Core.fillFromCase(state, doc, field);
+  assert.deepEqual(textOf(doc, 'diagnosis'), ['虚构诊断（已改）', '虚构诊断'], '已有内容时另起一段，不覆盖');
   assert.equal(Core.fieldStatus(state, doc, field), 'pending');
-  assert.equal(Core.fillFromCase(state, doc, byId(fields, 'plan')), false, '没有来源的栏不带入');
+  assert.equal(Core.fillFromCase(state, doc, byId(fields, 'plan')), null, '没有来源的栏不带入');
 });
 
 test('院内栏名、顺序和附加栏：改名重开核对，调顺序保留核对', () => {
   const state = Core.createCase();
-  const doc = Core.ensureDoc(state, 'first');
+  const doc = state.docs[Core.addDoc(state, 'first')];
   let lay = layout();
-  Core.setText(doc, 'plan', '虚构计划');
-  Core.setText(doc, 'features', '虚构特点');
+  put(state, doc, 'plan', '虚构计划');
+  put(state, doc, 'features', '虚构特点');
   for (const field of fieldsOf(lay, 'first')) Core.setChecked(state, doc, field, true);
   lay.first.order.reverse();
   lay = Core.normalizeLayout(lay);
@@ -139,8 +145,8 @@ test('栏目设置只接受结构字段，丢弃异常值', () => {
 
 test('整份复制：须全部核对，省略不适用和留空的院内引用栏', () => {
   const {state, doc, fields} = filled('operation');
-  for (const id of ['intraDiagnosis', 'process', 'blood']) Core.setText(doc, id, id === 'blood' ? '虚构一\n虚构二' : '虚构' + id);
-  Core.setText(doc, 'name', '虚构手术名称');
+  for (const id of ['intraDiagnosis', 'process', 'blood']) put(state, doc, id, id === 'blood' ? '虚构一\n虚构二' : '虚构' + id);
+  put(state, doc, 'name', '虚构手术名称');
   let result = Core.documentText(state, doc, fields);
   assert.equal(result.text, '');
   assert.deepEqual(result.blocked.map(item => item.id), ['intraDiagnosis', 'name', 'process', 'blood', 'specimen']);
@@ -154,22 +160,62 @@ test('整份复制：须全部核对，省略不适用和留空的院内引用�
   assert.equal(Core.fieldText(byId(fields, 'process'), '\n甲  \n乙\n'), '甲\n乙');
 });
 
-test('非手术场景收起手术文书和术后病程，切回后草稿仍在', () => {
+test('文书可加可减：按诊疗方式默认配装，非手术收起手术文书但保留草稿', () => {
   const state = Core.createCase();
-  const op = Core.ensureDoc(state, 'operation');
-  Core.setText(op, 'process', '虚构经过');
+  Core.defaultLoadout(state);
+  assert.deepEqual(Core.docList(state), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', 'discharge']);
+  put(state, state.docs.operation, 'process', '虚构经过');
   Core.addPostopDays(state);
-  const plain = Core.addDaily(state);
+  const plain = Core.addDoc(state, 'daily');
   assert.deepEqual(Core.docList(state), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', 'daily-1', 'daily-2', 'daily-3', plain, 'discharge']);
-  state.facts.scenario = 'medical';
+  state.facts.treatmentKind = 'medical';
   assert.deepEqual(Core.docList(state), ['admission', 'first', 'attending', plain, 'discharge']);
-  state.facts.scenario = 'surgery';
-  assert.equal(state.docs.operation.entries.process.text, '虚构经过');
+  assert.deepEqual(Core.hiddenDocs(state), ['preop', 'operation', 'postop', 'daily-1', 'daily-2', 'daily-3']);
+  assert.deepEqual(Core.addableTypes(state), ['daily'], '非手术主体不能加手术文书');
+  state.facts.treatmentKind = 'surgery';
+  assert.deepEqual(textOf(state.docs.operation, 'process'), ['虚构经过']);
   assert.equal(Core.addPostopDays(state).added.length, 0, '不重复添加术后病程');
-  Core.removeDaily(state, 'daily-2');
-  assert.deepEqual(Core.addPostopDays(state).added.length, 1);
-  Core.removeDaily(state, 'admission');
-  assert.ok(state.docs.operation, '只删除日常病程');
+  Core.removeDoc(state, 'daily-2');
+  assert.equal(Core.addPostopDays(state).added.length, 1);
+  Core.removeDoc(state, 'attending');
+  assert.deepEqual(Core.addableTypes(state), ['attending', 'daily']);
+  assert.equal(Core.addDoc(state, 'attending'), 'attending');
+  assert.equal(Core.addDoc(state, 'attending'), 'attending', '非重复文书只装一份');
+  assert.throws(() => Core.addDoc(state, 'unknown'));
+  // 非手术主体也能直接建默认配装。
+  const medical = Core.createCase();
+  medical.facts.treatmentKind = 'medical';
+  Core.defaultLoadout(medical);
+  assert.deepEqual(Core.docList(medical), ['admission', 'first', 'attending', 'discharge']);
+});
+
+test('一个槽可以装多段：逐段核对，整栏汇总，按顺序拼成一个输入框的内容', () => {
+  const {state, doc, fields} = filled('first');
+  const plan = byId(fields, 'plan');
+  const a = Core.addSegment(state, doc, 'plan', {text: '虚构计划甲'});
+  const b = Core.addSegment(state, doc, 'plan', {text: '虚构计划乙'});
+  Core.addSegment(state, doc, 'plan');
+  assert.equal(Core.fieldStatus(state, doc, plan), 'pending');
+  Core.setSegmentChecked(state, doc, plan, a.id, true);
+  assert.equal(Core.segmentStatus(state, plan, a), 'checked');
+  assert.equal(Core.fieldStatus(state, doc, plan), 'pending', '还有一段未核对');
+  Core.setSegmentChecked(state, doc, plan, b.id, true);
+  assert.equal(Core.fieldStatus(state, doc, plan), 'checked', '空白段落不影响汇总');
+  assert.equal(Core.slotText(doc, plan), '虚构计划甲\n虚构计划乙');
+  assert.equal(Core.moveSegment(doc, 'plan', b.id, -1), true);
+  assert.equal(Core.moveSegment(doc, 'plan', b.id, -1), false);
+  assert.equal(Core.slotText(doc, plan), '虚构计划乙\n虚构计划甲');
+  assert.equal(Core.fieldStatus(state, doc, plan), 'checked', '调整段落顺序保留核对');
+  Core.setSegmentText(doc, 'plan', a.id, '虚构计划甲（改）');
+  assert.equal(Core.fieldStatus(state, doc, plan), 'pending');
+  Core.removeSegment(doc, 'plan', a.id);
+  assert.equal(Core.fieldStatus(state, doc, plan), 'checked');
+  // 单行栏的多段用「；」相连。
+  const complaint = Core.layoutFields(layout(), 'admission').find(field => field.id === 'complaint');
+  const admission = state.docs[Core.addDoc(state, 'admission')];
+  Core.addSegment(state, admission, 'complaint', {text: '虚构一'});
+  Core.addSegment(state, admission, 'complaint', {text: '虚构二\n'});
+  assert.equal(Core.slotText(admission, complaint), '虚构一；虚构二');
 });
 
 test('北京时间解析与显示不受设备时区影响', () => {
@@ -190,7 +236,7 @@ test('时限：入院、首程、主治查房、术前、手术、术后首程�
   assert.equal(Core.deadline(state, 'attending', now).due, at('2026-12-08T08:00'));
   assert.equal(Core.deadline(state, 'first', at('2026-12-06T14:30')).level, 'soon');
   assert.equal(Core.deadline(state, 'first', at('2026-12-06T16:01')).level, 'overdue');
-  Core.ensureDoc(state, 'first').done = true;
+  state.docs[Core.addDoc(state, 'first')].done = true;
   assert.equal(Core.deadline(state, 'first', at('2026-12-06T16:01')).level, 'done');
   assert.match(Core.deadline(state, 'preop', now).label, /拟手术时间/);
   state.facts.plannedAt = '2026-12-07T09:00';
@@ -223,8 +269,8 @@ test('下一份日常病程按病情等级计算，出院前不再提示', () =>
   state.facts.severity = 'serious';
   assert.equal(Core.nextDaily(state, 0).due, at('2026-12-08T08:00'));
   state.facts.severity = 'critical';
-  const key = Core.addDaily(state, {recordAt: '2026-12-07T10:00'});
-  Core.addDaily(state, {recordAt: ''});
+  const key = Core.addDoc(state, 'daily', {recordAt: '2026-12-07T10:00'});
+  Core.addDoc(state, 'daily', {recordAt: ''});
   assert.equal(Core.nextDaily(state, 0).due, at('2026-12-08T10:00'));
   assert.match(Core.nextDaily(state, 0).label, /病危至少每 1 天 1 次/);
   assert.match(Core.deadline(state, key, 0).label, /记录于 12月7日 10:00/);
@@ -235,8 +281,8 @@ test('下一份日常病程按病情等级计算，出院前不再提示', () =>
 test('进度只统计需要处理的栏', () => {
   const {state, doc, fields} = filled('first');
   assert.deepEqual(Core.progress(state, doc, fields), {done: 0, total: 4}, '留空的院内引用栏不计入');
-  Core.setText(doc, 'diagnosis', '虚构诊断');
-  Core.setText(doc, 'plan', '虚构计划');
+  put(state, doc, 'diagnosis', '虚构诊断');
+  put(state, doc, 'plan', '虚构计划');
   Core.setChecked(state, doc, byId(fields, 'plan'), true);
   assert.deepEqual(Core.progress(state, doc, fields), {done: 1, total: 5});
 });
