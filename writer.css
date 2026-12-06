@@ -1,5 +1,5 @@
 /* 病历书写台（/writer）。只管屏幕显示。 */
-.writer-page{--writer-pending:#d39b18}
+.writer-page{--writer-pending:#d39b18;--writer-default-bg:#fff4d6}
 .writer-main{max-width:1180px;width:calc(100% - 32px);margin:0 auto;padding:28px 0 calc(56px + env(safe-area-inset-bottom))}
 .writer-hero h1{margin:0;font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.2;color:var(--ds-ink)}
 .writer-hero p{margin:10px 0 18px;font-size:1rem;line-height:1.8;color:var(--ds-muted)}
@@ -67,7 +67,7 @@
 .writer-kind{padding:1px 8px;border-radius:999px;background:var(--ds-bg);font-size:.75rem;color:var(--ds-muted)}
 .writer-badge{padding:2px 10px;border-radius:999px;background:var(--ds-bg);font-size:.8125rem;font-weight:650;color:var(--ds-muted)}
 [data-status="missing"] .writer-badge{background:#fdecec;color:#b42318}
-[data-status="pending"] .writer-badge{background:#fff4d6;color:#8a5a00}
+[data-status="pending"] .writer-badge{background:var(--writer-default-bg);color:#8a5a00}
 [data-status="checked"] .writer-badge{background:var(--ds-blue-100);color:var(--ds-blue-strong)}
 .writer-field-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .writer-segments{display:grid;gap:10px;margin-top:8px}
@@ -109,3 +109,14 @@
 .writer-module-side,.writer-module-multi{margin:0;padding:10px 12px;border:1px solid var(--ds-line);border-radius:12px}
 .writer-module-side legend,.writer-module-multi legend{padding:0 4px;font-weight:650;color:var(--ds-ink)}
 .writer-module-multi{display:flex;flex-wrap:wrap;gap:0 14px;margin-bottom:12px}
+.writer-simple .writer-advanced-only{display:none}
+.writer-pack-pick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin-bottom:12px}
+.writer-pack-pick[hidden]{display:none}
+.writer-pack-pick .writer-field{flex:1 1 240px;margin:0}
+.writer-doc-toggles{display:flex;flex-wrap:wrap;gap:4px 16px}
+.writer-pack-text{padding:10px 12px;border:1px solid var(--ds-line-strong);border-radius:10px;background:var(--ds-surface);font-size:1rem;line-height:2.1;color:var(--ds-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.writer-chip{max-width:100%;min-height:32px;margin:0 2px;padding:2px 6px;border:1px solid var(--ds-line-strong);border-radius:8px;background:var(--ds-blue-50);font:inherit;font-size:.9375rem;color:var(--ds-ink);vertical-align:baseline}
+.writer-chip.is-default{border-color:var(--writer-pending);background:var(--writer-default-bg)}
+.writer-blank{min-height:32px;margin:0 2px;padding:2px 6px;border:0;border-bottom:2px dashed var(--writer-pending);border-radius:0;background:var(--writer-default-bg);font:inherit;font-size:.9375rem;color:var(--ds-ink)}
+.writer-blank:focus,.writer-chip:focus{outline:2px solid var(--ds-blue);outline-offset:1px}
+.writer-pack-builtin{font-weight:650}

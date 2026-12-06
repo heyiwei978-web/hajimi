@@ -5,6 +5,8 @@
   'use strict';
   const Core = globalThis.HajimiWriterCore;
   const Modules = globalThis.HajimiWriterModules;
+  const Packs = globalThis.HajimiWriterPacks;
+  const UI_KEY = 'hajimi-writer-ui-v1';
   const LAYOUT_KEY = 'hajimi-writer-layout-v1';
   const $ = id => document.getElementById(id);
   const STATUS_TEXT = {missing: '待补', pending: '待核对', checked: '已核对', na: '不适用', ref: '院内引用 · 可不填'};
@@ -35,6 +37,14 @@
     }
   }
 
+  // 只保存界面偏好（是否高级编辑），不含病例内容。
+  function loadUi() {
+    try { return JSON.parse(localStorage.getItem(UI_KEY) || 'null')?.advanced === true; } catch { return false; }
+  }
+  function applyAdvanced(on) {
+    document.body.classList.toggle('writer-simple', !on);
+    $('writerAdvanced').checked = on;
+  }
   function el(tag, props = {}, ...children) {
     const node = document.createElement(tag);
     for (const [key, value] of Object.entries(props)) {
@@ -115,8 +125,15 @@
       renderAll();
       return;
     }
-    if (['side', 'diagnosis'].includes(target.name)) refreshStatuses();
-    else renderDeadline();
+    if (['side', 'diagnosis', 'treatmentName'].includes(target.name)) {
+      // 病种包段落里的侧别、诊断、术式随主体更新；仍是病种包生成的主要诊断和术式也随侧别更新。
+      if (Packs) {
+        Packs.refresh(state);
+        const form = $('writerCase');
+        for (const name of ['diagnosis', 'treatmentName']) if (form.elements[name] !== target) form.elements[name].value = state.facts[name];
+        renderDoc();
+      } else refreshStatuses();
+    } else renderDeadline();
     renderTodo();
   }
   function clearCase() {
@@ -216,7 +233,7 @@
       Core.setNotApplicable(doc, field, Core.fieldStatus(state, doc, field) !== 'na');
       update();
       renderTodo();
-    });
+    }, {className: 'writer-small writer-ghost writer-advanced-only'});
     const card = el('section', {className: 'writer-field-card', 'aria-label': field.label},
       el('div', {className: 'writer-field-top'},
         el('h3', {className: 'writer-slot-title', text: field.label}),
@@ -228,7 +245,7 @@
         small('＋段落', () => {
           Core.addSegment(state, doc, field.id);
           drawSegments(true);
-        }, {'aria-label': field.label + ' 加一段'}),
+        }, {'aria-label': field.label + ' 加一段', className: 'writer-small writer-ghost writer-advanced-only'}),
         moduleButton(doc, field, () => drawSegments()),
         field.required ? null : naButton,
         field.source ? small('带入主要诊断', () => {
@@ -240,6 +257,7 @@
         small('复制本栏', async () => {
           const text = Core.slotText(doc, field);
           if (!text) { notify(field.label + '为空，没有可复制的内容。'); return; }
+          if (/【待填写/.test(text)) { notify(field.label + '还有【待填写】没补完。'); return; }
           const done = await copyText(text);
           for (const segment of Core.slot(doc, field.id).segments) segment.copied = segment.text;
           renderTodo();
@@ -270,11 +288,12 @@
     const id = 'writerInput' + (++inputSeq);
     const count = Core.slot(doc, field.id).segments.length;
     const label = many ? field.label + ' 第 ' + (index + 1) + ' 段' : field.label;
-    const input = field.input === 'single'
-      ? el('input', {id, className: 'writer-input', autocomplete: 'off', value: segment.text, 'aria-label': label})
-      : el('textarea', {id, className: 'writer-input', rows: field.kind === 'ref' ? 2 : 4, value: segment.text, 'aria-label': label});
-    if (field.hint && index === 0) input.placeholder = field.hint;
-    const checkButton = el('button', {type: 'button', className: 'writer-small'});
+    const input = segment.parts ? packEditor(doc, field, segment, label, slotView)
+      : field.input === 'single'
+        ? el('input', {id, className: 'writer-input', autocomplete: 'off', value: segment.text, 'aria-label': label})
+        : el('textarea', {id, className: 'writer-input', rows: field.kind === 'ref' ? 2 : 4, value: segment.text, 'aria-label': label});
+    if (field.hint && index === 0 && !segment.parts) input.placeholder = field.hint;
+    const checkButton = el('button', {type: 'button', className: 'writer-small writer-advanced-only'});
     const module = segment.module !== 'free' ? Modules?.byId(segment.module) : null;
     const moduleNote = el('span', {className: 'writer-module-note'});
     const row = el('div', {className: 'writer-segment'},
@@ -285,13 +304,17 @@
       input,
       el('div', {className: 'writer-segment-actions'},
         checkButton,
-        many ? small('上移', () => { Core.moveSegment(doc, field.id, segment.id, -1); slotView.drawSegments(); }, {disabled: index === 0, 'aria-label': '上移' + label}) : null,
-        many ? small('下移', () => { Core.moveSegment(doc, field.id, segment.id, 1); slotView.drawSegments(); }, {disabled: index === count - 1, 'aria-label': '下移' + label}) : null,
+        many ? small('上移', () => { Core.moveSegment(doc, field.id, segment.id, -1); slotView.drawSegments(); }, {disabled: index === 0, 'aria-label': '上移' + label, className: 'writer-small writer-ghost writer-advanced-only'}) : null,
+        many ? small('下移', () => { Core.moveSegment(doc, field.id, segment.id, 1); slotView.drawSegments(); }, {disabled: index === count - 1, 'aria-label': '下移' + label, className: 'writer-small writer-ghost writer-advanced-only'}) : null,
+        segment.parts ? small('改成自由编辑', () => {
+          Packs.detach(segment);
+          slotView.drawSegments();
+        }, {'aria-label': label + ' 改成自由编辑'}) : null,
         many ? small('移除', () => {
           if (segment.text.trim() && !confirm('移除这一段？')) return;
           Core.removeSegment(doc, field.id, segment.id);
           slotView.drawSegments();
-        }, {'aria-label': '移除' + label}) : null));
+        }, {'aria-label': '移除' + label, className: 'writer-small writer-ghost writer-advanced-only'}) : null));
     function refresh() {
       const status = Core.segmentStatus(state, field, segment);
       if (module) {
@@ -309,7 +332,7 @@
       checkButton.disabled = status === 'missing';
     }
     row.refresh = refresh;
-    input.addEventListener('input', () => {
+    if (!segment.parts) input.addEventListener('input', () => {
       Core.setSegmentText(doc, field.id, segment.id, input.value);
       slotView.update();
       renderTodo();
@@ -321,13 +344,62 @@
     });
     return row;
   }
+  /* ---------- 病种包 ---------- */
+  // 病种包段落：文字中嵌着可点选的选项（默认值标黄）和必须填写的空。
+  function packEditor(doc, field, segment, label, slotView) {
+    const box = el('div', {className: 'writer-pack-text', role: 'group', 'aria-label': label});
+    segment.parts.forEach((part, index) => {
+      if (part.t === 'text') box.append(part.v);
+      else if (part.t === 'builtin') box.append(el('span', {className: 'writer-pack-builtin', text: Packs.render([part], state.facts)}));
+      else if (part.t === 'choice') {
+        const select = el('select', {className: 'writer-chip' + (part.touched ? '' : ' is-default'), 'aria-label': label + ' 选项 ' + (index + 1)},
+          ...part.options.map(option => el('option', {value: option, text: option || '（不写）'})));
+        select.value = part.value;
+        select.addEventListener('change', () => {
+          Packs.setPart(state, segment, index, select.value);
+          select.classList.remove('is-default');
+          slotView.update();
+          renderTodo();
+        });
+        box.append(select);
+      } else {
+        const blank = el('input', {className: 'writer-blank', value: part.value, placeholder: part.label, autocomplete: 'off',
+          size: Math.max(4, part.label.length + 1), 'aria-label': label + ' ' + part.label});
+        blank.addEventListener('input', () => {
+          Packs.setPart(state, segment, index, blank.value);
+          slotView.update();
+          renderTodo();
+        });
+        box.append(blank);
+      }
+    });
+    return box;
+  }
+  function fillPacks() {
+    if (!Packs) { $('writerPack').closest('.writer-pack-pick').hidden = true; return; }
+    const packs = Packs.all().filter(pack => pack.ready);
+    $('writerPack').replaceChildren(el('option', {value: '', text: packs.length ? '选择病种包' : '暂无可用病种包'}),
+      ...packs.map(pack => el('option', {value: pack.id, text: pack.title})));
+  }
+  function applyPack() {
+    const pack = Packs?.byId($('writerPack').value);
+    if (!pack) { notify('请先选择病种包。'); return; }
+    if (Packs.usesSide(pack) && !['左侧', '右侧', '双侧'].includes(state.facts.side)) { notify('这个病种包分左右，请先选适用侧别。'); return; }
+    const result = Packs.apply(state, pack);
+    fillCaseForm();
+    const list = Core.docList(state);
+    current = list.includes(current) ? current : list[0] || '';
+    renderAll();
+    notify('已生成：填入 ' + result.filled + ' 栏' + (result.skipped ? '，已有内容的 ' + result.skipped + ' 栏保留不动' : '') + '。黄色是默认选项，按本例改不同之处。');
+  }
+
   /* ---------- 配件 ---------- */
   // 槽位旁的「＋配件」：列出能装进这个槽的配件，不兼容的灰显并写明原因。
   function moduleButton(doc, field, redraw) {
     if (!Modules) return null;
     const options = Modules.forSlot(state, doc.type, field.id);
     if (!options.length) return null;
-    return small('＋配件', () => pickModule(doc, field, redraw), {'aria-label': field.label + ' 装配件'});
+    return small('＋配件', () => pickModule(doc, field, redraw), {'aria-label': field.label + ' 装配件', className: 'writer-small writer-ghost writer-advanced-only'});
   }
   function dialogShell(title) {
     const dialog = el('dialog', {className: 'writer-dialog', 'aria-label': title});
@@ -446,6 +518,8 @@
     const doc = docOf(current);
     const fields = fieldsOf(current);
     if (checkFirst) {
+      const defaults = Packs ? Packs.docUntouched(doc) : 0;
+      if (defaults && !confirm('本份还有 ' + defaults + ' 处默认选项（黄色）没有改动，确认都符合本例？')) return;
       const missing = Core.checkAll(state, doc, fields);
       refreshStatuses();
       renderTodo();
@@ -543,6 +617,11 @@
     $('writerCase').addEventListener('change', onCaseInput);
     $('writerCase').addEventListener('submit', event => event.preventDefault());
     $('writerClear').addEventListener('click', clearCase);
+    $('writerApplyPack').addEventListener('click', applyPack);
+    $('writerAdvanced').addEventListener('change', event => {
+      applyAdvanced(event.target.checked);
+      try { localStorage.setItem(UI_KEY, JSON.stringify({advanced: event.target.checked})); } catch { /* 浏览器不允许保存时只在本页有效 */ }
+    });
     $('writerAddDoc').addEventListener('click', addDocument);
     $('writerAddPostop').addEventListener('click', () => {
       const result = Core.addPostopDays(state);
@@ -589,6 +668,8 @@
   }
 
   bind();
+  applyAdvanced(loadUi());
+  fillPacks();
   fillCaseForm();
   renderAll();
   checkSession();

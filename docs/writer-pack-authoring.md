@@ -1,0 +1,77 @@
+# 病种包编写说明
+
+2026-12-06 · 负责人自行逐个创建病种包时使用，也可以交给 GPT 按本说明起草
+
+病种包按「主要诊断＋术式」预先写好整套文书里**随病种变化**的内容：专科检查、诊断依据与鉴别、诊疗计划、手术指征、手术经过、术后各天查房、出院医嘱等。在书写台选侧别、选病种包、点「按病种包生成整套」，空白栏会一次填好，医生只改本例不一样的地方。
+
+## 一、新建一个病种包要改的三个地方
+
+1. 新建 `js/writer-packs-<科室>-<病种>.js`，例如 `js/writer-packs-guke-tka.js`，写法见第四节样例。
+2. `writer.html` 底部加一行，放在 `writer-packs.js` 之后、`writer.js` 之前：
+   `<script defer src="/writer-packs-guke-tka.js?v=1"></script>`
+3. `scripts/public-assets.mjs` 的 `PUBLIC_SCRIPTS` 和 `DIRECTORY_SCRIPTS` 两处都加上文件名。
+
+然后运行 `npm test`：`test/writer-packs.test.js` 会自动检查每个病种包的格式，以及页面有没有加载它。开 PR 时改动类型写「医学内容」，需负责人审核；审核后 `ready: true`、`source.review` 写明审核人和日期，再合并上线。
+
+## 二、模板语法
+
+| 写法 | 效果 | 例 |
+| --- | --- | --- |
+| `{{甲\|乙\|丙}}` | 可点选的选项。**第一个是默认值**，填这个病最典型的所见。默认未改动时显示为黄色，确认整份前会提醒 | `{{轻度\|中度\|重度}}肿胀` |
+| `{{\|甲}}` | 第一个选项为空，表示默认不写，需要时点选「甲」 | `{{\|伴髌骨置换。}}` |
+| `{{?标签}}` | 必须按本例填写的空（数值、型号、时间等）。没填时显示【待填写：标签】，不能核对和复制 | `主动活动度约{{?主动活动度}}` |
+| `{side}` | 病例主体侧别：左 / 右 / 双 | `{side}膝` |
+| `{diagnosis}` | 病例主体主要诊断 | `初步诊断：{diagnosis}` |
+| `{treatment}` | 病例主体术式 | `拟行{treatment}` |
+
+`diagnosis` 和 `treatment.name` 字段本身也可以用 `{side}`，生成时会填进病例主体；之后改侧别，仍是病种包生成的诊断和术式会跟着改。
+
+## 三、能写哪些文书和栏目
+
+文书键用下表；术后第 N 天病程写成 `postday-1`、`postday-2`、`postday-3` 等，生成时会自动装上对应的术后病程。栏目 id 与配件相同，见 [writer-module-authoring.md](writer-module-authoring.md) 第四节。
+
+| 文书键 | 常用栏目 |
+| --- | --- |
+| `admission` | `hpi` 现病史、`specialty` 专科情况、`aux` 辅助检查、`diagnosis` 初步诊断 |
+| `first` | `features`、`basis`、`differential`、`diagnosis`、`plan` |
+| `attending` | `condition`、`opinion`、`plan` |
+| `preop` | `summary`、`preDiagnosis`、`indication`、`operation`、`anesthesia`、`prep` |
+| `operation` | `preDiagnosis`、`intraDiagnosis`、`name`、`anesthesia`、`process` |
+| `postop` | `brief`、`management`、`watch` |
+| `postday-N` | `change`、`exam`、`assessment`、`plan` |
+| `discharge` | `admission`、`admitDiagnosis`、`course`、`status`、`dischargeDiagnosis`、`orders` |
+
+个人史、婚育史、家族史等只与病人本人有关的栏不要写。非手术病种包（`treatment.kind: 'medical'`）不能写手术文书和 `postday-N`。
+
+## 四、样例
+
+```js
+/* 书写台病种包：<病种> · <术式>。医学内容，需负责人审核。 */
+(() => {
+  'use strict';
+  const errors = globalThis.HajimiWriterPacks.register([{
+    id: 'pack-guke-example',
+    title: '某病 · 某术式',
+    diagnosis: '{side}某病',
+    treatment: {kind: 'surgery', name: '{side}某术式'},
+    docs: {
+      admission: {
+        specialty: '{side}某部位{{轻度|中度|重度}}肿胀，压痛{{阳性|阴性}}，主动活动度约{{?主动活动度}}。'
+      },
+      first: {plan: '1. 完善术前检查。\n2. 拟行{treatment}。'},
+      'postday-1': {exam: '切口敷料{{干燥|少量渗血}}，患肢末梢血运{{良好|欠佳}}。'}
+    },
+    ready: false,
+    source: {author: '起草人；参考来源', review: '待负责人医学审核'}
+  }]);
+  if (errors.length) console.error('病种包格式有误：', errors);
+})();
+```
+
+## 五、内容底线
+
+- 默认选项写**典型所见**，不写某个示例病人的具体数值、日期、人名、床号、住院号。
+- 数值、型号、时间、剂量等因人而异的内容一律用 `{{?标签}}`。
+- 不写「已完成某检查 / 已签署某同意书」这类本例事实，除非写成需要医生确认的选项。
+- 从站内教学病例改写时，保留按病种不变的描述，去掉示例事实。
+- 技术检查通过不代表医学内容正确，以负责人审核为准。

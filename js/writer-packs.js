@@ -1,0 +1,174 @@
+/* 病历书写台病种包：按「主要诊断＋术式」预先写好整套文书中随病种变化的内容。
+   本文件只有规则（模板语法、校验、生成），不含医学内容；病种包内容放在 writer-packs-*.js，
+   按 docs/writer-pack-authoring.md 编写。依赖 writer-core.js。
+
+   模板语法：
+     {{甲|乙|丙}}   可点选的选项，第一个是默认值（典型所见）；选项可以为空，表示「不写」
+     {{?标签}}      必须按本例填写的空，未填时显示【待填写：标签】，不能核对和复制
+     {side}         病例主体侧别（左 / 右 / 双）
+     {diagnosis}    病例主体主要诊断
+     {treatment}    病例主体术式 */
+globalThis.HajimiWriterPacks = (() => {
+  'use strict';
+  const Core = globalThis.HajimiWriterCore;
+  const BUILTIN = Object.freeze({side: '侧别', diagnosis: '主要诊断', treatment: '术式'});
+  const SIDE = Object.freeze({左侧: '左', 右侧: '右', 双侧: '双'});
+  const TOKEN = /\{\{([\s\S]*?)\}\}|\{(side|diagnosis|treatment)\}/g;
+  const registry = [];
+
+  // 把模板拆成文字、选项、空和主体信息四种片段。
+  function parse(template) {
+    const parts = [];
+    let last = 0;
+    for (const match of String(template).matchAll(TOKEN)) {
+      if (match.index > last) parts.push({t: 'text', v: template.slice(last, match.index)});
+      if (match[2]) parts.push({t: 'builtin', name: match[2]});
+      else if (match[1].startsWith('?')) parts.push({t: 'blank', label: match[1].slice(1).trim(), value: ''});
+      else {
+        const options = match[1].split('|');
+        parts.push({t: 'choice', options, value: options[0], touched: false});
+      }
+      last = match.index + match[0].length;
+    }
+    if (last < String(template).length) parts.push({t: 'text', v: String(template).slice(last)});
+    return parts;
+  }
+  function builtinValue(name, facts) {
+    if (name === 'side') return SIDE[facts.side] || '';
+    if (name === 'diagnosis') return String(facts.diagnosis || '').trim();
+    return String(facts.treatmentName || '').trim();
+  }
+  // 由片段生成文字：空和缺少的主体信息变成【待填写：…】。
+  function render(parts, facts) {
+    return parts.map(part => {
+      if (part.t === 'text') return part.v;
+      if (part.t === 'choice') return part.value;
+      if (part.t === 'blank') return part.value.trim() || '【待填写：' + part.label + '】';
+      return builtinValue(part.name, facts) || '【待填写：' + BUILTIN[part.name] + '】';
+    }).join('');
+  }
+  const untouched = parts => (parts || []).filter(part => part.t === 'choice' && !part.touched).length;
+
+  // 病种包里的文书键：文书类型，或 postday-1/2/3 表示术后第 N 天病程。
+  function docTypeOf(key) {
+    const post = /^postday-([1-9]\d?)$/.exec(key);
+    if (post) return {type: 'daily', postDay: Number(post[1])};
+    const def = Core.docDef(key);
+    return def && !def.repeat ? {type: key} : null;
+  }
+
+  function problems(pack) {
+    const list = [];
+    const where = pack?.id ? pack.id + '：' : '';
+    if (!pack || typeof pack !== 'object') return ['病种包不是对象'];
+    if (!/^pack-[a-z0-9-]{2,60}$/.test(pack.id || '')) list.push(where + 'id 须以 pack- 开头，只用小写字母、数字和连字符');
+    if (!String(pack.title || '').trim()) list.push(where + '缺少 title');
+    if (!String(pack.diagnosis || '').trim()) list.push(where + '缺少 diagnosis（主要诊断模板）');
+    if (!['surgery', 'medical'].includes(pack.treatment?.kind)) list.push(where + 'treatment.kind 只能是 surgery 或 medical');
+    if (pack.treatment?.kind === 'surgery' && !String(pack.treatment.name || '').trim()) list.push(where + '手术病种包须写 treatment.name（术式模板）');
+    const templates = [pack.diagnosis, pack.treatment?.name || ''];
+    for (const [key, slots] of Object.entries(pack.docs || {})) {
+      const doc = docTypeOf(key);
+      if (!doc) { list.push(where + '文书 ' + key + ' 不存在'); continue; }
+      if (doc.postDay && pack.treatment?.kind !== 'surgery') list.push(where + '非手术病种包不能写 ' + key);
+      if (Core.docDef(doc.type).surgery && pack.treatment?.kind !== 'surgery') list.push(where + '非手术病种包不能写手术文书 ' + key);
+      for (const [slot, template] of Object.entries(slots || {})) {
+        const field = Core.docDef(doc.type).fields.find(item => item.id === slot);
+        if (!field || !Core.copyable(field)) list.push(where + key + '.' + slot + ' 不是可填写的栏目');
+        if (typeof template !== 'string' || !template.trim()) list.push(where + key + '.' + slot + ' 内容为空');
+        else templates.push(template);
+      }
+    }
+    if (!Object.keys(pack.docs || {}).length) list.push(where + '至少写一份文书');
+    for (const template of templates) {
+      const rest = String(template).replace(TOKEN, '');
+      if (/\{\{|\}\}/.test(rest)) list.push(where + '有未配对的 {{ }}：' + String(template).slice(0, 30));
+      if (/\{[a-zA-Z]+\}/.test(rest)) list.push(where + '只能引用 {side}、{diagnosis}、{treatment}：' + String(template).slice(0, 30));
+      for (const part of parse(template)) {
+        if (part.t === 'blank' && !part.label) list.push(where + '{{?标签}} 缺少标签');
+        if (part.t === 'choice' && part.options.filter(Boolean).length < 1) list.push(where + '选项不能全为空');
+      }
+    }
+    if (pack.ready) {
+      if (!String(pack.source?.author || '').trim()) list.push(where + '可用病种包须写明 source.author');
+      if (!String(pack.source?.review || '').trim()) list.push(where + '可用病种包须写明 source.review（审核状态）');
+    }
+    return list;
+  }
+  function register(packs) {
+    const errors = [];
+    for (const pack of packs) {
+      const found = problems(pack);
+      if (registry.some(item => item.id === pack.id)) found.push(pack.id + '：id 重复');
+      if (found.length) errors.push(...found);
+      else registry.push(Object.freeze({...pack}));
+    }
+    return errors;
+  }
+  const all = () => [...registry];
+  const byId = id => registry.find(pack => pack.id === id) || null;
+  const usesSide = pack => [pack.diagnosis, pack.treatment?.name || '', ...Object.values(pack.docs).flatMap(Object.values)].some(text => String(text).includes('{side}'));
+
+  // 按病种包生成整套：设定主体（主要诊断、诊疗方式、术式），装上需要的文书，
+  // 把内容填进空白的栏；已有内容的栏保留不动。
+  function apply(state, pack) {
+    const facts = state.facts;
+    facts.treatmentKind = pack.treatment.kind;
+    facts.diagnosis = render(parse(pack.diagnosis), facts);
+    facts.treatmentName = pack.treatment.kind === 'surgery' ? render(parse(pack.treatment.name), facts) : '';
+    state.pack = {id: pack.id, diagnosis: facts.diagnosis, treatmentName: facts.treatmentName};
+    let filled = 0;
+    let skipped = 0;
+    for (const [key, slots] of Object.entries(pack.docs)) {
+      const target = docTypeOf(key);
+      let docKey;
+      if (target.postDay) {
+        docKey = Object.keys(state.docs).find(item => state.docs[item].type === 'daily' && state.docs[item].postDay === target.postDay)
+          || Core.addDoc(state, 'daily', {postDay: target.postDay});
+      } else docKey = Core.addDoc(state, target.type);
+      const doc = state.docs[docKey];
+      for (const [slotId, template] of Object.entries(slots)) {
+        const slot = Core.slot(doc, slotId);
+        if (slot.segments.some(segment => segment.text.trim())) { skipped += 1; continue; }
+        const parts = parse(template);
+        slot.segments = [];
+        Core.addSegment(state, doc, slotId, {module: 'pack:' + pack.id, parts, text: render(parts, facts)});
+        filled += 1;
+      }
+    }
+    return {filled, skipped};
+  }
+  // 主体侧别、诊断、术式改了以后，重新生成病种包段落的文字；主要诊断和术式若仍是病种包生成的，也随侧别更新。
+  function refresh(state) {
+    const pack = state.pack && byId(state.pack.id);
+    if (pack && state.pack.diagnosis === state.facts.diagnosis) {
+      state.facts.diagnosis = state.pack.diagnosis = render(parse(pack.diagnosis), state.facts);
+    }
+    if (pack && pack.treatment.kind === 'surgery' && state.pack.treatmentName === state.facts.treatmentName) {
+      state.facts.treatmentName = state.pack.treatmentName = render(parse(pack.treatment.name), state.facts);
+    }
+    for (const doc of Object.values(state.docs)) {
+      for (const slot of Object.values(doc.slots)) {
+        for (const segment of slot.segments) if (segment.parts) segment.text = render(segment.parts, state.facts);
+      }
+    }
+  }
+  // 修改片段：选项被点过即视为已看过（不再标为默认）。
+  function setPart(state, segment, index, value) {
+    const part = segment.parts?.[index];
+    if (!part || part.t === 'text' || part.t === 'builtin') return;
+    if (part.t === 'choice') {
+      if (!part.options.includes(value)) return;
+      part.touched = true;
+    }
+    part.value = String(value);
+    segment.text = render(segment.parts, state.facts);
+  }
+  // 改成自由编辑：保留当前文字，不再按片段生成。
+  function detach(segment) {
+    delete segment.parts;
+  }
+  const docUntouched = doc => Object.values(doc.slots).flatMap(slot => slot.segments).reduce((sum, segment) => sum + untouched(segment.parts), 0);
+
+  return Object.freeze({BUILTIN, parse, render, untouched, problems, register, all, byId, usesSide, apply, refresh, setPart, detach, docUntouched});
+})();

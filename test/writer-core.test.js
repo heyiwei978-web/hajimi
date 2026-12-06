@@ -291,7 +291,8 @@ test('页面只在内存中保存病例，持久化仅限栏目设置', () => {
   const page = read('js/writer.js');
   assert.doesNotMatch(page, /sessionStorage/);
   assert.deepEqual([...page.matchAll(/localStorage\.(\w+)\(([^,)]+)/g)].map(match => match[1] + ' ' + match[2]),
-    ['getItem LAYOUT_KEY', 'setItem LAYOUT_KEY']);
+    ['getItem LAYOUT_KEY', 'setItem LAYOUT_KEY', 'getItem UI_KEY', 'setItem UI_KEY']);
+  assert.match(page, /localStorage\.setItem\(UI_KEY, JSON\.stringify\(\{advanced: event\.target\.checked\}\)\)/, '界面偏好只存是否高级编辑');
   assert.match(page, /localStorage\.setItem\(LAYOUT_KEY, JSON\.stringify\(layout\)\)/);
   assert.deepEqual([...page.matchAll(/fetch\('([^']+)'/g)].map(match => match[1]), ['/api/session']);
   assert.doesNotMatch(page, /console\./);
