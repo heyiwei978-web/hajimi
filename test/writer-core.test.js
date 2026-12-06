@@ -299,3 +299,9 @@ test('页面只在内存中保存病例，持久化仅限栏目设置', () => {
   const html = read('writer.html');
   assert.doesNotMatch(html, /name="(name|patientName|mrn|hospitalNumber)"/, '不设姓名、住院号输入框');
 });
+
+test('首页和临床工作台都有病历书写台入口', () => {
+  assert.match(read('workstation-sections.html'), /<a class="ws-button ws-button-primary" href="\/writer">病历书写台<\/a>/);
+  assert.match(read('workstation-sections.html'), /<a class="ws-row" href="\/writer"><span><strong>病历书写台<\/strong>/);
+  assert.match(read('index.html'), /<a class="ws-button ws-button-primary" href="\/writer">[\s\S]*?病历书写台<\/a>/);
+});

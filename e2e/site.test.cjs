@@ -867,7 +867,7 @@ test('reviewed intertrochanteric case exposes 30 consistent teaching chapters on
 test('homepage is usable without JavaScript and avoids loading clinical data', async()=>{
   const {page,context}=await pageFor(393,{javaScriptEnabled:false});
   try {await page.goto(base+'/');assert(await page.locator('#portalHome').isVisible());
-    assert.equal(await page.getByRole('link',{name:'AI 病历生成',exact:true}).getAttribute('href'),'/note');
+    assert.equal(await page.getByRole('link',{name:'病历书写台',exact:true}).getAttribute('href'),'/writer');
     assert.equal(await page.locator('script[src*="app.js"],script[src*="record-quality"],#libraryShell').count(),0);
     assert.equal(await page.locator('.home-quick-grid a').count(),4);
     assert.match(await page.locator('a.ws-row[href="/ecg"]').innerText(),/心电图基础.*围手术期/);
@@ -893,8 +893,8 @@ test('workspace routes, mobile bottom tabs and browser-local case history', asyn
         assert.equal(await nav.locator('[aria-current="page"]').innerText(),label);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),'no viewport overflow: '+route);
       }
-      await page.getByRole('link',{name:'AI 病历生成',exact:true}).click();
-      await page.waitForURL(base+'/note');
+      await page.getByRole('link',{name:'病历书写台',exact:true}).click();
+      await page.waitForURL(base+'/writer');
       await page.goto(base+'/bl/guke/TKA',{waitUntil:'networkidle'});
       await page.locator('#favoriteDisease').click();
       await page.goto(base+'/');
