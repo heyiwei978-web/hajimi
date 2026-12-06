@@ -357,9 +357,12 @@
         const select = el('select', {className: 'writer-chip' + (part.touched ? '' : ' is-default'), 'aria-label': label + ' 选项 ' + (index + 1)},
           ...part.options.map(option => el('option', {value: option, text: option || '（不写）'})));
         select.value = part.value;
+        if (part.name) select.dataset.choice = part.name;
         select.addEventListener('change', () => {
-          Packs.setPart(state, segment, index, select.value);
+          const changed = Packs.setPart(state, segment, index, select.value);
           select.classList.remove('is-default');
+          // 有名称的选项已同步到其他栏：就地更新本份文书里显示的同名选项。
+          if (changed.length > 1) syncChoices(changed, part.name, select);
           slotView.update();
           renderTodo();
         });
@@ -384,6 +387,17 @@
     for (const box of $('writerFields').querySelectorAll('.writer-pack-text')) {
       if (!changed.includes(box.packSegment)) continue;
       for (const input of box.querySelectorAll('.writer-blank')) if (input !== source && input.dataset.blank === label) input.value = source.value;
+    }
+    refreshStatuses();
+  }
+  function syncChoices(changed, name, source) {
+    for (const box of $('writerFields').querySelectorAll('.writer-pack-text')) {
+      if (!changed.includes(box.packSegment)) continue;
+      for (const select of box.querySelectorAll('.writer-chip')) {
+        if (select === source || select.dataset.choice !== name || ![...select.options].some(option => option.value === source.value)) continue;
+        select.value = source.value;
+        select.classList.remove('is-default');
+      }
     }
     refreshStatuses();
   }

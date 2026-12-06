@@ -4,6 +4,7 @@
 
    模板语法：
      {{甲|乙|丙}}   可点选的选项，第一个是默认值（典型所见）；选项可以为空，表示「不写」
+     {{#名称:甲|乙}} 有名称的选项：同名选项在入院至出院的各份文书里同步（术后第 N 天病程除外）
      {{?标签}}      必须按本例填写的空，未填时显示【待填写：标签】，不能核对和复制
      {side}         病例主体侧别（左 / 右 / 双）
      {diagnosis}    病例主体主要诊断
@@ -29,8 +30,9 @@ globalThis.HajimiWriterPacks = (() => {
       if (match[2]) parts.push({t: 'builtin', name: match[2]});
       else if (match[1].startsWith('?')) parts.push({t: 'blank', label: match[1].slice(1).trim(), value: ''});
       else {
-        const options = match[1].split('|');
-        parts.push({t: 'choice', options, value: options[0], touched: false});
+        const named = /^#([^:|]+):([\s\S]*)$/.exec(match[1]);
+        const options = (named ? named[2] : match[1]).split('|');
+        parts.push({t: 'choice', options, value: options[0], touched: false, ...(named ? {name: named[1].trim()} : {})});
       }
       last = match.index + match[0].length;
     }
@@ -168,8 +170,16 @@ globalThis.HajimiWriterPacks = (() => {
         const slot = Core.slot(doc, slotId);
         if (slot.segments.some(segment => segment.text.trim())) { skipped += 1; continue; }
         const parts = parse(template);
-        // 同名的空沿用本例已经填过的值（术后第 N 天病程除外）。
-        if (!target.postDay) for (const part of parts) if (part.t === 'blank') part.value = sharedValue(state, part.label);
+        // 同名的空和有名称的选项沿用本例已经填过、选过的值（术后第 N 天病程除外）。
+        if (!target.postDay) {
+          for (const part of parts) {
+            if (part.t === 'blank') part.value = sharedValue(state, part.label);
+            if (part.t === 'choice' && part.name) {
+              const chosen = sharedChoice(state, part.name);
+              if (chosen && part.options.includes(chosen.value)) Object.assign(part, {value: chosen.value, touched: chosen.touched});
+            }
+          }
+        }
         slot.segments = [];
         Core.addSegment(state, doc, slotId, {module: 'pack:' + pack.id, parts, text: render(parts, facts)});
         filled += 1;
@@ -208,7 +218,14 @@ globalThis.HajimiWriterPacks = (() => {
     }
     return '';
   }
-  // 修改片段：选项被点过即视为已看过（不再标为默认）；填空同步到其他文书里同名的空。返回受影响的段落。
+  function sharedChoice(state, name) {
+    for (const segment of sharedSegments(state)) {
+      const part = segment.parts.find(item => item.t === 'choice' && item.name === name && item.touched);
+      if (part) return part;
+    }
+    return null;
+  }
+  // 修改片段：选项被点过即视为已看过（不再标为默认）；空和有名称的选项同步到其他文书里同名的位置。返回受影响的段落。
   function setPart(state, segment, index, value) {
     const part = segment.parts?.[index];
     if (!part || part.t === 'text' || part.t === 'builtin') return [];
@@ -219,12 +236,21 @@ globalThis.HajimiWriterPacks = (() => {
     part.value = String(value);
     segment.text = render(segment.parts, state.facts);
     const changed = [segment];
-    if (part.t === 'blank' && sharedSegments(state).includes(segment)) {
+    const same = item => part.t === 'blank' ? item.t === 'blank' && item.label === part.label
+      : part.name && item.t === 'choice' && item.name === part.name && item.options.includes(part.value);
+    if ((part.t === 'blank' || part.name) && sharedSegments(state).includes(segment)) {
       for (const other of sharedSegments(state)) {
-        if (other === segment) continue;
         let hit = false;
-        for (const item of other.parts) if (item.t === 'blank' && item.label === part.label) { item.value = part.value; hit = true; }
-        if (hit) { other.text = render(other.parts, state.facts); changed.push(other); }
+        for (const item of other.parts) {
+          if (item === part || !same(item)) continue;
+          item.value = part.value;
+          if (part.t === 'choice') item.touched = true;
+          hit = true;
+        }
+        if (hit) {
+          other.text = render(other.parts, state.facts);
+          if (other !== segment) changed.push(other);
+        }
       }
     }
     return changed;

@@ -186,3 +186,31 @@ test('关联病种包：伴并发症的病种包按栏覆盖基础包，两者�
   assert.equal(segmentOf(state, 'admission', 'specialty').text, '右侧肿胀，足背伸无力。');
   assert.ok(Packs.register([{id: 'pack-rel-orphan', extends: 'pack-nope', title: 'x', docs: {}}]).some(message => message.includes('基础病种包 pack-nope 不存在')));
 });
+
+test('有名称的选项在各份文书里同步，术后各天和无名称的选项不同步', () => {
+  Packs.register([fixture({id: 'pack-named', docs: {
+    admission: {hpi: '病程{{#病程:5年|3年}}，{{阴性|阳性}}。', specialty: '麻醉{{#麻醉:腰麻|全麻}}。'},
+    first: {features: '病程{{#病程:5年|3年}}，{{阴性|阳性}}。'},
+    operation: {anesthesia: '{{#麻醉:腰麻|全麻}}'},
+    'postday-1': {exam: '病程{{#病程:5年|3年}}。'}
+  }})]);
+  const state = freshCase();
+  Packs.apply(state, Packs.byId('pack-named'));
+  const hpi = segmentOf(state, 'admission', 'hpi');
+  assert.deepEqual(hpi.parts[1], {t: 'choice', options: ['5年', '3年'], value: '5年', touched: false, name: '病程'});
+  const changed = Packs.setPart(state, hpi, 1, '3年');
+  assert.equal(changed.length, 2);
+  const features = segmentOf(state, 'first', 'features');
+  assert.equal(features.text, '病程3年，阴性。');
+  assert.equal(features.parts[1].touched, true, '同步过来的选项也算已看过');
+  Packs.setPart(state, hpi, 3, '阳性');
+  assert.equal(features.text, '病程3年，阴性。', '无名称的选项不同步');
+  assert.equal(segmentOf(state, Core.dailyKeys(state)[0], 'exam').text, '病程5年。', '术后各天不同步');
+  Packs.setPart(state, segmentOf(state, 'operation', 'anesthesia'), 0, '全麻');
+  assert.equal(segmentOf(state, 'admission', 'specialty').text, '麻醉全麻。');
+  // 之后再加的文书沿用已选的值。
+  Core.removeDoc(state, 'first');
+  Packs.apply(state, Packs.byId('pack-named'));
+  assert.equal(segmentOf(state, 'first', 'features').text, '病程3年，阴性。');
+  assert.equal(Packs.problems(fixture({id: 'pack-named-bad', docs: {admission: {hpi: '{{#:甲|乙}}'}}})).length, 0, '空名称按普通选项处理');
+});
