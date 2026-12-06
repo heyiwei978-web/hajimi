@@ -215,8 +215,8 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
   assert.equal(Packs.problems(fixture({id: 'pack-named-bad', docs: {admission: {hpi: '{{#:甲|乙}}'}}})).length, 0, '空名称按普通选项处理');
 });
 
-test('关节置换病种包（TKA、THA）：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
-  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa'];
+test('关节置换与创伤病种包：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
+  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal'];
   for (const id of ids) {
     const pack = Packs.byId(id);
     assert.ok(pack?.ready, id);
@@ -251,4 +251,38 @@ test('关节置换病种包（TKA、THA）：除侧别外全部预设，没有�
   Packs.setPart(tka, hpi, hpi.parts.findIndex(part => part.name === '病程'), '10年');
   assert.match(segmentOf(tka, 'first', 'features').text, /活动受限10年/);
   assert.match(segmentOf(tka, 'discharge', 'admission').text, /活动受限10年/);
+});
+
+test('胫骨平台骨折基础包与伴腓总神经损伤关联包：各自独立、互相关联，神经相关内容只在关联包里', () => {
+  const base = Packs.byId('pack-guke-tibial-plateau');
+  const nerve = Packs.byId('pack-guke-tibial-plateau-peroneal');
+  assert.equal(nerve.extends, base.id);
+  assert.deepEqual(Packs.relatedOf(base).map(pack => pack.id), [nerve.id]);
+  assert.deepEqual(Packs.relatedOf(nerve).map(pack => pack.id), [base.id]);
+  const a = freshCase('左侧');
+  Packs.apply(a, base);
+  const b = freshCase('左侧');
+  Packs.apply(b, nerve);
+  assert.equal(a.facts.diagnosis, '左胫骨平台骨折');
+  assert.equal(b.facts.diagnosis, '左胫骨平台骨折伴左腓总神经损伤');
+  assert.equal(a.facts.treatmentName, b.facts.treatmentName);
+  const text = (state, key, slot) => segmentOf(state, key, slot).text;
+  assert.match(text(a, 'admission', 'specialty'), /踝及足趾背伸、跖屈有力/);
+  assert.match(text(b, 'admission', 'specialty'), /踝背伸肌力0级[\s\S]*足下垂/);
+  assert.doesNotMatch(Object.values(a.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join(''), /踝足矫形器|显露腓总神经|伴.腓总神经损伤|足下垂/, '基础包不含神经损伤的诊疗内容');
+  assert.match(text(b, 'discharge', 'orders'), /踝足矫形器[\s\S]*肌电图/);
+  assert.match(text(b, 'operation', 'process'), /显露腓总神经/);
+  assert.match(text(a, 'operation', 'process'), /注意保护腓总神经/);
+  assert.match(text(a, 'admission', 'aux'), /Schatzker Ⅱ型/);
+  // 骨筋膜室综合征的观察写进术后各天。
+  for (const key of Core.dailyKeys(a)) assert.match(text(a, key, 'exam'), /骨筋膜室|小腿软/);
+});
+
+test('病种包生成的文字没有「术术后」等重复字', () => {
+  for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
+    const state = freshCase('右侧');
+    Packs.apply(state, pack);
+    const all = Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
+    assert.doesNotMatch(all, /术术后|平台平台|，，|。。|；；|、、/, pack.id);
+  }
 });
