@@ -236,6 +236,8 @@ globalThis.HajimiWriterCore = (() => {
     const segment = {id: 's' + state.segSeq, module: fields.module || 'free', text: String(fields.text || ''), checkedSig: ''};
     // 配件生成的段落记下参数和生成时的文字，用来判断是否已手改、重新生成。
     if (segment.module !== 'free') Object.assign(segment, {params: fields.params || {}, generated: segment.text, sideDependent: Boolean(fields.sideDependent)});
+    // 病种包段落按片段（文字、选项、空）生成，文字随片段和主体信息更新。
+    if (fields.parts) segment.parts = fields.parts;
     const target = slot(doc, slotId);
     target.segments.push(segment);
     if (segment.text.trim()) target.na = false;

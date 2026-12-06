@@ -3513,8 +3513,10 @@ test('orthopedic exam keeps sides and templates separate and fills only the exam
 async function writerStatus(page, pattern) {
   await page.waitForFunction(source=>new RegExp(source).test(document.getElementById('writerStatus').textContent), pattern.source);
 }
-async function writerPage(width, authenticated=true) {
+async function writerPage(width, authenticated=true, advanced=true) {
   const opened = await pageFor(width, {permissions:['clipboard-read','clipboard-write']});
+  // 逐段核对、配件、栏目设置在「高级编辑」里；这些用例默认打开高级编辑。
+  if (advanced) await opened.context.addInitScript(()=>{try{localStorage.setItem('hajimi-writer-ui-v1',JSON.stringify({advanced:true}));}catch{}});
   await opened.context.route('**/api/session',route=>route.fulfill({json:{authenticated,user:authenticated?'fixture':null}}));
   const requests=[];
   opened.page.on('request',request=>{const url=new URL(request.url());if(url.origin===base&&/^\/api\//.test(url.pathname))requests.push(url.pathname);});
@@ -3689,6 +3691,25 @@ test('writer installs an orthopaedic exam module into a slot and keeps it tied t
     await segment.locator('.writer-input').fill('右膝关节：屈曲100°，手改。');
     assert.match(await segment.locator('.writer-module-note').innerText(), /已手改/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer simple mode hides advanced controls and remembers the choice', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科情况$/})});
+    assert.equal(await page.locator('#writerAdvanced').isChecked(), false);
+    assert.equal(await specialty.getByRole('button',{name:'专科情况 加一段'}).isVisible(), false);
+    assert.equal(await specialty.getByRole('button',{name:/^标为已核对/}).isVisible(), false);
+    assert.equal(await page.locator('#writerLayout').isVisible(), false);
+    assert.equal(await page.locator('#writerCopyDoc').isVisible(), false);
+    assert.equal(await specialty.getByRole('button',{name:'复制本栏'}).isVisible(), true);
+    assert.equal(await page.locator('#writerCheckCopy').innerText(), '确认并复制整份');
+    await page.locator('#writerAdvanced').check();
+    assert.equal(await specialty.getByRole('button',{name:'专科情况 加一段'}).isVisible(), true);
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.locator('#writerAdvanced').isChecked(), true, '界面偏好保留');
     assert.deepEqual(errors, []);
   } finally {await context.close();}
 });

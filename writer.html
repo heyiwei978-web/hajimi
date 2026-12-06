@@ -37,7 +37,14 @@
         <h2>病例主体</h2>
         <button type="button" id="writerClear" class="writer-button writer-secondary">清空本例</button>
       </div>
-      <p class="writer-tip">主体决定能装哪些文书和配件。主要诊断和诊疗方式改了，依赖它们的栏目会回到待核对。</p>
+      <p class="writer-tip">先选侧别和病种包，一键生成整套文书；之后只改本例不一样的地方。</p>
+      <div class="writer-pack-pick">
+        <label class="writer-field">病种包
+          <select id="writerPack"><option value="">不使用病种包</option></select>
+        </label>
+        <button type="button" id="writerApplyPack" class="writer-button">按病种包生成整套</button>
+      </div>
+      <div id="writerPackRelated" class="writer-pack-related" hidden></div>
       <div class="writer-grid">
         <label class="writer-field writer-span">主要诊断 <em>必填</em>
           <input name="diagnosis" maxlength="200" autocomplete="off" placeholder="已确认的主要诊断，供各文书诊断栏带入">
@@ -89,7 +96,10 @@
             <h2 id="writerDocTitle" tabindex="-1"></h2>
             <p id="writerDeadline" class="writer-deadline"></p>
           </div>
-          <label class="writer-done"><input type="checkbox" id="writerDone"> 已在医院系统完成</label>
+          <div class="writer-doc-toggles">
+            <label class="writer-done"><input type="checkbox" id="writerDone"> 已在医院系统完成</label>
+            <label class="writer-done"><input type="checkbox" id="writerAdvanced"> 高级编辑</label>
+          </div>
         </div>
         <label id="writerRecordAtField" class="writer-field writer-record-at" hidden>本份记录时间
           <input type="datetime-local" id="writerRecordAt">
@@ -100,11 +110,11 @@
         </details>
         <div id="writerFields" class="writer-fields"></div>
         <div class="writer-doc-actions">
-          <button type="button" id="writerCheckCopy" class="writer-button">一次核对并复制整份</button>
-          <button type="button" id="writerCopyDoc" class="writer-button writer-secondary">复制已核对的整份</button>
+          <button type="button" id="writerCheckCopy" class="writer-button">确认并复制整份</button>
+          <button type="button" id="writerCopyDoc" class="writer-button writer-secondary writer-advanced-only">复制已核对的整份</button>
           <button type="button" id="writerRemoveDoc" class="writer-button writer-danger">移除这份文书</button>
         </div>
-        <details class="writer-layout" id="writerLayout">
+        <details class="writer-layout writer-advanced-only" id="writerLayout">
           <summary>调整栏目以对齐医院输入框</summary>
           <p class="writer-tip">栏名、顺序和附加栏保存在本浏览器，供以后每个病例使用，不含病例内容。改栏名会让该栏回到待核对。</p>
           <ol id="writerLayoutList" class="writer-layout-list"></ol>
@@ -131,6 +141,7 @@
 <script defer src="/writer-modules.js?v=1"></script>
 <script defer src="/writer-modules-ortho.js?v=1"></script>
 <script defer src="/writer-modules-plan.js?v=1"></script>
+<script defer src="/writer-packs.js?v=1"></script>
 <script defer src="/writer.js?v=1"></script>
 <script defer src="/workspace.js?v=20261009-layout1"></script>
 </body>
