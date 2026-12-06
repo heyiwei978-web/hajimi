@@ -164,3 +164,26 @@ test('主体时间直接写进文字；同名的空填一次同步到入院至�
   Packs.apply(state, Packs.byId('pack-shared'));
   assert.equal(segmentOf(state, 'first', 'features').text, '病程虚构病程。');
 });
+
+test('TKA 病种包：只含按病种不变的描述，示例病人的事实都已去掉', () => {
+  const pack = Packs.byId('pack-guke-tka');
+  assert.ok(pack?.ready);
+  assert.equal(pack.treatment.kind, 'surgery');
+  const texts = [pack.diagnosis, pack.treatment.name, ...Object.values(pack.docs).flatMap(Object.values)];
+  for (const text of texts) {
+    assert.doesNotMatch(text, /某某|床号|住院号|20\d\d-|\d+月\d+日|\d+\s*(mL|ml|mmHg|mmol\/L|g\/L|°|次\/分|米)|×10/, text.slice(0, 40));
+  }
+  assert.deepEqual(Object.keys(pack.docs), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', 'postday-1', 'postday-2', 'postday-3', 'discharge']);
+  assert.equal(pack.docs.operation.intraDiagnosis, undefined, '术中诊断不预填');
+  assert.equal(pack.docs.discharge.dischargeDiagnosis, undefined, '出院诊断不预填');
+  const state = freshCase('左侧');
+  Object.assign(state.facts, {plannedAt: '2026-12-08T09:00', surgeryStartAt: '2026-12-08T09:05', surgeryEndAt: '2026-12-08T10:40'});
+  const result = Packs.apply(state, pack);
+  assert.equal(state.facts.diagnosis, '左膝骨关节炎');
+  assert.equal(state.facts.treatmentName, '左全膝关节置换术');
+  assert.ok(result.filled >= 30);
+  assert.deepEqual(Core.dailyKeys(state).map(key => state.docs[key].postDay), [1, 2, 3]);
+  assert.match(segmentOf(state, 'first', 'plan').text, /拟于12月8日行左全膝关节置换术/);
+  assert.match(segmentOf(state, 'postop', 'brief').text, /手术于09:05开始、10:40结束/);
+  assert.match(segmentOf(state, 'admission', 'specialty').text, /^左膝轻度内翻畸形/);
+});

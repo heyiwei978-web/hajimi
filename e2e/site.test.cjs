@@ -3713,3 +3713,51 @@ test('writer simple mode hides advanced controls and remembers the choice', asyn
     assert.deepEqual(errors, []);
   } finally {await context.close();}
 });
+
+test('writer generates a TKA case from the disease pack and copies a document after filling the blanks', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /请先选择病种包/);
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /请先选适用侧别/);
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerCase [name=plannedAt]').fill('2026-12-08T09:00');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成：填入 \d+ 栏/);
+    assert.equal(await page.locator('#writerCase [name=diagnosis]').inputValue(), '右膝骨关节炎');
+    assert.equal(await page.locator('#writerCase [name=treatmentName]').inputValue(), '右全膝关节置换术');
+    assert.match(await page.locator('#writerTodo').innerText(), /术后第 1 天病程[\s\S]*术后第 3 天病程/);
+    // 入院记录：默认选项标黄，点改后变正常；填写的空同步到首次病程。
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科情况$/})});
+    const firstChip = specialty.locator('.writer-chip').first();
+    assert.match(await firstChip.getAttribute('class'), /is-default/);
+    await firstChip.selectOption('外翻');
+    assert.doesNotMatch(await firstChip.getAttribute('class'), /is-default/);
+    await specialty.getByRole('textbox',{name:/主动活动度/}).fill('5°～95°');
+    await specialty.getByRole('textbox',{name:/被动活动度/}).fill('0°～100°');
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
+    const features = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^病例特点$/})});
+    assert.equal(await features.getByRole('textbox',{name:/主动活动度/}).inputValue(), '5°～95°', '同名的空已同步');
+    await features.getByRole('textbox',{name:/病程/}).fill('8年');
+    await features.getByRole('textbox',{name:/入院检验及心电图结果/}).fill('虚构检验结果');
+    // 确认整份：有默认选项时先确认一次，然后复制。
+    let asked='';
+    page.once('dialog', dialog => {asked=dialog.message();dialog.accept();});
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份首次病程记录/);
+    assert.match(asked, /处默认选项/);
+    const copied = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(copied, /^病例特点：\n患者因“右膝关节疼痛伴活动受限8年”入院/);
+    assert.match(copied, /拟于12月8日行右全膝关节置换术/);
+    assert.doesNotMatch(copied, /【待填写/);
+    // 改侧别后文字跟着改，需要重新确认。
+    await page.locator('#writerCase [name=side]').selectOption('左侧');
+    assert.equal(await page.locator('#writerCase [name=diagnosis]').inputValue(), '左膝骨关节炎');
+    assert.match(await features.locator('.writer-pack-text').innerText(), /左膝关节疼痛/);
+    assert.equal(await features.getAttribute('data-status'), 'pending');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
