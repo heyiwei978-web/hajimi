@@ -216,7 +216,7 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
 });
 
 test('关节置换与创伤病种包：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
-  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm'];
+  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus'];
   for (const id of ids) {
     const pack = Packs.byId(id);
     assert.ok(pack?.ready, id);
@@ -330,4 +330,23 @@ test('病种包不写不确定的内容：没有「必要时」「如有」「�
       }
     }
   }
+});
+
+test('桡骨远端、肱骨近端、肘关节恐怖三联征、髌骨、跟骨骨折病种包：只选侧别即生成整套，关键步骤齐全', () => {
+  const textOf = state => Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
+  const make = id => { const state = freshCase('右侧'); Packs.apply(state, Packs.byId(id)); return state; };
+  const cases = {
+    'pack-guke-distal-radius': ['右桡骨远端骨折', /桡侧腕屈肌[\s\S]*掌侧锁定钢板[\s\S]*下尺桡关节/],
+    'pack-guke-proximal-humerus': ['右肱骨近端骨折', /三角肌胸大肌入路[\s\S]*内侧距螺钉[\s\S]*缝线孔/],
+    'pack-guke-terrible-triad': ['右肘关节恐怖三联征', /桡骨头假体[\s\S]*冠突[\s\S]*外侧副韧带复合体/],
+    'pack-guke-patella': ['右髌骨骨折', /“8”字[\s\S]*屈膝至90°[\s\S]*支持带/],
+    'pack-guke-calcaneus': ['右跟骨骨折', /跗骨窦[\s\S]*腓肠神经[\s\S]*Böhler角/]
+  };
+  for (const [id, [diagnosis, steps]] of Object.entries(cases)) {
+    const state = make(id);
+    assert.equal(state.facts.diagnosis, diagnosis, id);
+    assert.match(segmentOf(state, 'operation', 'process').text, steps, id);
+    assert.match(textOf(state), /手术时机|入院后第\d天/, id);
+  }
+  assert.match(textOf(make('pack-guke-calcaneus')), /胸腰椎[\s\S]*未见骨折/, '跟骨骨折排查腰椎');
 });
