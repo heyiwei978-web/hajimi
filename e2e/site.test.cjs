@@ -3747,7 +3747,7 @@ test('writer generates an arthroplasty case from the disease pack with only the 
     assert.match(asked, /处默认选项/);
     const copied = await page.evaluate(()=>navigator.clipboard.readText());
     assert.match(copied, /^病例特点：\n患者因“右膝关节疼痛伴活动受限10年”入院/);
-    assert.match(copied, /择期行右全膝关节置换术/);
+    assert.match(copied, /于入院后第2天行右全膝关节置换术/);
     assert.doesNotMatch(copied, /【待填写/);
     // 改侧别后文字跟着改，需要重新确认。
     await page.locator('#writerCase [name=side]').selectOption('左侧');
