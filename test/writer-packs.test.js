@@ -319,3 +319,15 @@ test('股骨颈骨折全髋与人工股骨头置换、粗隆间骨折、胫腓�
     for (const key of Core.dailyKeys(state)) assert.match(segmentOf(state, key, 'exam').text, /骨筋膜室|小腿软/);
   }
 });
+
+test('病种包不写不确定的内容：没有「必要时」「如有」「待…排除」「视情况」等，含所有可选项', () => {
+  const vague = /必要时|如有|如出现|若有|视情况|酌情|可考虑|待[^填]|进一步(排除|评估|检查)|暂不|按评估|争取|尽快|尽早|左右(?!侧)|\d～\d+(周|个月)|复评调整|需关注|需继续观察|需动态观察|拟于|及时(就诊|复诊)|按需/;
+  for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
+    for (const [key, slots] of Object.entries(pack.docs)) {
+      for (const [slot, text] of Object.entries(slots)) {
+        const hit = String(text).match(vague);
+        assert.equal(hit, null, pack.id + ' ' + key + '.' + slot + ' 含不确定写法「' + (hit && hit[0]) + '」');
+      }
+    }
+  }
+});
