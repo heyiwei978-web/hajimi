@@ -3,6 +3,7 @@
    默认按中老年跌倒手掌撑地、关节内简单骨折伴背侧移位（AO/OTA 2R3C1）、急诊闭合复位石膏固定后仍不满足复位标准、经桡侧腕屈肌（FCR）入路掌侧锁定钢板固定书写。
    参考：AAOS/ASSH《Management of Distal Radius Fractures》临床实践指南（2020）：复位后桡骨短缩>3mm、背倾>10°或关节面台阶>2mm 建议手术，
    稳定固定后早期活动腕关节；AO Surgery Reference — Distal radius（volar plating, FCR approach）；StatPearls: Distal Radius Fractures。
+   关联包 pack-guke-distal-radius-cts：伴急性腕管综合征（复位后正中神经症状进行性加重），入院当天急诊行骨折内固定＋腕管松解。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -83,10 +84,67 @@
     }
   };
 
+
+  // 关联包：在基础包上逐栏替换（'*' 表示所有栏），只登记和基础包不同的栏；替换落空记入 problems。
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  const TPD = '{{#两点辨别觉:10mm|8mm|12mm}}';
+  const cts = variant([
+    ['admission', 'hpi', '无手指麻木，无昏迷', '无昏迷'],
+    ['admission', 'hpi', '，收入院。', '。复位后约{{#麻木出现:2小时|3小时|1小时}}出现拇指、示指、中指麻木，并进行性加重，伴腕部胀痛加剧，收入院。'],
+    ['admission', 'specialty', '拇指、示指、中指掌侧及环指桡侧半感觉正常', '拇指、示指、中指掌侧及环指桡侧半感觉减退，两点辨别觉约' + TPD + '（健侧5mm）'],
+    ['admission', 'specialty', '拇指对掌、手指屈伸及分指并指有力', '拇短展肌肌力4级，拇指对掌力弱，被动伸指时腕掌侧疼痛加重，手指屈伸及分指并指有力'],
+    ['first', 'features', '入院，' + HISTORY + '。查体', '入院，复位后正中神经支配区麻木进行性加重，' + HISTORY + '。查体'],
+    ['first', 'features', '正中神经、尺神经及桡神经支配区感觉运动正常', '正中神经支配区感觉减退，两点辨别觉约' + TPD + '，拇指对掌力弱，尺神经及桡神经支配区感觉运动正常'],
+    ['first', 'basis', '3. X线及CT示' + FRACTURE + '。', '3. X线及CT示' + FRACTURE + '。\n4. 复位后正中神经支配区麻木进行性加重，两点辨别觉增大，拇指对掌力弱。'],
+    ['first', 'differential', '3. 急性腕管综合征：正中神经支配区感觉及拇指对掌正常，不支持。', '3. 正中神经挫伤：伤后即刻出现，症状不进行性加重；本例复位后麻木进行性加重、两点辨别觉增大，为急性腕管综合征，可排除单纯神经挫伤。'],
+    ['first', 'plan', '3. 观察手指血运、肿胀及正中神经支配区感觉。', '3. 每小时观察正中神经支配区感觉、两点辨别觉及拇指对掌。'],
+    ['first', 'plan', '，计划入院后' + TIMING + '行{treatment}。', '；合并急性腕管综合征，于入院当天急诊行{treatment}。'],
+    ['attending', 'condition', '无手指麻木', '拇指、示指、中指麻木进行性加重'],
+    ['attending', 'condition', '正中神经支配区感觉正常', '正中神经支配区感觉减退，两点辨别觉约' + TPD + '，拇指对掌力弱'],
+    ['attending', 'opinion', '可早期活动腕关节。', '可早期活动腕关节。合并急性腕管综合征，正中神经受压进行性加重，急诊行腕管松解，同期行掌侧锁定钢板固定。'],
+    ['attending', 'plan', '于入院后' + TIMING + '经桡侧腕屈肌入路行{treatment}；继续抬高患肢、消肿及手指活动。', '于入院当天急诊经桡侧腕屈肌入路及腕管切口行{treatment}。'],
+    ['preop', 'indication', '具备切开复位内固定指征。', '具备切开复位内固定指征；合并急性腕管综合征，正中神经支配区麻木进行性加重，具备急诊腕管松解指征。'],
+    ['preop', 'prep', '固定后检查下尺桡关节稳定性。', '固定后检查下尺桡关节稳定性；另作腕管切口全长切开腕横韧带，保护正中神经返支及掌浅弓。'],
+    ['operation', 'process', '检查下尺桡关节稳定，前臂旋转活动无阻挡。', '检查下尺桡关节稳定，前臂旋转活动无阻挡。于掌侧沿环指桡侧缘延长线、远侧腕横纹远端作腕管切口，长约{{3cm|4cm}}，切开掌腱膜，全长切开腕横韧带，见正中神经受压、充血水肿，松解后神经张力解除，保护正中神经返支及掌浅弓。'],
+    ['postop', 'brief', '掌侧锁定钢板固定，', '掌侧锁定钢板固定，同期腕管松解，'],
+    ['postop', 'watch', '正中神经支配区感觉，', '正中神经支配区感觉、两点辨别觉恢复情况，'],
+    ['postday-1', 'change', '无手指麻木', '拇指、示指、中指麻木较术前减轻'],
+    ['postday-1', 'exam', '拇指、示指、中指感觉正常', '拇指、示指、中指感觉较术前改善'],
+    ['postday-2', 'change', '无手指麻木', '手指麻木较前减轻'],
+    ['postday-2', 'exam', '手指末梢血运良好，感觉运动正常', '手指末梢血运良好，正中神经支配区感觉较前改善'],
+    ['postday-3', 'change', '无手指麻木', '手指麻木较前减轻'],
+    ['postday-3', 'exam', '手指末梢血运良好，感觉运动正常', '手指末梢血运良好，正中神经支配区感觉较前改善'],
+    ['discharge', 'admission', '桡骨远端压痛、骨擦感，', '桡骨远端压痛、骨擦感，复位后正中神经支配区麻木进行性加重，'],
+    ['discharge', 'course', '于入院后' + TIMING + '在', '于入院当天急诊在'],
+    ['discharge', 'status', '手指末梢血运良好，感觉正常，', '手指末梢血运良好，正中神经支配区麻木较术前明显减轻，'],
+    ['discharge', 'orders', '门诊复查{side}腕关节正侧位X线。', '门诊复查{side}腕关节正侧位X线及正中神经感觉、两点辨别觉和拇指对掌功能。']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-distal-radius', title: '桡骨远端骨折 · 掌侧锁定钢板内固定', diagnosis: '{side}桡骨远端骨折',
       treatment: {kind: 'surgery', name: '{side}桡骨远端骨折切开复位掌侧锁定钢板内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 AAOS/ASSH 桡骨远端骨折临床实践指南（2020）、AO Surgery Reference（Distal radius）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 AAOS/ASSH 桡骨远端骨折临床实践指南（2020）、AO Surgery Reference（Distal radius）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-distal-radius-cts', extends: 'pack-guke-distal-radius', title: '桡骨远端骨折伴急性腕管综合征 · 掌侧锁定钢板＋腕管松解',
+      diagnosis: '{side}桡骨远端骨折伴{side}急性腕管综合征',
+      treatment: {kind: 'surgery', name: '{side}桡骨远端骨折切开复位掌侧锁定钢板内固定、腕管松解术'}, docs: cts,
+      ready: true, source: {author: 'Claude，按 Acute Carpal Tunnel Syndrome: A Review of Current Literature（Orthop Clin North Am 2016）等文献：复位后正中神经症状进行性加重、两点辨别觉增大为急性腕管综合征，需急诊腕管松解', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('桡骨远端骨折病种包格式有误：', errors);
 })();

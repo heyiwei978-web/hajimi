@@ -216,7 +216,7 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
 });
 
 test('关节置换与创伤病种包：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
-  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus'];
+  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif'];
   for (const id of ids) {
     const pack = Packs.byId(id);
     assert.ok(pack?.ready, id);
@@ -349,4 +349,26 @@ test('桡骨远端、肱骨近端、肘关节恐怖三联征、髌骨、跟骨�
     assert.match(textOf(state), /手术时机|入院后第\d天/, id);
   }
   assert.match(textOf(make('pack-guke-calcaneus')), /胸腰椎[\s\S]*未见骨折/, '跟骨骨折排查腰椎');
+});
+
+test('第三组关联包：继承基础包，只在关联包里出现并发症或术式差异', () => {
+  const textOf = state => Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
+  const make = id => { const state = freshCase('左侧'); Packs.apply(state, Packs.byId(id)); return state; };
+  const pairs = [
+    ['pack-guke-distal-radius', 'pack-guke-distal-radius-cts', /腕横韧带/, '左桡骨远端骨折伴左急性腕管综合征'],
+    ['pack-guke-proximal-humerus', 'pack-guke-proximal-humerus-axillary', /三角肌未触及收缩/, '左肱骨近端骨折伴左腋神经损伤'],
+    ['pack-guke-calcaneus', 'pack-guke-calcaneus-lumbar', /胸腰骶支具/, '左跟骨骨折伴L1椎体压缩骨折'],
+    ['pack-guke-terrible-triad', 'pack-guke-terrible-triad-orif', /无头加压螺钉/, '左肘关节恐怖三联征']
+  ];
+  for (const [baseId, id, marker, diagnosis] of pairs) {
+    assert.equal(Packs.byId(id).extends, baseId);
+    assert.deepEqual(Packs.relatedOf(Packs.byId(id)).map(pack => pack.id), [baseId]);
+    const base = make(baseId);
+    const pack = make(id);
+    assert.equal(pack.facts.diagnosis, diagnosis);
+    assert.match(textOf(pack), marker, id);
+    assert.doesNotMatch(textOf(base), marker, baseId);
+  }
+  assert.match(segmentOf(make('pack-guke-distal-radius-cts'), 'first', 'plan').text, /入院当天急诊/);
+  assert.doesNotMatch(textOf(make('pack-guke-terrible-triad-orif')), /假体|Mason Ⅲ/);
 });

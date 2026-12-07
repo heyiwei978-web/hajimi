@@ -4,6 +4,7 @@
    经外侧（Kocher）入路行桡骨头置换、冠突及前关节囊套索缝合经骨隧道固定、外侧副韧带复合体锚钉修复，修复后30°～130°屈伸稳定，不行内侧副韧带修复及外固定架书写。
    参考：Pugh 等标准手术方案（J Bone Joint Surg Am 2004）及 Terrible triad injuries of the elbow: does the coronoid always need to be fixed?（Clin Orthop Relat Res 2014）：
    固定冠突、修复或置换桡骨头、修复外侧副韧带复合体，残余不稳定时修复内侧副韧带或加用铰链外固定架；StatPearls: Terrible Triad of the Elbow；AO Surgery Reference — Proximal forearm。
+   关联包 pack-guke-terrible-triad-orif：桡骨头为 Mason Ⅱ型 2 块骨折、可解剖复位时，改为无头加压螺钉内固定，其余同基础包。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -82,10 +83,51 @@
     }
   };
 
+
+  // 关联包：在基础包上逐栏替换（'*' 表示所有栏），只登记和基础包不同的栏；替换落空记入 problems。
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  const orif = variant([
+    ['*', '', '桡骨头粉碎骨折（Mason Ⅲ型）', '桡骨头骨折（Mason Ⅱ型）'],
+    ['*', '', '骨折块{{#骨折块:3块以上|4块|3块}}', '骨折块2块，外侧骨块约占关节面{{#骨块范围:30%|25%|40%}}，移位约{{#骨块移位:3mm|2.5mm|4mm}}'],
+    ['operation', 'process', '桡骨头粉碎骨折，', '桡骨头部分关节面骨折，'],
+    ['attending', 'opinion', '桡骨头粉碎骨折块3块以上，内固定难以获得稳定，行桡骨头置换；', '桡骨头为2块部分关节面骨折，骨块完整，可解剖复位，行切开复位无头加压螺钉内固定；'],
+    ['attending', 'plan', '桡骨头假体及锚钉准备', '无头加压螺钉及锚钉准备'],
+    ['preop', 'indication', '桡骨头粉碎骨折无法内固定，具备桡骨头置换、冠突固定及外侧副韧带修复指征', '桡骨头部分关节面骨折移位，具备桡骨头切开复位内固定、冠突固定及外侧副韧带修复指征'],
+    ['preop', 'prep', '桡骨头假体、锚钉', '无头加压螺钉、锚钉'],
+    ['preop', 'prep', '取出的桡骨头骨块拼合测量假体直径，假体高度与尺骨冠突外侧缘平齐，避免过长；', '桡骨头骨块解剖复位，螺钉置于安全区内并埋头于软骨下，不影响上尺桡关节；'],
+    ['operation', 'process', '清除关节内血肿及游离骨块，取出桡骨头骨折块拼合测量直径，于桡骨颈骨折处修整截骨面。经桡骨头缺损处显露冠突，', '清除关节内血肿及游离小骨块，向外侧翻开桡骨头骨折块，经骨折间隙及前方关节囊显露冠突，'],
+    ['operation', 'process', '扩髓后置入桡骨头假体试模，复位后检查假体高度与尺骨冠突外侧缘平齐，肱桡关节匹配，前臂旋转无阻挡，植入桡骨头假体，型号见植入物登记。', '复位桡骨头骨折块，恢复关节面平整，克氏针临时固定，于安全区内置入无头加压螺钉2枚，埋头于软骨下，透视示关节面平整、螺钉长度合适，前臂旋转无阻挡，内固定型号见植入物登记。'],
+    ['postop', 'brief', '置入桡骨头假体，', '桡骨头骨折无头加压螺钉固定，'],
+    ['postday-2', 'exam', '桡骨头假体及锚钉位置良好', '桡骨头骨折复位良好，螺钉及锚钉位置良好'],
+    ['discharge', 'course', '桡骨头置换，', '桡骨头骨折切开复位无头加压螺钉内固定，'],
+    ['discharge', 'course', '假体及锚钉位置良好', '桡骨头骨折复位良好，螺钉及锚钉位置良好']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-terrible-triad', title: '肘关节恐怖三联征 · 桡骨头置换＋冠突固定＋外侧副韧带修复', diagnosis: '{side}肘关节恐怖三联征',
       treatment: {kind: 'surgery', name: '{side}桡骨头置换、尺骨冠突骨折缝合固定、肘关节外侧副韧带修复术'}, docs,
-      ready: true, source: {author: 'Claude，按 Pugh 等恐怖三联征标准手术方案（JBJS Am 2004）、Clin Orthop Relat Res 2014、StatPearls、AO Surgery Reference 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Pugh 等恐怖三联征标准手术方案（JBJS Am 2004）、Clin Orthop Relat Res 2014、StatPearls、AO Surgery Reference 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-terrible-triad-orif', extends: 'pack-guke-terrible-triad', title: '肘关节恐怖三联征（桡骨头可固定）· 桡骨头内固定＋冠突固定＋外侧副韧带修复',
+      diagnosis: '{side}肘关节恐怖三联征',
+      treatment: {kind: 'surgery', name: '{side}桡骨头骨折切开复位内固定、尺骨冠突骨折缝合固定、肘关节外侧副韧带修复术'}, docs: orif,
+      ready: true, source: {author: 'Claude，按 Pugh 等恐怖三联征标准手术方案（桡骨头能固定则内固定，否则置换）、StatPearls、AO Surgery Reference（Radial head）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('肘关节恐怖三联征病种包格式有误：', errors);
 })();

@@ -4,6 +4,7 @@
    参考：AO Surgery Reference — Proximal humerus（ORIF plate fixation：内侧距支撑、经肩袖止点的中和缝线、钢板勿过高撞击肩峰）；
    Current concepts in locking plate fixation of proximal humerus fractures（J Orthop Surg Res 2017：内侧皮质复位与内侧距螺钉）；
    StatPearls: Proximal Humerus Fractures；国家卫生健康委《老年髋部骨折诊疗与管理指南（2022年版）》中脆性骨折抗骨质疏松治疗原则。
+   关联包 pack-guke-proximal-humerus-axillary：伴腋神经损伤（闭合性牵拉伤），术中触及腋神经确认连续性，肌电图随访。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -82,10 +83,50 @@
     }
   };
 
+
+  // 关联包：在基础包上逐栏替换（'*' 表示所有栏），只登记和基础包不同的栏；替换落空记入 problems。
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  const axillary = variant([
+    ['admission', 'hpi', '无上肢麻木', '伤后即出现{side}肩外侧麻木，上臂不能外展'],
+    ['admission', 'specialty', '肩外侧（三角肌区）皮肤感觉正常，三角肌可触及收缩', '肩外侧（三角肌区）皮肤感觉减退，三角肌未触及收缩，肌力{{#三角肌肌力:0级|1级}}；肌皮神经、桡神经、正中神经及尺神经支配区感觉运动正常'],
+    ['*', '', '肩外侧感觉正常，三角肌可触及收缩', '肩外侧感觉减退，三角肌未触及收缩'],
+    ['*', '', '肩外侧感觉正常，三角肌可收缩', '肩外侧感觉减退，三角肌未触及收缩'],
+    ['first', 'basis', '3. X线及CT示' + FRACTURE + '。', '3. X线及CT示' + FRACTURE + '。\n4. 伤后肩外侧感觉减退，三角肌未触及收缩，为腋神经损伤。'],
+    ['first', 'differential', '3. 腋神经损伤：肩外侧皮肤感觉正常，三角肌可收缩，不支持。', '3. 臂丛神经损伤：仅腋神经支配区异常，肌皮神经、桡神经、正中神经及尺神经支配区感觉运动正常，可排除臂丛广泛损伤；本例为骨折移位牵拉所致腋神经损伤。'],
+    ['first', 'plan', '3. 观察患肢血运、肩外侧感觉及手部感觉运动。', '3. 观察患肢血运、肩外侧感觉、三角肌收缩及手部感觉运动；计划伤后3周行肌电图及神经传导检查。'],
+    ['attending', 'opinion', '并以肩袖缝线固定大结节。', '并以肩袖缝线固定大结节。合并腋神经损伤，为骨折移位牵拉所致闭合性损伤，术中于肩胛下肌下缘触及腋神经确认连续性。'],
+    ['preop', 'indication', '具备切开复位内固定指征。', '具备切开复位内固定指征；合并腋神经损伤，术中探查确认神经连续性。'],
+    ['operation', 'process', '显露骨折端，保护肱二头肌长头腱。', '显露骨折端，保护肱二头肌长头腱。沿肩胛下肌下缘向深部触及腋神经，牵拉试验示神经连续性完整，无断裂。'],
+    ['postop', 'brief', '锁定钢板及肩袖缝线固定，', '锁定钢板及肩袖缝线固定，术中探查腋神经连续性完整，'],
+    ['postday-1', 'plan', '开始钟摆练习', '三角肌低频电刺激治疗；开始钟摆练习'],
+    ['discharge', 'course', '术中出血', '术中探查腋神经连续性完整，术中出血'],
+    ['discharge', 'orders', '门诊复查{side}肩关节正位及肩胛骨Y位X线。', '门诊复查{side}肩关节正位及肩胛骨Y位X线；伤后3周、3个月、6个月复查肌电图及三角肌肌力，继续三角肌低频电刺激治疗。']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-proximal-humerus', title: '肱骨近端骨折 · 锁定钢板内固定', diagnosis: '{side}肱骨近端骨折',
       treatment: {kind: 'surgery', name: '{side}肱骨近端骨折切开复位锁定钢板内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 AO Surgery Reference（Proximal humerus）、肱骨近端锁定钢板固定相关文献（J Orthop Surg Res 2017）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 AO Surgery Reference（Proximal humerus）、肱骨近端锁定钢板固定相关文献（J Orthop Surg Res 2017）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-proximal-humerus-axillary', extends: 'pack-guke-proximal-humerus', title: '肱骨近端骨折伴腋神经损伤 · 锁定钢板＋腋神经探查',
+      diagnosis: '{side}肱骨近端骨折伴{side}腋神经损伤', docs: axillary,
+      ready: true, source: {author: 'Claude，按 Nerve lesions in proximal humeral fractures（J Shoulder Elbow Surg 2001 前瞻性肌电图研究）、Nerve Monitoring During Proximal Humeral Fracture Fixation（Clin Orthop Relat Res 2011）编写：腋神经为最易受累神经，闭合性牵拉伤多可恢复', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('肱骨近端骨折病种包格式有误：', errors);
 })();

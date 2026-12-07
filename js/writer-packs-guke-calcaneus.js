@@ -3,6 +3,7 @@
    默认按高处坠落足跟着地、关节内移位骨折（Sanders Ⅱ型，后关节面塌陷）、Böhler角减小、腰椎排查阴性、消肿后经跗骨窦入路撬拨复位钢板螺钉固定书写。
    参考：Sinus tarsi vs extensile lateral approach RCT（Bone Joint J 2021；J Orthop Surg Res 2025）及 Meta 分析：跗骨窦入路伤口并发症更少、复位质量相当；
    AO Surgery Reference — Calcaneus；StatPearls: Calcaneus Fractures（高处坠落伴腰椎骨折排查、足骨筋膜室综合征观察）。
+   关联包 pack-guke-calcaneus-lumbar：伴L1椎体稳定性压缩骨折（TLICS 1分），腰椎非手术治疗，胸腰骶支具保护。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -81,10 +82,58 @@
     }
   };
 
+
+  // 关联包：在基础包上逐栏替换（'*' 表示所有栏），只登记和基础包不同的栏；替换落空记入 problems。
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  const lumbar = variant([
+    ['admission', 'hpi', '无腰背部疼痛', '伴腰背部疼痛'],
+    ['admission', 'specialty', '脊柱无畸形，胸腰椎无压痛及叩击痛，双下肢感觉运动正常。', '脊柱无明显后凸畸形，L1棘突压痛及叩击痛，腰部活动受限；双下肢感觉、肌力及反射正常，鞍区感觉正常，肛门括约肌功能正常。'],
+    ['admission', 'aux', '胸腰椎正侧位X线未见骨折。', '胸腰椎正侧位X线、CT及MRI示L1椎体压缩骨折，椎体前缘高度丢失约{{#压缩:25%|20%|30%}}，后壁完整，椎管无占位，后方韧带复合体完整（TLICS评分1分）。'],
+    ['first', 'features', '胸腰椎无压痛及叩击痛', 'L1棘突压痛及叩击痛，双下肢感觉运动正常'],
+    ['first', 'features', '；胸腰椎X线未见骨折。', '；L1椎体压缩骨折，后壁完整，后方韧带复合体完整。'],
+    ['first', 'basis', '3. X线及CT示' + FRACTURE + '。', '3. X线及CT示' + FRACTURE + '。\n4. 腰背部疼痛，L1棘突压痛及叩击痛，影像示L1椎体压缩骨折，后壁完整。'],
+    ['first', 'differential', '1. 腰椎压缩骨折：高处坠落足跟着地常合并腰椎骨折，本例胸腰椎无压痛及叩击痛，X线未见骨折，可排除。', '1. L1椎体爆裂骨折：CT示椎体后壁完整，椎管无占位，可排除；MRI示后方韧带复合体完整，神经功能正常，TLICS评分1分，为稳定性压缩骨折。'],
+    ['first', 'plan', '行{treatment}。', '行{treatment}。\n7. L1椎体压缩骨折为稳定骨折（TLICS评分1分），行非手术治疗：卧床、轴线翻身，定制胸腰骶支具，支具保护下下地。'],
+    ['attending', 'condition', '足趾感觉运动正常。复核CT示', '足趾感觉运动正常，L1棘突压痛，双下肢感觉运动正常。复核CT示'],
+    ['attending', 'opinion', '伤口并发症少于外侧L形扩大入路。', '伤口并发症少于外侧L形扩大入路。L1椎体压缩骨折TLICS评分1分，为稳定骨折，非手术治疗，胸腰骶支具保护。'],
+    ['operation', 'process', '满意后取健侧卧位', '满意后轴线翻身取健侧卧位'],
+    ['postday-1', 'plan', '足趾主动屈伸', '胸腰骶支具保护下床上坐起，足趾主动屈伸'],
+    ['postday-2', 'plan', '扶双拐患肢不负重下地活动', '佩戴胸腰骶支具，扶双拐患肢不负重下地活动'],
+    ['postday-3', 'plan', '扶双拐患肢不负重行走', '佩戴胸腰骶支具扶双拐患肢不负重行走'],
+    ['discharge', 'admission', '，胸腰椎X线未见骨折。', '，L1椎体压缩骨折（后壁完整，TLICS评分1分）。'],
+    ['discharge', 'course', '密切观察足部张力及神经血管情况，', '密切观察足部张力及神经血管情况，L1椎体压缩骨折予卧床、轴线翻身及胸腰骶支具治疗，'],
+    ['discharge', 'status', '扶双拐患肢不负重行走', '佩戴胸腰骶支具扶双拐患肢不负重行走，双下肢感觉运动正常'],
+    ['discharge', 'orders', '6. 已向', '7. 已向'],
+    ['discharge', 'orders', '5. 术后2周', '6. 术后2周'],
+    ['discharge', 'orders', '4. 按出院处方口服', '5. 按出院处方口服'],
+    ['discharge', 'orders', '3. 按出院处方完成VTE', '3. 下地时佩戴胸腰骶支具12周，避免弯腰负重；术后6周、12周复查胸腰椎正侧位X线。\n4. 按出院处方完成VTE'],
+    ['discharge', 'orders', '足趾麻木、', '足趾麻木、腰背痛加重、下肢麻木无力、']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-calcaneus', title: '跟骨骨折 · 跗骨窦入路切开复位内固定', diagnosis: '{side}跟骨骨折',
       treatment: {kind: 'surgery', name: '{side}跟骨骨折切开复位内固定术（跗骨窦入路）'}, docs,
-      ready: true, source: {author: 'Claude，按跗骨窦入路与外侧扩大入路随机对照研究（Bone Joint J 2021；J Orthop Surg Res 2025）、AO Surgery Reference（Calcaneus）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按跗骨窦入路与外侧扩大入路随机对照研究（Bone Joint J 2021；J Orthop Surg Res 2025）、AO Surgery Reference（Calcaneus）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-calcaneus-lumbar', extends: 'pack-guke-calcaneus', title: '跟骨骨折伴L1椎体压缩骨折 · 跗骨窦入路＋腰椎支具',
+      diagnosis: '{side}跟骨骨折伴L1椎体压缩骨折', docs: lumbar,
+      ready: true, source: {author: 'Claude，按 Vaccaro 等 TLICS 评分（Spine 2005；Clin Orthop Relat Res 2018 综述：≤3 分非手术治疗）、StatPearls: Calcaneus Fractures（高处坠落合并胸腰椎骨折）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('跟骨骨折病种包格式有误：', errors);
 })();
