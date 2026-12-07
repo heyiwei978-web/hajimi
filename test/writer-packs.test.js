@@ -283,7 +283,7 @@ test('病种包生成的文字没有「术术后」等重复字', () => {
     const state = freshCase('右侧');
     Packs.apply(state, pack);
     const all = Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
-    assert.doesNotMatch(all, /术术后|平台平台|，，|。。|；；|、、/, pack.id);
+    assert.doesNotMatch(all, /术术|平台平台|[，。；、：][，。；、：]|（）/, pack.id);
   }
 });
 
@@ -301,7 +301,10 @@ test('股骨颈骨折全髋与人工股骨头置换、粗隆间骨折、胫腓�
   assert.match(textOf(tha), /髋臼杯/);
   assert.doesNotMatch(textOf(hemi), /髋臼杯|磨锉/, '半髋不处理髋臼');
   assert.match(textOf(hemi), /双极人工股骨头/);
-  for (const state of [tha, hemi]) assert.match(textOf(state), /骨水泥植入综合征[\s\S]*抗骨质疏松/);
+  for (const state of [tha, hemi]) {
+    assert.match(textOf(state), /抗骨质疏松/);
+    assert.doesNotMatch(textOf(state), /骨水泥/, '默认生物型股骨柄，全文不出现骨水泥');
+  }
   for (const state of [tha, hemi]) assert.match(segmentOf(state, 'operation', 'process').text, /压配植入生物型股骨柄/, '股骨柄默认生物型');
   const it = make('pack-guke-intertrochanteric', '右侧');
   assert.equal(it.facts.diagnosis, '右股骨粗隆间骨折');
@@ -371,4 +374,29 @@ test('第三组关联包：继承基础包，只在关联包里出现并发症�
   }
   assert.match(segmentOf(make('pack-guke-distal-radius-cts'), 'first', 'plan').text, /入院当天急诊/);
   assert.doesNotMatch(textOf(make('pack-guke-terrible-triad-orif')), /假体|Mason Ⅲ/);
+});
+
+test('同一数值在多份文书里用同名选项，改一处全部跟着变', () => {
+  const cases = [
+    ['pack-guke-fnf-tha', '髋臼软骨', '轻度退变', [['admission', 'aux'], ['attending', 'opinion'], ['preop', 'indication']]],
+    ['pack-guke-intertrochanteric', '尖顶距', '18mm', [['operation', 'process'], ['postop', 'brief']]]
+  ];
+  for (const [id, name, value, places] of cases) {
+    const state = freshCase('左侧');
+    Packs.apply(state, Packs.byId(id));
+    const [doc, slot] = places[0];
+    const segment = segmentOf(state, doc, slot);
+    const index = segment.parts.findIndex(part => part.t === 'choice' && part.name === name);
+    assert.ok(index >= 0, id + ' ' + name);
+    Packs.setPart(state, segment, index, value);
+    for (const [otherDoc, otherSlot] of places) assert.match(segmentOf(state, otherDoc, otherSlot).text, new RegExp(value), id + ' ' + otherDoc + '.' + otherSlot);
+  }
+});
+
+test('粗隆间骨折术后负重统一为按耐受负重', () => {
+  const state = freshCase('左侧');
+  Packs.apply(state, Packs.byId('pack-guke-intertrochanteric'));
+  const all = Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
+  assert.doesNotMatch(all, /部分负重/);
+  assert.match(all, /按耐受负重/);
 });
