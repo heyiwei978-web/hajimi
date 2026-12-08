@@ -255,11 +255,49 @@ globalThis.HajimiWriterPacks = (() => {
     }
     return changed;
   }
+  // 「我的默认」：只记病种包选项的取值（都是病种包自带的选项文字），不记空里填写的内容。
+  // 有名称的选项按名称记，其余按 文书.栏.位置 记；病种包文字改了、取值不在选项里时自动忽略。
+  const packDocKey = doc => doc.type === 'daily' && doc.postDay ? 'postday-' + doc.postDay : doc.type;
+  function packChoices(state, packId) {
+    const list = [];
+    for (const doc of Object.values(state.docs)) {
+      for (const [slotId, slot] of Object.entries(doc.slots)) {
+        for (const segment of slot.segments) {
+          if (!segment.parts || segment.module !== 'pack:' + packId) continue;
+          segment.parts.forEach((part, index) => {
+            if (part.t === 'choice') list.push({segment, part, key: part.name ? '#' + part.name : packDocKey(doc) + '.' + slotId + '.' + index});
+          });
+        }
+      }
+    }
+    return list;
+  }
+  function myChoices(state) {
+    const out = {};
+    if (!state.pack) return out;
+    for (const {part, key} of packChoices(state, state.pack.id)) if (part.value !== part.options[0]) out[key] = part.value;
+    return out;
+  }
+  // 只改还没点过的选项（仍标黄，提醒核对）；返回套用的项数。
+  function applyMyChoices(state, saved) {
+    if (!state.pack || !saved || typeof saved !== 'object') return 0;
+    const used = new Set();
+    const changed = new Set();
+    for (const {segment, part, key} of packChoices(state, state.pack.id)) {
+      const value = saved[key];
+      if (part.touched || typeof value !== 'string' || !part.options.includes(value) || part.value === value) continue;
+      part.value = value;
+      used.add(key);
+      changed.add(segment);
+    }
+    for (const segment of changed) segment.text = render(segment.parts, state.facts);
+    return used.size;
+  }
   // 改成自由编辑：保留当前文字，不再按片段生成。
   function detach(segment) {
     delete segment.parts;
   }
   const docUntouched = doc => Object.values(doc.slots).flatMap(slot => slot.segments).reduce((sum, segment) => sum + untouched(segment.parts), 0);
 
-  return Object.freeze({BUILTIN, parse, render, untouched, problems, register, all, byId, relatedOf, usesSide, apply, refresh, setPart, detach, docUntouched});
+  return Object.freeze({BUILTIN, parse, render, untouched, problems, register, all, byId, relatedOf, usesSide, apply, refresh, setPart, detach, docUntouched, myChoices, applyMyChoices});
 })();

@@ -400,3 +400,28 @@ test('粗隆间骨折术后负重统一为按耐受负重', () => {
   assert.doesNotMatch(all, /部分负重/);
   assert.match(all, /按耐受负重/);
 });
+
+test('我的默认：只记改过的选项（不记空里填的内容），下次生成时套用到未点过的选项', () => {
+  const first = freshCase('左侧');
+  Packs.apply(first, Packs.byId('pack-guke-intertrochanteric'));
+  const op = segmentOf(first, 'operation', 'process');
+  const nail = op.parts.findIndex(part => part.t === 'choice' && part.name === '内固定');
+  Packs.setPart(first, op, nail, 'Gamma3髓内钉');
+  const unnamed = op.parts.findIndex(part => part.t === 'choice' && !part.name && part.options.includes('2枚'));
+  Packs.setPart(first, op, unnamed, '2枚');
+  const saved = Packs.myChoices(first);
+  assert.equal(saved['#内固定'], 'Gamma3髓内钉');
+  assert.equal(saved['operation.process.' + unnamed], '2枚');
+  for (const value of Object.values(saved)) assert.equal(typeof value, 'string');
+  assert.ok(Object.keys(saved).every(key => !/blank/.test(key)));
+
+  const next = freshCase('右侧');
+  Packs.apply(next, Packs.byId('pack-guke-intertrochanteric'));
+  assert.equal(Packs.applyMyChoices(next, {...saved, '#不存在': 'x', '#麻醉方式': '不在选项里'}), 2);
+  assert.match(segmentOf(next, 'operation', 'process').text, /Gamma3髓内钉[\s\S]*远端锁定螺钉2枚/);
+  assert.match(segmentOf(next, 'postop', 'brief').text, /Gamma3髓内钉/, '同名选项在其他文书也套用');
+  const chosen = segmentOf(next, 'operation', 'process').parts[nail];
+  assert.equal(chosen.touched, false, '套用后仍标为默认，提醒核对');
+  assert.equal(Packs.applyMyChoices(next, saved), 0, '已套用过的不重复计数');
+  assert.equal(Packs.applyMyChoices(freshCase('左侧'), saved), 0, '没有生成病种包时不套用');
+});
