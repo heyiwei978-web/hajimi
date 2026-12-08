@@ -26,7 +26,7 @@
 
   <section class="writer-privacy" aria-label="隐私说明">
     <strong>本例内容只在当前标签页内存中，刷新、关闭或清空即移除</strong>
-    <span>不保存、不上传。患者身份由医院系统带入，这里不需要也请勿填写姓名、住院号；用病例标签区分病例。浏览器只记住院内栏名、顺序和附加栏。</span>
+    <span>不保存、不上传。患者身份由医院系统带入，这里不需要也请勿填写姓名、住院号；用病例标签区分病例。浏览器只记住院内栏名、顺序、附加栏和复制格式。</span>
   </section>
 
   <p id="writerLogin" class="writer-login" hidden>需要先<a href="/admin">登录管理入口</a>才能使用书写台。</p>
@@ -114,6 +114,29 @@
           <button type="button" id="writerCopyDoc" class="writer-button writer-secondary writer-advanced-only">复制已核对的整份</button>
           <button type="button" id="writerRemoveDoc" class="writer-button writer-danger">移除这份文书</button>
         </div>
+        <details class="writer-layout writer-format">
+          <summary>复制格式（对齐医院输入框）</summary>
+          <p class="writer-tip">复制本栏和整份都按这里的格式输出，保存在本浏览器，供以后每个病例使用，不含病例内容。</p>
+          <form id="writerFormat" class="writer-format-grid" novalidate>
+            <label class="writer-field">栏名
+              <select name="labels"><option value="true">带栏名（如「现病史：」）</option><option value="false">不带栏名</option></select>
+            </label>
+            <label class="writer-field">多行栏的正文
+              <select name="labelBreak"><option value="true">栏名后换行</option><option value="false">紧接栏名</option></select>
+            </label>
+            <label class="writer-field">栏与栏之间
+              <select name="gap"><option value="blank">空一行</option><option value="line">只换行</option></select>
+            </label>
+            <label class="writer-field">序号
+              <select name="numbering"><option value="keep">1. 2. 3.</option><option value="dun">1、2、3、</option><option value="paren">（1）（2）（3）</option></select>
+            </label>
+            <label class="writer-field">栏内多行
+              <select name="merge"><option value="false">保留换行</option><option value="true">合并为一段（输入框不认换行时用）</option></select>
+            </label>
+          </form>
+          <p class="writer-tip">预览（虚构示例）：</p>
+          <p id="writerFormatPreview" class="writer-format-preview"></p>
+        </details>
         <details class="writer-layout writer-advanced-only" id="writerLayout">
           <summary>调整栏目以对齐医院输入框</summary>
           <p class="writer-tip">栏名、顺序和附加栏保存在本浏览器，供以后每个病例使用，不含病例内容。改栏名会让该栏回到待核对。</p>

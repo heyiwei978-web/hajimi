@@ -325,10 +325,30 @@ globalThis.HajimiWriterCore = (() => {
     const body = clean(text);
     return field.input === 'single' ? body.trim().replace(/\s*\n+\s*/g, '；') : body;
   }
+  // 复制格式（对齐医院输入框）：默认与原输出逐字一致。
+  const FORMAT_DEFAULT = Object.freeze({labels: true, labelBreak: true, gap: 'blank', numbering: 'keep', merge: false});
+  const FORMAT_CHOICES = {labels: [true, false], labelBreak: [true, false], gap: ['blank', 'line'], numbering: ['keep', 'dun', 'paren'], merge: [false, true]};
+  function normalizeFormat(raw) {
+    const out = {...FORMAT_DEFAULT};
+    if (raw && typeof raw === 'object') for (const [key, allowed] of Object.entries(FORMAT_CHOICES)) if (allowed.includes(raw[key])) out[key] = raw[key];
+    return out;
+  }
+  // 行首序号「1. 」改成「1、」或「（1）」；栏内多行合并为一段时，句末已有标点的直接相接，否则用「；」连接。
+  function formatBody(field, body, format) {
+    const fmt = normalizeFormat(format);
+    let text = body;
+    if (fmt.numbering !== 'keep') text = text.replace(/^(\d{1,2})\.(?!\d)\s*/gm, (match, n) => fmt.numbering === 'dun' ? n + '、' : '（' + n + '）');
+    if (fmt.merge && field.input !== 'single') {
+      text = text.split(/\n+/).map(line => line.trim()).filter(Boolean)
+        .reduce((joined, line) => joined ? joined + (/[。；！？：]$/.test(joined) ? '' : '；') + line : line, '');
+    }
+    return text;
+  }
   // 一个槽对应医院一个输入框：槽内各段按顺序拼成一段。
-  const slotText = (doc, field) => fieldText(field, filledSegments(doc, field.id).map(segment => clean(segment.text)).join('\n'));
+  const slotText = (doc, field, format) => formatBody(field, fieldText(field, filledSegments(doc, field.id).map(segment => clean(segment.text)).join('\n')), format);
   // 整份复制：全部可复制栏须已核对、标为不适用，或为留空的院内引用栏。
-  function documentText(state, doc, fields) {
+  function documentText(state, doc, fields, format) {
+    const fmt = normalizeFormat(format);
     const blocked = [];
     const parts = [];
     for (const field of fields) {
@@ -338,10 +358,11 @@ globalThis.HajimiWriterCore = (() => {
         blocked.push({id: field.id, label: field.label, status});
         continue;
       }
-      const body = slotText(doc, field);
-      parts.push(field.label + '：' + (field.input === 'single' ? body : '\n' + body));
+      const body = slotText(doc, field, fmt);
+      const inline = field.input === 'single' || fmt.merge || !fmt.labelBreak;
+      parts.push(fmt.labels ? field.label + '：' + (inline ? body : '\n' + body) : body);
     }
-    return {blocked, text: blocked.length ? '' : parts.join('\n\n')};
+    return {blocked, text: blocked.length ? '' : parts.join(fmt.gap === 'blank' ? '\n\n' : '\n')};
   }
   // 一次核对并复制：先确认没有待补栏，再把已填写的段落全部标为已核对。
   function checkAll(state, doc, fields) {
@@ -403,6 +424,6 @@ globalThis.HajimiWriterCore = (() => {
     createCase, isSurgery, defaultLoadout, addDoc, removeDoc, addPostopDays, dailyKeys, docList, hiddenDocs, addableTypes,
     slot, addSegment, firstSegment, removeSegment, moveSegment, setSegmentText, segmentStatus, setSegmentChecked,
     fieldStatus, setChecked, setNotApplicable, fillFromCase, hasContent, progress,
-    fieldText, slotText, documentText, checkAll, deadline, nextDaily, SEVERITY
+    fieldText, slotText, documentText, FORMAT_DEFAULT, normalizeFormat, checkAll, deadline, nextDaily, SEVERITY
   });
 })();

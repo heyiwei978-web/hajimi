@@ -3714,6 +3714,44 @@ test('writer simple mode hides advanced controls and remembers the choice', asyn
   } finally {await context.close();}
 });
 
+test('writer copy format follows the saved settings for slot and whole-document copy', async()=>{
+  const {page, context, errors} = await writerPage(1280, true, false);
+  try {
+    assert.match(await page.locator('#writerFormatPreview').textContent(), /^主诉：虚构示例：膝痛5年\n\n诊疗计划：\n1\. 完善术前检查。/, '默认格式与原输出一致');
+    await page.locator('.writer-format summary').click();
+    await page.locator('#writerFormat [name=numbering]').selectOption('dun');
+    await page.locator('#writerFormat [name=gap]').selectOption('line');
+    await page.locator('#writerFormat [name=labelBreak]').selectOption('false');
+    await writerStatus(page, /已保存复制格式/);
+    assert.equal(await page.locator('#writerFormatPreview').textContent(), '主诉：虚构示例：膝痛5年\n诊疗计划：1、完善术前检查。\n2、计划手术治疗');
+    assert.deepEqual(JSON.parse(await page.evaluate(()=>localStorage.getItem('hajimi-writer-format-v1'))),
+      {labels: true, labelBreak: false, gap: 'line', numbering: 'dun', merge: false}, '只存格式开关');
+
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.locator('#writerFormat [name=numbering]').inputValue(), 'dun', '刷新后保留');
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
+    const plan = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^诊疗计划$/})});
+    await plan.getByRole('button',{name:'复制本栏'}).click();
+    await writerStatus(page, /已复制「诊疗计划」/);
+    const copied = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(copied, /^1、骨科护理常规/);
+    assert.doesNotMatch(copied, /^\d\. /m, '序号已改');
+
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份首次病程记录/);
+    const whole = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(whole, /^病例特点：患者因/, '紧接栏名');
+    assert.doesNotMatch(whole, /\n\n/, '栏与栏之间只换行');
+    assert.match(whole, /\n诊疗计划：1、/);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
 test('writer generates an arthroplasty case from the disease pack with only the side chosen', async()=>{
   const {page, context, errors} = await writerPage(390, true, false);
   try {

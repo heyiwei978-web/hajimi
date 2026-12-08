@@ -1,5 +1,5 @@
 /* 病历书写台（/writer）页面：病例主体＋可加减的文书与段落（改版 M1）。
-   病例内容只在本页内存中；localStorage 只保存院内栏名、顺序和附加栏（不含病例内容）。
+   病例内容只在本页内存中；localStorage 只保存院内栏名、顺序、附加栏和复制格式（不含病例内容）。
    不把栏目内容写进报错信息或控制台（见 docs/record-writer-plan-20261206.md）。 */
 (() => {
   'use strict';
@@ -8,12 +8,14 @@
   const Packs = globalThis.HajimiWriterPacks;
   const UI_KEY = 'hajimi-writer-ui-v1';
   const LAYOUT_KEY = 'hajimi-writer-layout-v1';
+  const FORMAT_KEY = 'hajimi-writer-format-v1';
   const $ = id => document.getElementById(id);
   const STATUS_TEXT = {missing: '待补', pending: '待核对', checked: '已核对', na: '不适用', ref: '院内引用 · 可不填'};
   const LEVEL_TEXT = {overdue: '已超时', soon: '即将到时', ok: '', done: '已完成', awaiting: '', none: ''};
 
   let state = newCase();
   let layout = loadLayout();
+  let format = loadFormat();
   let current = 'admission';
   let inputSeq = 0;
 
@@ -35,6 +37,43 @@
     } catch {
       notify('浏览器不允许保存栏目设置，本次调整仅在本页有效。');
     }
+  }
+
+  // 复制格式：只存几个格式开关，不含病例内容。
+  function loadFormat() {
+    try { return Core.normalizeFormat(JSON.parse(localStorage.getItem(FORMAT_KEY) || 'null')); } catch { return Core.normalizeFormat(null); }
+  }
+  const FORMAT_SAMPLE = [
+    {label: '主诉', input: 'single', text: '虚构示例：膝痛5年'},
+    {label: '诊疗计划', input: 'multi', text: '1. 完善术前检查。\n2. 计划手术治疗'}
+  ];
+  function renderFormat() {
+    const form = $('writerFormat');
+    for (const [key, value] of Object.entries(format)) form.elements[key].value = String(value);
+    // 预览只用虚构示例，按当前格式拼出。
+    const doc = {slots: {}};
+    const fields = FORMAT_SAMPLE.map((item, index) => {
+      doc.slots['s' + index] = {segments: [{text: item.text}]};
+      return {id: 's' + index, label: item.label, input: item.input};
+    });
+    const parts = fields.map(field => {
+      const body = Core.slotText(doc, field, format);
+      const inline = field.input === 'single' || format.merge || !format.labelBreak;
+      return format.labels ? field.label + '：' + (inline ? body : '\n' + body) : body;
+    });
+    $('writerFormatPreview').textContent = parts.join(format.gap === 'blank' ? '\n\n' : '\n');
+  }
+  function onFormatChange() {
+    const form = $('writerFormat');
+    const read = name => form.elements[name].value;
+    format = Core.normalizeFormat({labels: read('labels') === 'true', labelBreak: read('labelBreak') === 'true', gap: read('gap'), numbering: read('numbering'), merge: read('merge') === 'true'});
+    try {
+      localStorage.setItem(FORMAT_KEY, JSON.stringify(format));
+      notify('已保存复制格式，之后复制本栏和整份都按这个格式。');
+    } catch {
+      notify('浏览器不允许保存复制格式，本次调整仅在本页有效。');
+    }
+    renderFormat();
   }
 
   // 只保存界面偏好（是否高级编辑），不含病例内容。
@@ -256,7 +295,7 @@
           } else notify('病例主体还没有填写主要诊断。');
         }) : null,
         small('复制本栏', async () => {
-          const text = Core.slotText(doc, field);
+          const text = Core.slotText(doc, field, format);
           if (!text) { notify(field.label + '为空，没有可复制的内容。'); return; }
           if (/【待填写/.test(text)) { notify(field.label + '还有【待填写】没补完。'); return; }
           const done = await copyText(text);
@@ -569,7 +608,7 @@
         return;
       }
     }
-    const result = Core.documentText(state, doc, fields);
+    const result = Core.documentText(state, doc, fields, format);
     if (result.blocked.length) {
       notify('还有未核对的栏：' + result.blocked.map(item => item.label + '（' + STATUS_TEXT[item.status] + '）').join('、') + '。');
       return;
@@ -685,6 +724,8 @@
     $('writerCheckCopy').addEventListener('click', () => copyDocument(true));
     $('writerCopyDoc').addEventListener('click', () => copyDocument(false));
     $('writerExtraAdd').addEventListener('click', addExtra);
+    $('writerFormat').addEventListener('change', onFormatChange);
+    $('writerFormat').addEventListener('submit', event => event.preventDefault());
     $('writerLayoutReset').addEventListener('click', resetLayout);
     $('writerManualClose').addEventListener('click', () => { $('writerManual').hidden = true; });
     window.addEventListener('beforeunload', event => {
@@ -713,6 +754,7 @@
   applyAdvanced(loadUi());
   fillPacks();
   fillCaseForm();
+  renderFormat();
   renderAll();
   checkSession();
 })();
