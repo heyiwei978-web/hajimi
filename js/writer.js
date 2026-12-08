@@ -6,6 +6,7 @@
   const Core = globalThis.HajimiWriterCore;
   const Modules = globalThis.HajimiWriterModules;
   const Packs = globalThis.HajimiWriterPacks;
+  const Labs = globalThis.HajimiWriterLabs;
   const UI_KEY = 'hajimi-writer-ui-v1';
   const LAYOUT_KEY = 'hajimi-writer-layout-v1';
   const $ = id => document.getElementById(id);
@@ -142,6 +143,7 @@
     state = newCase();
     current = 'admission';
     $('writerManual').hidden = true;
+    if (Labs) clearLabs();
     fillCaseForm();
     renderAll();
     notify('已清空本例。');
@@ -223,6 +225,7 @@
       ...locked.map(field => el('li', {text: field.name})),
       ...selects.map(field => el('li', {text: field.name + '（院内下拉选择）'})));
     $('writerFields').replaceChildren(...fieldsOf(current).map(field => slotCard(doc, field)));
+    renderLabTargets();
     renderLayout();
   }
 
@@ -432,6 +435,55 @@
     current = list.includes(current) ? current : list[0] || '';
     renderAll();
     notify('已生成：填入 ' + result.filled + ' 栏' + (result.skipped ? '，已有内容的 ' + result.skipped + ' 栏保留不动' : '') + '。黄色是默认选项，按本例改不同之处。');
+  }
+
+  /* ---------- 检验结果整理（原文只在本页内存中处理） ---------- */
+  function renderLabTargets() {
+    if (!Labs || !current) return;
+    const target = $('writerLabTarget');
+    const previous = target.value;
+    const fields = fieldsOf(current).filter(field => field.input !== 'single');
+    target.replaceChildren(...fields.map(field => el('option', {value: field.id, text: field.label})));
+    const keep = fields.find(field => field.id === previous) || fields.find(field => field.id === 'aux') || fields[0];
+    if (keep) target.value = keep.id;
+    $('writerLabInsert').disabled = !fields.length;
+  }
+  function labResult() {
+    const parsed = Labs.parse($('writerLabInput').value);
+    return {parsed, out: Labs.sentence(parsed.items, $('writerLabMode').value)};
+  }
+  function renderLabs() {
+    if (!Labs) return;
+    const {parsed, out} = labResult();
+    $('writerLabOutput').textContent = out.text;
+    const notes = [];
+    if ($('writerLabInput').value.trim()) {
+      notes.push('识别 ' + parsed.items.length + ' 项');
+      if (parsed.unknown.length) notes.push('未识别 ' + parsed.unknown.length + ' 行（表头、定性结果等），请对照原文');
+    }
+    if (out.note && parsed.items.length) notes.push(out.note);
+    $('writerLabNote').textContent = notes.join('；');
+  }
+  function insertLabs() {
+    const {out} = labResult();
+    if (!out.text) { notify('还没有可追加的检验结果，先粘贴化验单原文。'); return; }
+    const field = fieldsOf(current).find(item => item.id === $('writerLabTarget').value);
+    if (!field) { notify('本份文书没有可追加的栏。'); return; }
+    Core.addSegment(state, docOf(current), field.id, {text: out.text});
+    $('writerLabInput').value = '';
+    renderLabs();
+    renderDoc();
+    renderTodo();
+    notify('已追加到「' + field.label + '」。病种包里原有的检验句请按本例删改，再核对。');
+  }
+  async function copyLabs() {
+    const {out} = labResult();
+    if (!out.text) { notify('还没有可复制的检验结果，先粘贴化验单原文。'); return; }
+    notify(await copyText(out.text) ? '已复制整理好的检验结果。' : '请手动复制检验结果。');
+  }
+  function clearLabs() {
+    $('writerLabInput').value = '';
+    renderLabs();
   }
 
   /* ---------- 配件 ---------- */
@@ -685,6 +737,13 @@
     $('writerCheckCopy').addEventListener('click', () => copyDocument(true));
     $('writerCopyDoc').addEventListener('click', () => copyDocument(false));
     $('writerExtraAdd').addEventListener('click', addExtra);
+    if (Labs) {
+      $('writerLabInput').addEventListener('input', renderLabs);
+      $('writerLabMode').addEventListener('change', renderLabs);
+      $('writerLabInsert').addEventListener('click', insertLabs);
+      $('writerLabCopy').addEventListener('click', copyLabs);
+      $('writerLabClear').addEventListener('click', clearLabs);
+    } else $('writerLabs').hidden = true;
     $('writerLayoutReset').addEventListener('click', resetLayout);
     $('writerManualClose').addEventListener('click', () => { $('writerManual').hidden = true; });
     window.addEventListener('beforeunload', event => {

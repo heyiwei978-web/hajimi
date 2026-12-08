@@ -26,7 +26,7 @@
 
   <section class="writer-privacy" aria-label="隐私说明">
     <strong>本例内容只在当前标签页内存中，刷新、关闭或清空即移除</strong>
-    <span>不保存、不上传。患者身份由医院系统带入，这里不需要也请勿填写姓名、住院号；用病例标签区分病例。浏览器只记住院内栏名、顺序和附加栏。</span>
+    <span>不保存、不上传；粘贴的化验单原文也只在本页处理。患者身份由医院系统带入，这里不需要也请勿填写姓名、住院号；用病例标签区分病例。浏览器只记住院内栏名、顺序和附加栏。</span>
   </section>
 
   <p id="writerLogin" class="writer-login" hidden>需要先<a href="/admin">登录管理入口</a>才能使用书写台。</p>
@@ -109,6 +109,28 @@
           <ul id="writerLocked"></ul>
         </details>
         <div id="writerFields" class="writer-fields"></div>
+        <details class="writer-layout writer-labs" id="writerLabs">
+          <summary>整理检验结果（粘贴化验单原文）</summary>
+          <p class="writer-tip">从医院系统复制化验单（项目、结果、单位、参考范围）粘贴到这里，自动整理成病历里的一句话。只在本页处理，不保存、不上传；异常按原文的 ↑↓ 或参考范围标注。</p>
+          <label class="writer-field">化验单原文
+            <textarea id="writerLabInput" rows="6" autocomplete="off" spellcheck="false"></textarea>
+          </label>
+          <div class="writer-labs-row">
+            <label class="writer-field">写法
+              <select id="writerLabMode"><option value="all">全部列出</option><option value="abnormal">只写异常项</option></select>
+            </label>
+            <label class="writer-field">追加到本份的
+              <select id="writerLabTarget"></select>
+            </label>
+          </div>
+          <p id="writerLabOutput" class="writer-labs-output"></p>
+          <p id="writerLabNote" class="writer-tip"></p>
+          <div class="writer-labs-row">
+            <button type="button" id="writerLabInsert" class="writer-button">追加到所选栏</button>
+            <button type="button" id="writerLabCopy" class="writer-button writer-secondary">复制</button>
+            <button type="button" id="writerLabClear" class="writer-button writer-secondary">清空</button>
+          </div>
+        </details>
         <div class="writer-doc-actions">
           <button type="button" id="writerCheckCopy" class="writer-button">确认并复制整份</button>
           <button type="button" id="writerCopyDoc" class="writer-button writer-secondary writer-advanced-only">复制已核对的整份</button>
@@ -142,6 +164,7 @@
 <script defer src="/writer-modules-ortho.js?v=1"></script>
 <script defer src="/writer-modules-plan.js?v=1"></script>
 <script defer src="/writer-packs.js?v=1"></script>
+<script defer src="/writer-labs.js?v=1"></script>
 <script defer src="/writer-packs-guke-tka.js?v=1"></script>
 <script defer src="/writer-packs-guke-tha.js?v=1"></script>
 <script defer src="/writer-packs-guke-tibial-plateau.js?v=1"></script>
