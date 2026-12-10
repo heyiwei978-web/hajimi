@@ -26,7 +26,7 @@
 
   <section class="writer-privacy" aria-label="隐私说明">
     <strong>本例内容只在当前标签页内存中，刷新、关闭或清空即移除</strong>
-    <span>不保存、不上传；粘贴的化验单原文也只在本页处理。患者身份由医院系统带入，这里不需要也请勿填写姓名、住院号；用病例标签区分病例。浏览器只记住院内栏名、顺序和附加栏。</span>
+    <span>不保存、不上传；粘贴的化验单原文也只在本页处理。患者身份由医院系统带入，这里不需要也请勿填写姓名、住院号；用病例标签区分病例。浏览器只记住院内栏名、顺序、附加栏和你存的「我的默认」选项（只记选了哪个选项，不记填写的内容）。</span>
   </section>
 
   <p id="writerLogin" class="writer-login" hidden>需要先<a href="/admin">登录管理入口</a>才能使用书写台。</p>
@@ -45,6 +45,11 @@
         <button type="button" id="writerApplyPack" class="writer-button">按病种包生成整套</button>
       </div>
       <div id="writerPackRelated" class="writer-pack-related" hidden></div>
+      <div class="writer-pack-mine">
+        <button type="button" id="writerMineSave" class="writer-button writer-secondary">把当前选项存为我的默认</button>
+        <button type="button" id="writerMineClear" class="writer-button writer-secondary">清除我的默认</button>
+        <span id="writerMineNote" class="writer-tip"></span>
+      </div>
       <div class="writer-grid">
         <label class="writer-field writer-span">主要诊断 <em>必填</em>
           <input name="diagnosis" maxlength="200" autocomplete="off" placeholder="已确认的主要诊断，供各文书诊断栏带入">

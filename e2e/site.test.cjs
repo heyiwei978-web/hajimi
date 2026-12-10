@@ -3745,6 +3745,39 @@ test('writer simple mode hides advanced controls and remembers the choice', asyn
   } finally {await context.close();}
 });
 
+test('writer saves my default choices for a disease pack and applies them next time without storing case text', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    assert.equal(await page.locator('#writerMineSave').isDisabled(), true, '生成前不能存');
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    await page.locator('select.writer-chip[data-choice="病程"]').first().selectOption('8年');
+    await page.locator('#writerMineSave').click();
+    await writerStatus(page, /存为「.+」的我的默认/);
+    const stored = await page.evaluate(()=>localStorage.getItem('hajimi-writer-mine-v1'));
+    assert.deepEqual(JSON.parse(stored), {'pack-guke-tka': {'#病程': '8年'}}, '只记选项文字');
+    assert.doesNotMatch(stored, /膝骨关节炎|右/, '不含病例内容');
+
+    await page.reload({waitUntil:'networkidle'});
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    assert.match(await page.locator('#writerMineNote').innerText(), /我的默认」1 处/);
+    await page.locator('#writerCase [name=side]').selectOption('左侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /套用我的默认 1 处/);
+    const chip = page.locator('select.writer-chip[data-choice="病程"]').first();
+    assert.equal(await chip.inputValue(), '8年');
+    assert.match(await chip.getAttribute('class'), /is-default/, '仍标黄提醒核对');
+
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#writerMineClear').click();
+    await writerStatus(page, /已清除/);
+    assert.equal(await page.evaluate(()=>localStorage.getItem('hajimi-writer-mine-v1')), '{}');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
 test('writer turns pasted lab results into a sentence and appends it without storing the original', async()=>{
   const {page, context, errors} = await writerPage(390, true, false);
   try {
