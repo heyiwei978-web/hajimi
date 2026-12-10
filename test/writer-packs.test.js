@@ -615,3 +615,37 @@ test('我的默认：只记改过的选项（不记空里填的内容），下�
   assert.equal(Packs.applyMyChoices(next, saved), 0, '已套用过的不重复计数');
   assert.equal(Packs.applyMyChoices(freshCase('左侧'), saved), 0, '没有生成病种包时不套用');
 });
+
+test('我的默认：第一次和第二次手术同一位置的选项分开记，互不套用', () => {
+  const pack = fixture({id: 'pack-mine-second', treatment: {kind: 'surgery', name: '{side}虚构一期术', second: '{side}虚构二期术'}, docs: {
+    operation: {process: '行{treatment}，切口{{一期缝合|延期缝合}}。'},
+    'postday-1': {exam: '术后第1天：{{体温正常|低热}}。'},
+    operation2: {process: '行{secondTreatment}，切口{{一期缝合|延期缝合}}。'},
+    'postday2-1': {exam: '术后第1天：{{体温正常|低热}}。'}
+  }});
+  assert.deepEqual(Packs.problems(pack), []);
+  Packs.register([pack]);
+  const first = freshCase('左侧');
+  Packs.apply(first, Packs.byId('pack-mine-second'));
+  const op2 = segmentOf(first, 'operation2', 'process');
+  const closure = op2.parts.findIndex(part => part.t === 'choice');
+  Packs.setPart(first, op2, closure, '延期缝合');
+  const [day1] = Core.dailyKeys(first);
+  assert.equal(first.docs[day1].stage, undefined);
+  const exam = segmentOf(first, day1, 'exam');
+  const fever = exam.parts.findIndex(part => part.t === 'choice');
+  Packs.setPart(first, exam, fever, '低热');
+  const saved = Packs.myChoices(first);
+  assert.deepEqual(saved, {['operation2.process.' + closure]: '延期缝合', ['postday-1.exam.' + fever]: '低热'});
+
+  const next = freshCase('右侧');
+  Packs.apply(next, Packs.byId('pack-mine-second'));
+  assert.equal(Packs.applyMyChoices(next, saved), 2);
+  const [next1, next21] = Core.dailyKeys(next);
+  assert.deepEqual([next.docs[next1].stage, next.docs[next21].stage], [undefined, 2]);
+  assert.match(segmentOf(next, 'operation2', 'process').text, /切口延期缝合/);
+  assert.match(segmentOf(next, 'operation', 'process').text, /切口一期缝合/, '第二次手术的选项不套用到第一次');
+  assert.match(segmentOf(next, next1, 'exam').text, /低热/);
+  assert.match(segmentOf(next, next21, 'exam').text, /体温正常/, '第一次手术后的选项不套用到第二次');
+  assert.equal(Packs.applyMyChoices(next, {['operation.process.' + closure]: '延期缝合'}), 1, '第一次手术的键不变，已存的我的默认照常套用');
+});

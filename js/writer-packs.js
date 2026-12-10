@@ -275,7 +275,11 @@ globalThis.HajimiWriterPacks = (() => {
   }
   // 「我的默认」：只记病种包选项的取值（都是病种包自带的选项文字），不记空里填写的内容。
   // 有名称的选项按名称记，其余按 文书.栏.位置 记；病种包文字改了、取值不在选项里时自动忽略。
-  const packDocKey = doc => doc.type === 'daily' && doc.postDay ? 'postday-' + doc.postDay : doc.type;
+  // 文书用病种包里的键：第二次手术的为 preop2、operation2、postop2、postday2-N，和第一次手术分开记、分开套用。
+  const packDocKey = doc => {
+    const second = doc.stage === 2 ? '2' : '';
+    return doc.type === 'daily' && doc.postDay ? 'postday' + second + '-' + doc.postDay : doc.type + second;
+  };
   function packChoices(state, packId) {
     const list = [];
     for (const doc of Object.values(state.docs)) {
