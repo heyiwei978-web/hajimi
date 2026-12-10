@@ -1,5 +1,5 @@
 /* 病历书写台（/writer）页面：病例主体＋可加减的文书与段落（改版 M1）。
-   病例内容只在本页内存中；localStorage 只保存院内栏名、顺序和附加栏（不含病例内容）。
+   病例内容只在本页内存中；localStorage 只保存院内栏名、顺序、附加栏和「我的默认」选项（只记病种包自带的选项文字，不含病例内容）。
    不把栏目内容写进报错信息或控制台（见 docs/record-writer-plan-20261206.md）。 */
 (() => {
   'use strict';
@@ -8,12 +8,14 @@
   const Packs = globalThis.HajimiWriterPacks;
   const UI_KEY = 'hajimi-writer-ui-v1';
   const LAYOUT_KEY = 'hajimi-writer-layout-v1';
+  const MINE_KEY = 'hajimi-writer-mine-v1';
   const $ = id => document.getElementById(id);
   const STATUS_TEXT = {missing: '待补', pending: '待核对', checked: '已核对', na: '不适用', ref: '院内引用 · 可不填'};
   const LEVEL_TEXT = {overdue: '已超时', soon: '即将到时', ok: '', done: '已完成', awaiting: '', none: ''};
 
   let state = newCase();
   let layout = loadLayout();
+  let mine = loadMine();
   let current = 'admission';
   let inputSeq = 0;
 
@@ -35,6 +37,61 @@
     } catch {
       notify('浏览器不允许保存栏目设置，本次调整仅在本页有效。');
     }
+  }
+
+  // 我的默认：{病种包 id: {选项键: 选项文字}}；读取时只保留字符串，防止异常数据。
+  function loadMine() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(MINE_KEY) || 'null');
+      const out = {};
+      if (raw && typeof raw === 'object') {
+        for (const [id, map] of Object.entries(raw)) {
+          if (!Packs?.byId(id) || !map || typeof map !== 'object') continue;
+          const clean = Object.fromEntries(Object.entries(map).filter(([key, value]) => typeof value === 'string' && key.length <= 80 && value.length <= 300).slice(0, 500));
+          if (Object.keys(clean).length) out[id] = clean;
+        }
+      }
+      return out;
+    } catch {
+      return {};
+    }
+  }
+  function saveMine() {
+    try {
+      localStorage.setItem(MINE_KEY, JSON.stringify(mine));
+      return true;
+    } catch {
+      notify('浏览器不允许保存，「我的默认」仅在本页有效。');
+      return false;
+    }
+  }
+  function renderMine() {
+    const id = $('writerPack').value;
+    const count = Object.keys(mine[id] || {}).length;
+    $('writerMineNote').textContent = id && count ? '这个病种包已存「我的默认」' + count + ' 处，生成时自动套用（仍标黄，请核对）。' : '';
+    $('writerMineClear').disabled = !count;
+    $('writerMineSave').disabled = !state.pack;
+  }
+  function saveMyDefaults() {
+    if (!state.pack) { notify('请先按病种包生成整套，再把选项存为我的默认。'); return; }
+    const pack = Packs.byId(state.pack.id);
+    const choices = Packs.myChoices(state);
+    const count = Object.keys(choices).length;
+    if (count) mine[pack.id] = choices; else delete mine[pack.id];
+    if (!saveMine()) return;
+    $('writerPack').value = pack.id;
+    showRelated();
+    notify(count ? '已把本例 ' + count + ' 处改过的选项存为「' + pack.title + '」的我的默认。只记选项，不记填写的内容。'
+      : '本例没有改过的选项，「' + pack.title + '」不保存我的默认。');
+  }
+  function clearMyDefaults() {
+    const pack = Packs.byId($('writerPack').value);
+    if (!pack || !mine[pack.id]) return;
+    if (!confirm('清除「' + pack.title + '」的我的默认？以后生成时改回病种包自带的默认选项。')) return;
+    delete mine[pack.id];
+    saveMine();
+    renderMine();
+    notify('已清除「' + pack.title + '」的我的默认。');
   }
 
   // 只保存界面偏好（是否高级编辑），不含病例内容。
@@ -148,6 +205,7 @@
     $('writerManual').hidden = true;
     fillCaseForm();
     renderAll();
+    renderMine();
     notify('已清空本例。');
   }
 
@@ -421,6 +479,7 @@
   function showRelated() {
     const box = $('writerPackRelated');
     const related = Packs.relatedOf(Packs.byId($('writerPack').value));
+    renderMine();
     box.hidden = !related.length;
     box.replaceChildren(...(related.length ? [el('span', {text: '关联病种包：'}), ...related.map(pack => small(pack.title, () => {
       $('writerPack').value = pack.id;
@@ -432,11 +491,14 @@
     if (!pack) { notify('请先选择病种包。'); return; }
     if (Packs.usesSide(pack) && !['左侧', '右侧', '双侧'].includes(state.facts.side)) { notify('这个病种包分左右，请先选适用侧别。'); return; }
     const result = Packs.apply(state, pack);
+    const used = Packs.applyMyChoices(state, mine[pack.id]);
     fillCaseForm();
     const list = Core.docList(state);
     current = list.includes(current) ? current : list[0] || '';
     renderAll();
-    notify('已生成：填入 ' + result.filled + ' 栏' + (result.skipped ? '，已有内容的 ' + result.skipped + ' 栏保留不动' : '') + '。黄色是默认选项，按本例改不同之处。');
+    renderMine();
+    notify('已生成：填入 ' + result.filled + ' 栏' + (result.skipped ? '，已有内容的 ' + result.skipped + ' 栏保留不动' : '')
+      + (used ? '，套用我的默认 ' + used + ' 处' : '') + '。黄色是默认选项，按本例改不同之处。');
   }
 
   /* ---------- 配件 ---------- */
@@ -665,6 +727,8 @@
     $('writerClear').addEventListener('click', clearCase);
     $('writerApplyPack').addEventListener('click', applyPack);
     $('writerPack').addEventListener('change', showRelated);
+    $('writerMineSave').addEventListener('click', saveMyDefaults);
+    $('writerMineClear').addEventListener('click', clearMyDefaults);
     $('writerAdvanced').addEventListener('change', event => {
       applyAdvanced(event.target.checked);
       try { localStorage.setItem(UI_KEY, JSON.stringify({advanced: event.target.checked})); } catch { /* 浏览器不允许保存时只在本页有效 */ }
