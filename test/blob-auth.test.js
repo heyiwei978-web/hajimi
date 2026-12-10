@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {get as sdkGet} from '@vercel/blob';
 import {blob, blobAuth, createBlobClient, BlobConfigError, BlobOptionError} from '../api/_blob-auth.js';
 import {contentStore, ContentError} from '../api/_content-store.js';
-import image from '../api/image.js';
+import {createImageHandler} from '../api/image.js';
 import upload from '../api/upload.js';
 import {checkLoginThrottle, recordLoginFailure, clearLoginFailures} from '../api/_rate-limit.js';
 import {createSession} from '../api/_auth.js';
@@ -153,7 +153,7 @@ test('T2/T3 image handler uses the static token for the published index and the 
   const backend = fakeBackend({'cms/content.json': CONTENT, 'cases/a.png': PNG});
   const network = offlineBlob(t, request => backend.handle(request));
   const res = response();
-  await image(request({method: 'GET', query: {path: 'cases/a.png'}}), res);
+  await createImageHandler()(request({method: 'GET', query: {path: 'cases/a.png'}}), res);
   assert.equal(res.code, 200);
   assert.equal(network.requests.length, 2);
   assertOnlyStaticToken(network);
@@ -200,7 +200,7 @@ for (const value of BAD_TOKENS) {
       error => error instanceof ContentError && error.status === 503);
 
     const imageRes = response();
-    await image(request({method: 'GET', query: {path: 'cases/a.png'}}), imageRes);
+    await createImageHandler()(request({method: 'GET', query: {path: 'cases/a.png'}}), imageRes);
     assert.equal(imageRes.code, 404, 'image keeps its existing 404-on-failure behaviour');
 
     const cookie = adminCookie(t);

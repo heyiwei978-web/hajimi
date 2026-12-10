@@ -8,6 +8,7 @@ on:
     branches: [main, 'preview/disease-case-workspace']
     paths:
       - '*.js'
+      - 'js/**'
       - '*.html'
       - '*.css'
       - 'api/**'
@@ -25,11 +26,14 @@ permissions:
 
 jobs:
   unit-tests:
-    runs-on: ubuntu-latest
+    # 固定 ubuntu-24.04：2026-12 起部分 ubuntu-26.04（ubuntu-latest）运行镜像的 apt 里没有 Ubuntu 软件源，
+    # 「npx playwright install --with-deps」装不上字体包（exit 100），浏览器回归没跑就整项失败。
+    # 10 月以前本作业就在 24.04 上跑、全部通过；26.04 镜像修好后可改回 ubuntu-latest。
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Install dependencies

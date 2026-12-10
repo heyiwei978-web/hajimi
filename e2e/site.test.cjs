@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
+const os = require('node:os');
+const {pathToFileURL} = require('node:url');
 const {test, before, after} = require('node:test');
 const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '..');
@@ -13,10 +15,10 @@ async function openSupplements(page){
   if(!(await fold.evaluate(el=>el.open)))await fold.locator(':scope > summary').click();
 }
 
-before(async () => {
-  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json')));
-  const publicRoot=path.join(root,config.outputDirectory);
-  server = http.createServer((req, res) => {
+const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json')));
+
+async function serveSite(publicRoot) {
+  const site = http.createServer((req, res) => {
     const pathname = new URL(req.url, 'http://localhost').pathname;
     const rewrite = config.rewrites.find(rule => rule.source.endsWith(':path*')
       ? pathname.startsWith(rule.source.slice(0, -':path*'.length)) : pathname === rule.source);
@@ -33,8 +35,14 @@ before(async () => {
     res.setHeader('Content-Type', type+'; charset=utf-8');
     fs.createReadStream(file).pipe(res);
   });
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  base = 'http://127.0.0.1:'+server.address().port;
+  await new Promise(resolve=>site.listen(0,'127.0.0.1',resolve));
+  return site;
+}
+
+const siteOrigin = site => 'http://127.0.0.1:'+site.address().port;
+before(async () => {
+  server = await serveSite(path.join(root,config.outputDirectory));
+  base = siteOrigin(server);
   browser = await chromium.launch({headless:true,
     ...(process.env.CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.CHROMIUM_EXECUTABLE_PATH} : {}),
     args:['--no-sandbox']});
@@ -50,7 +58,16 @@ async function pageFor(width=1440, options={}) {
   const page = await context.newPage();
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
+  // vercel.json 的 CSP 已加到每个响应上：被拦下的内联样式、脚本等只出现在控制台，这里一并当作页面错误。
+  page.on('console',message=>{if(message.type()==='error'&&/Content Security Policy/i.test(message.text()))errors.push('CSP: '+message.text());});
   return {page, context, errors};
+}
+async function mockNote(page, handler, classify=()=>({route:'separate'})) {
+  return page.route('**/api/note-generate', route => {
+    if (route.request().method()==='GET') return route.fulfill({json:{defaultModel:'fixture-default',models:[{id:'deepseek-flash',name:'DeepSeek Flash'},{id:'deepseek-v4-pro',name:'DeepSeek Pro'}]}});
+    const body=route.request().postDataJSON();
+    return body.action==='classify' ? route.fulfill({json:classify(body)}) : handler(route,body);
+  });
 }
 // Merged chapters hold several records; a "document" is a standalone chapter or one record inside a merged chapter.
 const DOCS='#caseWorkspace .case-file-reader > .record-book-section:not(.record-book-merged), #caseWorkspace .record-merged-part';
@@ -67,13 +84,75 @@ async function closeRecordDirectory(page){
   if(await summary.isVisible()&&await page.locator('#caseDirectoryPanel').evaluate(element=>element.open))await summary.click();
 }
 
+async function openNoteInputs(page, legacy=false) {
+  for (const selector of legacy ? ['#noteSharedInputs','#noteLegacyTools'] : ['#noteSharedInputs']) {
+    const fold=page.locator(selector);
+    if (!await fold.evaluate(element=>element.open)) await fold.locator(':scope > summary').click();
+  }
+}
+
+async function openNoteFrameSection(page, index) {
+  const toggle=page.locator('#noteFrameDirectory button[aria-expanded]').nth(index);
+  if (await toggle.getAttribute('aria-expanded')==='false') await toggle.click();
+}
+
+test('paused site serves a notice for old template links without publishing the library',async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hajimi-paused-'));
+  const {buildHome,buildSite}=await import('../scripts/build-home.mjs');
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const source=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  buildSite(pathToFileURL(dir+'/'),buildHome(source));
+  assert.ok(fs.readdirSync(dir).every(name=>!(/^(records-|catalog-|library-manifest-|app-runtime-|department-runtime-|note-cases[.]json|workstation-cases[.]js)/.test(name))));
+  const site=await serveSite(dir);
+  t.after(()=>new Promise(resolve=>site.close(resolve)));
+  const origin=siteOrigin(site);
+  for(const width of [390,1280]){
+    const {context,page,errors}=await pageFor(width);
+    try{
+      const fetched=[];
+      page.on('request',request=>fetched.push(new URL(request.url()).pathname));
+      await mockNote(page,route=>route.fulfill({json:{label:'首程',text:'虚构示例'}}));
+      for(const route of ['/bl','/bl/guke/TKA?case=old#record-0','/library.html']){
+        await page.goto(origin+route);
+        await page.getByRole('heading',{name:'病历模板暂时下架'}).waitFor();
+        assert.equal(await page.locator('#libraryShell').count(),0);
+      }
+      const routes=[
+        ['/'],['/clinical'],['/personal'],['/duty'],['/tools'],['/admin'],
+        ['/pathway?p=tha','#dynamicPathway .pathway-title-card'],
+        ['/classification/guke/femoral-neck','.class-more'],
+        ['/search?q=完全无匹配的词','.site-search-empty'],
+        ['/search?q=房颤','section[aria-labelledby="site-search-ecg"] .site-search-hit'],
+        ['/note','#noteSharedInputs']
+      ];
+      for(const [route,ready] of routes){
+        await page.goto(origin+route);
+        if(ready) await page.locator(ready).first().waitFor({state:'visible'});
+        assert.equal(await page.locator('a[href="/bl"],a[href^="/bl/"],a[href^="/bl?"]').count(),0,route);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route);
+      }
+      await openNoteInputs(page,true);
+      assert.equal(await page.locator('#noteTemplateReference').isVisible(),false);
+      assert.equal(await page.locator('[data-type="caseChapter"]').count(),0);
+      await page.locator('[name=complaint]').fill('虚构患者右髋部疼痛三小时');
+      await page.locator('[name=diagnosis]').fill('虚构教学诊断');
+      await page.locator('[data-type=first]').click();
+      await page.locator('#noteResult').waitFor({state:'visible'});
+      assert.equal(await page.locator('#noteOutput').inputValue(),'虚构示例');
+      assert.equal(fetched.includes('/note-cases.json'),false);
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+});
+
 test('note draft preserves edited output and manual selection, and reports copy failure',async()=>{
   for(const width of [390,1280]){
     const {page,context,errors}=await pageFor(width);
     try{
       let requests=0;
-      await page.route('**/api/note-generate',route=>{requests++;return route.fulfill({json:{label:'示例草稿',text:'虚构示例'}});});
+      await mockNote(page,route=>{requests++;return route.fulfill({json:{label:'示例草稿',text:'虚构示例'}});});
       await page.goto(base+'/note',{waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
       await page.locator('#notePreset').selectOption('1');
       const complaint=await page.locator('[name=complaint]').inputValue();
       await page.locator('#notePreset').selectOption('');
@@ -135,8 +214,10 @@ test('note page exposes published cases and generates daily notes without sendin
     const {page,context,errors}=await pageFor(width);
     try{
       let sent;
-      await page.route('**/api/note-generate',route=>{sent=route.request().postDataJSON();return route.fulfill({json:{label:'术后病程记录',text:'虚构示例草稿'}});});
+      await mockNote(page,route=>{sent=route.request().postDataJSON();return route.fulfill({json:{label:'术后病程记录',text:'虚构示例草稿'}});},
+        body=>body.type==='caseChapter'&&body.candidates.length?{route:'template',candidateId:body.candidates[0].id}:{route:'separate'});
       await page.goto(base+'/note',{waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
       const catalog=await (await page.request.get(base+'/note-cases.json')).json();
       assert.equal(await page.locator('#noteCase option').count(),catalog.length+1);
       const manifestFile=fs.readdirSync(path.join(root,'dist')).find(name=>/^library-manifest-.*\.js$/.test(name));
@@ -163,9 +244,10 @@ test('note page exposes published cases and generates daily notes without sendin
       await page.locator('#noteResult').waitFor({state:'visible'});
       assert.equal(sent.type,'postDaily');assert.equal(sent.department,'普外科');
       assert.equal(sent.day,'2');assert.equal(sent.daily,'虚构当日情况');
-      assert.match(sent.caseReference,/肝脓肿/);
+      assert.equal(sent.caseReference,'');
       assert(!JSON.stringify(sent).includes(reference));
       await page.locator('[name=referenceText]').fill('虚构参考格式');
+      await page.locator('[name=operation]').fill('');
       await page.locator('[data-type=caseChapter]').click();
       await page.waitForFunction(()=>document.querySelector('#noteStatus').textContent.includes('已生成'));
       assert.equal(sent.type,'caseChapter');assert.equal(sent.referenceText,'虚构参考格式');
@@ -176,13 +258,122 @@ test('note page exposes published cases and generates daily notes without sendin
   }
 });
 
+test('note matches standard templates and keeps per-document routing when special cases are generated separately',async()=>{
+  const {validateInput}=await import('../api/note-generate.js');
+  for(const width of [390,1280]){
+    const {page,context,errors}=await pageFor(width);
+    try{
+      const sent=[], decisions=[];
+      await mockNote(page,(route,body)=>{sent.push(body);return route.fulfill({json:{text:'虚构教学文书正文'}});},body=>{
+        decisions.push(body);
+        const candidate=body.candidates.find(item=>item.caseTitle==='股骨转子间骨折');
+        return body.extra?{route:'separate'}:{route:'template',candidateId:candidate.id};
+      });
+      await page.goto(base+'/note',{waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
+      await page.locator('[name=complaint]').fill('虚构示例：摔伤后髋部疼痛');
+      await page.locator('[name=diagnosis]').fill('右股骨转子间骨折');
+      await page.locator('[data-type=first]').click();
+      await page.locator('#noteResult').waitFor({state:'visible'});
+      assert.match(await page.locator('#noteRoute').innerText(),/已参考常规模板：股骨转子间骨折/);
+      assert.match(decisions[0].candidates.find(item=>item.caseTitle==='股骨转子间骨折').operation,/髓内钉/);
+      assert.equal(sent[0].caseReference,'股骨转子间骨折');
+      assert.equal(sent[0].chapterTitle,'首次病程记录');
+      assert(sent[0].referenceText.length>0);
+      assert.doesNotMatch(sent[0].referenceText,/姓名|住院号|床号/);
+      assert.equal(validateInput(sent[0]).error,undefined,'automatically selected excerpt must pass server identity validation');
+      await page.locator('[name=extra]').fill('虚构示例：出现特殊情况');
+      await page.locator('[name=referenceText]').fill('手动参考片段');
+      await page.locator('[data-type=spec]').click();
+      await page.waitForFunction(()=>document.querySelector('#noteDocumentList').children.length===2);
+      assert.match(decisions[1].candidates.find(item=>item.caseTitle==='股骨转子间骨折').chapterTitle,/专科检查片段/);
+      assert.equal(sent[1].referenceText,'');
+      assert.equal(sent[1].caseReference,'');
+      assert.match(await page.locator('#noteRoute').innerText(),/未使用手动参考片段/);
+      await page.locator('#noteDocumentList button').filter({hasText:'首次病程记录'}).click();
+      assert.match(await page.locator('#noteRoute').innerText(),/已参考常规模板/);
+      await page.reload({waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
+      assert.match(await page.locator('#noteRoute').innerText(),/已参考常规模板/);
+      await page.locator('#noteDocumentList button').filter({hasText:'专科检查'}).click();
+      assert.match(await page.locator('#noteRoute').innerText(),/单独生成/);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+});
+
+test('note classification failures pause the batch and preserve the existing document for resume',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try{
+    let fail=false, generated=0;
+    await page.route('**/api/note-generate',route=>{
+      const body=route.request().postDataJSON();
+      if(body.action==='classify')return fail?route.fulfill({status:429,json:{error:'识别请求过于频繁'}}):route.fulfill({json:{route:'separate'}});
+      generated++;return route.fulfill({json:{text:'虚构教学文书正文'}});
+    });
+    await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
+    await page.locator('#notePreset').selectOption('0');
+    await page.locator('[data-type=spec]').click();
+    await page.locator('#noteResult').waitFor({state:'visible'});
+    await page.locator('#noteOutput').fill('已核对的旧文书');
+    fail=true;
+    await page.locator('#noteGenerateSet').click();
+    await page.waitForFunction(()=>document.querySelector('#noteStatus').textContent.includes('本套已暂停'));
+    assert.equal(generated,1);
+    assert.equal(await page.locator('#noteOutput').inputValue(),'已核对的旧文书');
+    assert.match(await page.locator('#noteResume').innerText(),/4 份/);
+    fail=false;
+    await page.locator('#noteResume').click();
+    await page.waitForFunction(()=>document.querySelector('#noteDocumentList').children.length===5&&document.querySelector('#noteForm').getAttribute('aria-busy')==='false');
+    assert.equal(generated,5);
+    await page.locator('#noteDocumentList button').filter({hasText:'专科检查'}).click();
+    assert.equal(await page.locator('#noteOutput').inputValue(),'已核对的旧文书');
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+
+test('note template loading timeout keeps the previous document and restores controls',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try{
+    let match=false, generated=0,release,seen;
+    const requestSeen=new Promise(resolve=>{seen=resolve;});
+    const held=new Promise(resolve=>{release=resolve;});
+    await mockNote(page,(route)=>{generated++;return route.fulfill({json:{text:'已有虚构正文'}});},body=>{
+      const candidate=body.candidates.find(item=>item.caseTitle==='股骨转子间骨折');
+      return match?{route:'template',candidateId:candidate.id}:{route:'separate'};
+    });
+    await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
+    await page.locator('[name=complaint]').fill('虚构示例：摔伤后髋部疼痛');
+    await page.locator('[name=diagnosis]').fill('右股骨转子间骨折');
+    await page.locator('[data-type=first]').click();
+    await page.locator('#noteResult').waitFor({state:'visible'});
+    await page.locator('#noteOutput').fill('已编辑的旧文书');
+    await page.clock.install();
+    await page.route('**/records-*.json',async route=>{seen();await held;await route.abort().catch(()=>{});});
+    match=true;
+    await page.locator('[data-type=spec]').click();
+    await requestSeen;
+    await page.clock.fastForward(66000);
+    await page.waitForFunction(()=>document.querySelector('#noteStatus').textContent.includes('模板加载超时'));
+    release();
+    assert.equal(generated,1);
+    assert.equal(await page.locator('#noteOutput').inputValue(),'已编辑的旧文书');
+    assert(await page.locator('[name=diagnosis]').isEnabled());
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+
 test('note edits and reference selection survive reload; copying pastes only the full edited body',async()=>{
   for(const width of [390,1280]){
     const {page,context,errors}=await pageFor(width);
     try{
       await context.grantPermissions(['clipboard-read','clipboard-write']);
-      await page.route('**/api/note-generate',route=>route.fulfill({json:{label:'首次病程记录',text:'虚构教学病历正文'}}));
+      await mockNote(page,route=>route.fulfill({json:{label:'首次病程记录',text:'虚构教学病历正文'}}));
       await page.goto(base+'/note',{waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
       const catalog=await (await page.request.get(base+'/note-cases.json')).json();
       const caseIndex=catalog.findIndex(item=>item.chapters.some(chapter=>chapter.hasBody));
       await page.locator('#noteCase').selectOption(String(caseIndex));
@@ -197,6 +388,7 @@ test('note edits and reference selection survive reload; copying pastes only the
       const edited='首次病程记录（虚构测试）\n\n一、病例特点\n摔伤致右髋部疼痛3小时，右股骨颈骨折。Hb 108 g/L，CRP > 10 mg/L，足趾活动存在。\n\n二、拟诊讨论\n结合受伤经过、局部体征与影像分析。\n\n三、诊疗计划\n1. 根据评估完善检查。\n2. 右下肢暂不负重。\n\n医师签名：';
       await page.locator('#noteOutput').fill(edited);
       await page.reload({waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
       assert.equal(await page.locator('#noteOutput').inputValue(),edited);
       assert.equal(await page.locator('#noteCase').inputValue(),String(caseIndex));
       assert.equal(await page.locator('#noteChapter').inputValue(),String(chapterIndex));
@@ -223,6 +415,7 @@ test('note edits and reference selection survive reload; copying pastes only the
       }
       await page.locator('#noteOutput').fill('');
       await page.reload({waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
       assert(await page.locator('#noteResult').isHidden(),'deleting all text must not restore the previous body');
       assert.deepEqual(errors,[]);
     }finally{await context.close();}
@@ -233,8 +426,9 @@ test('note failures preserve edited content and restore controls, including a cl
   const {page,context,errors}=await pageFor(390);
   try{
     await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     await page.locator('#notePreset').selectOption('0');
-    await page.route('**/api/note-generate',route=>route.fulfill({json:{label:'手术记录',text:'原始生成正文'}}));
+    await mockNote(page,route=>route.fulfill({json:{label:'手术记录',text:'原始生成正文'}}));
     await page.locator('[data-type=op]').click();
     await page.locator('#noteResult').waitFor({state:'visible'});
     const edited='已编辑正文：未输血，未放置引流管。';
@@ -245,7 +439,7 @@ test('note failures preserve edited content and restore controls, including a cl
       {status:502,json:{error:'生成内容被截断'}}, {status:504,body:'upstream timeout'},
       {status:200,body:'<html>bad gateway</html>'}, {status:200,json:{text:''}}, {status:200,json:null}
     ]){
-      await page.route('**/api/note-generate',route=>route.fulfill(fulfill));
+      await mockNote(page,route=>route.fulfill(fulfill));
       await page.locator('[data-type=op]').click();
       await page.waitForFunction(()=>document.querySelector('#noteForm').getAttribute('aria-busy')==='false');
       assert.equal(await page.locator('#noteOutput').inputValue(),edited);
@@ -254,7 +448,7 @@ test('note failures preserve edited content and restore controls, including a cl
       assert(await page.locator('#noteClear').isEnabled());
       assert(await page.locator('#noteChapter').isDisabled());
     }
-    await page.route('**/api/note-generate',route=>route.abort('failed'));
+    await mockNote(page,route=>route.abort('failed'));
     await page.locator('[data-type=op]').click();
     await page.waitForFunction(()=>document.querySelector('#noteStatus').textContent.includes('网络连接失败'));
     assert.equal(await page.locator('#noteOutput').inputValue(),edited);
@@ -263,7 +457,7 @@ test('note failures preserve edited content and restore controls, including a cl
     let release,requestSeen;
     const seen=new Promise(resolve=>{requestSeen=resolve;});
     const held=new Promise(resolve=>{release=resolve;});
-    await page.route('**/api/note-generate',async route=>{requestSeen();await held;await route.fulfill({json:{label:'迟到结果',text:'不得覆盖原文'}}).catch(()=>{});});
+    await mockNote(page,async route=>{requestSeen();await held;await route.fulfill({json:{label:'迟到结果',text:'不得覆盖原文'}}).catch(()=>{});});
     await page.locator('[data-type=op]').click();
     await seen;
     assert(await page.locator('[name=diagnosis]').isDisabled());
@@ -291,6 +485,7 @@ test('note failures preserve edited content and restore controls, including a cl
     assert.equal(await page.locator('#noteOutput').inputValue(),edited);
     assert(await page.locator('#noteClear').isEnabled());
     await page.reload({waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     assert.equal(await page.locator('#noteOutput').inputValue(),edited);
     assert.deepEqual(errors,[]);
   }finally{await context.close();}
@@ -304,8 +499,9 @@ test('note reports blocked session storage and selects the entire body when clip
       Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('blocked'))}});
       document.execCommand=()=>false;
     });
-    await page.route('**/api/note-generate',route=>route.fulfill({json:{label:'手术记录',text:'虚构正文\n未输血。\n医师签名：'}}));
+    await mockNote(page,route=>route.fulfill({json:{label:'手术记录',text:'虚构正文\n未输血。\n医师签名：'}}));
     await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     await page.locator('#notePreset').selectOption('0');
     await page.locator('[data-type=op]').click();
     await page.locator('#noteResult').waitFor({state:'visible'});
@@ -324,12 +520,13 @@ test('note sets resume only unfinished documents after reload and preserve separ
     try{
       await context.grantPermissions(['clipboard-read','clipboard-write']);
       const sent=[]; let fail=true;
-      await page.route('**/api/note-generate',route=>{
+      await mockNote(page,route=>{
         const body=route.request().postDataJSON();sent.push(body);
         if(body.type==='preop'&&fail){fail=false;return route.fulfill({status:429,json:{error:'生成请求过于频繁，请稍后重试'}});}
         return route.fulfill({json:{text:body.type+'（虚构测试）\n右股骨颈骨折。Hb 108 g/L，青霉素过敏。\n医师签名：'}});
       });
       await page.goto(base+'/note',{waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
       await page.locator('#notePreset').selectOption('0');
       await page.locator('.note-details').filter({has:page.locator('[name=allergies]')}).locator('summary').click();
       await page.locator('[name=allergies]').fill('青霉素过敏');
@@ -340,6 +537,7 @@ test('note sets resume only unfinished documents after reload and preserve separ
       const edited='首次病程记录（虚构测试）\nHb 108 g/L，青霉素过敏。\n1. 右下肢暂不负重。\n医师签名：';
       await page.locator('#noteOutput').fill(edited);
       await page.reload({waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
       assert.equal(sent.length,2,'refresh must not send an AI request');
       assert.equal(await page.locator('#noteOutput').inputValue(),edited);
       await page.locator('#noteResume').click();
@@ -359,6 +557,7 @@ test('note sets resume only unfinished documents after reload and preserve separ
       assert.equal(await page.locator('#workflowPaste').inputValue(),edited);
       await page.locator('#workflowPaste').evaluate(el=>el.remove());
       await page.reload({waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
       assert.equal(await page.locator('#noteDocumentList button').count(),4);
       assert.equal(await page.locator('#noteOutput').inputValue(),edited);
       if(process.env.NOTE_WORKFLOW_EVIDENCE_DIR){
@@ -382,8 +581,9 @@ test('note next day clears changes, keeps baseline and earlier documents, and su
   const {page,context,errors}=await pageFor(390);
   try{
     const sent=[];
-    await page.route('**/api/note-generate',route=>{const body=route.request().postDataJSON();sent.push(body);return route.fulfill({json:{text:'虚构：术后第'+body.day+'天正文\n'+body.daily}});});
+    await mockNote(page,route=>{const body=route.request().postDataJSON();sent.push(body);return route.fulfill({json:{text:'虚构：术后第'+body.day+'天正文\n'+body.daily}});});
     await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     await page.locator('#notePreset').selectOption('0');
     await page.locator('[name=day]').fill('2');
     await page.locator('[name=daily]').fill('第2天新结果 Hb 98 g/L。');
@@ -393,6 +593,7 @@ test('note next day clears changes, keeps baseline and earlier documents, and su
     await page.locator('[name=day]').fill('3');
     assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('hajimi-note-draft-v1')).day),'2','uncommitted day edits must not persist with old daily facts');
     await page.reload({waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     assert.equal(await page.locator('[name=day]').inputValue(),'2');
     assert.equal(await page.locator('[name=daily]').inputValue(),'第2天新结果 Hb 98 g/L。');
     page.once('dialog',d=>d.dismiss());
@@ -414,6 +615,7 @@ test('note next day clears changes, keeps baseline and earlier documents, and su
     assert.equal(await page.locator('#noteDocumentList button').count(),2);
     page.once('dialog',d=>d.accept());await page.locator('#noteNewCase').click();
     await page.reload({waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     assert(await page.locator('#noteResult').isHidden());
     assert.equal(await page.locator('[name=diagnosis]').inputValue(),'');
     assert.equal(await page.locator('[name=daily]').inputValue(),'');
@@ -428,8 +630,9 @@ test('note batch validates all requests before sending and stopping retains an e
     let count=0,release,seen;
     const requestSeen=new Promise(resolve=>{seen=resolve;});
     const held=new Promise(resolve=>{release=resolve;});
-    await page.route('**/api/note-generate',async route=>{count++;seen();await held;await route.fulfill({json:{text:'虚构第一份正文'}});});
+    await mockNote(page,async route=>{count++;seen();await held;await route.fulfill({json:{text:'虚构第一份正文'}});});
     await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     await page.locator('[name=complaint]').fill('虚构右髋疼痛');
     await page.locator('[name=diagnosis]').fill('右股骨颈骨折');
     await page.locator('#noteGenerateSet').click();
@@ -441,7 +644,9 @@ test('note batch validates all requests before sending and stopping retains an e
     await page.waitForFunction(()=>document.querySelector('#noteStatus').textContent.includes('已停止'));
     assert.equal(count,1);assert.equal(await page.locator('#noteDocumentList button').count(),1);
     assert.match(await page.locator('#noteResume').innerText(),/3 份/);
-    await page.reload({waitUntil:'networkidle'});assert.equal(count,1);
+    await page.reload({waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
+    assert.equal(count,1);
     page.once('dialog',d=>d.dismiss());
     await page.locator('[data-type=spec]').click();
     assert.equal(count,1);
@@ -462,11 +667,14 @@ test('note migrates the previous single result and does not resurrect it after d
   const {page,context,errors}=await pageFor(390);
   try{
     await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     await page.evaluate(()=>{sessionStorage.removeItem('hajimi-note-documents-v1');sessionStorage.setItem('hajimi-note-result-v1',JSON.stringify({label:'旧版手术记录',text:'旧版本已编辑正文\n未输血。'}));});
     await page.reload({waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     assert.equal(await page.locator('#noteOutput').inputValue(),'旧版本已编辑正文\n未输血。');
     page.once('dialog',d=>d.accept());await page.locator('#noteClear').click();
     await page.reload({waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     assert(await page.locator('#noteResult').isHidden());assert.deepEqual(errors,[]);
   }finally{await context.close();}
 });
@@ -475,8 +683,9 @@ test('note protects partial facts during preset changes and isolates preoperativ
   const {page,context,errors}=await pageFor(390);
   try{
     let count=0;
-    await page.route('**/api/note-generate',route=>{count++;return route.fulfill({json:{text:'虚构病程正文'}});});
+    await mockNote(page,route=>{count++;return route.fulfill({json:{text:'虚构病程正文'}});});
     await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page,true);
     await page.locator('.note-details').filter({has:page.locator('[name=allergies]')}).locator('summary').click();
     await page.locator('[name=allergies]').fill('青霉素过敏');
     page.once('dialog',d=>d.dismiss());await page.locator('#notePreset').selectOption('0');
@@ -691,13 +900,49 @@ test('reviewed intertrochanteric case exposes 30 consistent teaching chapters on
 test('homepage is usable without JavaScript and avoids loading clinical data', async()=>{
   const {page,context}=await pageFor(393,{javaScriptEnabled:false});
   try {await page.goto(base+'/');assert(await page.locator('#portalHome').isVisible());
-    assert.equal(await page.getByRole('link',{name:'病历模板',exact:true}).count(),1);
+    assert.equal(await page.getByRole('link',{name:'病历书写台',exact:true}).getAttribute('href'),'/writer');
     assert.equal(await page.locator('script[src*="app.js"],script[src*="record-quality"],#libraryShell').count(),0);
-    assert.equal(await page.locator('.official-feature').count(),6);
-    assert.equal(await page.locator('a.card-classification[href="/classification"]').count(),1);
-    assert.equal(await page.locator('a.card-ecg[href="/ecg"]').count(),1);
-    assert.match(await page.locator('a.card-ecg p').innerText(),/心电图基础.*围手术期/);
+    assert.equal(await page.locator('.home-quick-grid a').count(),4);
+    assert.match(await page.locator('a.ws-row[href="/ecg"]').innerText(),/心电图基础.*围手术期/);
+    assert.equal(await page.getByRole('navigation',{name:'主导航'}).getByRole('link').count(),5);
   } finally {await context.close();}
+});
+
+test('workspace routes, mobile bottom tabs and browser-local case history', async()=>{
+  for(const width of [390,1440]){
+    const {page,context,errors}=await pageFor(width);
+    try {
+      await page.goto(base+'/library.html');
+      await page.waitForURL(base+'/');
+      const nav=page.getByRole('navigation',{name:'主导航'});
+      assert.deepEqual(await nav.getByRole('link').allTextContents(),['工作台','临床','资料','学习','我的']);
+      const bounds=await nav.boundingBox();
+      if(width<720) assert.ok(bounds.y>800&&Math.abs(bounds.y+bounds.height-900)<2,'tabs sit at the viewport bottom');
+      else assert.ok(bounds.x+bounds.width<215&&bounds.y<120,'desktop navigation is in the left rail');
+      for(const [label,route,title] of [['临床','clinical','临床'],['资料','materials','资料'],['学习','study','学习'],['我的','personal','我的'],['工作台','','个人工作台']]){
+        await nav.getByRole('link',{name:label,exact:true}).click();
+        await page.waitForURL(base+'/'+route);
+        assert.equal(await page.locator('h1').innerText(),title);
+        assert.equal(await nav.locator('[aria-current="page"]').innerText(),label);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),'no viewport overflow: '+route);
+      }
+      await page.getByRole('link',{name:'病历书写台',exact:true}).click();
+      await page.waitForURL(base+'/writer');
+      await page.goto(base+'/bl/guke/TKA',{waitUntil:'networkidle'});
+      await page.locator('#favoriteDisease').click();
+      await page.goto(base+'/');
+      const resume=page.locator('[data-workstation-list="recent"] a[href="/bl/guke/TKA"]');
+      await resume.waitFor();
+      assert.match(await resume.innerText(),/全膝关节置换/);
+      assert.equal(await page.locator('[data-workstation-list="recent"]').getByText('股骨颈骨折').count(),0,'history replaces the suggestions');
+      // The favourite is also listed on the homepage itself.
+      assert.match(await page.locator('#homeContent [data-workstation-list="favorites"] a[href="/bl/guke/TKA"]').innerText(),/全膝关节置换/);
+      await page.locator('a[href="/personal#favorites"]').click();
+      await page.waitForURL(base+'/personal#favorites');
+      await page.locator('[data-workstation-list="favorites"] a[href="/bl/guke/TKA"]').waitFor();
+      assert.deepEqual(errors,[]);
+    } finally {await context.close();}
+  }
 });
 
 test('ECG routes share the public layout, expose learning sections, case practice and report pages',async()=>{
@@ -709,7 +954,9 @@ test('ECG routes share the public layout, expose learning sections, case practic
         const response=await page.goto(base+'/ecg'+(route?'/'+route:''),{waitUntil:'networkidle'});
         assert.equal(response.status(),200);
         assert.equal(await page.locator('h1').innerText(),title);
-        assert.equal(await page.locator('header nav a.active').getAttribute('href'),'/ecg');
+        // 心电图 belongs to 临床: that destination is highlighted (aria-current="true") and fully visible.
+        assert.equal(await page.locator('header nav a.active').getAttribute('href'),'/clinical');
+        assert.equal(await page.locator('header nav a.active').getAttribute('aria-current'),'true');
         assert(await page.locator('header nav a.active').evaluate(element=>{const r=element.getBoundingClientRect(),nav=element.closest('nav').getBoundingClientRect();return r.left>=nav.left-1&&r.right<=nav.right+1;}));
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         assert.match(await page.locator('#ecgReviewFooter').innerText(),/仅供临床参考，不替代医生判断/);
@@ -778,12 +1025,18 @@ test('ECG routes share the public layout, expose learning sections, case practic
       assert.match(await page.locator('#ecg-oncall').innerText(),/术后气促/);
       assert.match(await page.locator('#ecg-oncall').innerText(),/术后心悸/);
       assert.equal(requests.filter(url=>/^\/(?:api\/|catalog-|records-|app-runtime-|department-runtime-)/.test(url)).length,0,'ECG remains independent of private administration and clinical-record loading');
-      for(const route of ['/','/classification','/pathway','/tools','/duty']){
+      for(const route of ['/','/clinical']){
         await page.goto(base+route,{waitUntil:'networkidle'});
-        assert.equal(await page.locator('header nav a[href="/ecg"]').count(),1,'public ECG navigation on '+route);
+        await page.getByRole('main').locator('a[href="/ecg"]').click();
+        await page.waitForURL(base+'/ecg');
+      }
+      // Every section reaches 临床 (which lists 心电图) from the same five-entry navigation.
+      for(const route of ['/classification','/pathway','/tools','/duty']){
+        await page.goto(base+route,{waitUntil:'networkidle'});
+        assert.equal(await page.locator('header nav a[href="/clinical"]').count(),1,'临床 in the navigation on '+route);
       }
       await page.goto(base+'/bl/guke',{waitUntil:'networkidle'});
-      assert.equal(await page.locator('.library-top-actions a[href="/ecg"]').count(),1);
+      assert.equal(await page.locator('#libraryShell .site-nav a[href="/clinical"]').count(),1);
       if(width===320){await page.locator('#menuBtn').click();await page.locator('.mobile-drawer-shortcuts a[href="/ecg"]').click();await page.waitForURL(base+'/ecg');}
       await page.goto(base+'/ecg/atlas/not-a-category',{waitUntil:'networkidle'});
       assert.equal(await page.locator('h1').innerText(),'页面未找到');
@@ -832,6 +1085,28 @@ test('ECG atlas searches Chinese and exact abbreviations, keeps query on refresh
   }
 });
 
+test('ECG data bundle: a failed download shows a message, and a search typed before the data arrives still answers',async()=>{
+  const {page,context,errors}=await pageFor(375);
+  try{
+    // Direct landing on a data page while the data bundle is unreachable.
+    await context.route(/\/assets\/ecg-data-[0-9a-f]{20}\.js$/,route=>route.abort());
+    await page.goto(base+'/ecg/atlas',{waitUntil:'networkidle'});
+    await page.waitForFunction(()=>document.getElementById('ecgApp').textContent.includes('暂时无法加载'));
+    await context.unroute(/\/assets\/ecg-data-[0-9a-f]{20}\.js$/);
+    // The home page renders without the data; the search waits for it instead of failing.
+    let release;const held=new Promise(resolve=>{release=resolve;});
+    await context.route(/\/assets\/ecg-data-[0-9a-f]{20}\.js$/,async route=>{await held;await route.continue();});
+    await page.goto(base+'/ecg',{waitUntil:'domcontentloaded'});
+    await page.locator('#ecgApp .ecg-entry-grid').waitFor();
+    await page.locator('#ecgGlobalSearch').fill('房颤');
+    assert(await page.locator('#ecgGlobalResults').isHidden(),'no results before the data arrives');
+    release();
+    await page.locator('#ecgGlobalResults [role="option"]').first().waitFor();
+    assert.match(await page.locator('#ecgGlobalResults').innerText(),/心房颤动/);
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+
 test('ECG framework navigates in-page, searches the whole section from the keyboard and measures sketches with calipers',async()=>{
   for(const width of [375,1440]){
     const {page,context,errors}=await pageFor(width);
@@ -839,8 +1114,11 @@ test('ECG framework navigates in-page, searches the whole section from the keybo
       const scripts=[];page.on('request',request=>{if(request.resourceType()==='script')scripts.push(new URL(request.url()).pathname);});
       await page.goto(base+'/ecg',{waitUntil:'networkidle'});
       const bundle=scripts.filter(item=>/^\/assets\/ecg-[0-9a-f]{20}\.js$/.test(item));
-      assert.equal(bundle.length,1,'one hashed ECG bundle');
-      assert.equal(scripts.filter(item=>/\/ecg-(?:data|book-data)/.test(item)).length,0,'source data files are bundled');
+      assert.equal(bundle.length,1,'one hashed ECG shell bundle');
+      assert.equal(scripts.filter(item=>/^\/ecg-(?:data|book-data)/.test(item)).length,0,'source data files are bundled');
+      // P1-3：资料包单独成包，首页最多在空闲时预取一次，之后的站内跳转不再下载。
+      assert(scripts.filter(item=>/^\/assets\/ecg-data-[0-9a-f]{20}\.js$/.test(item)).length<=1,'the data bundle is fetched at most once');
+      const fetched=scripts.length;
       // In-section links render without another document load or data download.
       await page.evaluate(()=>{window.__ecgMarker=1;});
       await page.locator('#ecgApp a[href="/ecg/atlas"]').first().click();
@@ -848,6 +1126,7 @@ test('ECG framework navigates in-page, searches the whole section from the keybo
       assert.equal(await page.locator('h1').innerText(),'图谱库');
       assert.equal(await page.evaluate(()=>window.__ecgMarker),1,'no full page reload');
       assert(await page.locator('#ecgGlobalSearchForm').isHidden(),'atlas uses its own filter');
+      assert(scripts.slice(fetched).every(item=>/^\/assets\/ecg-data-[0-9a-f]{20}\.js$/.test(item)),'in-section navigation loads nothing but (at most) the data bundle');
       await page.locator('a[href="/ecg/atlas/pulmonary"]').first().click();
       await page.locator('a[href="/ecg/atlas/pulmonary/pulmonary-embolism"]').click();
       await page.waitForURL(base+'/ecg/atlas/pulmonary/pulmonary-embolism');
@@ -863,7 +1142,8 @@ test('ECG framework navigates in-page, searches the whole section from the keybo
       await page.goBack();await settle(page);await page.goBack();await settle(page);
       assert.equal(await page.locator('h1').innerText(),'心电图');
       assert.equal(await page.locator('#ecgReviewFooter').innerText().then(text=>/参考文献：见各栏目及词条/.test(text)),true,'footer metadata resets');
-      assert.equal(scripts.filter(item=>item.startsWith('/assets/ecg-')).length,1,'bundle downloaded once');
+      assert.equal(scripts.filter(item=>/^\/assets\/ecg-[0-9a-f]{20}\.js$/.test(item)).length,1,'shell bundle downloaded once');
+      assert.equal(scripts.filter(item=>/^\/assets\/ecg-data-[0-9a-f]{20}\.js$/.test(item)).length,1,'data bundle downloaded once');
       // Global search: "/" focuses, results span long-form pages, keyboard opens the result.
       await page.keyboard.press('/');
       assert.equal(await page.evaluate(()=>document.activeElement.id),'ecgGlobalSearch');
@@ -904,6 +1184,30 @@ test('ECG framework navigates in-page, searches the whole section from the keybo
       assert.deepEqual(errors,[]);
     }finally{await context.close();}
   }
+});
+
+test('ECG navigation that waits for the data bundle still leaves focus in a search box the reader moved to',async()=>{
+  const {page,context,errors}=await pageFor(1440);
+  try{
+    // Hold the data bundle so the navigation from the home page has to wait for it (as on a slow connection).
+    let release;const held=new Promise(resolve=>{release=resolve;});
+    await context.route(/\/assets\/ecg-data-[0-9a-f]{20}\.js$/,async route=>{await held;await route.continue();});
+    await page.goto(base+'/ecg',{waitUntil:'domcontentloaded'});
+    await page.locator('#ecgApp .ecg-entry-grid').waitFor();
+    await page.locator('main a[href="/ecg/basics"]').first().click();
+    await page.locator('#ecgGlobalSearch').focus();
+    release();
+    await page.locator('#ecgApp section').first().waitFor();
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'ecgGlobalSearch','focus stays where the reader put it');
+    // Without that, the late render still moves focus to the new page title.
+    await page.goto(base+'/ecg',{waitUntil:'networkidle'});
+    await page.locator('main a[href="/ecg/periop"]').first().click();
+    await page.waitForURL(base+'/ecg/periop');
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'ecgTitle');
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
 });
 
 test('ECG in-page navigation does not pull focus away from a search started before the next frame',async()=>{
@@ -1153,6 +1457,63 @@ test('ECG tools calculate both QTc formulas and RR heart rate, discard stale res
   }
 });
 
+test('record library cards are real links: href deep links, in-page navigation on click or Enter, new tab with Ctrl',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try{
+    await page.goto(base+'/bl',{waitUntil:'networkidle'});
+    assert.equal(await page.locator('[role="button"].department-card,[role="button"].ortho-disease-card,[role="button"].disease-card,[role="button"].case-search-card,article.department-card').count(),0,'no clickable non-link cards');
+    const dept=page.locator('a.library-department-card[href="/bl/puwai"]');
+    assert.equal(await dept.count(),1);
+    await page.evaluate(()=>{window.__libraryMarker=1;});
+    await dept.click();await page.waitForURL(base+'/bl/puwai');
+    assert.equal(await page.evaluate(()=>window.__libraryMarker),1,'plain click stays in the page');
+    const disease=page.locator('a.disease-card').first();
+    assert.match(await disease.getAttribute('href'),/^\/bl\/puwai\/[^/]+$/);
+    // Ctrl/⌘/Shift/中键点击：卡片自己的处理器不能拦截（交给浏览器按 href 在新标签页打开），当前页面也不在页内跳转。
+    // 不依赖浏览器真的打开新标签页（CI 上新标签页的导航时有时无，见 #158 的 CI）：在文档上记录点击是否已被拦截，
+    // 然后由测试自己拦下默认行为，避免真的打开或跳转。
+    const href=await disease.getAttribute('href');
+    await page.evaluate(()=>{window.__clicks=[];document.addEventListener('click',event=>{if(event.target.closest('a.disease-card')){window.__clicks.push(event.defaultPrevented);event.preventDefault();}});});
+    for(const modifiers of [[process.platform==='darwin'?'Meta':'Control'],['Shift']])await disease.click({modifiers});
+    await disease.click({button:'middle'});
+    await page.waitForTimeout(200);
+    assert.deepEqual(await page.evaluate(()=>window.__clicks),[false,false],'modified clicks are left to the browser (middle clicks fire auxclick, not click)');
+    assert.equal(new URL(page.url()).pathname,'/bl/puwai','no in-page navigation for modified clicks');
+    assert.equal(await page.evaluate(()=>window.__libraryMarker),1);
+    // Keyboard: Tab focus + Enter follows the link in-page.
+    await disease.focus();await page.keyboard.press('Enter');
+    await page.waitForURL(url=>url.pathname===new URL(base+href).pathname);
+    assert.equal(await page.evaluate(()=>window.__libraryMarker),1);
+    // Orthopaedic index and search results use links too.
+    await page.goto(base+'/bl/guke',{waitUntil:'networkidle'});
+    const ortho=page.locator('a.ortho-disease-card[href^="/bl/guke/"]');
+    assert((await ortho.count())>0);
+    await page.goto(base+'/bl?q=%E8%82%9D%E8%84%93%E8%82%BF',{waitUntil:'networkidle'});
+    await page.locator('a.case-search-card').first().waitFor();
+    assert.match(await page.locator('a.case-search-card').first().getAttribute('href'),/^\/bl\/puwai\//);
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+
+test('classification renders correctly whichever script arrives first (async classification.js vs deferred data)',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try{
+    for(const [slow,route,check] of [
+      ['classification-data','/classification','.class-dept-card'],
+      ['classification-data','/classification/guke/femoral-neck','.class-type-detailed'],
+      ['classification.js','/classification/guke/femoral-neck','.class-type-detailed'],
+      ['classification-detail-v2-lower','/classification/guke/femoral-neck','.class-type-detailed']]){
+      await context.unroute('**/*');
+      await context.route('**/api/session',route=>route.fulfill({json:{authenticated:false,user:null}}));
+      await context.route(url=>new URL(url).pathname.startsWith('/'+slow),async route=>{await new Promise(resolve=>setTimeout(resolve,600));await route.continue();});
+      await page.goto(base+route,{waitUntil:'networkidle'});
+      await page.locator(check).first().waitFor({state:'attached'});
+      assert.doesNotMatch(await page.locator('#classificationApp').innerText(),/暂时无法加载/,slow+' late on '+route);
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+
 test('classification is a separate department-first hub with 17 orthopedic dossiers, references, and deep links',async()=>{
  for(const width of [375,1440]){
   const {page,context,errors}=await pageFor(width);
@@ -1206,6 +1567,8 @@ test('every original orthopedic disease now explains fracture-line morphology an
   ];
   for(const [id,n,code,feature] of cases){
    await page.goto(base+'/classification/guke/'+id,{waitUntil:'domcontentloaded'});
+   // 逐型详情按需加载（P1-3），渲染在 DOMContentLoaded 之后完成。
+   await page.locator('#class-types').waitFor();
    const cards=page.locator('.class-type-detailed');
    const actual=await cards.count();
    if(actual!==n){
@@ -1267,6 +1630,13 @@ test('homepage search opens shareable clinical results and reset restores depart
       const search=page.getByRole('searchbox',{name:'搜索全站资料',exact:true});
       const bounds=await search.boundingBox();assert(bounds.y>0&&bounds.y+bounds.height<900,'homepage search is in the initial viewport');
       assert.equal(await page.locator('.home-quick-grid a').count(),4);
+      // A first visit suggests common diseases in place of the empty history.
+      const suggested=page.locator('[data-workstation-list="recent"] a.ws-row');
+      assert.deepEqual(await suggested.locator('strong').allInnerTexts(),['膝关节骨性关节炎','股骨颈骨折','股骨粗隆间骨折']);
+      // "/" jumps to the search box, as on /search.
+      await page.locator('body').click({position:{x:2,y:2}});await page.keyboard.press('/');
+      assert(await search.evaluate(node=>node===document.activeElement),'"/" focuses the homepage search');
+      assert.equal(await search.inputValue(),'','the shortcut key is not typed into the box');
       await search.fill('肝脓肿');await page.locator('.home-search button').click();
       // The homepage box searches every section; record-level search stays one link away.
       await page.waitForURL(/\/search\?q=/);
@@ -1848,7 +2218,7 @@ test('administrator can download a backup and restore it with revision protectio
       let revision='fixture-v1',restored=false,restorePayload;
       const backup={id:'1791500000000-550e8400-e29b-41d4-a716-446655440000',createdAt:'2026-10-09T00:00:00Z',user:'fixture-admin',action:'save',templateCount:1,caseCount:0};
       await context.route('**/api/content',route=>route.fulfill({json:{version:1,revision,templateOverrides:restored?{}:{sample:{body:'Fixture record'}},cases:[]}}));
-      await context.route('**/api/content-history*',route=>{
+      await context.route(/\/api\/content\?feed=history/,route=>{
         if(route.request().method()==='POST'){restorePayload=route.request().postDataJSON();revision='fixture-v2';restored=true;return route.fulfill({json:{ok:true}});}
         if(new URL(route.request().url()).searchParams.has('id'))return route.fulfill({json:{version:1,templateOverrides:{},cases:[]}});
         return route.fulfill({json:{revision,history:[backup]}});
@@ -1871,7 +2241,7 @@ test('central management searches, paginates, edits templates and cases, and mai
     try{
       let data={version:1,revision:'fixture-v1',templateOverrides:{'示例病种 · 入院记录':{body:'原有自定义正文'}},cases:Array.from({length:54},(_,index)=>({id:'case-'+index,template:'示例病种 · 入院记录',title:'案例 '+index,description:'经过脱敏的说明',published:index!==0,images:index<2?['cases/shared.jpg']:[],createdAt:'2026-01-01T00:00:00Z'}))},writes=0,uploads=[];
       await context.route('**/api/session',route=>route.fulfill({json:{authenticated:true,user:'fixture-admin'}}));
-      await context.route('**/api/content-history*',route=>route.fulfill({json:{revision:data.revision,history:[]}}));
+      await context.route(/\/api\/content\?feed=history/,route=>route.fulfill({json:{revision:data.revision,history:[]}}));
       await context.route('**/api/content',route=>{
         if(route.request().method()==='PUT'){const next=route.request().postDataJSON();assert.equal(next.revision,data.revision);writes++;data={...next,revision:'fixture-v'+(writes+1)};}
         return route.fulfill({json:data});
@@ -1901,7 +2271,7 @@ test('central editor preserves a conflicting draft and exports it without overwr
   try{
     const name='示例病种 · 入院记录';let attempts=0,lastPayload;
     await context.route('**/api/session',route=>route.fulfill({json:{authenticated:true,user:'fixture-admin'}}));
-    await context.route('**/api/content-history*',route=>route.fulfill({json:{revision:'fixture-v1',history:[]}}));
+    await context.route(/\/api\/content\?feed=history/,route=>route.fulfill({json:{revision:'fixture-v1',history:[]}}));
     await context.route('**/api/content',route=>{if(route.request().method()==='PUT'){attempts++;lastPayload=route.request().postDataJSON();return route.fulfill({status:409,json:{error:'资料已在其他页面更新'}});}return route.fulfill({json:{version:1,revision:'fixture-v1',templateOverrides:{[name]:{body:'旧正文'}},cases:[]}});});
     await page.goto(base+'/admin',{waitUntil:'networkidle'});await page.getByRole('button',{name:'编辑正文',exact:true}).click();await page.locator('#managedTemplateBody').fill('待核对的编辑草稿');await page.getByRole('button',{name:'保存正文',exact:true}).click();await page.waitForSelector('#managedTemplateError:visible');assert.equal(lastPayload.revision,'fixture-v1');assert.equal(await page.locator('#managedTemplateBody').inputValue(),'待核对的编辑草稿');assert.match(await page.locator('#managedTemplateError').innerText(),/下载本次草稿/);
     const downloading=page.waitForEvent('download');await page.getByRole('button',{name:'下载本次草稿',exact:true}).click();const downloaded=JSON.parse(fs.readFileSync(await (await downloading).path(),'utf8'));assert.deepEqual(downloaded,{template:name,body:'待核对的编辑草稿'});
@@ -1913,7 +2283,7 @@ test('case retry reuses an uploaded image and logout clears private lists and ed
   const {page,context,errors}=await pageFor(375);
   try{
     let authenticated=true,uploads=0,writes=0,data={version:1,revision:'fixture-v1',templateOverrides:{},cases:[{id:'private-case',template:'示例模板',title:'私有案例',description:'私有草稿说明',published:false,images:[]}]};
-    await context.route('**/api/session',route=>route.fulfill({json:{authenticated,user:'fixture-admin'}}));await context.route('**/api/logout',route=>{authenticated=false;return route.fulfill({json:{ok:true}});});await context.route('**/api/content-history*',route=>route.fulfill({json:{revision:data.revision,history:[]}}));
+    await context.route('**/api/session',route=>{if(route.request().method()==='DELETE'){authenticated=false;return route.fulfill({json:{ok:true}});}return route.fulfill({json:{authenticated,user:'fixture-admin'}});});await context.route(/\/api\/content\?feed=history/,route=>route.fulfill({json:{revision:data.revision,history:[]}}));
     await context.route('**/api/content',route=>{if(route.request().method()==='PUT'){writes++;if(writes===1)return route.fulfill({status:503,json:{error:'备份失败，未保存'}});data={...route.request().postDataJSON(),revision:'fixture-v2'};}return route.fulfill({json:data});});
     await context.route('**/api/upload',route=>{uploads++;return route.fulfill({json:{pathname:'cases/upload-once.jpg'}});});await context.route('**/api/image?*',route=>route.fulfill({status:404}));
     await page.goto(base+'/admin',{waitUntil:'networkidle'});await page.locator('#managerKind').selectOption('cases');await page.getByRole('button',{name:'编辑案例',exact:true}).click();const png=await page.evaluate(()=>{const canvas=document.createElement('canvas');canvas.width=2;canvas.height=2;return canvas.toDataURL('image/png').split(',')[1];});await page.locator('#managedCaseForm input[name="images"]').setInputFiles({name:'retry.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});await page.locator('#managedCaseForm input[name="title"]').fill('保留的案例草稿');await page.getByRole('button',{name:'保存案例',exact:true}).click();await page.waitForSelector('#managedCaseError:visible');assert.equal(uploads,1);assert.equal(await page.locator('#managedCaseForm input[name="title"]').inputValue(),'保留的案例草稿');assert.equal(data.cases[0].title,'私有案例');
@@ -1926,32 +2296,37 @@ test('failed admin reads disable management; late responses after logout cannot 
   const {page,context,errors}=await pageFor(375);
   try{
     await context.route('**/api/session',route=>route.fulfill({json:{authenticated:true,user:'fixture-admin'}}));
-    await context.route('**/api/content',route=>route.fulfill({status:503,json:{error:'资料读取失败'}}));await context.route('**/api/content-history*',route=>route.fulfill({status:503,json:{error:'历史读取失败'}}));
+    await context.route('**/api/content',route=>route.fulfill({status:503,json:{error:'资料读取失败'}}));await context.route(/\/api\/content\?feed=history/,route=>route.fulfill({status:503,json:{error:'历史读取失败'}}));
     await page.goto(base+'/admin',{waitUntil:'networkidle'});assert(await page.locator('#adminDataError').isVisible());assert.equal(await page.locator('#overrideCount').innerText(),'—');assert(await page.locator('#managerSearch').isDisabled());assert(await page.locator('#managerControls').evaluate(element=>element.disabled));assert(await page.locator('#downloadCurrent').isDisabled());assert.equal(await page.locator('#managerList .manager-item').count(),0);
     let release,authenticated=true;const pending=new Promise(resolve=>release=resolve);
-    await context.route('**/api/session',route=>route.fulfill({json:{authenticated,user:'fixture-admin'}}));await context.route('**/api/logout',route=>{authenticated=false;return route.fulfill({json:{ok:true}});});
+    await context.route('**/api/session',route=>{if(route.request().method()==='DELETE'){authenticated=false;return route.fulfill({json:{ok:true}});}return route.fulfill({json:{authenticated,user:'fixture-admin'}});});
     await context.route('**/api/content',async route=>{await pending;return route.fulfill({json:{version:1,revision:'fixture-v1',templateOverrides:{private:{body:'私有模板正文'}},cases:[{id:'private',template:'private',title:'私有案例标题',published:false}]}});});
-    await context.route('**/api/content-history*',async route=>{await pending;return route.fulfill({json:{revision:'fixture-v1',history:[]}});});
+    await context.route(/\/api\/content\?feed=history/,async route=>{await pending;return route.fulfill({json:{revision:'fixture-v1',history:[]}});});
     await page.reload({waitUntil:'domcontentloaded'});await page.waitForSelector('#dashboardPanel:not([hidden])');await page.getByRole('button',{name:'退出登录',exact:true}).click();await page.waitForSelector('#loginPanel:visible');release();await page.waitForLoadState('networkidle');
     assert.equal(await page.locator('#dashboardPanel').isVisible(),false);assert.equal(await page.locator('#managerList .manager-item').count(),0);assert.equal(await page.locator('#managedTemplateBody').inputValue(),'');assert(!((await page.locator('body').innerText()).includes('私有案例标题')));assert.deepEqual(errors,[]);
   }finally{await context.close();}
 });
 
-test('record pages: phone header matches other sections with a scrolling navigation row',async()=>{
-  for(const width of [360,390,700,1280]){
+test('record pages: same five-entry navigation, bottom tabs on phones, patient and sign-in controls in the header',async()=>{
+  for(const width of [360,390,700,768,1280]){
     const {page,context,errors}=await pageFor(width);
     try{
       await page.goto(base+'/bl/guke/'+encodeURIComponent('股骨转子间骨折'),{waitUntil:'networkidle'});
-      const active=page.locator('.library-top-actions .library-active-link');
+      const nav=page.locator('#libraryShell nav[aria-label="主导航"]');
+      assert.deepEqual(await nav.locator('a').allInnerTexts(),['工作台','临床','资料','学习','我的']);
+      const active=nav.locator('a.active');
+      assert.equal(await active.getAttribute('href'),'/clinical');
       const box=await active.boundingBox();
-      assert(box&&box.width>0&&box.x>=0&&box.x+box.width<=width,'the current section is shown in the navigation');
-      assert.equal(await page.locator('.library-top-actions a').count(),10,'all main sections, including 检验解读 and AI 病历生成');
+      assert(box&&box.width>0&&box.x>=0&&box.x+box.width<=width,'the current destination is shown in the navigation');
       assert.equal(await page.locator('#patientBtn').isVisible(),true);
       assert.equal(await page.locator('#libraryShell [data-auth-slot] [data-cms-login]').isVisible(),true);
-      if(width<=650){
-        const [brand,nav]=await Promise.all([page.locator('.library-topbar .brandline').boundingBox(),page.locator('.library-top-actions').boundingBox()]);
-        assert(nav.y>=brand.y+brand.height-1,'navigation sits in its own row below the brand');
-        assert(nav.width>=width-40,'and spans the header width');
+      const [header,bar]=await Promise.all([page.locator('#libraryShell .library-topbar').boundingBox(),nav.boundingBox()]);
+      if(width<=720){
+        const viewport=await page.evaluate(()=>({width:document.documentElement.clientWidth,height:innerHeight}));
+        // Pages that reserve a scrollbar gutter (styles.css) leave it beside fixed bars when scrollbars are not overlaid.
+        assert(Math.abs(bar.y+bar.height-viewport.height)<2&&bar.x<=0&&bar.width>=viewport.width-16,`phones: tab bar along the bottom edge (${JSON.stringify(bar)} in ${JSON.stringify(viewport)})`);
+      }else{
+        assert(bar.y>=header.y-1&&bar.y+bar.height<=header.y+header.height+1,'wider screens: navigation inside the header');
       }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       assert.deepEqual(errors,[]);
@@ -1962,8 +2337,7 @@ test('record pages: phone header matches other sections with a scrolling navigat
 test('library logout reports failures, then removes unpublished cases and clears their editor drafts',async()=>{
   const {page,context,errors}=await pageFor(375);
   try{
-    let logouts=0;await context.route('**/api/session',route=>route.fulfill({json:{authenticated:true,user:'fixture-admin'}}));
-    await context.route('**/api/logout',route=>{logouts++;return route.fulfill(logouts===1?{status:503,json:{error:'暂不可用'}}:{json:{ok:true}});});
+    let logouts=0;await context.route('**/api/session',route=>{if(route.request().method()==='DELETE'){logouts++;return route.fulfill(logouts===1?{status:503,json:{error:'暂不可用'}}:{json:{ok:true}});}return route.fulfill({json:{authenticated:true,user:'fixture-admin'}});});
     await context.route('**/api/content',async route=>{const name=await page.evaluate(()=>templates[+document.querySelector('.record-book-section .preview').dataset.index].name);return route.fulfill({json:{version:1,revision:'fixture-v1',templateOverrides:{},cases:[{id:'private',template:name,title:'未发布测试案例',description:'待清理的私有草稿',published:false,images:[]},{id:'public',template:name,title:'公开案例',published:true,images:[]}]}});});
     await page.goto(base+'/bl/guke/TKA',{waitUntil:'networkidle'});await page.locator('.record-book-section .preview').first().click();const privateCase=page.locator('.cms-case-card').filter({hasText:'未发布测试案例'});await privateCase.getByRole('button',{name:'编辑：未发布测试案例',exact:true}).click();assert.equal(await page.locator('#cmsCaseForm input[name="title"]').inputValue(),'未发布测试案例');await page.keyboard.press('Escape');await page.keyboard.press('Escape');
     await page.locator('#libraryShell [data-cms-logout]').click();await page.waitForFunction(()=>document.getElementById('toast').textContent.includes('退出失败'));assert.match(await page.locator('#toast').innerText(),/退出失败/);assert(await page.locator('#libraryShell [data-cms-badge]').isVisible());
@@ -2089,20 +2463,49 @@ test('pathway directory selections and direct links leave their title cards belo
   }
 });
 
-test('the active navigation link stays visible after loading and resizing each standalone page',async()=>{
+test('the highlighted destination stays visible after loading and resizing each standalone page',async()=>{
   const {page,context,errors}=await pageFor(320);
   try{
-    for(const route of ['/tools','/admin','/pathway','/duty']){
+    for(const [route,hub] of [['/tools','/clinical'],['/admin','/personal'],['/pathway','/clinical'],['/duty','/clinical']]){
       await page.setViewportSize({width:320,height:740});await page.goto(base+route,{waitUntil:'networkidle'});
       for(const width of [320,768,1440,375]){
         await page.setViewportSize({width,height:740});await settle(page);
-        assert(await page.locator('.official-links,.nav nav').evaluate(element=>{
-          const item=element.querySelector('a.active').getBoundingClientRect(),bounds=element.getBoundingClientRect();
-          return item.left>=bounds.left-1&&item.right<=bounds.right+1;
-        }),`visible selected navigation on ${route} at ${width}px`);
-        assert.equal(await page.evaluate(()=>scrollY),0,'horizontal navigation does not scroll the page');
+        const active=page.locator('header nav a.active');
+        assert.equal(await active.getAttribute('href'),hub,route);
+        const box=await active.boundingBox();
+        assert(box&&box.x>=0&&box.x+box.width<=width&&box.y>=0&&box.y+box.height<=740,`visible highlighted destination on ${route} at ${width}px`);
+        assert.equal(await page.evaluate(()=>scrollY),0,'the navigation does not scroll the page');
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       }
-      assert.equal(await page.locator('header a[href="/duty"]').count(),1);
+      assert.equal(await page.locator('header nav a').count(),5);
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+
+test('phones: bottom-anchored controls and the end of each page stay clear of the tab bar',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try{
+    await page.goto(base+'/ecg/atlas/arrhythmias/atrial-fibrillation',{waitUntil:'networkidle'});
+    const [footer,tabs]=await Promise.all([page.locator('#ecgReviewFooter').boundingBox(),page.locator('header nav').boundingBox()]);
+    assert(Math.abs(footer.y+footer.height-tabs.y)<2,'the ECG review footer sits directly on the tab bar');
+    for(const route of ['/tools','/labs','/pathway','/duty','/note','/admin','/classification','/bl/guke']){
+      await page.goto(base+route,{waitUntil:'networkidle'});
+      // Lazily rendered sections (content-visibility) change the page height while scrolling: repeat until it settles.
+      for(let attempt=0;attempt<20;attempt++){
+        await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));await settle(page);
+        if(await page.evaluate(()=>Math.abs(scrollY+innerHeight-document.documentElement.scrollHeight)<2))break;
+      }
+      // The page's own top-level blocks (not content inside panels that scroll on their own).
+      const last=await page.evaluate(()=>{
+        const nav=document.querySelector('nav[aria-label="主导航"]:not(.ws-nav)').getBoundingClientRect();
+        const shell=document.querySelector('#libraryShell:not([hidden])')||document.body;
+        const blocks=[...shell.querySelectorAll(':scope > *, :scope > .page > *, :scope > .page > * > main > *, :scope > main > *')]
+          .filter(element=>{const r=element.getBoundingClientRect(),style=getComputedStyle(element);
+            return r.height>0&&!['fixed','absolute','sticky'].includes(style.position)&&!element.matches('nav,header,script,dialog,aside,[hidden]');});
+        return {bottom:Math.max(...blocks.map(element=>element.getBoundingClientRect().bottom)),tabs:nav.top};
+      });
+      assert(last.bottom<=last.tabs+1,`${route}: the last content ends above the tab bar (${last.bottom} > ${last.tabs})`);
     }
     assert.deepEqual(errors,[]);
   }finally{await context.close();}
@@ -2552,7 +2955,7 @@ test('order reference is locked without login; admins search, edit, insert, dele
     assert.deepEqual(current, SHEETS, 'restored to the first backup');
 
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal page scroll');
-    assert.equal(await page.getAttribute('header nav a[aria-current="page"]', 'href'), '/duty');
+    assert.equal(await page.getAttribute('header nav a[aria-current="true"]', 'href'), '/clinical', '值班资料 sits under 临床');
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -2565,7 +2968,7 @@ test('lab interpretation lists every item, searches, opens deep links and fits p
     const total = await page.locator('.labs-item').count();
     assert.ok(total >= 50);
     assert.match(await page.textContent('#labsResult'), new RegExp('共 ' + total + ' 项'));
-    assert.equal(await page.getAttribute('header nav a[aria-current="page"]', 'href'), '/labs');
+    assert.equal(await page.getAttribute('header nav a[aria-current="true"]', 'href'), '/clinical', '检验解读 sits under 临床');
     await page.fill('#labsSearch', 'Cr');
     await page.waitForFunction(() => /找到 \d+ 项/.test(document.querySelector('#labsResult').textContent));
     assert.equal(await page.locator('#lab-cr').isVisible(), true);
@@ -2715,7 +3118,7 @@ test('admin dashboard shows the login self-check; signed-out visitors never see 
       await context.route('**/api/session',route=>route.fulfill({json:{authenticated:true,user:'fixture-admin',security:[
         {id:'password-hash',ok:false,message:'管理员密码仍使用无盐 SHA-256<img src=x onerror=alert(1)>'},
         {id:'session-secret',ok:true,message:'会话签名密钥长度符合要求。'}]}}));
-      await context.route('**/api/content-history**',route=>route.fulfill({json:{revision:'fixture-v1',updatedAt:null,history:[]}}));
+      await context.route(/\/api\/content\?feed=history/,route=>route.fulfill({json:{revision:'fixture-v1',updatedAt:null,history:[]}}));
       await context.route('**/api/private-gallery',route=>route.fulfill({json:{items:[],revision:'missing'}}));
       await page.reload({waitUntil:'networkidle'});
       await page.locator('#securityCheck').waitFor({state:'visible'});
@@ -2734,7 +3137,7 @@ test('admin dashboard lists recent sign-ins and failed attempts as plain text',a
     try{
       const failure=Array.from({length:8},(_,index)=>({at:new Date(Date.now()-index*60000).toISOString(),kind:index===0?'blocked':'failure',ip:'198.51.100.'+index,country:'US',region:'',city:'',agent:'curl/8.0'}));
       await context.route('**/api/session',route=>route.fulfill({json:{authenticated:true,user:'fixture-admin',security:[]}}));
-      await context.route('**/api/content-history**',route=>route.fulfill({json:{revision:'fixture-v1',updatedAt:null,history:[]}}));
+      await context.route(/\/api\/content\?feed=history/,route=>route.fulfill({json:{revision:'fixture-v1',updatedAt:null,history:[]}}));
       await context.route('**/api/private-gallery',route=>route.fulfill({json:{items:[],revision:'missing'}}));
       await context.route('**/api/login-log',route=>route.fulfill({json:{success:[{at:'2026-11-11T08:00:00.000Z',kind:'success',ip:'203.0.113.7',country:'CN',region:'SH',city:'上海<img src=x onerror=alert(1)>',
         agent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1'}],failure}}));
@@ -2754,3 +3157,806 @@ test('admin dashboard lists recent sign-ins and failed attempts as plain text',a
   }
 });
 
+
+test('complete case framework selects DeepSeek, edits chapters and saves a private full record',async()=>{
+  for(const width of [390,1280]) {
+    const {page,context,errors}=await pageFor(width);
+    try {
+      await page.route('**/api/session',route=>route.fulfill({json:{authenticated:true}}));
+      const generated=[],records=new Map();let saves=0;
+      await mockNote(page,(route,body)=>{
+        generated.push(body);
+        return route.fulfill({json:{text:body.chapterTitle+'\n虚构教学正文，右侧 3*4 cm。\n医师签名：________',model:body.model}});
+      });
+      await page.route('**/api/note-generate?resource=cases*',route=>{
+        const url=new URL(route.request().url()),id=url.searchParams.get('id');
+        if(route.request().method()==='POST') {
+          const body=route.request().postDataJSON();saves++;
+          const record={...body,template:'__note_case__',published:false,completedAt:'2026-11-17T12:00:00Z'};
+          records.set(record.id,record);
+          return route.fulfill({json:{record,revision:'"saved-v1"',indexed:true}});
+        }
+        if(id)return route.fulfill({json:{record:records.get(id),revision:'"saved-v1"'}});
+        return route.fulfill({json:{items:[...records.values()].map(record=>({id:record.id,title:record.title,
+          diagnosis:record.facts.diagnosis,department:record.facts.department,sectionCount:record.sections.length,completedAt:record.completedAt}))}});
+      });
+      await page.goto(base+'/note',{waitUntil:'networkidle'});
+      await openNoteInputs(page);
+      await page.locator('#noteModel').selectOption('deepseek-flash');
+      await page.locator('[name=complaint]').fill('虚构教学主诉');
+      await page.locator('[name=diagnosis]').fill('虚构教学诊断');
+      await page.locator('[name=extraScope]').selectOption('');
+      await page.locator('#noteFrameSettings > summary').click();
+      await page.locator('#noteFrameMode').selectOption('medical');
+      await page.locator('#noteFrameStayDays').fill('1');
+      await page.locator('#noteFrameBuild').click();
+      assert.equal(await page.locator('#noteFrameDirectory button[aria-expanded]').count(),5);
+      await openNoteFrameSection(page,0);
+      await page.locator('#noteFrameSectionNotes').fill('仅用于入院的虚构要点');
+      await page.locator('#noteFrameGenerateMissing').click();
+      await page.waitForFunction(()=>document.querySelector('#noteFrameStatus').textContent.includes('已生成 5 章'));
+      assert.equal(generated.length,5);
+      assert(generated.every(body=>body.model==='deepseek-flash'));
+      assert.equal(generated[0].sectionNotes,'仅用于入院的虚构要点');
+      assert(!JSON.stringify(generated.slice(1)).includes('仅用于入院的虚构要点'));
+      assert(await page.locator('#noteFrameComplete').isDisabled());
+      const manual='人工修改的虚构正文\n右侧 3*4 cm；> 5 mm\n医师签名：________';
+      for(let index=0;index<5;index++) {
+        await openNoteFrameSection(page,index);
+        if(index===0)await page.locator('#noteFrameOutput').fill(manual);
+        await page.locator('#noteFrameConfirmed').check();
+      }
+      await page.locator('#noteFrameTitle').fill('完整教学病历 <示例>');
+      await page.locator('#noteFrameFinalConfirm').check();
+      assert(await page.locator('#noteFrameComplete').isEnabled());
+      await page.locator('#noteFrameComplete').click();
+      await page.waitForFunction(()=>document.querySelector('#noteFrameStatus').textContent.includes('完整病历已保存到网站'));
+      assert.equal(saves,1);
+      const record=[...records.values()][0];assert.equal(record.sections[0].text,manual);
+      assert(record.sections.every(item=>item.confirmed));assert.equal(record.published,false);
+      // 保存提示先于已保存列表刷新出现（note-case.js 先 saveFeedback 再 await reloadSaved），等列表出现再计数。
+      await page.locator('.note-frame-saved-item').first().waitFor({state:'attached'});
+      assert.equal(await page.locator('.note-frame-saved-item').count(),1);
+      await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__copiedCase=text;}}}));
+      await page.locator('#noteFrameCopy').click();
+      assert((await page.evaluate(()=>window.__copiedCase)).includes(manual));
+      assert((await page.evaluate(()=>window.__copiedCase)).includes('出院记录'));
+      await page.evaluate(()=>{sessionStorage.removeItem('hajimi-note-case-frame-v1');sessionStorage.removeItem('hajimi-note-draft-v1');});
+      await page.reload({waitUntil:'networkidle'});
+      await page.waitForFunction(()=>document.querySelector('#noteFrameStatus').textContent.includes('已打开网站保存的整套病历'));
+      assert.equal(await page.locator('#noteFrameOutput').inputValue(),manual);
+      assert.equal(await page.locator('[name=diagnosis]').inputValue(),'虚构教学诊断');
+      assert.equal(await page.locator('[name=extraScope]').inputValue(),'');
+      assert(await page.locator('#noteChapter').isDisabled());
+      assert(await page.locator('#noteFrameExtras input[value=anesthesiaConsult]').isDisabled());
+      await openNoteInputs(page,true);
+      await page.locator('[data-type=spec]').click();
+      await page.locator('#noteResult').waitFor({state:'visible'});
+      await page.locator('#noteOutput').fill('未保存的单份文书编辑');
+      page.once('dialog',dialog=>dialog.dismiss());
+      await page.locator('.note-frame-library > summary').click();
+      await page.locator('.note-frame-saved-item').click();
+      assert.equal(await page.locator('#noteOutput').inputValue(),'未保存的单份文书编辑');
+      assert.equal(generated.length,6,'opening a saved case never regenerates chapters');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.deepEqual(errors,[]);
+    } finally {await context.close();}
+  }
+});
+
+test('framework pauses failed generation, preserves edits and requires review after shared facts change',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try {
+    let fail=true,count=0;
+    await mockNote(page,(route,body)=>{
+      count++;
+      return fail&&count===2?route.fulfill({status:429,json:{error:'生成请求过于频繁，请约 10 分钟后再试'}}):
+        route.fulfill({json:{text:'虚构正文 '+body.chapterTitle,model:'fixture-default'}});
+    });
+    await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page);
+    await page.locator('[name=complaint]').fill('虚构教学主诉');
+    await page.locator('[name=diagnosis]').fill('虚构教学诊断');
+    await page.locator('#noteFrameSettings > summary').click();
+    await page.locator('#noteFrameMode').selectOption('medical');
+    await page.locator('#noteFrameStayDays').fill('1');
+    await page.locator('#noteFrameBuild').click();
+    await page.locator('#noteFrameGenerateMissing').click();
+    await page.waitForFunction(()=>document.querySelector('#noteFrameStatus').textContent.includes('可稍后继续'));
+    assert.equal(count,2);
+    await openNoteFrameSection(page,0);
+    await page.locator('#noteFrameOutput').fill('保留人工编辑正文');
+    await page.locator('#noteFrameConfirmed').check();
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(count,2,'restoring does not resume AI calls');
+    assert.equal(await page.locator('#noteFrameOutput').inputValue(),'保留人工编辑正文');
+    fail=false;
+    await page.locator('#noteFrameGenerateMissing').click();
+    await page.waitForFunction(()=>document.querySelector('#noteFrameStatus').textContent.includes('已生成 4 章'));
+    await openNoteFrameSection(page,0);
+    assert.equal(await page.locator('#noteFrameOutput').inputValue(),'保留人工编辑正文');
+    await openNoteInputs(page);
+    await page.locator('[name=diagnosis]').fill('修改后的虚构教学诊断');
+    assert.match(await page.locator('#noteFrameDirectory .note-frame-row-status').first().textContent(),/输入已变化/);
+    assert.equal(await page.locator('#noteFrameConfirmed').isChecked(),false);
+    assert(await page.locator('#noteFrameComplete').isDisabled());
+    assert.deepEqual(errors,[]);
+  } finally {await context.close();}
+});
+
+test('ambiguous first save offers a recovery link and restores the revision without overwriting edits',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try {
+    await page.route('**/api/session',route=>route.fulfill({json:{authenticated:true}}));
+    let record=null,lost=true;
+    await mockNote(page,(route,body)=>route.fulfill({json:{text:'完整虚构正文 '+body.chapterTitle,model:'deepseek-flash'}}));
+    await page.route('**/api/note-generate?resource=cases*',route=>{
+      if(route.request().method()==='POST') {
+        const body=route.request().postDataJSON();
+        if(record&&body.revision==='missing')return route.fulfill({status:409,json:{error:'已有更新'}});
+        record={...body,published:false};
+        if(lost){lost=false;return route.abort('failed');}
+        return route.fulfill({json:{record,revision:'"saved-v2"',indexed:true}});
+      }
+      if(new URL(route.request().url()).searchParams.has('id'))return route.fulfill({json:{record,revision:'"saved-v1"'}});
+      return route.fulfill({json:{items:[]}});
+    });
+    await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page);
+    await page.locator('[name=complaint]').fill('虚构主诉');
+    await page.locator('[name=diagnosis]').fill('虚构诊断');
+    await page.locator('#noteFrameSettings > summary').click();
+    await page.locator('#noteFrameMode').selectOption('medical');
+    await page.locator('#noteFrameStayDays').fill('1');
+    await page.locator('#noteFrameBuild').click();
+    await page.locator('#noteFrameGenerateMissing').click();
+    await page.waitForFunction(()=>document.querySelector('#noteFrameStatus').textContent.includes('已生成 5 章'));
+    for(let index=0;index<5;index++){
+      await openNoteFrameSection(page,index);
+      await page.locator('#noteFrameConfirmed').check();
+    }
+    await page.locator('#noteFrameFinalConfirm').check();
+    await page.locator('#noteFrameComplete').click();
+    await page.waitForFunction(()=>document.querySelector('#noteFrameStatus').textContent.includes('当前编辑内容已保留'));
+    assert(await page.locator('#noteFrameSavedLink').isVisible());
+    assert(await page.locator('#noteFrameVerifySave').isVisible());
+    assert.equal(await page.locator('#noteFrameSavedLink').getAttribute('target'),'_blank');
+    await page.locator('#noteFrameVerifySave').click();
+    await page.waitForFunction(()=>document.querySelector('#noteFrameStatus').textContent.includes('已核实网站保存的正文'));
+    await page.locator('#noteFrameComplete').click();
+    await page.waitForFunction(()=>document.querySelector('#noteFrameStatus').textContent.includes('完整病历已保存到网站'));
+    assert.equal(record.revision,'"saved-v1"');
+    assert.deepEqual(errors,[]);
+  } finally {await context.close();}
+});
+
+test('saved DeepSeek choice survives reference restoration before model discovery returns',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try {
+    await page.route('**/api/session',route=>route.fulfill({json:{authenticated:true}}));
+    await page.route('**/api/note-generate?resource=cases*',route=>route.fulfill({json:{items:[]}}));
+    await page.route('**/api/note-generate',async route=>{
+      await new Promise(resolve=>setTimeout(resolve,120));
+      return route.fulfill({json:{defaultModel:'fixture-default',models:[{id:'deepseek-flash',name:'Flash'}]}});
+    });
+    await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteInputs(page);
+    const catalog=await (await page.request.get(base+'/note-cases.json')).json();
+    await page.evaluate(item=>sessionStorage.setItem('hajimi-note-draft-v1',JSON.stringify({
+      model:'deepseek-flash',department:item.department,caseId:item.id,chapterId:item.chapters[0].id,
+      complaint:'虚构主诉',diagnosis:'虚构诊断',extraScope:'shared',dailyPhase:'post'
+    })),catalog[0]);
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.locator('#noteModel').inputValue(),'deepseek-flash');
+    assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('hajimi-note-draft-v1')).model),'deepseek-flash');
+    assert.deepEqual(errors,[]);
+  } finally {await context.close();}
+});
+
+test('note opens on a complete checklist with a direct DeepSeek action in every row',async()=>{
+  for (const width of [390,1280]) {
+    const {page,context,errors}=await pageFor(width);
+    try {
+      const requests=[];
+      await mockNote(page,(route,body)=>{
+        requests.push(body);
+        return route.fulfill({json:{text:'虚构的入院文书',model:'deepseek-flash'}});
+      });
+      await page.goto(base+'/note',{waitUntil:'networkidle'});
+      const rows=page.locator('#noteFrameDirectory .note-frame-row');
+      assert.equal(await rows.count(),26);
+      assert.equal(await rows.getByRole('button',{name:/用 DeepSeek 生成/}).count(),26);
+      assert.match(await rows.first().innerText(),/入院记录[\s\S]*待完善/);
+      assert.match(await rows.last().innerText(),/出院记录/);
+      assert(!/知情同意书|医患沟通/.test(await page.locator('#noteFrameDirectory').innerText()));
+      assert(!await page.locator('[name=complaint]').isVisible());
+      assert.equal(requests.length,0);
+      const admission=rows.first(), deepSeek=admission.getByRole('button',{name:'用 DeepSeek 生成：入院记录'});
+      await deepSeek.click();
+      await page.locator('[name=complaint]').waitFor({state:'visible'});
+      assert(await page.locator('[name=complaint]').evaluate(node=>document.activeElement===node));
+      assert.equal(requests.length,0);
+      await page.locator('[name=complaint]').fill('虚构主诉');
+      await page.locator('[name=diagnosis]').fill('虚构诊断');
+      await page.locator('.note-back-to-checklist').click();
+      await admission.locator('#noteFrameSectionNotes').fill('虚构入院要点');
+      await deepSeek.click();
+      await admission.getByRole('button',{name:'用 DeepSeek 重生成：入院记录'}).waitFor({state:'visible'});
+      assert.equal(requests.length,1);
+      assert.equal(requests[0].chapterTitle,'入院记录');
+      assert.equal(requests[0].sectionNotes,'虚构入院要点');
+      assert.equal(await admission.locator('#noteFrameOutput').inputValue(),'虚构的入院文书');
+      await admission.locator('#noteFrameConfirmed').check();
+      assert.match(await admission.innerText(),/已核对/);
+      assert.match(await rows.nth(1).innerText(),/待完善/);
+      await page.locator('#noteFrameSettings > summary').click();
+      await page.locator('#noteFramePostDays').fill('2');
+      await page.locator('#noteFrameBuild').click();
+      assert.equal(await rows.count(),14);
+      assert.match(await admission.innerText(),/已核对/);
+      assert.equal(await admission.locator('#noteFrameOutput').inputValue(),'虚构的入院文书');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.deepEqual(errors,[]);
+    } finally {await context.close();}
+  }
+});
+
+test('switching a preset or reference confirms before clearing manually entered checklist text',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try {
+    await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await openNoteFrameSection(page,0);
+    await page.locator('#noteFrameOutput').fill('手动填写的虚构入院记录');
+    await openNoteInputs(page,true);
+    assert.equal(await page.locator('[name=complaint]').inputValue(),'');
+    const prompts=[];
+    page.on('dialog',dialog=>{prompts.push(dialog.message());return dialog.dismiss();});
+    await page.locator('#notePreset').selectOption('0');
+    await page.locator('#noteCase').selectOption('0');
+    assert.equal(prompts.length,2);
+    assert.match(prompts[0],/切换常见病种/);
+    assert.match(prompts[1],/切换参考病例/);
+    assert.equal(await page.locator('#noteFrameOutput').inputValue(),'手动填写的虚构入院记录');
+    assert.deepEqual(errors,[]);
+  } finally {await context.close();}
+});
+
+test('checklist filters and review shortcuts keep the original AI generator accessible',async()=>{
+  const {page,context,errors}=await pageFor(390);
+  try {
+    const requests=[];
+    await mockNote(page,(route,body)=>{
+      requests.push(body);
+      return route.fulfill({json:{text:'虚构教学正文',model:'deepseek-flash'}});
+    });
+    await page.goto(base+'/note',{waitUntil:'networkidle'});
+    await page.locator('#noteOpenLegacy').click();
+    assert(await page.locator('[data-type=spec]').isVisible());
+    await page.locator('[name=complaint]').fill('虚构主诉');
+    await page.locator('[name=diagnosis]').fill('虚构诊断');
+    await page.locator('.note-back-to-checklist').click();
+    const review=page.locator('[data-frame-filter=review]');
+    await review.click();
+    assert(await page.locator('#noteFrameFilterEmpty').isVisible());
+    await page.locator('[data-frame-filter=missing]').click();
+    await page.getByRole('button',{name:'用 DeepSeek 生成：入院记录',exact:true}).click();
+    await page.getByRole('button',{name:'用 DeepSeek 重生成：入院记录',exact:true}).waitFor();
+    await review.click();
+    assert.equal(await page.locator('.note-frame-row:visible').count(),1);
+    assert.equal(requests.length,1);
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{
+      configurable:true,value:{writeText:async text=>{window.__copiedChapter=text;}}
+    }));
+    await page.locator('#noteFrameCopySection').click();
+    assert.equal(await page.evaluate(()=>window.__copiedChapter),'虚构教学正文');
+    await page.locator('#noteFrameConfirmNext').click();
+    assert.equal(await page.locator('[data-frame-filter=all]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.note-frame-row.is-open').getAttribute('data-section'),'first');
+    assert.match(await page.locator('#noteFrameProgress').textContent(),/已核对 1/);
+    assert.equal(requests.length,1,'review does not call AI');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.deepEqual(errors,[]);
+  } finally {await context.close();}
+});
+
+test('custom not-found page keeps navigation usable on mobile and desktop',async()=>{
+  for(const width of [390,1280]){
+    const {page,context,errors}=await pageFor(width);
+    try{
+      await page.goto(base+'/404.html',{waitUntil:'networkidle'});
+      assert(await page.getByRole('heading',{name:'这个页面找不到了'}).isVisible());
+      assert.equal(await page.getByRole('link',{name:'返回首页'}).getAttribute('href'),'/');
+      assert.equal(await page.getByRole('link',{name:'搜索站内资料'}).getAttribute('href'),'/search');
+      assert.equal(await page.locator('a.skip-link[href="#main"]').count(),1,'skip link to the main content');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal page scroll');
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+});
+
+test('orthopedic exam keeps sides and templates separate and fills only the exam chapter',async()=>{
+  for (const width of [390,1280]) {
+    const {page,context,errors}=await pageFor(width);
+    try {
+      let generated=0;
+      await mockNote(page,route=>{generated++;return route.fulfill({json:{text:'虚构生成结果'}});});
+      await page.goto(base+'/tools');
+      await page.locator('#openOrthoExam').click();
+      const dialog=page.getByRole('dialog',{name:'骨科专科查体'});
+      const preset=dialog.getByLabel('查体模板');
+      const side=dialog.getByLabel('检查侧别');
+      const output=dialog.getByLabel('生成正文');
+      const copy=dialog.getByRole('button',{name:'复制正文'});
+      assert(await dialog.isVisible());
+      assert(await copy.isDisabled());
+      assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
+      await preset.selectOption('ankle-fracture');
+      await side.selectOption('left');
+      await dialog.locator('fieldset[data-exam-side="left"]').getByLabel('远端动脉搏动').selectOption('减弱');
+      assert.equal(await output.inputValue(),'左侧踝部查体：远端动脉搏动：减弱。');
+      await side.selectOption('right');
+      assert.equal(await output.inputValue(),'');
+      await side.selectOption('both');
+      assert(await copy.isDisabled());
+      await dialog.locator('fieldset[data-exam-side="right"]').getByLabel('局部肿胀').check();
+      const bilateral='左侧踝部查体：远端动脉搏动：减弱。\n右侧踝部查体：视诊：局部肿胀。';
+      assert.equal(await output.inputValue(),bilateral);
+      await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{
+        configurable:true,value:{writeText:async value=>{window.__copiedExam=value;}}
+      }));
+      await copy.click();
+      assert.equal(await page.evaluate(()=>window.__copiedExam),bilateral);
+      page.once('dialog',prompt=>prompt.accept());
+      await preset.selectOption('distal-radius');
+      assert.equal(await output.inputValue(),'');
+      await dialog.getByRole('button',{name:'关闭'}).click();
+      await dialog.waitFor({state:'hidden'});
+
+      await page.goto(base+'/note');
+      await page.locator('#noteFrameSettings > summary').click();
+      await page.locator('#noteFrameExtras input[value=specialExam]').check();
+      await page.locator('#noteFrameBuild').click();
+      const section=page.locator('#noteFrameDirectory .note-frame-row').filter({
+        has:page.getByRole('heading',{name:'专科检查',exact:true})
+      });
+      await section.locator('button[aria-expanded]').click();
+      const chapter=page.locator('#noteFrameOutput');
+      await chapter.fill('原有虚构正文');
+      await page.locator('#noteFrameConfirmed').check();
+      await page.locator('#noteFrameOrthoExam').click();
+      await preset.selectOption('knee-replacement');
+      await side.selectOption('right');
+      await dialog.locator('fieldset[data-exam-side="right"]').getByLabel('屈曲（主动 ROM）').fill('0°–90°');
+      const insert=dialog.getByRole('button',{name:'填入本章'});
+      page.once('dialog',prompt=>prompt.dismiss());
+      await insert.click();
+      assert.equal(await chapter.inputValue(),'原有虚构正文');
+      page.once('dialog',prompt=>prompt.accept());
+      await insert.click();
+      await dialog.waitFor({state:'hidden'});
+      assert.equal(await chapter.inputValue(),'右侧膝关节查体：活动度屈曲：主动0°–90°。');
+      assert.equal(await page.locator('#noteFrameConfirmed').isChecked(),false);
+      assert.equal(generated,0);
+      assert.deepEqual(errors,[]);
+    } finally {await context.close();}
+  }
+});
+
+// 病历书写台原型（/writer）：本例只在内存，按栏核对后复制；全部使用虚构输入。
+async function writerStatus(page, pattern) {
+  await page.waitForFunction(source=>new RegExp(source).test(document.getElementById('writerStatus').textContent), pattern.source);
+}
+async function writerPage(width, authenticated=true, advanced=true) {
+  const opened = await pageFor(width, {permissions:['clipboard-read','clipboard-write']});
+  // 逐段核对、配件、栏目设置在「高级编辑」里；这些用例默认打开高级编辑。
+  if (advanced) await opened.context.addInitScript(()=>{try{localStorage.setItem('hajimi-writer-ui-v1',JSON.stringify({advanced:true}));}catch{}});
+  await opened.context.route('**/api/session',route=>route.fulfill({json:{authenticated,user:authenticated?'fixture':null}}));
+  const requests=[];
+  opened.page.on('request',request=>{const url=new URL(request.url());if(url.origin===base&&/^\/api\//.test(url.pathname))requests.push(url.pathname);});
+  await opened.page.goto(base+'/writer',{waitUntil:'networkidle'});
+  return {...opened, requests};
+}
+
+test('writer hides the workspace until signed in', async()=>{
+  const {page, context, errors} = await writerPage(390, false);
+  try {
+    assert.equal(await page.locator('#writerApp').isVisible(), false);
+    assert.equal(await page.locator('#writerLogin').isVisible(), true);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+for (const width of [390, 1280]) test('writer fills, checks and copies a document at '+width+'px', async()=>{
+  const {page, context, errors, requests} = await writerPage(width);
+  try {
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    await page.locator('#writerCase [name=label]').fill('虚构甲床');
+    await page.locator('#writerCase [name=diagnosis]').fill('虚构诊断甲');
+    await page.locator('#writerCase [name=admitAt]').fill('2026-12-06T08:00');
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
+    assert.match(await page.locator('#writerDeadline').innerText(), /入院后 8 小时内（12月6日 16:00 前）/);
+    const card = label => page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:new RegExp('^'+label+'$')})});
+    await card('病例特点').locator('.writer-input').fill('虚构特点');
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /还有待补的栏：拟诊讨论（诊断依据）、鉴别诊断、诊疗计划/);
+    await card('拟诊讨论（诊断依据）').locator('.writer-input').fill('虚构依据');
+    await card('鉴别诊断').locator('.writer-input').fill('虚构鉴别');
+    await card('初步诊断').getByRole('button',{name:'带入主要诊断'}).click();
+    await card('诊疗计划').locator('.writer-input').fill('虚构计划第一行\n虚构计划第二行');
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份/);
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),
+      '病例特点：\n虚构特点\n\n拟诊讨论（诊断依据）：\n虚构依据\n\n鉴别诊断：\n虚构鉴别\n\n初步诊断：\n虚构诊断甲\n\n诊疗计划：\n虚构计划第一行\n虚构计划第二行');
+    assert.equal(await card('诊疗计划').getAttribute('data-status'), 'checked');
+    assert.match(await page.locator('#writerTodo [aria-current=true]').innerText(), /已核对 5\/5 · 已复制/);
+    // 改入院诊断后，带入诊断的栏回到待核对，其余保持。
+    await page.locator('#writerCase [name=diagnosis]').fill('虚构诊断乙');
+    assert.equal(await card('初步诊断').getAttribute('data-status'), 'pending');
+    assert.equal(await card('病例特点').getAttribute('data-status'), 'checked');
+    await page.locator('#writerCopyDoc').click();
+    await writerStatus(page, /还有未核对的栏：初步诊断（待核对）/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll after filling');
+    // 病例内容不进入浏览器存储，也不发给接口。
+    const stored = await page.evaluate(()=>JSON.stringify({local:{...localStorage},session:{...sessionStorage}}));
+    assert.doesNotMatch(stored, /虚构/);
+    assert.deepEqual([...new Set(requests)], ['/api/session']);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer keeps hospital field layout across reloads but never the case', async()=>{
+  const {page, context, errors} = await writerPage(1280);
+  try {
+    await page.locator('#writerCase [name=side]').selectOption('左侧');
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科情况$/})});
+    await specialty.locator('.writer-input').fill('虚构专科所见');
+    await specialty.getByRole('button',{name:'标为已核对'}).click();
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    assert.equal(await specialty.getAttribute('data-status'), 'pending', '侧别变化后重新核对');
+    await page.locator('#writerLayout > summary').click();
+    const rename = page.getByRole('textbox',{name:'主诉 的院内栏名'});
+    await rename.fill('主诉（院内）');
+    await rename.press('Tab');
+    await page.locator('#writerExtraName').fill('附加栏甲');
+    await page.locator('#writerExtraAdd').click();
+    assert.equal(await page.locator('.writer-slot-title').last().innerText(), '附加栏甲');
+    await page.getByRole('button',{name:'上移 附加栏甲'}).click();
+    let leaving='';
+    page.once('dialog', dialog => {leaving=dialog.type();dialog.accept();});
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(leaving, 'beforeunload', '有未复制的内容时离开前提醒');
+    assert.equal(await page.locator('#writerCase [name=side]').inputValue(), '');
+    assert.equal(await page.locator('.writer-slot-title',{hasText:'主诉（院内）'}).count(), 1);
+    const labels = await page.locator('.writer-slot-title').allInnerTexts();
+    assert.deepEqual(labels.slice(-2), ['附加栏甲', '初步诊断']);
+    assert.equal(await page.locator('.writer-field-card .writer-input').evaluateAll(inputs=>inputs.every(input=>!input.value)), true);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer lists post-operative days and hides surgery documents for non-surgical treatment', async()=>{
+  const {page, context, errors} = await writerPage(390);
+  try {
+    await page.locator('#writerCase [name=surgeryEndAt]').fill('2026-12-07T00:20');
+    await page.locator('#writerAddPostop').click();
+    const todo = page.locator('#writerTodo');
+    assert.match(await todo.innerText(), /术后第 1 天病程[\s\S]*12月8日 23:59[\s\S]*术后第 3 天病程[\s\S]*12月10日 23:59/);
+    await page.locator('#writerCase [name=treatmentKind]').selectOption('medical');
+    assert.doesNotMatch(await todo.innerText(), /手术记录|术后第/);
+    assert.equal(await page.locator('#writerAddPostop').isVisible(), false);
+    await page.locator('#writerCase [name=treatmentKind]').selectOption('surgery');
+    assert.match(await todo.innerText(), /术后第 2 天病程/);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+for (const width of [390, 1280]) test('writer adds a second operation in the same stay with its own fields and deadlines at '+width+'px', async()=>{
+  const {page, context, errors} = await writerPage(width);
+  try {
+    const todo = page.locator('#writerTodo');
+    const secondEnd = page.locator('#writerCase [name=secondEndAt]');
+    assert.equal(await secondEnd.isVisible(), false, '没有第二次手术时不显示');
+    assert.equal(await page.locator('#writerAddSecondPostop').isVisible(), false);
+    await page.locator('#writerAddSecond').click();
+    await writerStatus(page, /已添加第二次手术的3份文书/);
+    assert.equal(await page.locator('#writerDocTitle').innerText(), '术前小结（第二次手术）');
+    assert.match(await todo.innerText(), /术后首次病程记录[\s\S]*术前小结（第二次手术）[\s\S]*待补第二次手术开始或拟手术时间[\s\S]*手术记录（第二次手术）[\s\S]*术后首次病程记录（第二次手术）[\s\S]*出院记录/);
+    assert.equal(await secondEnd.isVisible(), true);
+    assert.equal(await page.locator('#writerCase [name=secondTreatmentName]').isVisible(), true);
+    await secondEnd.fill('2026-12-17T12:00');
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^手术记录（第二次手术）$/})}).click();
+    assert.match(await page.locator('#writerDeadline').innerText(), /术后 24 小时内（12月18日 12:00 前）/);
+    await page.locator('#writerAddSecondPostop').click();
+    await writerStatus(page, /已添加 3 份第二次手术后病程/);
+    assert.match(await todo.innerText(), /第二次手术后第 1 天病程[\s\S]*12月18日 23:59[\s\S]*第二次手术后第 3 天病程[\s\S]*12月20日 23:59[\s\S]*出院记录/);
+    await page.locator('#writerAddSecond').click();
+    await writerStatus(page, /已经在清单里/);
+    await page.locator('#writerCase [name=treatmentKind]').selectOption('medical');
+    assert.doesNotMatch(await todo.innerText(), /第二次手术/);
+    assert.equal(await secondEnd.isVisible(), false);
+    await page.locator('#writerCase [name=treatmentKind]').selectOption('surgery');
+    assert.equal(await secondEnd.isVisible(), true);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer adds and removes documents and segments around the case core', async()=>{
+  const {page, context, errors} = await writerPage(390);
+  try {
+    await page.locator('#writerCase [name=diagnosis]').fill('虚构主要诊断');
+    const todo = page.locator('#writerTodo');
+    // 移除一份空白文书不需要确认内容；再从「添加文书」加回来。
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^主治医师首次查房记录$/})}).click();
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#writerRemoveDoc').click();
+    assert.doesNotMatch(await todo.innerText(), /主治医师首次查房记录/);
+    await page.locator('#writerAddDocType').selectOption('attending');
+    await page.locator('#writerAddDoc').click();
+    assert.match(await todo.innerText(), /主治医师首次查房记录/);
+    assert.equal(await page.locator('#writerDocTitle').innerText(), '主治医师首次查房记录');
+    // 一个槽装两段，逐段核对后整栏才算已核对。
+    const plan = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^诊疗意见$/})});
+    await plan.locator('.writer-input').first().fill('虚构意见甲');
+    await plan.getByRole('button',{name:'诊疗意见 加一段'}).click();
+    await plan.getByRole('textbox',{name:'诊疗意见 第 2 段'}).fill('虚构意见乙');
+    await plan.getByRole('button',{name:'标为已核对 诊疗意见 第 1 段'}).click();
+    assert.equal(await plan.getAttribute('data-status'), 'pending');
+    await plan.getByRole('button',{name:'标为已核对 诊疗意见 第 2 段'}).click();
+    assert.equal(await plan.getAttribute('data-status'), 'checked');
+    await plan.getByRole('button',{name:'上移诊疗意见 第 2 段'}).click();
+    assert.equal(await plan.getByRole('textbox',{name:'诊疗意见 第 1 段'}).inputValue(), '虚构意见乙');
+    await plan.getByRole('button',{name:'复制本栏'}).click();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()), '虚构意见乙\n虚构意见甲');
+    // 有内容的文书移除前确认；取消则保留。
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.locator('#writerRemoveDoc').click();
+    assert.match(await todo.innerText(), /主治医师首次查房记录/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer installs an orthopaedic exam module into a slot and keeps it tied to the case side', async()=>{
+  const {page, context, errors} = await writerPage(390);
+  try {
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科情况$/})});
+    await specialty.getByRole('button',{name:'专科情况 装配件'}).click();
+    // 未填侧别时分侧配件不能装。
+    assert.equal(await page.locator('dialog .writer-module-pick',{hasText:'膝关节查体'}).isDisabled(), true);
+    await page.locator('dialog').getByRole('button',{name:'关闭'}).click();
+    await page.locator('#writerCase [name=side]').selectOption('左侧');
+    await specialty.getByRole('button',{name:'专科情况 装配件'}).click();
+    assert.equal(await page.locator('dialog .writer-module-pick',{hasText:'肩关节查体'}).isDisabled(), false, '审核通过的部位可以装');
+    await page.locator('dialog .writer-module-pick',{hasText:'膝关节查体'}).click();
+    const dialog = page.locator('dialog');
+    assert.equal(await dialog.getByRole('button',{name:'装上'}).isDisabled(), true);
+    await dialog.getByLabel('肿胀').check();
+    await dialog.getByLabel('左侧 屈曲活动度').fill('90');
+    await dialog.getByLabel('左侧 Lachman 试验').selectOption('阴性');
+    assert.equal(await dialog.getByLabel('生成的文字').inputValue(), '左膝关节：视诊：肿胀，屈曲90°，Lachman 试验阴性。');
+    await dialog.getByRole('button',{name:'装上'}).click();
+    const segment = specialty.locator('.writer-segment');
+    assert.equal(await segment.count(), 1, '替换原来的空白段落');
+    assert.match(await segment.innerText(), /配件 · 膝关节查体/);
+    assert.equal(await segment.locator('.writer-input').inputValue(), '左膝关节：视诊：肿胀，屈曲90°，Lachman 试验阴性。');
+    await segment.getByRole('button',{name:/^标为已核对/}).click();
+    assert.equal(await specialty.getAttribute('data-status'), 'checked');
+    // 主体侧别改变后，配件段落回到待核对并提示改参数。
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    assert.equal(await specialty.getAttribute('data-status'), 'pending');
+    assert.match(await segment.locator('.writer-module-note').innerText(), /侧别与主体不一致/);
+    await segment.getByRole('button',{name:'修改膝关节查体的参数'}).click();
+    assert.equal(await dialog.getByLabel('右侧 屈曲活动度').inputValue(), '');
+    await dialog.getByLabel('右侧 屈曲活动度').fill('100');
+    await dialog.getByRole('button',{name:'更新这段'}).click();
+    assert.equal(await segment.locator('.writer-input').inputValue(), '右膝关节：屈曲100°。');
+    assert.equal(await segment.locator('.writer-module-note').innerText(), '');
+    await segment.locator('.writer-input').fill('右膝关节：屈曲100°，手改。');
+    assert.match(await segment.locator('.writer-module-note').innerText(), /已手改/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer simple mode hides advanced controls and remembers the choice', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科情况$/})});
+    assert.equal(await page.locator('#writerAdvanced').isChecked(), false);
+    assert.equal(await specialty.getByRole('button',{name:'专科情况 加一段'}).isVisible(), false);
+    assert.equal(await specialty.getByRole('button',{name:/^标为已核对/}).isVisible(), false);
+    assert.equal(await page.locator('#writerLayout').isVisible(), false);
+    assert.equal(await page.locator('#writerCopyDoc').isVisible(), false);
+    assert.equal(await specialty.getByRole('button',{name:'复制本栏'}).isVisible(), true);
+    assert.equal(await page.locator('#writerCheckCopy').innerText(), '确认并复制整份');
+    await page.locator('#writerAdvanced').check();
+    assert.equal(await specialty.getByRole('button',{name:'专科情况 加一段'}).isVisible(), true);
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.locator('#writerAdvanced').isChecked(), true, '界面偏好保留');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer saves my default choices for a disease pack and applies them next time without storing case text', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    assert.equal(await page.locator('#writerMineSave').isDisabled(), true, '生成前不能存');
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    await page.locator('select.writer-chip[data-choice="病程"]').first().selectOption('8年');
+    await page.locator('#writerMineSave').click();
+    await writerStatus(page, /存为「.+」的我的默认/);
+    const stored = await page.evaluate(()=>localStorage.getItem('hajimi-writer-mine-v1'));
+    assert.deepEqual(JSON.parse(stored), {'pack-guke-tka': {'#病程': '8年'}}, '只记选项文字');
+    assert.doesNotMatch(stored, /膝骨关节炎|右/, '不含病例内容');
+
+    await page.reload({waitUntil:'networkidle'});
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    assert.match(await page.locator('#writerMineNote').innerText(), /我的默认」1 处/);
+    await page.locator('#writerCase [name=side]').selectOption('左侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /套用我的默认 1 处/);
+    const chip = page.locator('select.writer-chip[data-choice="病程"]').first();
+    assert.equal(await chip.inputValue(), '8年');
+    assert.match(await chip.getAttribute('class'), /is-default/, '仍标黄提醒核对');
+
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#writerMineClear').click();
+    await writerStatus(page, /已清除/);
+    assert.equal(await page.evaluate(()=>localStorage.getItem('hajimi-writer-mine-v1')), '{}');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer copy format follows the saved settings for slot and whole-document copy', async()=>{
+  const {page, context, errors} = await writerPage(1280, true, false);
+  try {
+    assert.match(await page.locator('#writerFormatPreview').textContent(), /^主诉：虚构示例：膝痛5年\n\n诊疗计划：\n1\. 完善术前检查。/, '默认格式与原输出一致');
+    await page.locator('.writer-format summary').click();
+    await page.locator('#writerFormat [name=numbering]').selectOption('dun');
+    await page.locator('#writerFormat [name=gap]').selectOption('line');
+    await page.locator('#writerFormat [name=labelBreak]').selectOption('false');
+    await writerStatus(page, /已保存复制格式/);
+    assert.equal(await page.locator('#writerFormatPreview').textContent(), '主诉：虚构示例：膝痛5年\n诊疗计划：1、完善术前检查。\n2、计划手术治疗');
+    assert.deepEqual(JSON.parse(await page.evaluate(()=>localStorage.getItem('hajimi-writer-format-v1'))),
+      {labels: true, labelBreak: false, gap: 'line', numbering: 'dun', merge: false}, '只存格式开关');
+
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.locator('#writerFormat [name=numbering]').inputValue(), 'dun', '刷新后保留');
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
+    const plan = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^诊疗计划$/})});
+    await plan.getByRole('button',{name:'复制本栏'}).click();
+    await writerStatus(page, /已复制「诊疗计划」/);
+    const copied = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(copied, /^1、骨科护理常规/);
+    assert.doesNotMatch(copied, /^\d\. /m, '序号已改');
+
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份首次病程记录/);
+    const whole = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(whole, /^病例特点：患者因/, '紧接栏名');
+    assert.doesNotMatch(whole, /\n\n/, '栏与栏之间只换行');
+    assert.match(whole, /\n诊疗计划：1、/);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer turns pasted lab results into a sentence and appends it without storing the original', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    await page.locator('#writerLabs summary').click();
+    assert.equal(await page.locator('#writerLabTarget').inputValue(), 'aux', '默认追加到辅助检查');
+    await page.locator('#writerLabInput').fill(['项目\t结果\t单位\t参考范围', '白细胞计数(WBC)\t6.50\t10^9/L\t3.50--9.50', '血红蛋白(HGB)\t98\tg/L\t130--175', 'D-二聚体 0.32 mg/L FEU <0.55'].join('\n'));
+    assert.equal(await page.locator('#writerLabOutput').innerText(), '血常规示白细胞6.50×10⁹/L，血红蛋白98g/L↓；凝血功能示D-二聚体0.32mg/L FEU。');
+    assert.match(await page.locator('#writerLabNote').innerText(), /识别 3 项；未识别 1 行/);
+    await page.locator('#writerLabMode').selectOption('abnormal');
+    assert.equal(await page.locator('#writerLabOutput').innerText(), '血常规示血红蛋白98g/L↓，余所列项目在参考范围内。');
+    await page.locator('#writerLabInsert').click();
+    await writerStatus(page, /已追加到「辅助检查」/);
+    assert.equal(await page.locator('#writerLabInput').inputValue(), '', '追加后清空原文');
+    const aux = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^辅助检查$/})});
+    assert.equal(await aux.locator('textarea.writer-input').last().inputValue(), '血常规示血红蛋白98g/L↓，余所列项目在参考范围内。');
+    const stored = await page.evaluate(()=>JSON.stringify({local:{...localStorage}, session:{...sessionStorage}}));
+    assert.doesNotMatch(stored, /血红蛋白|98|二聚体/, '化验内容不进浏览器存储');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+test('writer generates an arthroplasty case from the disease pack with only the side chosen', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /请先选择病种包/);
+    await page.locator('#writerPack').selectOption('pack-guke-tha-onfh');
+    assert.match(await page.locator('#writerPackRelated').innerText(), /髋关节骨关节炎/, '列出关联病种包');
+    await page.locator('#writerPackRelated').getByRole('button',{name:/髋关节骨关节炎/}).click();
+    assert.equal(await page.locator('#writerPack').inputValue(), 'pack-guke-tha-oa');
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /请先选适用侧别/);
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成：填入 \d+ 栏/);
+    assert.equal(await page.locator('#writerCase [name=diagnosis]').inputValue(), '右膝骨关节炎');
+    assert.equal(await page.locator('#writerCase [name=treatmentName]').inputValue(), '右全膝关节置换术');
+    assert.match(await page.locator('#writerTodo').innerText(), /术后第 1 天病程[\s\S]*术后第 3 天病程/);
+    assert.equal(await page.locator('.writer-blank').count(), 0, '没有要填写的空');
+    // 改有名称的选项，其他文书同步。
+    const hpi = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^现病史$/})});
+    const course = hpi.locator('.writer-chip').first();
+    assert.match(await course.getAttribute('class'), /is-default/);
+    await course.selectOption('10年');
+    assert.doesNotMatch(await course.getAttribute('class'), /is-default/);
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
+    let asked='';
+    page.once('dialog', dialog => {asked=dialog.message();dialog.accept();});
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份首次病程记录/);
+    assert.match(asked, /处默认选项/);
+    const copied = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(copied, /^病例特点：\n患者因“右膝关节疼痛伴活动受限10年”入院/);
+    assert.match(copied, /于入院后第2天行右全膝关节置换术/);
+    assert.doesNotMatch(copied, /【待填写/);
+    // 改侧别后文字跟着改，需要重新确认。
+    await page.locator('#writerCase [name=side]').selectOption('左侧');
+    assert.equal(await page.locator('#writerCase [name=diagnosis]').inputValue(), '左膝骨关节炎');
+    const features = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^病例特点$/})});
+    assert.match(await features.locator('.writer-pack-text').innerText(), /左膝关节疼痛/);
+    assert.equal(await features.getAttribute('data-status'), 'pending');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+// 手机宽度下 html、body 是 overflow-x:clip（styles.css），超出屏幕的内容被直接切掉，scrollWidth 看不出来：
+// 逐个找右缘超出屏幕、又不在自己的滚动容器里的元素。
+function cutOffElements(page, root) {
+  return page.evaluate(selector => {
+    const inScroller = element => {
+      for (let up = element.parentElement; up && up !== document.body; up = up.parentElement) if (getComputedStyle(up).overflowX !== 'visible') return true;
+      return false;
+    };
+    return [...document.querySelectorAll(selector + ' *')].filter(element => {
+      const box = element.getBoundingClientRect();
+      return box.width > 0 && (box.right > innerWidth + 1 || box.left < -1) && !inScroller(element);
+    }).slice(0, 5).map(element => element.tagName.toLowerCase() + (element.id ? '#' + element.id : '') + [...element.classList].map(name => '.' + name).join(''));
+  }, root);
+}
+
+test('writer keeps every generated document inside a phone screen even when a choice option is long', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    const items = page.locator('#writerTodo button.writer-todo-item');
+    const count = await items.count();
+    assert.ok(count >= 5);
+    let longest = 0;
+    for (const advanced of [false, true]) {
+      if (advanced) await page.locator('#writerAdvanced').check();
+      for (let index = 0; index < count; index++) {
+        const title = await items.nth(index).locator('strong').innerText();
+        await items.nth(index).click();
+        assert.equal(await page.locator('#writerDocTitle').innerText(), title);
+        longest = Math.max(longest, ...await page.locator('select.writer-chip option').evaluateAll(options => options.map(option => option.text.length)));
+        assert.deepEqual(await cutOffElements(page, '#writerMain'), [], title + (advanced ? '（高级编辑）' : '') + '：没有内容超出屏幕被切掉');
+      }
+    }
+    assert.ok(longest >= 25, '病种包里有比手机屏幕还宽的选项，这个检查才有意义');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});

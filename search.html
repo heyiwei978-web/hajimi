@@ -3,32 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f8fb">
+<meta name="theme-color" content="#f5f8f8">
 <title>全站搜索 · 哈基米工作站</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231d67d8%22/%3E%3Cpath d=%22M10 8v16m12-16v16M10 16h12%22 stroke=%22white%22 stroke-width=%223.5%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/styles.css?v=20261030-ui1">
-<link rel="stylesheet" href="/ui-polish.css?v=20261011-jump1">
-<link rel="stylesheet" href="/accessibility.css?v=20261009-quality1">
-<link rel="stylesheet" href="/workspace-design.css?v=20261030-ui1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2311697a%22%2F%3E%3Cg%20transform%3D%22translate(4%204)%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206c-2.5-1.7-6-2.2-9-1v13c3-1.2%206.5-1%209%201%202.5-2%206-2.2%209-1V5c-3-1.2-6.5-.7-9%201v13M15%2011h3m-1.5-1.5v3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="/styles.css?v=20261118-merge1">
+<link rel="stylesheet" href="/theme.css?v=20261118-merge1">
 <link rel="stylesheet" href="/site-search.css?v=20261111-search1">
-<link rel="stylesheet" href="/design-system.css?v=20261108-ds1">
 </head>
 <body class="site-search-page">
 <a class="skip-link" href="#searchMain">跳到主要内容</a>
-<header class="global-nav official-nav">
-  <div class="global-nav-inner official-nav-inner">
-    <a class="global-brand official-brand" href="/"><span class="official-brand-mark" aria-hidden="true">H</span><span class="official-brand-text"><strong>哈基米工作站</strong><small>hajimi Clinical Workspace</small></span></a>
-    <nav class="global-links official-links" aria-label="主导航"><a href="/">首页</a><a href="/bl">病历模板</a><a href="/classification">疾病分型</a><a href="/ecg">心电图</a><a href="/labs">检验解读</a><a href="/pathway">临床路径</a><a href="/duty">值班资料</a><a href="/tools">临床工具</a><a href="/note">AI 病历生成</a><a href="/admin">管理入口</a></nav>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/"><span class="site-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2.5-1.7-6-2.2-9-1v13c3-1.2 6.5-1 9 1 2.5-2 6-2.2 9-1V5c-3-1.2-6.5-.7-9 1v13M15 11h3m-1.5-1.5v3"/></svg></span><span class="site-brand-text"><strong>哈基米工作站</strong><small>个人医学工作台</small></span></a>
+    <nav class="site-nav" aria-label="主导航"><a href="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1 -1v-7M9 20v-6h6v6"/></svg><span>工作台</span></a><a href="/clinical"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h-2v5a5 5 0 0 0 10 0V4h-2m-3 10v3a4 4 0 0 0 8 0v-2"/><circle cx="17" cy="12" r="3"/></svg><span>临床</span></a><a href="/materials"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14m-9 -3c3.3 -1.5 6.3 -1.5 9 0c2.7 -1.5 5.7 -1.5 9 0V5c-3.3 -1.5 -6.3 -1.5 -9 0c-2.7 -1.5 -5.7 -1.5 -9 0z"/></svg><span>资料</span></a><a href="/study"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -5l-10 5l10 5l10 -5v6M6 11v6a6 3 0 0 0 12 0v-6"/></svg><span>学习</span></a><a href="/personal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg><span>我的</span></a></nav>
   </div>
 </header>
 <main id="searchMain" class="site-search-main">
   <h1>全站搜索</h1>
-  <p class="site-search-lead">一次查找病历模板、疾病分型、心电图、检验解读、临床路径和临床工具。</p>
+  <p class="site-search-lead">一次查找<!-- records-only -->病历模板、<!-- /records-only -->疾病分型、心电图、检验解读、临床路径和临床工具。</p>
   <form id="siteSearchForm" class="site-search-form" action="/search" method="get" role="search">
     <label for="siteSearchInput">搜索全站资料</label>
     <div class="site-search-field">
       <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-      <input id="siteSearchInput" name="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="疾病、化验、心电图、工具">
+      <input id="siteSearchInput" aria-keyshortcuts="/" name="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="疾病、化验、心电图、工具">
       <button type="submit">搜索</button>
     </div>
   </form>
@@ -37,7 +34,7 @@
   <div id="siteSearchResults" class="site-search-results"></div>
   <section id="siteSearchStart" class="site-search-start" aria-labelledby="siteSearchStartTitle">
     <h2 id="siteSearchStartTitle">可以这样搜</h2>
-    <p>输入名称、缩写或别名即可；多个词用空格隔开，会同时匹配。</p>
+    <p>输入名称、缩写或别名即可，也可以输入拼音首字母（如 ggjgz 找股骨颈骨折）；多个词用空格隔开，会同时匹配。</p>
     <ul class="site-search-examples">
       <li><a href="/search?q=%E8%82%A1%E9%AA%A8%E9%A2%88">股骨颈</a></li>
       <li><a href="/search?q=%E6%88%BF%E9%A2%A4">房颤</a></li>
@@ -46,7 +43,7 @@
       <li><a href="/search?q=TKA">TKA</a></li>
       <li><a href="/search?q=Wells">Wells</a></li>
     </ul>
-    <p class="site-search-scope">搜索范围是各栏目的标题、缩写和别名，不包含病历正文；查找某一份文书请到<a href="/bl">病历模板库</a>搜索。</p>
+    <p class="site-search-scope">搜索范围是各栏目的标题、缩写和别名<!-- records-only -->，不包含病历正文；查找某一份文书请到<a href="/bl">病历模板库</a>搜索<!-- /records-only -->。</p>
   </section>
   <noscript><p class="site-search-status">搜索需要启用 JavaScript；也可以从上方导航进入各栏目。</p></noscript>
   <p class="site-disclaimer" role="note">本站为教学示例与临床参考资料，仅供参考，不替代医生的临床判断。</p>

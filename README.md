@@ -5,7 +5,7 @@
 ## 页面结构
 
 - `/`：总首页
-- `/bl`：病历模板科室入口
+- `/bl`：病历模板科室入口（公开发布暂时下架）
 - `/bl/guke`：骨科
 - `/bl/puwai`：普外科
 - `/bl/shennei`：肾内科
@@ -18,7 +18,7 @@
 ## 疾病分型栏目
 
 - `/classification` 与病历、路径保持同级，先展示科室；`/classification/guke` 为骨科专区，其他科室保留各自目录。
-- 现有17个骨科病种、135条分型/亚型保留原有定义、影像鉴别、文献图源及病种总述。`classification-treatment.js` 按原始分型名称对应保守条件、手术判断和可选方案。
+- 现有17个骨科病种、135条分型/亚型保留原有定义、影像鉴别、文献图源及病种总述。`js/classification-treatment.js` 按原始分型名称对应保守条件、手术判断和可选方案。
 - 逐型方案是结合指南及AO技术参考的临床整理；页面分别列明资料层级、适用范围、随访和核查日期，不能视为每型都有独立指南推荐。
 - 每个病种提供分型定位、可展开的对照表与可刷新分享的 `#type-N` 链接；目录搜索涵盖具体亚型及形态词，兼容Unicode/ASCII罗马数字。
 - 部分官方细码仍按组汇总，逐型授权影像与独立推荐等级尚未完整补齐；现有图源外链和审核标记继续保留。
@@ -37,10 +37,11 @@ GitHub 已连接 Vercel，采用**合并即上线**：PR 合并到 `main` 后，
 
 ## 开发与检查
 
-- `npm run build`：从 `index.html` 的首页区块生成轻量的 `home.html`，并生成 `dist/` 发布目录。发布目录的 `index.html` 是轻量首页，`library.html` 保留完整病历，避免静态首页覆盖路由规则。Vercel 部署时自动运行。
+- `npm run build`：生成 `home.html` 和 `dist/`。Vercel 默认运行此命令；`/bl` 及旧的病种链接显示暂停提示，模板正文与目录不打包。
+- `npm run build:local`：生成包括完整病历模板的本地 `dist/`。本地启动 API 时可设置 `HAJIMI_ENABLE_RECORD_TEMPLATES=1`，使用隔离的测试数据调试模板 CMS。
 - `npm test`：验证安全边界、病历生成链、首页构建与搜索过滤。
 - `npx playwright install chromium` 后执行 `npm run test:browser`：验证手机和电脑卡片边框、中文搜索、分页、弹窗、键盘操作和打印布局。可通过 `CHROMIUM_EXECUTABLE_PATH` 使用本机 Chromium。GitHub Actions 自动运行这两类检查。
-- 病历数据仍通过 `/bl` 加载；首页样式与入口内容继续维护在 `index.html`，不要直接修改生成的 `home.html`。
+- 本地完整版仍通过 `/bl` 加载病历；首页入口维护在 `index.html`，`home.html` 由构建生成。
 - 本地预览应服务 `dist/`，根据 `vercel.json` 路由到对应页面；API 仍位于仓库根目录的 `api/`。
 - 修改 HTML 后请先运行构建，再检查电脑和手机端的组件边界、搜索、病历预览及临床工具。
 

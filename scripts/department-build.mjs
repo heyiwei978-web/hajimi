@@ -26,7 +26,7 @@ function replaceOne(source, pattern, render, description) {
 }
 
 export function renderHomeDepartments(source, departments=DEPARTMENTS) {
-  return replaceOne(source, /(<div class="home-quick-grid">)([\s\S]*?)(<\/div>\s*(?=<a class="home-quick-pathway"))/g,
+  return replaceOne(source, /(<div class="home-quick-grid">)([\s\S]*?)(<\/div>\s*(?=<a class="home-quick-pathway\b))/g,
     match => {
       const inner = match[2], anchors = [...inner.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)];
       if (!anchors.length) throw new Error('Homepage department cards missing');
@@ -37,7 +37,7 @@ export function renderHomeDepartments(source, departments=DEPARTMENTS) {
         throw new Error('Unexpected content between homepage department cards');
       }
       const cards = departments.filter(department => department.records).map(department =>
-        `<a href="/bl/${html(department.slug)}"><span class="home-department-icon" aria-hidden="true">${html(presentation(department,'homeIcon'))}</span><div><strong>${html(department.name)}</strong><small>${html(presentation(department,'homeDescription'))}</small></div><b aria-hidden="true">↗</b></a>`);
+        `<a href="/bl/${html(department.slug)}"><span class="home-department-icon" aria-hidden="true">${html(presentation(department,'homeIcon'))}</span><div><strong>${html(department.name)}</strong><small>${html(presentation(department,'homeDescription'))}</small></div><b aria-hidden="true">›</b></a>`);
       return match[1] + prefix + cards.join(gaps[0] || '') + suffix + match[3];
     }, 'homepage department grid');
 }
@@ -61,9 +61,9 @@ export function renderClassificationDepartments(source, departments=DEPARTMENTS)
   }, 'classification department list');
 }
 
-export function writeBuiltDepartmentPages(directory) {
+export function writeBuiltDepartmentPages(directory, {recordsEnabled = true} = {}) {
   const rendered = new Map();
-  for (const file of ['index.html','home.html','library.html']) {
+  for (const file of recordsEnabled ? ['index.html','home.html','library.html'] : []) {
     rendered.set(file,renderHomeDepartments(fs.readFileSync(new URL(file,directory),'utf8')));
   }
   rendered.set('classification-data.js',renderClassificationDepartments(
