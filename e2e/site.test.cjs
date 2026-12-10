@@ -3778,6 +3778,44 @@ test('writer saves my default choices for a disease pack and applies them next t
   } finally {await context.close();}
 });
 
+test('writer copy format follows the saved settings for slot and whole-document copy', async()=>{
+  const {page, context, errors} = await writerPage(1280, true, false);
+  try {
+    assert.match(await page.locator('#writerFormatPreview').textContent(), /^主诉：虚构示例：膝痛5年\n\n诊疗计划：\n1\. 完善术前检查。/, '默认格式与原输出一致');
+    await page.locator('.writer-format summary').click();
+    await page.locator('#writerFormat [name=numbering]').selectOption('dun');
+    await page.locator('#writerFormat [name=gap]').selectOption('line');
+    await page.locator('#writerFormat [name=labelBreak]').selectOption('false');
+    await writerStatus(page, /已保存复制格式/);
+    assert.equal(await page.locator('#writerFormatPreview').textContent(), '主诉：虚构示例：膝痛5年\n诊疗计划：1、完善术前检查。\n2、计划手术治疗');
+    assert.deepEqual(JSON.parse(await page.evaluate(()=>localStorage.getItem('hajimi-writer-format-v1'))),
+      {labels: true, labelBreak: false, gap: 'line', numbering: 'dun', merge: false}, '只存格式开关');
+
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.locator('#writerFormat [name=numbering]').inputValue(), 'dun', '刷新后保留');
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
+    const plan = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^诊疗计划$/})});
+    await plan.getByRole('button',{name:'复制本栏'}).click();
+    await writerStatus(page, /已复制「诊疗计划」/);
+    const copied = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(copied, /^1、骨科护理常规/);
+    assert.doesNotMatch(copied, /^\d\. /m, '序号已改');
+
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份首次病程记录/);
+    const whole = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(whole, /^病例特点：患者因/, '紧接栏名');
+    assert.doesNotMatch(whole, /\n\n/, '栏与栏之间只换行');
+    assert.match(whole, /\n诊疗计划：1、/);
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
 test('writer turns pasted lab results into a sentence and appends it without storing the original', async()=>{
   const {page, context, errors} = await writerPage(390, true, false);
   try {
@@ -3845,6 +3883,47 @@ test('writer generates an arthroplasty case from the disease pack with only the 
     assert.match(await features.locator('.writer-pack-text').innerText(), /左膝关节疼痛/);
     assert.equal(await features.getAttribute('data-status'), 'pending');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+// 手机宽度下 html、body 是 overflow-x:clip（styles.css），超出屏幕的内容被直接切掉，scrollWidth 看不出来：
+// 逐个找右缘超出屏幕、又不在自己的滚动容器里的元素。
+function cutOffElements(page, root) {
+  return page.evaluate(selector => {
+    const inScroller = element => {
+      for (let up = element.parentElement; up && up !== document.body; up = up.parentElement) if (getComputedStyle(up).overflowX !== 'visible') return true;
+      return false;
+    };
+    return [...document.querySelectorAll(selector + ' *')].filter(element => {
+      const box = element.getBoundingClientRect();
+      return box.width > 0 && (box.right > innerWidth + 1 || box.left < -1) && !inScroller(element);
+    }).slice(0, 5).map(element => element.tagName.toLowerCase() + (element.id ? '#' + element.id : '') + [...element.classList].map(name => '.' + name).join(''));
+  }, root);
+}
+
+test('writer keeps every generated document inside a phone screen even when a choice option is long', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    const items = page.locator('#writerTodo button.writer-todo-item');
+    const count = await items.count();
+    assert.ok(count >= 5);
+    let longest = 0;
+    for (const advanced of [false, true]) {
+      if (advanced) await page.locator('#writerAdvanced').check();
+      for (let index = 0; index < count; index++) {
+        const title = await items.nth(index).locator('strong').innerText();
+        await items.nth(index).click();
+        assert.equal(await page.locator('#writerDocTitle').innerText(), title);
+        longest = Math.max(longest, ...await page.locator('select.writer-chip option').evaluateAll(options => options.map(option => option.text.length)));
+        assert.deepEqual(await cutOffElements(page, '#writerMain'), [], title + (advanced ? '（高级编辑）' : '') + '：没有内容超出屏幕被切掉');
+      }
+    }
+    assert.ok(longest >= 25, '病种包里有比手机屏幕还宽的选项，这个检查才有意义');
     assert.deepEqual(errors, []);
   } finally {await context.close();}
 });

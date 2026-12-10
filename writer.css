@@ -37,7 +37,8 @@
 .writer-small.writer-ghost{border-color:var(--ds-line-strong);background:var(--ds-surface);color:var(--ds-ink)}
 .writer-small:disabled{opacity:.45;cursor:not-allowed}
 
-.writer-columns{display:grid;grid-template-columns:1fr;gap:0 16px;align-items:start}
+/* 栏宽用 minmax(0,1fr)（这里、.writer-fields、.writer-segments）：病种包里很长的选项框只能缩在栏内，不能把整栏撑出手机屏幕。 */
+.writer-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px;align-items:start}
 .writer-todo-list{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
 .writer-todo-item{display:grid;gap:2px;width:100%;padding:10px 12px;border:1px solid var(--ds-line);border-radius:12px;background:var(--ds-surface);text-align:left;font:inherit;color:var(--ds-text);cursor:pointer}
 .writer-todo-item[aria-current="true"]{border-color:var(--ds-blue);background:var(--ds-blue-50);box-shadow:inset 3px 0 0 var(--ds-blue)}
@@ -57,7 +58,7 @@
 .writer-locked summary{cursor:pointer;font-weight:600}
 .writer-locked ul{margin:8px 0 0;padding-left:20px;line-height:1.7}
 
-.writer-fields{display:grid;gap:12px}
+.writer-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .writer-field-card{padding:12px;border:1px solid var(--ds-line);border-left:4px solid var(--ds-line-strong);border-radius:12px;background:var(--ds-surface)}
 .writer-field-card[data-status="missing"]{border-left-color:#d6453d}
 .writer-field-card[data-status="pending"]{border-left-color:var(--writer-pending)}
@@ -70,7 +71,7 @@
 [data-status="pending"] .writer-badge{background:var(--writer-default-bg);color:#8a5a00}
 [data-status="checked"] .writer-badge{background:var(--ds-blue-100);color:var(--ds-blue-strong)}
 .writer-field-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.writer-segments{display:grid;gap:10px;margin-top:8px}
+.writer-segments{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px}
 .writer-segment{padding-left:10px;border-left:3px solid var(--ds-line)}
 .writer-segment[data-status="pending"]{border-left-color:var(--writer-pending)}
 .writer-segment[data-status="checked"]{border-left-color:var(--ds-blue)}
@@ -87,6 +88,8 @@
 .writer-labs-row .writer-field{flex:1 1 200px}
 .writer-labs-output{margin:0 0 4px;padding:10px 12px;border-radius:10px;background:var(--ds-bg);font-size:.9375rem;line-height:1.8;color:var(--ds-ink)}
 .writer-labs-output:empty{display:none}
+.writer-format-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.writer-format-preview{margin:0 0 4px;padding:10px 12px;border-radius:10px;background:var(--ds-bg);font-size:.875rem;line-height:1.7;color:var(--ds-text);white-space:pre-wrap}
 .writer-layout-add{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px}
 .writer-layout-add .writer-field{flex:1 1 200px;margin:0}
 .writer-manual textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:10px 12px;border:1px solid var(--ds-line-strong);border-radius:10px;font:inherit;font-size:1rem;line-height:1.6}

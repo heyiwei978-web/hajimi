@@ -333,11 +333,14 @@ test('进度只统计需要处理的栏', () => {
   assert.deepEqual(Core.progress(state, doc, fields), {done: 1, total: 5});
 });
 
-test('页面只在内存中保存病例，持久化仅限栏目设置、界面偏好和我的默认选项', () => {
+test('页面只在内存中保存病例，持久化仅限栏目设置、复制格式、界面偏好和我的默认选项', () => {
   const page = read('js/writer.js');
   assert.doesNotMatch(page, /sessionStorage/);
   assert.deepEqual([...page.matchAll(/localStorage\.(\w+)\(([^,)]+)/g)].map(match => match[1] + ' ' + match[2]),
-    ['getItem LAYOUT_KEY', 'setItem LAYOUT_KEY', 'getItem MINE_KEY', 'setItem MINE_KEY', 'getItem UI_KEY', 'setItem UI_KEY']);
+    ['getItem LAYOUT_KEY', 'setItem LAYOUT_KEY', 'getItem FORMAT_KEY', 'setItem FORMAT_KEY', 'getItem MINE_KEY', 'setItem MINE_KEY', 'getItem UI_KEY', 'setItem UI_KEY']);
+  // 复制格式只存经 normalizeFormat 过滤的几个开关。
+  assert.match(page, /localStorage\.setItem\(FORMAT_KEY, JSON\.stringify\(format\)\)/);
+  assert.match(page, /format = Core\.normalizeFormat\(\{labels:/);
   // 我的默认只存病种包选项文字：唯一来源是 Packs.myChoices，读取时只保留字符串。
   assert.match(page, /localStorage\.setItem\(MINE_KEY, JSON\.stringify\(mine\)\)/);
   assert.deepEqual([...page.matchAll(/mine\[[^\]]+\] = ([^;]+);/g)].map(match => match[1]), ['choices']);
@@ -355,4 +358,27 @@ test('首页和临床工作台都有病历书写台入口', () => {
   assert.match(read('workstation-sections.html'), /<a class="ws-button ws-button-primary" href="\/writer">病历书写台<\/a>/);
   assert.match(read('workstation-sections.html'), /<a class="ws-row" href="\/writer"><span><strong>病历书写台<\/strong>/);
   assert.match(read('index.html'), /<a class="ws-button ws-button-primary" href="\/writer">[\s\S]*?病历书写台<\/a>/);
+});
+
+test('复制格式：默认与原输出一致；可去栏名、紧接栏名、只换行、改序号、合并为一段', () => {
+  const state = Core.createCase();
+  const doc = {type: 'first', slots: {
+    a: {segments: [{id: 'a1', text: '虚构甲', checkedSig: ''}]},
+    b: {segments: [{id: 'b1', text: '1. 虚构计划。\n2. 虚构计划1.5天', checkedSig: ''}]}
+  }};
+  const fields = [{id: 'a', label: '栏甲', input: 'single'}, {id: 'b', label: '栏乙', input: 'multi'}];
+  const plain = Core.normalizeFormat(null);
+  assert.deepEqual(plain, Core.FORMAT_DEFAULT);
+  assert.deepEqual(Core.normalizeFormat({labels: 'yes', gap: 'x', numbering: 'dun', evil: 1}), {...Core.FORMAT_DEFAULT, numbering: 'dun'}, '只接受白名单取值');
+  assert.equal(Core.slotText(doc, fields[1]), '1. 虚构计划。\n2. 虚构计划1.5天', '不给格式时逐字不变');
+  assert.equal(Core.slotText(doc, fields[1], {numbering: 'dun'}), '1、虚构计划。\n2、虚构计划1.5天');
+  assert.equal(Core.slotText(doc, fields[1], {numbering: 'paren'}), '（1）虚构计划。\n（2）虚构计划1.5天', '小数不当序号');
+  assert.equal(Core.slotText(doc, fields[1], {merge: true}), '1. 虚构计划。2. 虚构计划1.5天', '句末有标点直接相接');
+  const multi = {slots: {c: {segments: [{text: '虚构一\n虚构二'}]}}};
+  assert.equal(Core.slotText(multi, {id: 'c', input: 'multi'}, {merge: true}), '虚构一；虚构二');
+  for (const field of fields) Core.setChecked(state, doc, field, true);
+  const text = format => Core.documentText(state, doc, fields, format).text;
+  assert.equal(text(), '栏甲：虚构甲\n\n栏乙：\n1. 虚构计划。\n2. 虚构计划1.5天');
+  assert.equal(text({labels: false, gap: 'line'}), '虚构甲\n1. 虚构计划。\n2. 虚构计划1.5天');
+  assert.equal(text({labelBreak: false}), '栏甲：虚构甲\n\n栏乙：1. 虚构计划。\n2. 虚构计划1.5天');
 });
