@@ -215,6 +215,59 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
   assert.equal(Packs.problems(fixture({id: 'pack-named-bad', docs: {admission: {hpi: '{{#:甲|乙}}'}}})).length, 0, '空名称按普通选项处理');
 });
 
+test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N，生成时另装这些文书并设定第二次手术术式', () => {
+  const pack = fixture({id: 'pack-second', treatment: {kind: 'surgery', name: '{side}虚构一期术', second: '{side}虚构二期术'}, docs: {
+    operation: {anesthesia: '{{#一期麻醉:腰麻|全麻}}', process: '行{treatment}。'},
+    'postday-1': {exam: '一期术后第1天：切口{{干燥|渗液}}。'},
+    preop2: {date: '{secondPlannedDate}'},
+    operation2: {anesthesia: '{{#二期麻醉:腰麻|全麻}}', process: '于{secondSurgeryDate}行{secondTreatment}。'},
+    postop2: {brief: '手术于{secondSurgeryStart}开始、{secondSurgeryEnd}结束，行{secondTreatment}。'},
+    'postday2-1': {exam: '二期术后第1天：切口{{干燥|渗液}}。'}
+  }});
+  assert.deepEqual(Packs.problems(pack), []);
+  Packs.register([pack]);
+  const state = freshCase('左侧');
+  assert.deepEqual(Packs.apply(state, Packs.byId('pack-second')), {filled: 8, skipped: 0});
+  assert.equal(state.facts.treatmentName, '左虚构一期术');
+  assert.equal(state.facts.secondTreatmentName, '左虚构二期术');
+  const [day1, day21] = Core.dailyKeys(state);
+  assert.deepEqual([state.docs[day1].stage, state.docs[day21].stage], [undefined, 2]);
+  assert.deepEqual(Core.docList(state), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', day1, 'preop2', 'operation2', 'postop2', day21, 'discharge']);
+  assert.equal(segmentOf(state, 'preop2', 'date').text, '【待填写：第二次手术拟手术日期】');
+  assert.equal(segmentOf(state, 'operation2', 'process').text, '于【待填写：第二次手术日期】行左虚构二期术。');
+  Object.assign(state.facts, {secondPlannedAt: '2026-12-17T09:00', secondStartAt: '2026-12-17T09:30', secondEndAt: '2026-12-17T12:05'});
+  Packs.refresh(state);
+  assert.equal(segmentOf(state, 'preop2', 'date').text, '12月17日');
+  assert.equal(segmentOf(state, 'postop2', 'brief').text, '手术于09:30开始、12:05结束，行左虚构二期术。');
+  // 侧别改了，病种包生成的第二次手术术式跟着变；手改过的不再覆盖。
+  state.facts.side = '右侧';
+  Packs.refresh(state);
+  assert.equal(state.facts.secondTreatmentName, '右虚构二期术');
+  assert.equal(segmentOf(state, 'operation2', 'process').text, '于12月17日行右虚构二期术。');
+  state.facts.secondTreatmentName = '虚构手改术式';
+  state.facts.side = '左侧';
+  Packs.refresh(state);
+  assert.equal(state.facts.secondTreatmentName, '虚构手改术式');
+  assert.equal(segmentOf(state, 'operation2', 'process').text, '于12月17日行虚构手改术式。');
+  // 两次手术用不同名称的选项各自选择；两次术后的同一天病程分开。
+  assert.equal(Packs.setPart(state, segmentOf(state, 'operation2', 'anesthesia'), 0, '全麻').length, 1);
+  assert.equal(segmentOf(state, 'operation', 'anesthesia').text, '腰麻');
+  Packs.setPart(state, segmentOf(state, day21, 'exam'), 1, '渗液');
+  assert.equal(segmentOf(state, day1, 'exam').text, '一期术后第1天：切口干燥。');
+  assert.deepEqual(Packs.apply(state, Packs.byId('pack-second')), {filled: 0, skipped: 8}, '再生成不重复装第二次手术的文书');
+  assert.equal(Core.dailyKeys(state).length, 2);
+
+  const lacking = Packs.problems(fixture({id: 'pack-second-lacking', docs: {operation2: {process: '虚构'}}}));
+  assert.ok(lacking.some(message => /须写 treatment\.second/.test(message)));
+  const unused = Packs.problems(fixture({id: 'pack-second-unused', treatment: {kind: 'surgery', name: '虚构术', second: '虚构二期术'}}));
+  assert.ok(unused.some(message => /treatment\.second 只用于/.test(message)));
+  const medical = Packs.problems(fixture({id: 'pack-second-medical', treatment: {kind: 'medical', second: '虚构二期术'},
+    docs: {operation2: {process: '虚构'}, 'postday2-1': {exam: '虚构'}, discharge2: {course: '虚构'}, 'postday2-0': {exam: '虚构'}}}));
+  for (const pattern of [/手术文书 operation2/, /不能写 postday2-1/, /文书 discharge2 不存在/, /文书 postday2-0 不存在/]) {
+    assert.ok(medical.some(message => pattern.test(message)), String(pattern));
+  }
+});
+
 test('关节置换与创伤病种包：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
   const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif', 'pack-guke-ac-joint', 'pack-guke-scapula', 'pack-guke-clavicle', 'pack-guke-shoulder-instability', 'pack-guke-humeral-shaft', 'pack-guke-distal-humerus', 'pack-guke-olecranon', 'pack-guke-radial-head', 'pack-guke-forearm-shaft', 'pack-guke-scaphoid', 'pack-guke-metacarpal', 'pack-guke-cervical', 'pack-guke-pelvic-ring', 'pack-guke-acetabulum', 'pack-guke-hip-dislocation', 'pack-guke-subtrochanteric', 'pack-guke-atypical-femur', 'pack-guke-femoral-shaft', 'pack-guke-distal-femur', 'pack-guke-periprosthetic-femur', 'pack-guke-quadriceps-tendon', 'pack-guke-knee-dislocation', 'pack-guke-pilon', 'pack-guke-ankle', 'pack-guke-talus', 'pack-guke-lisfranc',
     'pack-guke-humeral-shaft-radial', 'pack-guke-distal-humerus-ulnar', 'pack-guke-olecranon-plate', 'pack-guke-radial-head-arthroplasty', 'pack-guke-forearm-shaft-open', 'pack-guke-scaphoid-proximal', 'pack-guke-metacarpal-neck', 'pack-guke-clavicle-distal', 'pack-guke-ac-joint-button', 'pack-guke-scapula-floating', 'pack-guke-shoulder-latarjet',

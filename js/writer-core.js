@@ -160,7 +160,8 @@ globalThis.HajimiWriterCore = (() => {
   function createCase() {
     return {
       facts: {label: '', diagnosis: '', treatmentKind: 'surgery', treatmentName: '', side: '', severity: 'stable',
-        admitAt: '', plannedAt: '', surgeryStartAt: '', surgeryEndAt: '', dischargeAt: ''},
+        admitAt: '', plannedAt: '', surgeryStartAt: '', surgeryEndAt: '', dischargeAt: '',
+        secondTreatmentName: '', secondPlannedAt: '', secondStartAt: '', secondEndAt: ''},
       docs: {},
       seq: 0,
       segSeq: 0
@@ -174,19 +175,31 @@ globalThis.HajimiWriterCore = (() => {
   function blankDoc(type, extra = {}) {
     return {type, slots: {}, done: false, ...extra};
   }
-  // 加一份文书。非重复文书已存在时返回原有的；日常病程每次新增一份。
+  // 同一次住院的第二次手术（如分期手术）：再装一套术前小结、手术记录、术后首程，键为类型后加 2，
+  // 类型不变，栏目和院内栏名与第一次手术共用；术后第 N 天病程记为第二次手术后。
+  const SECOND = Object.freeze(['preop', 'operation', 'postop']);
+  const secondKey = type => type + '2';
+  const stageOf = doc => doc?.stage === 2 ? 2 : 1;
+  // 加一份文书。非重复文书已存在时返回原有的；日常病程每次新增一份。options.stage 为 2 时加第二次手术的文书。
   function addDoc(state, type, options = {}) {
     const def = docDef(type);
     if (!def) throw new Error('未知文书');
+    const second = options.stage === 2;
+    if (second && !SECOND.includes(type) && !(def.repeat && options.postDay)) throw new Error('第二次手术只有术前小结、手术记录、术后首程和术后病程');
     if (!def.repeat) {
-      if (!state.docs[type]) state.docs[type] = blankDoc(type);
-      return type;
+      const key = second ? secondKey(type) : type;
+      if (!state.docs[key]) state.docs[key] = blankDoc(type, second ? {stage: 2} : {});
+      return key;
     }
     state.seq += 1;
     const key = 'daily-' + state.seq;
-    state.docs[key] = blankDoc('daily', {postDay: options.postDay || 0, recordAt: options.recordAt || ''});
+    state.docs[key] = blankDoc('daily', {postDay: options.postDay || 0, recordAt: options.recordAt || '', ...(second ? {stage: 2} : {})});
     return key;
   }
+  function addSecondSurgery(state) {
+    return SECOND.map(type => addDoc(state, type, {stage: 2}));
+  }
+  const hasSecondSurgery = state => Object.values(state.docs).some(doc => doc.stage === 2);
   function removeDoc(state, key) {
     delete state.docs[key];
   }
@@ -197,28 +210,29 @@ globalThis.HajimiWriterCore = (() => {
     if (doc?.type === 'daily') return doc.postDay ? {surgery: true} : {};
     return docDef(doc?.type || key) || {};
   }
-  // 术后第 1–3 天病程（负责人 12-06 确认连续 3 天），已存在的天数不重复添加。
-  function addPostopDays(state) {
+  // 术后第 1–3 天病程（负责人 12-06 确认连续 3 天），已存在的天数不重复添加；stage 为 2 时是第二次手术后的。
+  function addPostopDays(state, stage = 1) {
     const added = [];
     for (let day = 1; day <= 3; day += 1) {
-      if (Object.values(state.docs).some(doc => doc.type === 'daily' && doc.postDay === day)) continue;
-      added.push(addDoc(state, 'daily', {postDay: day}));
+      if (Object.values(state.docs).some(doc => doc.type === 'daily' && doc.postDay === day && stageOf(doc) === stage)) continue;
+      added.push(addDoc(state, 'daily', {postDay: day, stage}));
     }
-    return {added, needsTime: parseTime(state.facts.surgeryEndAt) === null};
+    return {added, needsTime: parseTime(state.facts[stage === 2 ? 'secondEndAt' : 'surgeryEndAt']) === null};
   }
   function dailyKeys(state) {
     return Object.keys(state.docs).filter(key => state.docs[key].type === 'daily')
       .sort((a, b) => (state.docs[a].postDay || 99) - (state.docs[b].postDay || 99) || Number(a.slice(6)) - Number(b.slice(6)));
   }
-  const order = type => DOCS.findIndex(doc => doc.type === type);
+  // 文书顺序按 DOCS；第二次手术的术前小结、手术记录、术后首程及其术后病程排在出院记录之前。
   function presentKeys(state) {
-    const singles = Object.keys(state.docs).filter(key => state.docs[key].type !== 'daily');
+    const daily = dailyKeys(state);
     const list = [];
     for (const doc of DOCS) {
-      if (doc.repeat) list.push(...dailyKeys(state));
-      else if (singles.includes(doc.type)) list.push(doc.type);
+      if (doc.type === 'discharge') list.push(...SECOND.map(secondKey).filter(key => state.docs[key]), ...daily.filter(key => state.docs[key].stage === 2));
+      if (doc.repeat) list.push(...daily.filter(key => state.docs[key].stage !== 2));
+      else if (state.docs[doc.type]) list.push(doc.type);
     }
-    return list.sort((a, b) => order(state.docs[a].type) - order(state.docs[b].type));
+    return list;
   }
   // 当前装着且与主体兼容的文书；不兼容的（非手术主体上的手术文书）收起但保留草稿。
   const docList = state => presentKeys(state).filter(key => compatible(state, key));
@@ -368,21 +382,26 @@ globalThis.HajimiWriterCore = (() => {
     if (now > due) return 'overdue';
     return due - now <= 2 * HOUR ? 'soon' : 'ok';
   }
+  const SECOND_FACT = Object.freeze({plannedAt: 'secondPlannedAt', surgeryStartAt: 'secondStartAt', surgeryEndAt: 'secondEndAt'});
   function deadline(state, key, now) {
-    const doc = state.docs[key] || blankDoc(key);
+    const secondType = SECOND.find(type => secondKey(type) === key);
+    const doc = state.docs[key] || (secondType ? blankDoc(secondType, {stage: 2}) : blankDoc(key));
     const type = doc.type;
+    const second = doc.stage === 2;
+    const fact = name => state.facts[second && SECOND_FACT[name] ? SECOND_FACT[name] : name];
+    const prefix = second ? '第二次' : '';
     if (type === 'daily') {
       if (doc.postDay) {
-        const end = parseTime(state.facts.surgeryEndAt);
-        if (end === null) return {level: 'awaiting', label: '待补手术结束时间'};
+        const end = parseTime(fact('surgeryEndAt'));
+        if (end === null) return {level: 'awaiting', label: '待补' + prefix + '手术结束时间'};
         const due = endOfDay(end + doc.postDay * DAY);
-        return {level: level(due, now, doc.done), due, label: '术后第 ' + doc.postDay + ' 天内（' + formatTime(due) + ' 前）'};
+        return {level: level(due, now, doc.done), due, label: (second ? '第二次手术后第 ' : '术后第 ') + doc.postDay + ' 天内（' + formatTime(due) + ' 前）'};
       }
       return {level: doc.done ? 'done' : 'none', label: doc.recordAt ? '记录于 ' + formatTime(parseTime(doc.recordAt)) : '待补记录时间'};
     }
     const rule = RULES[type];
-    const base = parseTime(state.facts[rule.base]) ?? (rule.fallback ? parseTime(state.facts[rule.fallback]) : null);
-    if (base === null) return {level: doc.done ? 'done' : 'awaiting', label: '待补' + rule.need};
+    const base = parseTime(fact(rule.base)) ?? (rule.fallback ? parseTime(fact(rule.fallback)) : null);
+    if (base === null) return {level: doc.done ? 'done' : 'awaiting', label: '待补' + prefix + rule.need};
     const due = base + rule.hours * HOUR;
     return {level: level(due, now, doc.done), due, label: rule.rule + '（' + formatTime(due) + (rule.hours ? ' 前）' : '）')};
   }
@@ -401,6 +420,7 @@ globalThis.HajimiWriterCore = (() => {
   return Object.freeze({
     DOCS, docDef, copyable, normalizeLayout, layoutFields, parseTime, formatTime,
     createCase, isSurgery, defaultLoadout, addDoc, removeDoc, addPostopDays, dailyKeys, docList, hiddenDocs, addableTypes,
+    SECOND, addSecondSurgery, hasSecondSurgery,
     slot, addSegment, firstSegment, removeSegment, moveSegment, setSegmentText, segmentStatus, setSegmentChecked,
     fieldStatus, setChecked, setNotApplicable, fillFromCase, hasContent, progress,
     fieldText, slotText, documentText, checkAll, deadline, nextDaily, SEVERITY

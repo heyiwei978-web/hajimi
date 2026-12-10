@@ -26,6 +26,9 @@
 | `{treatment}` | 病例主体术式 | `拟行{treatment}` |
 | `{plannedDate}` `{surgeryDate}` `{admitDate}` `{dischargeDate}` | 病例主体里的拟手术日期、手术日期（取手术开始时间）、入院日期、出院日期，显示为「X月X日」 | `拟于{plannedDate}行{treatment}` |
 | `{surgeryStart}` `{surgeryEnd}` | 手术开始、结束时刻，显示为「HH:mm」 | `手术于{surgeryStart}开始` |
+| `{secondTreatment}` | 同一次住院第二次手术的术式（见第三节「第二次手术」） | `行{secondTreatment}` |
+| `{secondPlannedDate}` `{secondSurgeryDate}` | 第二次手术的拟手术日期、手术日期（取第二次手术开始时间），显示为「X月X日」 | `拟于{secondPlannedDate}行{secondTreatment}` |
+| `{secondSurgeryStart}` `{secondSurgeryEnd}` | 第二次手术开始、结束时刻，显示为「HH:mm」 | `手术于{secondSurgeryStart}开始` |
 
 **同名的空只填一次**：入院记录、首次病程、查房、术前小结、手术记录、术后首程、出院记录里标签相同的 `{{?标签}}` 共用一个值，在任何一处填写，其他各处同步。术后第 N 天病程里的空每天分开填。所以同一件事请用同一个标签（例如都写 `{{?出血量}}`），每天不同的事放在 `postday-N` 里。
 
@@ -47,6 +50,10 @@
 | `discharge` | `admission`、`admitDiagnosis`、`course`、`status`、`dischargeDiagnosis`、`orders` |
 
 个人史、婚育史、家族史等只与病人本人有关的栏不要写。非手术病种包（`treatment.kind: 'medical'`）不能写手术文书和 `postday-N`。
+
+**第二次手术**（同一次住院的分期手术，例如先外固定、肿胀消退后再内固定）：第二次手术的文书键在类型后加 2——`preop2`、`operation2`、`postop2`，其后的术后病程写成 `postday2-1`、`postday2-2`、`postday2-3`；栏目与第一次手术的同类文书相同。写了这些文书的病种包须在 `treatment.second` 写第二次手术的术式模板（可用 `{side}`），生成时填进病例主体的「第二次手术术式」；没写第二次手术文书的病种包不要写 `treatment.second`。书写台里第二次手术的文书排在出院记录之前，标题加「（第二次手术）」，时限按病例主体里第二次手术的拟手术、开始、结束时间计算。
+
+有名称的选项和同名的空在两次手术之间也同步。两次手术不同的值（例如两次的麻醉方式、体位、出血量）请用不同的名称或标签，例如 `{{#一期麻醉方式:…}}` 和 `{{#二期麻醉方式:…}}`、`{{?一期出血量}}` 和 `{{?二期出血量}}`。
 
 ## 四、样例
 
