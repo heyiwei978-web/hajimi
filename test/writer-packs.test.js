@@ -216,7 +216,7 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
 });
 
 test('关节置换与创伤病种包：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
-  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif'];
+  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif', 'pack-guke-ac-joint', 'pack-guke-scapula', 'pack-guke-clavicle', 'pack-guke-shoulder-instability', 'pack-guke-humeral-shaft', 'pack-guke-distal-humerus', 'pack-guke-olecranon', 'pack-guke-radial-head', 'pack-guke-forearm-shaft', 'pack-guke-scaphoid', 'pack-guke-metacarpal', 'pack-guke-cervical', 'pack-guke-pelvic-ring', 'pack-guke-acetabulum', 'pack-guke-hip-dislocation', 'pack-guke-subtrochanteric', 'pack-guke-atypical-femur', 'pack-guke-femoral-shaft', 'pack-guke-distal-femur', 'pack-guke-periprosthetic-femur', 'pack-guke-quadriceps-tendon', 'pack-guke-knee-dislocation', 'pack-guke-pilon', 'pack-guke-ankle', 'pack-guke-talus', 'pack-guke-lisfranc'];
   for (const id of ids) {
     const pack = Packs.byId(id);
     assert.ok(pack?.ready, id);
@@ -352,6 +352,47 @@ test('桡骨远端、肱骨近端、肘关节恐怖三联征、髌骨、跟骨�
     assert.match(textOf(state), /手术时机|入院后第\d天/, id);
   }
   assert.match(textOf(make('pack-guke-calcaneus')), /胸腰椎[\s\S]*未见骨折/, '跟骨骨折排查腰椎');
+});
+
+test('按《洛克伍德成人骨折》各章补齐的病种包：只选侧别即生成整套，诊断与关键步骤齐全', () => {
+  const make = id => { const state = freshCase('右侧'); Packs.apply(state, Packs.byId(id)); return state; };
+  const cases = {
+    'pack-guke-ac-joint': ['右肩锁关节脱位', /锁骨上神经[\s\S]*锁骨钩钢板[\s\S]*肩峰下间隙/],
+    'pack-guke-scapula': ['右肩胛骨骨折', /冈下肌与小圆肌间隙[\s\S]*肩胛上神经[\s\S]*Schanz钉/],
+    'pack-guke-clavicle': ['右锁骨骨折', /锁骨上神经[\s\S]*拉力螺钉[\s\S]*锁骨上方解剖锁定钢板/],
+    'pack-guke-shoulder-instability': ['右肩关节复发性前脱位', /盂唇韧带复合体[\s\S]*锚钉/],
+    'pack-guke-humeral-shaft': ['右肱骨干骨折', /劈开肱肌[\s\S]*桡神经[\s\S]*锁定加压钢板/],
+    'pack-guke-distal-humerus': ['右肱骨远端骨折', /尺神经[\s\S]*“V”形截骨[\s\S]*尺神经前置/],
+    'pack-guke-olecranon': ['右尺骨鹰嘴骨折', /尺神经[\s\S]*克氏针[\s\S]*“8”字/],
+    'pack-guke-radial-head': ['右桡骨头骨折', /Kocher[\s\S]*外侧尺骨副韧带[\s\S]*无头加压螺钉/],
+    'pack-guke-forearm-shaft': ['右尺桡骨干双骨折', /尺骨[\s\S]*Henry入路[\s\S]*桡骨弓/],
+    'pack-guke-scaphoid': ['右腕舟骨骨折', /桡侧腕屈肌腱[\s\S]*驼背畸形[\s\S]*空心加压螺钉/],
+    'pack-guke-metacarpal': ['右掌骨骨折', /腱固定试验[\s\S]*拉力螺钉[\s\S]*微型锁定钢板/],
+    'pack-guke-cervical': ['C5/6双侧小关节脱位伴不完全性颈髓损伤（ASIA C级）', /运动诱发电位[\s\S]*切除C5\/6椎间盘[\s\S]*撑开[\s\S]*融合器[\s\S]*钢板/],
+    'pack-guke-pelvic-ring': ['骨盆环损伤（耻骨联合分离，Young-Burgess APC-Ⅱ型）', /Pfannenstiel[\s\S]*膀胱[\s\S]*重建钢板/],
+    'pack-guke-acetabulum': ['右髋臼后壁骨折伴髋关节后脱位', /Kocher-Langenbeck[\s\S]*坐骨神经[\s\S]*旋股内侧动脉[\s\S]*重建钢板/],
+    'pack-guke-hip-dislocation': ['右髋关节后脱位', /股骨颈无骨折[\s\S]*Allis[\s\S]*同心圆复位/],
+    'pack-guke-subtrochanteric': ['右股骨转子下骨折', /复位钳[\s\S]*颈干角[\s\S]*髓内钉/],
+    'pack-guke-atypical-femur': ['右股骨非典型骨折', /外侧皮质[\s\S]*扩髓[\s\S]*长钉/],
+    'pack-guke-femoral-shaft': ['右股骨干骨折', /梨状窝[\s\S]*扩髓[\s\S]*股骨颈/],
+    'pack-guke-distal-femur': ['右股骨远端骨折', /外侧髌旁[\s\S]*关节面[\s\S]*锁定钢板/],
+    'pack-guke-periprosthetic-femur': ['右全髋关节置换术后假体周围股骨骨折（Vancouver B1型）', /股骨柄[\s\S]*无松动[\s\S]*钢缆[\s\S]*锁定钢板/],
+    'pack-guke-quadriceps-tendon': ['右股四头肌腱断裂', /Krackow[\s\S]*骨道[\s\S]*屈膝/],
+    'pack-guke-knee-dislocation': ['右膝关节多发韧带损伤（膝关节脱位，Schenck KD-ⅢL型）', /后交叉韧带[\s\S]*前交叉韧带[\s\S]*腓总神经[\s\S]*后外侧/],
+    'pack-guke-pilon': ['右胫骨Pilon骨折伴腓骨骨折', /腓骨后缘[\s\S]*腓肠神经[\s\S]*前内侧切口[\s\S]*距骨穹窿[\s\S]*植入[\s\S]*胫骨远端内侧锁定钢板/],
+    'pack-guke-ankle': ['右三踝骨折', /俯卧位[\s\S]*腓肠神经[\s\S]*后踝[\s\S]*抗滑[\s\S]*仰卧位[\s\S]*空心拉力螺钉[\s\S]*外旋应力试验/],
+    'pack-guke-talus': ['右距骨颈骨折（Hawkins Ⅱ型）', /前内侧切口[\s\S]*三角韧带深层[\s\S]*前外侧切口[\s\S]*Canale位[\s\S]*微型锁定钢板[\s\S]*全螺纹/],
+    'pack-guke-lisfranc': ['右跖跗关节骨折脱位（Lisfranc损伤，Myerson B2型）', /足背动脉及腓深神经[\s\S]*Lisfranc螺钉[\s\S]*桥接钢板[\s\S]*克氏针[\s\S]*应力试验/]
+  };
+  for (const [id, [diagnosis, steps]] of Object.entries(cases)) {
+    const pack = Packs.byId(id);
+    assert.ok(pack?.ready, id);
+    assert.equal(pack.extends, undefined, id + ' 是基础包');
+    assert.equal(Packs.usesSide(pack), id !== 'pack-guke-cervical', id + ' 只有颈椎包不分左右');
+    const state = make(id);
+    assert.equal(state.facts.diagnosis, diagnosis, id);
+    assert.match(segmentOf(state, 'operation', 'process').text, steps, id);
+  }
 });
 
 test('第三组关联包：继承基础包，只在关联包里出现并发症或术式差异', () => {
