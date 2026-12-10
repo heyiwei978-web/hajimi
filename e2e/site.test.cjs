@@ -181,8 +181,9 @@ test('note page warns about third-party AI and blocks common identifiers before 
     const {page,context,errors}=await pageFor(width);
     try{
       let requests=0;
-      await page.route('**/api/note-generate',route=>{requests++;return route.fulfill({json:{label:'示例',text:'虚构示例'}});});
+      await mockNote(page,route=>{requests++;return route.fulfill({json:{label:'示例',text:'虚构示例'}});});
       await page.goto(base+'/note',{waitUntil:'networkidle'});
+      await openNoteInputs(page,true);
       assert.match(await page.locator('.note-privacy').innerText(),/第三方 AI 服务/);
       assert.match(await page.locator('.note-privacy').innerText(),/具体日期、医院名称和地址/);
       await page.locator('[name=complaint]').fill('虚构病例：摔伤致右髋疼痛3小时');
