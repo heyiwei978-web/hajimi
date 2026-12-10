@@ -445,7 +445,7 @@ test('按《洛克伍德成人骨折》补齐的关联包：继承基础包、�
     ['pack-guke-quadriceps-tendon', 'pack-guke-patellar-tendon', /环扎减张/, '左髌腱断裂'],
     ['pack-guke-knee-dislocation', 'pack-guke-knee-dislocation-peroneal', /肌电图/, '左膝关节多发韧带损伤（膝关节脱位，Schenck KD-ⅢL型）伴左腓总神经损伤'],
     ['pack-guke-pilon', 'pack-guke-pilon-staged', /外固定架/, '左胫骨Pilon骨折伴腓骨骨折（跨踝关节外固定架固定术后）'],
-    ['pack-guke-ankle', 'pack-guke-ankle-syndesmosis', /袢钢板/, '左三踝骨折伴下胫腓联合损伤'],
+    ['pack-guke-ankle', 'pack-guke-ankle-syndesmosis', /三层皮质/, '左三踝骨折伴下胫腓联合损伤'],
     ['pack-guke-talus', 'pack-guke-talus-hawkins3', /内踝截骨/, '左距骨颈骨折伴距骨体脱位（Hawkins Ⅲ型）'],
     ['pack-guke-lisfranc', 'pack-guke-lisfranc-fusion', /融合/, '左跖跗关节脱位（单纯韧带型Lisfranc损伤，Myerson B2型）']
   ];
@@ -464,10 +464,31 @@ test('按《洛克伍德成人骨折》补齐的关联包：继承基础包、�
   assert.doesNotMatch(textOf(make('pack-guke-knee-dislocation-peroneal')), /足背伸、拇趾背伸有力/);
   assert.doesNotMatch(textOf(make('pack-guke-pilon-staged')), /跟骨骨牵引|跟骨牵引/);
   assert.doesNotMatch(textOf(make('pack-guke-ankle-syndesmosis')), /未置下胫腓螺钉/);
-  assert.doesNotMatch(textOf(make('pack-guke-talus-hawkins3')), /Hawkins Ⅱ型|皱褶征/);
+  assert.doesNotMatch(textOf(make('pack-guke-talus-hawkins3')), /Hawkins Ⅱ型|距下关节半脱位|斯氏针/);
   assert.doesNotMatch(textOf(make('pack-guke-lisfranc-fusion')), /fleck征|桥接钢板/);
-  assert.match(segmentOf(make('pack-guke-talus-hawkins3'), 'first', 'plan').text, /入院当日急诊/);
   assert.match(segmentOf(make('pack-guke-lisfranc-fusion'), 'discharge', 'orders').text, /内固定无需常规取出/);
+  // 负责人 2026-12-10：距骨 Hawkins Ⅲ型不做急诊手术，急诊闭合复位后与基础包一样消肿、皮肤出现皱褶后择期手术，仍做内踝截骨。
+  const talus = make('pack-guke-talus-hawkins3');
+  assert.doesNotMatch(textOf(talus), /急诊手术|急诊行|入院当日/);
+  assert.match(segmentOf(talus, 'first', 'plan').text, /距骨体已复位至踝穴.*皮肤出现皱褶后行/);
+  assert.match(segmentOf(talus, 'operation', 'process').text, /截骨块连同三角韧带向远端翻开/);
+  // 负责人 2026-12-10：下胫腓联合用螺钉固定三层皮质，术后12周取出，取钉后完全负重。
+  const ankle = make('pack-guke-ankle-syndesmosis');
+  assert.doesNotMatch(textOf(ankle), /袢钢板|无需常规取出/);
+  assert.match(segmentOf(ankle, 'operation', 'process').text, /腓骨两层皮质及胫骨外侧皮质.*固定三层皮质，不加压/);
+  assert.match(segmentOf(ankle, 'discharge', 'orders').text, /取出下胫腓螺钉后完全负重[\s\S]*术后12周返院取出下胫腓螺钉/);
+});
+
+test('神经损伤病种包统一写营养神经治疗：入院诊疗计划、术后处理、出院经过和出院医嘱', () => {
+  const ids = ['pack-guke-tibial-plateau-peroneal', 'pack-guke-humeral-shaft-radial', 'pack-guke-distal-humerus-ulnar',
+    'pack-guke-acetabulum-sciatic', 'pack-guke-knee-dislocation-peroneal'];
+  for (const id of ids) {
+    const state = freshCase('左侧');
+    Packs.apply(state, Packs.byId(id));
+    for (const [doc, slot] of [['first', 'plan'], ['postop', 'management'], ['discharge', 'course'], ['discharge', 'orders']]) {
+      assert.match(segmentOf(state, doc, slot).text, /营养神经治疗/, id + ' ' + doc + '.' + slot);
+    }
+  }
 });
 
 test('同一数值在多份文书里用同名选项，改一处全部跟着变', () => {

@@ -7,8 +7,9 @@
    术后不负重6周、10周完全负重；不负重时间可选。开放性骨折另作病种包；下胫腓联合不稳需固定者用下方关联包。
    参考：Lauge-Hansen 分型；Danis-Weber 分型；Haraguchi 后踝骨折分型（JBJS Am 2006）；AO Surgery Reference — Malleoli（posterolateral approach）；StatPearls: Ankle Fractures。
    关联包：伴下胫腓联合损伤（术前踝穴位下胫腓间隙增宽、CT示腓骨于腓切迹内向外后方移位），骨折固定后外旋应力试验及Cotton试验阳性，
-   前外侧小切口直视下将腓骨复位于腓切迹内，下胫腓袢钢板1枚弹性固定（胫距关节面近端约2cm，自后外向前内倾斜约30°）；术后双踝CT评估复位。
-   参考：Gardner 等 后踝固定与下胫腓稳定（Clin Orthop Relat Res 2006）；Andersen 等 袢钢板与下胫腓螺钉随机对照研究（J Bone Joint Surg Am 2018）。
+   前外侧小切口直视下将腓骨复位于腓切迹内，3.5mm全螺纹皮质骨螺钉1枚作下胫腓螺钉固定三层皮质（腓骨两层及胫骨外侧皮质；胫距关节面近端约2cm，
+   自后外向前内倾斜约30°，不加压）；术后双踝CT评估复位，术后12周返院取出下胫腓螺钉后完全负重（负责人 2026-12-10 确认螺钉、三层皮质及取钉时间）。
+   参考：Gardner 等 后踝固定与下胫腓稳定（Clin Orthop Relat Res 2006）；Wikerøy 等 三层与四层皮质下胫腓螺钉固定8.4年随访（J Orthop Trauma 2010）。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -107,8 +108,9 @@
     return diff;
   }
 
-  // 关联包：伴下胫腓联合损伤（术前下胫腓间隙增宽，骨折固定后外旋应力试验及Cotton试验阳性），前外侧小切口直视下复位，下胫腓袢钢板弹性固定。
+  // 关联包：伴下胫腓联合损伤（术前下胫腓间隙增宽，骨折固定后外旋应力试验及Cotton试验阳性），前外侧小切口直视下复位，下胫腓螺钉固定三层皮质，术后12周取出。
   const SYNDESMOSIS = '下胫腓间隙增宽，腓骨于腓切迹内向外后方移位';
+  const FIXED = '经前外侧小切口直视下复位后以下胫腓螺钉1枚固定三层皮质';
   const syndesmotic = variant([
     ['admission', 'specialty', '内踝、外踝及后踝压痛明显，', '内踝、外踝、后踝及下胫腓联合前方压痛明显，'],
     ['admission', 'aux', '手法复位后复查X线示距骨半脱位纠正。', '手法复位后复查X线示距骨半脱位纠正，踝穴位下胫腓间隙增宽（约7mm）。'],
@@ -119,30 +121,32 @@
     ['first', 'basis', '3. X线及CT示' + FRACTURE + '。', '3. X线及CT示' + FRACTURE + '，' + SYNDESMOSIS + '，提示下胫腓联合损伤。'],
     ['first', 'plan', '三踝骨折伴距骨半脱位，属不稳定骨折，', '三踝骨折伴距骨半脱位及下胫腓联合损伤，属不稳定骨折，'],
     ['attending', 'condition', '，手法复位后距骨半脱位已纠正。', '，手法复位后距骨半脱位已纠正，下胫腓间隙仍增宽。'],
-    ['attending', 'opinion', '固定后行外旋应力试验评估下胫腓联合稳定性。', '术前影像示下胫腓联合损伤，骨折固定后行外旋应力试验及Cotton试验评估下胫腓联合，经前外侧小切口直视下将腓骨复位于腓切迹内，以下胫腓袢钢板弹性固定，避免下胫腓复位不良。'],
+    ['attending', 'opinion', '固定后行外旋应力试验评估下胫腓联合稳定性。', '术前影像示下胫腓联合损伤，骨折固定后行外旋应力试验及Cotton试验评估下胫腓联合，经前外侧小切口直视下将腓骨复位于腓切迹内，以3.5mm全螺纹皮质骨螺钉作下胫腓螺钉固定三层皮质，不加压，避免下胫腓复位不良；术后12周取出下胫腓螺钉，取钉前不完全负重。'],
     ['preop', 'indication', '后踝骨块较大并台阶移位，具备切开复位内固定指征。', '后踝骨块较大并台阶移位，合并下胫腓联合损伤，具备切开复位内固定及下胫腓联合固定指征。'],
-    ['preop', 'prep', 'C臂及内固定准备', 'C臂、内固定及下胫腓袢钢板准备'],
-    ['preop', 'prep', '腓肠神经损伤、创伤性关节炎、', '腓肠神经及腓浅神经损伤、下胫腓复位不良、创伤性关节炎、'],
-    ['preop', 'prep', '固定后行外旋应力试验评估下胫腓联合。', '固定后行外旋应力试验及Cotton试验评估下胫腓联合；经前外侧小切口直视下将腓骨复位于腓切迹内，复位钳沿踝关节轴线放置，袢钢板于胫距关节面近端约2cm平行关节面、自后外向前内倾斜约30°置入。'],
-    ['operation', 'process', '透视下行外旋应力试验，内侧间隙及下胫腓间隙无增宽，下胫腓联合稳定，未置下胫腓螺钉。透视正侧位及踝穴位示踝穴对称，内侧间隙正常，', '透视下行外旋应力试验及Cotton试验，下胫腓间隙增宽，腓骨向外侧移位，下胫腓联合不稳。取{side}踝前外侧小切口，长约{{3cm|4cm}}，保护腓浅神经，显露下胫腓联合前方，见下胫腓前韧带断裂，清除腓切迹内血肿及嵌夹软组织，踝关节中立位直视下将腓骨复位于腓切迹内，复位钳沿踝关节轴线夹持维持。经腓骨外侧于胫距关节面近端约2cm，平行关节面、自后外向前内倾斜约30°钻孔贯穿腓骨及胫骨，置入下胫腓袢钢板1枚，内侧袢扣翻转贴附于胫骨内侧皮质，外侧收紧袢线后打结固定。再次行Cotton试验，腓骨无外侧移位，下胫腓联合稳定。透视正侧位及踝穴位示踝穴对称，内侧间隙及下胫腓间隙正常，'],
+    ['preop', 'prep', 'C臂及内固定准备', 'C臂、内固定及下胫腓螺钉准备'],
+    ['preop', 'prep', '腓肠神经损伤、创伤性关节炎、', '腓肠神经及腓浅神经损伤、下胫腓复位不良、下胫腓螺钉断裂、创伤性关节炎、'],
+    ['preop', 'prep', '内固定刺激需取出等风险及替代治疗方案已沟通。', '内固定刺激需取出等风险及替代治疗方案已沟通，已告知术后12周需返院取出下胫腓螺钉。'],
+    ['preop', 'prep', '固定后行外旋应力试验评估下胫腓联合。', '固定后行外旋应力试验及Cotton试验评估下胫腓联合；经前外侧小切口直视下将腓骨复位于腓切迹内，复位钳沿踝关节轴线放置，踝关节中立位，于胫距关节面近端约2cm平行关节面、自后外向前内倾斜约30°置入下胫腓螺钉，固定三层皮质，不加压。'],
+    ['operation', 'process', '透视下行外旋应力试验，内侧间隙及下胫腓间隙无增宽，下胫腓联合稳定，未置下胫腓螺钉。透视正侧位及踝穴位示踝穴对称，内侧间隙正常，', '透视下行外旋应力试验及Cotton试验，下胫腓间隙增宽，腓骨向外侧移位，下胫腓联合不稳。取{side}踝前外侧小切口，长约{{3cm|4cm}}，保护腓浅神经，显露下胫腓联合前方，见下胫腓前韧带断裂，清除腓切迹内血肿及嵌夹软组织，踝关节中立位直视下将腓骨复位于腓切迹内，复位钳沿踝关节轴线夹持维持。经腓骨外侧于胫距关节面近端约2cm，平行关节面、自后外向前内倾斜约30°钻孔贯穿腓骨两层皮质及胫骨外侧皮质，测深后置入3.5mm全螺纹皮质骨螺钉1枚作下胫腓螺钉，固定三层皮质，不加压。再次行Cotton试验，腓骨无外侧移位，下胫腓联合稳定。透视正侧位及踝穴位示踝穴对称，内侧间隙及下胫腓间隙正常，'],
     ['operation', 'process', '冲洗内侧切口，', '冲洗内侧及前外侧切口，'],
-    ['postop', 'brief', '术中外旋应力试验示下胫腓联合稳定，', '术中外旋应力试验及Cotton试验示下胫腓联合不稳，经前外侧小切口直视下复位后以下胫腓袢钢板1枚固定，'],
+    ['postop', 'brief', '术中外旋应力试验示下胫腓联合稳定，', '术中外旋应力试验及Cotton试验示下胫腓联合不稳，' + FIXED + '，'],
     ['postop', 'watch', '警惕石膏压迫及腓肠神经损伤；', '警惕石膏压迫、腓肠神经及腓浅神经损伤；'],
     ['postday-1', 'plan', '复查{side}踝关节正侧位及踝穴位X线。', '复查{side}踝关节正侧位及踝穴位X线，双踝CT评估下胫腓联合复位。'],
     ['postday-2', 'exam', '后外侧及内侧切口对合整齐', '后外侧、内侧及前外侧切口对合整齐'],
     ['postday-2', 'exam', '复查X线示踝穴对称，内侧间隙正常，后踝关节面平整，内固定位置满意。|}}', '复查X线示踝穴对称，内侧间隙及下胫腓间隙正常，后踝关节面平整，内固定位置满意；双踝CT示腓骨位于腓切迹内，下胫腓联合复位良好。|}}'],
     ['discharge', 'admission', '内踝、外踝及后踝压痛、骨擦感，影像示' + FRACTURE + '。', '内踝、外踝及后踝压痛、骨擦感，下胫腓联合前方压痛，影像示' + FRACTURE + '，' + SYNDESMOSIS + '。'],
-    ['discharge', 'course', '术中外旋应力试验示下胫腓联合稳定，', '术中外旋应力试验及Cotton试验示下胫腓联合不稳，经前外侧小切口直视下复位后以下胫腓袢钢板1枚固定，'],
+    ['discharge', 'course', '术中外旋应力试验示下胫腓联合稳定，', '术中外旋应力试验及Cotton试验示下胫腓联合不稳，' + FIXED + '，'],
     ['discharge', 'course', '复查X线示踝穴对称，内侧间隙正常，后踝关节面平整，内固定位置满意。', '复查X线示踝穴对称，内侧间隙及下胫腓间隙正常，后踝关节面平整，内固定位置满意；双踝CT示下胫腓联合复位良好。'],
-    ['discharge', 'orders', '门诊复查{side}踝关节正侧位及踝穴位X线。', '门诊复查{side}踝关节正侧位及踝穴位X线，观察下胫腓间隙；下胫腓袢钢板无需常规取出。']
+    ['discharge', 'orders', '术后' + NWB + '开始部分负重，术后10周完全负重。', '术后' + NWB + '开始部分负重，取出下胫腓螺钉后完全负重。'],
+    ['discharge', 'orders', '6. 术后2周、6周、10周门诊复查{side}踝关节正侧位及踝穴位X线。', '6. 术后2周、6周、12周门诊复查{side}踝关节正侧位及踝穴位X线，观察下胫腓间隙；术后12周返院取出下胫腓螺钉。']
   ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-ankle', title: '三踝骨折 · 后外侧入路切开复位内固定', diagnosis: '{side}三踝骨折',
       treatment: {kind: 'surgery', name: '{side}三踝骨折切开复位内固定术'}, docs,
       ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第65章、Lauge-Hansen 及 Danis-Weber 分型、Haraguchi 后踝骨折分型（JBJS Am 2006）、AO Surgery Reference（Malleoli）、StatPearls 编写', review: '待负责人医学审核'}},
-    {id: 'pack-guke-ankle-syndesmosis', extends: 'pack-guke-ankle', title: '三踝骨折伴下胫腓联合不稳 · 切开复位内固定＋下胫腓袢钢板',
-      diagnosis: '{side}三踝骨折伴下胫腓联合损伤', treatment: {kind: 'surgery', name: '{side}三踝骨折切开复位内固定、下胫腓联合袢钢板固定术'}, docs: syndesmotic,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第65章、Gardner 等 后踝固定与下胫腓稳定（Clin Orthop Relat Res 2006）、Andersen 等 袢钢板与下胫腓螺钉随机对照研究（J Bone Joint Surg Am 2018）、AO Surgery Reference（Malleoli — syndesmotic injury）编写', review: '待负责人医学审核'}}
+    {id: 'pack-guke-ankle-syndesmosis', extends: 'pack-guke-ankle', title: '三踝骨折伴下胫腓联合不稳 · 切开复位内固定＋下胫腓螺钉',
+      diagnosis: '{side}三踝骨折伴下胫腓联合损伤', treatment: {kind: 'surgery', name: '{side}三踝骨折切开复位内固定、下胫腓联合螺钉固定术'}, docs: syndesmotic,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第65章、Gardner 等 后踝固定与下胫腓稳定（Clin Orthop Relat Res 2006）、Wikerøy 等 三层与四层皮质下胫腓螺钉固定（J Orthop Trauma 2010）、AO Surgery Reference（Malleoli — syndesmotic injury）编写', review: '待负责人医学审核'}}
   ]);
   if (problems.length) errors.push(...problems);
   if (errors.length) console.error('三踝骨折病种包格式有误：', errors);
