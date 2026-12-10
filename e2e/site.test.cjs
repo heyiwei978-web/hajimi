@@ -3617,6 +3617,37 @@ test('writer lists post-operative days and hides surgery documents for non-surgi
   } finally {await context.close();}
 });
 
+for (const width of [390, 1280]) test('writer adds a second operation in the same stay with its own fields and deadlines at '+width+'px', async()=>{
+  const {page, context, errors} = await writerPage(width);
+  try {
+    const todo = page.locator('#writerTodo');
+    const secondEnd = page.locator('#writerCase [name=secondEndAt]');
+    assert.equal(await secondEnd.isVisible(), false, '没有第二次手术时不显示');
+    assert.equal(await page.locator('#writerAddSecondPostop').isVisible(), false);
+    await page.locator('#writerAddSecond').click();
+    await writerStatus(page, /已添加第二次手术的3份文书/);
+    assert.equal(await page.locator('#writerDocTitle').innerText(), '术前小结（第二次手术）');
+    assert.match(await todo.innerText(), /术后首次病程记录[\s\S]*术前小结（第二次手术）[\s\S]*待补第二次手术开始或拟手术时间[\s\S]*手术记录（第二次手术）[\s\S]*术后首次病程记录（第二次手术）[\s\S]*出院记录/);
+    assert.equal(await secondEnd.isVisible(), true);
+    assert.equal(await page.locator('#writerCase [name=secondTreatmentName]').isVisible(), true);
+    await secondEnd.fill('2026-12-17T12:00');
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^手术记录（第二次手术）$/})}).click();
+    assert.match(await page.locator('#writerDeadline').innerText(), /术后 24 小时内（12月18日 12:00 前）/);
+    await page.locator('#writerAddSecondPostop').click();
+    await writerStatus(page, /已添加 3 份第二次手术后病程/);
+    assert.match(await todo.innerText(), /第二次手术后第 1 天病程[\s\S]*12月18日 23:59[\s\S]*第二次手术后第 3 天病程[\s\S]*12月20日 23:59[\s\S]*出院记录/);
+    await page.locator('#writerAddSecond').click();
+    await writerStatus(page, /已经在清单里/);
+    await page.locator('#writerCase [name=treatmentKind]').selectOption('medical');
+    assert.doesNotMatch(await todo.innerText(), /第二次手术/);
+    assert.equal(await secondEnd.isVisible(), false);
+    await page.locator('#writerCase [name=treatmentKind]').selectOption('surgery');
+    assert.equal(await secondEnd.isVisible(), true);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
 test('writer adds and removes documents and segments around the case core', async()=>{
   const {page, context, errors} = await writerPage(390);
   try {
