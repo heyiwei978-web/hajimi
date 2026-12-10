@@ -3823,3 +3823,44 @@ test('writer generates an arthroplasty case from the disease pack with only the 
     assert.deepEqual(errors, []);
   } finally {await context.close();}
 });
+
+// 手机宽度下 html、body 是 overflow-x:clip（styles.css），超出屏幕的内容被直接切掉，scrollWidth 看不出来：
+// 逐个找右缘超出屏幕、又不在自己的滚动容器里的元素。
+function cutOffElements(page, root) {
+  return page.evaluate(selector => {
+    const inScroller = element => {
+      for (let up = element.parentElement; up && up !== document.body; up = up.parentElement) if (getComputedStyle(up).overflowX !== 'visible') return true;
+      return false;
+    };
+    return [...document.querySelectorAll(selector + ' *')].filter(element => {
+      const box = element.getBoundingClientRect();
+      return box.width > 0 && (box.right > innerWidth + 1 || box.left < -1) && !inScroller(element);
+    }).slice(0, 5).map(element => element.tagName.toLowerCase() + (element.id ? '#' + element.id : '') + [...element.classList].map(name => '.' + name).join(''));
+  }, root);
+}
+
+test('writer keeps every generated document inside a phone screen even when a choice option is long', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    const items = page.locator('#writerTodo button.writer-todo-item');
+    const count = await items.count();
+    assert.ok(count >= 5);
+    let longest = 0;
+    for (const advanced of [false, true]) {
+      if (advanced) await page.locator('#writerAdvanced').check();
+      for (let index = 0; index < count; index++) {
+        const title = await items.nth(index).locator('strong').innerText();
+        await items.nth(index).click();
+        assert.equal(await page.locator('#writerDocTitle').innerText(), title);
+        longest = Math.max(longest, ...await page.locator('select.writer-chip option').evaluateAll(options => options.map(option => option.text.length)));
+        assert.deepEqual(await cutOffElements(page, '#writerMain'), [], title + (advanced ? '（高级编辑）' : '') + '：没有内容超出屏幕被切掉');
+      }
+    }
+    assert.ok(longest >= 25, '病种包里有比手机屏幕还宽的选项，这个检查才有意义');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
