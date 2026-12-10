@@ -3816,6 +3816,31 @@ test('writer copy format follows the saved settings for slot and whole-document 
   } finally {await context.close();}
 });
 
+test('writer turns pasted lab results into a sentence and appends it without storing the original', async()=>{
+  const {page, context, errors} = await writerPage(390, true, false);
+  try {
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    await page.locator('#writerLabs summary').click();
+    assert.equal(await page.locator('#writerLabTarget').inputValue(), 'aux', '默认追加到辅助检查');
+    await page.locator('#writerLabInput').fill(['项目\t结果\t单位\t参考范围', '白细胞计数(WBC)\t6.50\t10^9/L\t3.50--9.50', '血红蛋白(HGB)\t98\tg/L\t130--175', 'D-二聚体 0.32 mg/L FEU <0.55'].join('\n'));
+    assert.equal(await page.locator('#writerLabOutput').innerText(), '血常规示白细胞6.50×10⁹/L，血红蛋白98g/L↓；凝血功能示D-二聚体0.32mg/L FEU。');
+    assert.match(await page.locator('#writerLabNote').innerText(), /识别 3 项；未识别 1 行/);
+    await page.locator('#writerLabMode').selectOption('abnormal');
+    assert.equal(await page.locator('#writerLabOutput').innerText(), '血常规示血红蛋白98g/L↓，余所列项目在参考范围内。');
+    await page.locator('#writerLabInsert').click();
+    await writerStatus(page, /已追加到「辅助检查」/);
+    assert.equal(await page.locator('#writerLabInput').inputValue(), '', '追加后清空原文');
+    const aux = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^辅助检查$/})});
+    assert.equal(await aux.locator('textarea.writer-input').last().inputValue(), '血常规示血红蛋白98g/L↓，余所列项目在参考范围内。');
+    const stored = await page.evaluate(()=>JSON.stringify({local:{...localStorage}, session:{...sessionStorage}}));
+    assert.doesNotMatch(stored, /血红蛋白|98|二聚体/, '化验内容不进浏览器存储');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
 test('writer generates an arthroplasty case from the disease pack with only the side chosen', async()=>{
   const {page, context, errors} = await writerPage(390, true, false);
   try {
