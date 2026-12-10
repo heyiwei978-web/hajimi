@@ -11,12 +11,17 @@
      {treatment}    病例主体术式
      {plannedDate} {surgeryDate} {surgeryStart} {surgeryEnd} {admitDate} {dischargeDate}
                     病例主体里的拟手术日期、手术日期、手术开始 / 结束时刻、入院日期、出院日期
-   同名的空在入院至出院的各份文书里只需填一次（术后第 N 天病程里的空各天分开填）。 */
+     {secondTreatment} {secondPlannedDate} {secondSurgeryDate} {secondSurgeryStart} {secondSurgeryEnd}
+                    同一次住院第二次手术的术式、拟手术日期、手术日期、开始 / 结束时刻
+   同名的空在入院至出院的各份文书里只需填一次（术后第 N 天病程里的空各天分开填）。
+   第二次手术的文书键为 preop2、operation2、postop2，其后的术后病程为 postday2-N；写了这些文书的病种包用 treatment.second 写第二次手术术式。 */
 globalThis.HajimiWriterPacks = (() => {
   'use strict';
   const Core = globalThis.HajimiWriterCore;
   const BUILTIN = Object.freeze({side: '侧别', diagnosis: '主要诊断', treatment: '术式', plannedDate: '拟手术日期',
-    surgeryDate: '手术日期', surgeryStart: '手术开始时间', surgeryEnd: '手术结束时间', admitDate: '入院日期', dischargeDate: '出院日期'});
+    surgeryDate: '手术日期', surgeryStart: '手术开始时间', surgeryEnd: '手术结束时间', admitDate: '入院日期', dischargeDate: '出院日期',
+    secondTreatment: '第二次手术术式', secondPlannedDate: '第二次手术拟手术日期', secondSurgeryDate: '第二次手术日期',
+    secondSurgeryStart: '第二次手术开始时间', secondSurgeryEnd: '第二次手术结束时间'});
   const SIDE = Object.freeze({左侧: '左', 右侧: '右', 双侧: '双'});
   const TOKEN = new RegExp('\\{\\{([\\s\\S]*?)\\}\\}|\\{(' + Object.keys(BUILTIN).join('|') + ')\\}', 'g');
   const registry = [];
@@ -49,8 +54,11 @@ globalThis.HajimiWriterPacks = (() => {
     if (name === 'side') return SIDE[facts.side] || '';
     if (name === 'diagnosis') return String(facts.diagnosis || '').trim();
     if (name === 'treatment') return String(facts.treatmentName || '').trim();
+    if (name === 'secondTreatment') return String(facts.secondTreatmentName || '').trim();
     const [field, part] = {plannedDate: ['plannedAt', 'date'], surgeryDate: ['surgeryStartAt', 'date'], surgeryStart: ['surgeryStartAt', 'time'],
-      surgeryEnd: ['surgeryEndAt', 'time'], admitDate: ['admitAt', 'date'], dischargeDate: ['dischargeAt', 'date']}[name];
+      surgeryEnd: ['surgeryEndAt', 'time'], admitDate: ['admitAt', 'date'], dischargeDate: ['dischargeAt', 'date'],
+      secondPlannedDate: ['secondPlannedAt', 'date'], secondSurgeryDate: ['secondStartAt', 'date'], secondSurgeryStart: ['secondStartAt', 'time'],
+      secondSurgeryEnd: ['secondEndAt', 'time']}[name];
     return timeText(facts[field], part);
   }
   // 由片段生成文字：空和缺少的主体信息变成【待填写：…】。
@@ -64,12 +72,15 @@ globalThis.HajimiWriterPacks = (() => {
   }
   const untouched = parts => (parts || []).filter(part => part.t === 'choice' && !part.touched).length;
 
-  // 病种包里的文书键：文书类型，或 postday-1/2/3 表示术后第 N 天病程。
+  // 病种包里的文书键：文书类型，或 postday-1/2/3 表示术后第 N 天病程；
+  // 第二次手术的为 preop2、operation2、postop2，其后的术后病程为 postday2-N。
   function docTypeOf(key) {
-    const post = /^postday-([1-9]\d?)$/.exec(key);
-    if (post) return {type: 'daily', postDay: Number(post[1])};
+    const post = /^postday(2?)-([1-9]\d?)$/.exec(key);
+    if (post) return {type: 'daily', postDay: Number(post[2]), stage: post[1] ? 2 : 1};
+    const second = Core.SECOND.find(type => type + '2' === key);
+    if (second) return {type: second, stage: 2};
     const def = Core.docDef(key);
-    return def && !def.repeat ? {type: key} : null;
+    return def && !def.repeat ? {type: key, stage: 1} : null;
   }
 
   function problems(pack) {
@@ -81,7 +92,10 @@ globalThis.HajimiWriterPacks = (() => {
     if (!String(pack.diagnosis || '').trim()) list.push(where + '缺少 diagnosis（主要诊断模板）');
     if (!['surgery', 'medical'].includes(pack.treatment?.kind)) list.push(where + 'treatment.kind 只能是 surgery 或 medical');
     if (pack.treatment?.kind === 'surgery' && !String(pack.treatment.name || '').trim()) list.push(where + '手术病种包须写 treatment.name（术式模板）');
-    const templates = [pack.diagnosis, pack.treatment?.name || ''];
+    const templates = [pack.diagnosis, pack.treatment?.name || '', pack.treatment?.second || ''];
+    const second = Object.keys(pack.docs || {}).some(key => docTypeOf(key)?.stage === 2);
+    if (second && !String(pack.treatment?.second || '').trim()) list.push(where + '写了第二次手术文书的病种包须写 treatment.second（第二次手术术式模板）');
+    if (!second && pack.treatment?.second) list.push(where + 'treatment.second 只用于写了第二次手术文书的病种包');
     for (const [key, slots] of Object.entries(pack.docs || {})) {
       const doc = docTypeOf(key);
       if (!doc) { list.push(where + '文书 ' + key + ' 不存在'); continue; }
@@ -146,7 +160,7 @@ globalThis.HajimiWriterPacks = (() => {
     return registry.find(pack => pack.id === id) || null;
   }
   const relatedOf = pack => (pack?.related || []).map(byId).filter(item => item?.ready);
-  const usesSide = pack => [pack.diagnosis, pack.treatment?.name || '', ...Object.values(pack.docs).flatMap(Object.values)].some(text => String(text).includes('{side}'));
+  const usesSide = pack => [pack.diagnosis, pack.treatment?.name || '', pack.treatment?.second || '', ...Object.values(pack.docs).flatMap(Object.values)].some(text => String(text).includes('{side}'));
 
   // 按病种包生成整套：设定主体（主要诊断、诊疗方式、术式），装上需要的文书，
   // 把内容填进空白的栏；已有内容的栏保留不动。
@@ -155,16 +169,17 @@ globalThis.HajimiWriterPacks = (() => {
     facts.treatmentKind = pack.treatment.kind;
     facts.diagnosis = render(parse(pack.diagnosis), facts);
     facts.treatmentName = pack.treatment.kind === 'surgery' ? render(parse(pack.treatment.name), facts) : '';
-    state.pack = {id: pack.id, diagnosis: facts.diagnosis, treatmentName: facts.treatmentName};
+    if (pack.treatment.second) facts.secondTreatmentName = render(parse(pack.treatment.second), facts);
+    state.pack = {id: pack.id, diagnosis: facts.diagnosis, treatmentName: facts.treatmentName, secondTreatmentName: facts.secondTreatmentName};
     let filled = 0;
     let skipped = 0;
     for (const [key, slots] of Object.entries(pack.docs)) {
       const target = docTypeOf(key);
       let docKey;
       if (target.postDay) {
-        docKey = Object.keys(state.docs).find(item => state.docs[item].type === 'daily' && state.docs[item].postDay === target.postDay)
-          || Core.addDoc(state, 'daily', {postDay: target.postDay});
-      } else docKey = Core.addDoc(state, target.type);
+        docKey = Object.keys(state.docs).find(item => state.docs[item].type === 'daily' && state.docs[item].postDay === target.postDay
+          && (state.docs[item].stage === 2 ? 2 : 1) === target.stage) || Core.addDoc(state, 'daily', {postDay: target.postDay, stage: target.stage});
+      } else docKey = Core.addDoc(state, target.type, {stage: target.stage});
       const doc = state.docs[docKey];
       for (const [slotId, template] of Object.entries(slots)) {
         const slot = Core.slot(doc, slotId);
@@ -195,6 +210,9 @@ globalThis.HajimiWriterPacks = (() => {
     }
     if (pack && pack.treatment.kind === 'surgery' && state.pack.treatmentName === state.facts.treatmentName) {
       state.facts.treatmentName = state.pack.treatmentName = render(parse(pack.treatment.name), state.facts);
+    }
+    if (pack?.treatment.second && state.pack.secondTreatmentName === state.facts.secondTreatmentName) {
+      state.facts.secondTreatmentName = state.pack.secondTreatmentName = render(parse(pack.treatment.second), state.facts);
     }
     for (const doc of Object.values(state.docs)) {
       for (const slot of Object.values(doc.slots)) {

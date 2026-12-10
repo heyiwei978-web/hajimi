@@ -215,19 +215,77 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
   assert.equal(Packs.problems(fixture({id: 'pack-named-bad', docs: {admission: {hpi: '{{#:甲|乙}}'}}})).length, 0, '空名称按普通选项处理');
 });
 
+test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N，生成时另装这些文书并设定第二次手术术式', () => {
+  const pack = fixture({id: 'pack-second', treatment: {kind: 'surgery', name: '{side}虚构一期术', second: '{side}虚构二期术'}, docs: {
+    operation: {anesthesia: '{{#一期麻醉:腰麻|全麻}}', process: '行{treatment}。'},
+    'postday-1': {exam: '一期术后第1天：切口{{干燥|渗液}}。'},
+    preop2: {date: '{secondPlannedDate}'},
+    operation2: {anesthesia: '{{#二期麻醉:腰麻|全麻}}', process: '于{secondSurgeryDate}行{secondTreatment}。'},
+    postop2: {brief: '手术于{secondSurgeryStart}开始、{secondSurgeryEnd}结束，行{secondTreatment}。'},
+    'postday2-1': {exam: '二期术后第1天：切口{{干燥|渗液}}。'}
+  }});
+  assert.deepEqual(Packs.problems(pack), []);
+  Packs.register([pack]);
+  const state = freshCase('左侧');
+  assert.deepEqual(Packs.apply(state, Packs.byId('pack-second')), {filled: 8, skipped: 0});
+  assert.equal(state.facts.treatmentName, '左虚构一期术');
+  assert.equal(state.facts.secondTreatmentName, '左虚构二期术');
+  const [day1, day21] = Core.dailyKeys(state);
+  assert.deepEqual([state.docs[day1].stage, state.docs[day21].stage], [undefined, 2]);
+  assert.deepEqual(Core.docList(state), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', day1, 'preop2', 'operation2', 'postop2', day21, 'discharge']);
+  assert.equal(segmentOf(state, 'preop2', 'date').text, '【待填写：第二次手术拟手术日期】');
+  assert.equal(segmentOf(state, 'operation2', 'process').text, '于【待填写：第二次手术日期】行左虚构二期术。');
+  Object.assign(state.facts, {secondPlannedAt: '2026-12-17T09:00', secondStartAt: '2026-12-17T09:30', secondEndAt: '2026-12-17T12:05'});
+  Packs.refresh(state);
+  assert.equal(segmentOf(state, 'preop2', 'date').text, '12月17日');
+  assert.equal(segmentOf(state, 'postop2', 'brief').text, '手术于09:30开始、12:05结束，行左虚构二期术。');
+  // 侧别改了，病种包生成的第二次手术术式跟着变；手改过的不再覆盖。
+  state.facts.side = '右侧';
+  Packs.refresh(state);
+  assert.equal(state.facts.secondTreatmentName, '右虚构二期术');
+  assert.equal(segmentOf(state, 'operation2', 'process').text, '于12月17日行右虚构二期术。');
+  state.facts.secondTreatmentName = '虚构手改术式';
+  state.facts.side = '左侧';
+  Packs.refresh(state);
+  assert.equal(state.facts.secondTreatmentName, '虚构手改术式');
+  assert.equal(segmentOf(state, 'operation2', 'process').text, '于12月17日行虚构手改术式。');
+  // 两次手术用不同名称的选项各自选择；两次术后的同一天病程分开。
+  assert.equal(Packs.setPart(state, segmentOf(state, 'operation2', 'anesthesia'), 0, '全麻').length, 1);
+  assert.equal(segmentOf(state, 'operation', 'anesthesia').text, '腰麻');
+  Packs.setPart(state, segmentOf(state, day21, 'exam'), 1, '渗液');
+  assert.equal(segmentOf(state, day1, 'exam').text, '一期术后第1天：切口干燥。');
+  assert.deepEqual(Packs.apply(state, Packs.byId('pack-second')), {filled: 0, skipped: 8}, '再生成不重复装第二次手术的文书');
+  assert.equal(Core.dailyKeys(state).length, 2);
+
+  const lacking = Packs.problems(fixture({id: 'pack-second-lacking', docs: {operation2: {process: '虚构'}}}));
+  assert.ok(lacking.some(message => /须写 treatment\.second/.test(message)));
+  const unused = Packs.problems(fixture({id: 'pack-second-unused', treatment: {kind: 'surgery', name: '虚构术', second: '虚构二期术'}}));
+  assert.ok(unused.some(message => /treatment\.second 只用于/.test(message)));
+  const medical = Packs.problems(fixture({id: 'pack-second-medical', treatment: {kind: 'medical', second: '虚构二期术'},
+    docs: {operation2: {process: '虚构'}, 'postday2-1': {exam: '虚构'}, discharge2: {course: '虚构'}, 'postday2-0': {exam: '虚构'}}}));
+  for (const pattern of [/手术文书 operation2/, /不能写 postday2-1/, /文书 discharge2 不存在/, /文书 postday2-0 不存在/]) {
+    assert.ok(medical.some(message => pattern.test(message)), String(pattern));
+  }
+});
+
 test('关节置换与创伤病种包：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
-  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif'];
+  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif', 'pack-guke-ac-joint', 'pack-guke-scapula', 'pack-guke-clavicle', 'pack-guke-shoulder-instability', 'pack-guke-humeral-shaft', 'pack-guke-distal-humerus', 'pack-guke-olecranon', 'pack-guke-radial-head', 'pack-guke-forearm-shaft', 'pack-guke-scaphoid', 'pack-guke-metacarpal', 'pack-guke-cervical', 'pack-guke-pelvic-ring', 'pack-guke-acetabulum', 'pack-guke-hip-dislocation', 'pack-guke-subtrochanteric', 'pack-guke-atypical-femur', 'pack-guke-femoral-shaft', 'pack-guke-distal-femur', 'pack-guke-periprosthetic-femur', 'pack-guke-quadriceps-tendon', 'pack-guke-knee-dislocation', 'pack-guke-pilon', 'pack-guke-ankle', 'pack-guke-talus', 'pack-guke-lisfranc',
+    'pack-guke-humeral-shaft-radial', 'pack-guke-distal-humerus-ulnar', 'pack-guke-olecranon-plate', 'pack-guke-radial-head-arthroplasty', 'pack-guke-forearm-shaft-open', 'pack-guke-scaphoid-proximal', 'pack-guke-metacarpal-neck', 'pack-guke-clavicle-distal', 'pack-guke-ac-joint-button', 'pack-guke-scapula-floating', 'pack-guke-shoulder-latarjet',
+    'pack-guke-cervical-traction', 'pack-guke-pelvic-ring-apc3', 'pack-guke-acetabulum-sciatic', 'pack-guke-hip-dislocation-pipkin', 'pack-guke-atypical-femur-incomplete', 'pack-guke-femoral-shaft-neck', 'pack-guke-distal-femur-hoffa', 'pack-guke-periprosthetic-knee', 'pack-guke-patellar-tendon', 'pack-guke-knee-dislocation-peroneal', 'pack-guke-pilon-staged', 'pack-guke-ankle-syndesmosis', 'pack-guke-talus-hawkins3', 'pack-guke-lisfranc-fusion'];
   for (const id of ids) {
     const pack = Packs.byId(id);
     assert.ok(pack?.ready, id);
     assert.equal(pack.treatment.kind, 'surgery');
-    const texts = [pack.diagnosis, pack.treatment.name, ...Object.values(pack.docs).flatMap(Object.values)];
+    const texts = [pack.diagnosis, pack.treatment.name, pack.treatment.second || '', ...Object.values(pack.docs).flatMap(Object.values)];
     for (const text of texts) {
       assert.doesNotMatch(text, /\{\{\?/, id + ' 不留要填写的空：' + text.slice(0, 30));
-      assert.doesNotMatch(text, /某某|床号|住院号|20\d\d-|\d+月\d+日|\{(plannedDate|surgeryDate|surgeryStart|surgeryEnd|admitDate|dischargeDate)\}/, id + '：' + text.slice(0, 30));
+      assert.doesNotMatch(text, /某某|床号|住院号|20\d\d-|\d+月\d+日|\{(plannedDate|surgeryDate|surgeryStart|surgeryEnd|admitDate|dischargeDate|secondPlannedDate|secondSurgeryDate|secondSurgeryStart|secondSurgeryEnd)\}/, id + '：' + text.slice(0, 30));
     }
-    assert.deepEqual(Object.keys(pack.docs), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', 'postday-1', 'postday-2', 'postday-3', 'discharge'], id);
+    // 分期手术的病种包另有第二次手术的术前小结、手术记录、术后首程和术后第 1–3 天病程。
+    const second = pack.treatment.second ? ['preop2', 'operation2', 'postop2', 'postday2-1', 'postday2-2', 'postday2-3'] : [];
+    assert.deepEqual(Object.keys(pack.docs), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', 'postday-1', 'postday-2', 'postday-3', 'discharge', ...second], id);
     assert.equal(pack.docs.operation.intraDiagnosis, undefined, '术中诊断不预填');
+    assert.equal(pack.docs.operation2?.intraDiagnosis, undefined, '第二次手术的术中诊断也不预填');
     assert.equal(pack.docs.discharge.dischargeDiagnosis, undefined, '出院诊断不预填');
     // 只选侧别，生成的整套里没有任何【待填写】。
     const state = freshCase('左侧');
@@ -354,6 +412,47 @@ test('桡骨远端、肱骨近端、肘关节恐怖三联征、髌骨、跟骨�
   assert.match(textOf(make('pack-guke-calcaneus')), /胸腰椎[\s\S]*未见骨折/, '跟骨骨折排查腰椎');
 });
 
+test('按《洛克伍德成人骨折》各章补齐的病种包：只选侧别即生成整套，诊断与关键步骤齐全', () => {
+  const make = id => { const state = freshCase('右侧'); Packs.apply(state, Packs.byId(id)); return state; };
+  const cases = {
+    'pack-guke-ac-joint': ['右肩锁关节脱位', /锁骨上神经[\s\S]*锁骨钩钢板[\s\S]*肩峰下间隙/],
+    'pack-guke-scapula': ['右肩胛骨骨折', /冈下肌与小圆肌间隙[\s\S]*肩胛上神经[\s\S]*Schanz钉/],
+    'pack-guke-clavicle': ['右锁骨骨折', /锁骨上神经[\s\S]*拉力螺钉[\s\S]*锁骨上方解剖锁定钢板/],
+    'pack-guke-shoulder-instability': ['右肩关节复发性前脱位', /盂唇韧带复合体[\s\S]*锚钉/],
+    'pack-guke-humeral-shaft': ['右肱骨干骨折', /劈开肱肌[\s\S]*桡神经[\s\S]*锁定加压钢板/],
+    'pack-guke-distal-humerus': ['右肱骨远端骨折', /尺神经[\s\S]*“V”形截骨[\s\S]*尺神经前置/],
+    'pack-guke-olecranon': ['右尺骨鹰嘴骨折', /尺神经[\s\S]*克氏针[\s\S]*“8”字/],
+    'pack-guke-radial-head': ['右桡骨头骨折', /Kocher[\s\S]*外侧尺骨副韧带[\s\S]*无头加压螺钉/],
+    'pack-guke-forearm-shaft': ['右尺桡骨干双骨折', /尺骨[\s\S]*Henry入路[\s\S]*桡骨弓/],
+    'pack-guke-scaphoid': ['右腕舟骨骨折', /桡侧腕屈肌腱[\s\S]*驼背畸形[\s\S]*空心加压螺钉/],
+    'pack-guke-metacarpal': ['右掌骨骨折', /腱固定试验[\s\S]*拉力螺钉[\s\S]*微型锁定钢板/],
+    'pack-guke-cervical': ['C5/6双侧小关节脱位伴不完全性颈髓损伤（ASIA C级）', /运动诱发电位[\s\S]*切除C5\/6椎间盘[\s\S]*撑开[\s\S]*融合器[\s\S]*钢板/],
+    'pack-guke-pelvic-ring': ['骨盆环损伤（耻骨联合分离，Young-Burgess APC-Ⅱ型）', /Pfannenstiel[\s\S]*膀胱[\s\S]*重建钢板/],
+    'pack-guke-acetabulum': ['右髋臼后壁骨折伴髋关节后脱位', /Kocher-Langenbeck[\s\S]*坐骨神经[\s\S]*旋股内侧动脉[\s\S]*重建钢板/],
+    'pack-guke-hip-dislocation': ['右髋关节后脱位', /股骨颈无骨折[\s\S]*Allis[\s\S]*同心圆复位/],
+    'pack-guke-subtrochanteric': ['右股骨转子下骨折', /复位钳[\s\S]*颈干角[\s\S]*髓内钉/],
+    'pack-guke-atypical-femur': ['右股骨非典型骨折', /外侧皮质[\s\S]*扩髓[\s\S]*长钉/],
+    'pack-guke-femoral-shaft': ['右股骨干骨折', /梨状窝[\s\S]*扩髓[\s\S]*股骨颈/],
+    'pack-guke-distal-femur': ['右股骨远端骨折', /外侧髌旁[\s\S]*关节面[\s\S]*锁定钢板/],
+    'pack-guke-periprosthetic-femur': ['右全髋关节置换术后假体周围股骨骨折（Vancouver B1型）', /股骨柄[\s\S]*无松动[\s\S]*钢缆[\s\S]*锁定钢板/],
+    'pack-guke-quadriceps-tendon': ['右股四头肌腱断裂', /Krackow[\s\S]*骨道[\s\S]*屈膝/],
+    'pack-guke-knee-dislocation': ['右膝关节多发韧带损伤（膝关节脱位，Schenck KD-ⅢL型）', /后交叉韧带[\s\S]*前交叉韧带[\s\S]*腓总神经[\s\S]*后外侧/],
+    'pack-guke-pilon': ['右胫骨Pilon骨折伴腓骨骨折', /腓骨后缘[\s\S]*腓肠神经[\s\S]*前内侧切口[\s\S]*距骨穹窿[\s\S]*植入[\s\S]*胫骨远端内侧锁定钢板/],
+    'pack-guke-ankle': ['右三踝骨折', /俯卧位[\s\S]*腓肠神经[\s\S]*后踝[\s\S]*抗滑[\s\S]*仰卧位[\s\S]*空心拉力螺钉[\s\S]*外旋应力试验/],
+    'pack-guke-talus': ['右距骨颈骨折（Hawkins Ⅱ型）', /前内侧切口[\s\S]*三角韧带深层[\s\S]*前外侧切口[\s\S]*Canale位[\s\S]*微型锁定钢板[\s\S]*全螺纹/],
+    'pack-guke-lisfranc': ['右跖跗关节骨折脱位（Lisfranc损伤，Myerson B2型）', /足背动脉及腓深神经[\s\S]*Lisfranc螺钉[\s\S]*桥接钢板[\s\S]*克氏针[\s\S]*应力试验/]
+  };
+  for (const [id, [diagnosis, steps]] of Object.entries(cases)) {
+    const pack = Packs.byId(id);
+    assert.ok(pack?.ready, id);
+    assert.equal(pack.extends, undefined, id + ' 是基础包');
+    assert.equal(Packs.usesSide(pack), id !== 'pack-guke-cervical', id + ' 只有颈椎包不分左右');
+    const state = make(id);
+    assert.equal(state.facts.diagnosis, diagnosis, id);
+    assert.match(segmentOf(state, 'operation', 'process').text, steps, id);
+  }
+});
+
 test('第三组关联包：继承基础包，只在关联包里出现并发症或术式差异', () => {
   const textOf = state => Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
   const make = id => { const state = freshCase('左侧'); Packs.apply(state, Packs.byId(id)); return state; };
@@ -374,6 +473,97 @@ test('第三组关联包：继承基础包，只在关联包里出现并发症�
   }
   assert.match(segmentOf(make('pack-guke-distal-radius-cts'), 'first', 'plan').text, /入院当天急诊/);
   assert.doesNotMatch(textOf(make('pack-guke-terrible-triad-orif')), /假体|Mason Ⅲ/);
+});
+
+test('按《洛克伍德成人骨折》补齐的关联包：继承基础包、互相列为关联，并发症或术式差异只在关联包里', () => {
+  const textOf = state => Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
+  const make = id => { const state = freshCase('左侧'); Packs.apply(state, Packs.byId(id)); return state; };
+  const pairs = [
+    ['pack-guke-humeral-shaft', 'pack-guke-humeral-shaft-radial', /垂腕/, '左肱骨干骨折伴左桡神经损伤'],
+    ['pack-guke-distal-humerus', 'pack-guke-distal-humerus-ulnar', /夹纸试验阳性/, '左肱骨远端骨折伴左尺神经损伤'],
+    ['pack-guke-olecranon', 'pack-guke-olecranon-plate', /Mayo ⅡB/, '左尺骨鹰嘴粉碎性骨折'],
+    ['pack-guke-radial-head', 'pack-guke-radial-head-arthroplasty', /桡骨头假体/, '左桡骨头粉碎性骨折'],
+    ['pack-guke-forearm-shaft', 'pack-guke-forearm-shaft-open', /Gustilo/, '左尺桡骨干开放性双骨折（Gustilo Ⅱ型）'],
+    ['pack-guke-scaphoid', 'pack-guke-scaphoid-proximal', /Lister结节/, '左腕舟骨近极骨折'],
+    ['pack-guke-metacarpal', 'pack-guke-metacarpal-neck', /髓内克氏针/, '左第五掌骨颈骨折'],
+    ['pack-guke-clavicle', 'pack-guke-clavicle-distal', /Neer/, '左锁骨远端骨折（Neer Ⅱ型）'],
+    ['pack-guke-ac-joint', 'pack-guke-ac-joint-button', /带袢钢板/, '左肩锁关节脱位'],
+    ['pack-guke-scapula', 'pack-guke-scapula-floating', /锁骨上方解剖锁定钢板/, '左肩胛颈骨折伴左锁骨骨折（漂浮肩）'],
+    ['pack-guke-shoulder-instability', 'pack-guke-shoulder-latarjet', /喙突骨块/, '左肩关节复发性前脱位伴关节盂骨缺损'],
+    ['pack-guke-cervical', 'pack-guke-cervical-traction', /颅骨牵引弓/, 'C5/6双侧小关节脱位伴不完全性颈髓损伤（ASIA C级）'],
+    ['pack-guke-pelvic-ring', 'pack-guke-pelvic-ring-apc3', /骶髂螺钉/, '骨盆环损伤（耻骨联合分离伴左侧骶髂关节脱位，Young-Burgess APC-Ⅲ型）'],
+    ['pack-guke-acetabulum', 'pack-guke-acetabulum-sciatic', /踝足支具/, '左髋臼后壁骨折伴髋关节后脱位及左坐骨神经损伤'],
+    ['pack-guke-hip-dislocation', 'pack-guke-hip-dislocation-pipkin', /Pipkin Ⅰ型/, '左髋关节后脱位伴股骨头骨折（Pipkin Ⅰ型）'],
+    ['pack-guke-atypical-femur', 'pack-guke-atypical-femur-incomplete', /预防性髓内钉/, '左股骨不完全性非典型骨折'],
+    ['pack-guke-femoral-shaft', 'pack-guke-femoral-shaft-neck', /空心螺钉/, '左股骨干骨折合并同侧股骨颈骨折'],
+    ['pack-guke-distal-femur', 'pack-guke-distal-femur-hoffa', /无头加压螺钉/, '左股骨远端骨折伴外髁冠状面（Hoffa）骨折'],
+    ['pack-guke-periprosthetic-femur', 'pack-guke-periprosthetic-knee', /全膝关节置换/, '左全膝关节置换术后股骨远端假体周围骨折'],
+    ['pack-guke-quadriceps-tendon', 'pack-guke-patellar-tendon', /环扎减张/, '左髌腱断裂'],
+    ['pack-guke-knee-dislocation', 'pack-guke-knee-dislocation-peroneal', /肌电图/, '左膝关节多发韧带损伤（膝关节脱位，Schenck KD-ⅢL型）伴左腓总神经损伤'],
+    ['pack-guke-pilon', 'pack-guke-pilon-staged', /外固定架/, '左胫骨Pilon骨折伴腓骨骨折'],
+    ['pack-guke-ankle', 'pack-guke-ankle-syndesmosis', /三层皮质/, '左三踝骨折伴下胫腓联合损伤'],
+    ['pack-guke-talus', 'pack-guke-talus-hawkins3', /内踝截骨/, '左距骨颈骨折伴距骨体脱位（Hawkins Ⅲ型）'],
+    ['pack-guke-lisfranc', 'pack-guke-lisfranc-fusion', /融合/, '左跖跗关节脱位（单纯韧带型Lisfranc损伤，Myerson B2型）']
+  ];
+  for (const [baseId, id, marker, diagnosis] of pairs) {
+    assert.equal(Packs.byId(id).extends, baseId);
+    assert.deepEqual(Packs.relatedOf(Packs.byId(id)).map(pack => pack.id), [baseId]);
+    assert.deepEqual(Packs.relatedOf(Packs.byId(baseId)).map(pack => pack.id), [id]);
+    const base = make(baseId);
+    const pack = make(id);
+    assert.equal(pack.facts.diagnosis, diagnosis);
+    assert.match(textOf(pack), marker, id);
+    assert.doesNotMatch(textOf(base), marker, baseId);
+  }
+  // 基础包特有的所见不残留在关联包里。
+  assert.doesNotMatch(textOf(make('pack-guke-patellar-tendon')), /髌骨位置偏低|Insall-Salvati指数0\.7/);
+  assert.doesNotMatch(textOf(make('pack-guke-knee-dislocation-peroneal')), /足背伸、拇趾背伸有力/);
+  assert.doesNotMatch(textOf(make('pack-guke-pilon-staged')), /跟骨骨牵引|跟骨牵引/);
+  assert.doesNotMatch(textOf(make('pack-guke-ankle-syndesmosis')), /未置下胫腓螺钉/);
+  assert.doesNotMatch(textOf(make('pack-guke-talus-hawkins3')), /Hawkins Ⅱ型|距下关节半脱位|斯氏针/);
+  assert.doesNotMatch(textOf(make('pack-guke-lisfranc-fusion')), /fleck征|桥接钢板/);
+  assert.match(segmentOf(make('pack-guke-lisfranc-fusion'), 'discharge', 'orders').text, /内固定无需常规取出/);
+  // 负责人 2026-12-10：距骨 Hawkins Ⅲ型不做急诊手术，急诊闭合复位后与基础包一样消肿、皮肤出现皱褶后择期手术，仍做内踝截骨。
+  const talus = make('pack-guke-talus-hawkins3');
+  assert.doesNotMatch(textOf(talus), /急诊手术|急诊行|入院当日/);
+  assert.match(segmentOf(talus, 'first', 'plan').text, /距骨体已复位至踝穴.*皮肤出现皱褶后行/);
+  assert.match(segmentOf(talus, 'operation', 'process').text, /截骨块连同三角韧带向远端翻开/);
+  // 负责人 2026-12-10：下胫腓联合用螺钉固定三层皮质，术后12周取出，取钉后完全负重。
+  const ankle = make('pack-guke-ankle-syndesmosis');
+  assert.doesNotMatch(textOf(ankle), /袢钢板|无需常规取出/);
+  assert.match(segmentOf(ankle, 'operation', 'process').text, /腓骨两层皮质及胫骨外侧皮质.*固定三层皮质，不加压/);
+  assert.match(segmentOf(ankle, 'discharge', 'orders').text, /取出下胫腓螺钉后完全负重[\s\S]*术后12周返院取出下胫腓螺钉/);
+  // 负责人 2026-12-10：Pilon 分期写两份手术记录，一期跨踝关节外固定架固定，二期拆除外固定架、切开复位内固定，同一次住院。
+  const pilon = make('pack-guke-pilon-staged');
+  assert.equal(pilon.facts.treatmentName, '左胫骨Pilon骨折闭合复位跨踝关节外固定架固定术');
+  assert.equal(pilon.facts.secondTreatmentName, '左跨踝关节外固定架拆除、胫骨Pilon骨折及腓骨骨折切开复位内固定术');
+  const days = stage => Core.dailyKeys(pilon).filter(key => (pilon.docs[key].stage === 2 ? 2 : 1) === stage);
+  assert.deepEqual(Core.docList(pilon), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', ...days(1), 'preop2', 'operation2', 'postop2', ...days(2), 'discharge']);
+  assert.deepEqual([days(1).length, days(2).length], [3, 3]);
+  const exfix = segmentOf(pilon, 'operation', 'process').text;
+  assert.match(exfix, /螺纹半针2枚[\s\S]*跟骨结节[\s\S]*由内向外置入5\.0mm贯穿针1枚[\s\S]*距骨位于胫骨下方/);
+  assert.doesNotMatch(exfix, /锁定钢板|拉力螺钉|切开关节囊/);
+  assert.match(segmentOf(pilon, 'operation2', 'process').text, /外固定架及针道一并消毒铺巾[\s\S]*胫骨远端内侧锁定钢板[\s\S]*拆除外固定架/);
+  assert.equal(segmentOf(pilon, 'operation2', 'name').text, pilon.facts.secondTreatmentName);
+  assert.equal(segmentOf(pilon, 'preop2', 'preDiagnosis').text, '左胫骨Pilon骨折伴腓骨骨折（跨踝关节外固定架固定术后）');
+  assert.doesNotMatch(segmentOf(pilon, days(1)[2], 'plan').text, /出院/, '一期术后第3天不出院');
+  assert.match(segmentOf(pilon, 'discharge', 'course').text, /入院次日[\s\S]*外固定架固定术[\s\S]*入院后第12天[\s\S]*切开复位内固定术/);
+  // 两次手术的麻醉方式各自选择。
+  Packs.setPart(pilon, segmentOf(pilon, 'operation', 'anesthesia'), 0, '全身麻醉');
+  assert.equal(segmentOf(pilon, 'preop', 'anesthesia').text, '全身麻醉');
+  assert.equal(segmentOf(pilon, 'operation2', 'anesthesia').text, '腰硬联合麻醉');
+});
+
+test('神经损伤病种包统一写营养神经治疗：入院诊疗计划、术后处理、出院经过和出院医嘱', () => {
+  const ids = ['pack-guke-tibial-plateau-peroneal', 'pack-guke-humeral-shaft-radial', 'pack-guke-distal-humerus-ulnar',
+    'pack-guke-acetabulum-sciatic', 'pack-guke-knee-dislocation-peroneal'];
+  for (const id of ids) {
+    const state = freshCase('左侧');
+    Packs.apply(state, Packs.byId(id));
+    for (const [doc, slot] of [['first', 'plan'], ['postop', 'management'], ['discharge', 'course'], ['discharge', 'orders']]) {
+      assert.match(segmentOf(state, doc, slot).text, /营养神经治疗/, id + ' ' + doc + '.' + slot);
+    }
+  }
 });
 
 test('同一数值在多份文书里用同名选项，改一处全部跟着变', () => {

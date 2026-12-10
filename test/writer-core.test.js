@@ -261,6 +261,52 @@ test('术后连续 3 天病程按日历日截止，跨午夜结束的手术按�
   assert.match(Core.deadline(state, added[2], 0).label, /术后第 3 天内/);
 });
 
+test('同一次住院第二次手术：另装术前小结、手术记录、术后首程和术后病程，排在出院记录前，时限按第二次手术时间', () => {
+  const state = Core.createCase();
+  Core.defaultLoadout(state);
+  const first = Core.addPostopDays(state).added;
+  assert.equal(Core.hasSecondSurgery(state), false);
+  assert.deepEqual(Core.addSecondSurgery(state), ['preop2', 'operation2', 'postop2']);
+  assert.deepEqual(Core.addSecondSurgery(state), ['preop2', 'operation2', 'postop2'], '不重复添加');
+  assert.equal(Core.hasSecondSurgery(state), true);
+  assert.deepEqual(Core.SECOND.map(type => [state.docs[type + '2'].type, state.docs[type + '2'].stage]), [['preop', 2], ['operation', 2], ['postop', 2]],
+    '类型不变，栏目与第一次手术共用');
+  const {added, needsTime} = Core.addPostopDays(state, 2);
+  assert.equal(added.length, 3);
+  assert.equal(needsTime, true);
+  assert.deepEqual(added.map(key => [state.docs[key].postDay, state.docs[key].stage]), [[1, 2], [2, 2], [3, 2]]);
+  assert.equal(Core.addPostopDays(state, 2).added.length, 0, '不重复添加第二次手术后病程');
+  assert.equal(Core.addPostopDays(state).added.length, 0, '第一次手术后病程按自己的天数判断');
+  assert.deepEqual(Core.docList(state), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', ...first, 'preop2', 'operation2', 'postop2', ...added, 'discharge']);
+  assert.throws(() => Core.addDoc(state, 'admission', {stage: 2}), /第二次手术只有/);
+  assert.throws(() => Core.addDoc(state, 'daily', {stage: 2}), /第二次手术只有/, '第二次手术后病程须写术后第几天');
+
+  const now = at('2026-12-10T09:00');
+  assert.deepEqual(Core.deadline(state, 'preop2', now), {level: 'awaiting', label: '待补第二次手术开始或拟手术时间'});
+  assert.deepEqual(Core.deadline(state, 'operation2', now), {level: 'awaiting', label: '待补第二次手术结束时间'});
+  assert.deepEqual(Core.deadline(Core.createCase(), 'postop2', now), {level: 'awaiting', label: '待补第二次手术结束时间'}, '未装的文书也按第二次手术提示');
+  assert.deepEqual(Core.deadline(state, added[0], now), {level: 'awaiting', label: '待补第二次手术结束时间'});
+  Object.assign(state.facts, {surgeryStartAt: '2026-12-07T09:10', surgeryEndAt: '2026-12-07T10:30', secondPlannedAt: '2026-12-17T09:00'});
+  assert.equal(Core.deadline(state, 'preop', now).due, at('2026-12-07T09:10'));
+  assert.equal(Core.deadline(state, 'preop2', now).due, at('2026-12-17T09:00'));
+  Object.assign(state.facts, {secondStartAt: '2026-12-17T09:30', secondEndAt: '2026-12-17T12:00'});
+  assert.equal(Core.deadline(state, 'preop2', now).due, at('2026-12-17T09:30'));
+  assert.equal(Core.deadline(state, 'operation2', now).due, at('2026-12-18T12:00'));
+  assert.equal(Core.deadline(state, 'postop2', now).due, at('2026-12-17T12:00'));
+  assert.equal(Core.deadline(state, 'operation', now).due, at('2026-12-08T10:30'), '第一次手术的时限不变');
+  assert.deepEqual(first.map(key => Core.deadline(state, key, now).due), [at('2026-12-08T23:59'), at('2026-12-09T23:59'), at('2026-12-10T23:59')]);
+  assert.deepEqual(added.map(key => Core.deadline(state, key, now).due), [at('2026-12-18T23:59'), at('2026-12-19T23:59'), at('2026-12-20T23:59')]);
+  assert.match(Core.deadline(state, added[0], now).label, /^第二次手术后第 1 天内/);
+
+  // 非手术主体收起两次手术的文书；去掉第二次手术的全部文书后不再算有第二次手术。
+  state.facts.treatmentKind = 'medical';
+  assert.deepEqual(Core.docList(state), ['admission', 'first', 'attending', 'discharge']);
+  assert.deepEqual(Core.hiddenDocs(state), ['preop', 'operation', 'postop', ...first, 'preop2', 'operation2', 'postop2', ...added]);
+  state.facts.treatmentKind = 'surgery';
+  for (const key of ['preop2', 'operation2', 'postop2', ...added]) Core.removeDoc(state, key);
+  assert.equal(Core.hasSecondSurgery(state), false);
+});
+
 test('下一份日常病程按病情等级计算，出院前不再提示', () => {
   const state = Core.createCase();
   assert.equal(Core.nextDaily(state, 0).level, 'awaiting');
