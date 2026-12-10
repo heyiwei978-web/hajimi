@@ -276,13 +276,16 @@ test('关节置换与创伤病种包：除侧别外全部预设，没有要填�
     const pack = Packs.byId(id);
     assert.ok(pack?.ready, id);
     assert.equal(pack.treatment.kind, 'surgery');
-    const texts = [pack.diagnosis, pack.treatment.name, ...Object.values(pack.docs).flatMap(Object.values)];
+    const texts = [pack.diagnosis, pack.treatment.name, pack.treatment.second || '', ...Object.values(pack.docs).flatMap(Object.values)];
     for (const text of texts) {
       assert.doesNotMatch(text, /\{\{\?/, id + ' 不留要填写的空：' + text.slice(0, 30));
-      assert.doesNotMatch(text, /某某|床号|住院号|20\d\d-|\d+月\d+日|\{(plannedDate|surgeryDate|surgeryStart|surgeryEnd|admitDate|dischargeDate)\}/, id + '：' + text.slice(0, 30));
+      assert.doesNotMatch(text, /某某|床号|住院号|20\d\d-|\d+月\d+日|\{(plannedDate|surgeryDate|surgeryStart|surgeryEnd|admitDate|dischargeDate|secondPlannedDate|secondSurgeryDate|secondSurgeryStart|secondSurgeryEnd)\}/, id + '：' + text.slice(0, 30));
     }
-    assert.deepEqual(Object.keys(pack.docs), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', 'postday-1', 'postday-2', 'postday-3', 'discharge'], id);
+    // 分期手术的病种包另有第二次手术的术前小结、手术记录、术后首程和术后第 1–3 天病程。
+    const second = pack.treatment.second ? ['preop2', 'operation2', 'postop2', 'postday2-1', 'postday2-2', 'postday2-3'] : [];
+    assert.deepEqual(Object.keys(pack.docs), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', 'postday-1', 'postday-2', 'postday-3', 'discharge', ...second], id);
     assert.equal(pack.docs.operation.intraDiagnosis, undefined, '术中诊断不预填');
+    assert.equal(pack.docs.operation2?.intraDiagnosis, undefined, '第二次手术的术中诊断也不预填');
     assert.equal(pack.docs.discharge.dischargeDiagnosis, undefined, '出院诊断不预填');
     // 只选侧别，生成的整套里没有任何【待填写】。
     const state = freshCase('左侧');
@@ -497,7 +500,7 @@ test('按《洛克伍德成人骨折》补齐的关联包：继承基础包、�
     ['pack-guke-periprosthetic-femur', 'pack-guke-periprosthetic-knee', /全膝关节置换/, '左全膝关节置换术后股骨远端假体周围骨折'],
     ['pack-guke-quadriceps-tendon', 'pack-guke-patellar-tendon', /环扎减张/, '左髌腱断裂'],
     ['pack-guke-knee-dislocation', 'pack-guke-knee-dislocation-peroneal', /肌电图/, '左膝关节多发韧带损伤（膝关节脱位，Schenck KD-ⅢL型）伴左腓总神经损伤'],
-    ['pack-guke-pilon', 'pack-guke-pilon-staged', /外固定架/, '左胫骨Pilon骨折伴腓骨骨折（跨踝关节外固定架固定术后）'],
+    ['pack-guke-pilon', 'pack-guke-pilon-staged', /外固定架/, '左胫骨Pilon骨折伴腓骨骨折'],
     ['pack-guke-ankle', 'pack-guke-ankle-syndesmosis', /三层皮质/, '左三踝骨折伴下胫腓联合损伤'],
     ['pack-guke-talus', 'pack-guke-talus-hawkins3', /内踝截骨/, '左距骨颈骨折伴距骨体脱位（Hawkins Ⅲ型）'],
     ['pack-guke-lisfranc', 'pack-guke-lisfranc-fusion', /融合/, '左跖跗关节脱位（单纯韧带型Lisfranc损伤，Myerson B2型）']
@@ -530,6 +533,25 @@ test('按《洛克伍德成人骨折》补齐的关联包：继承基础包、�
   assert.doesNotMatch(textOf(ankle), /袢钢板|无需常规取出/);
   assert.match(segmentOf(ankle, 'operation', 'process').text, /腓骨两层皮质及胫骨外侧皮质.*固定三层皮质，不加压/);
   assert.match(segmentOf(ankle, 'discharge', 'orders').text, /取出下胫腓螺钉后完全负重[\s\S]*术后12周返院取出下胫腓螺钉/);
+  // 负责人 2026-12-10：Pilon 分期写两份手术记录，一期跨踝关节外固定架固定，二期拆除外固定架、切开复位内固定，同一次住院。
+  const pilon = make('pack-guke-pilon-staged');
+  assert.equal(pilon.facts.treatmentName, '左胫骨Pilon骨折闭合复位跨踝关节外固定架固定术');
+  assert.equal(pilon.facts.secondTreatmentName, '左跨踝关节外固定架拆除、胫骨Pilon骨折及腓骨骨折切开复位内固定术');
+  const days = stage => Core.dailyKeys(pilon).filter(key => (pilon.docs[key].stage === 2 ? 2 : 1) === stage);
+  assert.deepEqual(Core.docList(pilon), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', ...days(1), 'preop2', 'operation2', 'postop2', ...days(2), 'discharge']);
+  assert.deepEqual([days(1).length, days(2).length], [3, 3]);
+  const exfix = segmentOf(pilon, 'operation', 'process').text;
+  assert.match(exfix, /螺纹半针2枚[\s\S]*跟骨结节[\s\S]*由内向外置入5\.0mm贯穿针1枚[\s\S]*距骨位于胫骨下方/);
+  assert.doesNotMatch(exfix, /锁定钢板|拉力螺钉|切开关节囊/);
+  assert.match(segmentOf(pilon, 'operation2', 'process').text, /外固定架及针道一并消毒铺巾[\s\S]*胫骨远端内侧锁定钢板[\s\S]*拆除外固定架/);
+  assert.equal(segmentOf(pilon, 'operation2', 'name').text, pilon.facts.secondTreatmentName);
+  assert.equal(segmentOf(pilon, 'preop2', 'preDiagnosis').text, '左胫骨Pilon骨折伴腓骨骨折（跨踝关节外固定架固定术后）');
+  assert.doesNotMatch(segmentOf(pilon, days(1)[2], 'plan').text, /出院/, '一期术后第3天不出院');
+  assert.match(segmentOf(pilon, 'discharge', 'course').text, /入院次日[\s\S]*外固定架固定术[\s\S]*入院后第12天[\s\S]*切开复位内固定术/);
+  // 两次手术的麻醉方式各自选择。
+  Packs.setPart(pilon, segmentOf(pilon, 'operation', 'anesthesia'), 0, '全身麻醉');
+  assert.equal(segmentOf(pilon, 'preop', 'anesthesia').text, '全身麻醉');
+  assert.equal(segmentOf(pilon, 'operation2', 'anesthesia').text, '腰硬联合麻醉');
 });
 
 test('神经损伤病种包统一写营养神经治疗：入院诊疗计划、术后处理、出院经过和出院医嘱', () => {

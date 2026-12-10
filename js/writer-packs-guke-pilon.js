@@ -4,12 +4,14 @@
    默认按成人轴向暴力所致闭合性Pilon骨折（AO/OTA 43C2：关节面单一矢状面劈裂、台阶约4mm，干骺端粉碎）伴腓骨远端横形骨折、伴张力性水疱书写：
    入院后跟骨骨牵引、抬高、水疱护理，入院后第10天肿胀消退、皮肤出现皱褶后一期切开复位内固定：先经后外侧切口固定腓骨恢复长度，
    再经前内侧入路以距骨穹窿为模板复位关节面、拉力螺钉固定、干骺端植骨、胫骨远端内侧锁定钢板支撑，两切口间保留宽皮桥；术后不负重8周、12周完全负重；不负重时间可选。
-   开放性骨折另作病种包；外院一期跨踝关节外固定架固定后转入行二期内固定者用下方关联包。
+   开放性骨折另作病种包；一期跨踝关节外固定架固定、二期切开复位内固定者用下方关联包。
    参考：Rüedi & Allgöwer Pilon骨折四步原则；Sirkin 等 Pilon骨折软组织分期处理（J Orthop Trauma 1999）；
    AO Surgery Reference — Distal tibia（43C, anteromedial approach）；StatPearls: Pilon Fractures。
-   关联包：伤后当地医院急诊一期跨踝关节外固定架固定（胫骨干2枚螺纹钉、跟骨1枚贯穿钉），伤后约10天肿胀消退、皮肤皱褶征阳性后转入，
-   入院后第2天二期手术：外固定架包入术野维持长度，内固定方式同基础包，内固定完成后拆除外固定架、针道刮除冲洗。
-   书写台每次住院只有一份手术记录，一期手术按外院经过写入病史。参考：Patterson & Cole 两期延迟切开复位内固定（J Orthop Trauma 1999）。
+   关联包（负责人 2026-12-10：写两份手术记录，一份外固定、一份内固定）：同一次住院分期手术。入院次日一期闭合复位跨踝关节外固定架固定
+   （胫骨干前内侧2枚螺纹半针置于骨折区近端、为二期钢板留出位置，跟骨结节1枚贯穿针由内向外置入，保护胫后神经血管束），复查CT制订方案；
+   入院后第12天肿胀消退、皮肤出现皱褶、水疱上皮化后二期手术：外固定架包入术野维持长度，内固定方式同基础包，内固定完成后拆除外固定架、针道刮除冲洗。
+   一期、二期的麻醉方式和出血量用不同名称的选项，各自选择。参考：Patterson & Cole 两期延迟切开复位内固定（J Orthop Trauma 1999）；
+   AO Surgery Reference — Distal tibia（temporary joint-bridging external fixation）。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -91,71 +93,126 @@
   };
 
   const problems = [];
-  function variant(edits) {
-    const out = JSON.parse(JSON.stringify(docs));
+  // 按顺序替换文字；doc 为 '*' 时在 out 的全部栏目里替换。没有命中的替换记入 problems。
+  function edit(out, edits) {
     for (const [doc, slot, from, to] of edits) {
       const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
       let hit = false;
       for (const [key, name] of targets) {
-        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+        if (out[key]?.[name]?.includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
       }
       if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
     }
+    return out;
+  }
+  // 关联包只写与基础包不同的栏。
+  function variant(edits) {
+    const out = edit(JSON.parse(JSON.stringify(docs)), edits);
     const diff = {};
     for (const [key, slots] of Object.entries(out)) {
       for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
     }
     return diff;
   }
+  // 第二次手术的文书：由基础包的术前小结、手术记录、术后首程及术后第 1–3 天病程改写。
+  function secondSurgery(edits) {
+    const keys = {preop: 'preop2', operation: 'operation2', postop: 'postop2', 'postday-1': 'postday2-1', 'postday-2': 'postday2-2', 'postday-3': 'postday2-3'};
+    const out = {};
+    for (const [from, to] of Object.entries(keys)) out[to] = {...docs[from]};
+    return edit(out, edits);
+  }
 
-  // 关联包：伤后当地医院急诊一期跨踝关节外固定架固定，肿胀消退后转入我院，术中外固定架维持长度，二期切开复位内固定后拆除外固定架。
-  // 书写台每次住院只有一份手术记录，一期外固定架手术按外院经过写入病史，本院文书记录二期手术。
-  const FRACTURE_EF = '{side}胫骨Pilon骨折（AO/OTA 43C2型，关节面单一矢状面劈裂、台阶约4mm，干骺端粉碎）伴腓骨远端横形骨折，外固定架固定后胫骨远端长度恢复';
-  const FRAME = '外固定架固定在位，针道清洁，{side}踝部轻度肿胀，皮肤皱褶征阳性，水疱已上皮化';
-  const staged = variant([
-    ['admission', 'hpi', docs.admission.hpi, '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}踝部疼痛、肿胀、畸形，不能站立行走，无昏迷及其他部位疼痛。于当地医院就诊，X线提示胫腓骨远端骨折，{side}小腿下段及踝部明显肿胀伴张力性水疱，伤后当日急诊行{side}跨踝关节外固定架固定术，术后抬高患肢、消肿及水疱护理。现{side}踝部肿胀消退，为行二期手术转入我院。伤后神志清楚，精神可，大小便正常。'],
-    ['admission', 'specialty', docs.admission.specialty, '{side}小腿跨踝关节外固定架固定在位（胫骨干2枚螺纹钉、跟骨1枚贯穿钉），连接杆及夹块牢固，针道清洁干燥，无红肿渗液。{side}小腿下段及踝部轻度肿胀，皮肤皱褶征阳性，原张力性水疱处已上皮化，皮肤完整，胫骨远端压痛，踝关节活动受限。小腿软，足趾被动牵拉痛阴性；' + FOOT + '。'],
-    ['admission', 'aux', docs.admission.aux, '外院{side}踝关节正侧位X线示胫骨Pilon骨折伴腓骨远端横形骨折，胫骨远端短缩移位。外固定架固定后{side}踝关节正侧位X线示胫骨远端长度恢复，距骨位于胫骨下方，无半脱位；{side}踝关节CT三维重建示关节面为单一矢状面劈裂骨折线，内侧骨块向近端移位，关节面台阶约4mm，外侧骨块（含Chaput结节及Volkmann结节）完整，干骺端粉碎伴骨缺损，腓骨远端横形骨折。双下肢静脉超声未见深静脉血栓。\n' + LABS + '。'],
-    ['first', 'features', '查体：{side}小腿下段及踝部明显肿胀，可见张力性水疱，皮肤完整，胫骨远端压痛、骨擦感，小腿骨筋膜室张力不高，', '伤后当地医院急诊行{side}跨踝关节外固定架固定术。查体：' + FRAME + '，胫骨远端压痛，小腿软，'],
-    ['first', 'basis', '2. 查体胫骨远端压痛、骨擦感，踝部畸形。', '2. 查体胫骨远端压痛，跨踝关节外固定架固定在位。'],
-    ['first', 'differential', docs.first.differential, '1. 三踝骨折：骨折主体为胫骨远端负重关节面劈裂及干骺端粉碎，非单纯踝部骨折，可排除。\n2. 开放性骨折：伤后皮肤完整，原水疱处已上皮化，无骨折端外露，可排除。\n3. 外固定架针道感染：针道周围无红肿、渗液，可排除。'],
-    ['first', 'plan', docs.first.plan, '1. 骨科护理常规，二级护理，{{普通饮食|糖尿病饮食|低盐低脂饮食}}。\n2. 外固定架维持胫骨长度，患肢抬高，针道每日消毒护理，多模式镇痛。\n3. 完善术前检查。\n4. 观察针道、足背动脉搏动及足部感觉运动。\n5. Caprini评分为高危，双下肢静脉超声未见血栓，予低分子肝素皮下注射，术前12小时停用，配合健侧足底静脉泵机械预防。\n6. Pilon骨折关节面移位，具备手术指征；外固定架固定后软组织肿胀已消退，皮肤皱褶征阳性，水疱已上皮化，计划入院后' + TIMING + '行{treatment}。'],
-    ['attending', 'condition', docs.attending.condition, '患者诉{side}踝部疼痛{{较入院时减轻|无明显变化}}，精神、饮食及大小便正常。查体：' + FRAME + '，' + FOOT + '。复核X线及CT示' + FRACTURE + '。'],
-    ['attending', 'opinion', docs.attending.opinion, '目前诊断为{diagnosis}。Pilon骨折关节面移位、干骺端粉碎，伤后软组织严重肿胀伴张力性水疱，当地医院按分期原则一期行跨踝关节外固定架固定，恢复长度并消肿；现软组织肿胀消退、皮肤皱褶征阳性、水疱已上皮化，针道无感染，具备二期切开复位内固定条件：术中利用外固定架维持长度，先固定腓骨恢复长度，再经前内侧入路以距骨穹窿为模板复位关节面，拉力螺钉固定，干骺端植骨，胫骨远端内侧锁定钢板支撑，前内侧切口与腓骨后外侧切口间保留宽皮桥，内固定完成后拆除外固定架。'],
-    ['attending', 'plan', docs.attending.plan, '继续抬高患肢及针道护理，完成术前讨论，核对{side}侧手术标识、影像及器械准备，于入院后' + TIMING + '行{treatment}。'],
-    ['preop', 'summary', '入院后予跟骨牵引及消肿治疗，目前', '伤后当地医院行{side}跨踝关节外固定架固定，目前'],
-    ['preop', 'summary', '水疱已上皮化。查体', '水疱已上皮化，针道清洁。查体'],
-    ['preop', 'indication', '具备切开复位内固定指征。', '具备二期切开复位内固定指征。'],
-    ['preop', 'prep', '水疱已上皮化；已完成', '水疱已上皮化，针道清洁无感染；已完成'],
-    ['preop', 'prep', '注意事项：先经后外侧切口', '注意事项：外固定架及针道消毒后包入术野，术中利用外固定架维持胫骨长度；先经后外侧切口'],
-    ['preop', 'prep', '；无张力缝合切口。', '；内固定完成后拆除外固定架，针道刮除、冲洗；无张力缝合切口。'],
-    ['operation', 'process', '满意后去除跟骨牵引，取仰卧位，{side}臀下垫枕，{side}大腿近端上气囊止血带，常规消毒铺巾，驱血后止血带充气。', '满意后取仰卧位，{side}臀下垫枕，{side}大腿近端上气囊止血带，外固定架及针道一并消毒铺巾，抬高患肢驱血后止血带充气。'],
-    ['operation', 'process', '清除骨折端血肿及嵌夹组织，腓骨固定后，', '清除骨折端机化血肿、早期纤维骨痂及嵌夹组织，外固定架维持胫骨长度，腓骨固定后，'],
-    ['operation', 'process', '螺钉未进入关节。松止血带', '螺钉未进入关节。拆除外固定架，针道刮除、冲洗后无菌敷料覆盖。松止血带'],
-    ['postop', 'brief', '胫骨远端内侧锁定钢板固定，术中出血', '胫骨远端内侧锁定钢板固定，拆除外固定架，术中出血'],
-    ['postop', 'management', '石膏托固定踝关节中立位，抬高', '石膏托固定踝关节中立位，原针道换药，抬高'],
-    ['postop', 'watch', '观察下肢肿胀，警惕深静脉血栓。', '观察原针道红肿及渗液，警惕针道感染；观察下肢肿胀，警惕深静脉血栓。'],
-    ['postday-2', 'exam', '无脓性渗液}}；', '无脓性渗液}}；原针道干燥，'],
-    ['postday-2', 'plan', '切口换药，观察切口边缘血运；', '切口及原针道换药，观察切口边缘血运；'],
-    ['postday-3', 'exam', '边缘无发黑，', '边缘无发黑，原针道无渗液，'],
-    ['discharge', 'admission', '查体{side}小腿下段及踝部明显肿胀伴张力性水疱，胫骨远端压痛、骨擦感，', '伤后当地医院行{side}跨踝关节外固定架固定，查体' + FRAME + '，胫骨远端压痛，'],
-    ['discharge', 'course', '入院后予{side}跟骨骨牵引、抬高患肢、冰敷、水疱护理及VTE预防，{side}踝部肿胀消退、皮肤出现皱褶后，完成术前讨论及知情沟通，', '入院后予抬高患肢、针道护理及VTE预防，完成术前讨论及知情沟通，'],
-    ['discharge', 'course', '胫骨远端内侧锁定钢板固定，术中出血', '胫骨远端内侧锁定钢板固定，拆除外固定架，术中出血'],
-    ['discharge', 'course', '未发生切口皮肤坏死、感染及骨筋膜室综合征。', '未发生切口皮肤坏死、切口及针道感染、骨筋膜室综合征。'],
+  // 关联包：同一次住院分期手术（负责人 2026-12-10：写两份手术记录，一份外固定、一份内固定）。
+  // 入院次日一期闭合复位跨踝关节外固定架固定；肿胀消退、皮肤出现皱褶后二期拆除外固定架、切开复位内固定。
+  const ANESTHESIA1 = '{{#一期麻醉方式:蛛网膜下腔麻醉|腰硬联合麻醉|全身麻醉}}';
+  const ANESTHESIA2 = '{{#二期麻醉方式:腰硬联合麻醉|蛛网膜下腔麻醉|全身麻醉|神经阻滞复合全身麻醉}}';
+  const BLOOD1 = '{{#一期出血量:约10mL|约20mL}}';
+  const BLOOD2 = '{{#二期出血量:约150mL|约100mL|约200mL}}';
+  const TIMING2 = '{{#二期手术时机:第12天|第10天|第14天}}';
+  const FRACTURE_EF = '{side}胫骨Pilon骨折（AO/OTA 43C2型，关节面单一矢状面劈裂、台阶约4mm，干骺端粉碎）伴腓骨远端横形骨折，跨踝关节外固定架固定后胫骨远端长度恢复';
+  const CT = '关节面为单一矢状面劈裂骨折线，内侧骨块向近端移位，关节面台阶约4mm，外侧骨块（含Chaput结节及Volkmann结节）完整，干骺端粉碎伴骨缺损';
+  const FRAME = '外固定架固定牢固，针道清洁';
+  const plan2 = '先固定腓骨恢复长度，再经前内侧入路以距骨穹窿为模板复位关节面，拉力螺钉固定，干骺端植骨，胫骨远端内侧锁定钢板支撑，前内侧切口与腓骨后外侧切口间保留宽皮桥';
+  const stagedBase = variant([
+    ['admission', 'aux', '跟骨牵引后{side}踝关节CT三维重建示', '{side}踝关节CT三维重建示'],
+    ['first', 'plan', docs.first.plan, '1. 骨科护理常规，一级护理，{{普通饮食|糖尿病饮食|低盐低脂饮食}}。\n2. 石膏托固定，患肢抬高高于心脏水平，冰敷，多模式镇痛。\n3. 张力性水疱无菌抽液、保留疱皮，凡士林纱布覆盖。\n4. 每2小时观察小腿骨筋膜室张力、足趾被动牵拉痛、足背动脉搏动及足部感觉运动。\n5. Caprini评分为高危，予健侧足底静脉泵机械预防，入院行双下肢静脉超声检查，一期术后12小时起予低分子肝素皮下注射，二期术前12小时停用。\n6. Pilon骨折关节面移位、胫骨远端短缩，软组织肿胀明显伴张力性水疱，按分期原则处理：完善术前检查，于入院次日行{treatment}，恢复胫骨长度及力线、稳定骨折并利于消肿；{side}踝部肿胀消退、皮肤出现皱褶后行{secondTreatment}。'],
+    ['attending', 'condition', '跟骨牵引在位，{side}踝部肿胀{{较前减轻|同前}}，', '石膏托固定在位，{side}小腿下段及踝部明显肿胀，'],
+    ['attending', 'opinion', docs.attending.opinion, '目前诊断为{diagnosis}。Pilon骨折关节面移位、干骺端粉碎、胫骨远端短缩，伴软组织严重肿胀及张力性水疱，早期切开内固定切口并发症风险高，按分期原则处理：一期行跨踝关节外固定架固定，恢复胫骨长度及力线，复查CT明确骨折块形态、制订二期方案，胫骨螺纹半针置于远离二期切口及钢板的部位；{side}踝部肿胀消退、皮肤出现皱褶、水疱上皮化后，二期拆除外固定架并切开复位内固定：' + plan2 + '。'],
+    ['attending', 'plan', docs.attending.plan, '于入院次日行{treatment}；术后抬高患肢、冰敷、针道及水疱护理，每日观察皮肤皱褶征；皮肤出现皱褶、水疱上皮化后完成术前讨论，行{secondTreatment}。'],
+    ['discharge', 'course', docs.discharge.course, '入院后予石膏托固定、抬高患肢、冰敷及水疱护理，于入院次日在' + ANESTHESIA1 + '下行{treatment}，恢复胫骨长度及力线，复查CT制订二期手术方案。术后予抬高患肢、针道护理、镇痛及VTE预防，{side}踝部肿胀消退、皮肤出现皱褶、水疱上皮化后，完成术前讨论及知情沟通，于入院后' + TIMING2 + '在' + ANESTHESIA2 + '下行{secondTreatment}，先固定腓骨恢复长度，再经前内侧入路解剖复位关节面，拉力螺钉、干骺端植骨及胫骨远端内侧锁定钢板固定，拆除外固定架，术中出血' + BLOOD2 + '，未输血。术后予抬高患肢、镇痛、VTE预防及功能训练，两次手术的预防性抗菌药物均于术后24小时内停用。术后恢复顺利，未发生切口皮肤坏死、切口及针道感染、骨筋膜室综合征。复查X线及CT示关节面平整，力线恢复，内固定位置满意。'],
     ['discharge', 'status', '。石膏托固定在位，扶双拐', '。原针道干燥，无红肿渗液；石膏托固定在位，扶双拐'],
     ['discharge', 'orders', '1. 保持切口清洁干燥，', '1. 保持切口及原针道清洁干燥，'],
-    ['discharge', 'orders', '切口红肿渗液或皮肤发黑、', '切口或原针道红肿渗液、切口皮肤发黑、'],
-    ['*', '', FRACTURE, FRACTURE_EF],
-    ['*', '', INJURY_TIME, '{{#受伤时间:10天|8天|12天}}'],
-    ['*', '', TIMING, '{{#手术时机:第2天|第3天}}']
+    ['discharge', 'orders', '切口红肿渗液或皮肤发黑、', '切口或原针道红肿渗液、切口皮肤发黑、']
+  ]);
+  // 第一次手术：闭合复位跨踝关节外固定架固定。术前诊断、拟施手术名称、手术名称沿用基础包（{diagnosis}、{treatment}）。
+  const exfix = {
+    preop: {
+      summary: '患者因“' + CAUSE + '致{side}踝部疼痛、肿胀伴活动受限' + INJURY_TIME + '”入院。查体{side}小腿下段及踝部明显肿胀伴张力性水疱，胫骨远端压痛、骨擦感，小腿骨筋膜室张力不高，' + FOOT + '。X线及CT支持{diagnosis}。' + HISTORY + '。' + LABS + '。',
+      indication: FRACTURE + '，伴软组织严重肿胀及张力性水疱，早期切开内固定切口并发症风险高，具备一期跨踝关节外固定架固定指征，以恢复胫骨长度及力线、稳定骨折并利于软组织消肿。',
+      anesthesia: ANESTHESIA1,
+      prep: '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉术前评估可耐受手术；已完成手术侧别标识、C臂及外固定架准备、禁食水及围手术期宣教；针道感染、螺纹针松动、血管神经损伤等风险及分期手术方案已沟通。\n注意事项：张力性水疱处不置针；胫骨螺纹半针置于胫骨干前内侧面、骨折区近端，远离二期切口及钢板放置区域；跟骨贯穿针由内向外置入，保护胫后神经血管束；纵向牵引恢复胫骨长度及力线，距骨位于胫骨下方，踝关节置于中立位；连接杆避开二期切口及透视区域。'
+    },
+    operation: {
+      anesthesia: ANESTHESIA1,
+      process: '核对患者身份、{side}侧手术标识及手术名称，完成手术安全核查；' + ANESTHESIA1 + '满意后取仰卧位，{side}臀下垫枕，去除石膏托，常规消毒铺巾，张力性水疱处凡士林纱布覆盖。\n于{side}胫骨干前内侧面、骨折区近端远离二期切口及钢板放置区域，作小切口钝性分离至骨面，套筒保护下钻孔，置入5.0mm螺纹半针2枚，间距约{{5cm|6cm}}，穿透对侧皮质。\n于{side}跟骨结节、内踝尖与足跟后下缘连线中点由内向外置入5.0mm贯穿针1枚，保护胫后神经血管束。\n安装连接杆及夹块，C臂透视下纵向牵引，借助韧带牵拉复位恢复胫骨远端长度及力线，踝关节置于中立位，透视正侧位示胫骨长度恢复，力线良好，距骨位于胫骨下方，无半脱位，锁紧夹块。\n针道周围皮肤无张力，酒精纱布包绕针道，无菌敷料包扎。术中出血' + BLOOD1 + '，未输血，术毕{side}足背动脉搏动可触及，足趾末梢血运良好，安返病房。'
+    },
+    postop: {
+      brief: '患者今日在' + ANESTHESIA1 + '下行{treatment}，手术顺利，历时{{约1小时|约40分钟}}，{side}胫骨干置入螺纹半针2枚、跟骨结节置入贯穿针1枚，纵向牵引恢复胫骨长度及力线，透视示距骨位于胫骨下方，术中出血' + BLOOD1 + '，未输血。术毕安返病房，神志清楚，生命体征平稳。',
+      management: '监测生命体征及麻醉恢复，多模式镇痛，预防性抗菌药物术后24小时内停用；术后12小时起予低分子肝素皮下注射预防VTE，配合足底静脉泵；针道每日消毒护理，张力性水疱继续换药；抬高患肢高于心脏水平、冰敷；麻醉作用消退后开始足趾主动活动及股四头肌等长收缩，{side}下肢不负重。',
+      watch: '观察针道有无渗液、红肿，警惕针道感染；观察小腿骨筋膜室张力、足趾被动牵拉痛及足背动脉搏动，警惕骨筋膜室综合征；观察张力性水疱有无破溃、感染；观察下肢肿胀，警惕深静脉血栓。'
+    },
+    'postday-1': {
+      change: '{treatment}后第1天，诉{side}踝部疼痛{{较术前减轻|可耐受}}，无足趾麻木。精神{{尚可|欠佳}}，饮食{{可|差}}，大小便正常。',
+      exam: '查体：' + VITALS + '。' + FRAME + '，{side}小腿下段及踝部肿胀{{同前|较前稍减轻}}，水疱疱皮完整；小腿软，足趾被动牵拉痛阴性，' + FOOT + '。',
+      assessment: '一期术后一般情况平稳，未见骨筋膜室综合征表现。',
+      plan: '继续抬高患肢、冰敷、镇痛及针道护理，预防性抗菌药物术后24小时内停用，低分子肝素预防VTE；足趾主动活动；复查{side}踝关节正侧位X线及CT三维重建，制订二期手术方案。'
+    },
+    'postday-2': {
+      change: '{treatment}后第2天，诉{side}踝部疼痛{{较前减轻|无明显变化}}。精神、饮食及睡眠{{尚可|欠佳}}，大小便正常。',
+      exam: '查体：' + VITALS + '。' + FRAME + '，{side}踝部肿胀{{较前减轻|同前}}，水疱{{已干涸|疱皮完整，无渗液}}；' + FOOT + '。复查X线示胫骨远端长度恢复，力线良好，距骨位于胫骨下方；CT三维重建示' + CT + '。',
+      assessment: '外固定架维持胫骨长度及力线，软组织肿胀逐渐消退。',
+      plan: '继续针道护理、抬高患肢及足趾活动，扶双拐{side}下肢不负重下床活动；按CT结果制订二期手术方案：' + plan2 + '。'
+    },
+    'postday-3': {
+      change: '{treatment}后第3天，诉{side}踝部疼痛{{较前减轻|无明显变化}}。精神、饮食及睡眠{{可|较前改善}}，大小便正常。',
+      exam: '查体：' + VITALS + '。' + FRAME + '，{side}踝部肿胀较前减轻，皮肤皱褶征阴性，' + FOOT + '。扶双拐可独立行走，{side}下肢不负重。',
+      assessment: '软组织肿胀尚未消退，皮肤皱褶征阴性，继续消肿后行二期手术。',
+      plan: '继续针道护理、抬高患肢、冰敷及VTE预防，每日观察皮肤皱褶征；扶双拐{side}下肢不负重活动。'
+    }
+  };
+  // 第二次手术：拆除外固定架、切开复位内固定，由基础包的手术文书改写。
+  const orif = secondSurgery([
+    ['*', '', '{treatment}', '{secondTreatment}'],
+    ['*', '', ANESTHESIA, ANESTHESIA2],
+    ['*', '', BLOOD, BLOOD2],
+    ['preop2', 'summary', '入院后予跟骨牵引及消肿治疗，目前', '于入院次日行{treatment}，术后抬高患肢、消肿及针道护理，目前'],
+    ['preop2', 'summary', '水疱已上皮化。查体', '水疱已上皮化，针道清洁。查体'],
+    ['preop2', 'preDiagnosis', '{diagnosis}', '{diagnosis}（跨踝关节外固定架固定术后）'],
+    ['preop2', 'indication', FRACTURE + '，关节面移位，软组织条件已允许手术，具备切开复位内固定指征。', FRACTURE_EF + '，关节面移位，软组织条件已允许手术，具备二期切开复位内固定指征。'],
+    ['preop2', 'prep', '水疱已上皮化；已完成', '水疱已上皮化，针道清洁无感染；已完成'],
+    ['preop2', 'prep', '注意事项：先经后外侧切口', '注意事项：外固定架及针道消毒后包入术野，术中利用外固定架维持胫骨长度；先经后外侧切口'],
+    ['preop2', 'prep', '；无张力缝合切口。', '；内固定完成后拆除外固定架，针道刮除、冲洗；无张力缝合切口。'],
+    ['operation2', 'preDiagnosis', '{diagnosis}', '{diagnosis}（跨踝关节外固定架固定术后）'],
+    ['operation2', 'process', '满意后去除跟骨牵引，取仰卧位，{side}臀下垫枕，{side}大腿近端上气囊止血带，常规消毒铺巾，驱血后止血带充气。', '满意后取仰卧位，{side}臀下垫枕，{side}大腿近端上气囊止血带，外固定架及针道一并消毒铺巾，抬高患肢驱血后止血带充气。'],
+    ['operation2', 'process', '清除骨折端血肿及嵌夹组织，腓骨固定后，', '清除骨折端机化血肿、早期纤维骨痂及嵌夹组织，外固定架维持胫骨长度，腓骨固定后，'],
+    ['operation2', 'process', '螺钉未进入关节。松止血带', '螺钉未进入关节。拆除外固定架，针道刮除、冲洗后无菌敷料覆盖。松止血带'],
+    ['postop2', 'brief', '胫骨远端内侧锁定钢板固定，术中出血', '胫骨远端内侧锁定钢板固定，拆除外固定架，术中出血'],
+    ['postop2', 'management', '石膏托固定踝关节中立位，抬高', '石膏托固定踝关节中立位，原针道换药，抬高'],
+    ['postop2', 'watch', '观察下肢肿胀，警惕深静脉血栓。', '观察原针道红肿及渗液，警惕针道感染；观察下肢肿胀，警惕深静脉血栓。'],
+    ['postday2-1', 'exam', '切口敷料{{干燥|少量渗血}}；', '切口及原针道敷料{{干燥|少量渗血}}；'],
+    ['postday2-2', 'exam', '无脓性渗液}}；', '无脓性渗液}}；原针道干燥，'],
+    ['postday2-2', 'plan', '切口换药，观察切口边缘血运；', '切口及原针道换药，观察切口边缘血运；'],
+    ['postday2-3', 'exam', '边缘无发黑，', '边缘无发黑，原针道无渗液，']
   ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-pilon', title: '胫骨Pilon骨折 · 跟骨牵引后切开复位内固定', diagnosis: '{side}胫骨Pilon骨折伴腓骨骨折',
       treatment: {kind: 'surgery', name: '{side}胫骨Pilon骨折及腓骨骨折切开复位内固定术'}, docs,
       ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第64章、Rüedi-Allgöwer 原则、Sirkin 等（J Orthop Trauma 1999）、AO Surgery Reference（Distal tibia）、StatPearls 编写', review: '待负责人医学审核'}},
-    {id: 'pack-guke-pilon-staged', extends: 'pack-guke-pilon', title: '胫骨Pilon骨折（外院跨踝外固定架术后） · 二期切开复位内固定',
-      diagnosis: '{side}胫骨Pilon骨折伴腓骨骨折（跨踝关节外固定架固定术后）', treatment: {kind: 'surgery', name: '{side}跨踝关节外固定架拆除、胫骨Pilon骨折及腓骨骨折切开复位内固定术'}, docs: staged,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第64章、Sirkin 等（J Orthop Trauma 1999）、Patterson & Cole 两期延迟切开复位内固定（J Orthop Trauma 1999）、AO Surgery Reference（Distal tibia — joint-bridging external fixation）编写', review: '待负责人医学审核'}}
+    {id: 'pack-guke-pilon-staged', extends: 'pack-guke-pilon', title: '胫骨Pilon骨折 · 一期跨踝外固定架、二期切开复位内固定',
+      diagnosis: '{side}胫骨Pilon骨折伴腓骨骨折',
+      treatment: {kind: 'surgery', name: '{side}胫骨Pilon骨折闭合复位跨踝关节外固定架固定术', second: '{side}跨踝关节外固定架拆除、胫骨Pilon骨折及腓骨骨折切开复位内固定术'},
+      docs: {...stagedBase, ...exfix, ...orif},
+      ready: true, source: {author: 'Claude，按负责人 2026-12-10 要求（两份手术记录）及 Rockwood and Green\'s Fractures in Adults 第10版第64章、Sirkin 等（J Orthop Trauma 1999）、Patterson & Cole 两期延迟切开复位内固定（J Orthop Trauma 1999）、AO Surgery Reference（Distal tibia — temporary joint-bridging external fixation）编写', review: '待负责人医学审核'}}
   ]);
   if (problems.length) errors.push(...problems);
   if (errors.length) console.error('胫骨Pilon骨折病种包格式有误：', errors);
