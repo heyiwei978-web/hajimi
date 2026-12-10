@@ -74,8 +74,8 @@
   const fieldsOf = key => Core.layoutFields(layout, typeOf(key));
   function titleOf(key) {
     const doc = docOf(key);
-    if (doc.type !== 'daily') return Core.docDef(doc.type).title;
-    if (doc.postDay) return '术后第 ' + doc.postDay + ' 天病程';
+    if (doc.type !== 'daily') return Core.docDef(doc.type).title + (doc.stage === 2 ? '（第二次手术）' : '');
+    if (doc.postDay) return (doc.stage === 2 ? '第二次手术后第 ' : '术后第 ') + doc.postDay + ' 天病程';
     const plain = Core.dailyKeys(state).filter(item => !docOf(item).postDay);
     return '日常病程 ' + (plain.indexOf(key) + 1);
   }
@@ -105,6 +105,9 @@
   function applyTreatment() {
     const surgery = Core.isSurgery(state);
     for (const node of document.querySelectorAll('[data-surgery]')) node.hidden = !surgery;
+    // 第二次手术的术式、时间和术后病程按钮：装了第二次手术文书才显示。
+    const second = surgery && Core.hasSecondSurgery(state);
+    for (const node of document.querySelectorAll('[data-second]')) node.hidden = !second;
     const list = Core.docList(state);
     if (!list.includes(current)) current = list[0] || '';
   }
@@ -125,13 +128,14 @@
       renderAll();
       return;
     }
-    if (['side', 'diagnosis', 'treatmentName', 'admitAt', 'plannedAt', 'surgeryStartAt', 'surgeryEndAt', 'dischargeAt'].includes(target.name)) {
+    if (['side', 'diagnosis', 'treatmentName', 'admitAt', 'plannedAt', 'surgeryStartAt', 'surgeryEndAt', 'dischargeAt',
+      'secondTreatmentName', 'secondPlannedAt', 'secondStartAt', 'secondEndAt'].includes(target.name)) {
       // 病种包段落里的侧别、诊断、术式和时间随主体更新；仍是病种包生成的主要诊断和术式也随侧别更新。
       renderDeadline();
       if (Packs) {
         Packs.refresh(state);
         const form = $('writerCase');
-        for (const name of ['diagnosis', 'treatmentName']) if (form.elements[name] !== target) form.elements[name].value = state.facts[name];
+        for (const name of ['diagnosis', 'treatmentName', 'secondTreatmentName']) if (form.elements[name] !== target) form.elements[name].value = state.facts[name];
         renderDoc();
       } else refreshStatuses();
     } else renderDeadline();
@@ -193,6 +197,7 @@
     if (!confirm(message)) return;
     Core.removeDoc(state, current);
     current = Core.docList(state)[0] || '';
+    applyTreatment();
     renderAll();
     notify('已移除' + title + '。');
   }
@@ -670,6 +675,19 @@
       if (!result.added.length) { notify('术后第 1–3 天病程已经在清单里。'); return; }
       select(result.added[0]);
       notify('已添加 ' + result.added.length + ' 份术后病程。' + (result.needsTime ? '补填手术结束时间后显示截止时间。' : ''));
+    });
+    $('writerAddSecond').addEventListener('click', () => {
+      const missing = Core.SECOND.filter(type => !state.docs[type + '2']).length;
+      const keys = Core.addSecondSurgery(state);
+      applyTreatment();
+      select(keys.find(key => !Core.hasContent(docOf(key))) || keys[0]);
+      notify(missing ? '已添加第二次手术的' + missing + '份文书，请在病例主体补填第二次手术的术式和时间。' : '第二次手术的术前小结、手术记录和术后首次病程已经在清单里。');
+    });
+    $('writerAddSecondPostop').addEventListener('click', () => {
+      const result = Core.addPostopDays(state, 2);
+      if (!result.added.length) { notify('第二次手术后第 1–3 天病程已经在清单里。'); return; }
+      select(result.added[0]);
+      notify('已添加 ' + result.added.length + ' 份第二次手术后病程。' + (result.needsTime ? '补填第二次手术结束时间后显示截止时间。' : ''));
     });
     $('writerRemoveDoc').addEventListener('click', removeDocument);
     $('writerRecordAt').addEventListener('change', event => {
