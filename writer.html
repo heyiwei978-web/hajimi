@@ -55,6 +55,9 @@
         <label class="writer-field" data-surgery>术式
           <input name="treatmentName" maxlength="100" autocomplete="off" placeholder="拟施或已施手术">
         </label>
+        <label class="writer-field" data-second hidden>第二次手术术式
+          <input name="secondTreatmentName" maxlength="100" autocomplete="off" placeholder="同一次住院的第二次手术">
+        </label>
         <label class="writer-field">适用侧别
           <select name="side"><option value="">未填</option><option>左侧</option><option>右侧</option><option>双侧</option><option>不适用</option></select>
         </label>
@@ -71,6 +74,9 @@
         <label class="writer-field" data-surgery>拟手术<input type="datetime-local" name="plannedAt"></label>
         <label class="writer-field" data-surgery>手术开始<input type="datetime-local" name="surgeryStartAt"></label>
         <label class="writer-field" data-surgery>手术结束<input type="datetime-local" name="surgeryEndAt"></label>
+        <label class="writer-field" data-second hidden>第二次拟手术<input type="datetime-local" name="secondPlannedAt"></label>
+        <label class="writer-field" data-second hidden>第二次手术开始<input type="datetime-local" name="secondStartAt"></label>
+        <label class="writer-field" data-second hidden>第二次手术结束<input type="datetime-local" name="secondEndAt"></label>
         <label class="writer-field">出院<input type="datetime-local" name="dischargeAt"></label>
       </fieldset>
     </form>
@@ -87,6 +93,8 @@
           </label>
           <button type="button" id="writerAddDoc" class="writer-button writer-secondary">添加</button>
           <button type="button" id="writerAddPostop" class="writer-button writer-secondary" data-surgery>添加术后第 1–3 天病程</button>
+          <button type="button" id="writerAddSecond" class="writer-button writer-secondary" data-surgery>添加第二次手术文书</button>
+          <button type="button" id="writerAddSecondPostop" class="writer-button writer-secondary" data-second hidden>添加第二次手术后第 1–3 天病程</button>
         </div>
       </nav>
 
@@ -176,6 +184,32 @@
 <script defer src="/writer-packs-guke-terrible-triad.js?v=1"></script>
 <script defer src="/writer-packs-guke-patella.js?v=1"></script>
 <script defer src="/writer-packs-guke-calcaneus.js?v=1"></script>
+<script defer src="/writer-packs-guke-ac-joint.js?v=1"></script>
+<script defer src="/writer-packs-guke-scapula.js?v=1"></script>
+<script defer src="/writer-packs-guke-clavicle.js?v=1"></script>
+<script defer src="/writer-packs-guke-shoulder-instability.js?v=1"></script>
+<script defer src="/writer-packs-guke-humeral-shaft.js?v=1"></script>
+<script defer src="/writer-packs-guke-distal-humerus.js?v=1"></script>
+<script defer src="/writer-packs-guke-olecranon.js?v=1"></script>
+<script defer src="/writer-packs-guke-radial-head.js?v=1"></script>
+<script defer src="/writer-packs-guke-forearm-shaft.js?v=1"></script>
+<script defer src="/writer-packs-guke-scaphoid.js?v=1"></script>
+<script defer src="/writer-packs-guke-metacarpal.js?v=1"></script>
+<script defer src="/writer-packs-guke-cervical.js?v=1"></script>
+<script defer src="/writer-packs-guke-pelvic-ring.js?v=1"></script>
+<script defer src="/writer-packs-guke-acetabulum.js?v=1"></script>
+<script defer src="/writer-packs-guke-hip-dislocation.js?v=1"></script>
+<script defer src="/writer-packs-guke-subtrochanteric.js?v=1"></script>
+<script defer src="/writer-packs-guke-atypical-femur.js?v=1"></script>
+<script defer src="/writer-packs-guke-femoral-shaft.js?v=1"></script>
+<script defer src="/writer-packs-guke-distal-femur.js?v=1"></script>
+<script defer src="/writer-packs-guke-periprosthetic-femur.js?v=1"></script>
+<script defer src="/writer-packs-guke-quadriceps-tendon.js?v=1"></script>
+<script defer src="/writer-packs-guke-knee-dislocation.js?v=1"></script>
+<script defer src="/writer-packs-guke-pilon.js?v=1"></script>
+<script defer src="/writer-packs-guke-ankle.js?v=1"></script>
+<script defer src="/writer-packs-guke-talus.js?v=1"></script>
+<script defer src="/writer-packs-guke-lisfranc.js?v=1"></script>
 <script defer src="/writer.js?v=1"></script>
 <script defer src="/workspace.js?v=20261009-layout1"></script>
 </body>
