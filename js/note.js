@@ -32,6 +32,7 @@
   const NEEDS_OPERATION = new Set(['preop', 'op', 'postop', 'postDaily']);
   const NEEDS_DAY = new Set(['preDaily', 'postDaily']);
 
+  const recordsEnabled = !document.documentElement.hasAttribute('data-record-templates-paused');
   const form = document.getElementById('noteForm');
   const preset = document.getElementById('notePreset');
   const operations = document.getElementById('noteOperations');
@@ -48,7 +49,7 @@
   const storageStatus = document.getElementById('noteStorageStatus');
   const clearButton = document.getElementById('noteClear');
   const copyStatus = document.getElementById('noteCopyStatus');
-  let cases = [], referenceRequest = 0, catalogReady = false;
+  let cases = [], referenceRequest = 0, catalogReady = !recordsEnabled;
   let busy = false;
   let previousCase = '';
   let suppressCaseConfirm = false;
@@ -103,7 +104,7 @@
       if (!saved || typeof saved !== 'object') return false;
       if (saved.extra && saved.extraScope === undefined) saved.extraScope = '';
       if (Array.isArray(saved.batchTypes)) batchChoices.forEach(element => { element.checked = saved.batchTypes.includes(element.dataset.batchType); });
-      if (saved.caseId) restoredReference = {caseId: saved.caseId, chapterId: saved.chapterId};
+      if (recordsEnabled && saved.caseId) restoredReference = {caseId: saved.caseId, chapterId: saved.chapterId};
       let restored = false;
       for (const name of FIELD_NAMES) {
         const element = form.elements[name];
@@ -136,35 +137,38 @@
     batchStatus.textContent = pending?.types.length ? '待完成：' + pending.types.map(type => HajimiNoteWorkflow.title(type, pending.input)).join('、') + '。已完成的文书可在下方切换。' : '';
   }
 
-  fetch('/note-cases.json', {cache: 'no-store'})
-    .then(response => { if (!response.ok) throw new Error(); return response.json(); })
-    .then(items => {
-      if (!Array.isArray(items)) throw new Error();
-      cases = items;
-      items.forEach((item, index) => caseSelect.add(new Option(item.department + ' · ' + item.title, String(index))));
-      catalogReady = true;
-      caseStatus.textContent = '适合常规模板时，模板片段会发送给 AI 作为写法参考；不适合时将单独生成，不使用参考片段。';
-      if (restoredReference) {
-        const saved = restoredReference;
-        restoredReference = null;
-        const index = cases.findIndex(item => item.id === saved.caseId);
-        if (index >= 0) {
-          const department = form.elements.department.value;
-          caseSelect.value = String(index);
-          suppressCaseConfirm = true;
-          caseSelect.dispatchEvent(new Event('change'));
-          form.elements.department.value = department;
-          const chapterIndex = cases[index].chapters.findIndex(chapter => chapter.id === saved.chapterId);
-          if (chapterIndex >= 0) {
-            chapterSelect.value = String(chapterIndex);
-            chapterSelect.dispatchEvent(new Event('change'));
+  if (recordsEnabled) {
+    document.getElementById('noteTemplateReference').hidden = false;
+    fetch('/note-cases.json', {cache: 'no-store'})
+      .then(response => { if (!response.ok) throw new Error(); return response.json(); })
+      .then(items => {
+        if (!Array.isArray(items)) throw new Error();
+        cases = items;
+        items.forEach((item, index) => caseSelect.add(new Option(item.department + ' · ' + item.title, String(index))));
+        catalogReady = true;
+        caseStatus.textContent = '适合常规模板时，模板片段会发送给 AI 作为写法参考；不适合时将单独生成，不使用参考片段。';
+        if (restoredReference) {
+          const saved = restoredReference;
+          restoredReference = null;
+          const index = cases.findIndex(item => item.id === saved.caseId);
+          if (index >= 0) {
+            const department = form.elements.department.value;
+            caseSelect.value = String(index);
+            suppressCaseConfirm = true;
+            caseSelect.dispatchEvent(new Event('change'));
+            form.elements.department.value = department;
+            const chapterIndex = cases[index].chapters.findIndex(chapter => chapter.id === saved.chapterId);
+            if (chapterIndex >= 0) {
+              chapterSelect.value = String(chapterIndex);
+              chapterSelect.dispatchEvent(new Event('change'));
+            }
+            suppressCaseConfirm = false;
           }
-          suppressCaseConfirm = false;
+          saveDraft();
         }
-        saveDraft();
-      }
-    })
-    .catch(() => { caseStatus.textContent = '病例目录加载失败，请刷新页面重试。'; });
+      })
+      .catch(() => { caseStatus.textContent = '病例目录加载失败，请刷新页面重试。'; });
+  }
 
   function clearCaseFields() {
     for (const name of FIELD_NAMES) if (name !== 'department') form.elements[name].value = '';

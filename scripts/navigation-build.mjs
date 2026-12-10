@@ -130,11 +130,12 @@ export function renderPageNavigation(source, file) {
   return source;
 }
 
-export function writeBuiltNavigation(directory) {
+export function writeBuiltNavigation(directory, {recordsEnabled = true} = {}) {
   // Publishing uses a lightweight index/home and a separate compiled library.
   // Keep this transformation after both compilers, which write their own HTML.
   const rendered = new Map();
   for (const file of new Set(NAV_SURFACES.map(surface => surface.file))) {
+    if (file === 'index.html' && !recordsEnabled) continue;
     const published = file === 'index.html' ? ['library.html']
       : file === 'home.html' ? ['home.html', 'index.html'] : [file];
     for (const target of published) {

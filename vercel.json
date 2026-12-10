@@ -97,6 +97,14 @@
       "destination": "/note.html"
     },
     {
+      "source": "/writer",
+      "destination": "/writer.html"
+    },
+    {
+      "source": "/writer/",
+      "destination": "/writer.html"
+    },
+    {
       "source": "/tools",
       "destination": "/tools.html"
     },

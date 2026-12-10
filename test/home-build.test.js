@@ -5,7 +5,7 @@ import {buildHome} from '../scripts/build-home.mjs';
 
 test('homepage build keeps public entries while loading no clinical script chain', () => {
   const html=buildHome(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'));
-  for(const path of ['/bl','/tools','/pathway','/note','/clinical','/materials','/study','/personal']) assert(html.includes('href="'+path+'"'));
+  for(const path of ['/bl','/tools','/pathway','/writer','/clinical','/materials','/study','/personal']) assert(html.includes('href="'+path+'"'));
   assert(!html.includes('id="libraryShell"'));
   assert(!html.includes('id="patientForm"'));
   const scripts=[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]);

@@ -66,7 +66,7 @@ test('normal build consumes registry changes from a clean copy without exposing 
   }
   const dist = path.join(temporary, 'dist');
   assert.ok(!fs.existsSync(dist), 'no previous build is copied');
-  const build = () => promisify(execFile)(process.execPath, ['scripts/build-home.mjs'],
+  const build = () => promisify(execFile)(process.execPath, ['scripts/build-home.mjs', '--with-record-templates'],
     {cwd: temporary, timeout: 60000, maxBuffer: 1024 * 1024});
   function publishedFiles(directory, prefix = '') {
     return fs.readdirSync(directory, {withFileTypes: true}).flatMap(entry => {
@@ -104,7 +104,7 @@ test('normal build consumes registry changes from a clean copy without exposing 
   // Every page shows the five destinations, so renaming one changes every page with a navigation.
   assert.deepEqual(changed.sort(), ['404.html', 'admin.html', 'classification.html', 'clinical.html', 'duty-orders.html', 'duty.html',
     'ecg.html', 'home.html', 'index.html', 'labs.html', 'library.html', 'materials-library.html', 'materials.html', 'note.html', 'pathway.html', 'personal.html',
-    'search.html', 'study.html', 'tools.html']);
+    'search.html', 'study.html', 'tools.html', 'writer.html']);
   // One navigation link per page (library.html also carries the hidden workspace header), plus the 资料 page's title.
   assert.equal(occurrences, 21, 'navigation links follow the registered label');
 });

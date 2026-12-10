@@ -32,9 +32,10 @@
 <main id="homeContent" class="ws-main" tabindex="-1">
   <div class="ws-heading">
     <div><h1>个人工作台</h1><p>临床记录、医学资料与个人学习</p></div>
-    <a class="ws-button ws-button-primary" href="/note"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>AI 病历生成</a>
+    <a class="ws-button ws-button-primary" href="/writer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>病历书写台</a>
   </div>
   <div class="ws-columns">
+    <!-- records-only -->
     <div class="ws-stack">
       <section class="ws-panel" aria-labelledby="ws-resume-title">
         <div class="ws-panel-heading"><h2 id="ws-resume-title">继续使用</h2><a class="ws-text-link" href="/personal">访问记录</a></div>
@@ -65,7 +66,8 @@
         <a class="home-quick-pathway ws-text-link" href="/pathway">骨科临床路径中心 <span aria-hidden="true">→</span></a>
       </section>
     </div>
-    <div class="ws-stack">
+    <!-- /records-only -->
+    <!-- records-only --><div class="ws-stack"><!-- /records-only -->
       <section class="ws-panel" aria-labelledby="ws-common-title">
         <div class="ws-panel-heading"><h2 id="ws-common-title">常用内容</h2><a class="ws-text-link" href="/clinical">查看临床栏目</a></div>
         <div class="ws-rows">
@@ -81,7 +83,7 @@
         <div class="ws-panel-heading"><h2 id="ws-learning-title">学习</h2><a class="ws-text-link" href="/study">进入学习</a></div>
         <a class="ws-row" href="/ecg/quiz"><span><strong>心电图病例练习</strong><small>使用现有病例复习判读要点</small></span><b aria-hidden="true">›</b></a>
       </section>
-    </div>
+    <!-- records-only --></div><!-- /records-only -->
   </div>
   <footer class="ws-footer">哈基米工作站 · 教学示例与临床参考</footer>
 </main>

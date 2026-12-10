@@ -105,19 +105,21 @@
 
     <a class="note-back-to-checklist" href="#noteFrameHeading">返回病历清单 ↓</a>
     <details id="noteLegacyTools" class="note-details">
-      <summary>参考模板与单份文书工具</summary>
-    <label class="note-field note-wide">参考现有教学病例（可选）
-      <select id="noteCase"><option value="">不选择参考病例</option></select>
-    </label>
-    <label class="note-field note-wide">参考章节
-      <select id="noteChapter" disabled><option value="">选择病例后查看</option></select>
-    </label>
-    <p id="noteCaseStatus" class="note-tip" role="status">适合常规模板时，模板片段会发送给 AI 作为写法参考；不适合时将单独生成，不使用参考片段。</p>
-    <label class="note-field note-wide" id="noteReferenceWrap" hidden>教学病例原文
-      <textarea id="noteReference" rows="8" readonly></textarea>
-    </label>
+      <summary><!-- records-only -->参考模板与<!-- /records-only -->单份文书工具</summary>
+    <div id="noteTemplateReference" hidden>
+      <label class="note-field note-wide">参考现有教学病例（可选）
+        <select id="noteCase"><option value="">不选择参考病例</option></select>
+      </label>
+      <label class="note-field note-wide">参考章节
+        <select id="noteChapter" disabled><option value="">选择病例后查看</option></select>
+      </label>
+      <p id="noteCaseStatus" class="note-tip" role="status">适合常规模板时，模板片段会发送给 AI 作为写法参考；不适合时将单独生成，不使用参考片段。</p>
+      <label class="note-field note-wide" id="noteReferenceWrap" hidden>教学病例原文
+        <textarea id="noteReference" rows="8" readonly></textarea>
+      </label>
+    </div>
     <label class="note-field note-wide">参考片段（可选，最多 1000 字）
-      <textarea name="referenceText" maxlength="1000" rows="4" placeholder="可从原文复制并编辑参考片段；请先删除姓名、住院号等身份信息。片段将发送给 AI。"></textarea>
+      <textarea name="referenceText" maxlength="1000" rows="4" placeholder="仅填写虚构教学参考片段。片段将发送给 AI。"></textarea>
     </label>
     <h2>每日病程 <small>生成单份术前或术后病程时填写</small></h2>
     <label class="note-field">当日变化所属阶段
@@ -143,7 +145,7 @@
         <label><input type="checkbox" data-batch-type="spec">专科检查</label>
         <label><input type="checkbox" data-batch-type="preDaily">术前病程记录</label>
         <label><input type="checkbox" data-batch-type="postDaily">术后病程记录</label>
-        <label><input type="checkbox" data-batch-type="caseChapter">所选参考章节</label>
+        <!-- records-only --><label><input type="checkbox" data-batch-type="caseChapter">所选参考章节</label><!-- /records-only -->
       </div>
       <div class="note-batch-controls">
         <button type="button" id="noteGenerateSet" class="note-button">生成所选文书（4 份）</button>
@@ -152,7 +154,7 @@
     </fieldset>
     <p class="note-tip">也可单独生成一份；重新生成同类型、同一天的文书前会确认替换。</p>
     <div class="note-actions" role="group" aria-label="选择要生成的文书">
-      <button type="button" data-type="caseChapter">生成所选章节</button>
+      <!-- records-only --><button type="button" data-type="caseChapter">生成所选章节</button><!-- /records-only -->
       <button type="button" data-type="spec">专科检查</button>
       <button type="button" data-type="first">首次病程记录</button>
       <button type="button" data-type="preDaily">术前病程记录</button>
@@ -206,6 +208,7 @@
         <label class="note-frame-confirm"><input id="noteFrameConfirmed" type="checkbox">我已核对本章内容</label>
         <p id="noteFrameSectionModel" class="note-tip" hidden></p>
         <div class="note-frame-shortcuts">
+          <button type="button" id="noteFrameOrthoExam" class="note-button note-secondary" hidden>打开骨科查体书写器</button>
           <button type="button" id="noteFrameCopySection" class="note-button note-secondary" disabled>复制本章</button>
           <button type="button" id="noteFrameConfirmNext" class="note-button note-secondary" disabled>核对完成，继续下一项</button>
         </div>
@@ -265,6 +268,8 @@
 <script defer src="/note-workflow.js?v=20261116"></script>
 <script defer src="/note-documents.js?v=20261116"></script>
 <script defer src="/note.js?v=20261115-note2"></script>
+<script defer src="/ortho-exam-scenarios.js?v=1"></script>
+<script defer src="/ortho-exam.js?v=1"></script>
 <script defer src="/note-case.js?v=20261117"></script>
 <script defer src="/workspace.js?v=20261009-layout1"></script>
 </body>

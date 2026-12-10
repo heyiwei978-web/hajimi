@@ -80,6 +80,10 @@
     "tools-polish.css": {
       "important": 2,
       "colorLiterals": 5
+    },
+    "writer.css": {
+      "important": 0,
+      "colorLiterals": 13
     }
   }
 }

@@ -1,15 +1,16 @@
 {
   "type": "module",
   "dependencies": {
-    "@vercel/blob": "2.8.2"
+    "@vercel/blob": "2.9.0"
   },
   "scripts": {
     "test": "node --test test/*.test.js",
     "lint": "node scripts/code-style.mjs && node scripts/css-guard.mjs",
     "audit:clinical": "node scripts/audit-clinical-library.mjs",
     "build": "node scripts/build-home.mjs",
+    "build:local": "node scripts/build-home.mjs --with-record-templates",
     "sync:nav": "node scripts/navigation-build.mjs",
-    "test:browser": "npm run build && node --test e2e/*.test.cjs",
+    "test:browser": "npm run build:local && node --test e2e/*.test.cjs",
     "audit:quality": "node scripts/clinical-quality-audit.mjs",
     "audit:quality:check": "node scripts/clinical-quality-audit.mjs --check",
     "audit:operative": "node scripts/operative-conditional-audit.mjs",
