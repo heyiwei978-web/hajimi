@@ -3,9 +3,11 @@
    《Rockwood and Green's Fractures in Adults》第10版第57章（股骨干骨折）。
    默认按成人交通伤所致单纯闭合性股骨干中段横形骨折（AO/OTA 32A3）、血流动力学稳定、无其他系统损伤、股骨颈薄层CT无骨折书写：
    入院后胫骨结节骨牵引，入院后第1天（伤后24小时内）牵引床闭合复位、扩髓顺行交锁髓内钉静态锁定；术中透视复核股骨颈、对比旋转与长度、
-   麻醉下检查同侧膝关节稳定性；术后按耐受负重，观察脂肪栓塞综合征。开放性骨折、合并股骨颈骨折或多发伤损伤控制者另作病种包。
+   麻醉下检查同侧膝关节稳定性；术后按耐受负重，观察脂肪栓塞综合征。开放性骨折或多发伤损伤控制者另作病种包；合并同侧股骨颈骨折者用下方关联包。
    参考：AO Surgery Reference — Femoral shaft（antegrade nailing）；Bone 等 股骨干骨折早期固定（JBJS Am 1989）；
    Tornetta 等 同侧股骨颈骨折薄层CT筛查（JBJS Am 2007）；StatPearls: Femoral Shaft Fractures、Fat Embolism Syndrome。
+   关联包：合并同侧无移位股骨颈骨折（Garden Ⅱ型，X线漏诊、薄层CT证实），伤后24小时内先以3枚空心螺钉倒三角形固定股骨颈，
+   再经膝关节入路扩髓逆行交锁髓内钉固定股骨干（钉尖达小转子水平），术后足尖着地负重至术后8周，随访股骨头坏死至伤后2年。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -87,10 +89,65 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：合并同侧无移位股骨颈骨折（X线漏诊、薄层CT证实），伤后24小时内先以3枚空心螺钉固定股骨颈，再行股骨干逆行髓内钉固定，术后足尖着地负重。
+  const NECK = '{side}股骨颈经颈型完全性骨折，骨折无移位（Garden Ⅱ型）';
+  const neck = variant([
+    ['admission', 'aux', '骨盆正位X线及股骨颈薄层CT未见股骨颈及骨盆骨折。', '骨盆正位X线未见明显股骨颈骨折线，股骨颈薄层CT示' + NECK + '，骨盆未见骨折。'],
+    ['first', 'basis', '3. X线示' + FRACTURE + '。', '3. X线示' + FRACTURE + '；股骨颈薄层CT示' + NECK + '。'],
+    ['first', 'differential', '1. 同侧股骨颈骨折：股骨干骨折可合并隐匿性股骨颈骨折，本例股骨颈薄层CT未见骨折，可排除，术中透视复核。', '1. 股骨转子间骨折：CT示骨折线位于股骨颈中部，转子间区完整，不支持。'],
+    ['*', '', '股骨颈薄层CT未见骨折', '股骨颈薄层CT示' + NECK],
+    ['first', 'plan', '6. 成人股骨干骨折移位，血流动力学稳定，具备早期髓内钉固定指征，计划入院后' + TIMING + '行{treatment}。', '6. 股骨干骨折合并同侧股骨颈骨折，优先解剖复位固定股骨颈，再固定股骨干，计划入院后第1天（伤后24小时内）行{treatment}。'],
+    ['*', '', TIMING, '第1天'],
+    ['attending', 'opinion', '成人股骨干骨折移位，非手术治疗需长期卧床牵引，并发症多、畸形愈合率高，具备手术指征；患者血流动力学稳定，无其他系统损伤，于伤后24小时内行扩髓顺行交锁髓内钉固定，静态锁定，恢复长度、旋转及力线；术中透视复核股骨颈，麻醉下检查同侧膝关节稳定性；术后早期负重活动，观察脂肪栓塞综合征。', '股骨干骨折合并同侧无移位股骨颈骨折，股骨颈骨折一旦移位将明显增加股骨头坏死及不愈合风险，应优先处理；患者血流动力学稳定，无其他系统损伤，于伤后24小时内先以3枚空心螺钉固定股骨颈，再经膝关节入路行扩髓逆行交锁髓内钉固定股骨干，髓内钉近端达小转子水平，静态锁定，恢复长度、旋转及力线；术中搬动及操作避免股骨颈骨折移位，麻醉下检查同侧膝关节稳定性；术后足尖着地负重，观察脂肪栓塞综合征。'],
+    ['attending', 'plan', '影像及髓内钉准备', '影像、空心螺钉及逆行髓内钉准备'],
+    ['preop', 'indication', '，成人股骨干骨折非手术治疗需长期卧床牵引，具备闭合复位髓内钉内固定指征。', '，合并' + NECK + '，具备股骨颈空心螺钉内固定及股骨干逆行髓内钉内固定指征。'],
+    ['preop', 'prep', '牵引床、C臂、扩髓器及髓内钉准备', '可透视手术床、C臂、空心螺钉、扩髓器及逆行髓内钉准备'],
+    ['preop', 'prep', '手术风险及替代治疗方案已沟通。', '手术风险（含股骨头坏死、股骨颈骨折不愈合及膝关节疼痛）及替代治疗方案已沟通。'],
+    ['preop', 'prep', '注意事项：牵引床闭合复位恢复长度及旋转；进钉点准确，导丝位于髓腔中央；逐级扩髓至大于主钉直径1.5mm；远端锁定前对比健侧确认旋转及长度；术毕透视复核股骨颈，', '注意事项：先固定股骨颈，搬动及操作时避免股骨颈骨折移位；3枚空心螺钉呈倒三角形平行置入，位于股骨颈中心区域，尖端距软骨下骨约5mm；逆行髓内钉进钉点位于髁间窝中央、Blumensaat线前方，钉尾埋入关节软骨下，钉尖达小转子水平；逐级扩髓至大于主钉直径1.5mm；锁定前对比健侧确认旋转及长度；术毕透视复核股骨颈螺钉位置，'],
+    ['operation', 'process', '满意后去除骨牵引，取仰卧位于骨科牵引床上，健肢外展屈髋屈膝置于腿架，会阴柱保护会阴部，{side}下肢纵向牵引，配合手法复位，透视见骨折长度恢复、对位对线良好，常规消毒铺巾。\n于大转子顶点近端约{{5cm|6cm}}作纵切口，长约{{3cm|4cm}}，切开臀肌筋膜，钝性分离至' + ENTRY + '，透视下插入导针，确认正侧位均位于髓腔轴线上，开口后插入球头导丝，配合复位器通过骨折端至股骨远端髓腔中央，测量髓内钉长度。\n逐级扩髓至大于主钉直径1.5mm，插入' + NAIL + '通过骨折端至合适深度。透视对比健侧小转子轮廓及骨折端皮质厚度，确认旋转及长度恢复后，透视下徒手置入远端锁定螺钉2枚，经瞄准器置入近端锁定螺钉{{2枚|1枚}}，安装尾帽，内固定型号见植入物登记。\n透视股骨全长正侧位示骨折复位良好，力线恢复，内固定位置满意；透视股骨颈正侧位未见骨折。', '满意后去除骨牵引，取仰卧位于可透视手术床，{side}臀部垫薄枕，常规消毒铺巾，{side}下肢消毒包裹，可自由活动。\n先固定股骨颈：助手维持{side}下肢中立位，透视正侧位确认股骨颈骨折无移位，于大转子下方作外侧纵切口，长约{{3cm|4cm}}，按倒三角形平行打入3枚导针，透视确认导针位于股骨颈中心区域、正侧位均平行、尖端距软骨下骨约5mm，测深后依次置入3枚7.3mm空心螺钉，透视示股骨颈骨折无移位，螺钉位置满意。\n再行股骨干逆行髓内钉固定：{side}膝关节屈曲约40°置于三角垫上，于髌腱内侧作纵切口，长约{{3cm|4cm}}，显露髁间窝，于髁间窝中央、Blumensaat线前方插入导针，透视正侧位确认位置后开口，插入球头导丝，配合手法复位通过骨折端至小转子水平，测量髓内钉长度。逐级扩髓至大于主钉直径1.5mm，插入股骨逆行髓内钉，钉尾埋入关节软骨下，钉尖达小转子水平，与股骨颈螺钉无干扰。透视对比健侧小转子轮廓及骨折端皮质厚度，确认旋转及长度恢复后，经瞄准器置入远端锁定螺钉2枚，透视下徒手由前向后置入近端锁定螺钉2枚，安装尾帽，内固定型号见植入物登记。\n透视股骨全长及股骨颈正侧位示股骨干骨折复位良好，力线恢复，股骨颈骨折无移位，内固定位置满意。'],
+    ['operation', 'process', '冲洗切口，逐层缝合，无菌敷料包扎。', '冲洗膝关节腔及各切口，逐层缝合，无菌敷料包扎。'],
+    ['operation', 'process', '可触及，会阴部皮肤完整，安返病房。', '可触及，安返病房。'],
+    ['postop', 'brief', '下于牵引床上行{treatment}', '下行{treatment}'],
+    ['postop', 'brief', '历时{{约1.5小时|约2小时|约1小时}}，闭合复位满意，扩髓后' + NAIL + '固定，远端及近端静态锁定，股骨颈未见骨折，', '历时{{约2.5小时|约2小时|约3小时}}，先以3枚空心螺钉固定股骨颈，再闭合复位扩髓后股骨逆行髓内钉固定股骨干，远端及近端静态锁定，股骨颈骨折无移位，'],
+    ['postop', 'management', '扶拐下地，按耐受负重。', '扶双拐下地，{side}下肢足尖着地负重。'],
+    ['postday-1', 'plan', '扶拐下地，按耐受负重；复查{side}股骨全长正侧位X线。', '扶双拐下地，{side}下肢足尖着地负重；复查{side}股骨全长正侧位及髋关节正侧位X线。'],
+    ['postday-2', 'exam', '{{复查X线示骨折复位良好，力线恢复，内固定位置满意。|}}', '{{复查X线示股骨干骨折复位良好，力线恢复，股骨颈骨折无移位，内固定位置满意。|}}'],
+    ['postday-2', 'plan', '继续扶拐按耐受负重行走', '继续扶双拐足尖着地负重行走'],
+    ['postday-3', 'exam', '扶拐可独立行走。', '扶双拐可独立行走，{side}下肢足尖着地。'],
+    ['discharge', 'course', '扩髓后' + NAIL + '固定并静态锁定，术中透视股骨颈未见骨折，', '先以3枚空心螺钉固定股骨颈，再扩髓后股骨逆行髓内钉固定股骨干并静态锁定，'],
+    ['discharge', 'course', '术后予镇痛、VTE预防及早期负重功能训练，', '术后予镇痛、VTE预防及足尖着地负重下功能训练，'],
+    ['discharge', 'course', '复查X线示骨折复位良好，力线恢复，内固定位置满意。', '复查X线示股骨干骨折复位良好，力线恢复，股骨颈骨折无移位，内固定位置满意。'],
+    ['discharge', 'status', '扶拐可独立行走。', '扶双拐可独立行走，{side}下肢足尖着地负重。'],
+    ['discharge', 'orders', '2. 扶拐按耐受负重行走，复查X线示骨痂形成后逐步弃拐；', '2. 扶双拐行走，{side}下肢足尖着地负重至术后8周，复查X线示股骨颈及股骨干骨折愈合后逐步增加负重；'],
+    ['discharge', 'orders', '5. 术后6周、3个月、6个月门诊复查{side}股骨全长正侧位X线。', '5. 术后6周、3个月、6个月、12个月、24个月门诊复查{side}股骨全长正侧位及髋关节正侧位X线，观察骨折愈合及股骨头坏死。'],
+    ['discharge', 'orders', '大腿疼痛加重或畸形', '髋部或大腿疼痛加重、下肢畸形']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-femoral-shaft', title: '股骨干骨折 · 顺行交锁髓内钉内固定', diagnosis: '{side}股骨干骨折',
       treatment: {kind: 'surgery', name: '{side}股骨干骨折闭合复位髓内钉内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第57章、AO Surgery Reference（Femoral shaft）、Bone 等（JBJS Am 1989）、Tornetta 等（JBJS Am 2007）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第57章、AO Surgery Reference（Femoral shaft）、Bone 等（JBJS Am 1989）、Tornetta 等（JBJS Am 2007）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-femoral-shaft-neck', extends: 'pack-guke-femoral-shaft', title: '股骨干骨折合并同侧股骨颈骨折 · 空心螺钉＋逆行髓内钉',
+      diagnosis: '{side}股骨干骨折合并同侧股骨颈骨折', treatment: {kind: 'surgery', name: '{side}股骨颈骨折空心螺钉内固定、股骨干骨折逆行髓内钉内固定术'}, docs: neck,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第57章（同侧股骨颈及股骨干骨折优先固定股骨颈）、Tornetta 等（JBJS Am 2007）、Boulton & Pollak 同侧股骨颈及股骨干骨折循证综述（Injury 2015）、AO Surgery Reference（Femoral shaft：retrograde nailing）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('股骨干骨折病种包格式有误：', errors);
 })();

@@ -6,6 +6,7 @@
    伴桡骨头脱位（孟氏骨折）或下尺桡关节脱位（盖氏骨折）者另作关联包。
    参考：AO Surgery Reference — Forearm shaft（Henry approach，ulnar approach，compression plating）；Schemitsch & Richards 桡骨弓与前臂旋转功能（JBJS Am 1992）；
    StatPearls: Forearm Fractures、Acute Compartment Syndrome。
+   关联包：开放性骨折（Gustilo Ⅱ型），入院当天急诊清创冲洗后同期钢板内固定、创口一期缝合，头孢唑林用至伤口缝合后24小时，破伤风主被动免疫。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -85,10 +86,61 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：开放性骨折（Gustilo Ⅱ型），入院当天急诊彻底清创后同期钢板内固定，创口一期缝合。
+  const WOUND = '{{#创口长度:3cm|2cm|5cm}}';
+  const open = variant([
+    ['admission', 'hpi', '伤后即感{side}前臂疼痛、肿胀，畸形，前臂不能旋转，', '伤后即感{side}前臂疼痛、肿胀，畸形，前臂尺侧皮肤破裂出血，前臂不能旋转，'],
+    ['admission', 'hpi', '{{急诊X线提示尺桡骨双骨折，予长臂石膏托固定后收入院|外院X线提示尺桡骨双骨折，予长臂石膏托固定后转入我院}}。', '急诊X线提示尺桡骨双骨折，予创口无菌敷料覆盖、长臂石膏托临时固定，静脉滴注头孢唑林；既往破伤风疫苗接种史不详，急诊注射破伤风疫苗及人破伤风免疫球蛋白后收入院。'],
+    ['admission', 'specialty', '长臂石膏托固定在位，拆除后见{side}前臂中段{{明显肿胀|中度肿胀}}，{{皮肤完整，未见张力性水疱|皮肤完整，局部瘀斑}}，', '创口无菌敷料覆盖，长臂石膏托固定在位，拆除后见{side}前臂中段{{明显肿胀|中度肿胀}}，尺侧见长约' + WOUND + '横行创口，创缘轻度挫伤，少量渗血，深达尺骨骨折端，创口内少量泥沙污染，周围软组织无广泛挫伤及剥脱，'],
+    ['admission', 'aux', '上尺桡关节及下尺桡关节对位正常，', '软组织内未见异物影，上尺桡关节及下尺桡关节对位正常，'],
+    ['first', 'features', '查体：{side}前臂中段肿胀、成角畸形，', '查体：{side}前臂中段肿胀、成角畸形，尺侧见长约' + WOUND + '创口与骨折端相通，'],
+    ['first', 'basis', '3. X线示' + FRACTURE + '。', '3. X线示' + FRACTURE + '。\n4. 前臂尺侧创口长约' + WOUND + '，与骨折端相通，轻度污染，周围软组织无广泛挫伤及剥脱，Gustilo-Anderson Ⅱ型。'],
+    ['first', 'plan', '2. 长臂石膏托固定，患肢抬高、冰敷，多模式镇痛。', '2. 创口无菌敷料覆盖，长臂石膏托临时固定，患肢抬高，多模式镇痛；静脉滴注头孢唑林预防感染，已注射破伤风疫苗及人破伤风免疫球蛋白。'],
+    ['first', 'plan', '6. 成人尺桡骨干双骨折移位，具备手术指征，', '6. 开放性尺桡骨干双骨折（Gustilo Ⅱ型），具备急诊清创及内固定指征，'],
+    ['*', '', '入院后' + TIMING, '入院当天急诊'],
+    ['attending', 'condition', '石膏托固定在位，', '创口敷料少量渗血，石膏托固定在位，'],
+    ['attending', 'opinion', '恢复桡骨弓，术后早期活动。', '恢复桡骨弓，术后早期活动。开放性骨折Gustilo Ⅱ型，创口污染轻、周围软组织条件允许，急诊彻底清创冲洗后同期钢板内固定，创口一期缝合；头孢唑林用至伤口缝合后24小时。'],
+    ['preop', 'indication', '具备切开复位内固定指征。', '具备切开复位内固定指征；开放性骨折（Gustilo Ⅱ型），具备急诊清创指征，彻底清创后同期内固定。'],
+    ['preop', 'prep', '前臂肿胀消退，皮肤条件允许手术；', '创口污染轻，周围软组织无广泛挫伤，具备清创后同期内固定条件；'],
+    ['preop', 'prep', '手术风险及替代治疗方案已沟通。', '手术风险（含感染及骨不连）及替代治疗方案已沟通。'],
+    ['preop', 'prep', '注意事项：桡骨经掌侧Henry入路，', '注意事项：先彻底清创，清除失活组织及异物，生理盐水低压脉冲冲洗，清创后更换器械及手套、重新消毒铺巾再行内固定；尺骨切口由创口向近、远端延长；桡骨经掌侧Henry入路，'],
+    ['operation', 'process', '常规消毒铺巾，驱血后止血带充气。\n先沿尺骨皮下缘于尺侧腕伸肌与尺侧腕屈肌间隙作纵切口，长约{{8cm|10cm}}，显露尺骨骨折端，见尺骨中1/3骨折，骨折端移位，嵌夹软组织；', '先以生理盐水刷洗创口周围皮肤，常规消毒铺巾，止血带不充气。\n清创：切除创缘挫伤皮肤约2mm，清除创口内泥沙、异物及失活的皮下组织、筋膜和肌肉，见创口与尺骨骨折端相通，骨折端轻度污染，刮除骨折端污染组织，保留有软组织附着的骨块；以生理盐水{{#冲洗量:6L|9L}}低压脉冲冲洗创口及骨折端。清创后更换手术器械及手套，重新消毒铺巾，驱血后止血带充气。\n将尺侧创口沿尺骨皮下缘向近、远端纵行延长，长约{{8cm|10cm}}，于尺侧腕伸肌与尺侧腕屈肌间隙显露尺骨骨折端，见尺骨中1/3骨折，骨折端移位，嵌夹软组织；'],
+    ['operation', 'process', '{{桡骨切口留置引流管1根|未留置引流管}}，缝合皮下及皮肤', '尺侧切口留置引流管1根，无张力一期缝合皮下及皮肤'],
+    ['postop', 'brief', '经尺骨皮下缘入路及桡骨掌侧Henry入路分别以锁定加压钢板加压固定，', '彻底清创冲洗后，经尺骨皮下缘（延长创口）及桡骨掌侧Henry入路分别以锁定加压钢板加压固定，创口一期缝合，'],
+    ['*', '', '预防性抗菌药物术后24小时内停用', '头孢唑林用至伤口缝合后24小时停用'],
+    ['postop', 'watch', '警惕骨筋膜室综合征、出血及桡神经浅支损伤。', '警惕骨筋膜室综合征、出血、切口感染及桡神经浅支损伤。'],
+    ['postday-2', 'plan', '{{拔除引流管，|}}切口换药；', '拔除引流管，切口换药；'],
+    ['discharge', 'admission', '查体{side}前臂中段肿胀、成角畸形，', '查体{side}前臂中段肿胀、成角畸形，尺侧长约' + WOUND + '创口与骨折端相通，'],
+    ['discharge', 'course', '入院后予石膏托固定、抬高患肢、镇痛及骨筋膜室观察，', '入院后予创口无菌敷料覆盖、石膏托临时固定、静脉滴注头孢唑林及破伤风预防，'],
+    ['discharge', 'course', '尺骨、桡骨分别以锁定加压钢板加压固定，', '彻底清创冲洗后尺骨、桡骨分别以锁定加压钢板加压固定，创口一期缝合，'],
+    ['discharge', 'orders', '手指麻木或屈伸受限。', '手指麻木或屈伸受限。\n6. 按破伤风疫苗全程免疫程序完成后续接种。']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-forearm-shaft', title: '尺桡骨干双骨折 · 钢板内固定', diagnosis: '{side}尺桡骨干双骨折',
       treatment: {kind: 'surgery', name: '{side}尺桡骨干双骨折切开复位钢板内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第42章、AO Surgery Reference（Forearm shaft）、桡骨弓研究（JBJS Am 1992）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第42章、AO Surgery Reference（Forearm shaft）、桡骨弓研究（JBJS Am 1992）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-forearm-shaft-open', extends: 'pack-guke-forearm-shaft', title: '尺桡骨干开放性双骨折（Gustilo Ⅱ型）· 急诊清创＋钢板内固定',
+      diagnosis: '{side}尺桡骨干开放性双骨折（Gustilo Ⅱ型）', treatment: {kind: 'surgery', name: '{side}尺桡骨干开放性骨折清创、切开复位钢板内固定术'}, docs: open,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第42章（开放性前臂骨干骨折清创后可同期内固定）、EAST 开放性骨折预防性抗菌药物指南（J Trauma 2011）、外伤后破伤风疫苗和被动免疫制剂使用指南（2019年版）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('尺桡骨干双骨折病种包格式有误：', errors);
 })();

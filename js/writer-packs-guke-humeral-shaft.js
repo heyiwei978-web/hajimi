@@ -5,7 +5,7 @@
    入院后第2天经前外侧入路（劈开肱肌，远端于肱肌与肱桡肌间隙保护桡神经）4.5mm窄型锁定加压钢板加压固定书写。
    参考：AO Surgery Reference — Humeral shaft（anterolateral approach，plate fixation：骨折两端各6层皮质）；
    非手术治疗可接受范围：前后成角≤20°、内翻成角≤30°、短缩≤3cm（Klenerman，JBJS Br 1966）；StatPearls: Humeral Shaft Fractures、Radial Nerve Injury。
-   伴桡神经损伤的关联包待负责人指定后再加。
+   关联包：伴桡神经损伤（伤后即出现垂腕），术中沿桡神经向近端探查至骨折端并松解，术后伸腕支具保护、肌电图随访。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -86,10 +86,67 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：伴桡神经损伤（伤后即出现垂腕），手术固定骨折同时探查、松解桡神经。
+  const PALSY = '伸腕、伸指及伸拇不能，虎口区背侧感觉减退';
+  const radial = variant([
+    ['admission', 'hpi', '{side}上肢不能活动，无手指麻木，', '{side}上肢不能活动，同时出现{side}手背桡侧麻木，不能伸腕、伸指，'],
+    ['admission', 'specialty', RADIAL + '；', '呈垂腕畸形，' + PALSY + '，伸腕肌力{{#伸腕肌力:0级|1级}}；'],
+    ['first', 'basis', '3. X线示' + FRACTURE + '。', '3. X线示' + FRACTURE + '。\n4. 伤后即出现垂腕，伸指、伸拇不能，虎口区背侧感觉减退，为桡神经损伤。'],
+    ['first', 'differential', '1. 桡神经损伤：肱骨中段骨折邻近桡神经沟，本例' + RADIAL + '，不支持，已列入观察。', '1. 臂丛神经损伤：肩外侧感觉正常，三角肌可收缩，正中神经及尺神经支配区感觉运动正常，可排除；本例为肱骨中段骨折移位所致桡神经损伤。'],
+    ['first', 'plan', '3. 观察手指血运及桡神经功能（伸腕、伸指、伸拇及虎口区感觉）。', '3. 观察手指血运及桡神经功能（伸腕、伸指、伸拇及虎口区感觉）；佩戴伸腕支具维持腕关节背伸位，腕关节及手指被动活动；计划伤后3周行肌电图及神经传导检查。'],
+    ['first', 'plan', '计划入院后' + TIMING + '行{treatment}。', '合并桡神经损伤，计划入院后' + TIMING + '行{treatment}。'],
+    ['attending', 'condition', '无手指麻木，', '仍有手背桡侧麻木，'],
+    ['attending', 'opinion', '术中显露并保护桡神经，术后早期活动肩、肘关节。', '术后早期活动肩、肘关节。合并桡神经损伤，为骨折移位所致闭合性损伤，术中沿桡神经向近端探查至骨折端，明确神经连续性并松解，术后伸腕支具保护。'],
+    ['preop', 'summary', '术前桡神经功能正常。', '术前' + PALSY + '。'],
+    ['preop', 'indication', '具备切开复位内固定指征。', '具备切开复位内固定指征；合并桡神经损伤，术中探查桡神经。'],
+    ['preop', 'prep', '术前桡神经功能正常，已记录', '术前桡神经损伤表现（垂腕，伸指、伸拇不能，虎口区背侧感觉减退）已记录'],
+    ['preop', 'prep', '手术风险（含桡神经损伤）', '手术风险（含桡神经功能恢复不完全）'],
+    ['preop', 'prep', '切口远端于肱肌与肱桡肌间隙辨认并保护桡神经，钢板远端不压迫桡神经；', '切口远端于肱肌与肱桡肌间隙辨认桡神经，向近端追踪至骨折端探查、松解，钢板不压迫桡神经；'],
+    ['operation', 'process', '于切口远端肱肌与肱桡肌间隙辨认桡神经，橡皮条牵开保护。', '于切口远端肱肌与肱桡肌间隙辨认桡神经，沿神经向近端追踪，切开外侧肌间隔，显露桡神经至骨折端。'],
+    ['operation', 'process', '嵌夹肌肉组织，桡神经连续性完好，未受骨折端卡压。', '嵌夹肌肉组织；桡神经连续性完好，跨骨折端处{{受骨折端顶压|受骨折端牵拉}}，局部挫伤、水肿，未断裂。松解桡神经周围血肿及粘连组织，将神经自骨折端游离，橡皮条牵开保护。'],
+    ['operation', 'process', '再次检查桡神经完整，未被钢板压迫。', '再次检查桡神经连续性完整，未被钢板及螺钉压迫，记录神经与钢板的位置关系。'],
+    ['postop', 'brief', '术中显露并保护桡神经，', '术中探查见桡神经连续性完好、局部挫伤，予松解保护，'],
+    ['postop', 'management', '麻醉作用消退后检查并记录伸腕、伸指、伸拇及虎口区感觉，开始手指、腕关节主动活动；', '麻醉作用消退后检查并记录伸腕、伸指、伸拇及虎口区感觉，与术前对照；佩戴伸腕支具维持腕关节背伸位，开始腕关节及手指被动活动；'],
+    ['postop', 'watch', '警惕出血、桡神经损伤及骨筋膜室综合征。', '与术前对照，警惕出血及骨筋膜室综合征。'],
+    ['*', '', '无手指麻木', '手背桡侧麻木同前'],
+    ['*', '', RADIAL, PALSY],
+    ['postday-1', 'assessment', '桡神经功能正常。', '桡神经损伤表现同术前。'],
+    ['postday-1', 'plan', '手指、腕关节主动活动，', '伸腕支具保护，腕关节及手指被动活动，'],
+    ['postday-2', 'plan', '继续肩关节钟摆练习、被动前屈及肘关节主动屈伸训练。', '继续肩关节钟摆练习、被动前屈及肘关节主动屈伸训练，伸腕支具保护下腕关节及手指被动活动。'],
+    ['discharge', 'admission', '桡神经功能正常，', PALSY + '，'],
+    ['discharge', 'course', '术中显露并保护桡神经，', '术中探查见桡神经连续性完好、局部挫伤，予松解保护，'],
+    ['discharge', 'course', '术后予镇痛及肩、肘关节功能训练，', '术后予镇痛，伸腕支具保护，腕关节及手指被动活动，肩、肘关节功能训练，'],
+    ['discharge', 'course', '术后恢复顺利，桡神经功能正常，无明显并发症。', '桡神经损伤表现同术前，余恢复顺利，无明显并发症。'],
+    ['discharge', 'orders', '肘关节主动屈伸及手指、腕关节活动；', '肘关节主动屈伸及手指、腕关节被动活动；伸腕支具保护至伸腕功能恢复；'],
+    ['discharge', 'orders', '4. 术后6周、3个月门诊复查{side}肱骨正侧位X线。', '4. 术后6周、3个月门诊复查{side}肱骨正侧位X线；伤后3周、3个月、6个月复查肌电图，记录伸腕、伸指肌力及Tinel征位置。'],
+    ['discharge', 'orders', '上臂疼痛加重或畸形、手指麻木或伸腕伸指无力。', '上臂疼痛加重或畸形、手部麻木范围扩大。']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-humeral-shaft', title: '肱骨干骨折 · 前外侧入路钢板内固定', diagnosis: '{side}肱骨干骨折',
       treatment: {kind: 'surgery', name: '{side}肱骨干骨折切开复位钢板内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第37章、AO Surgery Reference（Humeral shaft）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第37章、AO Surgery Reference（Humeral shaft）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-humeral-shaft-radial', extends: 'pack-guke-humeral-shaft', title: '肱骨干骨折伴桡神经损伤 · 钢板内固定＋桡神经探查松解',
+      diagnosis: '{side}肱骨干骨折伴{side}桡神经损伤', treatment: {kind: 'surgery', name: '{side}肱骨干骨折切开复位钢板内固定、桡神经探查松解术'}, docs: radial,
+      ready: true, source: {author: 'Claude，按 Radial nerve palsy associated with fractures of the shaft of the humerus: a systematic review（J Bone Joint Surg Br 2005）、AO Surgery Reference（Humeral shaft）编写：闭合性骨折伴桡神经损伤多为神经失用，骨折需手术固定时同期探查桡神经', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('肱骨干骨折病种包格式有误：', errors);
 })();

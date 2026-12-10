@@ -6,6 +6,7 @@
    截骨块张力带固定，尺神经皮下前置书写；术后第2天开始肘关节主动辅助屈伸。
    参考：AO Surgery Reference — Distal humerus（olecranon osteotomy，double plating）；O'Driscoll 平行钢板固定原则（J Shoulder Elbow Surg 2005）；
    StatPearls: Distal Humerus Fractures；老年关节面严重粉碎（13C3）患者可行全肘关节置换，不在本包内。
+   关联包：伴尺神经损伤（伤后即出现小指及环指麻木、骨间肌无力），术中探查松解后前置，肌电图随访。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -87,10 +88,64 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：伴尺神经损伤（伤后即出现小指及环指麻木、骨间肌无力），术中探查松解后前置。
+  const PALSY = '小指及环指尺侧半感觉减退，骨间肌及小指展肌肌力{{#骨间肌肌力:3级|2级}}，夹纸试验阳性';
+  const ulnar = variant([
+    ['admission', 'hpi', '肘关节不能活动，无手指麻木，', '肘关节不能活动，同时出现{side}小指及环指麻木，'],
+    ['admission', 'specialty', ULNAR, PALSY],
+    ['first', 'features', '桡动脉搏动可触及，尺神经、正中神经及桡神经支配区感觉运动正常。', '桡动脉搏动可触及，' + PALSY + '，正中神经及桡神经支配区感觉运动正常。'],
+    ['first', 'basis', '3. X线及CT示' + FRACTURE + '。', '3. X线及CT示' + FRACTURE + '。\n4. 伤后即出现小指及环指尺侧半感觉减退、骨间肌肌力减弱，夹纸试验阳性，为尺神经损伤。'],
+    ['first', 'differential', '3. 尺神经及肱动脉损伤：' + ULNAR + '，桡动脉搏动可触及，不支持。', '3. 肱动脉损伤：桡动脉搏动可触及，手指末梢血运良好，不支持。\n4. 臂丛神经损伤：仅尺神经支配区异常，前臂内侧皮肤感觉正常，正中神经及桡神经支配区感觉运动正常，可排除；本例为骨折移位所致尺神经损伤。'],
+    ['first', 'plan', '桡动脉搏动及尺神经支配区感觉运动。', '桡动脉搏动及尺神经支配区感觉运动；计划伤后3周行肌电图及神经传导检查。'],
+    ['first', 'plan', '具备手术指征，消肿后计划', '具备手术指征，合并尺神经损伤，消肿后计划'],
+    ['attending', 'condition', '无手指麻木，', '仍有小指及环指麻木，'],
+    ['attending', 'condition', ULNAR, PALSY],
+    ['attending', 'opinion', '术中游离保护并前置尺神经。', '合并尺神经损伤，为骨折移位所致闭合性损伤，术中探查尺神经，明确神经连续性，松解后前置于皮下。'],
+    ['preop', 'summary', '术前尺神经功能正常。', '术前小指及环指尺侧半感觉减退，骨间肌肌力减弱。'],
+    ['preop', 'indication', '具备切开复位内固定指征。', '具备切开复位内固定指征；合并尺神经损伤，术中探查松解并前置尺神经。'],
+    ['preop', 'prep', '麻醉术前评估可耐受手术；', '麻醉术前评估可耐受手术；术前尺神经损伤表现（小指及环指尺侧半感觉减退、骨间肌肌力减弱）已记录；'],
+    ['preop', 'prep', '手术风险（含尺神经损伤、', '手术风险（含尺神经功能恢复不完全、'],
+    ['operation', 'process', '于肘管内辨认尺神经，向近、远端游离松解，橡皮条牵开保护。', '于肘管内辨认尺神经，见尺神经连续性完好，{{受内侧柱骨折端顶压|受骨折端牵拉}}，局部挫伤、水肿，未断裂；向近、远端游离松解，橡皮条牵开保护。'],
+    ['postop', 'brief', '尺神经移至皮下，', '术中探查见尺神经连续性完好、局部挫伤，松解后移至皮下，'],
+    ['postop', 'management', '检查并记录尺神经支配区感觉运动，', '检查并记录尺神经支配区感觉运动，与术前对照，'],
+    ['postop', 'watch', '尺神经支配区感觉运动，警惕出血、骨筋膜室综合征、尺神经功能障碍及切口皮肤坏死。', '尺神经支配区感觉运动（与术前对照），警惕出血、骨筋膜室综合征及切口皮肤坏死。'],
+    ['postday-1', 'change', '{{无手指麻木|小指轻度麻木}}', '小指及环指麻木同前'],
+    ['postday-1', 'exam', '{{小指及环指尺侧半感觉正常，骨间肌肌力正常|小指感觉轻度减退，骨间肌肌力正常}}', '小指及环指尺侧半感觉减退，骨间肌肌力同术前'],
+    ['postday-1', 'assessment', '术后一般情况平稳，', '术后一般情况平稳，尺神经损伤表现同术前，'],
+    ['postday-2', 'exam', '前臂软，手指血运及感觉运动正常。', '前臂软，手指血运正常，小指及环指尺侧半感觉减退同前。'],
+    ['postday-3', 'exam', '拔管口干燥；手指血运及感觉运动正常。', '拔管口干燥；手指血运正常，小指及环指尺侧半感觉减退同前。'],
+    ['discharge', 'admission', '肘后三角关系异常，影像示', '肘后三角关系异常，小指及环指尺侧半感觉减退，骨间肌肌力减弱，影像示'],
+    ['discharge', 'course', '截骨块张力带固定，术中出血', '截骨块张力带固定，术中探查见尺神经连续性完好、局部挫伤，松解后前置于皮下，术中出血'],
+    ['discharge', 'course', '预防性抗菌药物术后24小时内停用。', '预防性抗菌药物术后24小时内停用，尺神经损伤表现同术前。'],
+    ['discharge', 'status', '手指血运及感觉运动正常，尺神经支配区感觉正常。', '手指血运正常，小指及环指尺侧半感觉减退，骨间肌肌力同术前，正中神经及桡神经支配区感觉运动正常。'],
+    ['discharge', 'orders', '4. 术后2周、6周、3个月门诊复查{side}肘关节正侧位X线及功能。', '4. 术后2周、6周、3个月门诊复查{side}肘关节正侧位X线及功能；伤后3周、3个月、6个月复查肌电图，记录小指感觉、骨间肌肌力及Tinel征位置。']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-distal-humerus', title: '肱骨远端骨折 · 鹰嘴截骨双钢板内固定', diagnosis: '{side}肱骨远端骨折',
       treatment: {kind: 'surgery', name: '{side}肱骨远端骨折切开复位内固定、尺神经前置术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第39章、AO Surgery Reference（Distal humerus）、O\'Driscoll 平行钢板固定原则（J Shoulder Elbow Surg 2005）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第39章、AO Surgery Reference（Distal humerus）、O\'Driscoll 平行钢板固定原则（J Shoulder Elbow Surg 2005）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-distal-humerus-ulnar', extends: 'pack-guke-distal-humerus', title: '肱骨远端骨折伴尺神经损伤 · 双钢板内固定＋尺神经探查前置',
+      diagnosis: '{side}肱骨远端骨折伴{side}尺神经损伤', treatment: {kind: 'surgery', name: '{side}肱骨远端骨折切开复位内固定、尺神经探查松解前置术'}, docs: ulnar,
+      ready: true, source: {author: 'Claude，按 AO Surgery Reference（Distal humerus：ulnar nerve）、StatPearls（Distal Humerus Fractures、Ulnar Nerve Entrapment）编写：闭合性骨折伴尺神经损伤，术中探查明确连续性，松解后前置于皮下', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('肱骨远端骨折病种包格式有误：', errors);
 })();

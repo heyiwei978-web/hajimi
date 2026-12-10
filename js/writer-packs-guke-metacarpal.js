@@ -5,6 +5,7 @@
    入院后第2天经手背纵切口拉力螺钉加2.0mm微型锁定钢板固定，术中腱固定试验确认无旋转书写；术后早期主动活动。
    参考：AO Surgery Reference — Hand（metacarpal shaft fractures：任何旋转畸形、短缩>5mm 或成角超过可接受范围为手术指征）；
    StatPearls: Metacarpal Fractures；ASSH 手部骨折处理原则（安全位固定：掌指关节屈曲70°～90°、指间关节伸直）。
+   关联包：第五掌骨颈骨折（拳击手骨折）背侧成角伴假性爪形，Jahss手法闭合复位后经掌骨基底顺行髓内克氏针固定。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -83,10 +84,55 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：第五掌骨颈骨折（拳击手骨折），背侧成角超出可接受范围伴假性爪形，闭合复位经掌骨基底顺行髓内克氏针固定。
+  const ANGLE = '{{#成角:70°|60°|80°}}';
+  const PSEUDO = '伸指时小指掌指关节过伸、近侧指间关节伸直受限（假性爪形）';
+  const neck = variant([
+    ['*', '', CAUSE, '{{#致伤原因:握拳击打硬物|摔倒时握拳着地}}'],
+    ['*', '', FRACTURE, '{side}第五掌骨颈骨折，骨折端向背侧成角约' + ANGLE + '，掌骨头向掌侧屈曲'],
+    ['admission', 'hpi', '握拳无力，握拳时手指交叉，', '握拳无力，小指伸直受限，'],
+    ['admission', 'specialty', BONE + '干压痛明显，可触及骨擦感，相应掌骨头凹陷；握拳时患指旋转并与邻指交叉（剪刀指），指甲平面与邻指不一致。', '第五掌骨颈压痛明显，可触及骨擦感，握拳时第五掌骨头隆起消失，手掌尺侧可触及掌骨头；' + PSEUDO + '；握拳时手指无交叉，指甲平面一致。'],
+    ['*', '', BONE + '干压痛、骨擦感，握拳时患指与邻指交叉，', '第五掌骨颈压痛、骨擦感，' + PSEUDO + '，握拳时手指无交叉，'],
+    ['first', 'basis', '1. 明确手部扭伤史，', '1. 明确手部外伤史，'],
+    ['first', 'basis', '2. 查体' + BONE + '干压痛、骨擦感，握拳时患指旋转（剪刀指）。', '2. 查体第五掌骨颈压痛、骨擦感，掌骨头塌陷，' + PSEUDO + '。'],
+    ['first', 'differential', '2. 伸肌腱损伤：各指主动伸直正常，可排除。', '2. 伸肌腱损伤：被动屈曲掌指关节后小指近侧指间关节可主动完全伸直，伸直受限为掌骨颈背侧成角所致假性爪形，可排除。'],
+    ['first', 'plan', '6. 掌骨干斜形骨折伴旋转畸形及短缩，具备手术指征，', '6. 第五掌骨颈骨折背侧成角约' + ANGLE + '，伴假性爪形，超出可接受范围，具备手术指征，'],
+    ['attending', 'opinion', '掌骨干骨折伴旋转畸形，握拳时手指交叉，旋转畸形无法通过邻指代偿，非手术治疗遗留握持功能障碍，具备手术指征；斜形骨折以拉力螺钉加微型锁定钢板固定，术后早期主动活动，减少肌腱粘连及关节僵硬。', '第五掌骨颈骨折背侧成角约' + ANGLE + '，伴假性爪形，超出可接受范围，非手术治疗遗留掌骨头塌陷、握持时掌侧疼痛及伸指受限，具备手术指征；闭合复位后经第五掌骨基底顺行置入预弯克氏针髓内固定，不切开骨折端，术后早期主动活动。'],
+    ['preop', 'indication', '握拳时手指交叉，具备切开复位内固定指征。', '伴假性爪形，超出可接受范围，具备闭合复位髓内克氏针固定指征。'],
+    ['preop', 'prep', '注意事项：保护手背皮神经分支；牵开伸肌腱，纵行切开骨膜；纠正旋转及短缩，以被动腕关节屈伸（腱固定试验）确认各指指向舟骨结节、无交叉；骨折两端各2枚双皮质螺钉；钢板表面以骨膜覆盖，减少伸肌腱粘连。', '注意事项：以Jahss手法复位（屈曲掌指关节及近侧指间关节至90°，经近节指骨向背侧推顶掌骨头）；于第五掌骨基底背尺侧开孔，保护尺神经手背支；克氏针尖端预弯成弧形，顺行插入至掌骨头软骨下，针尖分散于掌骨头内，不穿出关节面；以腱固定试验确认各指指向舟骨结节、无交叉；针尾剪短埋于皮下。'],
+    ['operation', 'process', '于{side}手背' + BONE + '背侧作纵切口，长约{{4cm|5cm}}，切开皮肤及皮下组织，辨认并保护手背皮神经分支，将伸肌腱牵向一侧，纵行切开骨膜并骨膜下有限剥离，显露骨折端。\n术中见' + BONE + '干{{#骨折形态:长斜形|螺旋形}}骨折，骨折端短缩并旋转移位，嵌夹少量软组织。清除骨折端血肿及嵌夹组织，牵引纠正短缩，点式复位钳复位并纠正旋转，被动屈伸腕关节（腱固定试验）见各指指向舟骨结节，无交叉。垂直骨折线置入拉力螺钉{{2枚|1枚}}，再于掌骨背侧放置2.0mm微型锁定钢板中和固定，骨折两端各置入双皮质螺钉2枚，内固定型号见植入物登记。\n透视正位、斜位及侧位示骨折复位良好，掌骨长度恢复，内固定位置满意。再次腱固定试验确认无旋转畸形，被动屈伸掌指关节骨折端稳定。以骨膜覆盖钢板，', '先行闭合复位：屈曲小指掌指关节及近侧指间关节至90°，经近节指骨向背侧推顶掌骨头，同时于掌骨干背侧向掌侧加压，透视示掌骨颈成角纠正。\n于{side}第五掌骨基底背尺侧作长约1cm纵切口，钝性分离，保护尺神经手背支，以开口锥于基底背侧皮质斜行开孔。将{{#克氏针:2枚1.2mm克氏针|3枚1.0mm克氏针}}尖端预弯成弧形，经开孔顺行插入髓腔，通过骨折端后旋转针尖使其分散进入掌骨头，至软骨下，内固定型号见植入物登记。\n透视正位、斜位及侧位示骨折复位良好，掌骨颈成角纠正，克氏针未穿出关节面。被动屈伸腕关节（腱固定试验）见各指指向舟骨结节，无交叉，被动屈伸掌指关节骨折端稳定。针尾折弯剪短埋于皮下，'],
+    ['operation', 'process', '前臂掌侧支具固定于', '尺侧支具固定于'],
+    ['postop', 'brief', '骨折复位满意，拉力螺钉加微型锁定钢板固定，', '闭合复位满意，顺行髓内克氏针固定，掌骨颈成角纠正，'],
+    ['postop', 'watch', '警惕出血、切口感染及伸肌腱粘连。', '警惕针道感染、克氏针退出及尺神经手背支损伤。'],
+    ['discharge', 'course', '拉力螺钉加微型锁定钢板固定，', '克氏针经第五掌骨基底顺行置入，'],
+    ['discharge', 'orders', '4. 术后2周、6周门诊复查{side}手正斜位X线及手指活动度。', '4. 术后2周、6周门诊复查{side}手正斜位X线及手指活动度，术后6周于门诊局部麻醉下拔除克氏针。']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-metacarpal', title: '掌骨干骨折 · 微型钢板内固定', diagnosis: '{side}掌骨骨折',
       treatment: {kind: 'surgery', name: '{side}掌骨骨折切开复位内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第45章、AO Surgery Reference（Hand：metacarpal shaft）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第45章、AO Surgery Reference（Hand：metacarpal shaft）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-metacarpal-neck', extends: 'pack-guke-metacarpal', title: '第五掌骨颈骨折 · 闭合复位顺行髓内克氏针',
+      diagnosis: '{side}第五掌骨颈骨折', treatment: {kind: 'surgery', name: '{side}第五掌骨颈骨折闭合复位髓内克氏针内固定术'}, docs: neck,
+      ready: true, source: {author: 'Claude，按 Foucher 顺行髓内克氏针（bouquet）技术（J Hand Surg Am 1995）、AO Surgery Reference（Hand：metacarpal neck fractures）、StatPearls（Boxer\'s Fracture）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('掌骨干骨折病种包格式有误：', errors);
 })();

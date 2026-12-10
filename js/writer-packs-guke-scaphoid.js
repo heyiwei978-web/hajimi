@@ -5,6 +5,7 @@
    入院后第2天经掌侧入路（桡侧腕屈肌桡侧、切开桡舟头韧带）复位后沿舟骨中轴置入无头空心加压螺钉书写；术后拇人字支具，术后12周CT确认愈合。
    参考：Herbert 分型；移位标准（骨折间隙>1mm、侧位舟骨内角>35°、高长比>0.65）；AO Surgery Reference — Hand（scaphoid waist fracture, volar approach）；
    StatPearls: Scaphoid Fractures；AAOS OrthoInfo: Scaphoid Fracture of the Wrist。
+   关联包：近极骨折（Herbert B3型），经背侧入路（第3、4伸肌间室间）自近极沿舟骨中轴置入无头空心加压螺钉。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -82,10 +83,46 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：近极骨折（Herbert B3型），血供差、不愈合及缺血坏死风险高，经背侧入路自近极顺舟骨中轴置钉。
+  const proximal = variant([
+    ['*', '', FRACTURE, '{side}腕舟骨近极骨折（Herbert B3型），近极骨块约占舟骨长度1/4，骨折端{{#移位:无明显移位|移位约1mm}}'],
+    ['admission', 'specialty', '鼻烟窝压痛明显，舟骨结节压痛，', '鼻烟窝及腕背Lister结节远侧压痛明显，'],
+    ['*', '', '鼻烟窝及舟骨结节压痛', '鼻烟窝及腕背Lister结节远侧压痛'],
+    ['first', 'plan', '6. 腕舟骨腰部移位骨折，不愈合风险高，具备手术指征，', '6. 腕舟骨近极骨折，近极血供差，不愈合及缺血坏死风险高，具备手术指征，'],
+    ['attending', 'opinion', '腰部骨折移位>1mm伴驼背畸形，石膏固定不愈合及畸形愈合风险高，具备手术指征；经掌侧入路复位纠正驼背畸形，沿舟骨中轴置入无头空心加压螺钉固定。', '近极骨折，舟骨血供自远端逆行进入，近极骨块血供差，石膏固定不愈合及缺血坏死风险高，具备手术指征；近极骨块小，经背侧入路自近极沿舟骨中轴置入无头空心加压螺钉，螺钉居中并把持近极骨块。'],
+    ['preop', 'indication', '移位骨折石膏固定不愈合风险高，', '近极骨折血供差，石膏固定不愈合及缺血坏死风险高，'],
+    ['preop', 'prep', '注意事项：保护桡动脉掌浅支；纵行切开并修复桡舟头韧带；纠正驼背畸形及侧方移位，防旋克氏针维持；导针沿舟骨中轴，多角度透视确认；螺钉长度较测深短4mm，钉尾埋于软骨下。', '注意事项：经第3、4伸肌间室间进入，保护拇长伸肌腱；切开关节囊时保留背侧桡腕韧带及背侧腕骨间韧带，不剥离舟骨背侧嵴血管；屈腕显露近极，导针自近极沿舟骨中轴指向拇指基底，多角度透视确认；螺钉长度较测深短4mm，钉尾埋于近极软骨下。'],
+    ['operation', 'process', '于{side}腕掌侧沿桡侧腕屈肌腱桡侧缘作纵切口，远端弯向舟骨结节，长约{{4cm|5cm}}，切开桡侧腕屈肌腱鞘，将肌腱牵向尺侧，保护桡动脉掌浅支，纵行切开掌侧关节囊及桡舟头韧带并标记，显露舟骨。\n术中见舟骨腰部骨折，远折端屈曲、向掌侧移位，呈驼背畸形，骨折端无粉碎，软骨{{完整|轻度挫伤}}。清除骨折端血肿，以2枚克氏针作操纵杆背伸近折端、复位远折端，纠正驼背畸形及侧方移位，另置入1枚防旋克氏针维持复位。切除大多角骨掌侧唇少许，于舟骨远极沿舟骨中轴置入导针至近极软骨下，透视正位、侧位及斜位确认导针居中，测深后钻孔，置入长度较测深短4mm的无头空心加压螺钉1枚，钉尾埋于软骨下，内固定型号见植入物登记。\n透视多角度示骨折复位良好，骨折端加压，螺钉位于舟骨中轴，未穿出近极。拔除防旋克氏针，被动屈伸腕关节骨折端稳定。缝合修复桡舟头韧带及关节囊，', '于{side}腕背侧以Lister结节远端为中心作纵切口，长约{{3cm|4cm}}，切开伸肌支持带，于第3、4伸肌间室间进入，将拇长伸肌腱牵向桡侧、指总伸肌腱牵向尺侧，保留背侧桡腕韧带及背侧腕骨间韧带切开关节囊，显露舟骨近极及舟月韧带，不剥离舟骨背侧嵴血管。\n术中见舟骨近极骨折，近极骨块{{无明显移位|轻度移位}}，骨折端无粉碎，近极软骨{{完整|轻度挫伤}}，舟月韧带完整。清除骨折端血肿，复位后以1枚防旋克氏针临时固定。屈腕显露近极，于近极舟月韧带止点桡侧沿舟骨中轴向拇指基底方向置入导针至远极软骨下，透视正位、侧位及斜位确认导针居中，测深后钻孔，置入长度较测深短4mm的无头空心加压螺钉1枚，钉尾埋于近极软骨下，内固定型号见植入物登记。\n透视多角度示骨折复位良好，骨折端加压，螺钉位于舟骨中轴，未穿出远极。拔除防旋克氏针，被动屈伸腕关节骨折端稳定。缝合修复关节囊及伸肌支持带，'],
+    ['postop', 'brief', '纠正驼背畸形，沿舟骨中轴置入', '自近极沿舟骨中轴置入'],
+    ['*', '', '经掌侧入路', '经背侧入路'],
+    ['postop', 'watch', '观察切口敷料、手指血运及感觉运动，警惕出血、切口感染及正中神经掌皮支损伤。', '观察切口敷料、手指血运及感觉运动、拇指背伸，警惕出血、切口感染及拇长伸肌腱损伤。']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-scaphoid', title: '腕舟骨骨折 · 空心加压螺钉内固定', diagnosis: '{side}腕舟骨骨折',
       treatment: {kind: 'surgery', name: '{side}腕舟骨骨折切开复位空心加压螺钉内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第44章、Herbert 分型、AO Surgery Reference（Hand：scaphoid）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第44章、Herbert 分型、AO Surgery Reference（Hand：scaphoid）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-scaphoid-proximal', extends: 'pack-guke-scaphoid', title: '腕舟骨近极骨折（Herbert B3型）· 背侧入路空心加压螺钉',
+      diagnosis: '{side}腕舟骨近极骨折', docs: proximal,
+      ready: true, source: {author: 'Claude，按 Herbert 分型、AO Surgery Reference（Hand：scaphoid proximal pole fracture, dorsal approach）、StatPearls（Scaphoid Fractures）编写：近极骨折血供差，不愈合及缺血坏死风险高，经背侧入路自近极顺行置钉', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('腕舟骨骨折病种包格式有误：', errors);
 })();

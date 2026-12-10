@@ -4,9 +4,11 @@
    默认按骨质疏松症长期应用双膦酸盐、伤前大腿前外侧前驱疼痛、轻微外力所致完全性转子下横形骨折
    （骨折线起自外侧皮质、内侧尖刺、无明显粉碎、外侧皮质局限性增厚，符合ASBMR诊断标准）、对侧股骨未见异常书写：
    停用双膦酸盐，入院后第2天牵引床闭合复位，以外侧皮质对合无间隙为目标，轻柔扩髓置入长头髓钉；术后按耐受负重，
-   特立帕肽、钙剂及维生素D治疗，随访对侧股骨。骨折端需切开复位或对侧不完全骨折需预防性固定者另作病种包。
+   特立帕肽、钙剂及维生素D治疗，随访对侧股骨。骨折端需切开复位者另作病种包；不完全性骨折预防性髓内钉固定用下方关联包。
    参考：Shane 等 ASBMR 工作组第二次报告（J Bone Miner Res 2014）；
    Koh 等 双膦酸盐相关非典型股骨骨折手术处理（Bone Joint J 2017）；StatPearls: Atypical Femur Fractures。
+   关联包：不完全性骨折（外侧皮质增厚伴横行透亮骨折线、未贯穿内侧皮质，持续负重痛），择期于可透视手术床上预防性置入长头髓钉，不需复位，
+   术后按耐受负重。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -91,10 +93,69 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：不完全性非典型股骨骨折（外侧皮质增厚伴横行骨折线、持续负重痛），择期预防性长头髓钉固定，不需复位。
+  const FRACTURE_INC = '{side}股骨转子下外侧皮质局限性增厚（“鸟嘴样”改变），其内可见横行透亮骨折线，骨折线未贯穿内侧皮质，骨折无移位';
+  const incomplete = variant([
+    ['*', '', '“' + CAUSE + '致{side}大腿疼痛伴活动受限' + INJURY_TIME + '”', '“{side}大腿前外侧疼痛' + PRODROME + '”'],
+    ['first', 'features', '，伤前' + PRODROME + '大腿前外侧行走后隐痛。查体：{side}下肢短缩外旋畸形，大腿近端肿胀、压痛，可触及骨擦感，', '，无外伤史。查体：{side}股骨转子下外侧局限性压痛，无畸形及骨擦感，单腿站立时大腿外侧疼痛加重，'],
+    ['admission', 'hpi', '{side}大腿前外侧行走后隐痛，休息后缓解，未诊治。' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}大腿剧烈疼痛、畸形，不能站立及行走，无昏迷、胸痛及其他部位疼痛。{{急诊X线提示股骨转子下骨折，收入院|外院X线提示股骨转子下骨折，转入我院}}。', '{side}大腿前外侧行走及负重时疼痛，休息后缓解，近2周疼痛加重，夜间亦感疼痛，无外伤史。{{门诊X线提示股骨转子下外侧皮质增厚伴骨折线，收入院|外院X线提示股骨转子下外侧皮质增厚伴骨折线，转入我院}}。'],
+    ['admission', 'hpi', '伤前可独立行走，生活自理。伤后神志清楚，精神欠佳，大小便正常。', '可独立行走，生活自理。神志清楚，精神可，大小便正常。'],
+    ['admission', 'specialty', '{side}下肢短缩约{{2cm|3cm}}、外旋畸形，{side}大腿近端肿胀，股骨近端压痛明显，可触及骨擦感及异常活动，{side}髋关节因疼痛活动受限，大腿张力不高。', '{side}下肢无短缩及旋转畸形，{side}大腿近端无明显肿胀，股骨转子下外侧局限性压痛，无骨擦感及异常活动，{side}髋关节活动正常，单腿站立时{side}大腿外侧疼痛加重。'],
+    ['*', '', FRACTURE, FRACTURE_INC],
+    ['first', 'basis', '1. 骨质疏松症长期应用双膦酸盐类药物（' + DRUG + '），伤前' + PRODROME + '大腿前外侧前驱疼痛。\n2. 轻微外力致伤，伤后{side}大腿疼痛、畸形，不能站立行走。', '1. 骨质疏松症长期应用双膦酸盐类药物（' + DRUG + '）。\n2. 无外伤史，{side}大腿前外侧负重痛' + PRODROME + '，近2周加重，夜间亦痛。'],
+    ['first', 'differential', '1. 骨质疏松性股骨转子下骨折：多为螺旋形或粉碎性，外侧皮质无局限性增厚，本例不支持。', '1. 普通股骨应力骨折：多见于运动量骤增的青壮年，好发于股骨颈下内侧或股骨干内侧压力侧；本例骨折位于外侧张力侧，伴长期双膦酸盐用药史，不支持。'],
+    ['first', 'differential', 'X线未见外侧皮质增厚及骨折线，可排除。', 'X线未见外侧皮质增厚及骨折线，可排除。\n4. 髋关节及腰椎疾病所致大腿痛：髋关节活动正常，疼痛及压痛局限于股骨转子下外侧，与骨折部位一致，不支持。'],
+    ['first', 'plan', '2. 患肢{{皮肤牵引|软枕垫高、中立位放置}}，多模式镇痛。', '2. {side}下肢避免负重，扶助行器行走，镇痛。'],
+    ['first', 'plan', '6. 完全性非典型股骨骨折，非手术治疗愈合率低，具备手术指征，', '6. 不完全性非典型股骨骨折伴持续疼痛及可见骨折线，进展为完全骨折风险高，具备预防性髓内钉固定指征，'],
+    ['attending', 'condition', '查体：{side}下肢短缩外旋畸形，大腿近端肿胀、压痛，', '查体：{side}股骨转子下外侧局限性压痛，无畸形，'],
+    ['attending', 'opinion', '完全性非典型股骨骨折愈合缓慢，非手术治疗不愈合率高，具备手术指征；', '不完全性非典型股骨骨折伴持续负重痛，X线可见横行骨折线，非手术治疗进展为完全骨折风险高且愈合缓慢，具备预防性髓内钉固定指征；'],
+    ['attending', 'opinion', '复位以外侧皮质对合无间隙为目标，避免内翻及外侧残留间隙；', '骨折无移位，不需复位，术中操作轻柔，避免骨折完全断裂；'],
+    ['preop', 'indication', '非手术治疗愈合率低，具备闭合复位长头髓钉内固定指征。', '伴持续负重痛，进展为完全骨折风险高，具备预防性长头髓钉内固定指征。'],
+    ['preop', 'prep', '牵引床、C臂及长髓内钉准备', 'C臂及长髓内钉准备'],
+    ['preop', 'prep', '骨折延迟愈合、不愈合及对侧骨折风险已沟通。', '术中骨折完全断裂、骨折延迟愈合及对侧骨折风险已沟通。'],
+    ['preop', 'prep', '注意事项：复位以外侧皮质对合无间隙为目标，避免内翻；', '注意事项：骨折无移位，不需复位，操作轻柔，避免骨折完全断裂；'],
+    ['preop', 'prep', '放松牵引使骨折端接触后置入2枚远端锁定螺钉。', '置入2枚远端锁定螺钉。'],
+    ['operation', 'process', '满意后取仰卧位于骨科牵引床上，健肢外展屈髋屈膝置于腿架，会阴柱保护会阴部，{side}下肢纵向牵引并内旋，透视见骨折对位、对线恢复，外侧皮质对合良好，常规消毒铺巾。', '满意后取仰卧位于可透视手术床，{side}臀部垫高，躯干向健侧倾斜，透视确认股骨近端正侧位显示清晰、骨折无移位，常规消毒铺巾，{side}下肢消毒包裹，可自由活动。'],
+    ['operation', 'process', '开口后插入球头导丝通过骨折端至股骨远端髓腔中央', '开口后插入球头导丝经骨折部位至股骨远端髓腔中央'],
+    ['operation', 'process', '骨折端髓腔狭窄硬化，逐级轻柔扩髓', '骨折部位外侧皮质增厚、髓腔狭窄，逐级轻柔扩髓'],
+    ['operation', 'process', '并锁定；放松牵引，透视见骨折端紧密接触、外侧皮质无间隙，透视下徒手置入', '并锁定；透视见骨折无移位，透视下徒手置入'],
+    ['operation', 'process', '再次透视示骨折复位良好，外侧皮质对合无间隙，颈干角恢复，', '再次透视示骨折无移位，颈干角正常，'],
+    ['operation', 'process', '术毕双下肢等长，{side}足背动脉搏动可触及，会阴部皮肤完整，安返病房。', '术毕{side}足背动脉搏动可触及，安返病房。'],
+    ['postop', 'brief', '下于牵引床上行{treatment}', '下行{treatment}'],
+    ['postop', 'brief', '闭合复位满意，外侧皮质对合无间隙，', '骨折无移位，'],
+    ['postop', 'brief', '未发生医源性骨折，', '未发生医源性骨折及骨折完全断裂，'],
+    ['postday-2', 'exam', '{{复查X线示骨折复位良好，外侧皮质对合无间隙，内固定位置满意。|}}', '{{复查X线示骨折无移位，内固定位置满意。|}}'],
+    ['discharge', 'admission', '患者因' + CAUSE + '致{side}大腿疼痛伴活动受限' + INJURY_TIME + '入院，', '患者因{side}大腿前外侧疼痛' + PRODROME + '入院，'],
+    ['discharge', 'admission', '，伤前大腿前外侧前驱疼痛，查体{side}下肢短缩外旋畸形，大腿近端肿胀、压痛，', '，无外伤史，查体{side}股骨转子下外侧局限性压痛，单腿站立时疼痛加重，'],
+    ['discharge', 'course', '闭合复位后' + NAIL + '固定，外侧皮质对合无间隙，', NAIL + '预防性固定，'],
+    ['discharge', 'course', '复查X线示骨折复位良好，内固定位置满意。', '复查X线示骨折无移位，内固定位置满意。']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-atypical-femur', title: '非典型股骨骨折 · 长头髓钉内固定', diagnosis: '{side}股骨非典型骨折',
       treatment: {kind: 'surgery', name: '{side}股骨非典型骨折闭合复位髓内钉内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第56章、ASBMR 工作组第二次报告（J Bone Miner Res 2014）、Koh 等（Bone Joint J 2017）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第56章、ASBMR 工作组第二次报告（J Bone Miner Res 2014）、Koh 等（Bone Joint J 2017）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-atypical-femur-incomplete', extends: 'pack-guke-atypical-femur', title: '不完全性非典型股骨骨折 · 预防性长头髓钉内固定',
+      diagnosis: '{side}股骨不完全性非典型骨折', treatment: {kind: 'surgery', name: '{side}股骨不完全性非典型骨折预防性髓内钉内固定术'}, docs: incomplete,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第56章、ASBMR 工作组第二次报告（J Bone Miner Res 2014，伴疼痛及可见骨折线的不完全骨折推荐预防性髓内钉）、StatPearls 编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('非典型股骨骨折病种包格式有误：', errors);
 })();

@@ -3,9 +3,10 @@
    《Rockwood and Green's Fractures in Adults》第10版第35章（盂肱关节不稳）。
    默认按青年运动外伤后首次前脱位、此后反复脱位，CT示关节盂前下缘骨缺损<13.5%（非临界骨缺损）、Hill-Sachs损伤位于盂轨内（on-track），
    MRI示前下盂唇撕脱（Bankart损伤），不稳严重程度指数（ISIS）≤3分，择期侧卧位关节镜下带线锚钉Bankart修复书写。
-   关节盂骨缺损≥20%、Hill-Sachs损伤偏离盂轨（off-track）或ISIS>6分者改行喙突转位（Latarjet）等手术，不在本包内。
+   关节盂骨缺损≥20%、Hill-Sachs损伤偏离盂轨（off-track）或ISIS>6分者改行喙突转位（Latarjet）术，见本文件的关联包。
    参考：Balg & Boileau, The instability severity index score（JBJS Br 2007）；Di Giacomo 等, glenoid track 概念（Arthroscopy 2014）；
    Shaha 等, 非临界骨缺损13.5%（Am J Sports Med 2015）；StatPearls: Bankart Lesion、Shoulder Dislocation；AAOS OrthoInfo: Shoulder Instability。
+   关联包：伴关节盂骨缺损（>20%）、Hill-Sachs损伤偏离盂轨，切开喙突转位（Latarjet）术，骨块平齐关节面、2枚螺钉固定。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -86,10 +87,59 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：伴关节盂骨缺损（>20%）、Hill-Sachs损伤偏离盂轨，切开喙突转位（Latarjet）术。
+  const NEW_BONE = '{{#盂骨缺损:约22%|约20%|约25%}}';
+  const NEW_ISIS = '{{#ISIS评分:7分|8分|9分}}';
+  const LBLOOD = '{{#出血量:约100mL|约50mL|约150mL}}';
+  const latarjet = variant([
+    ['*', '', TIMES, '{{#脱位次数:6次|4次|10次}}'],
+    ['admission', 'hpi', '多于上举、外展外旋时发生，', '多于上举、外展外旋时发生，近半年睡眠翻身时亦可脱位，'],
+    ['first', 'differential', '3. 关节盂临界骨缺损：CT示骨缺损' + BONE + '，低于13.5%，Hill-Sachs损伤位于盂轨内，单纯软组织修复可恢复稳定，无需植骨或喙突转位。', '3. 单纯盂唇损伤：CT示关节盂前下缘骨缺损' + NEW_BONE + '，超过20%，Hill-Sachs损伤偏离盂轨，单纯Bankart修复术后再脱位率高，需骨性手术恢复关节盂宽度。'],
+    ['first', 'plan', '4. 反复前脱位，关节盂骨缺损<13.5%，Hill-Sachs损伤位于盂轨内，ISIS评分' + ISIS + '，具备关节镜下Bankart修复指征，', '4. 反复前脱位，关节盂骨缺损' + NEW_BONE + '，Hill-Sachs损伤偏离盂轨，ISIS评分' + NEW_ISIS + '，具备喙突转位（Latarjet）手术指征，'],
+    ['attending', 'opinion', '关节盂骨缺损为非临界性，Hill-Sachs损伤位于盂轨内，ISIS评分' + ISIS + '，选择关节镜下带线锚钉Bankart修复并上移前下关节囊。', '关节盂骨缺损超过20%，Hill-Sachs损伤偏离盂轨，ISIS评分' + NEW_ISIS + '，单纯Bankart修复术后再脱位率高，选择切开喙突转位（Latarjet）术，以喙突骨块重建关节盂前下缘宽度，联合腱于外展外旋位形成吊带效应。'],
+    ['preop', 'indication', '非手术治疗再脱位率高，具备关节镜下Bankart修复指征。', '关节盂骨缺损超过20%，单纯软组织修复再脱位率高，具备喙突转位（Latarjet）手术指征。'],
+    ['preop', 'prep', '关节镜器械及锚钉准备', '器械及螺钉准备'],
+    ['preop', 'prep', '注意事项：前下通道紧贴肩胛下肌腱上缘建立；充分松解前下盂唇韧带复合体至可见肩胛下肌纤维；关节盂颈部新鲜化至渗血；锚钉置于关节盂软骨边缘，由下向上依次置入；缝合时上移前下关节囊，重建盂唇缓冲垫；保护腋神经。', '注意事项：沙滩椅位，经三角肌胸大肌间隙入路；于喙突基底截取喙突骨块，保留联合腱附着，切断喙肩韧带时保留残端；联合腱内侧保护肌皮神经，避免过度牵拉；肩胛下肌于上2/3与下1/3交界处横行劈开，下方保护腋神经；骨块置于关节盂前下缘赤道线以下，与关节面平齐，不突出于关节面；2枚螺钉平行于关节面双皮质固定。'],
+    ['operation', 'process', '满意后取健侧卧位，{side}上肢外展约40°、前屈约15°持续牵引，常规消毒铺巾。\n于肩峰后外侧角下方2cm、内侧1cm建立后方观察通道，置入关节镜；腰穿针定位下于肩袖间隙建立前上通道，于肩胛下肌腱上缘建立前下通道。\n关节镜探查见：前下盂唇自关节盂撕脱，盂唇韧带复合体向内下移位，关节盂前下缘少量骨质磨损；肱骨头后外侧Hill-Sachs损伤，动态检查外展外旋位不与关节盂前缘咬合；肱二头肌长头腱及其止点、肩袖完整，关节软骨无明显损伤。\n以剥离器自关节盂颈部松解盂唇韧带复合体，至可见肩胛下肌纤维，盂唇复合体可无张力上移至关节盂边缘；刨刀及磨钻将关节盂前下缘颈部骨面新鲜化至渗血。于关节盂前下缘软骨边缘由下向上依次置入带线锚钉{{3枚|4枚}}，过线器将缝线穿过前下关节囊及盂唇，上移关节囊后打结固定，重建盂唇缓冲垫，锚钉型号见植入物登记。\n再次探查见盂唇修复牢固，前下盂唇隆起恢复，肱骨头居中，外展外旋位稳定。冲洗关节腔，缝合通道切口，无菌敷料包扎，肩关节外展支具内旋位固定。术中出血{{约10mL|约20mL}}，', '满意后取沙滩椅位，{side}上肢置于可活动位，常规消毒铺巾。\n自喙突尖向腋窝方向作三角肌胸大肌间隙切口，长约{{6cm|5cm|7cm}}，将头静脉牵向外侧，显露喙突及联合腱。外展外旋上肢，于喙突外侧切断喙肩韧带并保留残端约1cm；内收内旋上肢，自喙突内侧切断胸小肌止点，于喙突基底以摆锯截取长约{{2.5cm|2cm}}的喙突骨块，保留联合腱附着，将骨块下表面新鲜化，钻2个平行孔备用；于联合腱内侧辨认肌皮神经，避免过度牵拉。\n外旋上肢，于肩胛下肌上2/3与下1/3交界处顺肌纤维方向横行劈开，下方保护腋神经，横行切开前方关节囊，显露关节盂前缘。术中见关节盂前下缘骨缺损，前下盂唇撕脱，肱骨头后外侧Hill-Sachs损伤，外展外旋位与关节盂前缘咬合。清除前下缘残留盂唇及软组织，将关节盂前缘颈部骨面新鲜化至渗血。\n将喙突骨块经肩胛下肌劈开处置于关节盂前下缘赤道线以下，骨块外侧缘与关节盂关节面平齐，克氏针临时固定，以2枚{{3.5mm皮质骨螺钉|4.0mm空心螺钉}}平行于关节面双皮质固定，内固定型号见植入物登记。\n透视示骨块位置良好，与关节面平齐，螺钉长度合适。被动活动肩关节，外展外旋位稳定，肱骨头居中。将关节囊缝合于喙肩韧带残端，冲洗切口，逐层缝合，无菌敷料包扎，肩关节吊带内旋位固定。术中出血' + LBLOOD + '，'],
+    ['postop', 'brief', '术中见前下盂唇撕脱（Bankart损伤），Hill-Sachs损伤不与关节盂咬合，置入带线锚钉{{3枚|4枚}}修复盂唇并上移关节囊，术中出血{{约10mL|约20mL}}，', '术中见关节盂前下缘骨缺损、前下盂唇撕脱，喙突骨块转位至关节盂前下缘，与关节面平齐，2枚螺钉固定，术中出血' + LBLOOD + '，'],
+    ['postop', 'watch', '警惕腋神经损伤、切口感染及再脱位。', '警惕肌皮神经及腋神经损伤、切口血肿、感染及再脱位。'],
+    ['postday-1', 'exam', '三角肌区感觉正常，三角肌可收缩，', '三角肌区及前臂外侧感觉正常，三角肌及肱二头肌可收缩，'],
+    ['discharge', 'course', '置入带线锚钉修复前下盂唇并上移关节囊，术中出血少，', '喙突骨块转位至关节盂前下缘并以2枚螺钉固定，术中出血' + LBLOOD + '，'],
+    ['discharge', 'orders', '2. 肩关节外展支具内旋位固定4周，期间每日手指、腕及肘关节主动活动，肩关节被动前屈不超过90°，外旋不超过中立位；术后4周去除支具开始主动辅助活动，逐步增加外旋；术后6周恢复肩关节主动全范围活动；术后3个月开始肩袖及肩胛周围肌力量训练；术后6个月恢复投掷及对抗性运动。', '2. 肩关节吊带内旋位固定3周，期间每日手指、腕及肘关节主动活动，肩关节被动前屈不超过90°，外旋不超过中立位；术后3周去除吊带开始主动辅助活动，逐步增加外旋；术后6周恢复肩关节主动全范围活动，开始力量训练；术后3个月复查CT确认骨块愈合，之后恢复投掷及对抗性运动。'],
+    ['discharge', 'orders', '4. 术后2周、6周、3个月、6个月门诊复查{side}肩关节功能。', '4. 术后2周、6周门诊复查{side}肩关节X线及功能，术后3个月复查{side}肩关节CT。'],
+    ['*', '', 'Hill-Sachs损伤位于盂轨内（on-track）', 'Hill-Sachs损伤偏离盂轨（off-track）'],
+    ['*', '', BONE, NEW_BONE],
+    ['*', '', ISIS, NEW_ISIS],
+    ['*', '', '外展支具', '吊带'],
+    ['*', '', '支具', '吊带'],
+    ['*', '', '通道切口', '切口']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-shoulder-instability', title: '复发性肩关节前脱位 · 关节镜下Bankart修复', diagnosis: '{side}肩关节复发性前脱位',
       treatment: {kind: 'surgery', name: '{side}肩关节镜下Bankart修复术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第35章、ISIS 评分（JBJS Br 2007）、glenoid track 概念（Arthroscopy 2014）、非临界骨缺损研究（Am J Sports Med 2015）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第35章、ISIS 评分（JBJS Br 2007）、glenoid track 概念（Arthroscopy 2014）、非临界骨缺损研究（Am J Sports Med 2015）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-shoulder-latarjet', extends: 'pack-guke-shoulder-instability', title: '复发性肩关节前脱位伴关节盂骨缺损 · 喙突转位（Latarjet）术',
+      diagnosis: '{side}肩关节复发性前脱位伴关节盂骨缺损', treatment: {kind: 'surgery', name: '{side}肩关节喙突转位术（Latarjet术）'}, docs: latarjet,
+      ready: true, source: {author: 'Claude，按 Burkhart & De Beer 关节盂骨缺损与镜下Bankart修复失败（Arthroscopy 2000）、Di Giacomo 盂轨概念（Arthroscopy 2014）、Young 等开放 Latarjet 手术技术（J Shoulder Elbow Surg 2011）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('复发性肩关节前脱位病种包格式有误：', errors);
 })();

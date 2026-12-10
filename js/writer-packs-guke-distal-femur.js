@@ -6,6 +6,8 @@
    干骺端复位后经肌下插入股骨远端外侧锁定钢板；术后早期膝关节屈伸，不负重6周、12周完全负重；不负重时间可选。
    参考：AO Surgery Reference — Distal femur（33C1, lateral parapatellar approach, LISS/LCP-DF）；
    Gwathmey 等 股骨远端骨折综述（JAAOS 2010）；StatPearls: Distal Femur Fractures。
+   关联包：伴外髁冠状面（Hoffa）骨折（AO/OTA 33C3），经同一外侧髌旁入路屈膝显露外髁后部，先复位Hoffa骨块、由前向后置入2枚无头加压螺钉，
+   再固定髁间骨折及外侧锁定钢板。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -86,10 +88,46 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：伴外髁冠状面（Hoffa）骨折，先复位Hoffa骨块、由前向后无头加压螺钉固定，再固定髁间骨折及外侧锁定钢板。
+  const FRACTURE_HOFFA = '{side}股骨远端骨折（AO/OTA 33C3型，髁间矢状面骨折伴外髁冠状面（Hoffa）骨折、干骺端斜形骨折），关节面台阶约3mm，外髁后部Hoffa骨块向近端移位约4mm，远折端向后成角移位';
+  const hoffa = variant([
+    ['*', '', '，未见冠状面（Hoffa）骨折', ''],
+    ['*', '', '，未见冠状面骨折', ''],
+    ['*', '', FRACTURE, FRACTURE_HOFFA],
+    ['attending', 'opinion', '经外侧髌旁入路直视下解剖复位关节面，拉力螺钉固定，', '经外侧髌旁入路直视下先复位外髁Hoffa骨块，由前向后置入无头加压螺钉固定，再解剖复位髁间关节面，拉力螺钉固定；外侧锁定钢板不能固定冠状面骨折，Hoffa骨块须以垂直于骨折线的螺钉单独固定；'],
+    ['preop', 'prep', 'C臂及内固定准备', 'C臂、无头加压螺钉及内固定准备'],
+    ['preop', 'prep', '先解剖复位髁间关节面，拉力螺钉置于钢板覆盖区之外；', '先复位外髁Hoffa骨块，由前向后置入2枚无头加压螺钉，螺钉垂直于骨折线，钉尾埋入软骨下，避开钢板远端螺钉通道；再解剖复位髁间关节面，拉力螺钉置于钢板覆盖区之外；'],
+    ['operation', 'process', '见髁间矢状面骨折，关节面台阶约3mm，', '见髁间矢状面骨折及外髁冠状面骨折，外髁后部Hoffa骨块向近端移位，关节面台阶约3mm，'],
+    ['operation', 'process', '清除血肿，冲洗关节腔，以点式复位钳复位内外髁关节面，', '清除血肿，冲洗关节腔，屈膝约90°显露外髁后部，以克氏针撬拨复位Hoffa骨块，点式复位钳加压，克氏针临时固定，透视侧位见外髁后部关节面平整，由前向后置入无头加压螺钉2枚固定Hoffa骨块，钉尾埋入软骨下。再以点式复位钳复位内外髁关节面，'],
+    ['postop', 'brief', '经外侧髌旁入路解剖复位关节面，拉力螺钉固定髁间骨折，', '经外侧髌旁入路解剖复位关节面，无头加压螺钉固定外髁Hoffa骨块，拉力螺钉固定髁间骨折，'],
+    ['discharge', 'course', '经外侧髌旁入路解剖复位关节面，拉力螺钉及股骨远端外侧锁定钢板固定，', '经外侧髌旁入路解剖复位关节面，无头加压螺钉固定外髁Hoffa骨块，拉力螺钉及股骨远端外侧锁定钢板固定髁间及干骺端骨折，']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-distal-femur', title: '股骨远端骨折 · 外侧锁定钢板内固定', diagnosis: '{side}股骨远端骨折',
       treatment: {kind: 'surgery', name: '{side}股骨远端骨折切开复位钢板内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第58章、AO Surgery Reference（Distal femur）、Gwathmey 等（JAAOS 2010）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第58章、AO Surgery Reference（Distal femur）、Gwathmey 等（JAAOS 2010）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-distal-femur-hoffa', extends: 'pack-guke-distal-femur', title: '股骨远端骨折伴Hoffa骨折 · 无头加压螺钉＋外侧锁定钢板',
+      diagnosis: '{side}股骨远端骨折伴外髁冠状面（Hoffa）骨折', docs: hoffa,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第58章、Nork 等 股骨远端髁间骨折合并冠状面骨折（JBJS Am 2005）、AO Surgery Reference（Distal femur：Hoffa fracture）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('股骨远端骨折病种包格式有误：', errors);
 })();

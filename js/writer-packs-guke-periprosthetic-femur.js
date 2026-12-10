@@ -7,6 +7,8 @@
    股骨柄松动（B2/B3型）需翻修者另作病种包。
    参考：Duncan & Masri Vancouver 分型（Instr Course Lect 1995）；Duncan & Haddad 统一分类系统（UCS，Bone Joint J 2014）；
    StatPearls: Periprosthetic Fractures of the Femur。
+   关联包：全膝关节置换术后股骨远端假体周围骨折（Lewis-Rorabeck Ⅱ型、Su Ⅱ型，股骨假体稳定，后稳定型髁间封闭不宜逆行髓内钉），
+   入院后第3天仰卧位闭合复位，经外侧小切口肌下插入股骨远端外侧锁定钢板，远端螺钉避开假体；术后早期膝关节屈伸、部分负重6周。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -89,10 +91,70 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：全膝关节置换术后股骨远端假体周围骨折（Lewis-Rorabeck Ⅱ型、Su Ⅱ型，股骨假体稳定、后稳定型髁间封闭），闭合复位经肌下插入股骨远端外侧锁定钢板。
+  const FRACTURE_KNEE = '{side}全膝关节置换术后股骨远端假体周围骨折，骨折线起自股骨假体前翼上缘并向近端斜行延伸，远折端向后成角移位，股骨假体无松动及移位，假体周围无透亮线及骨溶解';
+  const CLASS_KNEE = 'Lewis-Rorabeck Ⅱ型（骨折移位、假体稳定），Su Ⅱ型';
+  const BLOOD_KNEE = '{{#出血量:约150mL|约100mL|约200mL}}';
+  const knee = variant([
+    ['admission', 'hpi', docs.admission.hpi, '患者' + THA_YEARS + '前因{{膝关节骨关节炎|类风湿关节炎}}于外院行{side}全膝关节置换术，术后恢复良好，伤前{side}膝部无疼痛，可独立行走。' + INJURY_TIME + '前' + CAUSE + '，{side}膝部着地，伤后即感{side}膝部及大腿远端疼痛、肿胀、畸形，不能站立行走，无昏迷、胸痛及其他部位疼痛。{{急诊X线提示膝关节置换术后股骨假体周围骨折，收入院|外院X线提示膝关节置换术后股骨假体周围骨折，转入我院}}。伤后神志清楚，精神欠佳，大小便正常。'],
+    ['admission', 'specialty', docs.admission.specialty, '{side}膝前正中可见陈旧手术瘢痕，愈合良好，无红肿及窦道。{side}膝部及大腿远端明显肿胀，大腿远端成角畸形，股骨髁上压痛明显，可触及骨擦感及异常活动，{side}膝关节因疼痛活动受限，大腿及小腿张力不高。' + DISTAL + '。骶尾部及足跟皮肤完整，无压红。'],
+    ['admission', 'aux', docs.admission.aux, '{side}股骨全长正侧位及膝关节正侧位X线、CT示' + FRACTURE_KNEE + '，' + CLASS_KNEE + '；与既往随访X线比较股骨假体位置无改变，股骨假体为后稳定型（髁间封闭），胫骨假体位置良好。胸部X线{{未见明显异常|示双肺纹理增多}}。\n' + LABS + '，红细胞沉降率及C反应蛋白正常。'],
+    ['first', 'features', docs.first.features, '患者因“' + CAUSE + '致{side}膝部疼痛伴活动受限' + INJURY_TIME + '”入院，' + HISTORY + '，' + THA_YEARS + '前行{side}全膝关节置换术，伤前无膝部疼痛。查体：{side}膝前陈旧瘢痕愈合良好，{side}膝部及大腿远端肿胀、成角畸形，股骨髁上压痛，可触及骨擦感，足背动脉搏动及足趾感觉运动正常。影像示' + FRACTURE_KNEE + '，' + CLASS_KNEE + '。' + LABS + '，红细胞沉降率及C反应蛋白正常。'],
+    ['first', 'basis', docs.first.basis, '1. {side}全膝关节置换术后' + THA_YEARS + '，跌倒伤后{side}膝部及大腿远端疼痛、肿胀、畸形，不能站立行走。\n2. 查体{side}大腿远端成角畸形，股骨髁上压痛、骨擦感及异常活动。\n3. X线及CT示' + FRACTURE_KNEE + '。'],
+    ['first', 'differential', docs.first.differential, '1. 股骨假体松动（Lewis-Rorabeck Ⅲ型）：伤前无膝部疼痛，X线示股骨假体无移位、假体周围无透亮线及骨溶解，不支持，术中透视复核假体稳定性。\n2. 假体周围感染：伤前无膝部疼痛及发热，瘢痕愈合良好，红细胞沉降率及C反应蛋白正常，不支持。\n3. 胫骨假体周围骨折：X线示胫骨假体周围骨质完整，可排除。'],
+    ['attending', 'condition', docs.attending.condition, '患者诉{side}膝部疼痛{{经镇痛后可耐受|较入院时减轻}}，无发热、胸闷及气促，神志清楚，饮食、大小便正常。查体：托板固定在位，{side}膝部及大腿远端肿胀，足背动脉搏动及足趾感觉运动正常，骶尾部及足跟皮肤完整。复核X线及CT示' + FRACTURE_KNEE + '。'],
+    ['attending', 'opinion', docs.attending.opinion, '目前诊断为{diagnosis}。股骨假体稳定，保留原假体行复位内固定；股骨假体为后稳定型、髁间封闭，不宜逆行髓内钉，选择闭合复位后经肌下插入股骨远端外侧锁定钢板，远端髁部多枚锁定螺钉避开假体固定，钢板近端延长至股骨干中上段，恢复股骨长度、力线及旋转；术中透视复核假体稳定性，膝关节翻修器械备台；术后早期膝关节屈伸，助行器保护下部分负重，同时抗骨质疏松治疗。'],
+    ['preop', 'indication', docs.preop.indication, FRACTURE_KNEE + '，' + CLASS_KNEE + '，具备闭合复位锁定钢板内固定指征。'],
+    ['preop', 'prep', docs.preop.prep, '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉评估可耐受手术；已备血；已完成手术侧别标识、C臂及股骨远端外侧锁定钢板准备，膝关节翻修器械备台；已完成禁食水及围手术期宣教；手术风险及替代治疗方案已沟通。\n注意事项：膝下垫枕屈膝约30°，松弛腓肠肌，纠正远折端向后成角；闭合复位恢复股骨长度、力线及旋转，透视对比健侧；钢板远端贴合股骨外髁，远端锁定螺钉避开股骨假体，不穿出内侧皮质；钢板近端延长至股骨干中上段，置入双皮质锁定螺钉；保护腘血管。'],
+    ['operation', 'process', docs.operation.process, '核对患者身份、{side}侧手术标识及手术名称，完成手术安全核查；' + ANESTHESIA + '满意后取仰卧位于可透视手术床，{side}膝下垫枕屈膝约30°，常规消毒铺巾。\n纵向牵引配合垫枕纠正远折端向后成角，透视正侧位见骨折对位、对线恢复，股骨长度及旋转与健侧一致。取{side}股骨外髁外侧切口，长约{{5cm|6cm}}，切开髂胫束，于股外侧肌深面骨膜外向近端分离肌下隧道，经隧道插入股骨远端外侧锁定钢板，透视确认钢板远端贴合股骨外髁、近端位于股骨干中央并达股骨干中上段。\n透视下微调复位，克氏针临时固定，远端髁部于股骨假体近端及两侧骨质内置入锁定螺钉{{5枚|6枚}}，螺钉避开股骨假体，近端经小切口置入双皮质锁定螺钉{{4枚|5枚}}，内固定型号见植入物登记。\n透视正侧位示骨折复位良好，股骨长度、力线及旋转恢复，股骨假体位置无改变，钢板螺钉位置满意，螺钉未触及假体。屈伸膝关节0～90°，骨折端稳定，假体无松动。冲洗切口，逐层缝合，无菌敷料加压包扎。术中出血' + BLOOD_KNEE + '，' + TRANSFUSION + '，术毕{side}足背动脉搏动可触及，安返病房。'],
+    ['postop', 'brief', docs.postop.brief, '患者今日在' + ANESTHESIA + '下行{treatment}，手术顺利，历时{{约1.5小时|约2小时}}，闭合复位后经肌下插入股骨远端外侧锁定钢板固定，螺钉避开股骨假体，股骨假体位置无改变，膝关节屈伸0～90°骨折端稳定，术中出血' + BLOOD_KNEE + '，' + TRANSFUSION + '。术毕安返病房，神志清楚，生命体征平稳。'],
+    ['discharge', 'admission', docs.discharge.admission, '患者因' + CAUSE + '致{side}膝部疼痛伴活动受限' + INJURY_TIME + '入院，' + THA_YEARS + '前行{side}全膝关节置换术，查体{side}膝部及大腿远端肿胀、成角畸形，股骨髁上压痛、骨擦感，影像示' + FRACTURE_KNEE + '，红细胞沉降率及C反应蛋白正常。'],
+    ['discharge', 'course', docs.discharge.course, '入院后予托板临时固定、镇痛、VTE预防及并发症预防，完成麻醉评估、术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，闭合复位后经肌下插入股骨远端外侧锁定钢板固定，螺钉避开股骨假体，术中出血' + BLOOD_KNEE + '，' + TRANSFUSION + '。术后予镇痛、VTE预防、抗骨质疏松治疗、早期膝关节屈伸及保护下负重活动，预防性抗菌药物术后24小时内停用。术后恢复顺利，未发生谵妄、切口感染及深静脉血栓。复查X线示骨折复位良好，力线恢复，股骨假体位置无改变，内固定位置满意。'],
+    ['*', '', '{side}大腿切口疼痛', '{side}膝外侧切口疼痛'],
+    ['*', '', '{side}大腿疼痛', '{side}膝部疼痛'],
+    ['*', '', '{side}大腿肿胀', '{side}膝部肿胀'],
+    ['first', 'plan', '2. 患肢{{皮肤牵引|软枕垫高、中立位放置}}，多模式镇痛。', '2. {side}下肢长腿托板临时固定，抬高患肢，多模式镇痛。'],
+    ['first', 'plan', '6. Vancouver B1型假体周围骨折，股骨柄稳定，具备切开复位内固定指征，', '6. 全膝关节置换术后股骨远端假体周围骨折移位，股骨假体稳定，具备复位内固定指征，'],
+    ['postop', 'management', '避免屈髋超过90°及内收内旋。', '开始股四头肌等长收缩及膝关节屈伸训练。'],
+    ['postop', 'watch', '观察切口渗血、引流量、大腿肿胀及血红蛋白，', '观察切口渗血、膝部及大腿肿胀、血红蛋白，'],
+    ['postop', 'watch', '预防髋关节脱位、肺部感染及压力性损伤。', '观察小腿张力及足背动脉搏动，警惕骨筋膜室综合征及腘血管损伤；预防肺部感染及压力性损伤。'],
+    ['postday-1', 'exam', '{side}大腿{{轻度|中度}}肿胀，切口敷料{{干燥|少量渗血}}，引流管通畅，引流液约{{150mL|100mL|200mL}}，色暗红；', '{side}膝部及大腿远端{{轻度|中度}}肿胀，切口敷料{{干燥|少量渗血}}；'],
+    ['postday-1', 'plan', '助行器保护下床边站立及行走，{side}下肢部分负重；复查{side}股骨全长正侧位X线。', '膝关节屈伸及股四头肌训练，助行器保护下床边站立及行走，{side}下肢部分负重；复查{side}股骨远端及膝关节正侧位X线。'],
+    ['postday-2', 'exam', '；引流液约{{30mL|20mL}}，色淡红；', '；'],
+    ['postday-2', 'exam', DISTAL + '。{{复查X线示骨折复位良好，股骨柄位置无改变，内固定位置满意。|}}', DISTAL + '。{side}膝关节主动屈曲约{{70°|60°|80°}}。{{复查X线示骨折复位良好，股骨假体位置无改变，内固定位置满意。|}}'],
+    ['postday-2', 'plan', '拔除引流管，切口换药；助行器保护下行走，{side}下肢部分负重，继续股四头肌及踝泵训练；', '切口换药；助行器保护下行走，{side}下肢部分负重，继续膝关节屈伸、股四头肌及踝泵训练；'],
+    ['discharge', 'status', '{side}大腿{{少量残余肿胀|无明显肿胀}}', '{side}膝部{{少量残余肿胀|无明显肿胀}}'],
+    ['discharge', 'status', '助行器保护下可行走，{side}下肢部分负重。', '{side}膝关节主动屈曲约{{90°|80°|100°}}，伸直无受限。助行器保护下可行走，{side}下肢部分负重。'],
+    ['discharge', 'orders', '避免屈髋超过90°及内收内旋；', '每日膝关节屈伸及股四头肌训练；'],
+    ['discharge', 'orders', '{side}股骨全长正侧位X线。', '{side}股骨远端及膝关节正侧位X线。'],
+    ['discharge', 'orders', '大腿或髋部疼痛加重、下肢畸形或短缩、', '膝部或大腿疼痛加重、下肢畸形或短缩、足趾麻木或发凉、']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-periprosthetic-femur', title: '假体周围股骨骨折（Vancouver B1型） · 锁定钢板钢缆内固定', diagnosis: '{side}全髋关节置换术后假体周围股骨骨折（Vancouver B1型）',
       treatment: {kind: 'surgery', name: '{side}假体周围股骨骨折切开复位钢板钢缆内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第59章、Vancouver 分型、统一分类系统（UCS，Bone Joint J 2014）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第59章、Vancouver 分型、统一分类系统（UCS，Bone Joint J 2014）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-periprosthetic-knee', extends: 'pack-guke-periprosthetic-femur', title: '全膝关节置换术后股骨远端假体周围骨折 · 外侧锁定钢板',
+      diagnosis: '{side}全膝关节置换术后股骨远端假体周围骨折', treatment: {kind: 'surgery', name: '{side}股骨远端假体周围骨折闭合复位锁定钢板内固定术'}, docs: knee,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第59章、Rorabeck & Taylor 全膝关节置换术后假体周围骨折分型（Orthop Clin North Am 1999）、Su 等（J Am Acad Orthop Surg 2004）、AO Surgery Reference（Distal femur：periprosthetic fractures）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('假体周围股骨骨折病种包格式有误：', errors);
 })();

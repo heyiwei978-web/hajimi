@@ -6,6 +6,8 @@
    上缘6孔3.5mm重建钢板固定，不另行后方固定；术后患侧足尖着地负重6周，12周完全负重。
    参考：Young-Burgess 分型（Radiology 1986）；Tile 分型；AO Surgery Reference — Pelvic ring（symphyseal plating）；
    Langford 等 骨盆骨折评估、分型与复苏（J Am Acad Orthop Surg 2013）；StatPearls: Pelvic Fractures。
+   关联包：APC-Ⅲ型（耻骨联合分离约4.5cm、骶髂关节前后方韧带完全断裂，Tile C1型），先耻骨联合切开复位钢板固定、间接复位骶髂关节，
+   再于入口位、出口位及骶骨侧位透视下经皮置入S1、S2骶髂螺钉；术前CT评估骶骨螺钉通道。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -87,10 +89,66 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：APC-Ⅲ型（骶髂关节前后方韧带完全断裂），先耻骨联合切开复位钢板固定，再经皮S1、S2骶髂螺钉固定后环。
+  const INJURY_APC3 = '耻骨联合分离约4.5cm，{side}侧骶髂关节前后方间隙均增宽，骶髂关节完全分离，{side}侧半骨盆外旋移位，无明显向头侧移位，骶骨及髂骨未见骨折';
+  const apc3 = variant([
+    ['admission', 'aux', '{side}侧骶髂关节前方间隙增宽。骨盆CT', '{side}侧骶髂关节间隙增宽。骨盆CT'],
+    ['admission', 'aux', '（Tile B1型）', '（Tile C1型）'],
+    ['first', 'plan', '6. 耻骨联合分离约3.5cm，骨盆环旋转不稳定，具备手术指征，', '6. 耻骨联合分离伴{side}侧骶髂关节完全分离，骨盆环旋转及垂直均不稳定，具备手术指征，'],
+    ['attending', 'opinion', '耻骨联合分离约3.5cm伴{side}侧骶髂关节前方韧带损伤、后方韧带完整，属旋转不稳定、垂直稳定，具备手术指征；经Pfannenstiel切口切开复位耻骨联合，上缘钢板内固定，恢复骨盆环旋转稳定性；{side}侧骶髂关节随耻骨联合复位而复位，不另行后方固定。', '耻骨联合分离约4.5cm伴{side}侧骶髂关节前后方韧带完全断裂，属旋转及垂直均不稳定，具备手术指征；先经Pfannenstiel切口切开复位耻骨联合、上缘钢板内固定，间接复位{side}侧骶髂关节，再于透视下经皮置入骶髂螺钉固定后环。术前CT评估骶骨形态正常，{side}侧S1、S2椎体螺钉通道可容纳7.3mm空心螺钉。'],
+    ['preop', 'indication', '骨盆环旋转不稳定，具备切开复位内固定指征。', '骨盆环旋转及垂直均不稳定，具备耻骨联合切开复位钢板内固定及骶髂螺钉内固定指征。'],
+    ['*', '', INJURY, INJURY_APC3],
+    ['*', '', '耻骨联合分离约3.5cm', '耻骨联合分离约4.5cm'],
+    ['*', '', 'APC-Ⅱ型', 'APC-Ⅲ型'],
+    ['first', 'differential', '4. 开放性骨盆骨折', '5. 开放性骨盆骨折'],
+    ['first', 'differential', '3. 膀胱及尿道损伤', '4. 膀胱及尿道损伤'],
+    ['first', 'differential', '2. 侧方挤压型', '3. 侧方挤压型'],
+    ['first', 'differential', '1. APC-Ⅲ型骨盆环损伤：CT示后方骶髂关节间隙正常，无垂直及后方移位，不支持。', '1. APC-Ⅱ型骨盆环损伤：CT示{side}侧骶髂关节后方间隙亦增宽，骶髂关节完全分离，不支持。\n2. 垂直剪切型骨盆损伤：{side}侧半骨盆以外旋分离为主，无明显向头侧移位，不支持。'],
+    ['attending', 'plan', '骨盆复位器械及内固定准备', '骨盆复位器械、空心螺钉器械及内固定准备'],
+    ['preop', 'prep', '已备悬浮红细胞2U；已完成骨盆复位器械及内固定准备', '已备悬浮红细胞4U；已完成骨盆复位器械、空心螺钉器械及内固定准备'],
+    ['preop', 'prep', '螺钉不进入闭孔及髋关节。', '螺钉不进入闭孔及髋关节；骶髂螺钉在入口位、出口位及骶骨侧位透视下置入，导针及螺钉不穿出骶孔、椎管及骶骨翼前方皮质，保护L5神经根。'],
+    ['operation', 'process', '满意后取仰卧位，保留导尿，解除骨盆带，常规消毒铺巾。', '满意后取仰卧位于可透视手术床，腰骶部垫高，保留导尿，解除骨盆带，透视确认骨盆入口位、出口位及骶骨侧位显示清晰，常规消毒铺巾，消毒范围包括{side}侧臀外侧。'],
+    ['operation', 'process', '透视见耻骨联合复位，{side}侧骶髂关节前方间隙恢复。', '透视见耻骨联合复位，{side}侧骶髂关节间隙恢复，对位良好。'],
+    ['operation', 'process', '两侧各沿耻骨支方向置入螺钉3枚，内固定型号见植入物登记。', '两侧各沿耻骨支方向置入螺钉3枚。\n于{side}侧臀外侧经皮置入导针，入口位、出口位及骶骨侧位透视确认导针位于S1椎体安全通道内，测深后沿导针置入7.3mm半螺纹空心螺钉（带垫片）1枚，加压固定骶髂关节；同法于S2椎体置入7.3mm空心螺钉1枚。内固定型号见植入物登记。'],
+    ['operation', 'process', '透视骨盆正位、入口位及出口位示耻骨联合复位良好，{side}侧骶髂关节对位良好，钢板螺钉位置满意，螺钉未进入闭孔及髋关节。', '透视骨盆正位、入口位、出口位及骶骨侧位示耻骨联合及{side}侧骶髂关节复位良好，钢板螺钉位置满意，耻骨螺钉未进入闭孔及髋关节，骶髂螺钉位于S1、S2椎体内，未穿出骶孔、椎管及骶骨翼前方皮质。'],
+    ['operation', 'process', '缝合腹直肌前鞘、皮下及皮肤，无菌敷料包扎。', '缝合腹直肌前鞘、皮下及皮肤，缝合臀外侧小切口，无菌敷料包扎。'],
+    ['operation', 'process', '术毕导尿管引流尿液清亮，双侧足背动脉搏动可触及，', '术毕导尿管引流尿液清亮，双下肢感觉运动同术前，双侧足背动脉搏动可触及，'],
+    ['*', '', BLOOD, '{{#出血量:约300mL|约250mL|约400mL}}'],
+    ['postop', 'brief', '历时{{约1.5小时|约2小时}}', '历时{{约2.5小时|约2小时|约3小时}}'],
+    ['postop', 'brief', '上缘6孔重建钢板固定，{side}侧骶髂关节对位良好，', '上缘6孔重建钢板固定，{side}侧骶髂关节间接复位后经皮置入S1、S2骶髂螺钉固定，'],
+    ['postop', 'watch', '观察双下肢感觉运动、肿胀及小腿周径，警惕深静脉血栓。', '观察双下肢感觉运动，警惕骶髂螺钉相关神经损伤；观察双下肢肿胀及小腿周径，警惕深静脉血栓。'],
+    ['postday-1', 'plan', '复查骨盆正位、入口位及出口位X线。', '复查骨盆正位、入口位及出口位X线及骨盆CT。'],
+    ['postday-2', 'exam', '{{复查X线示耻骨联合复位良好，钢板螺钉位置满意。|}}', '{{复查X线及CT示耻骨联合及骶髂关节复位良好，钢板及骶髂螺钉位置满意，螺钉未穿出骶孔及椎管。|}}'],
+    ['discharge', 'course', '经Pfannenstiel切口切开复位耻骨联合，钢板内固定，', '经Pfannenstiel切口切开复位耻骨联合钢板内固定，经皮置入{side}侧S1、S2骶髂螺钉，'],
+    ['discharge', 'course', '复查X线示耻骨联合复位良好，{side}侧骶髂关节对位良好，钢板螺钉位置满意。', '复查X线及CT示耻骨联合及{side}侧骶髂关节复位良好，钢板及骶髂螺钉位置满意。'],
+    ['discharge', 'orders', '下肢肿痛、胸闷气促', '下肢肿痛或麻木无力、胸闷气促']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-pelvic-ring', title: '骨盆环损伤（APC-Ⅱ型） · 耻骨联合钢板内固定', diagnosis: '骨盆环损伤（耻骨联合分离，Young-Burgess APC-Ⅱ型）',
       treatment: {kind: 'surgery', name: '耻骨联合分离切开复位钢板内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第50章、Young-Burgess 分型（Radiology 1986）、AO Surgery Reference（Pelvic ring）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第50章、Young-Burgess 分型（Radiology 1986）、AO Surgery Reference（Pelvic ring）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-pelvic-ring-apc3', extends: 'pack-guke-pelvic-ring', title: '骨盆环损伤（APC-Ⅲ型） · 耻骨联合钢板＋骶髂螺钉',
+      diagnosis: '骨盆环损伤（耻骨联合分离伴{side}侧骶髂关节脱位，Young-Burgess APC-Ⅲ型）', treatment: {kind: 'surgery', name: '耻骨联合分离切开复位钢板内固定、{side}侧骶髂关节骶髂螺钉内固定术'}, docs: apc3,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第50章、Young-Burgess 分型（Radiology 1986）、AO Surgery Reference（Pelvic ring：symphyseal plating、iliosacral screw fixation）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('骨盆环损伤病种包格式有误：', errors);
 })();

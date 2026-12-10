@@ -3,9 +3,11 @@
    《Rockwood and Green's Fractures in Adults》第10版第52章（髋关节脱位与股骨头骨折）。
    默认按成人仪表盘损伤所致单纯髋关节后脱位（Thompson-Epstein Ⅰ型，CT示髋臼后壁、股骨头及股骨颈无骨折）、坐骨神经功能正常书写：
    入院当天伤后6小时内急诊在全身麻醉肌肉松弛下以Allis法闭合复位，透视及CT确认同心圆复位、关节内无骨块，屈髋90°内收内旋检查稳定；
-   复位后第1天扶双拐部分负重，伤后6周内避免屈髋超过90°及内收内旋，伤后3个月MRI随访股骨头血运。伴髋臼或股骨头骨折者另作病种包。
+   复位后第1天扶双拐部分负重，伤后6周内避免屈髋超过90°及内收内旋，伤后3个月MRI随访股骨头血运。伴髋臼后壁骨折者用髋臼后壁骨折病种包，伴Pipkin Ⅰ型股骨头骨折者用下方关联包。
    参考：Thompson-Epstein 分型（JBJS Am 1951）；
    Kellam & Ostrum 髋关节脱位复位时间与股骨头坏死的系统评价（J Orthop Trauma 2016）；StatPearls: Hip Dislocation。
+   关联包：伴股骨头骨折（Pipkin Ⅰ型，股骨头凹以下非负重区），急诊闭合复位后CT示骨折块台阶小于1mm、关节内无游离骨块且屈髋90°内收内旋稳定，
+   骨折非手术治疗，扶拐足尖着地负重至伤后6周，伤后6周复查CT。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -84,10 +86,62 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：伴股骨头骨折（Pipkin Ⅰ型，骨折块位于股骨头凹以下非负重区），急诊闭合复位后CT示骨折块复位良好，骨折非手术治疗。
+  const DISLOCATION_HEAD = '{side}股骨头向后上方脱出髋臼，Shenton线中断，股骨头凹以下股骨头内下方骨折，骨折块留于髋臼内，髋臼后壁及股骨颈未见骨折（Thompson-Epstein Ⅴ型，Pipkin Ⅰ型）';
+  const REDUCED_HEAD = '{side}髋关节同心圆复位，关节间隙对称，股骨头骨折块复位良好，骨折端台阶小于1mm，关节内无游离骨块，髋臼后壁完整';
+  const pipkin = variant([
+    ['admission', 'hpi', '{{急诊X线及CT提示髋关节后脱位，收入院|外院X线提示髋关节后脱位，转入我院}}', '{{急诊X线及CT提示髋关节后脱位伴股骨头骨折，收入院|外院X线提示髋关节后脱位，转入我院后CT提示伴股骨头骨折}}'],
+    ['admission', 'aux', '骨盆CT三维重建示{side}髋关节后脱位，髋臼后壁完整，股骨头及股骨颈未见骨折，关节内未见骨块。', '骨盆CT三维重建示{side}髋关节后脱位，股骨头凹以下股骨头内下方骨折，骨折块留于髋臼内，未累及股骨头凹以上负重区，髋臼后壁完整，股骨颈未见骨折。'],
+    ['*', '', DISLOCATION, DISLOCATION_HEAD],
+    ['*', '', REDUCED, REDUCED_HEAD],
+    ['first', 'differential', '2. 股骨头骨折（Pipkin骨折）：CT示股骨头完整，可排除。', '2. Pipkin Ⅱ型股骨头骨折：骨折线位于股骨头凹以下，未累及股骨头凹以上负重区，不支持。'],
+    ['first', 'plan', '5. 单纯髋关节后脱位，伤后6小时内复位可降低股骨头坏死风险，于入院当天急诊在全身麻醉下行{treatment}，复位后复查骨盆CT。', '5. 髋关节后脱位伴Pipkin Ⅰ型股骨头骨折，伤后6小时内复位可降低股骨头坏死风险，于入院当天急诊在全身麻醉下行{treatment}，复位后复查骨盆CT评估股骨头骨折块复位情况。'],
+    ['attending', 'opinion', '复位后透视及CT确认同心圆复位、关节内无骨块，并检查髋关节稳定性；复位后早期扶拐部分负重，', '复位后透视及CT确认同心圆复位、股骨头骨折块复位情况及关节内无游离骨块，并检查髋关节稳定性。Pipkin Ⅰ型骨折块位于股骨头凹以下非负重区，闭合复位后骨折块台阶小于1mm、关节内无游离骨块且髋关节稳定者，非手术治疗效果良好，扶拐足尖着地负重至伤后6周；'],
+    ['attending', 'plan', '复位后急诊复查骨盆CT。', '复位后急诊复查骨盆CT，评估股骨头骨折块复位情况。'],
+    ['preop', 'prep', '闭合复位失败改行切开复位、', '闭合复位失败或骨折块复位不良改行切开复位内固定、'],
+    ['preop', 'prep', '注意事项：全身麻醉肌肉充分松弛后复位，手法轻柔，避免暴力扭转；', '注意事项：全身麻醉肌肉充分松弛后复位，手法轻柔，避免暴力扭转，防止医源性股骨颈骨折；'],
+    ['preop', 'prep', '复位后CT排除关节内骨块。', '复位后CT评估股骨头骨折块复位情况，排除关节内游离骨块。'],
+    ['operation', 'process', 'Shenton线连续，股骨头及股骨颈未见骨折。', 'Shenton线连续，股骨头骨折块对位良好，股骨颈未见骨折。'],
+    ['postop', 'brief', '复位后CT示' + REDUCED_HEAD + '。', '复位后CT示' + REDUCED_HEAD + '，股骨头骨折行非手术治疗。'],
+    ['postop', 'management', '复位后第1天扶双拐下地，{side}下肢部分负重。', '复位后第1天扶双拐下地，{side}下肢足尖着地负重。'],
+    ['postday-1', 'assessment', '髋关节同心圆复位，', '髋关节同心圆复位，股骨头骨折块复位良好，'],
+    ['postday-1', 'plan', '扶双拐下地，{side}下肢部分负重，', '扶双拐下地，{side}下肢足尖着地负重，'],
+    ['postday-2', 'exam', '扶双拐可独立行走，{side}下肢部分负重。', '扶双拐可独立行走，{side}下肢足尖着地。'],
+    ['postday-2', 'plan', '继续扶拐部分负重行走、', '继续扶拐足尖着地负重行走、'],
+    ['postday-3', 'exam', '{side}髋关节同心圆对位，Shenton线连续。', '{side}髋关节同心圆对位，Shenton线连续，股骨头骨折块位置同前。'],
+    ['postday-3', 'plan', '继续扶拐部分负重行走', '继续扶拐足尖着地负重行走'],
+    ['discharge', 'course', '复位后予镇痛、VTE预防及早期扶拐部分负重行走。', '股骨头骨折行非手术治疗，复位后予镇痛、VTE预防及扶拐足尖着地负重行走。'],
+    ['discharge', 'course', '复查X线示{side}髋关节同心圆对位。', '复查X线示{side}髋关节同心圆对位，股骨头骨折块位置同前。'],
+    ['discharge', 'status', '扶双拐可独立行走，{side}下肢部分负重。', '扶双拐可独立行走，{side}下肢足尖着地负重。'],
+    ['discharge', 'orders', '{side}下肢部分负重至伤后4周，', '{side}下肢足尖着地负重至伤后6周，'],
+    ['discharge', 'orders', '4. 伤后6周、3个月、6个月、12个月门诊复查骨盆正位X线，', '4. 伤后6周复查骨盆CT观察股骨头骨折愈合，伤后6周、3个月、6个月、12个月门诊复查骨盆正位X线，']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-hip-dislocation', title: '髋关节后脱位 · 麻醉下闭合复位', diagnosis: '{side}髋关节后脱位',
       treatment: {kind: 'surgery', name: '{side}髋关节后脱位闭合复位术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第52章、Thompson-Epstein 分型、Kellam & Ostrum（J Orthop Trauma 2016）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第52章、Thompson-Epstein 分型、Kellam & Ostrum（J Orthop Trauma 2016）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-hip-dislocation-pipkin', extends: 'pack-guke-hip-dislocation', title: '髋关节后脱位伴股骨头骨折（Pipkin Ⅰ型） · 闭合复位、骨折非手术治疗',
+      diagnosis: '{side}髋关节后脱位伴股骨头骨折（Pipkin Ⅰ型）', docs: pipkin,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第52章、Pipkin 分型（JBJS Am 1957）、Giannoudis 等 股骨头骨折治疗系统评价（Injury 2009）、StatPearls（Femoral Head Fractures）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('髋关节后脱位病种包格式有误：', errors);
 })();

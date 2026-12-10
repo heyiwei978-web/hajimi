@@ -5,6 +5,7 @@
    蝶形骨块拉力螺钉固定后锁骨上方解剖锁定钢板固定书写，与站内锁骨骨折教学病例的术式一致。
    参考：Canadian Orthopaedic Trauma Society, Nonoperative treatment compared with plate fixation of displaced midshaft clavicular fractures（JBJS Am 2007）；
    AO Surgery Reference — Clavicle shaft（superior plating，保护锁骨上神经，钻孔时保护锁骨下血管及胸膜）；StatPearls: Clavicle Fractures。
+   关联包：锁骨远端骨折（Neer Ⅱ型），锁骨钩钢板固定（钩端置于肩峰后下方），取板前肩关节活动不超过90°，术后3个月取板。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -84,10 +85,50 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：锁骨远端骨折（Neer Ⅱ型），近折端失去喙锁韧带约束向上移位，锁骨钩钢板固定，术后3个月取板。
+  const distal = variant([
+    ['*', '', FRACTURE, '{side}锁骨远端骨折（Neer Ⅱ型），骨折线位于喙锁韧带内侧，近折端向上移位约{{#移位:1.5cm|1cm|2cm}}，喙锁间距增宽'],
+    ['admission', 'specialty', '；肩锁关节、胸锁关节及肩胛区无明显压痛。', '；胸锁关节及肩胛区无明显压痛。'],
+    ['admission', 'aux', '{side}锁骨正位及头倾30°位X线示', '{side}锁骨正位、头倾30°位及Zanca位X线示'],
+    ['first', 'differential', '1. 肩锁关节脱位：疼痛及畸形位于肩锁关节，本例骨折位于锁骨中段，肩锁关节对位正常，可排除。', '1. 肩锁关节脱位：同为肩顶部隆起，X线示锁骨远端骨皮质中断，肩锁关节对位正常，可排除。'],
+    ['first', 'plan', '6. 锁骨中段完全移位、短缩>2cm，具备手术指征，', '6. 锁骨远端Neer Ⅱ型骨折，近折端失去喙锁韧带约束向上移位，非手术治疗不愈合率高，具备手术指征，'],
+    ['attending', 'opinion', '锁骨中段完全移位、短缩>2cm伴蝶形骨块，非手术治疗不愈合及畸形愈合风险较高，肩部力量及外观受影响，具备手术指征；选择蝶形骨块拉力螺钉固定联合锁骨上方解剖锁定钢板固定，术后早期活动。', '锁骨远端Neer Ⅱ型骨折，骨折线位于喙锁韧带内侧，近折端受斜方肌牵拉向上移位，非手术治疗不愈合率高，具备手术指征；远折端骨块小，普通钢板难以把持，选择锁骨钩钢板，钩端置于肩峰下复位并维持近折端，术后早期活动，术后3个月骨折愈合后取出钢板。'],
+    ['preop', 'indication', '非手术治疗不愈合及畸形愈合风险较高，', '近折端失去喙锁韧带约束，非手术治疗不愈合率高，'],
+    ['preop', 'prep', '手术风险及替代治疗方案已沟通。', '手术风险、术后3个月取板及替代治疗方案已沟通。'],
+    ['preop', 'prep', '保留蝶形骨块的软组织附着；恢复锁骨长度、轴线及旋转；钻孔时于锁骨下方放置保护器，钻头及螺钉不过长，避免损伤锁骨下血管、臂丛及胸膜；主骨折段两端各3枚螺钉双皮质固定。', '保留远折端骨块的软组织附着；钩端自肩锁关节后方插入肩峰后下方，钩深与肩峰厚度匹配，避免过度复位及肩峰下撞击；钻孔时于锁骨下方放置保护器，钻头及螺钉不过长，避免损伤锁骨下血管、臂丛及胸膜；骨折近端至少3枚螺钉双皮质固定；修复三角肌斜方肌筋膜。'],
+    ['operation', 'process', '沿{side}锁骨中段下缘作切口，长约{{8cm|7cm|10cm}}，切开皮肤及颈阔肌，辨认并保护锁骨上神经分支，沿锁骨切开筋膜，有限显露骨折端，保留蝶形骨块的骨膜及软组织附着。\n术中见锁骨中段骨折，远、近骨折端重叠移位，伴长约{{3cm|2.5cm}}的蝶形骨块，骨折端间嵌夹软组织，未见锁骨下血管损伤。清除骨折端血肿及嵌夹组织，牵引恢复锁骨长度及轴线，点式复位钳将蝶形骨块复位至近端骨段，置入2.7mm拉力螺钉1枚固定，再复位远端，主骨折端接触良好。\n选择锁骨上方解剖锁定钢板，弧度与骨面匹配，置于锁骨上方，骨折区不置钉；于锁骨下方放置保护器，控制深度钻孔，测深后近、远主骨段各置入螺钉3枚，双皮质固定，内固定型号见植入物登记。\n透视锁骨正位及头倾30°位示骨折复位良好，锁骨长度及轴线恢复，钢板位置满意，螺钉长度合适。活动肩关节，骨折端稳定。冲洗切口，{{留置引流管1根|未留置引流管}}，缝合筋膜覆盖钢板，', '沿{side}锁骨远端至肩峰上方作弧形切口，长约{{8cm|7cm|10cm}}，切开皮肤及皮下组织，辨认并保护锁骨上神经分支，切开三角肌斜方肌筋膜，显露骨折端、肩锁关节及肩峰，保留远折端骨块的软组织附着。\n术中见锁骨远端骨折，骨折线位于喙锁韧带内侧，近折端向上移位，远折端与喙锁韧带相连，肩锁关节完整，骨折端间嵌夹软组织，未见锁骨下血管损伤。清除骨折端血肿及嵌夹组织，下压近折端、上托{side}上肢复位骨折，克氏针临时固定。\n选择钩深{{15mm|12mm|18mm}}的锁骨钩钢板，将钩端自肩锁关节后方插入肩峰后下方的肩峰下间隙，板体贴附锁骨上方，透视示骨折复位良好，钩端位于肩峰下，无过度复位；于锁骨下方放置保护器，控制深度钻孔，骨折近端置入螺钉{{4枚|3枚}}，远折端骨块置入螺钉{{1枚|2枚}}，拔除克氏针，内固定型号见植入物登记。\n透视锁骨正位及头倾30°位示骨折复位良好，钢板及螺钉位置满意，螺钉长度合适。被动活动肩关节，骨折端稳定，前屈、外展90°以内无阻挡。冲洗切口，{{留置引流管1根|未留置引流管}}，以不可吸收缝线重叠缝合修复三角肌斜方肌筋膜，'],
+    ['*', '', '蝶形骨块拉力螺钉固定，锁骨上方解剖锁定钢板固定，', '骨折复位满意，锁骨钩钢板固定，钩端位于肩峰下，'],
+    ['postday-2', 'plan', '继续钟摆练习及肩关节被动前屈、外展训练。', '继续钟摆练习及肩关节被动前屈、外展训练，范围不超过90°。'],
+    ['discharge', 'orders', '术后2周去除吊带开始肩关节主动活动；术后6周内患肢不提重物、不撑地，术后6周开始力量训练，术后3个月内不做对抗性运动。\n3. 按出院处方口服镇痛药物。\n4. 术后2周、6周、3个月门诊复查{side}锁骨正位及头倾30°位X线。\n5. 已向患者及家属交代返院指征：', '术后2周去除吊带开始肩关节主动活动；取板前肩关节前屈、外展不超过90°，患肢不提重物，不做过头运动。\n3. 术后3个月复查X线确认骨折愈合后，入院取出锁骨钩钢板，取板后逐步恢复肩关节全范围活动及力量训练。\n4. 按出院处方口服镇痛药物。\n5. 术后2周、6周、3个月门诊复查{side}锁骨正位及头倾30°位X线。\n6. 已向患者及家属交代返院指征：'],
+    ['*', '', '锁骨中段', '锁骨远端'],
+    ['*', '', '锁骨区', '肩顶部']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-clavicle', title: '锁骨骨折 · 钢板内固定', diagnosis: '{side}锁骨骨折',
       treatment: {kind: 'surgery', name: '{side}锁骨骨折切开复位钢板内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第34章、COTS 随机对照研究（JBJS Am 2007）、AO Surgery Reference（Clavicle shaft）、StatPearls 编写，参考站内锁骨骨折教学病例术式', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第34章、COTS 随机对照研究（JBJS Am 2007）、AO Surgery Reference（Clavicle shaft）、StatPearls 编写，参考站内锁骨骨折教学病例术式', review: '待负责人医学审核'}},
+    {id: 'pack-guke-clavicle-distal', extends: 'pack-guke-clavicle', title: '锁骨远端骨折（Neer Ⅱ型）· 锁骨钩钢板内固定',
+      diagnosis: '{side}锁骨远端骨折（Neer Ⅱ型）', treatment: {kind: 'surgery', name: '{side}锁骨远端骨折切开复位锁骨钩钢板内固定术'}, docs: distal,
+      ready: true, source: {author: 'Claude，按 Neer 分型、AO Surgery Reference（Clavicle：lateral fractures, hook plate）、StatPearls（Clavicle Fractures）编写：Neer Ⅱ型近折端失去喙锁韧带约束，非手术治疗不愈合率高，锁骨钩钢板固定后3个月取板', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('锁骨骨折病种包格式有误：', errors);
 })();

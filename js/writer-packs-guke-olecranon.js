@@ -5,6 +5,7 @@
    入院后第2天经肘后切口2枚平行克氏针（穿出冠突远端尺骨前方皮质）及钢丝“8”字张力带固定书写，鹰嘴解剖锁定钢板为可选项；术后早期活动。
    参考：Mayo 分型（Morrey）；AO Surgery Reference — Proximal forearm（olecranon, tension band wiring）；
    StatPearls: Olecranon Fractures；克氏针穿出尺骨前方皮质过长可致前臂旋转受限及骨间前神经损伤。
+   关联包：粉碎骨折（Mayo ⅡB），压缩关节面骨块撬起后克氏针埋于软骨下支撑，鹰嘴解剖锁定钢板桥接固定。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -84,10 +85,46 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：粉碎骨折（Mayo ⅡB），张力带会使粉碎区塌陷、半月切迹短缩，改用鹰嘴解剖锁定钢板桥接固定。
+  const comminuted = variant([
+    ['*', '', '尺骨鹰嘴横形骨折（Mayo ⅡA型），骨折端分离约', '尺骨鹰嘴粉碎骨折（Mayo ⅡB型），近端骨块分离约'],
+    ['*', '', '关节面台阶约{{#台阶:3mm|2mm|4mm}}', '半月切迹中央关节面骨块压缩约{{#台阶:3mm|2mm|4mm}}'],
+    ['*', '', '横行凹陷', '凹陷'],
+    ['attending', 'opinion', '横形骨折无粉碎，选择张力带固定，将肱三头肌牵拉力转化为骨折端关节面侧压力，术后早期活动肘关节。', '骨折粉碎，张力带固定会使粉碎区受压塌陷、半月切迹短缩，选择鹰嘴解剖锁定钢板桥接固定，压缩的关节面骨块撬起复位后以克氏针埋于软骨下支撑，术后早期活动肘关节。'],
+    ['preop', 'indication', '伸肘装置中断，具备切开复位内固定指征。', '伸肘装置中断，具备切开复位内固定指征；骨折粉碎，不适合张力带固定，选择锁定钢板固定。'],
+    ['preop', 'prep', '以关节面为准解剖复位；克氏针平行置入并穿出冠突远端尺骨前方皮质，不过长；钢丝横孔位于骨折线远端约3cm、尺骨中轴背侧；钢丝紧贴鹰嘴近端骨面，于肱三头肌腱深面穿过；克氏针尾端折弯埋入肱三头肌腱下。', '以肱骨滑车为模板复位关节面，撬起压缩骨块并以克氏针埋于软骨下支撑，恢复半月切迹弧度及深度，不缩短半月切迹；锁定钢板贴附鹰嘴背侧，近端经肱三头肌腱纵行小切口贴附鹰嘴尖；粉碎区桥接不加压；螺钉不进入关节腔。'],
+    ['operation', 'process', '术中见尺骨鹰嘴横形骨折，骨折端分离，关节腔积血，关节面骨折线清晰无粉碎，', '术中见尺骨鹰嘴粉碎骨折，近端骨块向近端分离，关节腔积血，半月切迹中央关节面骨块压缩塌陷，背侧皮质粉碎，'],
+    ['operation', 'process', '冲洗关节腔，伸肘位以点式复位钳复位骨折，透视示关节面平整。', '冲洗关节腔，翻开近端骨块，以肱骨滑车为模板撬起压缩的关节面骨块，以1.6mm克氏针埋于软骨下支撑；伸肘位以点式复位钳复位近端骨块，恢复半月切迹弧度，透视示关节面平整。'],
+    ['operation', 'process', '{{#张力带步骤:自鹰嘴尖平行置入2枚2.0mm克氏针，穿出冠突远端尺骨前方皮质；于骨折线远端约3cm、尺骨中轴背侧横行钻孔，穿入钢丝，于克氏针深面经肱三头肌腱下穿过，在鹰嘴背侧“8”字交叉，两侧同时收紧固定；克氏针尾端折弯并剪短，埋入肱三头肌腱下|于鹰嘴背侧放置解剖锁定钢板，近端经肱三头肌腱纵行小切口贴附鹰嘴尖，近端置入锁定螺钉4枚、远端置入螺钉3枚}}', '于鹰嘴背侧放置解剖锁定钢板，近端经肱三头肌腱纵行小切口贴附鹰嘴尖，粉碎区桥接不加压，近端置入锁定螺钉{{4枚|5枚}}、远端置入螺钉{{3枚|4枚}}'],
+    ['*', '', '{{#内固定:克氏针钢丝张力带|鹰嘴解剖锁定钢板}}', '鹰嘴解剖锁定钢板'],
+    ['postop', 'brief', '骨折解剖复位，', '压缩关节面骨块撬起复位，半月切迹弧度恢复，']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-olecranon', title: '尺骨鹰嘴骨折 · 张力带内固定', diagnosis: '{side}尺骨鹰嘴骨折',
       treatment: {kind: 'surgery', name: '{side}尺骨鹰嘴骨折切开复位内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第41章、Mayo 分型、AO Surgery Reference（Proximal forearm）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第41章、Mayo 分型、AO Surgery Reference（Proximal forearm）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-olecranon-plate', extends: 'pack-guke-olecranon', title: '尺骨鹰嘴粉碎骨折（Mayo ⅡB型）· 锁定钢板内固定',
+      diagnosis: '{side}尺骨鹰嘴粉碎性骨折', treatment: {kind: 'surgery', name: '{side}尺骨鹰嘴骨折切开复位锁定钢板内固定术'}, docs: comminuted,
+      ready: true, source: {author: 'Claude，按 Mayo 分型（Morrey）、AO Surgery Reference（Proximal forearm：olecranon, multifragmentary, plate fixation）、StatPearls 编写：粉碎骨折不宜张力带固定，以锁定钢板桥接，压缩关节面骨块撬起支撑', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('尺骨鹰嘴骨折病种包格式有误：', errors);
 })();

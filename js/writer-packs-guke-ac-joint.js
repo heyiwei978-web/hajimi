@@ -5,6 +5,7 @@
    与站内肩锁关节脱位教学病例的术式一致。
    参考：Rockwood 分型（Ⅳ～Ⅵ型手术治疗，Ⅰ、Ⅱ型非手术治疗）；AO Surgery Reference — Clavicle（AC joint dislocation, hook plate）；
    StatPearls: Acromioclavicular Joint Injuries；锁骨钩钢板钩端置于肩峰后下方、避免过度复位，取板前肩关节外展不超过90°以减少肩峰下撞击及肩峰骨侵蚀。
+   关联包：喙锁间带袢钢板固定（锁骨骨道距肩锁关节约30mm、喙突基底中央骨道），吊带保护4周，内固定无需取出。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -85,10 +86,44 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：喙锁间带袢钢板固定（经锁骨及喙突基底骨道悬吊复位），内固定无需取出。
+  const button = variant([
+    ['attending', 'opinion', '选择锁骨钩钢板复位固定，术后早期活动，术后3个月取出钢板。', '选择喙锁间带袢钢板固定，经锁骨及喙突基底骨道悬吊复位，维持喙锁间距，术后吊带保护下早期被动活动，内固定无需取出。'],
+    ['preop', 'prep', '手术风险、术后3个月取板及替代治疗方案已沟通。', '手术风险（含喙突或锁骨骨道骨折、复位丢失）及替代治疗方案已沟通。'],
+    ['preop', 'prep', '清除肩锁关节内嵌顿的关节盘及关节囊；钩端置于肩峰后下方，钩深与肩峰厚度匹配，避免过度复位及肩峰下撞击；钢板贴附锁骨上方，螺钉双皮质固定；', '清除肩锁关节内嵌顿的关节盘；锁骨骨道位于喙锁韧带止点（距肩锁关节约30mm），喙突骨道位于喙突基底中央，导针方向经透视确认，避免骨道偏离致骨折；喙突内侧有臂丛及腋血管，钻孔时于喙突下方保护；复位后收紧袢带，避免过度复位；'],
+    ['operation', 'process', '沿{side}锁骨远端至肩峰上方作弧形切口，长约{{7cm|6cm|8cm}}，切开皮肤及皮下组织，辨认并保护锁骨上神经分支，切开三角肌斜方肌筋膜，显露锁骨远端、肩锁关节及肩峰。', '沿{side}锁骨远端上方作弧形切口并向喙突方向延伸，长约{{6cm|5cm|7cm}}，切开皮肤及皮下组织，辨认并保护锁骨上神经分支，切开三角肌斜方肌筋膜，显露锁骨远端及肩锁关节，钝性分开三角肌前部纤维，显露喙突基底。'],
+    ['operation', 'process', '锁骨远端及肩峰未见骨折。', '锁骨远端、肩峰及喙突未见骨折。'],
+    ['operation', 'process', '清除关节内血肿及嵌顿的关节盘，下压锁骨远端、上托{side}上肢复位肩锁关节，以克氏针临时固定。选择钩深{{15mm|12mm|18mm}}的锁骨钩钢板，将钩端自肩锁关节后方插入肩峰后下方的肩峰下间隙，板体贴附锁骨远端上方，透视示肩锁关节对位良好，喙锁间距恢复，钩端位于肩峰下，无过度复位。锁骨上依次钻孔，置入螺钉{{4枚|3枚|5枚}}，拔除克氏针，内固定型号见植入物登记。\n再次透视示肩锁关节复位良好，钢板及螺钉位置满意。被动活动肩关节，肩锁关节稳定，前屈、外展90°以内无阻挡。', '清除关节内血肿及嵌顿的关节盘。以喙突导向器定位，于锁骨上方距肩锁关节约{{30mm|35mm}}处经锁骨及喙突基底中央钻入导针，透视确认导针经喙突基底中央穿出，喙突下方以拉钩保护，空心钻扩孔，将带袢钢板经骨道自上而下引入，于喙突下方翻转贴附喙突基底下表面。下压锁骨远端、上托{side}上肢复位肩锁关节，收紧袢带并于锁骨上方锁定，内固定型号见植入物登记。\n透视示肩锁关节对位良好，喙锁间距恢复至与健侧相当，带袢钢板位置满意。被动活动肩关节，肩锁关节稳定。'],
+    ['postop', 'brief', '锁骨钩钢板固定，', '喙锁间带袢钢板固定，'],
+    ['discharge', 'orders', '2. 颈腕吊带保护3周，期间每日手指、腕及肘关节主动活动，钟摆练习及肩关节被动活动；术后3周去除吊带开始肩关节主动活动；取板前肩关节前屈、外展不超过90°，患肢不提重物，不做过头运动。\n3. 术后3个月入院取出锁骨钩钢板，取板后逐步恢复肩关节全范围活动及力量训练。', '2. 颈腕吊带保护4周，期间每日手指、腕及肘关节主动活动，钟摆练习及肩关节被动活动；术后4周去除吊带开始肩关节主动辅助活动，术后6周内肩关节前屈、外展不超过90°，患肢不提重物；术后12周开始力量训练，术后6个月内不做对抗性运动。\n3. 带袢钢板无需取出。'],
+    ['*', '', '钩钢板', '带袢钢板']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-ac-joint', title: '肩锁关节脱位 · 锁骨钩钢板内固定', diagnosis: '{side}肩锁关节脱位',
       treatment: {kind: 'surgery', name: '{side}肩锁关节脱位切开复位锁骨钩钢板内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第32章、AO Surgery Reference（Clavicle）、StatPearls 编写，参考站内肩锁关节脱位教学病例术式', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第32章、AO Surgery Reference（Clavicle）、StatPearls 编写，参考站内肩锁关节脱位教学病例术式', review: '待负责人医学审核'}},
+    {id: 'pack-guke-ac-joint-button', extends: 'pack-guke-ac-joint', title: '肩锁关节脱位 · 喙锁间带袢钢板固定',
+      diagnosis: '{side}肩锁关节脱位', treatment: {kind: 'surgery', name: '{side}肩锁关节脱位切开复位喙锁间带袢钢板固定术'}, docs: button,
+      ready: true, source: {author: 'Claude，按 AO Surgery Reference（Clavicle：AC joint dislocation, coracoclavicular suspensory fixation）、StatPearls（Acromioclavicular Joint Injuries）编写：经锁骨及喙突基底骨道带袢钢板悬吊复位，内固定无需取出', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('肩锁关节脱位病种包格式有误：', errors);
 })();

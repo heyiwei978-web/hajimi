@@ -4,8 +4,11 @@
    默认按成人闭合性跖跗关节骨折脱位（Myerson B2型：第1跖跗关节完整，第2至第5跖骨基底向外侧移位，第2跖骨基底内侧撕脱骨块即fleck征）书写：
    急诊手法复位石膏托固定，观察足部骨筋膜室综合征；肿胀消退、皮肤出现皱褶后经足背双切口切开解剖复位：内侧楔骨-第2跖骨基底Lisfranc螺钉、
    第2、3跖跗关节背侧桥接钢板，第4、5跖跗关节经皮克氏针固定（保留外侧柱活动度）；术后不负重6周、6周拔除克氏针、12周完全负重，
-   术后4个月取出Lisfranc螺钉及桥接钢板；不负重时间可选。全跖跗关节脱位（Myerson A型）、开放性损伤及一期关节融合另作病种包。
+   术后4个月取出Lisfranc螺钉及桥接钢板；不负重时间可选。全跖跗关节脱位（Myerson A型）及开放性损伤另作病种包；单纯韧带型损伤一期关节融合用下方关联包。
    参考：Myerson 分型（Foot Ankle 1986）；Kuo 等 Lisfranc损伤切开复位内固定结果（JBJS Am 2000）；StatPearls: Lisfranc Injuries。
+   关联包：单纯韧带型Lisfranc损伤（无撕脱骨块，MRI示Lisfranc韧带复合体完全断裂），一期融合第2、3跖跗关节（去除软骨面、
+   背侧加压锁定钢板）加Lisfranc螺钉，外侧柱克氏针固定不融合；术后12周CT评估融合，内固定不常规取出。
+   参考：Ly & Coetzee 单纯韧带型Lisfranc损伤一期融合与切开复位内固定随机对照研究（J Bone Joint Surg Am 2006）。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -87,10 +90,54 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：单纯韧带型Lisfranc损伤（无撕脱骨块，MRI示Lisfranc韧带复合体完全断裂），一期第2、3跖跗关节融合，外侧柱克氏针固定不融合，内固定不常规取出。
+  const INJURY_L = '{side}跖跗关节脱位（单纯韧带型Lisfranc损伤，Myerson B2型）：第1跖跗关节对位正常，第1、2跖骨基底间隙增宽约4mm，未见撕脱骨块，第2至第5跖骨基底向外侧移位';
+  const FIX_L = '第2和第3跖跗关节去除关节软骨后以背侧加压锁定钢板融合固定，Lisfranc螺钉固定内侧楔骨与第2跖骨基底，第4和第5跖跗关节克氏针固定';
+  const fusion = variant([
+    ['admission', 'aux', '{side}足CT三维重建示第2跖骨基底内侧撕脱骨块，', '{side}足CT三维重建示跖跗关节诸骨未见骨折，'],
+    ['admission', 'aux', '骰骨未见压缩骨折。', '骰骨未见压缩骨折。{side}足MRI示Lisfranc韧带复合体（背侧、骨间及跖侧韧带）完全断裂。'],
+    ['first', 'basis', '3. X线及CT示' + INJURY + '。', '3. X线及CT示' + INJURY + '；MRI示Lisfranc韧带复合体完全断裂。'],
+    ['first', 'differential', '1. 单纯跖骨基底骨折：CT示第2、3跖跗关节脱位，第1、2跖骨基底间隙增宽，可排除。', '1. Lisfranc韧带部分损伤（中足扭伤）：X线示第1、2跖骨基底间隙增宽及第2至第5跖骨基底外侧移位，MRI示韧带复合体完全断裂，可排除。'],
+    ['first', 'plan', '6. 跖跗关节骨折脱位属不稳定损伤，具备手术指征；', '6. 跖跗关节单纯韧带型损伤伴脱位，属不稳定损伤，具备手术指征；'],
+    ['attending', 'opinion', docs.attending.opinion, '目前诊断为{diagnosis}。跖跗关节单纯韧带型损伤伴脱位，属不稳定损伤，闭合复位后第1、2跖骨基底间隙仍增宽；单纯韧带型损伤切开复位内固定后韧带愈合不可靠，复位丢失及二次手术率较高，一期融合第2、3跖跗关节可获得持久稳定。手术方案：足背双切口显露，去除第2、3跖跗关节软骨面至软骨下骨，复位后内侧楔骨与第2跖骨基底间置入Lisfranc螺钉，第2、3跖跗关节背侧加压锁定钢板融合固定；第4、5跖跗关节复位后经皮克氏针固定，保留外侧柱活动度，不融合；术中应力试验确认第1跖跗关节及楔骨间关节稳定。'],
+    ['preop', 'indication', '具备切开复位内固定指征。', '具备切开复位、一期关节融合指征。'],
+    ['preop', 'prep', '创伤性关节炎、复位丢失、切口感染、足背神经血管损伤及二次手术取出内固定等风险', '关节不融合、邻近关节退变、复位丢失、切口感染及足背神经血管损伤等风险'],
+    ['preop', 'prep', '；外侧柱以克氏针固定，保留活动度。', '；第2、3跖跗关节去除软骨面至软骨下骨并钻孔，复位后加压融合；外侧柱以克氏针固定，保留活动度，不融合。'],
+    ['operation', 'process', 'Lisfranc韧带自第2跖骨基底撕脱并带一小骨块，关节间隙内嵌夹软组织及碎骨块。', 'Lisfranc韧带复合体于内侧楔骨与第2跖骨基底间完全断裂，未见撕脱骨块，关节间隙内嵌夹断裂韧带组织。'],
+    ['operation', 'process', '清除关节间隙内嵌夹组织及碎骨块，', '清除关节间隙内嵌夹组织，以骨刀及刮匙去除第2、3跖跗关节软骨面至软骨下骨，2.0mm钻头于软骨下骨多处钻孔。'],
+    ['operation', 'process', '第2、3跖跗关节分别以背侧桥接钢板固定，各置入螺钉4枚。', '第2、3跖跗关节对合加压后分别以背侧加压锁定钢板固定，各置入螺钉4枚。'],
+    ['discharge', 'orders', '门诊复查{side}足正位、斜位及侧位X线。', '门诊复查{side}足正位、斜位及侧位X线，术后12周复查{side}足CT评估关节融合。'],
+    ['discharge', 'orders', '7. 术后4个月返院取出Lisfranc螺钉及桥接钢板，取出前不进行跑跳运动。', '7. 关节融合后内固定无需常规取出；CT示关节融合前不进行跑跳运动。'],
+    ['*', '', INJURY, INJURY_L],
+    ['*', '', FIXATION, FIX_L],
+    ['*', '', '跖跗关节骨折脱位', '跖跗关节脱位']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-lisfranc', title: '跖跗关节骨折脱位（Lisfranc损伤） · 切开复位内固定', diagnosis: '{side}跖跗关节骨折脱位（Lisfranc损伤，Myerson B2型）',
       treatment: {kind: 'surgery', name: '{side}跖跗关节骨折脱位切开复位内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第68章、Myerson 分型（Foot Ankle 1986）、Kuo 等（JBJS Am 2000）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第68章、Myerson 分型（Foot Ankle 1986）、Kuo 等（JBJS Am 2000）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-lisfranc-fusion', extends: 'pack-guke-lisfranc', title: '跖跗关节单纯韧带型损伤（Lisfranc损伤） · 一期第2、3跖跗关节融合',
+      diagnosis: '{side}跖跗关节脱位（单纯韧带型Lisfranc损伤，Myerson B2型）', treatment: {kind: 'surgery', name: '{side}跖跗关节脱位切开复位、第2和第3跖跗关节一期融合术'}, docs: fusion,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第68章、Ly & Coetzee 单纯韧带型Lisfranc损伤一期融合与切开复位内固定随机对照研究（J Bone Joint Surg Am 2006）、StatPearls（Lisfranc Injuries）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('跖跗关节骨折脱位病种包格式有误：', errors);
 })();

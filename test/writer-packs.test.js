@@ -216,7 +216,9 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
 });
 
 test('关节置换与创伤病种包：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
-  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif', 'pack-guke-ac-joint', 'pack-guke-scapula', 'pack-guke-clavicle', 'pack-guke-shoulder-instability', 'pack-guke-humeral-shaft', 'pack-guke-distal-humerus', 'pack-guke-olecranon', 'pack-guke-radial-head', 'pack-guke-forearm-shaft', 'pack-guke-scaphoid', 'pack-guke-metacarpal', 'pack-guke-cervical', 'pack-guke-pelvic-ring', 'pack-guke-acetabulum', 'pack-guke-hip-dislocation', 'pack-guke-subtrochanteric', 'pack-guke-atypical-femur', 'pack-guke-femoral-shaft', 'pack-guke-distal-femur', 'pack-guke-periprosthetic-femur', 'pack-guke-quadriceps-tendon', 'pack-guke-knee-dislocation', 'pack-guke-pilon', 'pack-guke-ankle', 'pack-guke-talus', 'pack-guke-lisfranc'];
+  const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif', 'pack-guke-ac-joint', 'pack-guke-scapula', 'pack-guke-clavicle', 'pack-guke-shoulder-instability', 'pack-guke-humeral-shaft', 'pack-guke-distal-humerus', 'pack-guke-olecranon', 'pack-guke-radial-head', 'pack-guke-forearm-shaft', 'pack-guke-scaphoid', 'pack-guke-metacarpal', 'pack-guke-cervical', 'pack-guke-pelvic-ring', 'pack-guke-acetabulum', 'pack-guke-hip-dislocation', 'pack-guke-subtrochanteric', 'pack-guke-atypical-femur', 'pack-guke-femoral-shaft', 'pack-guke-distal-femur', 'pack-guke-periprosthetic-femur', 'pack-guke-quadriceps-tendon', 'pack-guke-knee-dislocation', 'pack-guke-pilon', 'pack-guke-ankle', 'pack-guke-talus', 'pack-guke-lisfranc',
+    'pack-guke-humeral-shaft-radial', 'pack-guke-distal-humerus-ulnar', 'pack-guke-olecranon-plate', 'pack-guke-radial-head-arthroplasty', 'pack-guke-forearm-shaft-open', 'pack-guke-scaphoid-proximal', 'pack-guke-metacarpal-neck', 'pack-guke-clavicle-distal', 'pack-guke-ac-joint-button', 'pack-guke-scapula-floating', 'pack-guke-shoulder-latarjet',
+    'pack-guke-cervical-traction', 'pack-guke-pelvic-ring-apc3', 'pack-guke-acetabulum-sciatic', 'pack-guke-hip-dislocation-pipkin', 'pack-guke-atypical-femur-incomplete', 'pack-guke-femoral-shaft-neck', 'pack-guke-distal-femur-hoffa', 'pack-guke-periprosthetic-knee', 'pack-guke-patellar-tendon', 'pack-guke-knee-dislocation-peroneal', 'pack-guke-pilon-staged', 'pack-guke-ankle-syndesmosis', 'pack-guke-talus-hawkins3', 'pack-guke-lisfranc-fusion'];
   for (const id of ids) {
     const pack = Packs.byId(id);
     assert.ok(pack?.ready, id);
@@ -415,6 +417,57 @@ test('第三组关联包：继承基础包，只在关联包里出现并发症�
   }
   assert.match(segmentOf(make('pack-guke-distal-radius-cts'), 'first', 'plan').text, /入院当天急诊/);
   assert.doesNotMatch(textOf(make('pack-guke-terrible-triad-orif')), /假体|Mason Ⅲ/);
+});
+
+test('按《洛克伍德成人骨折》补齐的关联包：继承基础包、互相列为关联，并发症或术式差异只在关联包里', () => {
+  const textOf = state => Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
+  const make = id => { const state = freshCase('左侧'); Packs.apply(state, Packs.byId(id)); return state; };
+  const pairs = [
+    ['pack-guke-humeral-shaft', 'pack-guke-humeral-shaft-radial', /垂腕/, '左肱骨干骨折伴左桡神经损伤'],
+    ['pack-guke-distal-humerus', 'pack-guke-distal-humerus-ulnar', /夹纸试验阳性/, '左肱骨远端骨折伴左尺神经损伤'],
+    ['pack-guke-olecranon', 'pack-guke-olecranon-plate', /Mayo ⅡB/, '左尺骨鹰嘴粉碎性骨折'],
+    ['pack-guke-radial-head', 'pack-guke-radial-head-arthroplasty', /桡骨头假体/, '左桡骨头粉碎性骨折'],
+    ['pack-guke-forearm-shaft', 'pack-guke-forearm-shaft-open', /Gustilo/, '左尺桡骨干开放性双骨折（Gustilo Ⅱ型）'],
+    ['pack-guke-scaphoid', 'pack-guke-scaphoid-proximal', /Lister结节/, '左腕舟骨近极骨折'],
+    ['pack-guke-metacarpal', 'pack-guke-metacarpal-neck', /髓内克氏针/, '左第五掌骨颈骨折'],
+    ['pack-guke-clavicle', 'pack-guke-clavicle-distal', /Neer/, '左锁骨远端骨折（Neer Ⅱ型）'],
+    ['pack-guke-ac-joint', 'pack-guke-ac-joint-button', /带袢钢板/, '左肩锁关节脱位'],
+    ['pack-guke-scapula', 'pack-guke-scapula-floating', /锁骨上方解剖锁定钢板/, '左肩胛颈骨折伴左锁骨骨折（漂浮肩）'],
+    ['pack-guke-shoulder-instability', 'pack-guke-shoulder-latarjet', /喙突骨块/, '左肩关节复发性前脱位伴关节盂骨缺损'],
+    ['pack-guke-cervical', 'pack-guke-cervical-traction', /颅骨牵引弓/, 'C5/6双侧小关节脱位伴不完全性颈髓损伤（ASIA C级）'],
+    ['pack-guke-pelvic-ring', 'pack-guke-pelvic-ring-apc3', /骶髂螺钉/, '骨盆环损伤（耻骨联合分离伴左侧骶髂关节脱位，Young-Burgess APC-Ⅲ型）'],
+    ['pack-guke-acetabulum', 'pack-guke-acetabulum-sciatic', /踝足支具/, '左髋臼后壁骨折伴髋关节后脱位及左坐骨神经损伤'],
+    ['pack-guke-hip-dislocation', 'pack-guke-hip-dislocation-pipkin', /Pipkin Ⅰ型/, '左髋关节后脱位伴股骨头骨折（Pipkin Ⅰ型）'],
+    ['pack-guke-atypical-femur', 'pack-guke-atypical-femur-incomplete', /预防性髓内钉/, '左股骨不完全性非典型骨折'],
+    ['pack-guke-femoral-shaft', 'pack-guke-femoral-shaft-neck', /空心螺钉/, '左股骨干骨折合并同侧股骨颈骨折'],
+    ['pack-guke-distal-femur', 'pack-guke-distal-femur-hoffa', /无头加压螺钉/, '左股骨远端骨折伴外髁冠状面（Hoffa）骨折'],
+    ['pack-guke-periprosthetic-femur', 'pack-guke-periprosthetic-knee', /全膝关节置换/, '左全膝关节置换术后股骨远端假体周围骨折'],
+    ['pack-guke-quadriceps-tendon', 'pack-guke-patellar-tendon', /环扎减张/, '左髌腱断裂'],
+    ['pack-guke-knee-dislocation', 'pack-guke-knee-dislocation-peroneal', /肌电图/, '左膝关节多发韧带损伤（膝关节脱位，Schenck KD-ⅢL型）伴左腓总神经损伤'],
+    ['pack-guke-pilon', 'pack-guke-pilon-staged', /外固定架/, '左胫骨Pilon骨折伴腓骨骨折（跨踝关节外固定架固定术后）'],
+    ['pack-guke-ankle', 'pack-guke-ankle-syndesmosis', /袢钢板/, '左三踝骨折伴下胫腓联合损伤'],
+    ['pack-guke-talus', 'pack-guke-talus-hawkins3', /内踝截骨/, '左距骨颈骨折伴距骨体脱位（Hawkins Ⅲ型）'],
+    ['pack-guke-lisfranc', 'pack-guke-lisfranc-fusion', /融合/, '左跖跗关节脱位（单纯韧带型Lisfranc损伤，Myerson B2型）']
+  ];
+  for (const [baseId, id, marker, diagnosis] of pairs) {
+    assert.equal(Packs.byId(id).extends, baseId);
+    assert.deepEqual(Packs.relatedOf(Packs.byId(id)).map(pack => pack.id), [baseId]);
+    assert.deepEqual(Packs.relatedOf(Packs.byId(baseId)).map(pack => pack.id), [id]);
+    const base = make(baseId);
+    const pack = make(id);
+    assert.equal(pack.facts.diagnosis, diagnosis);
+    assert.match(textOf(pack), marker, id);
+    assert.doesNotMatch(textOf(base), marker, baseId);
+  }
+  // 基础包特有的所见不残留在关联包里。
+  assert.doesNotMatch(textOf(make('pack-guke-patellar-tendon')), /髌骨位置偏低|Insall-Salvati指数0\.7/);
+  assert.doesNotMatch(textOf(make('pack-guke-knee-dislocation-peroneal')), /足背伸、拇趾背伸有力/);
+  assert.doesNotMatch(textOf(make('pack-guke-pilon-staged')), /跟骨骨牵引|跟骨牵引/);
+  assert.doesNotMatch(textOf(make('pack-guke-ankle-syndesmosis')), /未置下胫腓螺钉/);
+  assert.doesNotMatch(textOf(make('pack-guke-talus-hawkins3')), /Hawkins Ⅱ型|皱褶征/);
+  assert.doesNotMatch(textOf(make('pack-guke-lisfranc-fusion')), /fleck征|桥接钢板/);
+  assert.match(segmentOf(make('pack-guke-talus-hawkins3'), 'first', 'plan').text, /入院当日急诊/);
+  assert.match(segmentOf(make('pack-guke-lisfranc-fusion'), 'discharge', 'orders').text, /内固定无需常规取出/);
 });
 
 test('同一数值在多份文书里用同名选项，改一处全部跟着变', () => {

@@ -7,6 +7,8 @@
    术后第14天转康复医院。不写激素冲击（各指南推荐不一致）。
    参考：Vaccaro SLIC（Spine 2007）；ISNCSCI/ASIA 2019；AANS/CNS 急性颈椎颈髓损伤指南（Neurosurgery 2013）；
    AO Spine 急性脊髓损伤临床实践指南（Global Spine J 2017、2024）；AO Surgery Reference — Subaxial cervical spine。
+   关联包：患者清醒、能配合查体且MRI示椎间盘未见突出时，入院后在清醒状态下行Gardner-Wells颅骨牵引闭合复位（起始4kg，每15分钟加2kg，
+   每次加重后查神经功能并透视），复位后复查CT及MRI，于入院当天行颈椎前路C5/6椎间盘切除植骨融合内固定，术中维持牵引，术毕去除牵引弓。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -88,10 +90,57 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：患者清醒、能配合查体，MRI示椎间盘未见突出，入院后在清醒状态下行颅骨牵引闭合复位，复位后于入院当天行颈椎前路椎间盘切除植骨融合内固定。
+  const WEIGHT = '{{#复位重量:16kg|14kg|18kg}}';
+  const MRI_INTACT = 'C5/6水平脊髓受压，脊髓内T2高信号，C5/6椎间盘未见向后突出，后方韧带复合体连续性中断';
+  const traction = variant([
+    ['attending', 'condition', '呼吸平稳。颈托固定在位，', '呼吸平稳。颅骨牵引维持在位，牵引重量5kg，针孔无渗液，'],
+    ['attending', 'condition', '复核CT及MRI示' + DISLOCATION + '，' + MRI + '。', '入院后在清醒状态下行颅骨牵引闭合复位：局部麻醉下于双侧耳廓上方约1cm、外耳道垂线上置入Gardner-Wells颅骨牵引弓，起始重量4kg，每15分钟增加2kg，每次加重后检查四肢感觉运动并透视颈椎侧位，牵引重量增至' + WEIGHT + '时双侧小关节交锁解除，C5/6序列恢复，随即减至5kg维持，复位过程中神经功能无加重。复位后复查颈椎CT示C5/6序列恢复，双侧小关节对位良好，MRI示C5/6椎间盘未见突出，脊髓受压解除，C5-6水平脊髓内T2高信号。'],
+    ['*', '', MRI, MRI_INTACT],
+    ['first', 'plan', '7. C5/6双侧小关节脱位伴不完全性颈髓损伤，MRI示椎间盘突出持续压迫脊髓，具备急诊手术指征，完善术前准备后于入院当天急诊行{treatment}。', '7. C5/6双侧小关节脱位伴不完全性颈髓损伤，患者神志清楚、能配合查体，MRI示C5/6椎间盘未见突出，头颅CT未见颅骨骨折，无更高节段颈椎损伤，入院后立即在清醒状态下行颅骨牵引闭合复位，每次增加牵引重量后检查神经功能并透视颈椎侧位；复位后复查MRI，于入院当天急诊行{treatment}。'],
+    ['attending', 'opinion', 'SLIC 10分，不完全性颈髓损伤伴持续脊髓压迫，具备急诊手术指征。MRI示C5/6椎间盘破裂向后突出，闭合牵引复位可使突出椎间盘进一步压迫脊髓，不行闭合牵引复位；选择颈椎前路先切除C5/6椎间盘解除脊髓压迫，再撑开复位，椎间融合器植骨融合、前路钢板固定，于伤后24小时内完成减压。', 'SLIC 10分，不完全性颈髓损伤。患者神志清楚、能配合查体，MRI示C5/6椎间盘未见突出，已在清醒状态下行颅骨牵引闭合复位，复位过程中神经功能无加重，复查CT示序列恢复，MRI示脊髓受压解除。间盘韧带复合体及后方韧带复合体断裂，复位后颈椎仍不稳定，具备手术指征；选择颈椎前路切除C5/6椎间盘及撕裂的后纵韧带，椎间融合器植骨融合、前路钢板固定，术前维持颅骨牵引。'],
+    ['attending', 'plan', '继续颈托固定、维持平均动脉压及神经功能监测。', '术前继续颅骨牵引5kg维持复位，维持平均动脉压及神经功能监测。'],
+    ['preop', 'summary', '入院后查体及影像支持{diagnosis}。', '入院后查体及影像支持{diagnosis}。入院后在清醒状态下行颅骨牵引闭合复位，复查CT示C5/6序列恢复、双侧小关节对位良好，MRI示椎间盘未见突出、脊髓受压解除。'],
+    ['preop', 'indication', '具备急诊前路减压、复位、植骨融合内固定指征。', '已在清醒状态下行颅骨牵引闭合复位，间盘韧带复合体及后方韧带复合体断裂，复位后颈椎仍不稳定，具备前路椎间盘切除植骨融合内固定指征。'],
+    ['preop', 'prep', '注意事项：插管及搬运时保持颈椎轴线稳定，避免颈部过伸；', '注意事项：插管、搬运及摆体位时维持颅骨牵引，保持颈椎轴线稳定，避免颈部过伸，摆体位后透视确认维持复位；'],
+    ['preop', 'prep', '先切除C5/6椎间盘及突出组织解除脊髓压迫，再撑开复位；复位后确认椎管内无残留压迫；', '切除C5/6椎间盘及撕裂的后纵韧带，确认椎管内无残留椎间盘组织及压迫；'],
+    ['operation', 'process', '颈托保护下纤维支气管镜引导下经口气管插管，', '维持颅骨牵引下纤维支气管镜引导下经口气管插管，'],
+    ['operation', 'process', '头部置于头圈保持中立位，建立体感诱发电位及运动诱发电位监测并记录基线，常规消毒铺巾。', '头部置于头圈保持中立位，颅骨牵引维持5kg，透视确认C5/6维持复位，建立体感诱发电位及运动诱发电位监测并记录基线，常规消毒铺巾。'],
+    ['operation', 'process', '切开前纵韧带及纤维环，切除C5/6椎间盘，见髓核及破裂纤维环组织向后突入椎管，后纵韧带撕裂，取出突出髓核及纤维环碎片，切除撕裂的后纵韧带，见硬膜囊膨隆，脊髓压迫解除。\n以撑开器撑开C5/6椎间隙，配合撬拨使C5椎体向后复位，透视见C5/6双侧小关节交锁解除，椎体序列及椎间隙高度恢复。', '切开前纵韧带及纤维环，以撑开器适度撑开C5/6椎间隙，切除C5/6椎间盘，见纤维环后部破裂，后纵韧带撕裂，椎管内未见突出髓核组织，切除撕裂的后纵韧带，探查硬膜囊前方无残留压迫，硬膜囊搏动良好。透视见C5/6序列维持复位，椎间隙高度恢复。'],
+    ['operation', 'process', '无菌敷料包扎，颈托固定。', '无菌敷料包扎，去除颅骨牵引弓，针孔消毒包扎，颈托固定。'],
+    ['postop', 'brief', '术中见C5/6椎间盘破裂向后突入椎管、后纵韧带撕裂，切除椎间盘解除脊髓压迫后撑开复位，', '术前已行颅骨牵引闭合复位，术中见C5/6纤维环后部破裂、后纵韧带撕裂，椎管内未见突出髓核组织，切除椎间盘及撕裂的后纵韧带，'],
+    ['postday-1', 'exam', '颈托固定在位，颈部无明显肿胀，', '颈托固定在位，颅骨牵引针孔干燥，颈部无明显肿胀，'],
+    ['discharge', 'course', '维持平均动脉压及留置导尿，完成急诊术前讨论', '维持平均动脉压及留置导尿，在清醒状态下行颅骨牵引闭合复位，牵引重量增至' + WEIGHT + '时双侧小关节交锁解除，复位过程中神经功能无加重，复查MRI示C5/6椎间盘未见突出、脊髓受压解除；完成急诊术前讨论'],
+    ['discharge', 'course', '切除C5/6椎间盘解除脊髓压迫后撑开复位，', '切除C5/6椎间盘及撕裂的后纵韧带，'],
+    ['discharge', 'status', '颈部切口愈合良好，已拆线，', '颈部切口愈合良好，已拆线，颅骨牵引针孔愈合，'],
+    ['discharge', 'orders', '切口红肿渗液', '切口或颅骨牵引针孔红肿渗液']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-cervical', title: '下颈椎小关节脱位伴颈髓损伤 · 前路减压复位植骨融合', diagnosis: 'C5/6双侧小关节脱位伴不完全性颈髓损伤（ASIA C级）',
       treatment: {kind: 'surgery', name: '颈椎前路C5/6椎间盘切除减压、撑开复位、植骨融合内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第48章、SLIC（Spine 2007）、ISNCSCI/ASIA 2019、AANS/CNS 指南（2013）、AO Spine 急性脊髓损伤指南（2017、2024）、AO Surgery Reference（Subaxial cervical spine）编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第48章、SLIC（Spine 2007）、ISNCSCI/ASIA 2019、AANS/CNS 指南（2013）、AO Spine 急性脊髓损伤指南（2017、2024）、AO Surgery Reference（Subaxial cervical spine）编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-cervical-traction', extends: 'pack-guke-cervical', title: '下颈椎小关节脱位伴颈髓损伤 · 颅骨牵引闭合复位后前路融合',
+      treatment: {kind: 'surgery', name: '颈椎前路C5/6椎间盘切除、植骨融合内固定术'}, docs: traction,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第48章、AANS/CNS 颈椎骨折脱位早期闭合复位指南（Neurosurgery 2013）、AO Spine 急性脊髓损伤临床实践指南（Global Spine J 2017、2024）、AO Surgery Reference（Subaxial cervical spine）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('下颈椎小关节脱位病种包格式有误：', errors);
 })();

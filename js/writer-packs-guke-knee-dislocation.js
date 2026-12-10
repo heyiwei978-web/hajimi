@@ -4,9 +4,12 @@
    默认按成人高能量损伤致膝关节脱位、当地医院急诊手法复位、复位后踝肱指数1.0及下肢CTA未见腘动脉损伤、腓总神经功能正常，
    MRI示前后交叉韧带完全断裂伴后外侧复合体损伤、内侧副韧带完整（KD-ⅢL）书写：伤后2周肿胀消退后入院，入院后第2天行一期关节镜下
    同种异体肌腱前、后交叉韧带重建及改良Larson法后外侧复合体重建，先固定后交叉韧带、再固定前交叉韧带、最后固定后外侧复合体；
-   术后铰链支具伸直位锁定，俯卧位被动屈膝，6周内不负重、10周完全负重。急诊血管修复、外固定架或伴腓总神经损伤者另作病种包。
+   术后铰链支具伸直位锁定，俯卧位被动屈膝，6周内不负重、10周完全负重。急诊血管修复或外固定架者另作病种包；伴腓总神经损伤者用下方关联包。
    参考：Schenck 膝关节脱位解剖分型；Levy 等 膝关节多发韧带损伤处理系统评价（Arthroscopy 2009）；LaPrade & Wentorf 膝关节后外侧损伤诊治（Clin Orthop Relat Res 2002）；
    Mills 等 踝肱指数筛查膝关节脱位血管损伤（J Trauma 2004）；StatPearls: Knee Dislocation、Multiligament Knee Injuries。
+   关联包：伴腓总神经不完全性损伤（伤后即出现足下垂，MRI示神经连续性存在，肌电图定位于腓骨头水平），重建后外侧复合体时
+   同期探查腓总神经并行神经外膜外松解；术后踝足支具维持踝关节中立位、被动活动防跟腱挛缩，伤后3个月、6个月复查肌电图。
+   参考：Woodmass 等 膝关节脱位腓总神经损伤及恢复系统评价（Knee Surg Sports Traumatol Arthrosc 2015）；StatPearls: Peroneal Nerve Injury。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -86,10 +89,74 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：伴腓总神经不完全性损伤（伤后即出现足下垂，MRI示神经连续性存在），重建后外侧复合体时同期探查松解腓总神经，术后踝足支具、肌电图随访。
+  const NERVE_PN = '{side}足背动脉及胫后动脉搏动可触及，足背伸、拇趾背伸肌力1级，足外翻肌力2级，足跖屈有力，足背及小腿前外侧感觉减退，足底感觉正常';
+  const EMG = '肌电图示{side}腓总神经运动传导波幅明显降低、跨腓骨头段传导速度减慢，胫前肌及腓骨长肌可见纤颤电位及正锐波，胫神经传导及股二头肌短头未见异常，提示{side}腓总神经于腓骨头水平不完全性损伤';
+  const LESION = '{{#损伤段:4cm|3cm|5cm}}';
+  const peroneal = variant([
+    ['admission', 'hpi', '伤后即感{side}膝关节剧烈疼痛、畸形，不能站立。', '伤后即感{side}膝关节剧烈疼痛、畸形，不能站立，{side}足不能背伸，足背麻木。'],
+    ['admission', 'hpi', '行走时膝关节不稳、打软，为手术治疗收入院。', '行走时膝关节不稳、打软，{side}足仍不能背伸，行走时足尖拖地，为手术治疗收入院。'],
+    ['admission', 'specialty', '，踝肱指数1.0。', '，踝肱指数1.0。{side}踝关节被动背伸可达中立位，腓骨颈处Tinel征阳性。'],
+    ['admission', 'aux', '，内外侧半月板及关节软骨未见明显损伤。外院下肢CTA示腘动脉连续，未见内膜损伤。', '，内外侧半月板及关节软骨未见明显损伤，腓总神经于腓骨头近端水肿增粗，连续性存在。外院下肢CTA示腘动脉连续，未见内膜损伤。' + EMG + '。'],
+    ['first', 'features', '伤后当地医院诊断{side}膝关节脱位并手法复位，', '伤后即出现{side}足不能背伸，当地医院诊断{side}膝关节脱位并手法复位，'],
+    ['first', 'features', '，外翻应力试验阴性，' + NERVE + '。MRI示' + LIGAMENT + '。', '，外翻应力试验阴性，' + NERVE_PN + '。MRI示' + LIGAMENT + '，腓总神经于腓骨头近端水肿增粗、连续性存在；肌电图提示{side}腓总神经于腓骨头水平不完全性损伤。'],
+    ['first', 'basis', '，符合Schenck KD-ⅢL型。', '，符合Schenck KD-ⅢL型。\n4. 伤后即出现{side}足不能背伸，查体足背伸、拇趾背伸肌力1级，足背及小腿前外侧感觉减退，肌电图示{side}腓总神经于腓骨头水平不完全性损伤。'],
+    ['first', 'differential', '2. 腓总神经损伤：足背伸、拇趾背伸有力，足背及小腿外侧感觉正常，可排除。', '2. 坐骨神经损伤：足跖屈有力，足底感觉正常，肌电图示胫神经传导正常、股二头肌短头未见失神经电位，损伤定位于腓骨头水平，可排除。'],
+    ['first', 'plan', '2. 膝关节支具固定，股四头肌等长收缩及踝泵运动，镇痛。', '2. 膝关节支具固定，股四头肌等长收缩，镇痛；佩戴踝足支具维持{side}踝关节中立位，每日{side}踝关节及足趾被动活动，防止跟腱挛缩。'],
+    ['first', 'plan', '5. 膝关节多发韧带损伤，膝关节多向不稳，', '5. 膝关节多发韧带损伤合并腓总神经不完全性损伤，膝关节多向不稳，'],
+    ['attending', 'condition', '患者诉{side}膝关节行走时不稳，无明显疼痛，', '患者诉{side}膝关节行走时不稳，{side}足不能背伸、足背麻木，无明显疼痛，'],
+    ['attending', 'opinion', '术中保护腘血管及腓总神经；术后支具保护，俯卧位被动屈膝，6周内不负重。', '腓总神经为不完全性损伤，MRI示连续性存在，重建后外侧复合体时同期探查腓总神经，自股二头肌腱后内侧至腓骨长肌纤维弓行神经松解；术中保护腘血管；术后支具保护，俯卧位被动屈膝，6周内不负重，踝足支具维持踝关节中立位，肌电图随访神经恢复。'],
+    ['preop', 'indication', '，膝关节多向不稳，具备一期多韧带重建指征。', '，膝关节多向不稳，合并{side}腓总神经不完全性损伤，具备一期多韧带重建及腓总神经探查松解指征。'],
+    ['preop', 'prep', '同种异体肌腱及内固定准备', '同种异体肌腱、内固定及踝足支具准备'],
+    ['preop', 'prep', '手术风险（血管神经损伤、', '手术风险（血管神经损伤、腓总神经功能恢复不完全、'],
+    ['preop', 'prep', '外侧切口先显露并松解腓总神经予以保护；', '外侧切口先于股二头肌腱后内侧显露腓总神经，向远端探查至腓骨颈，切开腓骨长肌纤维弓，记录损伤段形态后行神经松解并予以保护；'],
+    ['operation', 'process', '取{side}膝外侧弧形切口，显露并松解腓总神经予以保护，', '取{side}膝外侧弧形切口，于股二头肌腱后内侧找到腓总神经，向远端探查至腓骨颈，见腓总神经连续性存在，于腓骨头近端约' + LESION + '范围水肿增粗、外膜下淤血，周围血肿机化粘连；切开腓骨长肌纤维弓，自近端向远端行神经外膜外松解，以血管吊带牵开保护。'],
+    ['postop', 'brief', '改良Larson法重建后外侧复合体，', '改良Larson法重建后外侧复合体，探查见腓总神经连续性存在、于腓骨头近端约' + LESION + '范围水肿增粗，行神经松解，'],
+    ['postop', 'management', '配合足底静脉泵及踝泵运动；', '配合足底静脉泵及健侧踝泵运动；'],
+    ['postop', 'management', '小腿后方垫枕防止胫骨后沉，', '小腿后方垫枕防止胫骨后沉，踝足支具维持{side}踝关节中立位，{side}踝关节及足趾被动活动，'],
+    ['postop', 'watch', '观察足背伸、拇趾背伸及足背感觉，警惕腓总神经损伤；', '观察足背伸、拇趾背伸肌力及足背感觉，与术前对照，警惕腓总神经损伤加重；观察足跟及外踝皮肤，防止支具压疮；'],
+    ['postday-1', 'exam', '支具伸直位锁定，', '膝关节支具伸直位锁定，踝足支具在位，'],
+    ['postday-1', 'assessment', '未见骨筋膜室综合征及血管神经损伤表现。', '未见骨筋膜室综合征及血管损伤表现，腓总神经功能同术前。'],
+    ['postday-1', 'plan', '股四头肌等长收缩、髌骨推移及踝泵运动，', '股四头肌等长收缩、髌骨推移、健侧踝泵运动及{side}踝关节被动活动，'],
+    ['postday-2', 'exam', '支具伸直位锁定，', '膝关节支具伸直位锁定，踝足支具在位，'],
+    ['postday-2', 'plan', '继续股四头肌等长收缩及扶双拐不负重行走。', '继续股四头肌等长收缩及{side}踝关节被动活动，佩戴踝足支具扶双拐不负重行走。'],
+    ['postday-3', 'exam', '。俯卧位被动屈膝约', '，踝足支具下足跟及外踝皮肤完好，{side}踝关节被动背伸可达中立位。俯卧位被动屈膝约'],
+    ['discharge', 'admission', '，查体前、后向及后外侧旋转不稳，MRI示' + LIGAMENT + '。', '，查体前、后向及后外侧旋转不稳，{side}足背伸、拇趾背伸肌力1级，足背及小腿前外侧感觉减退，MRI示' + LIGAMENT + '，肌电图示{side}腓总神经于腓骨头水平不完全性损伤。'],
+    ['discharge', 'course', '改良Larson法重建后外侧复合体，术毕膝关节各向稳定，', '改良Larson法重建后外侧复合体，探查见腓总神经连续性存在，予神经松解，术毕膝关节各向稳定，'],
+    ['discharge', 'course', '支具保护及早期功能训练', '膝关节支具及踝足支具保护、早期功能训练'],
+    ['discharge', 'course', '未发生骨筋膜室综合征、血管神经损伤及切口感染。', '未发生骨筋膜室综合征、血管损伤及切口感染，{side}腓总神经功能同术前。'],
+    ['discharge', 'status', '。支具伸直位锁定，俯卧位被动屈膝约', '。膝关节支具伸直位锁定，佩戴踝足支具，{side}踝关节被动背伸可达中立位，俯卧位被动屈膝约'],
+    ['discharge', 'orders', docs.discharge.orders, '1. 保持切口清洁干燥，术后14天门诊拆线。\n2. 膝关节铰链支具伸直位锁定，卧床时小腿后方垫枕；扶双拐{side}下肢不负重至术后6周，术后6周起部分负重，术后10周完全负重；每日俯卧位被动屈膝，术后6周屈膝达90°，术后12周内不做主动屈膝抗阻训练；术后12周去除膝关节支具，术后6个月开始慢跑，术后9个月恢复对抗性运动。\n3. 行走时佩戴{side}踝足支具，夜间佩戴维持踝关节中立位，每日被动活动踝关节及足趾，防止跟腱挛缩及支具压疮；足背感觉减退区避免热敷。\n4. 按出院处方完成VTE预防疗程，不自行增减或叠加抗凝药。\n5. 按出院处方口服镇痛药物。\n6. 术后2周、6周、3个月、6个月、12个月门诊复查{side}膝关节功能及稳定性，术后6周复查{side}膝关节正侧位X线；伤后3个月、6个月复查肌电图，记录足背伸、拇趾背伸肌力及Tinel征位置。\n7. 已向患者及家属交代返院指征：切口红肿渗液、持续发热、小腿肿胀疼痛明显加重、足背麻木范围扩大或足背伸较出院时减弱、足部发凉苍白、足跟或外踝皮肤破溃、胸闷气促，以及切口渗血增多、黑便、血尿。'],
+    ['*', '', NERVE, NERVE_PN],
+    ['*', '', '无足部麻木', '{side}足背麻木同术前'],
+    ['*', '', '致{side}膝关节疼痛伴不稳', '致{side}膝关节疼痛、不稳伴足下垂']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-knee-dislocation', title: '膝关节脱位（KD-ⅢL型） · 一期多韧带重建', diagnosis: '{side}膝关节多发韧带损伤（膝关节脱位，Schenck KD-ⅢL型）',
       treatment: {kind: 'surgery', name: '{side}膝关节镜下前、后交叉韧带重建及后外侧复合体重建术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第61章、Schenck 分型、Levy 等（Arthroscopy 2009）、LaPrade & Wentorf（Clin Orthop Relat Res 2002）、Mills 等（J Trauma 2004）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第61章、Schenck 分型、Levy 等（Arthroscopy 2009）、LaPrade & Wentorf（Clin Orthop Relat Res 2002）、Mills 等（J Trauma 2004）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-knee-dislocation-peroneal', extends: 'pack-guke-knee-dislocation', title: '膝关节脱位（KD-ⅢL型）伴腓总神经损伤 · 一期多韧带重建＋腓总神经探查松解',
+      diagnosis: '{side}膝关节多发韧带损伤（膝关节脱位，Schenck KD-ⅢL型）伴{side}腓总神经损伤', treatment: {kind: 'surgery', name: '{side}膝关节镜下前、后交叉韧带重建及后外侧复合体重建、腓总神经探查松解术'}, docs: peroneal,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第61章、Woodmass 等 膝关节脱位腓总神经损伤系统评价（Knee Surg Sports Traumatol Arthrosc 2015）、StatPearls（Peroneal Nerve Injury）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('膝关节脱位病种包格式有误：', errors);
 })();

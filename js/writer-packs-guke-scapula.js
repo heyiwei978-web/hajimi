@@ -5,6 +5,7 @@
    伤后经胸部CT排除血气胸，入院后第5天经改良Judet入路（冈下肌与小圆肌间隙）外侧缘及肩胛冈基底双钢板固定书写。
    参考：Cole 等肩胛骨骨折处理与手术指征（J Am Acad Orthop Surg 2012）；Obremskey & Lyman 改良Judet入路（J Orthop Trauma 2004）；
    AO Surgery Reference — Scapula；StatPearls: Scapula Fractures。肩胛骨骨折常合并胸部损伤，入院行胸部CT。
+   关联包：漂浮肩（肩胛颈骨折伴同侧锁骨骨折），健侧卧位先锁骨钢板固定，透视肩胛颈仍内移、盂极角未恢复，再经改良Judet入路双钢板固定。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -87,10 +88,61 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：漂浮肩（肩胛颈骨折伴同侧锁骨骨折），先固定锁骨，透视肩胛颈仍符合手术指征，再经改良Judet入路固定。
+  const CLAV = '{side}锁骨中段骨折，骨折端完全移位，短缩约{{#锁骨短缩:1.5cm|2cm}}';
+  const floating = variant([
+    ['admission', 'hpi', '伤后即感{side}肩背部疼痛、肿胀，', '伤后即感{side}肩背部及锁骨区疼痛、肿胀，'],
+    ['*', '', '致{side}肩背部疼痛伴活动受限', '致{side}肩背部及锁骨区疼痛伴活动受限'],
+    ['admission', 'specialty', '锁骨、肩锁关节及胸锁关节无压痛，', '{side}锁骨中段肿胀、畸形，压痛明显，可触及骨擦感及异常活动，皮肤完整无顶压；肩锁关节及胸锁关节无压痛，'],
+    ['admission', 'aux', '肩胛盂关节面完整，肩峰、喙突、锁骨及肩锁关节未见骨折及脱位。', '肩胛盂关节面完整，肩峰及喙突未见骨折；{side}锁骨正位及头倾30°位X线示' + CLAV + '，肩锁关节对位正常。'],
+    ['first', 'features', '锁骨及肩锁关节无压痛，', '锁骨中段压痛、骨擦感及异常活动，'],
+    ['first', 'features', '影像示' + FRACTURE + '；', '影像示' + FRACTURE + '；' + CLAV + '；'],
+    ['first', 'basis', '2. 查体肩胛骨外侧缘及肩胛冈压痛、骨擦感。\n3. X线及CT示' + FRACTURE + '。', '2. 查体肩胛骨外侧缘、肩胛冈及锁骨中段压痛、骨擦感。\n3. X线及CT示' + FRACTURE + '；' + CLAV + '。\n4. 肩胛颈骨折合并同侧锁骨骨折，肩上部悬吊复合体双重损伤，为漂浮肩。'],
+    ['first', 'differential', '1. 漂浮肩（肩上部悬吊复合体双重损伤）：锁骨及肩锁关节完整，可排除。', '1. 肩锁关节脱位：X线示肩锁关节对位正常，可排除。'],
+    ['first', 'plan', '6. 肩胛颈及体部骨折明显移位，符合手术指征，计划入院后' + TIMING + '经改良Judet入路行{treatment}。', '6. 漂浮肩，锁骨骨折完全移位，肩胛颈骨折明显移位，具备手术指征，计划入院后' + TIMING + '行{treatment}。'],
+    ['attending', 'condition', '{side}肩背部肿胀{{较前减轻|同前}}，', '{side}肩背部及锁骨中段肿胀{{较前减轻|同前}}，'],
+    ['attending', 'condition', '复核CT示' + FRACTURE + '。', '复核CT示' + FRACTURE + '；' + CLAV + '。'],
+    ['attending', 'opinion', '肩胛颈外侧缘内移≥20mm、成角≥45°、盂极角≤22°，非手术治疗遗留肩胛盂位置异常，致肩关节力弱、疼痛及活动受限，具备手术指征；经改良Judet入路复位，于外侧缘及肩胛冈基底双钢板固定，术后早期活动。', '漂浮肩，肩上部悬吊复合体双重损伤，肩胛颈外侧缘内移≥20mm、成角≥45°、盂极角≤22°，锁骨骨折完全移位，非手术治疗遗留肩胛盂位置异常及肩部下垂，致肩关节力弱、疼痛及活动受限，具备手术指征；健侧卧位先切开复位钢板固定锁骨，恢复肩部悬吊结构，透视评估肩胛颈，再经改良Judet入路以外侧缘及肩胛冈基底双钢板固定肩胛颈，术后早期活动。'],
+    ['preop', 'indication', '，符合肩胛骨骨折手术指征，非手术治疗遗留肩关节功能障碍，具备切开复位内固定指征。', '；' + CLAV + '；漂浮肩，非手术治疗遗留肩关节功能障碍，具备锁骨及肩胛骨切开复位内固定指征。'],
+    ['preop', 'prep', '注意事项：侧卧位，经冈下肌与小圆肌间隙显露，', '注意事项：健侧卧位，先复位并以锁骨上方解剖锁定钢板固定锁骨，钻孔时于锁骨下方放置保护器，避免损伤锁骨下血管、臂丛及胸膜；再经冈下肌与小圆肌间隙显露肩胛颈，'],
+    ['operation', 'process', '常规消毒铺巾。\n沿{side}肩胛冈下缘', '常规消毒铺巾，消毒范围包括锁骨区及肩背部。\n先沿{side}锁骨中段下缘作切口，长约{{8cm|7cm}}，切开皮肤及颈阔肌，保护锁骨上神经分支，显露骨折端，见锁骨中段骨折，骨折端完全移位、重叠，清除血肿及嵌夹组织，复位恢复锁骨长度及轴线，于锁骨上方放置解剖锁定钢板，锁骨下方放置保护器，控制深度钻孔，骨折两端各置入双皮质螺钉3枚。透视示锁骨复位良好，肩胛颈外侧缘仍内移约{{20mm|22mm}}，盂极角约{{22°|20°}}，继续固定肩胛颈。\n沿{side}肩胛冈下缘'],
+    ['operation', 'process', '冲洗切口，留置引流管1根，经骨缝合修复三角肌后部起点，逐层缝合，', '冲洗两处切口，肩背部切口留置引流管1根，经骨缝合修复三角肌后部起点，锁骨切口缝合筋膜覆盖钢板，逐层缝合，'],
+    ['postop', 'brief', '经改良Judet入路行{treatment}，手术顺利，历时{{约2.5小时|约2小时|约3小时}}，骨折复位满意，外侧缘及肩胛冈基底双钢板固定，', '行{treatment}，手术顺利，历时{{约3小时|约2.5小时|约3.5小时}}，先以锁骨上方解剖锁定钢板固定锁骨，再经改良Judet入路以外侧缘及肩胛冈基底双钢板固定肩胛颈，骨折复位满意，'],
+    ['postop', 'watch', '警惕出血、切口感染及肩胛上神经损伤。', '警惕出血、气胸、切口感染及肩胛上神经损伤。'],
+    ['postday-1', 'exam', '{side}肩背部{{轻度|中度}}肿胀，切口敷料', '{side}肩背部及锁骨区{{轻度|中度}}肿胀，两处切口敷料'],
+    ['postday-1', 'plan', '复查血常规及{side}肩胛骨正位、Y位X线。', '复查血常规、{side}肩胛骨正位及Y位、锁骨正位及头倾30°位X线。'],
+    ['postday-2', 'exam', '{{复查X线示骨折复位良好，', '{{复查X线示锁骨及肩胛骨骨折复位良好，'],
+    ['discharge', 'admission', '肩胛骨外侧缘及肩胛冈压痛、骨擦感，影像示' + FRACTURE + '，', '肩胛骨外侧缘、肩胛冈及锁骨中段压痛、骨擦感，影像示' + FRACTURE + '，' + CLAV + '，'],
+    ['discharge', 'course', '经改良Judet入路行{treatment}，外侧缘及肩胛冈基底双钢板固定，', '行{treatment}，先以锁骨上方解剖锁定钢板固定锁骨，再经改良Judet入路以外侧缘及肩胛冈基底双钢板固定肩胛颈，'],
+    ['discharge', 'course', '复查X线示骨折复位良好，', '复查X线示锁骨及肩胛骨骨折复位良好，'],
+    ['discharge', 'orders', '复查{side}肩胛骨正位及Y位X线。', '复查{side}肩胛骨正位、Y位及锁骨正位X线。']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-scapula', title: '肩胛骨骨折 · 改良Judet入路内固定', diagnosis: '{side}肩胛骨骨折',
       treatment: {kind: 'surgery', name: '{side}肩胛骨骨折切开复位内固定术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第33章、Cole 等肩胛骨骨折手术指征及改良Judet入路文献、AO Surgery Reference（Scapula）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第33章、Cole 等肩胛骨骨折手术指征及改良Judet入路文献、AO Surgery Reference（Scapula）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-scapula-floating', extends: 'pack-guke-scapula', title: '漂浮肩：肩胛颈骨折伴同侧锁骨骨折 · 锁骨钢板＋改良Judet入路内固定',
+      diagnosis: '{side}肩胛颈骨折伴{side}锁骨骨折（漂浮肩）', treatment: {kind: 'surgery', name: '{side}锁骨骨折切开复位钢板内固定、肩胛骨骨折切开复位内固定术'}, docs: floating,
+      ready: true, source: {author: 'Claude，按 Goss 肩上部悬吊复合体双重损伤（J Orthop Trauma 1993）、Cole 等肩胛骨骨折手术指征（J Am Acad Orthop Surg 2012）、AO Surgery Reference（Scapula、Clavicle shaft）编写：先固定锁骨，肩胛颈仍符合手术指征时同期经改良Judet入路固定', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('肩胛骨骨折病种包格式有误：', errors);
 })();

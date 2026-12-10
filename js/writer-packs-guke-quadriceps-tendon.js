@@ -6,6 +6,8 @@
    术后2周起逐步增加屈膝角度，6周屈膝90°并解锁支具，12周抗阻训练，6个月恢复跑跳运动。陈旧性断裂需肌腱延长或重建者另作病种包。
    参考：Ilan 等 股四头肌腱断裂综述（JAAOS 2003）；
    StatPearls: Quadriceps Tendon Rupture。
+   关联包：髌腱于髌骨下极附着处急性完全断裂（髌骨高位），Krackow缝合髌腱后经髌骨3条纵行骨道修复、于髌骨上极打结，
+   高强度缝合带经胫骨结节横行骨道环扎减张（屈膝90°下收紧，避免髌骨低位）；术后康复同基础包。
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
@@ -86,10 +88,58 @@
     }
   };
 
+  const problems = [];
+  function variant(edits) {
+    const out = JSON.parse(JSON.stringify(docs));
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  // 关联包：髌腱于髌骨下极附着处急性完全断裂（髌骨高位），Krackow缝合后经髌骨3条纵行骨道修复，高强度缝合带经胫骨结节环扎减张。
+  const TENDON_PT = '{side}髌腱于髌骨下极附着处完全断裂，髌骨向近端回缩，断端分离' + RETRACT;
+  const patellar = variant([
+    ['admission', 'hpi', '伤后即感{side}膝上方疼痛', '伤后即感{side}膝前下方疼痛'],
+    ['admission', 'hpi', '{{急诊超声提示股四头肌腱断裂，收入院|外院MRI提示股四头肌腱断裂，转入我院}}', '{{急诊超声提示髌腱断裂，收入院|外院MRI提示髌腱断裂，转入我院}}'],
+    ['admission', 'specialty', '髌上区瘀斑，髌骨上极近端可触及横行凹陷及压痛，髌骨位置较健侧偏低，', '髌下区瘀斑，髌骨下极远端可触及横行凹陷及压痛，髌骨位置较健侧偏高，'],
+    ['admission', 'specialty', '髌腱连续，髌骨无压痛。', '股四头肌腱连续，髌骨无压痛。'],
+    ['admission', 'aux', '髌骨位置偏低（Insall-Salvati指数0.7），髌上软组织肿胀，髌骨未见骨折。', '髌骨高位（Insall-Salvati指数1.5），髌下软组织肿胀，髌骨下极未见撕脱骨块。'],
+    ['admission', 'aux', '，髌腱、交叉韧带及半月板未见损伤。', '，股四头肌腱、交叉韧带及半月板未见损伤。'],
+    ['*', '', TENDON, TENDON_PT],
+    ['*', '', CAUSE, '{{#致伤原因:运动中起跳落地时|下楼梯时踏空跌倒|行走时绊倒}}'],
+    ['first', 'features', '查体：{side}髌骨上极近端可触及凹陷及压痛，髌骨位置偏低，不能主动伸膝，伸膝迟滞，髌腱连续。', '查体：{side}髌骨下极远端可触及凹陷及压痛，髌骨位置偏高，不能主动伸膝，伸膝迟滞，股四头肌腱连续。'],
+    ['first', 'basis', '伤后{side}膝上方疼痛，不能主动伸膝。\n2. 查体髌骨上极近端可触及凹陷，', '伤后{side}膝前下方疼痛，不能主动伸膝。\n2. 查体髌骨下极远端可触及凹陷，髌骨高位，'],
+    ['first', 'differential', docs.first.differential, '1. 髌骨下极撕脱骨折：X线示髌骨下极完整，未见撕脱骨块，可排除。\n2. 股四头肌腱断裂：股四头肌腱连续，髌骨位置偏高而非偏低，MRI示股四头肌腱完整，可排除。\n3. 髌腱部分断裂：不能主动伸膝，MRI示髌腱全层断裂并回缩，可排除。'],
+    ['first', 'plan', '5. 股四头肌腱急性完全断裂，', '5. 髌腱急性完全断裂，'],
+    ['attending', 'condition', '髌骨上极近端凹陷，', '髌骨下极远端凹陷，'],
+    ['attending', 'opinion', '急性股四头肌腱完全断裂，伸膝装置中断，非手术治疗无法恢复主动伸膝，具备手术指征；断裂位于髌骨上极附着处，选择Krackow缝合肌腱后经髌骨纵行骨道缝合修复，恢复髌骨高度；', '急性髌腱完全断裂，伸膝装置中断，非手术治疗无法恢复主动伸膝，具备手术指征；断裂位于髌骨下极附着处，选择Krackow缝合髌腱后经髌骨纵行骨道缝合修复，恢复髌骨高度，并以高强度缝合带经胫骨结节环扎减张，保护修复处；'],
+    ['preop', 'indication', '具备经髌骨骨道缝合修复指征。', '具备经髌骨骨道缝合修复及环扎减张指征。'],
+    ['preop', 'prep', '高强度缝线、铰链支具及器械准备', '高强度缝线及缝合带、铰链支具及器械准备'],
+    ['preop', 'prep', '注意事项：清理断端，髌骨上极附着处新鲜化至骨面渗血；肌腱内、外侧半分别行Krackow锁边缝合；经髌骨3条纵行骨道引出缝线，伸膝位于髌骨下极打结；透视确认髌骨高度恢复；', '注意事项：清理断端，髌骨下极附着处新鲜化至骨面渗血；髌腱内、外侧半分别行Krackow锁边缝合；经髌骨3条纵行骨道将缝线引至髌骨上极，伸膝位打结，透视侧位确认髌骨高度与健侧一致；高强度缝合带经胫骨结节横行骨道环扎减张，屈膝90°下收紧，避免髌骨低位；'],
+    ['operation', 'process', '取{side}膝前正中纵切口，自髌骨上极近端约{{8cm|6cm}}至髌骨下极，长约{{12cm|10cm}}，切开皮下组织，清除血肿，见股四头肌腱于髌骨上极附着处完全断裂，断端回缩' + RETRACT + '，内外侧支持带撕裂。\n清理肌腱断端坏死组织，以咬骨钳及磨钻将髌骨上极附着处新鲜化至骨面渗血。以2根2号高强度不可吸收缝线分别于肌腱内侧半及外侧半行Krackow锁边缝合，各引出2股缝线。\n以2.5mm钻头自髌骨上极向下极平行钻取内侧、中央、外侧3条纵行骨道，以过线器将4股缝线分别经内侧、中央（2股）及外侧骨道引至髌骨下极。伸膝位拉紧缝线，透视侧位示髌骨高度恢复（Insall-Salvati指数约1.0），于髌骨下极打结固定，修复内外侧支持带。', '取{side}膝前正中纵切口，自髌骨上极至胫骨结节远端，长约{{12cm|10cm}}，切开皮下组织，清除血肿，见髌腱于髌骨下极附着处完全断裂，断端分离' + RETRACT + '，内外侧支持带撕裂。\n清理髌腱断端坏死组织，以咬骨钳及磨钻将髌骨下极附着处新鲜化至骨面渗血。以2根2号高强度不可吸收缝线分别于髌腱内侧半及外侧半行Krackow锁边缝合，各引出2股缝线。\n以2.5mm钻头自髌骨下极向上极平行钻取内侧、中央、外侧3条纵行骨道，以过线器将4股缝线分别经内侧、中央（2股）及外侧骨道引至髌骨上极。伸膝位拉紧缝线，透视侧位示髌骨高度恢复（Insall-Salvati指数约1.0，与健侧一致），于髌骨上极打结固定，修复内外侧支持带。\n于胫骨结节以2.5mm钻头横行钻取骨道，将高强度缝合带穿过骨道，两端沿髌腱两侧向近端，横行穿过髌骨上极处股四头肌腱后环扎，屈膝90°下收紧打结，透视侧位确认髌骨高度无下移，减张保护修复处。'],
+    ['postop', 'brief', '术中见股四头肌腱于髌骨上极附着处完全断裂，Krackow缝合后经髌骨3条纵行骨道缝合修复，', '术中见髌腱于髌骨下极附着处完全断裂，Krackow缝合后经髌骨3条纵行骨道缝合修复，高强度缝合带经胫骨结节环扎减张，'],
+    ['discharge', 'admission', '查体{side}髌骨上极近端可触及凹陷，髌骨位置偏低，', '查体{side}髌骨下极远端可触及凹陷，髌骨位置偏高，'],
+    ['discharge', 'course', 'Krackow缝合肌腱后经髌骨3条纵行骨道缝合修复，', 'Krackow缝合髌腱后经髌骨3条纵行骨道缝合修复，高强度缝合带经胫骨结节环扎减张，'],
+    ['discharge', 'orders', '突然不能伸膝或膝上方再次出现凹陷', '突然不能伸膝或髌骨下方再次出现凹陷']
+  ]);
   const errors = globalThis.HajimiWriterPacks.register([
     {id: 'pack-guke-quadriceps-tendon', title: '股四头肌腱断裂 · 经髌骨骨道缝合修复', diagnosis: '{side}股四头肌腱断裂',
       treatment: {kind: 'surgery', name: '{side}股四头肌腱断裂经髌骨骨道缝合修复术'}, docs,
-      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第60章、Ilan 等（JAAOS 2003）、StatPearls 编写', review: '待负责人医学审核'}}
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第60章、Ilan 等（JAAOS 2003）、StatPearls 编写', review: '待负责人医学审核'}},
+    {id: 'pack-guke-patellar-tendon', extends: 'pack-guke-quadriceps-tendon', title: '髌腱断裂 · 经髌骨骨道缝合修复＋环扎减张',
+      diagnosis: '{side}髌腱断裂', treatment: {kind: 'surgery', name: '{side}髌腱断裂经髌骨骨道缝合修复、环扎减张术'}, docs: patellar,
+      ready: true, source: {author: 'Claude，按 Rockwood and Green\'s Fractures in Adults 第10版第60章、Matava 髌腱断裂综述（J Am Acad Orthop Surg 1996）、StatPearls（Patellar Tendon Rupture）编写', review: '待负责人医学审核'}}
   ]);
+  if (problems.length) errors.push(...problems);
   if (errors.length) console.error('股四头肌腱断裂病种包格式有误：', errors);
 })();
