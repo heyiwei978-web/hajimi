@@ -106,5 +106,5 @@ test('normal build consumes registry changes from a clean copy without exposing 
     'ecg.html', 'home.html', 'index.html', 'labs.html', 'library.html', 'materials-library.html', 'materials.html', 'note.html', 'pathway.html', 'personal.html',
     'search.html', 'study.html', 'tools.html', 'writer.html']);
   // One navigation link per page (library.html also carries the hidden workspace header), plus the 资料 page's title.
-  assert.equal(occurrences, 21, 'navigation links follow the registered label');
+  assert.equal(occurrences, 22, 'navigation links follow the registered label');
 });
