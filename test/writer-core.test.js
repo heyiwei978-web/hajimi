@@ -333,14 +333,18 @@ test('进度只统计需要处理的栏', () => {
   assert.deepEqual(Core.progress(state, doc, fields), {done: 1, total: 5});
 });
 
-test('页面只在内存中保存病例，持久化仅限栏目设置、复制格式和界面偏好', () => {
+test('页面只在内存中保存病例，持久化仅限栏目设置、复制格式、界面偏好和我的默认选项', () => {
   const page = read('js/writer.js');
   assert.doesNotMatch(page, /sessionStorage/);
   assert.deepEqual([...page.matchAll(/localStorage\.(\w+)\(([^,)]+)/g)].map(match => match[1] + ' ' + match[2]),
-    ['getItem LAYOUT_KEY', 'setItem LAYOUT_KEY', 'getItem FORMAT_KEY', 'setItem FORMAT_KEY', 'getItem UI_KEY', 'setItem UI_KEY']);
+    ['getItem LAYOUT_KEY', 'setItem LAYOUT_KEY', 'getItem FORMAT_KEY', 'setItem FORMAT_KEY', 'getItem MINE_KEY', 'setItem MINE_KEY', 'getItem UI_KEY', 'setItem UI_KEY']);
   // 复制格式只存经 normalizeFormat 过滤的几个开关。
   assert.match(page, /localStorage\.setItem\(FORMAT_KEY, JSON\.stringify\(format\)\)/);
   assert.match(page, /format = Core\.normalizeFormat\(\{labels:/);
+  // 我的默认只存病种包选项文字：唯一来源是 Packs.myChoices，读取时只保留字符串。
+  assert.match(page, /localStorage\.setItem\(MINE_KEY, JSON\.stringify\(mine\)\)/);
+  assert.deepEqual([...page.matchAll(/mine\[[^\]]+\] = ([^;]+);/g)].map(match => match[1]), ['choices']);
+  assert.match(page, /const choices = Packs\.myChoices\(state\);/);
   assert.match(page, /localStorage\.setItem\(UI_KEY, JSON\.stringify\(\{advanced: event\.target\.checked\}\)\)/, '界面偏好只存是否高级编辑');
   assert.match(page, /localStorage\.setItem\(LAYOUT_KEY, JSON\.stringify\(layout\)\)/);
   assert.deepEqual([...page.matchAll(/fetch\('([^']+)'/g)].map(match => match[1]), ['/api/session']);
