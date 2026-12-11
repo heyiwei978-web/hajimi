@@ -163,6 +163,8 @@ globalThis.HajimiWriterCore = (() => {
         admitAt: '', plannedAt: '', surgeryStartAt: '', surgeryEndAt: '', dischargeAt: '',
         secondTreatmentName: '', secondPlannedAt: '', secondStartAt: '', secondEndAt: ''},
       docs: {},
+      values: [],
+      valueSeq: 0,
       seq: 0,
       segSeq: 0
     };
@@ -279,10 +281,29 @@ globalThis.HajimiWriterCore = (() => {
     if (!segment) return;
     segment.text = String(text);
     if (segment.text.trim()) slot(doc, slotId).na = false;
+    else delete segment.refs;
   }
-  // 核对签名：段落正文、栏名以及影响该栏的主体信息。任一变化，已核对的段落回到待核对。
+  // 本例数值的内容快照；数值改动或删除后，引用它的段落回到待核对（阶段二）。
+  function valueSnapshot(state, id) {
+    const record = (state.values || []).find(item => item.id === id);
+    return record ? JSON.stringify([record.item, record.value, record.unit, record.at, record.source, record.flag, record.period]) : 'deleted';
+  }
+  const refsKey = (state, segment) => Object.keys(segment?.refs || {}).sort().map(id => id + '=' + valueSnapshot(state, id)).join('|');
+  // 插入数值：在段落上记下引用的数值及其当时的内容，供之后判断是否已修改。
+  function addRefs(state, doc, slotId, segmentId, ids) {
+    const segment = segmentOf(doc, slotId, segmentId);
+    if (!segment) return;
+    segment.refs = segment.refs || {};
+    for (const ref of ids) segment.refs[ref] = valueSnapshot(state, ref);
+  }
+  function staleRefs(state, doc, slotId, segmentId) {
+    const refs = segmentOf(doc, slotId, segmentId)?.refs || {};
+    return Object.keys(refs).filter(ref => refs[ref] !== valueSnapshot(state, ref));
+  }
+  // 核对签名：段落正文、栏名、影响该栏的主体信息以及段落引用的数值。任一变化，已核对的段落回到待核对。
   function signature(state, field, text, segment) {
-    return JSON.stringify([field.label, text, field.side || segment?.sideDependent ? state.facts.side : '', field.source ? state.facts.diagnosis : '']);
+    return JSON.stringify([field.label, text, field.side || segment?.sideDependent ? state.facts.side : '', field.source ? state.facts.diagnosis : '',
+      refsKey(state, segment)]);
   }
   // 段落里还有【待填写…】占位时视为待补，不能核对和复制。
   const PLACEHOLDER = /【待填写[^】]*】/;
@@ -293,7 +314,16 @@ globalThis.HajimiWriterCore = (() => {
   function setSegmentChecked(state, doc, field, segmentId, checked) {
     const segment = segmentOf(doc, field.id, segmentId);
     if (!segment) return;
-    segment.checkedSig = checked && segment.text.trim() && !PLACEHOLDER.test(segment.text) ? signature(state, field, segment.text, segment) : '';
+    const confirm = checked && segment.text.trim() && !PLACEHOLDER.test(segment.text);
+    // 重新核对即确认已按当前数值修改：以当前数值为准，不再提示「已修改」。
+    if (confirm) {
+      for (const ref of Object.keys(segment.refs || {})) {
+        const now = valueSnapshot(state, ref);
+        if (now === 'deleted') delete segment.refs[ref];
+        else segment.refs[ref] = now;
+      }
+    }
+    segment.checkedSig = confirm ? signature(state, field, segment.text, segment) : '';
   }
   const filledSegments = (doc, id) => (doc.slots[id]?.segments || []).filter(segment => segment.text.trim());
   // 槽的状态由其中有内容的段落汇总：全部已核对才算已核对。
@@ -444,6 +474,7 @@ globalThis.HajimiWriterCore = (() => {
     SECOND, addSecondSurgery, hasSecondSurgery,
     slot, addSegment, firstSegment, removeSegment, moveSegment, setSegmentText, segmentStatus, setSegmentChecked,
     fieldStatus, setChecked, setNotApplicable, fillFromCase, hasContent, progress,
-    fieldText, slotText, documentText, FORMAT_DEFAULT, normalizeFormat, checkAll, deadline, nextDaily, SEVERITY
+    fieldText, slotText, documentText, FORMAT_DEFAULT, normalizeFormat, checkAll, deadline, nextDaily, SEVERITY,
+    SECOND_FACT, addRefs, staleRefs, endOfDay, DAY, HOUR
   });
 })();
