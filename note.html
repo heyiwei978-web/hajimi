@@ -28,7 +28,7 @@
 
   <section class="note-privacy" aria-label="隐私说明">
     <strong>仅供虚构教学示例，请勿输入真实患者信息</strong>
-    <span>示例内容会发送给第三方 AI 服务。请勿输入真实患者身份或病情，生成后请逐项核对。</span>
+    <span>示例内容会发送给第三方 AI 服务。请勿输入真实患者身份或病情，包括姓名、证件或住院号码、具体日期、医院名称和地址；系统只能识别部分常见格式，不能保证识别完整。生成后请逐项核对。</span>
   </section>
 
   <p id="noteLogin" class="note-login" hidden>需要先<a href="/admin">登录管理入口</a>才能使用 AI 生成；登录后回到本页，本标签页已填写的草稿会保留。</p>
@@ -77,7 +77,7 @@
         <textarea name="allergies" maxlength="200" rows="2" placeholder="填写已确认的过敏或限制；留空不等于无过敏"></textarea>
       </label>
       <label class="note-field">入院检查要点
-        <textarea name="checks" maxlength="400" rows="3" placeholder="保留原始数值、单位和检查时间；后续新结果写在当日变化中"></textarea>
+        <textarea name="checks" maxlength="400" rows="3" placeholder="填写虚构数值、单位和相对检查时间；后续新结果写在当日变化中"></textarea>
       </label>
     </details>
 
@@ -105,19 +105,21 @@
 
     <a class="note-back-to-checklist" href="#noteFrameHeading">返回病历清单 ↓</a>
     <details id="noteLegacyTools" class="note-details">
-      <summary>参考模板与单份文书工具</summary>
-    <label class="note-field note-wide">参考现有教学病例（可选）
-      <select id="noteCase"><option value="">不选择参考病例</option></select>
-    </label>
-    <label class="note-field note-wide">参考章节
-      <select id="noteChapter" disabled><option value="">选择病例后查看</option></select>
-    </label>
-    <p id="noteCaseStatus" class="note-tip" role="status">适合常规模板时，模板片段会发送给 AI 作为写法参考；不适合时将单独生成，不使用参考片段。</p>
-    <label class="note-field note-wide" id="noteReferenceWrap" hidden>教学病例原文
-      <textarea id="noteReference" rows="8" readonly></textarea>
-    </label>
+      <summary><!-- records-only -->参考模板与<!-- /records-only -->单份文书工具</summary>
+    <div id="noteTemplateReference" hidden>
+      <label class="note-field note-wide">参考现有教学病例（可选）
+        <select id="noteCase"><option value="">不选择参考病例</option></select>
+      </label>
+      <label class="note-field note-wide">参考章节
+        <select id="noteChapter" disabled><option value="">选择病例后查看</option></select>
+      </label>
+      <p id="noteCaseStatus" class="note-tip" role="status">适合常规模板时，模板片段会发送给 AI 作为写法参考；不适合时将单独生成，不使用参考片段。</p>
+      <label class="note-field note-wide" id="noteReferenceWrap" hidden>教学病例原文
+        <textarea id="noteReference" rows="8" readonly></textarea>
+      </label>
+    </div>
     <label class="note-field note-wide">参考片段（可选，最多 1000 字）
-      <textarea name="referenceText" maxlength="1000" rows="4" placeholder="可从原文复制并编辑参考片段；请先删除姓名、住院号等身份信息。片段将发送给 AI。"></textarea>
+      <textarea name="referenceText" maxlength="1000" rows="4" placeholder="仅填写虚构教学参考片段。片段将发送给 AI。"></textarea>
     </label>
     <h2>每日病程 <small>生成单份术前或术后病程时填写</small></h2>
     <label class="note-field">当日变化所属阶段
@@ -143,7 +145,7 @@
         <label><input type="checkbox" data-batch-type="spec">专科检查</label>
         <label><input type="checkbox" data-batch-type="preDaily">术前病程记录</label>
         <label><input type="checkbox" data-batch-type="postDaily">术后病程记录</label>
-        <label><input type="checkbox" data-batch-type="caseChapter">所选参考章节</label>
+        <!-- records-only --><label><input type="checkbox" data-batch-type="caseChapter">所选参考章节</label><!-- /records-only -->
       </div>
       <div class="note-batch-controls">
         <button type="button" id="noteGenerateSet" class="note-button">生成所选文书（4 份）</button>
@@ -152,7 +154,7 @@
     </fieldset>
     <p class="note-tip">也可单独生成一份；重新生成同类型、同一天的文书前会确认替换。</p>
     <div class="note-actions" role="group" aria-label="选择要生成的文书">
-      <button type="button" data-type="caseChapter">生成所选章节</button>
+      <!-- records-only --><button type="button" data-type="caseChapter">生成所选章节</button><!-- /records-only -->
       <button type="button" data-type="spec">专科检查</button>
       <button type="button" data-type="first">首次病程记录</button>
       <button type="button" data-type="preDaily">术前病程记录</button>

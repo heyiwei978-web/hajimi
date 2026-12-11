@@ -37,6 +37,10 @@
       "important": 1,
       "colorLiterals": 1
     },
+    "materials-library.css": {
+      "important": 0,
+      "colorLiterals": 0
+    },
     "note-case.css": {
       "important": 0,
       "colorLiterals": 8
@@ -76,6 +80,10 @@
     "tools-polish.css": {
       "important": 2,
       "colorLiterals": 5
+    },
+    "writer.css": {
+      "important": 0,
+      "colorLiterals": 13
     }
   }
 }

@@ -8,7 +8,7 @@ import login,{createLoginHandler} from '../api/login.js';
 import {createLoginLog,describeRequest,LIMITS} from '../api/_login-log.js';
 import {createLoginLogHandler} from '../api/login-log.js';
 import session from '../api/session.js';
-import content,{createContentApi} from '../api/content.js';
+import content,{createContentApi,createContentHandler} from '../api/content.js';
 import {createHistoryHandler} from '../api/_content-history.js';
 import upload from '../api/upload.js';
 import image,{createImageHandler} from '../api/image.js';
@@ -300,6 +300,26 @@ test('anonymous viewers only get images referenced by a published case', async t
   const admin = response(); await handler(request({method:'GET',query:{path:'cases/orphan.png'},headers:{cookie}}),admin);
   assert.equal(admin.code,200);
   assert.equal(admin.headers['cache-control'],'private, no-store');
+});
+
+test('paused library denies anonymous CMS contents and images while preserving admin access',async t=>{
+  const cookie=adminEnvironment(t);
+  const fixture=imageFixture([{id:'example',published:true,images:['cases/public.png']}]);
+  const handlers=[
+    [createContentHandler(fixture.store,{recordsEnabled:false}),{}],
+    [createImageHandler({...fixture,recordsEnabled:false}),{path:'cases/public.png'}]
+  ];
+  for(const [handler,query] of handlers){
+    const anonymous=response();
+    await handler(request({method:'GET',query}),anonymous);
+    assert.equal(anonymous.code,404);
+  }
+  assert.equal(fixture.reads.store,0);
+  for(const [handler,query] of handlers){
+    const admin=response();
+    await handler(request({method:'GET',query,headers:{cookie}}),admin);
+    assert.equal(admin.code,200);
+  }
 });
 
 test('salted scrypt admin password hash is preferred and legacy SHA-256 still works', () => {

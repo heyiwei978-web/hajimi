@@ -92,7 +92,7 @@ test('normal build projects registry metadata into home, router and classificati
     if (entry.isFile() && (/\.(?:html|js|css)$/.test(entry.name)||['package.json','vercel.json'].includes(entry.name))) fs.copyFileSync(from,to);
     else if (entry.isDirectory() && ['scripts','config','content','js'].includes(entry.name)) copy(from,to);
   }
-  const build = () => promisify(execFile)(process.execPath,['scripts/build-home.mjs'],{cwd:folder,timeout:60000,maxBuffer:1024*1024});
+  const build = () => promisify(execFile)(process.execPath,['scripts/build-home.mjs', '--with-record-templates'],{cwd:folder,timeout:60000,maxBuffer:1024*1024});
   function outputs(directory,prefix='') {
     return new Map(fs.readdirSync(directory,{withFileTypes:true}).flatMap(entry => {
       const name = prefix+entry.name,target=path.join(directory,entry.name);
