@@ -1,7 +1,7 @@
 {
   "type": "module",
   "dependencies": {
-    "@vercel/blob": "2.8.2"
+    "@vercel/blob": "2.9.0"
   },
   "scripts": {
     "test": "node --test test/*.test.js",
@@ -19,6 +19,7 @@
     "perf:baseline": "node scripts/perf-baseline.mjs"
   },
   "devDependencies": {
+    "pdfjs-dist": "4.10.38",
     "playwright": "1.65.1"
   },
   "overrides": {

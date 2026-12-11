@@ -4,7 +4,7 @@
 globalThis.HajimiWriterValues = (() => {
   'use strict';
   const Core = globalThis.HajimiWriterCore;
-  const {DAY, HOUR, parseTime, formatTime, endOfDay} = Core;
+  const {DAY, HOUR, parseTime, formatTime, endOfDay, SECOND_FACT} = Core;
 
   const VITALS = Object.freeze([
     ['temp', '体温', '℃', 'T'], ['pulse', '脉搏', '次/分', 'P'], ['resp', '呼吸', '次/分', 'R'],
@@ -79,13 +79,17 @@ globalThis.HajimiWriterValues = (() => {
   const dayStart = ms => endOfDay(ms) + 60000 - DAY;
 
   // 每个可插入数值的栏目：取哪类数值、时间段与取法。返回 null 表示该栏不插入数值。
+  // 第二次手术的文书（stage 为 2）按第二次手术的时间取值，与截止时间的取法一致。
   function target(state, key, fieldId) {
     const doc = state.docs[key] || {type: key};
     const facts = state.facts;
+    const second = doc.stage === 2;
+    const fact = name => facts[second && SECOND_FACT[name] ? SECOND_FACT[name] : name];
+    const prefix = second ? '第二次' : '';
     const admit = parseTime(facts.admitAt);
-    const end = parseTime(facts.surgeryEndAt);
+    const end = parseTime(fact('surgeryEndAt'));
     const discharge = parseTime(facts.dischargeAt);
-    const split = facts.scenario === 'surgery' ? surgerySplit(facts) : {at: null, planned: false};
+    const split = Core.isSurgery(state) ? surgerySplit({surgeryStartAt: fact('surgeryStartAt'), plannedAt: fact('plannedAt')}) : {at: null, planned: false};
     const beforeSplit = to => split.at === null ? to : Math.min(to, split.at - 60000);
     const need = (time, label) => time === null ? {awaiting: label} : null;
     const rules = {
@@ -102,18 +106,18 @@ globalThis.HajimiWriterValues = (() => {
           label: '入院后 48 小时内' + (split.at === null ? '' : '、手术开始前') + '，每项最近一次'}
       },
       preop: {
-        summary: () => need(admit, '入院时间') || need(split.at, '手术开始或拟手术时间') || {from: admit, to: split.at - 60000, pick: 'latest',
-          label: '入院后至手术开始前，每项最近一次' + (split.planned ? '（按拟手术时间划分）' : '')}
+        summary: () => need(admit, '入院时间') || need(split.at, prefix + '手术开始或拟手术时间') || {from: admit, to: split.at - 60000, pick: 'latest',
+          label: '入院后至' + prefix + '手术开始前，每项最近一次' + (split.planned ? '（按拟手术时间划分）' : '')}
       },
       postop: {
-        management: () => need(end, '手术结束时间') || {from: end, to: endOfDay(end), pick: 'all', label: '手术结束后至当日 24 点'}
+        management: () => need(end, prefix + '手术结束时间') || {from: end, to: endOfDay(end), pick: 'all', label: prefix + '手术结束后至当日 24 点'}
       },
       daily: {
         exam: () => {
           if (doc.postDay) {
-            if (end === null) return {awaiting: '手术结束时间'};
+            if (end === null) return {awaiting: prefix + '手术结束时间'};
             const from = dayStart(end) + doc.postDay * DAY;
-            return {from, to: from + DAY - 60000, pick: 'all', label: '术后第 ' + doc.postDay + ' 天当日'};
+            return {from, to: from + DAY - 60000, pick: 'all', label: (second ? '第二次手术后第 ' : '术后第 ') + doc.postDay + ' 天当日'};
           }
           const at = parseTime(doc.recordAt);
           return at === null ? {awaiting: '本份记录时间'} : {from: dayStart(at), to: at, pick: 'all', label: '本份记录时间当日、记录时间之前'};
@@ -178,7 +182,7 @@ globalThis.HajimiWriterValues = (() => {
     const admit = parseTime(facts.admitAt);
     const end = parseTime(facts.surgeryEndAt);
     const discharge = parseTime(facts.dischargeAt);
-    const split = facts.scenario === 'surgery' ? surgerySplit(facts) : {at: null};
+    const split = Core.isSurgery(state) ? surgerySplit(facts) : {at: null};
     const days = new Map();
     const sorted = state.values.filter(record => parseTime(record.at) !== null)
       .sort((a, b) => parseTime(a.at) - parseTime(b.at));

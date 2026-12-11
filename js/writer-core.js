@@ -156,132 +156,210 @@ globalThis.HajimiWriterCore = (() => {
   }
   const endOfDay = ms => Math.floor((ms + BEIJING) / DAY) * DAY - BEIJING + DAY - 60000;
 
+  // 主体：主要诊断＋诊疗方式（手术 / 非手术），以及侧别、病情等级和关键时间。
   function createCase() {
     return {
-      facts: {label: '', scenario: 'surgery', side: '', severity: 'stable', diagnosis: '', admitAt: '', plannedAt: '', surgeryStartAt: '', surgeryEndAt: '', dischargeAt: ''},
+      facts: {label: '', diagnosis: '', treatmentKind: 'surgery', treatmentName: '', side: '', severity: 'stable',
+        admitAt: '', plannedAt: '', surgeryStartAt: '', surgeryEndAt: '', dischargeAt: '',
+        secondTreatmentName: '', secondPlannedAt: '', secondStartAt: '', secondEndAt: ''},
       docs: {},
       values: [],
       valueSeq: 0,
-      seq: 0
+      seq: 0,
+      segSeq: 0
     };
   }
+  const isSurgery = state => state.facts.treatmentKind === 'surgery';
+  // 文书本身也是配件：按诊疗方式给出默认配装，之后可加可减。
+  function defaultLoadout(state) {
+    for (const doc of DOCS) if (!doc.repeat && (!doc.surgery || isSurgery(state))) addDoc(state, doc.type);
+  }
   function blankDoc(type, extra = {}) {
-    return {type, entries: {}, done: false, copiedSig: '', ...extra};
+    return {type, slots: {}, done: false, ...extra};
   }
-  function ensureDoc(state, key) {
-    if (!state.docs[key]) {
-      if (!docDef(key) || docDef(key).repeat) throw new Error('未知文书');
-      state.docs[key] = blankDoc(key);
+  // 同一次住院的第二次手术（如分期手术）：再装一套术前小结、手术记录、术后首程，键为类型后加 2，
+  // 类型不变，栏目和院内栏名与第一次手术共用；术后第 N 天病程记为第二次手术后。
+  const SECOND = Object.freeze(['preop', 'operation', 'postop']);
+  const secondKey = type => type + '2';
+  const stageOf = doc => doc?.stage === 2 ? 2 : 1;
+  // 加一份文书。非重复文书已存在时返回原有的；日常病程每次新增一份。options.stage 为 2 时加第二次手术的文书。
+  function addDoc(state, type, options = {}) {
+    const def = docDef(type);
+    if (!def) throw new Error('未知文书');
+    const second = options.stage === 2;
+    if (second && !SECOND.includes(type) && !(def.repeat && options.postDay)) throw new Error('第二次手术只有术前小结、手术记录、术后首程和术后病程');
+    if (!def.repeat) {
+      const key = second ? secondKey(type) : type;
+      if (!state.docs[key]) state.docs[key] = blankDoc(type, second ? {stage: 2} : {});
+      return key;
     }
-    return state.docs[key];
-  }
-  function addDaily(state, options = {}) {
     state.seq += 1;
     const key = 'daily-' + state.seq;
-    state.docs[key] = blankDoc('daily', {postDay: options.postDay || 0, recordAt: options.recordAt || ''});
+    state.docs[key] = blankDoc('daily', {postDay: options.postDay || 0, recordAt: options.recordAt || '', ...(second ? {stage: 2} : {})});
     return key;
   }
-  // 术后第 1–3 天病程（负责人 12-06 确认连续 3 天），已存在的天数不重复添加。
-  function addPostopDays(state) {
-    const end = parseTime(state.facts.surgeryEndAt);
+  function addSecondSurgery(state) {
+    return SECOND.map(type => addDoc(state, type, {stage: 2}));
+  }
+  const hasSecondSurgery = state => Object.values(state.docs).some(doc => doc.stage === 2);
+  function removeDoc(state, key) {
+    delete state.docs[key];
+  }
+  const compatible = (state, key) => !docOf(state, key).surgery || isSurgery(state)
+    || (state.docs[key]?.type === 'daily' && !state.docs[key].postDay);
+  function docOf(state, key) {
+    const doc = state.docs[key];
+    if (doc?.type === 'daily') return doc.postDay ? {surgery: true} : {};
+    return docDef(doc?.type || key) || {};
+  }
+  // 术后第 1–3 天病程（负责人 12-06 确认连续 3 天），已存在的天数不重复添加；stage 为 2 时是第二次手术后的。
+  function addPostopDays(state, stage = 1) {
     const added = [];
     for (let day = 1; day <= 3; day += 1) {
-      if (Object.values(state.docs).some(doc => doc.type === 'daily' && doc.postDay === day)) continue;
-      added.push(addDaily(state, {postDay: day}));
+      if (Object.values(state.docs).some(doc => doc.type === 'daily' && doc.postDay === day && stageOf(doc) === stage)) continue;
+      added.push(addDoc(state, 'daily', {postDay: day, stage}));
     }
-    return {added, needsTime: end === null};
-  }
-  function removeDaily(state, key) {
-    if (state.docs[key]?.type === 'daily') delete state.docs[key];
+    return {added, needsTime: parseTime(state.facts[stage === 2 ? 'secondEndAt' : 'surgeryEndAt']) === null};
   }
   function dailyKeys(state) {
     return Object.keys(state.docs).filter(key => state.docs[key].type === 'daily')
       .sort((a, b) => (state.docs[a].postDay || 99) - (state.docs[b].postDay || 99) || Number(a.slice(6)) - Number(b.slice(6)));
   }
-  // 当前场景下的待写清单；非手术场景收起手术文书，但保留其草稿。
-  function docList(state) {
-    const surgery = state.facts.scenario === 'surgery';
+  // 文书顺序按 DOCS；第二次手术的术前小结、手术记录、术后首程及其术后病程排在出院记录之前。
+  function presentKeys(state) {
+    const daily = dailyKeys(state);
     const list = [];
     for (const doc of DOCS) {
-      if (doc.surgery && !surgery) continue;
-      if (doc.repeat) list.push(...dailyKeys(state).filter(key => surgery || !state.docs[key].postDay));
-      else list.push(doc.type);
+      if (doc.type === 'discharge') list.push(...SECOND.map(secondKey).filter(key => state.docs[key]), ...daily.filter(key => state.docs[key].stage === 2));
+      if (doc.repeat) list.push(...daily.filter(key => state.docs[key].stage !== 2));
+      else if (state.docs[doc.type]) list.push(doc.type);
     }
     return list;
   }
+  // 当前装着且与主体兼容的文书；不兼容的（非手术主体上的手术文书）收起但保留草稿。
+  const docList = state => presentKeys(state).filter(key => compatible(state, key));
+  const hiddenDocs = state => presentKeys(state).filter(key => !compatible(state, key));
+  // 还能加的文书类型（与主体兼容且尚未装上的；日常病程总可以再加一份）。
+  const addableTypes = state => DOCS.filter(doc => (doc.repeat || !state.docs[doc.type]) && (!doc.surgery || isSurgery(state))).map(doc => doc.type);
 
-  function entry(doc, id) {
-    if (!doc.entries[id]) doc.entries[id] = {text: '', checkedSig: '', na: false, refs: {}};
-    if (!doc.entries[id].refs) doc.entries[id].refs = {};
-    return doc.entries[id];
+  /* ---- 槽位与段落：每个栏目是一个槽，槽里可以装多段配件；阶段 M1 只有自由段落。 ---- */
+  function slot(doc, id) {
+    if (!doc.slots[id]) doc.slots[id] = {segments: [], na: false};
+    return doc.slots[id];
   }
-  // 本例数值的内容快照；数值改动或删除后，引用它的栏回到待核对（阶段二）。
+  function addSegment(state, doc, slotId, fields = {}) {
+    state.segSeq += 1;
+    const segment = {id: 's' + state.segSeq, module: fields.module || 'free', text: String(fields.text || ''), checkedSig: ''};
+    // 配件生成的段落记下参数和生成时的文字，用来判断是否已手改、重新生成。
+    if (segment.module !== 'free') Object.assign(segment, {params: fields.params || {}, generated: segment.text, sideDependent: Boolean(fields.sideDependent)});
+    // 病种包段落按片段（文字、选项、空）生成，文字随片段和主体信息更新。
+    if (fields.parts) segment.parts = fields.parts;
+    const target = slot(doc, slotId);
+    target.segments.push(segment);
+    if (segment.text.trim()) target.na = false;
+    return segment;
+  }
+  // 槽里第一段（没有时新建），用于只需要一段文字的场合。
+  function firstSegment(state, doc, slotId) {
+    return slot(doc, slotId).segments[0] || addSegment(state, doc, slotId);
+  }
+  function removeSegment(doc, slotId, segmentId) {
+    const target = slot(doc, slotId);
+    target.segments = target.segments.filter(segment => segment.id !== segmentId);
+  }
+  function moveSegment(doc, slotId, segmentId, step) {
+    const list = slot(doc, slotId).segments;
+    const index = list.findIndex(segment => segment.id === segmentId);
+    const next = index + step;
+    if (index < 0 || next < 0 || next >= list.length) return false;
+    [list[index], list[next]] = [list[next], list[index]];
+    return true;
+  }
+  const segmentOf = (doc, slotId, segmentId) => slot(doc, slotId).segments.find(segment => segment.id === segmentId);
+  function setSegmentText(doc, slotId, segmentId, text) {
+    const segment = segmentOf(doc, slotId, segmentId);
+    if (!segment) return;
+    segment.text = String(text);
+    if (segment.text.trim()) slot(doc, slotId).na = false;
+    else delete segment.refs;
+  }
+  // 本例数值的内容快照；数值改动或删除后，引用它的段落回到待核对（阶段二）。
   function valueSnapshot(state, id) {
     const record = (state.values || []).find(item => item.id === id);
     return record ? JSON.stringify([record.item, record.value, record.unit, record.at, record.source, record.flag, record.period]) : 'deleted';
   }
-  function refsKey(state, item) {
-    return Object.keys(item?.refs || {}).sort().map(id => id + '=' + valueSnapshot(state, id)).join('|');
+  const refsKey = (state, segment) => Object.keys(segment?.refs || {}).sort().map(id => id + '=' + valueSnapshot(state, id)).join('|');
+  // 插入数值：在段落上记下引用的数值及其当时的内容，供之后判断是否已修改。
+  function addRefs(state, doc, slotId, segmentId, ids) {
+    const segment = segmentOf(doc, slotId, segmentId);
+    if (!segment) return;
+    segment.refs = segment.refs || {};
+    for (const ref of ids) segment.refs[ref] = valueSnapshot(state, ref);
   }
-  // 核对签名：正文、栏名、影响该栏的共享信息以及引用的数值。任一变化，已核对的栏回到待核对。
-  function signature(state, field, text, item) {
-    return JSON.stringify([field.label, text, field.side ? state.facts.side : '', field.source ? state.facts.diagnosis : '', refsKey(state, item)]);
-  }
-  // 插入数值：记下引用的数值及其当时的内容，供之后判断是否已修改。
-  function addRefs(state, doc, id, ids) {
-    const item = entry(doc, id);
-    for (const ref of ids) item.refs[ref] = valueSnapshot(state, ref);
-  }
-  function staleRefs(state, doc, id) {
-    const refs = doc.entries[id]?.refs || {};
+  function staleRefs(state, doc, slotId, segmentId) {
+    const refs = segmentOf(doc, slotId, segmentId)?.refs || {};
     return Object.keys(refs).filter(ref => refs[ref] !== valueSnapshot(state, ref));
   }
-  function fieldStatus(state, doc, field) {
-    const item = doc.entries[field.id] || {text: '', checkedSig: '', na: false};
-    const text = item.text.trim();
-    if (!text) {
-      if (item.na) return 'na';
-      if (field.kind === 'ref') return 'ref';
-      return 'missing';
-    }
-    return item.checkedSig && item.checkedSig === signature(state, field, item.text, item) ? 'checked' : 'pending';
+  // 核对签名：段落正文、栏名、影响该栏的主体信息以及段落引用的数值。任一变化，已核对的段落回到待核对。
+  function signature(state, field, text, segment) {
+    return JSON.stringify([field.label, text, field.side || segment?.sideDependent ? state.facts.side : '', field.source ? state.facts.diagnosis : '',
+      refsKey(state, segment)]);
   }
-  function setText(doc, id, text) {
-    const item = entry(doc, id);
-    item.text = String(text);
-    if (item.text.trim()) item.na = false;
-    else item.refs = {};
+  // 段落里还有【待填写…】占位时视为待补，不能核对和复制。
+  const PLACEHOLDER = /【待填写[^】]*】/;
+  function segmentStatus(state, field, segment) {
+    if (!segment.text.trim() || PLACEHOLDER.test(segment.text)) return 'missing';
+    return segment.checkedSig && segment.checkedSig === signature(state, field, segment.text, segment) ? 'checked' : 'pending';
+  }
+  function setSegmentChecked(state, doc, field, segmentId, checked) {
+    const segment = segmentOf(doc, field.id, segmentId);
+    if (!segment) return;
+    const confirm = checked && segment.text.trim() && !PLACEHOLDER.test(segment.text);
+    // 重新核对即确认已按当前数值修改：以当前数值为准，不再提示「已修改」。
+    if (confirm) {
+      for (const ref of Object.keys(segment.refs || {})) {
+        const now = valueSnapshot(state, ref);
+        if (now === 'deleted') delete segment.refs[ref];
+        else segment.refs[ref] = now;
+      }
+    }
+    segment.checkedSig = confirm ? signature(state, field, segment.text, segment) : '';
+  }
+  const filledSegments = (doc, id) => (doc.slots[id]?.segments || []).filter(segment => segment.text.trim());
+  // 槽的状态由其中有内容的段落汇总：全部已核对才算已核对。
+  function fieldStatus(state, doc, field) {
+    const target = doc.slots[field.id];
+    const filled = filledSegments(doc, field.id);
+    if (!filled.length) {
+      if (target?.na) return 'na';
+      return field.kind === 'ref' ? 'ref' : 'missing';
+    }
+    const statuses = filled.map(segment => segmentStatus(state, field, segment));
+    if (statuses.includes('missing')) return 'missing';
+    return statuses.every(status => status === 'checked') ? 'checked' : 'pending';
   }
   function setChecked(state, doc, field, checked) {
-    const item = entry(doc, field.id);
-    if (!checked) {
-      item.checkedSig = '';
-      return;
-    }
-    if (!item.text.trim()) return;
-    // 重新核对即确认已按当前数值修改：以当前数值为准，不再提示「已修改」。
-    for (const ref of Object.keys(item.refs)) {
-      if (valueSnapshot(state, ref) === 'deleted') delete item.refs[ref];
-      else item.refs[ref] = valueSnapshot(state, ref);
-    }
-    item.checkedSig = signature(state, field, item.text, item);
+    for (const segment of filledSegments(doc, field.id)) setSegmentChecked(state, doc, field, segment.id, checked);
   }
   function setNotApplicable(doc, field, na) {
     if (field.required && na) return false;
-    const item = entry(doc, field.id);
-    if (na && item.text.trim()) return false;
-    item.na = Boolean(na);
+    if (na && filledSegments(doc, field.id).length) return false;
+    slot(doc, field.id).na = Boolean(na);
     return true;
   }
+  // 带入主要诊断：填进第一段空白段落，没有空白段落时另起一段；带入后仍需核对。
   function fillFromCase(state, doc, field) {
-    if (field.source !== 'diagnosis' || !state.facts.diagnosis.trim()) return false;
-    setText(doc, field.id, state.facts.diagnosis.trim());
-    entry(doc, field.id).checkedSig = '';
-    return true;
+    if (field.source !== 'diagnosis' || !state.facts.diagnosis.trim()) return null;
+    const empty = slot(doc, field.id).segments.find(segment => !segment.text.trim());
+    const segment = empty || addSegment(state, doc, field.id);
+    setSegmentText(doc, field.id, segment.id, state.facts.diagnosis.trim());
+    segment.checkedSig = '';
+    return segment;
   }
+  const hasContent = doc => Object.values(doc.slots).some(target => target.segments.some(segment => segment.text.trim()));
 
   function progress(state, doc, fields) {
-    const counted = fields.filter(field => fieldStatus(state, doc, field) !== 'ref' || doc.entries[field.id]?.text.trim());
+    const counted = fields.filter(field => fieldStatus(state, doc, field) !== 'ref');
     const settled = counted.filter(field => ['checked', 'na'].includes(fieldStatus(state, doc, field)));
     return {done: settled.length, total: counted.length};
   }
@@ -291,8 +369,30 @@ globalThis.HajimiWriterCore = (() => {
     const body = clean(text);
     return field.input === 'single' ? body.trim().replace(/\s*\n+\s*/g, '；') : body;
   }
+  // 复制格式（对齐医院输入框）：默认与原输出逐字一致。
+  const FORMAT_DEFAULT = Object.freeze({labels: true, labelBreak: true, gap: 'blank', numbering: 'keep', merge: false});
+  const FORMAT_CHOICES = {labels: [true, false], labelBreak: [true, false], gap: ['blank', 'line'], numbering: ['keep', 'dun', 'paren'], merge: [false, true]};
+  function normalizeFormat(raw) {
+    const out = {...FORMAT_DEFAULT};
+    if (raw && typeof raw === 'object') for (const [key, allowed] of Object.entries(FORMAT_CHOICES)) if (allowed.includes(raw[key])) out[key] = raw[key];
+    return out;
+  }
+  // 行首序号「1. 」改成「1、」或「（1）」；栏内多行合并为一段时，句末已有标点的直接相接，否则用「；」连接。
+  function formatBody(field, body, format) {
+    const fmt = normalizeFormat(format);
+    let text = body;
+    if (fmt.numbering !== 'keep') text = text.replace(/^(\d{1,2})\.(?!\d)\s*/gm, (match, n) => fmt.numbering === 'dun' ? n + '、' : '（' + n + '）');
+    if (fmt.merge && field.input !== 'single') {
+      text = text.split(/\n+/).map(line => line.trim()).filter(Boolean)
+        .reduce((joined, line) => joined ? joined + (/[。；！？：]$/.test(joined) ? '' : '；') + line : line, '');
+    }
+    return text;
+  }
+  // 一个槽对应医院一个输入框：槽内各段按顺序拼成一段。
+  const slotText = (doc, field, format) => formatBody(field, fieldText(field, filledSegments(doc, field.id).map(segment => clean(segment.text)).join('\n')), format);
   // 整份复制：全部可复制栏须已核对、标为不适用，或为留空的院内引用栏。
-  function documentText(state, doc, fields) {
+  function documentText(state, doc, fields, format) {
+    const fmt = normalizeFormat(format);
     const blocked = [];
     const parts = [];
     for (const field of fields) {
@@ -302,12 +402,13 @@ globalThis.HajimiWriterCore = (() => {
         blocked.push({id: field.id, label: field.label, status});
         continue;
       }
-      const body = fieldText(field, doc.entries[field.id].text);
-      parts.push(field.label + '：' + (field.input === 'single' ? body : '\n' + body));
+      const body = slotText(doc, field, fmt);
+      const inline = field.input === 'single' || fmt.merge || !fmt.labelBreak;
+      parts.push(fmt.labels ? field.label + '：' + (inline ? body : '\n' + body) : body);
     }
-    return {blocked, text: blocked.length ? '' : parts.join('\n\n')};
+    return {blocked, text: blocked.length ? '' : parts.join(fmt.gap === 'blank' ? '\n\n' : '\n')};
   }
-  // 一次核对并复制：先确认没有待补栏，再把已填写的栏全部标为已核对。
+  // 一次核对并复制：先确认没有待补栏，再把已填写的段落全部标为已核对。
   function checkAll(state, doc, fields) {
     const missing = fields.filter(field => fieldStatus(state, doc, field) === 'missing').map(field => ({id: field.id, label: field.label, status: 'missing'}));
     if (missing.length) return missing;
@@ -332,21 +433,26 @@ globalThis.HajimiWriterCore = (() => {
     if (now > due) return 'overdue';
     return due - now <= 2 * HOUR ? 'soon' : 'ok';
   }
+  const SECOND_FACT = Object.freeze({plannedAt: 'secondPlannedAt', surgeryStartAt: 'secondStartAt', surgeryEndAt: 'secondEndAt'});
   function deadline(state, key, now) {
-    const doc = state.docs[key] || blankDoc(key);
+    const secondType = SECOND.find(type => secondKey(type) === key);
+    const doc = state.docs[key] || (secondType ? blankDoc(secondType, {stage: 2}) : blankDoc(key));
     const type = doc.type;
+    const second = doc.stage === 2;
+    const fact = name => state.facts[second && SECOND_FACT[name] ? SECOND_FACT[name] : name];
+    const prefix = second ? '第二次' : '';
     if (type === 'daily') {
       if (doc.postDay) {
-        const end = parseTime(state.facts.surgeryEndAt);
-        if (end === null) return {level: 'awaiting', label: '待补手术结束时间'};
+        const end = parseTime(fact('surgeryEndAt'));
+        if (end === null) return {level: 'awaiting', label: '待补' + prefix + '手术结束时间'};
         const due = endOfDay(end + doc.postDay * DAY);
-        return {level: level(due, now, doc.done), due, label: '术后第 ' + doc.postDay + ' 天内（' + formatTime(due) + ' 前）'};
+        return {level: level(due, now, doc.done), due, label: (second ? '第二次手术后第 ' : '术后第 ') + doc.postDay + ' 天内（' + formatTime(due) + ' 前）'};
       }
       return {level: doc.done ? 'done' : 'none', label: doc.recordAt ? '记录于 ' + formatTime(parseTime(doc.recordAt)) : '待补记录时间'};
     }
     const rule = RULES[type];
-    const base = parseTime(state.facts[rule.base]) ?? (rule.fallback ? parseTime(state.facts[rule.fallback]) : null);
-    if (base === null) return {level: doc.done ? 'done' : 'awaiting', label: '待补' + rule.need};
+    const base = parseTime(fact(rule.base)) ?? (rule.fallback ? parseTime(fact(rule.fallback)) : null);
+    if (base === null) return {level: doc.done ? 'done' : 'awaiting', label: '待补' + prefix + rule.need};
     const due = base + rule.hours * HOUR;
     return {level: level(due, now, doc.done), due, label: rule.rule + '（' + formatTime(due) + (rule.hours ? ' 前）' : '）')};
   }
@@ -364,9 +470,11 @@ globalThis.HajimiWriterCore = (() => {
 
   return Object.freeze({
     DOCS, docDef, copyable, normalizeLayout, layoutFields, parseTime, formatTime,
-    createCase, ensureDoc, addDaily, addPostopDays, removeDaily, dailyKeys, docList,
-    fieldStatus, setText, setChecked, setNotApplicable, fillFromCase, progress,
-    fieldText, documentText, checkAll, deadline, nextDaily, SEVERITY,
-    addRefs, staleRefs, endOfDay, DAY, HOUR
+    createCase, isSurgery, defaultLoadout, addDoc, removeDoc, addPostopDays, dailyKeys, docList, hiddenDocs, addableTypes,
+    SECOND, addSecondSurgery, hasSecondSurgery,
+    slot, addSegment, firstSegment, removeSegment, moveSegment, setSegmentText, segmentStatus, setSegmentChecked,
+    fieldStatus, setChecked, setNotApplicable, fillFromCase, hasContent, progress,
+    fieldText, slotText, documentText, FORMAT_DEFAULT, normalizeFormat, checkAll, deadline, nextDaily, SEVERITY,
+    SECOND_FACT, addRefs, staleRefs, endOfDay, DAY, HOUR
   });
 })();

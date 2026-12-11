@@ -116,7 +116,7 @@ test('术后首程与术后第 1–3 天：按日历日截止，23:59 与次日 
 
 test('日常病程取记录时间当日且不晚于记录时间；出院取前 24 小时每项最近一次', () => {
   const state = surgeryCase();
-  const plain = Core.addDaily(state);
+  const plain = Core.addDoc(state, 'daily');
   assert.deepEqual(Values.candidates(state, plain, 'exam', items).slot, {awaiting: '本份记录时间'});
   state.docs[plain].recordAt = '2026-12-12T09:00';
   add(state, '钾', '2026-12-11T23:59');
@@ -140,7 +140,7 @@ test('只有规划中的栏目可插入数值，没有测量时刻的数值不�
   assert.equal(Values.candidates(state, 'discharge', 'course', items), null, '诊疗经过不插入数值');
   assert.equal(Values.candidates(state, 'admission', 'hpi', items), null);
   // 非手术住院没有术前术后分界。
-  state.facts.scenario = 'medical';
+  state.facts.treatmentKind = 'medical';
   add(state, '钾', '2026-12-06T20:00');
   assert.deepEqual(ids(Values.candidates(state, 'attending', 'condition', items).inside), ['钾@12-06 20:00']);
 });
@@ -163,28 +163,48 @@ test('插入文字逐行带日期时刻，照抄化验单标记，注明院外�
 
 test('引用的数值被修改或删除后，该栏回到待核对；重新核对后不再提示', () => {
   const state = surgeryCase();
-  const doc = Core.ensureDoc(state, 'admission');
+  const doc = state.docs[Core.addDoc(state, 'admission')];
   const field = Core.layoutFields(Core.normalizeLayout(null), 'admission').find(item => item.id === 'aux');
   const a = add(state, '血红蛋白', '2026-12-06T09:00');
   const b = add(state, '钾', '2026-12-06T09:00', {unit: 'mmol/L'});
-  Core.setText(doc, 'aux', Values.insertText([a, b]));
-  Core.addRefs(state, doc, 'aux', [a.id, b.id]);
+  const segment = Core.addSegment(state, doc, 'aux', {text: Values.insertText([a, b])});
+  Core.addRefs(state, doc, 'aux', segment.id, [a.id, b.id]);
   Core.setChecked(state, doc, field, true);
   assert.equal(Core.fieldStatus(state, doc, field), 'checked');
   add(state, '钠', '2026-12-06T09:00');
   assert.equal(Core.fieldStatus(state, doc, field), 'checked', '新增其他数值不影响');
   Values.updateValue(state, a.id, {value: '97'});
   assert.equal(Core.fieldStatus(state, doc, field), 'pending');
-  assert.deepEqual(Core.staleRefs(state, doc, 'aux'), [a.id]);
+  assert.deepEqual(Core.staleRefs(state, doc, 'aux', segment.id), [a.id]);
   Values.removeValue(state, b.id);
-  assert.deepEqual(Core.staleRefs(state, doc, 'aux'), [a.id, b.id]);
+  assert.deepEqual(Core.staleRefs(state, doc, 'aux', segment.id), [a.id, b.id]);
   Core.setChecked(state, doc, field, true);
   assert.equal(Core.fieldStatus(state, doc, field), 'checked');
-  assert.deepEqual(Core.staleRefs(state, doc, 'aux'), []);
+  assert.deepEqual(Core.staleRefs(state, doc, 'aux', segment.id), []);
   Values.updateValue(state, a.id, {flag: '↑'});
   assert.equal(Core.fieldStatus(state, doc, field), 'pending');
-  Core.setText(doc, 'aux', '');
-  assert.deepEqual(Core.staleRefs(state, doc, 'aux'), [], '清空正文同时清除引用');
+  Core.setSegmentText(doc, 'aux', segment.id, '');
+  assert.deepEqual(Core.staleRefs(state, doc, 'aux', segment.id), [], '清空正文同时清除引用');
+});
+
+test('第二次手术的术前小结、术后首程和术后病程按第二次手术的时间取值', () => {
+  const state = surgeryCase();
+  Object.assign(state.facts, {secondPlannedAt: '2026-12-11T09:00', secondStartAt: '2026-12-11T09:30', secondEndAt: '2026-12-11T11:00'});
+  const [preop2, , postop2] = Core.addSecondSurgery(state);
+  const [day1] = Core.addPostopDays(state, 2).added;
+  add(state, '血红蛋白', '2026-12-08T09:29');
+  add(state, '血红蛋白', '2026-12-10T08:00');
+  add(state, '血红蛋白', '2026-12-11T09:29');
+  add(state, '血红蛋白', '2026-12-11T11:00');
+  add(state, '血红蛋白', '2026-12-12T07:00');
+  const preop = Values.candidates(state, preop2, 'summary', items);
+  assert.deepEqual(ids(preop.inside), ['血红蛋白@12-11 09:29']);
+  assert.equal(preop.slot.label, '入院后至第二次手术开始前，每项最近一次');
+  assert.deepEqual(ids(Values.candidates(state, postop2, 'management', items).inside), ['血红蛋白@12-11 11:00']);
+  assert.deepEqual(ids(Values.candidates(state, day1, 'exam', items).inside), ['血红蛋白@12-12 07:00']);
+  assert.deepEqual(ids(Values.candidates(state, 'preop', 'summary', items).inside), ['血红蛋白@12-08 09:29'], '第一次手术的文书不变');
+  state.facts.secondEndAt = '';
+  assert.deepEqual(Values.candidates(state, postop2, 'management', items).slot, {awaiting: '第二次手术结束时间'});
 });
 
 test('时间轴按日分组并标出入院、术前、手术当日、术后第 N 天和出院', () => {
