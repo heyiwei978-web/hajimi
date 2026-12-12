@@ -4067,12 +4067,14 @@ test('orthopedic exam shows full editable tibial plateau text on selection and i
 
 // 每个页面在手机和平板宽度下都不能左右滚动，也不能有内容超出屏幕被切掉。
 // 页面清单取自 vercel.json 的路由，新增页面会自动纳入；另加几个由脚本渲染的子页面，等到对应内容出现再检查。
+// 三种宽度各开一个浏览器上下文同时检查：时间几乎都花在等每页网络静下来（networkidle），
+// 同时跑不改变检查内容，只是更快；CI 作业有 8 分钟上限。
 test('every page fits phone and tablet widths: no sideways scrolling and nothing cut off at the edges',async()=>{
   const pages=[...new Map(config.rewrites.filter(rule=>!/[:*]|.\/$/.test(rule.source)).map(rule=>[rule.destination,[rule.source]])).values()];
   pages.push(['/404.html'],['/bl/guke','.ortho-disease-card'],['/bl/guke/TKA','#caseWorkspace .record-book-section'],
     ['/classification/guke/femoral-neck','#class-types'],['/pathway?p=tha','#dynamicPathway .pathway-title-card'],
     ['/ecg/atlas'],['/search?q=房颤','section[aria-labelledby="site-search-ecg"] .site-search-hit']);
-  for(const width of [360,390,768]){
+  const results=await Promise.allSettled([360,390,768].map(async width=>{
     const {page,context,errors}=await pageFor(width,{isMobile:width<600,hasTouch:width<600});
     try{
       for(const [route,ready] of pages){
@@ -4100,5 +4102,8 @@ test('every page fits phone and tablet widths: no sideways scrolling and nothing
       }
       assert.deepEqual(errors,[]);
     }finally{await context.close();}
-  }
+  }));
+  // 三种宽度都跑完再报告，免得一种宽度失败时另外两种还在后台开着页面。
+  const failed=results.find(result=>result.status==='rejected');
+  if(failed)throw failed.reason;
 });
