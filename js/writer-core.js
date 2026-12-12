@@ -10,6 +10,7 @@ globalThis.HajimiWriterCore = (() => {
   // kind：lock 院内系统带入（不填写、不复制）；ref 院内可引用（可选手写）；write 医生书写。
   // input：multi 多行；single 单行（复制时换行改为「；」）；select 院内下拉，书写台只提示。
   // side：与侧别相关，修改侧别后回到待核对。source：可从本例入院初步诊断带入。
+  // packOmit：与主诊断无关、病种包也不写的栏；按病种包生成的病例里留空时不显示（见 shownFields）。
   const f = (id, name, kind, extra = {}) => Object.freeze({id, name, kind, input: 'multi', required: kind === 'write', ...extra});
   const lockIdentity = f('identity', '患者信息、记录时间', 'lock');
   const lockSign = f('signature', '医师电子签名', 'lock');
@@ -21,12 +22,12 @@ globalThis.HajimiWriterCore = (() => {
       f('informant', '病史陈述者、可靠程度', 'write', {input: 'select'}),
       f('complaint', '主诉', 'write', {input: 'single', hint: '主要症状或体征及持续时间'}),
       f('hpi', '现病史', 'write', {hint: '起病情况、主要症状演变、诊治经过、一般情况'}),
-      f('past', '既往史', 'write', {hint: '既往疾病、手术外伤、输血、过敏'}),
-      f('personal', '个人史', 'write'),
-      f('marital', '婚育史、月经史', 'write'),
-      f('family', '家族史', 'write'),
+      f('past', '既往史', 'write', {hint: '既往疾病、手术外伤、输血、过敏', packOmit: true}),
+      f('personal', '个人史', 'write', {packOmit: true}),
+      f('marital', '婚育史、月经史', 'write', {packOmit: true}),
+      f('family', '家族史', 'write', {packOmit: true}),
       f('vitals', '体格检查 · 生命体征', 'ref', {hint: '院内引用护理入院评估'}),
-      f('exam', '体格检查 · 系统查体', 'write'),
+      f('exam', '体格检查 · 系统查体', 'write', {packOmit: true}),
       f('specialty', '专科情况', 'write', {side: true}),
       f('aux', '辅助检查', 'ref', {required: false, hint: '院外或入院前结果可手写'}),
       f('diagnosis', '初步诊断', 'ref', {source: 'diagnosis'}),
@@ -356,6 +357,13 @@ globalThis.HajimiWriterCore = (() => {
   }
   const hasContent = doc => Object.values(doc.slots).some(target => target.segments.some(segment => segment.text.trim()));
 
+  // 病种包只为写得快，只写与主诊断有关的内容（负责人 2026-12-12）：按病种包生成的病例里，
+  // packOmit 的栏留空时不显示，也不计入进度和整份复制；已经写了内容的照常显示，免得看不见、复制时漏掉。
+  function shownFields(state, doc, fields) {
+    if (!state.pack) return fields;
+    return fields.filter(field => !field.packOmit || filledSegments(doc, field.id).length);
+  }
+
   function progress(state, doc, fields) {
     const counted = fields.filter(field => fieldStatus(state, doc, field) !== 'ref');
     const settled = counted.filter(field => ['checked', 'na'].includes(fieldStatus(state, doc, field)));
@@ -471,7 +479,7 @@ globalThis.HajimiWriterCore = (() => {
     createCase, isSurgery, defaultLoadout, addDoc, removeDoc, addPostopDays, dailyKeys, docList, hiddenDocs, addableTypes,
     SECOND, addSecondSurgery, hasSecondSurgery,
     slot, addSegment, firstSegment, removeSegment, moveSegment, setSegmentText, segmentStatus, setSegmentChecked,
-    fieldStatus, setChecked, setNotApplicable, fillFromCase, hasContent, progress,
+    fieldStatus, setChecked, setNotApplicable, fillFromCase, hasContent, shownFields, progress,
     fieldText, slotText, documentText, FORMAT_DEFAULT, normalizeFormat, checkAll, deadline, nextDaily, SEVERITY,
     SECOND_FACT, addRefs, staleRefs, endOfDay, DAY, HOUR
   });

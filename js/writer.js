@@ -168,7 +168,7 @@
 
   const docOf = key => state.docs[key];
   const typeOf = key => docOf(key).type;
-  const fieldsOf = key => Core.layoutFields(layout, typeOf(key));
+  const fieldsOf = key => Core.shownFields(state, docOf(key), Core.layoutFields(layout, typeOf(key)));
   function titleOf(key) {
     const doc = docOf(key);
     if (doc.type !== 'daily') return Core.docDef(doc.type).title + (doc.stage === 2 ? '（第二次手术）' : '');
