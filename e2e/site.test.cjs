@@ -4068,7 +4068,7 @@ test('orthopedic exam shows full editable tibial plateau text on selection and i
 // 每个页面在手机和平板宽度下都不能左右滚动，也不能有内容超出屏幕被切掉。
 // 页面清单取自 vercel.json 的路由，新增页面会自动纳入；另加几个由脚本渲染的子页面，等到对应内容出现再检查。
 // 三种宽度各开一个浏览器上下文同时检查：时间几乎都花在等每页网络静下来（networkidle），
-// 同时跑不改变检查内容，只是更快；CI 作业有 8 分钟上限。
+// 同时跑不改变检查内容，只是更快；CI 作业有时间上限（见 .github/workflows/security-smoke.yml）。
 test('every page fits phone and tablet widths: no sideways scrolling and nothing cut off at the edges',async()=>{
   const pages=[...new Map(config.rewrites.filter(rule=>!/[:*]|.\/$/.test(rule.source)).map(rule=>[rule.destination,[rule.source]])).values()];
   pages.push(['/404.html'],['/bl/guke','.ortho-disease-card'],['/bl/guke/TKA','#caseWorkspace .record-book-section'],
