@@ -1034,18 +1034,6 @@ body.admin-page{font-family:var(--h-font);background:var(--h-bg)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{body{background:#fff!important}.record-book-body,.record-paper{font-family:"SimSun","Songti SC",serif;font-size:12pt;line-height:1.75;color:#000}.record-book-section{border:0!important}}
 
-/* homepage clinical pathway feature */
-
-/* 2026-10-08: definitive mobile homepage overflow fix */
-@media(max-width:900px){
-  html,body,.official-home,.official-main{
-    max-width:100%;
-    overflow-x:clip;
-  }
-
-}
-
-
 /* 2026-10-08: rendering and navigation performance pass */
 html{
   scrollbar-gutter:stable;

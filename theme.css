@@ -332,7 +332,7 @@ main:focus{outline:none}
   #libraryShell .ortho-hero{display:block;padding:14px 16px;margin:0 0 14px}
   #libraryShell .ortho-hero :is(.ortho-eyebrow,h2,.ortho-stats){display:none}
   #libraryShell .ortho-hero p{font-size:.9375rem;line-height:1.7}
-  #libraryShell .ortho-jump{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -16px 20px;padding:0 16px}
+  #libraryShell .ortho-jump{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -14px 20px;padding:0 14px}
   #libraryShell .ortho-jump::-webkit-scrollbar{display:none}
   #libraryShell .ortho-jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;font-size:.9375rem;white-space:nowrap}
   #libraryShell .ortho-jump a span{display:none}
