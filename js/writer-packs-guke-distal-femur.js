@@ -89,22 +89,7 @@
   };
 
   const problems = [];
-  function variant(edits) {
-    const out = JSON.parse(JSON.stringify(docs));
-    for (const [doc, slot, from, to] of edits) {
-      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
-      let hit = false;
-      for (const [key, name] of targets) {
-        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
-      }
-      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
-    }
-    const diff = {};
-    for (const [key, slots] of Object.entries(out)) {
-      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
-    }
-    return diff;
-  }
+  const variant = edits => globalThis.HajimiWriterPacks.variant(docs, edits, problems);
 
   // 关联包：伴外髁冠状面（Hoffa）骨折，先复位Hoffa骨块、由前向后无头加压螺钉固定，再固定髁间骨折及外侧锁定钢板。
   const FRACTURE_HOFFA = '{side}股骨远端骨折（AO/OTA 33C3型，髁间矢状面骨折伴外髁冠状面（Hoffa）骨折、干骺端斜形骨折），关节面台阶约3mm，外髁后部Hoffa骨块向近端移位约4mm，远折端向后成角移位';

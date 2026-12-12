@@ -93,27 +93,8 @@
   };
 
   const problems = [];
-  // 按顺序替换文字；doc 为 '*' 时在 out 的全部栏目里替换。没有命中的替换记入 problems。
-  function edit(out, edits) {
-    for (const [doc, slot, from, to] of edits) {
-      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
-      let hit = false;
-      for (const [key, name] of targets) {
-        if (out[key]?.[name]?.includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
-      }
-      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
-    }
-    return out;
-  }
-  // 关联包只写与基础包不同的栏。
-  function variant(edits) {
-    const out = edit(JSON.parse(JSON.stringify(docs)), edits);
-    const diff = {};
-    for (const [key, slots] of Object.entries(out)) {
-      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
-    }
-    return diff;
-  }
+  const edit = (out, edits) => globalThis.HajimiWriterPacks.replaceText(out, edits, problems);
+  const variant = edits => globalThis.HajimiWriterPacks.variant(docs, edits, problems);
   // 第二次手术的文书：由基础包的术前小结、手术记录、术后首程及术后第 1–3 天病程改写。
   function secondSurgery(edits) {
     const keys = {preop: 'preop2', operation: 'operation2', postop: 'postop2', 'postday-1': 'postday2-1', 'postday-2': 'postday2-2', 'postday-3': 'postday2-3'};

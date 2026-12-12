@@ -91,22 +91,7 @@
   };
 
   const problems = [];
-  function variant(edits) {
-    const out = JSON.parse(JSON.stringify(docs));
-    for (const [doc, slot, from, to] of edits) {
-      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
-      let hit = false;
-      for (const [key, name] of targets) {
-        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
-      }
-      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
-    }
-    const diff = {};
-    for (const [key, slots] of Object.entries(out)) {
-      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
-    }
-    return diff;
-  }
+  const variant = edits => globalThis.HajimiWriterPacks.variant(docs, edits, problems);
 
   // 关联包：单纯韧带型Lisfranc损伤（无撕脱骨块，MRI示Lisfranc韧带复合体完全断裂），一期第2、3跖跗关节融合，外侧柱克氏针固定不融合，内固定不常规取出。
   const INJURY_L = '{side}跖跗关节脱位（单纯韧带型Lisfranc损伤，Myerson B2型）：第1跖跗关节对位正常，第1、2跖骨基底间隙增宽约4mm，未见撕脱骨块，第2至第5跖骨基底向外侧移位';
