@@ -10,7 +10,7 @@ import {applyClinicalUpdate,persistClinicalRevision,proposeClinicalUpdate} from 
 
 const root=new URL('../',import.meta.url),directory=new URL('../content/clinical-library/',import.meta.url);
 export function auditClinicalLibrary(){
-  const source=loadBuildSource(fs.readFileSync(new URL('index.html',root),'utf8'));
+  const source=loadBuildSource();
   const inventory=readInventory(),plan=planClinicalPublication(source,inventory);
   return {source,inventory,plan};
 }
@@ -60,7 +60,7 @@ async function main(args){
     const inventory=readInventory(),commit=opts['source-commit']||(opts['apply-update']
       ?JSON.parse(fs.readFileSync(opts['apply-update'],'utf8')).sourceCommit:(await git(['rev-parse','HEAD'])).trim());
     const previous=await previousSource(commit);
-    const source=loadBuildSource(fs.readFileSync(new URL('index.html',root),'utf8'));
+    const source=loadBuildSource();
     if(opts['propose-update']){
       if(!opts.output)fail('preview requires --output to a private local JSON file outside the repository');
       const output=path.join(fs.realpathSync(path.dirname(path.resolve(opts.output))),path.basename(opts.output));

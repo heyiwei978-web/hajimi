@@ -12,7 +12,7 @@ import {sourcePath} from '../scripts/public-assets.mjs';
 import {initialsOf, POLYPHONES} from '../scripts/pinyin-initials.mjs';
 
 const read = file => fs.readFileSync(new URL('../'+sourcePath(file), import.meta.url), 'utf8');
-const publication = planClinicalPublication(loadBuildSource(read('index.html')));
+const publication = planClinicalPublication(loadBuildSource());
 const manifest = withChapterNames({caseTemplates: compileCaseTemplates(publication.published)}, publication.published);
 const index = collectSiteSearch(manifest);
 const bySection = id => index.documents.filter(document => document.s === id);

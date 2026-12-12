@@ -1,9 +1,7 @@
-// Flat clinical source: one JSON file per department/disease group.
-//
-// The legacy generation chain (index.html scripts) and these files must describe
-// exactly the same records. `exportClinicalSource` writes the files from the
-// chain; `loadClinicalJsonSource` reads them back into the shape returned by
-// `loadClinicalSource`, so the compiler, ledger checks and audits are unchanged.
+// Flat clinical source: one JSON file per department/disease group, the only source
+// of the record text since the legacy generation chain was retired (2026-11-18).
+// `loadClinicalJsonSource` reads them into the shape the compiler, ledger checks and
+// audits use (the shape `loadClinicalSource` still returns for old commits).
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
@@ -28,14 +26,6 @@ export function groupFileName(record){
   const group=String(record.group||'未分组').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').trim()||'未分组';
   return slugFor(record.department)+'/'+group+'.json';
 }
-function runLengths(values){
-  const out=[];
-  for(const value of values){
-    const last=out[out.length-1];
-    if(last&&last[0]===value)last[1]++;else out.push([value,1]);
-  }
-  return out;
-}
 function expand(runs){return runs.flatMap(([value,count])=>Array(count).fill(value));}
 
 // Render records with the runtime renderer only (no legacy patch scripts).
@@ -58,43 +48,6 @@ function renderRecords(records,readSource){
   vm.runInContext('const traumaGroups=[];const groups=[];'+app.slice(start,markerIndex(app,APP_MARKERS.templates))+
     'const templates=__records;\n'+(end>0?tail.slice(0,end):tail)+'\nthis.__render=function(t){return String(generate(t));};',context,{filename:'app.js',timeout:10000});
   return records.map(record=>context.__render(record));
-}
-
-export function exportClinicalSource(source,{readSource=file=>fs.readFileSync(new URL(file,root),'utf8')}={}){
-  if(!source.renderedBodies||!source.origins)throw new Error('Clinical source export needs an audit-mode source');
-  const files=new Map(),sequence=[];
-  source.records.forEach(record=>{
-    const name=groupFileName(record);
-    if(!files.has(name))files.set(name,[]);
-    files.get(name).push(record);
-    sequence.push(name);
-  });
-  const runtime=renderRecords(JSON.parse(JSON.stringify(source.records)),readSource);
-  // The ledger froze how the legacy chain rendered some records (earlier
-  // formatter passes). Keep that text, bound to the exact record version, so
-  // ledger checks stay byte-identical; any later edit to the record drops it.
-  const legacyRendered=[];
-  source.records.forEach((record,index)=>{
-    if(runtime[index]!==source.renderedBodies[index])legacyRendered.push({index,recordHash:sha256(JSON.stringify(record)),rendered:source.renderedBodies[index]});
-  });
-  const index={schemaVersion:1,
-    note:'病历正文源数据。每个病种一个文件；sequence 记录全部记录的原始顺序。legacy-rendered.json 仅供身份账本核对，不是显示内容。',
-    groups:source.groups,traumaGroups:source.traumaGroups,seeds:source.seeds,qualityAudit:source.qualityAudit,
-    origins:runLengths(source.origins),sequence:runLengths(sequence),files:[...files.keys()],
-    // The legacy chain is retired: these files may no longer change (see test).
-    retiredChain:source.sourceFiles};
-  return {index,files,legacyRendered};
-}
-
-export function writeClinicalSource(exported,directory=new URL(CLINICAL_SOURCE_DIR,root)){
-  fs.rmSync(directory,{recursive:true,force:true});
-  for(const [name,records]of exported.files){
-    const target=new URL(name,directory);
-    fs.mkdirSync(new URL('./',target),{recursive:true});
-    fs.writeFileSync(target,JSON.stringify(records,null,1)+'\n');
-  }
-  fs.writeFileSync(new URL('index.json',directory),JSON.stringify(exported.index,null,1)+'\n');
-  fs.writeFileSync(new URL('legacy-rendered.json',directory),JSON.stringify(exported.legacyRendered,null,1)+'\n');
 }
 
 export function hasClinicalJsonSource(directory=new URL(CLINICAL_SOURCE_DIR,root)){

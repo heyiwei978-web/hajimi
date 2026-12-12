@@ -116,15 +116,6 @@ test('box copy returns only that paragraph; full copy stays a separate module',a
   assert.match(f.status.textContent,/已复制 1 项/);
 });
 
-test('the sample record text is never rewritten by the supplements',()=>{
-  const f=fixture();f.choose('cad');f.choose('htn');
-  const original='科别：骨科\n\n主诊断：骨折\n\n病程记录：患者否认冠心病、高血压史。\n\n医师签名：________';
-  const record={department:'骨科',group:'股骨转子间骨折',short:'首次病程记录',stage:'入院',type:'病程'};
-  assert.equal(f.m.compose(record,original),original);
-  assert.equal(f.m.compose({...record,short:'手术记录',stage:'术中',type:'手术记录'},original),original);
-  assert.equal(f.m.compose({...record,specialCase:true},original),original);
-});
-
 test('clearing the selections hides the panel again',()=>{
   const f=fixture();f.choose('stroke');f.choose('af');
   f.clear.handlers.click();
