@@ -139,7 +139,7 @@ V5 首页使用墨绿，其余栏目使用蓝色，全站主色不一致。本�
 | 检验 | styles → labs → theme |
 | 搜索 | styles → theme → site-search |
 | AI 病历 | styles → theme → note → note-case |
-| 临床工具 | tools-page → tools-polish → theme |
+| 临床工具 | tools-page → theme |
 
 **新增页面样式**：要被公共界面层统一覆盖的，放在 `theme.css` 之前；要覆盖公共界面层的，放在 `theme.css` 之后。
 

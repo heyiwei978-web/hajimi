@@ -7,7 +7,7 @@ export const PUBLIC_PAGES=[
 export const PUBLIC_STYLES=[
   'personal-workstation.css','admin.css','case-workspace-preview.css',
   'classification.css','cms.css','duty.css','duty-orders.css','labs.css','materials-library.css','note.css','note-case.css','ecg.css','library-personal.css','pathway.css',
-  'site-search.css','styles.css','theme.css','tools-page.css','tools-polish.css','private-gallery.css','writer.css'
+  'site-search.css','styles.css','theme.css','tools-page.css','private-gallery.css','writer.css'
 ];
 export const PUBLIC_SCRIPTS=[
   'admin-content.js','admin.js','classification-data.js','classification-detail-v2-lower.js',
