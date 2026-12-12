@@ -1477,7 +1477,7 @@ test('record library cards are real links: href deep links, in-page navigation o
     await page.evaluate(()=>{window.__clicks=[];document.addEventListener('click',event=>{if(event.target.closest('a.disease-card')){window.__clicks.push(event.defaultPrevented);event.preventDefault();}});});
     for(const modifiers of [[process.platform==='darwin'?'Meta':'Control'],['Shift']])await disease.click({modifiers});
     await disease.click({button:'middle'});
-    await page.waitForTimeout(200);
+    // 卡片的点击处理是同步的（要拦截就必须当场 preventDefault），点击返回时结果已经记下，不需要再等。
     assert.deepEqual(await page.evaluate(()=>window.__clicks),[false,false],'modified clicks are left to the browser (middle clicks fire auxclick, not click)');
     assert.equal(new URL(page.url()).pathname,'/bl/puwai','no in-page navigation for modified clicks');
     assert.equal(await page.evaluate(()=>window.__libraryMarker),1);
@@ -1930,10 +1930,15 @@ test('a slow earlier disease request cannot replace the newer selection',async()
   try{
     await page.goto(base+'/bl/guke',{waitUntil:'networkidle'});
     const url=await page.evaluate(()=>window.HAJIMI.manifest.bodies['骨科\0TKA']);
-    await context.route('**'+url,async route=>{await new Promise(resolve=>setTimeout(resolve,200));await route.continue();});
+    // 全膝的正文先扣住，等全髋显示出来再放行，保证它一定晚到。
+    let release;const held=new Promise(resolve=>{release=resolve;});
+    await context.route('**'+url,async route=>{await held;await route.continue();});
     await page.locator('[data-ortho-route="TKA"]').click();await page.locator('[data-ortho-route="THA"]').click();
     await page.waitForFunction(()=>document.querySelector('#resultTitle').textContent.includes('全髋'));
-    await page.waitForTimeout(250);assert((await page.locator('#resultTitle').innerText()).includes('全髋'));
+    release();
+    // 等迟到的全膝正文真正载入完（和页面等的是同一个载入过程），再确认显示的仍是全髋。
+    await page.evaluate(async()=>{await window.HAJIMI.ensureGroup('骨科','TKA');await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
+    assert((await page.locator('#resultTitle').innerText()).includes('全髋'));
     assert.match(await page.title(),/全髋/);assert.deepEqual(errors,[]);
   }finally{await context.close();}
 });
@@ -1987,9 +1992,10 @@ test('blocked browser storage leaves favorites usable in the current page',async
 
 test('Chinese composition completes before search results are replaced',async()=>{
   const {page,context}=await pageFor();
-  try {await page.goto(base+'/bl',{waitUntil:'networkidle'});
+  try {await page.clock.install();await page.goto(base+'/bl',{waitUntil:'networkidle'});
     await page.locator('#searchInput').evaluate(input=>{input.value='肝脓肿';input.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));});
-    await page.waitForTimeout(160);assert.equal(await page.locator('[data-department]').count(),4);
+    // 用可控时钟立即跑完 1 秒内到期的定时器：组字期间如果排了刷新，这里就会执行并被发现。
+    await page.clock.runFor(1000);assert.equal(await page.locator('[data-department]').count(),4);
     await page.locator('#searchInput').dispatchEvent('compositionend');await page.waitForFunction(()=>document.querySelector('#resultTitle').textContent.includes('搜索结果'));
     assert((await page.locator('#templateGrid').innerText()).includes('肝脓肿'));
   } finally {await context.close();}
