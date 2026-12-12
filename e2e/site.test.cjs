@@ -4058,3 +4058,41 @@ test('orthopedic exam shows full editable tibial plateau text on selection and i
     }
   }
 });
+
+// 每个页面在手机和平板宽度下都不能左右滚动，也不能有内容超出屏幕被切掉。
+// 页面清单取自 vercel.json 的路由，新增页面会自动纳入；另加几个由脚本渲染的子页面，等到对应内容出现再检查。
+test('every page fits phone and tablet widths: no sideways scrolling and nothing cut off at the edges',async()=>{
+  const pages=[...new Map(config.rewrites.filter(rule=>!/[:*]|.\/$/.test(rule.source)).map(rule=>[rule.destination,[rule.source]])).values()];
+  pages.push(['/404.html'],['/bl/guke','.ortho-disease-card'],['/bl/guke/TKA','#caseWorkspace .record-book-section'],
+    ['/classification/guke/femoral-neck','#class-types'],['/pathway?p=tha','#dynamicPathway .pathway-title-card'],
+    ['/ecg/atlas'],['/search?q=房颤','section[aria-labelledby="site-search-ecg"] .site-search-hit']);
+  for(const width of [360,390,768]){
+    const {page,context,errors}=await pageFor(width,{isMobile:width<600,hasTouch:width<600});
+    try{
+      for(const [route,ready] of pages){
+        await page.goto(base+route,{waitUntil:'networkidle'});
+        if(ready)await page.locator(ready).first().waitFor({state:'visible'});
+        const report=await page.evaluate(()=>{
+          const width=document.documentElement.clientWidth, cut=[];
+          for(const element of document.body.querySelectorAll('*')){
+            const style=getComputedStyle(element);
+            if(style.display==='none'||style.visibility==='hidden')continue;
+            // 表格、标签行等自己能横向滚动的容器里的内容不算。
+            let parent=element.parentElement;
+            while(parent&&parent!==document.body&&!/auto|scroll|hidden|clip/.test(getComputedStyle(parent).overflowX))parent=parent.parentElement;
+            if(parent&&parent!==document.body)continue;
+            // 跨在屏幕左右边缘上的才算被切掉；整个藏在屏幕外的（如收起的抽屉）是有意为之。
+            const box=element.getBoundingClientRect();
+            if(box.width&&box.height&&((box.left<-1&&box.right>1)||(box.left<width-1&&box.right>width+1))){
+              cut.push(element.tagName.toLowerCase()+(element.id?'#'+element.id:'')+(typeof element.className==='string'&&element.className.trim()?'.'+element.className.trim().split(/\s+/).join('.'):'')+' '+Math.round(box.left)+'~'+Math.round(box.right));
+            }
+          }
+          return {width,scroll:document.documentElement.scrollWidth,cut:cut.slice(0,5)};
+        });
+        assert.ok(report.scroll<=report.width,`${route} 在 ${width}px 下可以左右滚动：内容宽 ${report.scroll}px，屏幕宽 ${report.width}px`);
+        assert.deepEqual(report.cut,[],`${route} 在 ${width}px 下有内容超出屏幕`);
+      }
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+});
