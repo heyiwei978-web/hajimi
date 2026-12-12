@@ -23,12 +23,33 @@
       operations: ['右侧人工全膝关节置换术']}
   ];
   const MAX_REQUEST_BYTES = 16384;
-  // 稍长于服务端 60 秒执行窗口，覆盖响应传输；超时不会清空已有正文。
+  // 比接口的执行上限（api/note-generate.js 的 maxDuration）稍长，留出响应传输时间（test/note-generate.test.js 检查）；
+  // 超时不会清空已有正文。
   const REQUEST_TIMEOUT_MS = 65000;
   const DRAFT_KEY = 'hajimi-note-draft-v1';
   const FIELD_NAMES = ['model', 'department', 'sex', 'age', 'complaint', 'history', 'diagnosis', 'secondary', 'operation', 'anesthesia', 'extra', 'extraScope', 'day', 'daily', 'dailyPhase', 'referenceText', 'allergies', 'checks', 'operativeFacts'];
-  // 与 api/note-generate.js 中的身份信息识别保持一致。
+  // 发送前先在页面拦一次身份信息。从 IDENTIFIER_PATTERNS 到 findIdentifier 结束与 api/note-generate.js 逐字相同，
+  // test/note-generate.test.js 会检查，改动时两边一起改。
+  // 常见格式的补充识别只是辅助，不能保证识别所有身份信息。
+  const IDENTIFIER_PATTERNS = [
+    [/\d{6}[\s-]?\d{8}[\s-]?\d{3}[\dXx]/, '身份证号'],
+    [/(?<!\d)1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}(?!\d)/, '手机号'],
+    [/(姓名|住院号|病案号|门诊号|床号|身份证|医保号|就诊卡号|联系电话)/, '姓名、住院号等身份信息'],
+    [/(?:住址|居住地址|家庭地址|联系地址|地址)|(?:家住|居住于|住)[：: \t]*[^\r\n，,。；;]{1,40}(?:路|街|巷|弄|号|村|小区)/, '地址'],
+    [/[\u4e00-\u9fffA-Za-z0-9]{1,24}(?:省|市|区|县|州|大学|附属|人民|中医|中心|第一|第二|第三|第四)[\u4e00-\u9fffA-Za-z0-9]{0,16}医院/, '医院名称']
+  ];
   const GENERIC_NAME_WORDS = new Set(['老年', '中年', '青年', '男性', '女性', '高龄', '患儿', '儿童', '成年', '患者']);
+
+  function findIdentifier(text) {
+    for (const [pattern, label] of IDENTIFIER_PATTERNS) if (pattern.test(text)) return label;
+    const named = text.match(/(?:患者|病人)[：:]?\s*([\u4e00-\u9fa5]{2,4})(?=[，,。；;\s]*(?:男|女|男性|女性|\d{1,3}\s*岁))/);
+    if (named && !GENERIC_NAME_WORDS.has(named[1].slice(0, 2))) return '患者姓名';
+    // 姓名开头且后接性别或年龄，不能跨行匹配分开的字段。
+    const leadingName = text.match(/(?:^|[\r\n])[ \t]*([\u4e00-\u9fa5]{2,4})[，,、:：;； \t]+(?:(?:男|女)(?:性)?(?=$|[，,、;； \t\d])|\d{1,3}[ \t]*岁)/m);
+    if (leadingName && !GENERIC_NAME_WORDS.has(leadingName[1].slice(0, 2))) return '患者姓名';
+    return null;
+  }
+
   const NEEDS_OPERATION = new Set(['preop', 'op', 'postop', 'postDaily']);
   const NEEDS_DAY = new Set(['preDaily', 'postDaily']);
 
@@ -69,19 +90,6 @@
     else storageFailures.delete(key);
     storageStatus.hidden = !storageFailures.size;
     storageStatus.textContent = storageFailures.size ? '本标签页暂存不可用，刷新可能丢失修改，请先复制保留正文。' : '';
-  }
-
-  function findIdentifier(text) {
-    if (/\d{6}[\s-]?\d{8}[\s-]?\d{3}[\dXx]/.test(text)) return '身份证号';
-    if (/(?<!\d)1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}(?!\d)/.test(text)) return '手机号';
-    if (/(姓名|住院号|病案号|门诊号|床号|身份证|医保号|就诊卡号|联系电话)/.test(text)) return '姓名、住院号等身份信息';
-    if (/(?:住址|居住地址|家庭地址|联系地址|地址)|(?:家住|居住于|住)[：: \t]*[^\r\n，,。；;]{1,40}(?:路|街|巷|弄|号|村|小区)/.test(text)) return '地址';
-    if (/[\u4e00-\u9fffA-Za-z0-9]{1,24}(?:省|市|区|县|州|大学|附属|人民|中医|中心|第一|第二|第三|第四)[\u4e00-\u9fffA-Za-z0-9]{0,16}医院/.test(text)) return '医院名称';
-    const named = text.match(/(?:患者|病人)[：:]?\s*([\u4e00-\u9fa5]{2,4})(?=[，,。；;\s]*(?:男|女|男性|女性|\d{1,3}\s*岁))/);
-    if (named && !GENERIC_NAME_WORDS.has(named[1].slice(0, 2))) return '患者姓名';
-    const leadingName = text.match(/(?:^|[\r\n])[ \t]*([\u4e00-\u9fa5]{2,4})[，,、:：;； \t]+(?:(?:男|女)(?:性)?(?=$|[，,、;； \t\d])|\d{1,3}[ \t]*岁)/m);
-    if (leadingName && !GENERIC_NAME_WORDS.has(leadingName[1].slice(0, 2))) return '患者姓名';
-    return '';
   }
 
   function saveDraft() {

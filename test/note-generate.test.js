@@ -5,7 +5,7 @@ import {randomBytes} from 'node:crypto';
 import {PUBLIC_FILES} from '../scripts/public-assets.mjs';
 import {MODULES, NAV_SURFACES} from '../config/site-modules.mjs';
 import {createSession} from '../api/_auth.js';
-import {createNoteHandler, validateInput, buildMessages, findIdentifier, stripMarkdown, DOC_TYPES} from '../api/note-generate.js';
+import {createNoteHandler, validateInput, buildMessages, findIdentifier, stripMarkdown, DOC_TYPES, maxDuration, AI_TIMEOUT_MS} from '../api/note-generate.js';
 import {sourcePath} from '../scripts/public-assets.mjs';
 
 const read = file => fs.readFileSync(new URL('../'+sourcePath(file), import.meta.url), 'utf8');
@@ -73,6 +73,21 @@ test('identifier filtering catches spaced IDs, split phone numbers and unlabeled
   }
   assert.equal(findIdentifier('患者老年男性，65岁，因摔伤入院'), null);
   assert.equal(findIdentifier('中年女性，右髋部疼痛'), null);
+});
+
+test('页面发送前的身份信息识别与接口逐字相同', () => {
+  // 从 IDENTIFIER_PATTERNS 到 findIdentifier 结束的整段代码；页面在函数里多缩进两格，接口多一个 export。
+  const block = (file, indent) => {
+    const source = read(file);
+    const start = source.indexOf('\n' + indent + 'const IDENTIFIER_PATTERNS = [') + 1;
+    const end = source.indexOf('\n' + indent + '}\n', source.indexOf('function findIdentifier(text) {', start));
+    assert.ok(start > 0 && end > start, file + '：找不到 IDENTIFIER_PATTERNS 到 findIdentifier 这段代码');
+    return source.slice(start, end + indent.length + 2).split('\n').map(line => line.slice(indent.length)).join('\n')
+      .replace('export function findIdentifier', 'function findIdentifier');
+  };
+  const page = block('js/note.js', '  '), api = block('api/note-generate.js', '');
+  assert.match(api, /^const IDENTIFIER_PATTERNS = \[[\s\S]*\nfunction findIdentifier\(text\) \{[\s\S]*\n\}$/);
+  assert.equal(page, api, 'js/note.js 与 api/note-generate.js 的身份信息识别必须逐字相同：改了一边，就把整段复制到另一边');
 });
 
 test('note generation blocks common names, institutions and addresses before any AI call', async t => {
@@ -249,6 +264,14 @@ test('note page is published, routed and part of the main navigation', () => {
   assert.doesNotMatch(read('js/note.js'), /localStorage/);
   assert.match(read('js/note.js'), /sessionStorage/);
   assert.match(read('tools.html'), /href="\/note"/);
+});
+
+test('超时一环套一环：等 AI 的时间 < 函数执行上限 < 页面等待时间', () => {
+  const vercel = JSON.parse(read('vercel.json'));
+  assert.equal(vercel.functions['api/note-generate.js'].maxDuration, maxDuration, 'vercel.json 与接口导出的执行上限一致');
+  assert.ok(AI_TIMEOUT_MS < maxDuration * 1000, '接口要在平台中止函数之前返回「生成超时」');
+  const page = Number(read('js/note.js').match(/const REQUEST_TIMEOUT_MS = (\d+);/)?.[1]);
+  assert.ok(page > maxDuration * 1000, `页面等待 ${page} 毫秒，要比接口执行上限 ${maxDuration} 秒长，才能收到接口的结果或超时提示`);
 });
 
 test('completion mode keeps safety rails and length targets', () => {

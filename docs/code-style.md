@@ -15,6 +15,7 @@
    - 页面：内联 `<script>`、`onclick=` 等内联事件、`user-scalable=no` / `maximum-scale=1`。
    - 样式：`transition: all`。
 4. **直接拼接 HTML 只减不增**：`innerHTML`/`outerHTML` 赋值和 `insertAdjacentHTML` 容易引入 XSS。每个文件现有的处数记在 `config/code-budget.json`，只能减少。新代码请用 `textContent`、`createElement`、`replaceChildren` 等 DOM 方法。
+5. **页面无障碍基线**（每个完整页面，即以 `<!doctype html>` 开头的 `.html`）：`<html lang="zh-CN">`；viewport 带 `viewport-fit=cover`；`<body>` 里第一个元素是「跳到主要内容」链接（`<a class="skip-link" href="#主内容id">`，前面只允许 `<script>`），并指向页面里唯一的 `<main>`。
 
 `record-quality-v2.js`（医学源资料，不改）和构建生成的 `home.html` 不在检查范围内。
 
