@@ -93,18 +93,20 @@ test('normal build consumes registry changes from a clean copy without exposing 
     if (bytes.equals(before.get(name))) continue;
     changed.push(name);
     const html = bytes.toString('utf8');
-    // The site search index takes its section labels from the registry, so the
-    // index and the content hash that /search references change with the label.
-    const searchVersion = /(\/site-search-data\.js\?v=)[0-9a-f]+/;
-    const comparable = text => name === 'search.html' ? text.replace(searchVersion, '$1') : text;
-    if (name !== 'site-search-data.js') occurrences += html.split(label).length - 1;
-    assert.equal(comparable(html.replaceAll(label, '资料')), comparable(before.get(name).toString('utf8')),
-      name + ' only changes the navigation label');
+    occurrences += html.split(label).length - 1;
+    assert.equal(html.replaceAll(label, '资料'), before.get(name).toString('utf8'), name + ' only changes the navigation label');
   }
-  // Every page shows the five destinations, so renaming one changes every page with a navigation.
-  assert.deepEqual(changed.sort(), ['404.html', 'admin.html', 'classification.html', 'clinical.html', 'duty-orders.html', 'duty.html',
-    'ecg.html', 'home.html', 'index.html', 'labs.html', 'library.html', 'materials-library.html', 'materials.html', 'note.html', 'pathway.html', 'personal.html',
-    'search.html', 'study.html', 'tools.html', 'writer.html']);
-  // One navigation link per page (library.html also carries the hidden workspace header), plus the 资料 page's title.
-  assert.equal(occurrences, 22, 'navigation links follow the registered label');
+  // Every page except the standalone password tool carries the main navigation (<nav class="site-nav"> or the
+  // workspace <nav class="ws-nav">; library.html has both), so renaming a destination changes exactly those pages.
+  const text = name => before.get(name).toString('utf8');
+  const navigations = name => text(name).match(/<nav class="(?:site|ws)-nav"/g)?.length || 0;
+  const pages = [...before.keys()].filter(name => name.endsWith('.html'));
+  const withNav = pages.filter(navigations);
+  assert.deepEqual(pages.filter(name => !withNav.includes(name)), ['password-hash.html'], 'every page has the main navigation');
+  assert.deepEqual(changed.sort(), withNav.sort());
+  // One link per navigation, plus the title of the page the destination opens.
+  const links = withNav.reduce((sum, name) => sum + navigations(name), 0);
+  const titles = withNav.filter(name => text(name).includes('<title>资料 ·')).length;
+  assert.equal(titles, 1);
+  assert.equal(occurrences, links + titles, 'navigation links follow the registered label');
 });
