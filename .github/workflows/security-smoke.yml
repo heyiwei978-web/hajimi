@@ -30,7 +30,9 @@ jobs:
     # 「npx playwright install --with-deps」装不上字体包（exit 100），浏览器回归没跑就整项失败。
     # 10 月以前本作业就在 24.04 上跑、全部通过；26.04 镜像修好后可改回 ubuntu-latest。
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    # 2026-12 整个作业约 7 分 20 秒，CI 机器快慢会让用时上下浮动二十秒左右；上限 8 分钟时曾连续 3 次被中途停掉，
+    # 所以留到 12 分钟。代价是测试真卡住时要等满 12 分钟才停。
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
