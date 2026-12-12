@@ -40,7 +40,7 @@
 
 | 文书键 | 常用栏目 |
 | --- | --- |
-| `admission` | `hpi` 现病史、`specialty` 专科情况、`aux` 辅助检查、`diagnosis` 初步诊断 |
+| `admission` | `complaint` 主诉、`hpi` 现病史、`specialty` 专科情况、`aux` 辅助检查、`diagnosis` 初步诊断 |
 | `first` | `features`、`basis`、`differential`、`diagnosis`、`plan` |
 | `attending` | `condition`、`opinion`、`plan` |
 | `preop` | `summary`、`preDiagnosis`、`indication`、`operation`、`anesthesia`、`prep` |
@@ -90,6 +90,11 @@
   - 出院医嘱写确定的时间表（「术后14天门诊拆线」「术后6周开始部分负重，术后12周完全负重」），返院指征写成「已向患者及家属交代返院指征：…」。
   - `test/writer-packs.test.js` 会检查所有病种包（含可选项）里有没有这类写法。
 - 主体时间（`{plannedDate}` 等）可选用，但会在时间未填时出现【待填写】，预设型病种包里尽量用选项代替。
+- **只写与主诊断有关的内容**（负责人 2026-12-12）：病种包是为了写得快，不是写一份完整病历。主诊断相关的内容写全，旁支不写：
+  - 主诉写在 `admission.complaint`，照搬首次病程「病例特点」里「患者因“…”入院」引号内那句，两处用同一个常量（如 `COMPLAINT`）；关联包改了这句时，主诉一并改。
+  - 不写既往合并症（高血压、糖尿病、冠心病等）的选项，也不写随之而来的糖尿病饮食、低盐低脂饮食、内科（心内科）评估、「空腹血糖略高」等；饮食写「普通饮食」。
+  - 与主诊断直接相关的既往情况照写在现病史、病例特点等栏里，例如膝骨关节炎既往保守治疗效果不佳、股骨头坏死的饮酒或激素史、非典型股骨骨折的骨质疏松症病史及抗骨质疏松药物史。
+  - `test/writer-packs.test.js` 会检查这几条。
 
 ## 六、关联病种包（基础包＋伴并发症）
 

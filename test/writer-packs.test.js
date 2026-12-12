@@ -412,6 +412,29 @@ test('病种包不写不确定的内容：没有「必要时」「如有」「�
   }
 });
 
+test('病种包只写与主诊断有关的内容：主诉照搬病例特点，不写合并症选项，饮食写普通饮食', () => {
+  // 负责人 2026-12-12：病种包为加快书写，不做完整病历。既往高血压、糖尿病、冠心病等合并症选项，
+  // 以及随之而来的糖尿病饮食、低盐低脂饮食、内科（心内科）评估、空腹血糖略高都不写；与主诊断直接相关的既往史照写。
+  const sideline = /既往体健|高血压|糖尿病|冠心病|低盐低脂|心内科|内科评估|空腹血糖/;
+  for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
+    for (const [key, slots] of Object.entries(pack.docs)) {
+      for (const [slot, text] of Object.entries(slots)) {
+        const hit = String(text).match(sideline);
+        assert.equal(hit, null, pack.id + ' ' + key + '.' + slot + ' 含与主诊断无关的「' + (hit && hit[0]) + '」');
+      }
+    }
+    const state = freshCase('右侧');
+    Packs.apply(state, pack);
+    const quote = segmentOf(state, 'first', 'features').text.match(/^患者因“(.+?)”入院/);
+    assert.ok(quote, pack.id + ' 病例特点以「患者因“…”入院」开头');
+    assert.equal(segmentOf(state, 'admission', 'complaint').text, quote[1], pack.id + ' 主诉照搬病例特点引号内那句');
+  }
+  // 非典型股骨骨折与长期抗骨质疏松药物有关，骨质疏松症病史照写，不再给合并症选项。
+  for (const id of ['pack-guke-atypical-femur', 'pack-guke-atypical-femur-incomplete']) {
+    assert.match(Packs.byId(id).docs.first.features, /既往有骨质疏松症病史，/, id);
+  }
+});
+
 test('桡骨远端、肱骨近端、肘关节恐怖三联征、髌骨、跟骨骨折病种包：只选侧别即生成整套，关键步骤齐全', () => {
   const textOf = state => Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join('\n');
   const make = id => { const state = freshCase('右侧'); Packs.apply(state, Packs.byId(id)); return state; };

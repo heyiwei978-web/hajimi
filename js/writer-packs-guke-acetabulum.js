@@ -13,7 +13,6 @@
   'use strict';
   const ANESTHESIA = '全身麻醉';
   const LABS = '{{#入院检验:血常规、凝血功能、肝肾功能、电解质及血糖未见明显异常，心电图示窦性心律|血常规示白细胞轻度升高，凝血功能、肝肾功能及电解质未见明显异常，心电图示窦性心律}}';
-  const HISTORY = '{{#既往史:既往体健|既往有高血压病史，血压控制可|既往有2型糖尿病史，血糖控制可}}';
   const INJURY_TIME = '{{#受伤时间:3小时|5小时|2小时}}';
   const CAUSE = '{{#致伤原因:驾车发生交通事故膝部撞击仪表盘|乘车发生交通事故膝部撞击前排座椅|高处坠落}}';
   const TIMING = '{{#手术时机:第5天|第4天|第6天}}';
@@ -23,15 +22,17 @@
   const REDUCED = '{side}髋关节同心圆复位，关节内未见游离骨块，股骨头及股骨颈未见骨折，前柱及后柱完整';
   const NERVE = '{side}足背伸、跖屈及拇趾背伸肌力5级，小腿及足部感觉正常，足背动脉搏动可触及';
 
+  const COMPLAINT = CAUSE + '致{side}髋部疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
+      complaint: COMPLAINT,
       hpi: '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}髋部疼痛，{side}下肢屈曲、内收、内旋、短缩畸形，不能站立行走，无昏迷，无胸腹部疼痛。急诊X线及CT提示{side}髋关节后脱位伴髋臼后壁骨折，股骨颈未见骨折，伤后6小时内于急诊在静脉麻醉下行{side}髋关节闭合复位，复位后行{side}股骨髁上骨牵引，收入院。伤后神志清楚，精神可，大小便正常。',
       specialty: '{side}股骨髁上骨牵引在位，牵引重量5kg，针道无渗出。{side}下肢无短缩及旋转畸形，{side}髋部及臀部肿胀，大转子后方及臀部压痛明显，髋关节活动因疼痛受限。{side}膝前方皮肤擦伤，髌骨无压痛，膝关节无肿胀，后抽屉试验阴性。' + NERVE + '。',
       aux: '复位前骨盆正位X线示{side}髋关节后脱位伴髋臼后壁骨折。复位后骨盆正位及{side}髋关节闭孔斜位、髂骨斜位X线示{side}髋关节同心圆复位，髋臼后壁骨折块向后上方移位。复位后骨盆CT三维重建示' + FRACTURE + '，' + REDUCED + '。{side}膝关节X线未见骨折。\n' + LABS + '。',
       diagnosis: '{diagnosis}'
     },
     first: {
-      features: '患者因“' + CAUSE + '致{side}髋部疼痛伴活动受限' + INJURY_TIME + '”入院，' + HISTORY + '。伤后{side}髋关节后脱位，已于急诊闭合复位并行{side}股骨髁上骨牵引。查体：{side}髋部及臀部肿胀、压痛，髋关节活动受限，{side}膝前方皮肤擦伤，后抽屉试验阴性，' + NERVE + '。影像示' + FRACTURE + '，' + REDUCED + '。' + LABS + '。',
+      features: '患者因“' + COMPLAINT + '”入院。伤后{side}髋关节后脱位，已于急诊闭合复位并行{side}股骨髁上骨牵引。查体：{side}髋部及臀部肿胀、压痛，髋关节活动受限，{side}膝前方皮肤擦伤，后抽屉试验阴性，' + NERVE + '。影像示' + FRACTURE + '，' + REDUCED + '。' + LABS + '。',
       basis: '1. 明确外伤史，伤后{side}下肢屈曲、内收、内旋、短缩畸形，不能站立行走。\n2. 复位前X线示{side}髋关节后脱位伴髋臼后壁骨折。\n3. 复位后CT示' + FRACTURE + '。',
       differential: '1. 股骨头骨折（Pipkin骨折）：CT示股骨头完整，可排除。\n2. 髋臼后柱骨折或横形伴后壁骨折：CT示髂坐线连续，前柱及后柱完整，为单纯后壁骨折。\n3. 坐骨神经损伤：坐骨神经支配区感觉运动正常，可排除。\n4. 同侧膝关节后交叉韧带损伤：髌骨无压痛，后抽屉试验阴性，不支持。',
       diagnosis: '{diagnosis}',
@@ -43,7 +44,7 @@
       plan: '完成术前讨论，核对{side}侧手术标识、影像及内固定准备，备血，于入院后' + TIMING + '行{treatment}；继续骨牵引，术前12小时停用低分子肝素。'
     },
     preop: {
-      summary: '患者因“' + CAUSE + '致{side}髋部疼痛伴活动受限' + INJURY_TIME + '”入院。入院后查体及影像支持{diagnosis}。' + HISTORY + '。' + LABS + '。',
+      summary: '患者因“' + COMPLAINT + '”入院。入院后查体及影像支持{diagnosis}。' + LABS + '。',
       preDiagnosis: '{diagnosis}',
       indication: FRACTURE + '，髋关节后方不稳定，具备切开复位内固定指征。',
       operation: '{treatment}',
