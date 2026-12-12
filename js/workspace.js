@@ -1,6 +1,5 @@
 (() => {
   // Sticky offsets (--site-header-height) follow the header that is showing.
-  // The five-entry main navigation fits without scrolling, so nothing else to fit.
   const headers=[...document.querySelectorAll('.site-header,.library-topbar')];
   function measureHeader(){
     const header=headers.find(element=>element.getBoundingClientRect().height>0);

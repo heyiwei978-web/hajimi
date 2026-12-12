@@ -13,7 +13,6 @@ export function createMemoryLimiter({windowMs, maxKeys = 2000, now = () => Date.
     while (entries.size > maxKeys) entries.delete(entries.keys().next().value);
   }
   return {
-    // 当前窗口内的次数。
     count(key, at = now()) {
       const entry = entries.get(key);
       return live(entry, at) ? entry.count : 0;

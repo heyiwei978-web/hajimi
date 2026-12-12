@@ -1,11 +1,11 @@
 // Site module registry: the single description of top-level sections,
 // departments and every place the main navigation is rendered.
 //
-// Phase 1b: scripts/navigation-build.mjs renders the published navigation from
-// this registry after the clinical and ECG compilers finish. The public asset
+// scripts/navigation-build.mjs renders the published navigation from this
+// registry after the clinical and ECG compilers finish. The public asset
 // allowlist excludes config/ and scripts/. Do not reference it from HTML and
-// do not add a navigation <script> to index.html — every script listed there is
-// executed by scripts/clinical-compiler.mjs as part of the clinical record chain.
+// do not add a navigation <script> to index.html — the library build replaces
+// that page's script list with its own (scripts/clinical-compiler.mjs).
 //
 // Main navigation (2026-11-22): every page shows the same five workspace
 // destinations (工作台 / 临床 / 资料 / 学习 / 我的) — a rail or top bar on wide
