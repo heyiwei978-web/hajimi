@@ -333,6 +333,22 @@ test('进度只统计需要处理的栏', () => {
   assert.deepEqual(Core.progress(state, doc, fields), {done: 1, total: 5});
 });
 
+test('按病种包生成的病例：与主诊断无关的五栏留空时不显示、不计入进度，写了内容的照常显示', () => {
+  const {state, lay, doc, fields} = filled('admission');
+  const ids = list => list.map(field => field.id);
+  assert.deepEqual(ids(Core.shownFields(state, doc, fields)), ids(fields), '不用病种包时全部显示');
+  assert.deepEqual(Core.progress(state, doc, fields), {done: 0, total: 8});
+  state.pack = {id: 'pack-guke-fictional'};
+  const shown = Core.shownFields(state, doc, fields);
+  assert.deepEqual(ids(fields).filter(id => !ids(shown).includes(id)), ['past', 'personal', 'marital', 'family', 'exam']);
+  assert.deepEqual(Core.progress(state, doc, shown), {done: 0, total: 3}, '只剩主诉、现病史、专科情况要处理');
+  put(state, doc, 'past', '虚构既往史');
+  assert.ok(ids(Core.shownFields(state, doc, fields)).includes('past'), '已经写了内容的栏照常显示，复制时不漏');
+  const daily = state.docs[Core.addDoc(state, 'daily')];
+  const dailyFields = fieldsOf(lay, 'daily');
+  assert.deepEqual(ids(Core.shownFields(state, daily, dailyFields)), ids(dailyFields), '日常病程的查体不受影响');
+});
+
 test('页面只在内存中保存病例，持久化仅限栏目设置、复制格式、界面偏好和我的默认选项', () => {
   const page = read('js/writer.js');
   assert.doesNotMatch(page, /sessionStorage/);

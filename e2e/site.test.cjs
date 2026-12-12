@@ -3903,6 +3903,11 @@ test('writer generates an arthroplasty case from the disease pack with only the 
     assert.equal(await page.locator('#writerCase [name=treatmentName]').inputValue(), '右全膝关节置换术');
     assert.match(await page.locator('#writerTodo').innerText(), /术后第 1 天病程[\s\S]*术后第 3 天病程/);
     assert.equal(await page.locator('.writer-blank').count(), 0, '没有要填写的空');
+    // 病种包只写与主诊断有关的内容：入院记录不再列出留空的既往史、个人史、婚育史、家族史和系统查体。
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^入院记录$/})}).click();
+    const titles = await page.locator('#writerFields .writer-slot-title').allInnerTexts();
+    assert.deepEqual(titles.filter(title=>/既往史|个人史|婚育史|家族史|系统查体/.test(title)), [], '病种包病例不显示与主诊断无关的五栏');
+    assert.ok(['主诉','现病史','专科情况'].every(title=>titles.includes(title)), '主线栏照常显示：'+titles.join('、'));
     // 改有名称的选项，其他文书同步。
     const hpi = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^现病史$/})});
     const course = hpi.locator('.writer-chip').first();
