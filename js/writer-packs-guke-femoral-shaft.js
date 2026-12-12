@@ -13,7 +13,6 @@
   'use strict';
   const ANESTHESIA = '{{#麻醉方式:全身麻醉|腰硬联合麻醉}}';
   const LABS = '{{#入院检验:血常规示血红蛋白118g/L，凝血功能、肝肾功能、电解质及血糖未见明显异常，心电图示窦性心律|血常规示白细胞轻度升高，血红蛋白112g/L，凝血功能、肝肾功能及电解质未见明显异常，心电图示窦性心动过速}}';
-  const HISTORY = '{{#既往史:既往体健|既往有高血压病史，血压控制可|既往有2型糖尿病史，血糖控制可}}';
   const INJURY_TIME = '{{#受伤时间:4小时|2小时|6小时}}';
   const CAUSE = '{{#致伤原因:驾驶摩托车发生交通事故|驾驶电动车与汽车相撞|高处坠落}}';
   const TIMING = '{{#手术时机:第1天|第2天}}';
@@ -24,15 +23,17 @@
   const FRACTURE = '{side}股骨干中段横形骨折（AO/OTA 32A3型），骨折端短缩、成角移位';
   const DISTAL = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，踝及足趾背伸、跖屈有力，足背及足底感觉正常';
 
+  const COMPLAINT = CAUSE + '致{side}大腿疼痛、畸形伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
+      complaint: COMPLAINT,
       hpi: '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}大腿疼痛、肿胀、畸形，不能站立行走，无昏迷，无胸闷气促，无腹痛。{{急诊X线提示股骨干骨折，予长腿托板固定后收入院|外院X线提示股骨干骨折，予夹板固定后转入我院}}。伤后神志清楚，精神可，小便正常，大便未解。',
       specialty: '{side}大腿夹板固定在位，拆除后见{side}大腿中段明显肿胀、成角畸形，{side}下肢短缩约{{3cm|2cm}}，皮肤完整，无开放伤口；大腿中段压痛明显，可触及骨擦感及异常活动，{side}髋、膝关节因疼痛活动受限。大腿及小腿张力不高。' + DISTAL + '。骨盆挤压分离试验阴性，{side}膝关节无明显肿胀。',
       aux: '{side}股骨全长正侧位X线（含髋、膝关节）示' + FRACTURE + '。骨盆正位X线及股骨颈薄层CT未见股骨颈及骨盆骨折。{side}膝关节X线未见骨折。头颅、胸部及腹部CT未见明显异常。\n' + LABS + '。',
       diagnosis: '{diagnosis}'
     },
     first: {
-      features: '患者因“' + CAUSE + '致{side}大腿疼痛、畸形伴活动受限' + INJURY_TIME + '”入院，' + HISTORY + '。入院生命体征平稳，无其他系统损伤。查体：{side}大腿中段肿胀、成角畸形，下肢短缩，压痛、骨擦感及异常活动，大腿及小腿张力不高，' + DISTAL + '。影像示' + FRACTURE + '，股骨颈薄层CT未见骨折。' + LABS + '。',
+      features: '患者因“' + COMPLAINT + '”入院。入院生命体征平稳，无其他系统损伤。查体：{side}大腿中段肿胀、成角畸形，下肢短缩，压痛、骨擦感及异常活动，大腿及小腿张力不高，' + DISTAL + '。影像示' + FRACTURE + '，股骨颈薄层CT未见骨折。' + LABS + '。',
       basis: '1. 明确外伤史，伤后{side}大腿疼痛、肿胀、畸形，不能站立行走。\n2. 查体{side}大腿中段成角畸形，压痛、骨擦感及异常活动。\n3. X线示' + FRACTURE + '。',
       differential: '1. 同侧股骨颈骨折：股骨干骨折可合并隐匿性股骨颈骨折，本例股骨颈薄层CT未见骨折，可排除，术中透视复核。\n2. 开放性骨折：大腿皮肤完整，无开放伤口，可排除。\n3. 脂肪栓塞综合征：目前无呼吸困难、意识改变及皮肤瘀点，血氧饱和度正常，不支持，每日观察。',
       diagnosis: '{diagnosis}',
@@ -44,7 +45,7 @@
       plan: '完成术前讨论，核对{side}侧手术标识、影像及髓内钉准备（按健侧股骨全长X线测量长度及髓腔直径），于入院后' + TIMING + '行{treatment}；继续骨牵引及镇痛。'
     },
     preop: {
-      summary: '患者因“' + CAUSE + '致{side}大腿疼痛、畸形伴活动受限' + INJURY_TIME + '”入院。入院后查体及影像支持{diagnosis}。' + HISTORY + '。' + LABS + '。',
+      summary: '患者因“' + COMPLAINT + '”入院。入院后查体及影像支持{diagnosis}。' + LABS + '。',
       preDiagnosis: '{diagnosis}',
       indication: FRACTURE + '，成人股骨干骨折非手术治疗需长期卧床牵引，具备闭合复位髓内钉内固定指征。',
       operation: '{treatment}',

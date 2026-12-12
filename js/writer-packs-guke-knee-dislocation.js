@@ -15,7 +15,6 @@
   'use strict';
   const ANESTHESIA = '{{#麻醉方式:全身麻醉|腰硬联合麻醉|神经阻滞复合全身麻醉}}';
   const LABS = '{{#入院检验:血常规、凝血功能、肝肾功能、电解质及血糖未见明显异常，心电图示窦性心律|血常规示白细胞轻度升高，凝血功能、肝肾功能及电解质未见明显异常，心电图示窦性心律}}';
-  const HISTORY = '{{#既往史:既往体健|既往有高血压病史，血压控制可|既往有2型糖尿病史，血糖控制可}}';
   const INJURY_TIME = '{{#受伤时间:2周|3周}}';
   const CAUSE = '{{#致伤原因:驾驶摩托车摔倒|踢足球时与他人相撞|高处坠落}}';
   const TIMING = '{{#手术时机:第2天|第3天}}';
@@ -24,15 +23,17 @@
   const LIGAMENT = '前交叉韧带、后交叉韧带完全断裂伴后外侧复合体（外侧副韧带、腘肌腱及后外侧关节囊）损伤，内侧副韧带完整';
   const NERVE = '{side}足背动脉及胫后动脉搏动可触及，足背伸、拇趾背伸有力，足背及小腿外侧感觉正常';
 
+  const COMPLAINT = CAUSE + '致{side}膝关节疼痛伴不稳' + INJURY_TIME;
   const docs = {
     admission: {
+      complaint: COMPLAINT,
       hpi: '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}膝关节剧烈疼痛、畸形，不能站立。当地医院急诊X线提示{side}膝关节脱位，予手法复位，复位后{side}足背动脉搏动可触及，踝肱指数1.0，下肢CTA示腘动脉未见损伤，予膝关节支具伸直位固定、抬高患肢及消肿治疗。现{side}膝关节肿胀消退，行走时膝关节不稳、打软，为手术治疗收入院。伤后神志清楚，精神可，大小便正常。',
       specialty: '{side}膝关节轻度肿胀，皮肤完整，关节间隙压痛，浮髌试验弱阳性，主动活动范围0°～{{90°|100°}}。Lachman试验阳性（Ⅲ度，无明确终点），后抽屉试验阳性（Ⅲ度，胫骨前缘台阶消失），胫骨后沉征阳性；屈膝30°及伸直位内翻应力试验阳性；屈膝30°及90°胫骨外旋试验（Dial试验）阳性，较健侧外旋增加{{15°|20°}}；外翻应力试验阴性。' + NERVE + '，踝肱指数1.0。',
       aux: '{side}膝关节正侧位X线示胫股关节对位良好，未见骨折。{side}膝关节MRI示' + LIGAMENT + '，内外侧半月板及关节软骨未见明显损伤。外院下肢CTA示腘动脉连续，未见内膜损伤。\n' + LABS + '。',
       diagnosis: '{diagnosis}'
     },
     first: {
-      features: '患者因“' + CAUSE + '致{side}膝关节疼痛伴不稳' + INJURY_TIME + '”入院，' + HISTORY + '。伤后当地医院诊断{side}膝关节脱位并手法复位，踝肱指数及下肢CTA未见血管损伤。查体：Lachman试验、后抽屉试验阳性（Ⅲ度），屈膝30°内翻应力试验阳性，Dial试验于屈膝30°及90°均阳性，外翻应力试验阴性，' + NERVE + '。MRI示' + LIGAMENT + '。' + LABS + '。',
+      features: '患者因“' + COMPLAINT + '”入院。伤后当地医院诊断{side}膝关节脱位并手法复位，踝肱指数及下肢CTA未见血管损伤。查体：Lachman试验、后抽屉试验阳性（Ⅲ度），屈膝30°内翻应力试验阳性，Dial试验于屈膝30°及90°均阳性，外翻应力试验阴性，' + NERVE + '。MRI示' + LIGAMENT + '。' + LABS + '。',
       basis: '1. 高能量损伤致{side}膝关节脱位，当地医院手法复位。\n2. 查体前、后向及后外侧旋转不稳，内翻应力试验阳性，外翻稳定。\n3. MRI示' + LIGAMENT + '，符合Schenck KD-ⅢL型。',
       differential: '1. 腘动脉损伤：复位后足背动脉搏动正常，踝肱指数1.0，CTA示腘动脉连续，可排除。\n2. 腓总神经损伤：足背伸、拇趾背伸有力，足背及小腿外侧感觉正常，可排除。\n3. KD-ⅣL型损伤：外翻应力试验阴性，MRI示内侧副韧带完整，可排除。',
       diagnosis: '{diagnosis}',
@@ -44,7 +45,7 @@
       plan: '完成术前讨论，核对{side}侧手术标识、影像、同种异体肌腱及器械准备，于入院后' + TIMING + '行{treatment}。'
     },
     preop: {
-      summary: '患者因“' + CAUSE + '致{side}膝关节疼痛伴不稳' + INJURY_TIME + '”入院。入院后查体及影像支持{diagnosis}。' + HISTORY + '。' + LABS + '。',
+      summary: '患者因“' + COMPLAINT + '”入院。入院后查体及影像支持{diagnosis}。' + LABS + '。',
       preDiagnosis: '{diagnosis}',
       indication: LIGAMENT + '，膝关节多向不稳，具备一期多韧带重建指征。',
       operation: '{treatment}',

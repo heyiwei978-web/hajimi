@@ -13,7 +13,6 @@
   'use strict';
   const ANESTHESIA = '全身麻醉';
   const LABS = '{{#入院检验:血常规、凝血功能、肝肾功能、电解质及血糖未见明显异常，心电图示窦性心律|血常规示白细胞轻度升高，凝血功能、肝肾功能及电解质未见明显异常，心电图示窦性心律}}';
-  const HISTORY = '{{#既往史:既往体健|既往有高血压病史，血压控制可|既往有2型糖尿病史，血糖控制可}}';
   const INJURY_TIME = '{{#受伤时间:3小时|2小时|4小时}}';
   const CAUSE = '{{#致伤原因:驾车发生交通事故膝部撞击仪表盘|乘车发生交通事故膝部撞击前排座椅|高处坠落}}';
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
@@ -21,15 +20,17 @@
   const REDUCED = '{side}髋关节同心圆复位，关节间隙对称，关节内无游离骨块，髋臼及股骨头未见骨折';
   const NERVE = '{side}足背伸、跖屈及拇趾背伸肌力5级，小腿及足部感觉正常，足背动脉搏动可触及';
 
+  const COMPLAINT = CAUSE + '致{side}髋部疼痛、畸形伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
+      complaint: COMPLAINT,
       hpi: '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}髋部剧烈疼痛，{side}下肢屈曲、内收、内旋、短缩畸形，不能站立行走，无昏迷，无胸腹部疼痛，{side}下肢无麻木。{{急诊X线及CT提示髋关节后脱位，收入院|外院X线提示髋关节后脱位，转入我院}}。伤后神志清楚，精神可，大小便未解。',
       specialty: '{side}髋关节呈屈曲、内收、内旋畸形，{side}下肢短缩约{{3cm|2cm}}，{side}臀部隆起，可触及向后上方脱出的股骨头，大转子上移，髋关节弹性固定，主被动活动受限。{side}膝前方皮肤擦伤，髌骨无压痛，膝关节无肿胀。' + NERVE + '。',
       aux: '骨盆正位及{side}髋关节侧位X线示' + DISLOCATION + '。骨盆CT三维重建示{side}髋关节后脱位，髋臼后壁完整，股骨头及股骨颈未见骨折，关节内未见骨块。{side}膝关节X线未见骨折。\n' + LABS + '。',
       diagnosis: '{diagnosis}'
     },
     first: {
-      features: '患者因“' + CAUSE + '致{side}髋部疼痛、畸形伴活动受限' + INJURY_TIME + '”入院，' + HISTORY + '。查体：{side}髋关节屈曲、内收、内旋畸形，下肢短缩，臀部可触及脱出的股骨头，髋关节弹性固定，' + NERVE + '。影像示' + DISLOCATION + '。' + LABS + '。',
+      features: '患者因“' + COMPLAINT + '”入院。查体：{side}髋关节屈曲、内收、内旋畸形，下肢短缩，臀部可触及脱出的股骨头，髋关节弹性固定，' + NERVE + '。影像示' + DISLOCATION + '。' + LABS + '。',
       basis: '1. 明确外伤史，屈髋屈膝位膝部受撞击，伤后{side}髋部疼痛、不能站立行走。\n2. 查体{side}髋关节屈曲、内收、内旋、短缩畸形，弹性固定，臀部可触及股骨头。\n3. X线及CT示' + DISLOCATION + '。',
       differential: '1. 髋臼后壁骨折伴髋关节后脱位：CT示髋臼后壁完整，可排除。\n2. 股骨头骨折（Pipkin骨折）：CT示股骨头完整，可排除。\n3. 股骨颈骨折：可有下肢短缩外旋，无弹性固定，CT示股骨颈连续，可排除。\n4. 坐骨神经损伤：坐骨神经支配区感觉运动正常，可排除。',
       diagnosis: '{diagnosis}',
@@ -41,7 +42,7 @@
       plan: '完成急诊术前讨论，核对{side}侧手术标识及影像，于入院当天急诊行{treatment}；复位后急诊复查骨盆CT。'
     },
     preop: {
-      summary: '患者因“' + CAUSE + '致{side}髋部疼痛、畸形伴活动受限' + INJURY_TIME + '”入院。入院后查体及影像支持{diagnosis}。' + HISTORY + '。' + LABS + '。',
+      summary: '患者因“' + COMPLAINT + '”入院。入院后查体及影像支持{diagnosis}。' + LABS + '。',
       preDiagnosis: '{diagnosis}',
       indication: DISLOCATION + '，髋关节弹性固定，具备急诊麻醉下闭合复位指征。',
       operation: '{treatment}',
