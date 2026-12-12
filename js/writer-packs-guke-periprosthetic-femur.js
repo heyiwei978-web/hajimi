@@ -92,22 +92,7 @@
   };
 
   const problems = [];
-  function variant(edits) {
-    const out = JSON.parse(JSON.stringify(docs));
-    for (const [doc, slot, from, to] of edits) {
-      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
-      let hit = false;
-      for (const [key, name] of targets) {
-        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
-      }
-      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
-    }
-    const diff = {};
-    for (const [key, slots] of Object.entries(out)) {
-      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
-    }
-    return diff;
-  }
+  const variant = edits => globalThis.HajimiWriterPacks.variant(docs, edits, problems);
 
   // 关联包：全膝关节置换术后股骨远端假体周围骨折（Lewis-Rorabeck Ⅱ型、Su Ⅱ型，股骨假体稳定、后稳定型髁间封闭），闭合复位经肌下插入股骨远端外侧锁定钢板。
   const FRACTURE_KNEE = '{side}全膝关节置换术后股骨远端假体周围骨折，骨折线起自股骨假体前翼上缘并向近端斜行延伸，远折端向后成角移位，股骨假体无松动及移位，假体周围无透亮线及骨溶解';

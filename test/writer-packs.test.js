@@ -39,6 +39,25 @@ test('每个病种包文件都登记成功，页面加载了它们', () => {
   for (const file of ['writer-packs.js', ...packFiles]) assert.match(html, new RegExp('src="/' + file.replace('.', '\\.') + '\\?'), file);
 });
 
+test('关联包的文字替换共用 HajimiWriterPacks.variant / replaceText，病种包文件不各自复制', () => {
+  for (const file of packFiles) {
+    const source = fs.readFileSync(new URL('../js/' + file, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /\.split\(from\)\.join\(to\)/, file + ' 里有自己的文字替换函数，请改用 HajimiWriterPacks.variant / replaceText');
+  }
+  const docs = {admission: {specialty: '甲乙丙', history: '丁'}, first: {plan: '甲'}};
+  const missed = [];
+  assert.deepEqual(Packs.variant(docs, [['*', '', '甲', '戊'], ['admission', 'history', '无此文', '己']], missed),
+    {admission: {specialty: '戊乙丙'}, first: {plan: '戊'}}, '只返回改动过的栏');
+  assert.equal(docs.admission.specialty, '甲乙丙', '基础包文书不被改动');
+  assert.deepEqual(missed, ['admission.history：无此文'], '没有命中的替换记入清单');
+  const typo = [];
+  assert.deepEqual(Packs.variant(docs, [['admision', 'specialty', '甲', '戊']], typo), {});
+  assert.deepEqual(typo, ['admision.specialty：甲'], '文书名写错时记入清单，不中断载入');
+  const out = {preop2: {...docs.admission}};
+  assert.equal(Packs.replaceText(out, [['preop2', 'history', '丁', '庚']], missed), out);
+  assert.equal(out.preop2.history, '庚');
+});
+
 test('模板拆成文字、选项、空和主体信息', () => {
   assert.deepEqual(Packs.parse('甲{{一|二}}乙{{?数值}}{side}丙'), [
     {t: 'text', v: '甲'}, {t: 'choice', options: ['一', '二'], value: '一', touched: false}, {t: 'text', v: '乙'},

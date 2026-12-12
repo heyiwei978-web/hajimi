@@ -90,22 +90,7 @@
   };
 
   const problems = [];
-  function variant(edits) {
-    const out = JSON.parse(JSON.stringify(docs));
-    for (const [doc, slot, from, to] of edits) {
-      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
-      let hit = false;
-      for (const [key, name] of targets) {
-        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
-      }
-      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
-    }
-    const diff = {};
-    for (const [key, slots] of Object.entries(out)) {
-      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
-    }
-    return diff;
-  }
+  const variant = edits => globalThis.HajimiWriterPacks.variant(docs, edits, problems);
 
   // 关联包：APC-Ⅲ型（骶髂关节前后方韧带完全断裂），先耻骨联合切开复位钢板固定，再经皮S1、S2骶髂螺钉固定后环。
   const INJURY_APC3 = '耻骨联合分离约4.5cm，{side}侧骶髂关节前后方间隙均增宽，骶髂关节完全分离，{side}侧半骨盆外旋移位，无明显向头侧移位，骶骨及髂骨未见骨折';

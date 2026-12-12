@@ -91,22 +91,7 @@
   };
 
   const problems = [];
-  function variant(edits) {
-    const out = JSON.parse(JSON.stringify(docs));
-    for (const [doc, slot, from, to] of edits) {
-      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
-      let hit = false;
-      for (const [key, name] of targets) {
-        if (out[key][name].includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
-      }
-      if (!hit) problems.push(doc + '.' + slot + '：' + from.slice(0, 24));
-    }
-    const diff = {};
-    for (const [key, slots] of Object.entries(out)) {
-      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
-    }
-    return diff;
-  }
+  const variant = edits => globalThis.HajimiWriterPacks.variant(docs, edits, problems);
 
   // 关联包：Hawkins Ⅲ型（距骨体自踝穴及距下关节向后内侧脱出，压迫内踝后方皮肤），急诊静脉麻醉下手法复位成功，石膏托固定，消肿后择期经内踝截骨联合前外侧切口切开复位内固定。
   const FRACTURE3 = '{side}距骨颈骨折（Hawkins Ⅲ型）：骨折线位于距骨颈，内侧皮质粉碎，距骨体自踝穴及距下关节向后内侧脱出，位于内踝后方，距骨头与舟骨对位正常';

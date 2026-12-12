@@ -321,5 +321,28 @@ globalThis.HajimiWriterPacks = (() => {
   }
   const docUntouched = doc => Object.values(doc.slots).flatMap(slot => slot.segments).reduce((sum, segment) => sum + untouched(segment.parts), 0);
 
-  return Object.freeze({BUILTIN, parse, render, untouched, problems, register, all, byId, relatedOf, usesSide, apply, refresh, setPart, detach, docUntouched, myChoices, applyMyChoices});
+  // 编写病种包用（docs/writer-pack-authoring.md 第六节）：在文书 out 上按顺序替换文字并返回 out。
+  // edits 每项为 [文书, 栏, 原文, 新文]，文书写 '*' 时在 out 的全部栏里替换；没有命中的一项记入 missed，登记时一并报错。
+  function replaceText(out, edits, missed) {
+    for (const [doc, slot, from, to] of edits) {
+      const targets = doc === '*' ? Object.entries(out).flatMap(([key, slots]) => Object.keys(slots).map(name => [key, name])) : [[doc, slot]];
+      let hit = false;
+      for (const [key, name] of targets) {
+        if (out[key]?.[name]?.includes(from)) { out[key][name] = out[key][name].split(from).join(to); hit = true; }
+      }
+      if (!hit) missed.push(doc + '.' + slot + '：' + from.slice(0, 24));
+    }
+    return out;
+  }
+  // 关联包只写与基础包不同的栏：在基础包文书 docs 的副本上替换，只返回改动过的栏。
+  function variant(docs, edits, missed) {
+    const out = replaceText(JSON.parse(JSON.stringify(docs)), edits, missed);
+    const diff = {};
+    for (const [key, slots] of Object.entries(out)) {
+      for (const [name, text] of Object.entries(slots)) if (docs[key][name] !== text) (diff[key] = diff[key] || {})[name] = text;
+    }
+    return diff;
+  }
+
+  return Object.freeze({BUILTIN, parse, render, untouched, problems, register, all, byId, relatedOf, usesSide, apply, refresh, setPart, detach, docUntouched, myChoices, applyMyChoices, replaceText, variant});
 })();
