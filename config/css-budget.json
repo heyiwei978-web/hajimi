@@ -74,12 +74,8 @@
       "colorLiterals": 69
     },
     "tools-page.css": {
-      "important": 2,
-      "colorLiterals": 36
-    },
-    "tools-polish.css": {
-      "important": 2,
-      "colorLiterals": 5
+      "important": 4,
+      "colorLiterals": 39
     },
     "writer.css": {
       "important": 0,
