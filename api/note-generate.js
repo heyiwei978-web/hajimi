@@ -13,6 +13,8 @@ import {createModelCatalog} from './_note-models.js';
 //   NOTE_AI_API_KEY（必填）、NOTE_AI_BASE_URL（默认 DeepSeek）、NOTE_AI_MODEL（默认 deepseek-chat）。
 
 export const maxDuration = 60;
+// 等 AI 接口的时间要比执行上限短，才能在平台中止函数之前返回「生成超时」（test/note-generate.test.js 检查）。
+export const AI_TIMEOUT_MS = 55000;
 
 const ROUND_GUIDE = '按查房记录的行文顺序组织自然段：今日某级别医师查房 → 患者一般情况及主诉 → 专科查体 → 辅助检查 → 医师分析及指示 → 处理意见 → 医师签名。级别按输入填写，未提供时写“今日医师查房”，不编造医师姓名或级别；医师签名留空。分析应联系症状、体征和已提供的检查结果，说明处理理由与后续观察重点，避免把同一计划在多个段落重复抄写。';
 
@@ -41,6 +43,8 @@ const FIELDS = Object.freeze({
   allergies: 200, checks: 400, operativeFacts: 600, extraScope: 10, dailyPhase: 4, sectionNotes: 600
 });
 
+// 页面 js/note.js 在发送前用同一段代码先拦一次。从 IDENTIFIER_PATTERNS 到 findIdentifier 结束两边逐字相同，
+// test/note-generate.test.js 会检查，改动时两边一起改。
 // 常见格式的补充识别只是辅助，不能保证识别所有身份信息。
 const IDENTIFIER_PATTERNS = [
   [/\d{6}[\s-]?\d{8}[\s-]?\d{3}[\dXx]/, '身份证号'],
@@ -266,7 +270,7 @@ function aiConfig(env) {
   return {key, url: base.replace(/\/+$/, '') + '/chat/completions', model};
 }
 
-export function createNoteHandler({fetchImpl = globalThis.fetch, env = process.env, timeoutMs = 55000, quota = consumeNoteQuota, modelCatalog = createModelCatalog(fetchImpl), caseHandler = null} = {}) {
+export function createNoteHandler({fetchImpl = globalThis.fetch, env = process.env, timeoutMs = AI_TIMEOUT_MS, quota = consumeNoteQuota, modelCatalog = createModelCatalog(fetchImpl), caseHandler = null} = {}) {
   let privateCaseHandler = caseHandler;
   return async function handler(req, res) {
     if (req.query?.resource === 'cases') {

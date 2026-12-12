@@ -102,8 +102,33 @@ export function htmlSinkCounts(files = trackedFiles()) {
   return counts;
 }
 
+// ---------- 五、页面无障碍基线 ----------
+// AGENTS.md 第 8 节：lang="zh-CN"、viewport-fit=cover，「跳到主要内容」链接是 <body> 里的
+// 第一个元素（只允许 <script> 在它前面），并指向页面唯一的 <main>。
+// 只查完整页面；home.html 由构建从 index.html 生成，workstation-sections.html 是模板片段。
+const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function pageBaselineIssues(html) {
+  const out = [];
+  if (!/<html\b[^>]*\blang="zh-CN"/i.test(html)) out.push('<html> 缺少 lang="zh-CN"');
+  const viewport = html.match(/<meta\b[^>]*\bname="viewport"[^>]*>/i);
+  if (!viewport || !/viewport-fit=cover/.test(viewport[0])) out.push('viewport 缺少 viewport-fit=cover');
+  const body = html.match(/<body\b[^>]*>([\s\S]*)/i);
+  const first = body && body[1].replace(/^(?:\s|<script\b[^>]*><\/script>)+/i, '').match(/^<a\b[^>]*>/i);
+  const target = first && /\bclass="[^"]*\b(?:skip-link|ws-skip)\b/.test(first[0]) && first[0].match(/\bhref="#([^"]+)"/);
+  if (!target) return [...out, '<body> 里第一个元素应是「跳到主要内容」链接（<a class="skip-link" href="#主内容id">）'];
+  const elements = html.match(new RegExp(`<[a-z]+\\b[^>]*\\sid="${escapeRegExp(target[1])}"`, 'gi')) || [];
+  if (elements.length !== 1 || !/^<main\b/i.test(elements[0])) out.push(`跳转链接的目标 #${target[1]} 应是页面里唯一的 <main>`);
+  return out;
+}
+export function pageBaselineProblems(files = trackedFiles()) {
+  return files.filter(f => f.endsWith('.html')).flatMap(file => {
+    const html = read(file);
+    return /^<!doctype html>/i.test(html) ? pageBaselineIssues(html).map(issue => `${file}：${issue}`) : [];
+  });
+}
+
 export function allProblems() {
-  return [...textProblems(), ...syntaxProblems(), ...forbiddenProblems()];
+  return [...textProblems(), ...syntaxProblems(), ...forbiddenProblems(), ...pageBaselineProblems()];
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
