@@ -118,7 +118,6 @@
         items:['通用场景'],
         reserve:[]
       }
-    // 还没有模板的分类先不显示，等有内容后自动出现。
     ].filter((section)=>section.items.length||section.reserve.length);
     const slugToDept=Object.fromEntries(departments.map((d)=>[d.slug,d.name]));
     const deptToSlug=Object.fromEntries(departments.map((d)=>[d.name,d.slug]));
@@ -1097,8 +1096,8 @@
       render();
     };
 
-    // Rebuild the orthopedic drawer after all expansion scripts have loaded.
-    // app.js renders the original trauma-only sidebar before later disease batches exist.
+    // index.html ships a fixed starter list in the orthopedic drawer; rebuild it
+    // from orthoSections so it lists every published category.
     const orthoDrawer=document.getElementById('sidebar');
     if(orthoDrawer){
       orthoDrawer.innerHTML=

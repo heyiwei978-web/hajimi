@@ -239,7 +239,6 @@ globalThis.HajimiWriterCore = (() => {
   // 当前装着且与主体兼容的文书；不兼容的（非手术主体上的手术文书）收起但保留草稿。
   const docList = state => presentKeys(state).filter(key => compatible(state, key));
   const hiddenDocs = state => presentKeys(state).filter(key => !compatible(state, key));
-  // 还能加的文书类型（与主体兼容且尚未装上的；日常病程总可以再加一份）。
   const addableTypes = state => DOCS.filter(doc => (doc.repeat || !state.docs[doc.type]) && (!doc.surgery || isSurgery(state))).map(doc => doc.type);
 
   /* ---- 槽位与段落：每个栏目是一个槽，槽里可以装多段配件；阶段 M1 只有自由段落。 ---- */
@@ -259,7 +258,6 @@ globalThis.HajimiWriterCore = (() => {
     if (segment.text.trim()) target.na = false;
     return segment;
   }
-  // 槽里第一段（没有时新建），用于只需要一段文字的场合。
   function firstSegment(state, doc, slotId) {
     return slot(doc, slotId).segments[0] || addSegment(state, doc, slotId);
   }

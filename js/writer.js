@@ -517,7 +517,6 @@
       ...ordered.map(pack => el('option', {value: pack.id, text: (pack.extends ? '　↳ ' : '') + pack.title})));
     showRelated();
   }
-  // 选中的病种包有关联包时列出，点一下即切换。
   function showRelated() {
     const box = $('writerPackRelated');
     const related = Packs.relatedOf(Packs.byId($('writerPack').value));
@@ -674,7 +673,6 @@
         Object.assign(segment, {params: {values, sides}, generated: text, checkedSig: ''});
       } else {
         const slot = Core.slot(doc, field.id);
-        // 槽里只有一段空白自由段落时，用配件替换它。
         if (slot.segments.length === 1 && slot.segments[0].module === 'free' && !slot.segments[0].text.trim()) slot.segments = [];
         Core.addSegment(state, doc, field.id, {module: module.id, params: {values, sides}, text, sideDependent: Boolean(module.side)});
       }
@@ -874,7 +872,6 @@
       event.preventDefault();
       event.returnValue = '';
     });
-    // 截止时间按分钟刷新。
     setInterval(() => { renderTodo(); renderDeadline(); }, 60000);
   }
 

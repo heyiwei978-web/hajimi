@@ -53,7 +53,6 @@ globalThis.HajimiWriterModules = (() => {
     return list;
   }
 
-  // 登记配件；格式不对的配件不登记，返回问题列表。
   function register(modules) {
     const errors = [];
     for (const module of modules) {

@@ -383,7 +383,6 @@
     if(route[0]==='ecg.html')route[0]='ecg';
     return route;
   }
-  // 只有心电图首页（/ecg）不需要资料包。
   const needsData=()=>{const route=currentRoute();return !(route[0]==='ecg'&&route.length===1);};
   function view(){
     const route=currentRoute();
