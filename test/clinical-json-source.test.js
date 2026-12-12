@@ -15,7 +15,7 @@ const index=JSON.parse(fs.readFileSync(new URL('index.json',sourceDir),'utf8'));
 
 test('the build reads the per-disease JSON source, one file per department and disease',()=>{
   assert(hasClinicalJsonSource());
-  const source=loadBuildSource(fs.readFileSync(new URL('index.html',root),'utf8'));
+  const source=loadBuildSource();
   assert(source.sourceFiles.some(file=>file.path===CLINICAL_SOURCE_DIR+'index.json'));
   assert.equal(source.records.length,index.sequence.reduce((sum,[,count])=>sum+count,0));
   assert.equal(source.renderedBodies.length,source.records.length);

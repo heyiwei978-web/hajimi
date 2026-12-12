@@ -204,10 +204,6 @@
         '<p>'+escape(textOf(item,field))+'</p></div>').join('')+
       '</article>').join('')+extra;
   }
-  // Intentionally identity-only; prevent source text and full-record copy from
-  // gaining contradictory claims when a sample patient denies a condition.
-  function compose(record,original){return original;}
-  // The option bar shown above the record.
   // The 特殊检查 column beside the chronic-condition options.
   function examHtml(){
     if(!examItems().length)return '';
@@ -458,7 +454,7 @@
   // Login, logout or a saved edit re-renders the boxes (edit buttons and wording).
   if(typeof root.addEventListener==='function')root.addEventListener('hajimi:supplements-changed',()=>{if(!editing){drawn='';redraw();}});
   root.HAJIMI_COMORBIDITIES=Object.freeze({
-    modules,stages,compose,html,sideHtml,bind,setChapter,stageFor,renderSelected,separateText,boxText,
+    modules,stages,html,sideHtml,bind,setChapter,stageFor,renderSelected,separateText,boxText,
     selected:()=>[...chosen],selectedExams:()=>[...exams],stage:()=>stage
   });
 })(typeof window!=='undefined'?window:globalThis);
