@@ -44,7 +44,7 @@ test('数值校验与单位提示不做换算', () => {
   assert.equal(Values.unitDiffers({itemId: '', unit: '任意'}, items), false, '自定义项目不提示');
 });
 
-test('入院记录：生命体征取 24 小时内每项最早一次；辅助检查含院外结果、止于手术开始', () => {
+test('入院记录：生命体征取 24 小时内每项最早一次；实验室检查含院外结果、止于手术开始；出入量列在辅助检查', () => {
   const state = surgeryCase();
   const t1 = add(state, '体温', '2026-12-06T08:10', {itemId: 'vital:temp', unit: '℃'});
   add(state, '体温', '2026-12-06T14:00', {itemId: 'vital:temp', unit: '℃'});
@@ -56,12 +56,15 @@ test('入院记录：生命体征取 24 小时内每项最早一次；辅助检�
   const vitals = Values.candidates(state, 'admission', 'vitals', items);
   assert.deepEqual(vitals.inside, [t1]);
   assert.equal(vitals.others.length, 6);
-  assert.deepEqual(Values.candidates(state, 'admission', 'aux', items).inside, [outside, hb], '体征不进入辅助检查');
-  // 手术开始早于入院后 24 小时，则辅助检查止于手术开始前。
+  assert.deepEqual(Values.candidates(state, 'admission', 'labs', items).inside, [outside, hb], '体征不进入实验室检查');
+  const drain = add(state, '引流量', '2026-12-06T10:00', {itemId: 'output:drain', unit: 'mL', period: '过去 24 小时'});
+  assert.deepEqual(Values.candidates(state, 'admission', 'aux', items).inside, [drain], '检验不进入辅助检查，出入量照旧列在辅助检查');
+  assert.deepEqual(Values.candidates(state, 'admission', 'labs', items).inside, [outside, hb], '出入量不进入实验室检查');
+  // 手术开始早于入院后 24 小时，则实验室检查止于手术开始前。
   state.facts.surgeryStartAt = '2026-12-06T12:00';
   add(state, '钾', '2026-12-06T11:59', {unit: 'mmol/L'});
   add(state, '钾', '2026-12-06T12:00', {unit: 'mmol/L'});
-  assert.deepEqual(ids(Values.candidates(state, 'admission', 'aux', items).inside), ['血红蛋白@12-01 10:00', '血红蛋白@12-06 09:00', '钾@12-06 11:59']);
+  assert.deepEqual(ids(Values.candidates(state, 'admission', 'labs', items).inside), ['血红蛋白@12-01 10:00', '血红蛋白@12-06 09:00', '钾@12-06 11:59']);
 });
 
 test('首次病程 8 小时、主治查房 48 小时，均取最近一次且不越过手术开始', () => {
