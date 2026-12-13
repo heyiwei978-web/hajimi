@@ -28,22 +28,14 @@
 生产平台：Vercel  
 生产域名：`wdyxzl.icu`
 
-此仓库作为 hajimi 网站的唯一源码。后续修改先完成本地验证并提交 GitHub；Git 合并与生产发布分别审阅和授权。
-
-敏感配置只保存在 Vercel Environment Variables，不提交到仓库。
-
-GitHub 已连接 Vercel，采用**合并即上线**：PR 合并到 `main` 后，Vercel 自动构建并发布到生产。合并前须确认 CI 全部通过、预览部署检查无误；`vercel.json` 仍禁用若干历史分支的自动部署。详见[发布与核验流程](docs/deployment-workflow.md)。
-
+此仓库为站点唯一源码。PR 合并到 main 即自动上线；医学审核、CI、预览及负责人授权见 [AGENTS.md](AGENTS.md) 第 0、6、9 节及[发布流程](docs/deployment-workflow.md)。敏感配置只保存在 Vercel Environment Variables。
 
 ## 开发与检查
 
-- `npm run build`：生成 `home.html` 和 `dist/`。Vercel 默认运行此命令；`/bl` 及旧的病种链接显示暂停提示，模板正文与目录不打包。
-- `npm run build:local`：生成包括完整病历模板的本地 `dist/`。本地启动 API 时可设置 `HAJIMI_ENABLE_RECORD_TEMPLATES=1`，使用隔离的测试数据调试模板 CMS。
-- `npm test`：验证安全边界、病历生成链、首页构建与搜索过滤。
-- `npx playwright install chromium` 后执行 `npm run test:browser`：验证手机和电脑卡片边框、中文搜索、分页、弹窗、键盘操作和打印布局。可通过 `CHROMIUM_EXECUTABLE_PATH` 使用本机 Chromium。GitHub Actions 自动运行这两类检查。
-- 本地完整版仍通过 `/bl` 加载病历；首页入口维护在 `index.html`，`home.html` 由构建生成。
-- 本地预览应服务 `dist/`，根据 `vercel.json` 路由到对应页面；API 仍位于仓库根目录的 `api/`。
-- 修改 HTML 后请先运行构建，再检查电脑和手机端的组件边界、搜索、病历预览及临床工具。
+- 安装、代码检查、单元测试、浏览器回归：见 [AGENTS.md](AGENTS.md) 第 4 节及 `package.json`。
+- `npm run build`：生成 `home.html` 和 `dist/`；默认发布不打包已暂停的病历模板正文与目录。
+- `npm run build:local`：生成包括完整病历模板的本地 `dist/`；本地 API 可设置 `HAJIMI_ENABLE_RECORD_TEMPLATES=1`，仅使用隔离测试数据。
+- 本地预览服务 `dist/`，按 `vercel.json` 路由；API 位于 `api/`。首页入口维护在 `index.html`。
 
 ## 管理资料保护
 
@@ -55,7 +47,7 @@ GitHub 已连接 Vercel，采用**合并即上线**：PR 合并到 `main` 后，
 
 ## 病历按需加载
 
-- 原始病历及质量修订脚本继续按 `index.html` 中的顺序维护。构建时运行完整生成与检查链，生成按科室划分的目录和按病种划分的正文文件。
+- 启用模板的本地构建以 `content/clinical-library/source/` 为正文来源，由 `scripts/clinical-compiler.mjs` 生成按科室划分的目录和按病种划分的正文文件。医学修订按 [受控更新流程](docs/clinical-identity-ledger-update-plan.md) 执行。
 - 发布页面仅加载当前科室目录，进入病种或点击预览/复制时才读取相应正文。跨科室搜索按需补充其他科室目录。
 - 发布资源使用内容摘要命名，资料更新后自动切换新文件；加载失败支持重试，通用场景继续在浏览器内应用患者信息。
 - 自动检查逐份比较全部 5,159 条记录的字段、正文与特殊病例顺序，确保数据拆分不改变病历。
