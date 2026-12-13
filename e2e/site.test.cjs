@@ -3705,18 +3705,23 @@ test('writer adds and removes documents and segments around the case core', asyn
     await page.locator('#writerAddDoc').click();
     assert.match(await todo.innerText(), /主治医师首次查房记录/);
     assert.equal(await page.locator('#writerDocTitle').innerText(), '主治医师首次查房记录');
-    // 一个槽装两段，逐段核对后整栏才算已核对。
-    const plan = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^诊疗意见$/})});
-    await plan.locator('.writer-input').first().fill('虚构意见甲');
-    await plan.getByRole('button',{name:'诊疗意见 加一段'}).click();
-    await plan.getByRole('textbox',{name:'诊疗意见 第 2 段'}).fill('虚构意见乙');
-    await plan.getByRole('button',{name:'标为已核对 诊疗意见 第 1 段'}).click();
-    assert.equal(await plan.getAttribute('data-status'), 'pending');
-    await plan.getByRole('button',{name:'标为已核对 诊疗意见 第 2 段'}).click();
-    assert.equal(await plan.getAttribute('data-status'), 'checked');
-    await plan.getByRole('button',{name:'上移诊疗意见 第 2 段'}).click();
-    assert.equal(await plan.getByRole('textbox',{name:'诊疗意见 第 1 段'}).inputValue(), '虚构意见乙');
-    await plan.getByRole('button',{name:'复制本栏'}).click();
+    // 查房记录在院内是一个框：一个槽装两段，逐段核对后整栏才算已核对。
+    assert.deepEqual(await page.locator('.writer-field-card .writer-slot-title').allInnerTexts(), ['查房记录']);
+    const record = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^查房记录$/})});
+    await record.locator('.writer-input').first().fill('虚构意见甲');
+    await record.getByRole('button',{name:'查房记录 加一段'}).click();
+    await record.getByRole('textbox',{name:'查房记录 第 2 段'}).fill('虚构意见乙');
+    await record.getByRole('button',{name:'标为已核对 查房记录 第 1 段'}).click();
+    assert.equal(await record.getAttribute('data-status'), 'pending');
+    await record.getByRole('button',{name:'标为已核对 查房记录 第 2 段'}).click();
+    assert.equal(await record.getAttribute('data-status'), 'checked');
+    await record.getByRole('button',{name:'上移查房记录 第 2 段'}).click();
+    assert.equal(await record.getByRole('textbox',{name:'查房记录 第 1 段'}).inputValue(), '虚构意见乙');
+    await record.getByRole('button',{name:'复制本栏'}).click();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()), '虚构意见乙\n虚构意见甲');
+    // 只有一个框，整份复制不带栏名。
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份主治医师首次查房记录/);
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()), '虚构意见乙\n虚构意见甲');
     // 有内容的文书移除前确认；取消则保留。
     page.once('dialog', dialog => dialog.dismiss());

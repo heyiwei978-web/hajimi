@@ -26,9 +26,10 @@ test('八类文书与模拟院内空白文书的栏目分类一致', () => {
   assert.deepEqual(Core.DOCS.map(doc => doc.title),
     ['入院记录', '首次病程记录', '主治医师首次查房记录', '术前小结', '手术记录', '术后首次病程记录', '日常病程记录', '出院记录']);
   // docs/record-writer-hospital-blank-20261206.md「汇总」：锁定 / 引用 / 书写 / 需核对并复制的必填栏；
-  // 此后的调整见 docs/record-writer-fields-20261213.md（入院记录多了引用栏「实验室检查」）。
-  const summary = {admission: [4, 4, 9, 8], first: [2, 1, 4, 4], attending: [2, 0, 4, 3], preop: [2, 4, 3, 3],
-    operation: [2, 5, 4, 3], postop: [2, 0, 3, 3], daily: [3, 0, 5, 4], discharge: [2, 2, 4, 4]};
+  // 此后的调整见 docs/record-writer-fields-20261213.md（入院记录多了引用栏「实验室检查」；
+  // 主治医师首次查房记录、日常病程记录各合成一个书写框）。
+  const summary = {admission: [4, 4, 9, 8], first: [2, 1, 4, 4], attending: [2, 0, 2, 1], preop: [2, 4, 3, 3],
+    operation: [2, 5, 4, 3], postop: [2, 0, 3, 3], daily: [3, 0, 2, 1], discharge: [2, 2, 4, 4]};
   for (const doc of Core.DOCS) {
     const count = kind => doc.fields.filter(field => field.kind === kind).length;
     const core = doc.fields.filter(field => field.kind === 'write' && field.required && field.input !== 'select').length;
@@ -182,6 +183,23 @@ test('整份复制：须全部核对，省略不适用和留空的院内引用�
   assert.equal(result.text, '术中诊断：虚构intraDiagnosis\n\n手术名称：\n虚构手术名称\n\n手术经过、术中所见及处理：\n虚构process\n\n出血量、输血、引流：虚构一；虚构二');
   assert.equal(Core.fieldText(byId(fields, 'blood'), '  甲 \n\n 乙  '), '甲；乙');
   assert.equal(Core.fieldText(byId(fields, 'process'), '\n甲  \n乙\n'), '甲\n乙');
+});
+
+test('主治医师首次查房记录、日常病程记录各是一个书写框：整份复制不带栏名，各段逐行拼接、文字不变', () => {
+  for (const type of ['attending', 'daily']) {
+    const {state, lay, doc, fields} = filled(type);
+    assert.deepEqual(fields.map(field => field.id), ['record'], type);
+    put(state, doc, 'record', '虚构病情。');
+    Core.addSegment(state, doc, 'record', {text: '虚构意见。\n虚构计划。'});
+    Core.setChecked(state, doc, fields[0], true);
+    assert.equal(Core.documentText(state, doc, fields).text, '虚构病情。\n虚构意见。\n虚构计划。', type);
+    assert.equal(Core.documentText(state, doc, fields, {labelBreak: false, gap: 'line'}).text, '虚构病情。\n虚构意见。\n虚构计划。', type);
+    // 院内加了附加栏就不止一个框，照常带栏名。
+    lay[type].extras.push({id: 'xnote', name: '附加栏甲', single: true});
+    const more = fieldsOf(Core.normalizeLayout(lay), type);
+    Core.setNotApplicable(doc, byId(more, 'xnote'), true);
+    assert.equal(Core.documentText(state, doc, more).text, byId(more, 'record').label + '：\n虚构病情。\n虚构意见。\n虚构计划。', type);
+  }
 });
 
 test('文书可加可减：按诊疗方式默认配装，非手术收起手术文书但保留草稿', () => {
