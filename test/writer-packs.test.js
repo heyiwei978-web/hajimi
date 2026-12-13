@@ -608,6 +608,32 @@ test('神经损伤病种包统一写营养神经治疗：入院诊疗计划、�
   }
 });
 
+test('入院检验分两栏：化验写实验室检查，影像和心电图写辅助检查；病例特点、术前小结仍合成一句并同步', () => {
+  // 负责人 2026-12-13：辅助检查里的实验室检查单列。
+  for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
+    const {labs, aux} = pack.docs.admission;
+    assert.match(labs || '', /^\{\{#入院检验:/, pack.id + ' 实验室检查写入院检验');
+    assert.doesNotMatch(labs, /心电图|X线|CT|MRI/, pack.id + ' 实验室检查不写心电图和影像');
+    assert.match(aux, /\n心电图示[^\n]*。$/, pack.id + ' 心电图写在辅助检查最后一行');
+    assert.doesNotMatch(aux, /血常规|凝血功能|肝肾功能|电解质/, pack.id + ' 辅助检查不再写化验');
+  }
+  const cases = [
+    ['pack-guke-patella', '入院检验', '血常规示白细胞轻度升高', [['admission', 'labs'], ['first', 'features'], ['preop', 'summary']]],
+    ['pack-guke-cervical', '心电图', '窦性心动过缓', [['admission', 'aux'], ['first', 'features'], ['preop', 'summary']]],
+    ['pack-guke-femoral-shaft', '心电图', '窦性心动过速', [['admission', 'aux'], ['first', 'features'], ['preop', 'summary']]]
+  ];
+  for (const [id, name, value, places] of cases) {
+    const state = freshCase('右侧');
+    Packs.apply(state, Packs.byId(id));
+    const [doc, slot] = places[0];
+    const segment = segmentOf(state, doc, slot);
+    const index = segment.parts.findIndex(part => part.t === 'choice' && part.name === name);
+    assert.ok(index >= 0, id + ' ' + name);
+    Packs.setPart(state, segment, index, segment.parts[index].options.find(option => option.startsWith(value)));
+    for (const [otherDoc, otherSlot] of places) assert.match(segmentOf(state, otherDoc, otherSlot).text, new RegExp(value), id + ' ' + otherDoc + '.' + otherSlot);
+  }
+});
+
 test('同一数值在多份文书里用同名选项，改一处全部跟着变', () => {
   const cases = [
     ['pack-guke-fnf-tha', '髋臼软骨', '轻度退变', [['admission', 'aux'], ['attending', 'opinion'], ['preop', 'indication']]],
