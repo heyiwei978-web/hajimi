@@ -549,7 +549,8 @@
     const previous = target.value;
     const fields = fieldsOf(current).filter(field => field.input !== 'single');
     target.replaceChildren(...fields.map(field => el('option', {value: field.id, text: field.label})));
-    const keep = fields.find(field => field.id === previous) || fields.find(field => field.id === 'aux') || fields[0];
+    const keep = fields.find(field => field.id === previous) || fields.find(field => field.id === 'labs')
+      || fields.find(field => field.id === 'aux') || fields[0];
     if (keep) target.value = keep.id;
     $('writerLabInsert').disabled = !fields.length;
   }

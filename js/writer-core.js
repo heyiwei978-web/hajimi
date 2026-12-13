@@ -1,6 +1,7 @@
 /* 病历书写台（/writer）的栏目结构、核对状态、时限与复制规则。
    只定义空白文书结构和计算规则，不含病例正文；页面与单元测试共用。
-   栏目来自 docs/record-writer-hospital-blank-20261206.md（模拟院内空白文书）。 */
+   栏目来自 docs/record-writer-hospital-blank-20261206.md（模拟院内空白文书），
+   负责人此后的调整见 docs/record-writer-fields-20261213.md。 */
 globalThis.HajimiWriterCore = (() => {
   'use strict';
   const HOUR = 3600000;
@@ -26,9 +27,11 @@ globalThis.HajimiWriterCore = (() => {
       f('personal', '个人史', 'write', {packOmit: true}),
       f('marital', '婚育史、月经史', 'write', {packOmit: true}),
       f('family', '家族史', 'write', {packOmit: true}),
-      f('vitals', '体格检查 · 生命体征', 'ref', {hint: '院内引用护理入院评估'}),
+      f('vitals', '体格检查 · 生命体征', 'ref', {hint: '院内引用护理入院评估', packOmit: true}),
       f('exam', '体格检查 · 系统查体', 'write', {packOmit: true}),
       f('specialty', '专科情况', 'write', {side: true}),
+      // 化验单列「实验室检查」，影像、心电图等仍写辅助检查（负责人 2026-12-13）。
+      f('labs', '实验室检查', 'ref', {required: false, hint: '院外或入院前结果可手写'}),
       f('aux', '辅助检查', 'ref', {required: false, hint: '院外或入院前结果可手写'}),
       f('diagnosis', '初步诊断', 'ref', {source: 'diagnosis'}),
       lockSign
@@ -114,9 +117,16 @@ globalThis.HajimiWriterCore = (() => {
       const extras = Array.isArray(own.extras) ? own.extras
         .filter(item => item && /^x[0-9a-z]{1,12}$/.test(item.id) && typeof item.name === 'string' && item.name.trim())
         .slice(0, 20).map(item => ({id: item.id, name: item.name.trim().slice(0, 40), single: item.single === true})) : [];
-      const ids = [...doc.fields.filter(copyable).map(field => field.id), ...extras.map(item => item.id)];
+      const defaults = doc.fields.filter(copyable).map(field => field.id);
+      const ids = [...defaults, ...extras.map(item => item.id)];
       const order = Array.isArray(own.order) ? own.order.filter((id, index, list) => ids.includes(id) && list.indexOf(id) === index) : [];
-      for (const id of ids) if (!order.includes(id)) order.push(id);
+      // 已存顺序里没有的栏（如后来新增的栏）跟在默认顺序中前一栏的后面，而不是排到最后；附加栏仍排在最后。
+      defaults.forEach((id, index) => {
+        if (order.includes(id)) return;
+        const previous = defaults.slice(0, index).reverse().find(item => order.includes(item));
+        order.splice(previous === undefined ? order.length : order.indexOf(previous) + 1, 0, id);
+      });
+      for (const item of extras) if (!order.includes(item.id)) order.push(item.id);
       const names = {};
       if (own.names && typeof own.names === 'object') {
         for (const id of ids) {
