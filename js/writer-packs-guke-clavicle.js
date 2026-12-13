@@ -19,7 +19,7 @@
   const SHORT = '{{#短缩:约2.2cm|约2cm|约2.5cm}}';
   const FRACTURE = '{side}锁骨中段骨折（AO/OTA 15.2B，伴蝶形骨块），骨折端完全移位，重叠短缩' + SHORT;
 
-  const COMPLAINT = CAUSE + '致{side}锁骨区疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}锁骨区肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

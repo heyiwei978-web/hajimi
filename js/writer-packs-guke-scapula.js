@@ -22,7 +22,7 @@
   const CHEST = '{{#胸部CT:双肺未见挫伤，未见气胸及血胸，肋骨未见骨折|同侧第4、5肋骨骨折，对位尚可，未见气胸及血胸}}';
   const FRACTURE = '{side}肩胛颈及体部骨折（关节外），外侧缘内移' + MEDIAL + '，成角' + ANGLE + '，盂极角' + GPA + '（健侧约40°）';
 
-  const COMPLAINT = CAUSE + '致{side}肩背部疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}肩背部疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -96,7 +96,7 @@
   const CLAV = '{side}锁骨中段骨折，骨折端完全移位，短缩约{{#锁骨短缩:1.5cm|2cm}}';
   const floating = variant([
     ['admission', 'hpi', '伤后即感{side}肩背部疼痛、肿胀，', '伤后即感{side}肩背部及锁骨区疼痛、肿胀，'],
-    ['*', '', '致{side}肩背部疼痛伴活动受限', '致{side}肩背部及锁骨区疼痛伴活动受限'],
+    ['*', '', '致{side}肩背部疼痛伴活动受限', '致{side}肩背及锁骨区疼痛伴活动受限'],
     ['admission', 'specialty', '锁骨、肩锁关节及胸锁关节无压痛，', '{side}锁骨中段肿胀、畸形，压痛明显，可触及骨擦感及异常活动，皮肤完整无顶压；肩锁关节及胸锁关节无压痛，'],
     ['admission', 'aux', '肩胛盂关节面完整，肩峰、喙突、锁骨及肩锁关节未见骨折及脱位。', '肩胛盂关节面完整，肩峰及喙突未见骨折；{side}锁骨正位及头倾30°位X线示' + CLAV + '，肩锁关节对位正常。'],
     ['first', 'features', '锁骨及肩锁关节无压痛，', '锁骨中段压痛、骨擦感及异常活动，'],

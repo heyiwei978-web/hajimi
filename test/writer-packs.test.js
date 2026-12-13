@@ -412,7 +412,7 @@ test('病种包不写不确定的内容：没有「必要时」「如有」「�
   }
 });
 
-test('病种包只写与主诊断有关的内容：主诉照搬病例特点，不写合并症选项，饮食写普通饮食', () => {
+test('病种包只写与主诊断有关的内容：主诉与病例特点同一句，不写合并症选项，饮食写普通饮食', () => {
   // 负责人 2026-12-12：病种包为加快书写，不做完整病历。既往高血压、糖尿病、冠心病等合并症选项，
   // 以及随之而来的糖尿病饮食、低盐低脂饮食、内科（心内科）评估、空腹血糖略高都不写；与主诊断直接相关的既往史照写。
   const sideline = /既往体健|高血压|糖尿病|冠心病|低盐低脂|心内科|内科评估|空腹血糖/;
@@ -427,12 +427,27 @@ test('病种包只写与主诊断有关的内容：主诉照搬病例特点，�
     Packs.apply(state, pack);
     const quote = segmentOf(state, 'first', 'features').text.match(/^患者因“(.+?)”入院/);
     assert.ok(quote, pack.id + ' 病例特点以「患者因“…”入院」开头');
-    assert.equal(segmentOf(state, 'admission', 'complaint').text, quote[1], pack.id + ' 主诉照搬病例特点引号内那句');
+    assert.equal(segmentOf(state, 'admission', 'complaint').text, quote[1], pack.id + ' 主诉与病例特点引号内是同一句');
   }
   // 非典型股骨骨折与长期抗骨质疏松药物有关，骨质疏松症病史照写，不再给合并症选项。
   for (const id of ['pack-guke-atypical-femur', 'pack-guke-atypical-femur-incomplete']) {
     assert.match(Packs.byId(id).docs.first.features, /既往有骨质疏松症病史，/, id);
   }
+});
+
+test('主诉不超过 20 字：创伤写「外伤致」，具体受伤经过只写在现病史', () => {
+  // 负责人 2026-12-13：主诉统一缩短，换成最长的选项也不超过 20 字。
+  for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
+    const complaint = pack.docs.admission.complaint;
+    assert.doesNotMatch(complaint, /致伤原因/, pack.id + ' 主诉不写具体受伤经过');
+    const longest = Packs.parse(complaint).map(part => part.t === 'choice' ? {...part, value: part.options.reduce((a, b) => (b.length > a.length ? b : a))} : part);
+    const text = Packs.render(longest, {side: '右侧'});
+    assert.ok(text.length <= 20, pack.id + ' 主诉 ' + text.length + ' 字：' + text);
+  }
+  const state = freshCase('右侧');
+  Packs.apply(state, Packs.byId('pack-guke-tibial-plateau'));
+  assert.equal(segmentOf(state, 'admission', 'complaint').text, '外伤致右膝肿痛伴活动受限5小时');
+  assert.match(segmentOf(state, 'admission', 'hpi').text, /骑电动车摔倒/, '受伤经过仍写在现病史');
 });
 
 test('桡骨远端、肱骨近端、肘关节恐怖三联征、髌骨、跟骨骨折病种包：只选侧别即生成整套，关键步骤齐全', () => {

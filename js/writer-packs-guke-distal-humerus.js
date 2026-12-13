@@ -22,7 +22,7 @@
   const ULNAR = '小指及环指尺侧半感觉正常，骨间肌及小指展肌肌力正常，夹纸试验阴性';
   const ROM = '{{#出院活动度:约30°～110°|约40°～100°|约20°～120°}}';
 
-  const COMPLAINT = CAUSE + '致{side}肘部疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}肘部肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

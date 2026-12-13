@@ -24,7 +24,7 @@
   const FRACTURE = '{side}三踝骨折（Lauge-Hansen旋后外旋型Ⅳ度，Danis-Weber B型）：腓骨远端下胫腓联合水平斜形骨折，内踝横形骨折，后踝骨块约占胫骨远端关节面30%并台阶移位，距骨向外后方半脱位';
   const FOOT = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，足趾背伸、跖屈有力，足背、足底及足外侧感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}踝部疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}踝部肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

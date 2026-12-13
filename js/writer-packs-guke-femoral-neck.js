@@ -50,7 +50,7 @@
     }
   };
 
-  const COMPLAINT = CAUSE + '致{side}髋部疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}髋部疼痛伴活动受限' + INJURY_TIME;
   function docs(kind) {
     const k = KIND[kind];
     return {

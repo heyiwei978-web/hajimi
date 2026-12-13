@@ -22,7 +22,7 @@
   const TENDON = '{side}股四头肌腱于髌骨上极附着处完全断裂，断端回缩' + RETRACT;
   const DISTAL = '{side}足背动脉搏动可触及，足趾末梢血运良好，踝及足趾背伸、跖屈有力，足背及足底感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}膝部疼痛伴伸膝无力' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}膝部疼痛伴伸膝无力' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

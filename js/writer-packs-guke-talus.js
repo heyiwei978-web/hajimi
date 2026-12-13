@@ -24,7 +24,7 @@
   const FRACTURE = '{side}距骨颈骨折（Hawkins Ⅱ型）：骨折线位于距骨颈，内侧皮质粉碎，远折端向背内侧移位并内翻成角，伴距下关节半脱位，踝关节对位正常';
   const FOOT = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，足趾背伸、跖屈有力，足背及足底感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}踝部及足部疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}踝足部肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

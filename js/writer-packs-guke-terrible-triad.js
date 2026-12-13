@@ -17,7 +17,7 @@
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
   const FRACTURE = '{side}肘关节后脱位（已复位）伴{side}桡骨头粉碎骨折（Mason Ⅲ型）、{side}尺骨冠突骨折（Regan-Morrey Ⅱ型）';
 
-  const COMPLAINT = CAUSE + '致{side}肘部疼痛、畸形伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}肘部疼痛、畸形伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

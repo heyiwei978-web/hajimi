@@ -20,7 +20,7 @@
   const CC = '{{#喙锁间距:较健侧增加约150%|较健侧增加约200%|较健侧增加约120%}}';
   const INJURY = '{side}肩锁关节脱位（Rockwood ' + TYPE + '），锁骨远端向上移位，喙锁间距' + CC;
 
-  const COMPLAINT = CAUSE + '致{side}肩部疼痛、畸形伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}肩部疼痛、畸形伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

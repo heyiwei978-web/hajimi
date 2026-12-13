@@ -16,7 +16,7 @@
   const FIX = '{{#内固定:克氏针钢丝“8”字张力带|空心螺钉联合钢丝张力带}}';
   const FRACTURE = '{side}髌骨横形骨折（AO/OTA 34C1），骨折分离约{{#分离:8mm|5mm|12mm}}，关节面台阶约{{#台阶:3mm|2.5mm|4mm}}';
 
-  const COMPLAINT = CAUSE + '致{side}膝前疼痛、肿胀伴伸膝不能' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}膝前肿痛伴伸膝不能' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

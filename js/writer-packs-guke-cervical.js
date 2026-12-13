@@ -24,7 +24,7 @@
   const MOTOR = '双侧屈肘肌肌力5级，伸腕肌肌力4级，伸肘肌及中指屈指肌肌力2级，小指外展肌肌力1级；双侧屈髋肌、伸膝肌肌力2级，踝背伸肌、拇长伸肌及踝跖屈肌肌力1级';
   const ASIA = 'ASIA分级C级，神经损伤平面C6';
 
-  const COMPLAINT = CAUSE + '致颈部疼痛伴四肢麻木无力' + INJURY_TIME;
+  const COMPLAINT = '外伤致颈部疼痛伴四肢麻木无力' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

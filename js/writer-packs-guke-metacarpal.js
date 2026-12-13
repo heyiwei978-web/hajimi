@@ -18,7 +18,7 @@
   const BONE = '{{#掌骨:第五掌骨|第四掌骨|第三掌骨|第二掌骨}}';
   const FRACTURE = '{side}' + BONE + '干{{#骨折形态:长斜形|螺旋形}}骨折，短缩约{{#短缩:5mm|4mm|6mm}}，伴旋转畸形';
 
-  const COMPLAINT = CAUSE + '致{side}手背疼痛、肿胀伴握拳受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}手背肿痛伴握拳受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

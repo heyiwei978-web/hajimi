@@ -16,7 +16,7 @@
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
   const FRACTURE = '{side}跟骨关节内骨折（Sanders Ⅱ型，后关节面塌陷移位约{{#塌陷:3mm|4mm|5mm}}），Böhler角约{{#Böhler角:10°|5°|15°}}，Gissane角约{{#Gissane角:140°|145°|135°}}，跟骨增宽、高度丢失';
 
-  const COMPLAINT = CAUSE + '致{side}足跟疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}足跟肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

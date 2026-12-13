@@ -20,7 +20,7 @@
   const FRACTURE = '{side}尺桡骨干双骨折（桡骨中1/3{{#桡骨形态:横形|短斜形}}骨折、尺骨中1/3{{#尺骨形态:横形|短斜形}}骨折，AO/OTA 2R2A、2U2A），骨折端移位、成角';
   const NEURO = '桡动脉搏动可触及，手指末梢血运良好，正中神经、尺神经及桡神经支配区感觉运动正常';
 
-  const COMPLAINT = CAUSE + '致{side}前臂疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}前臂肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

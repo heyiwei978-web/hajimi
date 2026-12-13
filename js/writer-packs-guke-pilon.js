@@ -26,7 +26,7 @@
   const FRACTURE = '{side}胫骨Pilon骨折（AO/OTA 43C2型，关节面单一矢状面劈裂、台阶约4mm，干骺端粉碎）伴腓骨远端横形骨折，胫骨远端短缩移位';
   const FOOT = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，足趾背伸、跖屈有力，足背及足底感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}踝部疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}踝部肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

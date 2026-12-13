@@ -23,7 +23,7 @@
   const FRACTURE = '{side}股骨干中段横形骨折（AO/OTA 32A3型），骨折端短缩、成角移位';
   const DISTAL = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，踝及足趾背伸、跖屈有力，足背及足底感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}大腿疼痛、畸形伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}大腿疼痛、畸形伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

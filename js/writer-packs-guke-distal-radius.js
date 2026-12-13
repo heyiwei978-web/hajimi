@@ -18,7 +18,7 @@
   const FRACTURE = '{side}桡骨远端关节内骨折（AO/OTA 2R3C1型，远折端向背侧移位），' + ULNA;
   const REDUCED = '复位后X线示桡骨短缩约{{#短缩:4mm|5mm|3.5mm}}，背倾约{{#背倾:15°|12°|20°}}，关节面台阶约{{#台阶:2.5mm|3mm}}';
 
-  const COMPLAINT = CAUSE + '致{side}腕部疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}腕部肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

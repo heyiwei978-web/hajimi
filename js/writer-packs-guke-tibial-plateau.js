@@ -24,7 +24,7 @@
   const NUMB = '{{#感觉障碍:感觉减退|感觉消失}}';
 
   // 两个病种包按同一套结构生成；nerve 为 true 时是伴腓总神经损伤的关联包。
-  const COMPLAINT = CAUSE + '致{side}膝疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}膝肿痛伴活动受限' + INJURY_TIME;
   function docs(nerve) {
     const neuroExam = nerve
       ? '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好；{side}踝背伸肌力' + DORSI + '，伸拇、伸趾肌力' + TOE + '，足外翻肌力减弱，呈足下垂，小腿前外侧及足背' + NUMB + '（第1、2趾蹼背侧明显），踝跖屈、屈趾肌力及足底感觉正常'

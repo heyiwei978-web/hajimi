@@ -23,7 +23,7 @@
   const INJURY = '耻骨联合分离约3.5cm，{side}侧骶髂关节前方间隙增宽，后方骶髂关节间隙正常，骶骨及髂骨未见骨折';
   const NEURO = '双下肢感觉运动正常，足背动脉及胫后动脉搏动可触及';
 
-  const COMPLAINT = CAUSE + '致骨盆部疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致骨盆部疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

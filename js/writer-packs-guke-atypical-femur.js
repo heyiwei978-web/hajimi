@@ -28,7 +28,7 @@
   const CRITERIA = '符合美国骨与矿物质研究学会（ASBMR）非典型股骨骨折诊断标准';
   const DISTAL = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，踝及足趾背伸、跖屈有力，足背及足底感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}大腿疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '{side}大腿疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -101,7 +101,7 @@
   // 关联包：不完全性非典型股骨骨折（外侧皮质增厚伴横行骨折线、持续负重痛），择期预防性长头髓钉固定，不需复位。
   const FRACTURE_INC = '{side}股骨转子下外侧皮质局限性增厚（“鸟嘴样”改变），其内可见横行透亮骨折线，骨折线未贯穿内侧皮质，骨折无移位';
   const incomplete = variant([
-    ['*', '', '“' + CAUSE + '致{side}大腿疼痛伴活动受限' + INJURY_TIME + '”', '“{side}大腿前外侧疼痛' + PRODROME + '”'],
+    ['*', '', '“' + COMPLAINT + '”', '“{side}大腿前外侧疼痛' + PRODROME + '”'],
     ['admission', 'complaint', COMPLAINT, '{side}大腿前外侧疼痛' + PRODROME],
     ['first', 'features', '，伤前' + PRODROME + '大腿前外侧行走后隐痛。查体：{side}下肢短缩外旋畸形，大腿近端肿胀、压痛，可触及骨擦感，', '，无外伤史。查体：{side}股骨转子下外侧局限性压痛，无畸形及骨擦感，单腿站立时大腿外侧疼痛加重，'],
     ['admission', 'hpi', '{side}大腿前外侧行走后隐痛，休息后缓解，未诊治。' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}大腿剧烈疼痛、畸形，不能站立及行走，无昏迷、胸痛及其他部位疼痛。{{急诊X线提示股骨转子下骨折，收入院|外院X线提示股骨转子下骨折，转入我院}}。', '{side}大腿前外侧行走及负重时疼痛，休息后缓解，近2周疼痛加重，夜间亦感疼痛，无外伤史。{{门诊X线提示股骨转子下外侧皮质增厚伴骨折线，收入院|外院X线提示股骨转子下外侧皮质增厚伴骨折线，转入我院}}。'],

@@ -20,7 +20,7 @@
   const FRACTURE = '{side}肱骨中段骨折（AO/OTA {{#AO分型:12A3|12A2}}，{{#骨折形态:横形|短斜形}}），骨折端移位';
   const RADIAL = '伸腕、伸指及伸拇有力，虎口区背侧感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}上臂疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}上臂肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

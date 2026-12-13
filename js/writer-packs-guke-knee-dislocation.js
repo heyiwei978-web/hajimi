@@ -23,7 +23,7 @@
   const LIGAMENT = '前交叉韧带、后交叉韧带完全断裂伴后外侧复合体（外侧副韧带、腘肌腱及后外侧关节囊）损伤，内侧副韧带完整';
   const NERVE = '{side}足背动脉及胫后动脉搏动可触及，足背伸、拇趾背伸有力，足背及小腿外侧感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}膝关节疼痛伴不稳' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}膝关节疼痛伴不稳' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

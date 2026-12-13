@@ -24,7 +24,7 @@
   const FOOT = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，足趾背伸、跖屈有力，足背及足底感觉正常';
   const FIXATION = 'Lisfranc螺钉、第2和第3跖跗关节背侧桥接钢板及第4和第5跖跗关节克氏针固定';
 
-  const COMPLAINT = CAUSE + '致{side}足中部疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}足中部肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

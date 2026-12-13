@@ -17,7 +17,7 @@
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
   const FRACTURE = '{side}肱骨近端骨折（Neer三部分骨折：外科颈骨折伴大结节骨折，大结节向后上移位约{{#大结节移位:8mm|6mm|10mm}}，肱骨头内翻）';
 
-  const COMPLAINT = CAUSE + '致{side}肩部疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}肩部疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

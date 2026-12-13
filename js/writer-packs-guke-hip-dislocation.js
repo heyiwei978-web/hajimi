@@ -20,7 +20,7 @@
   const REDUCED = '{side}髋关节同心圆复位，关节间隙对称，关节内无游离骨块，髋臼及股骨头未见骨折';
   const NERVE = '{side}足背伸、跖屈及拇趾背伸肌力5级，小腿及足部感觉正常，足背动脉搏动可触及';
 
-  const COMPLAINT = CAUSE + '致{side}髋部疼痛、畸形伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}髋部疼痛、畸形伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

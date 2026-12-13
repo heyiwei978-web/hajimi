@@ -17,7 +17,7 @@
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
   const FRACTURE = '{side}腕舟骨腰部骨折（Herbert B2型），骨折端移位约{{#移位:1.5mm|2mm|1.2mm}}，侧位舟骨内角约{{#舟骨内角:40°|38°|45°}}';
 
-  const COMPLAINT = CAUSE + '致{side}腕桡侧疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}腕桡侧疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

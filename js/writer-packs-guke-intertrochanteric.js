@@ -21,7 +21,7 @@
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
   const FRACTURE = '{side}股骨粗隆间骨折（AO/OTA ' + AO + '，' + PATTERN + '）';
 
-  const COMPLAINT = CAUSE + '致{side}髋部疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}髋部疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

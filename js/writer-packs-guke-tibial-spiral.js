@@ -19,7 +19,7 @@
   const PM_SIZE = '{{#后踝骨块:约占关节面15%，移位约1mm|约占关节面10%，无明显移位|约占关节面25%，移位约2mm}}';
   const PM_FIX = '{{#后踝固定:由前向后经皮置入空心拉力螺钉2枚|经后外侧入路置入支撑钢板}}';
 
-  const COMPLAINT = CAUSE + '致{side}小腿疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}小腿肿痛伴活动受限' + INJURY_TIME;
   function docs(pm) {
     const fracture = '{side}胫骨下1/3螺旋形骨折（AO/OTA 42A1）、{side}腓骨上段骨折';
     const ankleCt = pm

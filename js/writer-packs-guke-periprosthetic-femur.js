@@ -25,7 +25,7 @@
   const CLASS = 'Vancouver B1型（股骨柄稳定、骨量良好）';
   const DISTAL = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，踝及足趾背伸、跖屈有力，足背及足底感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}大腿疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}大腿疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -103,7 +103,7 @@
     ['admission', 'hpi', docs.admission.hpi, '患者' + THA_YEARS + '前因{{膝关节骨关节炎|类风湿关节炎}}于外院行{side}全膝关节置换术，术后恢复良好，伤前{side}膝部无疼痛，可独立行走。' + INJURY_TIME + '前' + CAUSE + '，{side}膝部着地，伤后即感{side}膝部及大腿远端疼痛、肿胀、畸形，不能站立行走，无昏迷、胸痛及其他部位疼痛。{{急诊X线提示膝关节置换术后股骨假体周围骨折，收入院|外院X线提示膝关节置换术后股骨假体周围骨折，转入我院}}。伤后神志清楚，精神欠佳，大小便正常。'],
     ['admission', 'specialty', docs.admission.specialty, '{side}膝前正中可见陈旧手术瘢痕，愈合良好，无红肿及窦道。{side}膝部及大腿远端明显肿胀，大腿远端成角畸形，股骨髁上压痛明显，可触及骨擦感及异常活动，{side}膝关节因疼痛活动受限，大腿及小腿张力不高。' + DISTAL + '。骶尾部及足跟皮肤完整，无压红。'],
     ['admission', 'aux', docs.admission.aux, '{side}股骨全长正侧位及膝关节正侧位X线、CT示' + FRACTURE_KNEE + '，' + CLASS_KNEE + '；与既往随访X线比较股骨假体位置无改变，股骨假体为后稳定型（髁间封闭），胫骨假体位置良好。胸部X线{{未见明显异常|示双肺纹理增多}}。\n' + LABS + '，红细胞沉降率及C反应蛋白正常。'],
-    ['first', 'features', docs.first.features, '患者因“' + CAUSE + '致{side}膝部疼痛伴活动受限' + INJURY_TIME + '”入院，' + THA_YEARS + '前行{side}全膝关节置换术，伤前无膝部疼痛。查体：{side}膝前陈旧瘢痕愈合良好，{side}膝部及大腿远端肿胀、成角畸形，股骨髁上压痛，可触及骨擦感，足背动脉搏动及足趾感觉运动正常。影像示' + FRACTURE_KNEE + '，' + CLASS_KNEE + '。' + LABS + '，红细胞沉降率及C反应蛋白正常。'],
+    ['first', 'features', docs.first.features, '患者因“外伤致{side}膝部疼痛伴活动受限' + INJURY_TIME + '”入院，' + THA_YEARS + '前行{side}全膝关节置换术，伤前无膝部疼痛。查体：{side}膝前陈旧瘢痕愈合良好，{side}膝部及大腿远端肿胀、成角畸形，股骨髁上压痛，可触及骨擦感，足背动脉搏动及足趾感觉运动正常。影像示' + FRACTURE_KNEE + '，' + CLASS_KNEE + '。' + LABS + '，红细胞沉降率及C反应蛋白正常。'],
     ['first', 'basis', docs.first.basis, '1. {side}全膝关节置换术后' + THA_YEARS + '，跌倒伤后{side}膝部及大腿远端疼痛、肿胀、畸形，不能站立行走。\n2. 查体{side}大腿远端成角畸形，股骨髁上压痛、骨擦感及异常活动。\n3. X线及CT示' + FRACTURE_KNEE + '。'],
     ['first', 'differential', docs.first.differential, '1. 股骨假体松动（Lewis-Rorabeck Ⅲ型）：伤前无膝部疼痛，X线示股骨假体无移位、假体周围无透亮线及骨溶解，不支持，术中透视复核假体稳定性。\n2. 假体周围感染：伤前无膝部疼痛及发热，瘢痕愈合良好，红细胞沉降率及C反应蛋白正常，不支持。\n3. 胫骨假体周围骨折：X线示胫骨假体周围骨质完整，可排除。'],
     ['attending', 'condition', docs.attending.condition, '患者诉{side}膝部疼痛{{经镇痛后可耐受|较入院时减轻}}，无发热、胸闷及气促，神志清楚，饮食、大小便正常。查体：托板固定在位，{side}膝部及大腿远端肿胀，足背动脉搏动及足趾感觉运动正常，骶尾部及足跟皮肤完整。复核X线及CT示' + FRACTURE_KNEE + '。'],

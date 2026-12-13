@@ -21,7 +21,7 @@
   const FRACTURE = '{side}桡骨头骨折（Mason Ⅱ型，部分关节面骨折，骨块约占桡骨头关节面1/3，{{#骨块:2块|1块}}，移位约{{#移位:3mm|2.5mm|4mm}}）';
   const BLOCK = '关节腔抽出积血并注入利多卡因后，前臂旋转仍有机械性阻挡';
 
-  const COMPLAINT = CAUSE + '致{side}肘外侧疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}肘外侧疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,

@@ -19,7 +19,7 @@
   const FIX = '{{#内固定:克氏针钢丝张力带|鹰嘴解剖锁定钢板}}';
   const FRACTURE = '{side}尺骨鹰嘴横形骨折（Mayo ⅡA型），骨折端分离约{{#分离:6mm|4mm|8mm}}，关节面台阶约{{#台阶:3mm|2mm|4mm}}';
 
-  const COMPLAINT = CAUSE + '致{side}肘后疼痛、肿胀伴伸肘不能' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}肘后肿痛伴伸肘不能' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
