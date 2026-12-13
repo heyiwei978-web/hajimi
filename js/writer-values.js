@@ -106,7 +106,7 @@ globalThis.HajimiWriterValues = (() => {
         features: () => need(admit, '入院时间') || {from: admit, to: beforeSplit(admit + 8 * HOUR), pick: 'latest', outside: true, label: '院外结果及入院后 8 小时内，每项最近一次'}
       },
       attending: {
-        condition: () => need(admit, '入院时间') || {from: admit, to: beforeSplit(admit + 48 * HOUR), pick: 'latest',
+        record: () => need(admit, '入院时间') || {from: admit, to: beforeSplit(admit + 48 * HOUR), pick: 'latest',
           label: '入院后 48 小时内' + (split.at === null ? '' : '、手术开始前') + '，每项最近一次'}
       },
       preop: {
@@ -117,7 +117,7 @@ globalThis.HajimiWriterValues = (() => {
         management: () => need(end, prefix + '手术结束时间') || {from: end, to: endOfDay(end), pick: 'all', label: prefix + '手术结束后至当日 24 点'}
       },
       daily: {
-        exam: () => {
+        record: () => {
           if (doc.postDay) {
             if (end === null) return {awaiting: prefix + '手术结束时间'};
             const from = dayStart(end) + doc.postDay * DAY;

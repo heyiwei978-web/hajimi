@@ -11,6 +11,7 @@ globalThis.HajimiWriterCore = (() => {
   // kind：lock 院内系统带入（不填写、不复制）；ref 院内可引用（可选手写）；write 医生书写。
   // input：multi 多行；single 单行（复制时换行改为「；」）；select 院内下拉，书写台只提示。
   // side：与侧别相关，修改侧别后回到待核对。source：可从本例入院初步诊断带入。
+  // rows：手写时输入框的默认行数（一栏写整份记录的用 8 行）。
   // packOmit：与主诊断无关、病种包也不写的栏；按病种包生成的病例里留空时不显示（见 shownFields）。
   const f = (id, name, kind, extra = {}) => Object.freeze({id, name, kind, input: 'multi', required: kind === 'write', ...extra});
   const lockIdentity = f('identity', '患者信息、记录时间', 'lock');
@@ -48,9 +49,8 @@ globalThis.HajimiWriterCore = (() => {
     {type: 'attending', title: '主治医师首次查房记录', fields: [
       lockIdentity,
       f('doctor', '查房医师（姓名、职称）', 'write', {input: 'select'}),
-      f('condition', '病情及补充病史、体征', 'write'),
-      f('opinion', '诊断意见及依据', 'write'),
-      f('plan', '诊疗意见', 'write'),
+      // 查房记录在院内是一个框（负责人 2026-12-13）。
+      f('record', '查房记录', 'write', {rows: 8, hint: '病情及补充病史、体征；诊断意见及依据；诊疗意见'}),
       f('signature', '上级医师审签', 'lock')
     ]},
     {type: 'preop', title: '术前小结', surgery: true, fields: [
@@ -88,10 +88,8 @@ globalThis.HajimiWriterCore = (() => {
       f('identity', '患者信息', 'lock'),
       f('recordTime', '记录时间', 'lock'),
       f('recordType', '记录类型', 'write', {input: 'select'}),
-      f('change', '病情变化与主诉', 'write'),
-      f('exam', '查体及检查所见', 'write'),
-      f('assessment', '分析与评估', 'write'),
-      f('plan', '处理及计划', 'write'),
+      // 每次病程（含上级医师查房、术后第 N 天）在院内是一个框（负责人 2026-12-13）。
+      f('record', '病程记录', 'write', {rows: 8, hint: '病情变化与主诉；查体及检查所见；分析与评估；处理及计划'}),
       lockSign
     ]},
     {type: 'discharge', title: '出院记录', fields: [
@@ -407,8 +405,10 @@ globalThis.HajimiWriterCore = (() => {
   // 一个槽对应医院一个输入框：槽内各段按顺序拼成一段。
   const slotText = (doc, field, format) => formatBody(field, fieldText(field, filledSegments(doc, field.id).map(segment => clean(segment.text)).join('\n')), format);
   // 整份复制：全部可复制栏须已核对、标为不适用，或为留空的院内引用栏。
+  // 只有一栏的文书（查房记录、病程记录）对应院内一个框，复制时不带栏名。
   function documentText(state, doc, fields, format) {
     const fmt = normalizeFormat(format);
+    const labels = fmt.labels && fields.length > 1;
     const blocked = [];
     const parts = [];
     for (const field of fields) {
@@ -420,7 +420,7 @@ globalThis.HajimiWriterCore = (() => {
       }
       const body = slotText(doc, field, fmt);
       const inline = field.input === 'single' || fmt.merge || !fmt.labelBreak;
-      parts.push(fmt.labels ? field.label + '：' + (inline ? body : '\n' + body) : body);
+      parts.push(labels ? field.label + '：' + (inline ? body : '\n' + body) : body);
     }
     return {blocked, text: blocked.length ? '' : parts.join(fmt.gap === 'blank' ? '\n\n' : '\n')};
   }

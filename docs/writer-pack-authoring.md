@@ -42,12 +42,14 @@
 | --- | --- |
 | `admission` | `complaint` 主诉、`hpi` 现病史、`specialty` 专科情况、`labs` 实验室检查、`aux` 辅助检查、`diagnosis` 初步诊断 |
 | `first` | `features`、`basis`、`differential`、`diagnosis`、`plan` |
-| `attending` | `condition`、`opinion`、`plan` |
+| `attending` | `record` 查房记录（一个框） |
 | `preop` | `summary`、`preDiagnosis`、`indication`、`operation`、`anesthesia`、`prep` |
 | `operation` | `preDiagnosis`、`intraDiagnosis`、`name`、`anesthesia`、`process` |
 | `postop` | `brief`、`management`、`watch` |
-| `postday-N` | `change`、`exam`、`assessment`、`plan` |
+| `postday-N` | `record` 病程记录（一个框） |
 | `discharge` | `admission`、`admitDiagnosis`、`course`、`status`、`dischargeDiagnosis`、`orders` |
+
+主治医师首次查房记录和术后第 N 天病程在院内各是一个框（负责人 2026-12-13），只写 `record` 一栏：原来分栏写的内容按「病情及体征 → 诊断意见 → 诊疗意见」或「病情变化 → 查体及检查所见 → 分析与评估 → 处理及计划」的顺序逐行写在一栏里，不加小标题。
 
 既往史、个人史、婚育史、家族史和入院记录的系统查体与主诊断无关，病种包不写；按病种包生成的病例里，这几栏留空时书写台不显示、不计入进度（`writer-core.js` 的 `packOmit`，负责人 2026-12-12 要求病种包只为写得快）。入院记录的「体格检查 · 生命体征」院内引用护理入院评估，病种包也不写，同样留空时不显示（负责人 2026-12-13）。非手术病种包（`treatment.kind: 'medical'`）不能写手术文书和 `postday-N`。
 
@@ -71,7 +73,7 @@
         specialty: '{side}某部位{{轻度|中度|重度}}肿胀，压痛{{阳性|阴性}}，主动活动度约{{?主动活动度}}。'
       },
       first: {plan: '1. 完善术前检查。\n2. 拟行{treatment}。'},
-      'postday-1': {exam: '切口敷料{{干燥|少量渗血}}，患肢末梢血运{{良好|欠佳}}。'}
+      'postday-1': {record: '切口敷料{{干燥|少量渗血}}，患肢末梢血运{{良好|欠佳}}。'}
     },
     ready: false,
     source: {author: '起草人；参考来源', review: '待负责人医学审核'}

@@ -5,11 +5,11 @@
 (() => {
   'use strict';
   const Modules = globalThis.HajimiWriterModules;
-  // 查体配件可装的槽位：入院专科情况、术后首程观察、日常病程查体、出院情况。
+  // 查体配件可装的槽位：入院专科情况、术后首程观察、日常病程记录、出院情况。
   const EXAM_SLOTS = Object.freeze([
     {doc: 'admission', slot: 'specialty'},
     {doc: 'postop', slot: 'watch'},
-    {doc: 'daily', slot: 'exam'},
+    {doc: 'daily', slot: 'record'},
     {doc: 'discharge', slot: 'status'}
   ]);
 
