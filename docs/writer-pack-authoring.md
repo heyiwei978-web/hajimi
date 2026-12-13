@@ -36,18 +36,7 @@
 
 ## 三、能写哪些文书和栏目
 
-文书键用下表；术后第 N 天病程写成 `postday-1`、`postday-2`、`postday-3` 等，生成时会自动装上对应的术后病程。栏目 id 与配件相同，见 [writer-module-authoring.md](writer-module-authoring.md) 第四节。
-
-| 文书键 | 常用栏目 |
-| --- | --- |
-| `admission` | `complaint` 主诉、`hpi` 现病史、`specialty` 专科情况、`aux` 辅助检查、`diagnosis` 初步诊断 |
-| `first` | `features`、`basis`、`differential`、`diagnosis`、`plan` |
-| `attending` | `condition`、`opinion`、`plan` |
-| `preop` | `summary`、`preDiagnosis`、`indication`、`operation`、`anesthesia`、`prep` |
-| `operation` | `preDiagnosis`、`intraDiagnosis`、`name`、`anesthesia`、`process` |
-| `postop` | `brief`、`management`、`watch` |
-| `postday-N` | `change`、`exam`、`assessment`、`plan` |
-| `discharge` | `admission`、`admitDiagnosis`、`course`、`status`、`dischargeDiagnosis`、`orders` |
+文书与栏目键直接运行 `node scripts/writer-authoring-schema.mjs` 查看。其 `documents` 来自实际可填写字段；`packOmit` 标记按病种包生成时与主诊断无关、空白可隐藏的栏目。日常病程在病种包里使用 `postday-N`，不使用 `daily`。实际允许范围以 `HajimiWriterPacks.problems()` 及测试为准。
 
 既往史、个人史、婚育史、家族史和入院记录的系统查体与主诊断无关，病种包不写；按病种包生成的病例里，这几栏留空时书写台不显示、不计入进度（`writer-core.js` 的 `packOmit`，负责人 2026-12-12 要求病种包只为写得快）。非手术病种包（`treatment.kind: 'medical'`）不能写手术文书和 `postday-N`。
 

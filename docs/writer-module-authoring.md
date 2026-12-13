@@ -8,12 +8,12 @@
 
 | 内容 | 文件 | 谁写 |
 | --- | --- | --- |
-| 配件规则（格式校验、生成文字） | `js/writer-modules.js` | Claude，已完成，一般不用改 |
-| 骨科查体配件 | `js/writer-modules-ortho.js` | 框架由 Claude 搭好；**各部位内容由 GPT 补写** |
+| 配件规则（格式校验、生成文字） | `js/writer-modules.js` | 规则维护，通常不用改 |
+| 骨科查体配件 | `js/writer-modules-ortho.js` | 按当前任务分工，医学内容须审核 |
 | 诊疗计划配件 | `js/writer-modules-plan.js` | 关节置换、创伤两套 |
 | 格式自动检查 | `test/writer-modules.test.js` | 每个配件都会被检查，格式不对 CI 不通过 |
 
-流程：GPT 在分支上补写 → `npm test` 通过 → 开 PR（改动类型写「医学内容」，需负责人医学审核）→ 负责人审核后把该配件的 `ready` 改为 `true`、`source.review` 写明审核人和日期 → 合并上线。`ready: false` 的配件在书写台显示「内容待补」，不能装。
+流程：协作者在分支上补写 → `npm test` 通过 → 开 PR（改动类型写「医学内容」，需负责人医学审核）→ 负责人审核后把该配件的 `ready` 改为 `true`、`source.review` 写明审核人和日期 → 合并上线。`ready: false` 的配件在书写台显示「内容待补」，不能装。
 
 ## 二、配件说明书的字段
 
@@ -60,18 +60,9 @@
 
 ## 四、可用槽位
 
-| 文书 `doc` | 槽位 `slot` |
-| --- | --- |
-| `admission` 入院记录 | `complaint` 主诉、`hpi` 现病史、`past` 既往史、`personal` 个人史、`marital` 婚育史月经史、`family` 家族史、`vitals` 生命体征、`exam` 系统查体、`specialty` 专科情况、`aux` 辅助检查、`diagnosis` 初步诊断 |
-| `first` 首次病程 | `features` 病例特点、`basis` 诊断依据、`differential` 鉴别诊断、`diagnosis` 初步诊断、`plan` 诊疗计划 |
-| `attending` 主治首次查房 | `condition` 病情及补充、`opinion` 诊断意见、`plan` 诊疗意见 |
-| `preop` 术前小结 | `summary` 简要病情、`preDiagnosis` 术前诊断、`indication` 手术指征、`operation` 拟施手术、`anesthesia` 麻醉、`date` 拟手术日期、`prep` 术前准备与注意事项 |
-| `operation` 手术记录 | `times`、`preDiagnosis`、`intraDiagnosis`、`name`、`team`、`anesthesia`、`process` 手术经过、`blood`、`specimen` |
-| `postop` 术后首次病程 | `brief` 手术简要情况、`management` 术后处理措施、`watch` 术后观察事项 |
-| `daily` 日常病程 | `change` 病情变化、`exam` 查体及检查所见、`assessment` 分析与评估、`plan` 处理及计划 |
-| `discharge` 出院记录 | `admission` 入院情况、`admitDiagnosis`、`course` 诊疗经过、`status` 出院情况、`dischargeDiagnosis`、`orders` 出院医嘱 |
+运行 `node scripts/writer-authoring-schema.mjs`，直接读取 `writer-core.js` 中所有可填写文书和槽位（JSON 的 `documents[].type`、`slots[].id`），同时输出配件分类、参数类型和病种包主体变量。实际允许范围以 `HajimiWriterModules.problems()` 为准，`test/writer-authoring-schema.test.js` 检查生成的每个槽位可被实际校验器接受。不复制静态槽位表。
 
-## 五、骨科查体：GPT 需要补写的内容
+## 五、骨科查体：配件编写入口
 
 `js/writer-modules-ortho.js` 已用 `limbExam()` 搭好每个部位的配件。视诊、压痛、肌力、感觉、远端动脉搏动、毛细血管再充盈、皮温是各部位共用的，不用重写。**每个部位只需补两样：**
 
@@ -90,7 +81,7 @@ limbExam({id: 'ortho-exam-knee', title: '膝关节查体', region: '膝关节',
   ready: true, source: {author: '…', review: '…'}})
 ```
 
-待补部位：肩关节、肘关节、腕关节与手、髋关节、踝关节与足。可以新增部位（例如颈部、骨盆），照同样写法加一个 `limbExam({...})`。
+现有部位和审核状态以 `js/writer-modules-ortho.js` 及 `test/writer-modules.test.js` 为准；不再维护容易过期的待补列表。新增部位照 `limbExam({...})` 编写，仍需负责人医学审核。
 
 ## 六、内容底线
 
