@@ -81,7 +81,7 @@
       plan: '继续切口换药及下肢功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}髋部疼痛伴活动受限' + INJURY_TIME + '入院，伤后{side}髋关节后脱位，急诊闭合复位后行{side}股骨髁上骨牵引，影像示' + FRACTURE + '，' + REDUCED + '。',
+      admission: '患者因' + COMPLAINT + '入院，伤后{side}髋关节后脱位，急诊闭合复位后行{side}股骨髁上骨牵引，影像示' + FRACTURE + '，' + REDUCED + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予{side}股骨髁上骨牵引、镇痛及VTE预防，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，经Kocher-Langenbeck入路撬起边缘压缩骨块植骨，拉力螺钉及重建钢板固定后壁，术中出血' + BLOOD + '，未输血。术后予镇痛、VTE预防、吲哚美辛预防异位骨化及早期功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，未发生坐骨神经损伤、切口感染及髋关节再脱位。复查X线示后壁骨折复位良好，髋关节同心圆对位，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，' + NERVE + '。扶双拐可独立行走，{side}下肢足尖着地负重。',

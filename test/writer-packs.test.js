@@ -412,7 +412,7 @@ test('病种包不写不确定的内容：没有「必要时」「如有」「�
   }
 });
 
-test('病种包只写与主诊断有关的内容：主诉与病例特点同一句，不写合并症选项，饮食写普通饮食', () => {
+test('病种包只写与主诊断有关的内容：主诉与病例特点、出院记录同一句，不写合并症选项，饮食写普通饮食', () => {
   // 负责人 2026-12-12：病种包为加快书写，不做完整病历。既往高血压、糖尿病、冠心病等合并症选项，
   // 以及随之而来的糖尿病饮食、低盐低脂饮食、内科（心内科）评估、空腹血糖略高都不写；与主诊断直接相关的既往史照写。
   const sideline = /既往体健|高血压|糖尿病|冠心病|低盐低脂|心内科|内科评估|空腹血糖/;
@@ -428,6 +428,7 @@ test('病种包只写与主诊断有关的内容：主诉与病例特点同一�
     const quote = segmentOf(state, 'first', 'features').text.match(/^患者因“(.+?)”入院/);
     assert.ok(quote, pack.id + ' 病例特点以「患者因“…”入院」开头');
     assert.equal(segmentOf(state, 'admission', 'complaint').text, quote[1], pack.id + ' 主诉与病例特点引号内是同一句');
+    assert.ok(segmentOf(state, 'discharge', 'admission').text.startsWith('患者因' + quote[1] + '入院'), pack.id + ' 出院记录「入院情况」开头与主诉是同一句');
   }
   // 非典型股骨骨折与长期抗骨质疏松药物有关，骨质疏松症病史照写，不再给合并症选项。
   for (const id of ['pack-guke-atypical-femur', 'pack-guke-atypical-femur-incomplete']) {

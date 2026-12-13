@@ -79,7 +79,7 @@
       plan: '继续扶拐部分负重行走及下肢功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}髋部疼痛、畸形伴活动受限' + INJURY_TIME + '入院，查体{side}髋关节屈曲、内收、内旋、短缩畸形，弹性固定，' + NERVE + '，影像示' + DISLOCATION + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}髋关节屈曲、内收、内旋、短缩畸形，弹性固定，' + NERVE + '，影像示' + DISLOCATION + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院当天于伤后6小时内急诊在' + ANESTHESIA + '下行{treatment}，Allis法复位顺利，复位后CT示' + REDUCED + '，屈髋90°内收内旋检查稳定。复位后予镇痛、VTE预防及早期扶拐部分负重行走。住院期间未发生坐骨神经损伤及再脱位。复查X线示{side}髋关节同心圆对位。',
       status: '体温正常，饮食、睡眠及大小便正常，双下肢等长，{side}髋部无肿胀，' + NERVE + '。扶双拐可独立行走，{side}下肢部分负重。',
