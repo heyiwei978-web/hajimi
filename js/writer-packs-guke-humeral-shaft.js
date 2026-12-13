@@ -22,7 +22,7 @@
   const FRACTURE = '{side}肱骨中段骨折（AO/OTA {{#AO分型:12A3|12A2}}，{{#骨折形态:横形|短斜形}}），骨折端移位';
   const RADIAL = '伸腕、伸指及伸拇有力，虎口区背侧感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}上臂疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}上臂肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -82,7 +82,7 @@
         '\n' + '继续切口换药及肩、肘关节功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}上臂疼痛、肿胀伴活动受限' + INJURY_TIME + '入院，查体{side}上臂中段肿胀、压痛、骨擦感及异常活动，桡神经功能正常，影像示' + FRACTURE + '，U形石膏固定后内翻成角' + ANGLE + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}上臂中段肿胀、压痛、骨擦感及异常活动，桡神经功能正常，影像示' + FRACTURE + '，U形石膏固定后内翻成角' + ANGLE + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予U形石膏固定、悬吊、冰敷及镇痛，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下经前外侧入路行{treatment}，术中显露并保护桡神经，锁定加压钢板加压固定，术中出血' + BLOOD + '，未输血。术后予镇痛及肩、肘关节功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，桡神经功能正常，无明显并发症。复查X线示骨折复位良好，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}上臂{{少量残余肿胀|无明显肿胀}}，桡动脉搏动可触及，' + RADIAL + '。肩关节被动前屈约{{90°|80°|100°}}，肘关节主动屈伸约{{10°～120°|20°～110°|0°～130°}}。',

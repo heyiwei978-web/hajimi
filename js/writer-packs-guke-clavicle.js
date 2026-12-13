@@ -21,7 +21,7 @@
   const SHORT = '{{#短缩:约2.2cm|约2cm|约2.5cm}}';
   const FRACTURE = '{side}锁骨中段骨折（AO/OTA 15.2B，伴蝶形骨块），骨折端完全移位，重叠短缩' + SHORT;
 
-  const COMPLAINT = CAUSE + '致{side}锁骨区疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}锁骨区肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -81,7 +81,7 @@
         '\n' + '继续切口换药及肩关节功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}锁骨区疼痛、肿胀伴活动受限' + INJURY_TIME + '入院，查体{side}锁骨中段肿胀、畸形，压痛、骨擦感及异常活动，影像示' + FRACTURE + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}锁骨中段肿胀、畸形，压痛、骨擦感及异常活动，影像示' + FRACTURE + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予吊带制动、冰敷及镇痛，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，蝶形骨块拉力螺钉固定，锁骨上方解剖锁定钢板固定，术中出血' + BLOOD + '，未输血。术后予镇痛、吊带保护及肩关节功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，无气胸、切口感染等并发症。复查X线示骨折复位良好，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}锁骨区{{少量残余肿胀|无明显肿胀}}，双侧呼吸音对称，上肢感觉运动及血运正常。肩关节被动前屈约{{90°|80°|100°}}，被动外展约{{80°|70°|90°}}。',

@@ -23,7 +23,7 @@
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
   const FRACTURE = '{side}股骨粗隆间骨折（AO/OTA ' + AO + '，' + PATTERN + '）';
 
-  const COMPLAINT = CAUSE + '致{side}髋部疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}髋部疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -83,7 +83,7 @@
         '\n' + '继续切口换药、镇痛及VTE预防；逐步增加步行距离及肌力训练；继续抗骨质疏松治疗，{{完善骨密度检查|}}；计划术后第5天出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}髋部疼痛伴活动受限' + INJURY_TIME + '入院，查体{side}下肢短缩外旋畸形，大转子区肿胀、压痛，影像示' + FRACTURE + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}下肢短缩外旋畸形，大转子区肿胀、压痛，影像示' + FRACTURE + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予镇痛、VTE预防及并发症预防，完成多学科评估、术前讨论及知情沟通，于入院后{{#手术时机:第1天|第2天}}在' + ANESTHESIA + '下行{treatment}，' + NAIL + '固定，术中出血' + BLOOD + '，{{未输血|输血（见输血记录）}}。术后予多模式镇痛、VTE预防、早期下地及康复训练，预防性抗菌药物术后24小时内停用，开始抗骨质疏松治疗。{{术后恢复顺利，无明显并发症。|术后病情变化及处理见病程记录。}}复查X线示骨折复位良好，内固定位置满意。',
       status: '体温正常，神志清楚，定向力正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}大腿{{少量残余肿胀|无明显肿胀}}，患肢无短缩及异常旋转，足背动脉搏动及踝趾感觉运动正常。助行器保护下步行{{约50米|约30米|约100米}}，可在协助下起坐及如厕。',

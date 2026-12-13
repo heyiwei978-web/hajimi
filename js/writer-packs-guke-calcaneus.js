@@ -18,7 +18,7 @@
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
   const FRACTURE = '{side}跟骨关节内骨折（Sanders Ⅱ型，后关节面塌陷移位约{{#塌陷:3mm|4mm|5mm}}），Böhler角约{{#Böhler角:10°|5°|15°}}，Gissane角约{{#Gissane角:140°|145°|135°}}，跟骨增宽、高度丢失';
 
-  const COMPLAINT = CAUSE + '致{side}足跟疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}足跟肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -78,7 +78,7 @@
         '\n' + '继续切口换药、镇痛及VTE预防；继续踝关节及足趾主动活动，扶双拐患肢不负重行走；计划术后第5天出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}足跟疼痛、肿胀伴活动受限' + INJURY_TIME + '入院，查体{side}足跟肿胀、增宽，跟骨压痛及叩击痛，影像示' + FRACTURE + '，胸腰椎X线未见骨折。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}足跟肿胀、增宽，跟骨压痛及叩击痛，影像示' + FRACTURE + '，胸腰椎X线未见骨折。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予石膏托固定、抬高患肢、冰敷消肿、镇痛及VTE预防，密切观察足部张力及神经血管情况，于入院后' + TIMING + '软组织肿胀消退、皮纹出现后在' + ANESTHESIA + '下经跗骨窦入路行{treatment}，术中出血' + BLOOD + '，未输血。术后予镇痛、VTE预防及踝关节早期主动活动，预防性抗菌药物术后24小时内停用。术后恢复顺利，切口皮缘血运良好，无明显并发症。复查X线示后关节面平整，Böhler角恢复，跟骨高度及宽度恢复，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}足跟{{少量残余肿胀|无明显肿胀}}，足背动脉搏动可触及，足趾感觉运动正常。扶双拐患肢不负重行走，踝关节主动活动良好。',

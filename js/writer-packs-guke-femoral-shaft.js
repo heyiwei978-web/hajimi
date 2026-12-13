@@ -25,7 +25,7 @@
   const FRACTURE = '{side}股骨干中段横形骨折（AO/OTA 32A3型），骨折端短缩、成角移位';
   const DISTAL = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，踝及足趾背伸、跖屈有力，足背及足底感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}大腿疼痛、畸形伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}大腿疼痛、畸形伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -85,7 +85,7 @@
         '\n' + '继续切口换药及下肢功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}大腿疼痛、畸形伴活动受限' + INJURY_TIME + '入院，查体{side}大腿中段肿胀、成角畸形，压痛、骨擦感及异常活动，影像示' + FRACTURE + '，股骨颈薄层CT未见骨折。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}大腿中段肿胀、成角畸形，压痛、骨擦感及异常活动，影像示' + FRACTURE + '，股骨颈薄层CT未见骨折。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予{side}胫骨结节骨牵引、镇痛及VTE预防，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，扩髓后' + NAIL + '固定并静态锁定，术中透视股骨颈未见骨折，麻醉下检查同侧膝关节稳定，术中出血' + BLOOD + '，未输血。术后予镇痛、VTE预防及早期负重功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，未发生脂肪栓塞综合征、骨筋膜室综合征及切口感染。复查X线示骨折复位良好，力线恢复，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}大腿{{少量残余肿胀|无明显肿胀}}，' + DISTAL + '。{side}膝关节主动屈曲约{{90°|80°|100°}}，扶拐可独立行走。',

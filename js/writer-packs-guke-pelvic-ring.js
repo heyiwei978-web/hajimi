@@ -25,7 +25,7 @@
   const INJURY = '耻骨联合分离约3.5cm，{side}侧骶髂关节前方间隙增宽，后方骶髂关节间隙正常，骶骨及髂骨未见骨折';
   const NEURO = '双下肢感觉运动正常，足背动脉及胫后动脉搏动可触及';
 
-  const COMPLAINT = CAUSE + '致骨盆部疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致骨盆部疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -85,7 +85,7 @@
         '\n' + '继续切口换药及下肢功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致骨盆部疼痛伴活动受限' + INJURY_TIME + '入院，急诊骨盆带固定及补液后生命体征平稳，查体耻骨联合处压痛并可触及间隙，{side}侧骶髂关节区压痛，影像示' + INJURY + '。',
+      admission: '患者因' + COMPLAINT + '入院，急诊骨盆带固定及补液后生命体征平稳，查体耻骨联合处压痛并可触及间隙，{side}侧骶髂关节区压痛，影像示' + INJURY + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予骨盆带固定、监测生命体征及血红蛋白、留置导尿，入院第2天起予低分子肝素预防VTE，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，经Pfannenstiel切口切开复位耻骨联合，钢板内固定，术中出血' + BLOOD + '，未输血。术后予镇痛、VTE预防及早期功能训练，预防性抗菌药物术后24小时内停用，术后第2天拔除引流管及导尿管。术后恢复顺利，未发生切口感染及深静脉血栓。复查X线示耻骨联合复位良好，{side}侧骶髂关节对位良好，钢板螺钉位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，' + NEURO + '。扶助行器可独立行走，{side}下肢足尖着地负重。',

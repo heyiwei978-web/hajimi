@@ -21,7 +21,7 @@
   const FIX = '{{#内固定:克氏针钢丝张力带|鹰嘴解剖锁定钢板}}';
   const FRACTURE = '{side}尺骨鹰嘴横形骨折（Mayo ⅡA型），骨折端分离约{{#分离:6mm|4mm|8mm}}，关节面台阶约{{#台阶:3mm|2mm|4mm}}';
 
-  const COMPLAINT = CAUSE + '致{side}肘后疼痛、肿胀伴伸肘不能' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}肘后肿痛伴伸肘不能' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -81,7 +81,7 @@
         '\n' + '继续切口换药及肘关节功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}肘后疼痛、肿胀伴伸肘不能' + INJURY_TIME + '入院，查体{side}肘后肿胀，尺骨鹰嘴压痛、横行凹陷及骨擦感，不能主动抗重力伸肘，影像示' + FRACTURE + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}肘后肿胀，尺骨鹰嘴压痛、横行凹陷及骨擦感，不能主动抗重力伸肘，影像示' + FRACTURE + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予后托固定、抬高患肢及镇痛，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，' + FIX + '固定，术中出血' + BLOOD + '，未输血。术后予镇痛及肘关节早期功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，无明显并发症。复查X线示骨折复位良好，关节面平整，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}肘后{{少量残余肿胀|无明显肿胀}}，手指血运及感觉运动正常。肘关节主动屈伸约{{10°～120°|20°～110°|10°～130°}}，前臂旋转正常。',

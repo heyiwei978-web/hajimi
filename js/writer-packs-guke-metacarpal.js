@@ -20,7 +20,7 @@
   const BONE = '{{#掌骨:第五掌骨|第四掌骨|第三掌骨|第二掌骨}}';
   const FRACTURE = '{side}' + BONE + '干{{#骨折形态:长斜形|螺旋形}}骨折，短缩约{{#短缩:5mm|4mm|6mm}}，伴旋转畸形';
 
-  const COMPLAINT = CAUSE + '致{side}手背疼痛、肿胀伴握拳受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}手背肿痛伴握拳受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -80,7 +80,7 @@
         '\n' + '继续切口换药及手指功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}手背疼痛、肿胀伴握拳受限' + INJURY_TIME + '入院，查体{side}手背肿胀，' + BONE + '干压痛、骨擦感，握拳时患指与邻指交叉，影像示' + FRACTURE + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}手背肿胀，' + BONE + '干压痛、骨擦感，握拳时患指与邻指交叉，影像示' + FRACTURE + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予石膏托固定、抬高患肢及镇痛，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，拉力螺钉加微型锁定钢板固定，术中出血少，未输血。术后予支具保护、镇痛及手指早期主动活动，预防性抗菌药物术后24小时内停用。术后恢复顺利，无明显并发症。复查X线示骨折复位良好，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}手背{{少量残余肿胀|无明显肿胀}}，手指血运及感觉正常，握拳时手指无交叉，指尖距掌横纹约{{2cm|1cm|3cm}}。',

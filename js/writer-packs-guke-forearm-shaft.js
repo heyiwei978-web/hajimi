@@ -22,7 +22,7 @@
   const FRACTURE = '{side}尺桡骨干双骨折（桡骨中1/3{{#桡骨形态:横形|短斜形}}骨折、尺骨中1/3{{#尺骨形态:横形|短斜形}}骨折，AO/OTA 2R2A、2U2A），骨折端移位、成角';
   const NEURO = '桡动脉搏动可触及，手指末梢血运良好，正中神经、尺神经及桡神经支配区感觉运动正常';
 
-  const COMPLAINT = CAUSE + '致{side}前臂疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}前臂肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -82,7 +82,7 @@
         '\n' + '继续切口换药及前臂旋转、腕及手指功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}前臂疼痛、肿胀伴活动受限' + INJURY_TIME + '入院，查体{side}前臂中段肿胀、成角畸形，尺桡骨压痛、骨擦感及异常活动，影像示' + FRACTURE + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}前臂中段肿胀、成角畸形，尺桡骨压痛、骨擦感及异常活动，影像示' + FRACTURE + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予石膏托固定、抬高患肢、镇痛及骨筋膜室观察，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，尺骨、桡骨分别以锁定加压钢板加压固定，术中出血' + BLOOD + '，未输血。术后予镇痛及早期功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，未发生骨筋膜室综合征及切口感染。复查X线示骨折复位良好，桡骨弓恢复，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}前臂{{少量残余肿胀|无明显肿胀}}，' + NEURO + '。前臂主动旋前约{{60°|50°|70°}}、旋后约{{60°|50°|70°}}，可完全握拳。',

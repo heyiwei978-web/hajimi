@@ -26,7 +26,7 @@
   const FRACTURE = '{side}股骨转子下骨折（Seinsheimer ⅡB型、Russell-Taylor ⅠA型，螺旋形骨折，小转子与近端骨块相连）';
   const DISTAL = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，踝及足趾背伸、跖屈有力，足背及足底感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}大腿近端疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}大腿近端疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -86,7 +86,7 @@
         '\n' + '继续切口换药及下肢功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}大腿近端疼痛伴活动受限' + INJURY_TIME + '入院，查体{side}下肢短缩外旋畸形，大腿近端肿胀、压痛，影像示' + FRACTURE + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}下肢短缩外旋畸形，大腿近端肿胀、压痛，影像示' + FRACTURE + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予镇痛、VTE预防及并发症预防，完成麻醉评估、术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，经骨折端小切口复位钳辅助复位，' + NAIL + '固定，术中出血' + BLOOD + '，' + TRANSFUSION + '。术后予镇痛、VTE预防、抗骨质疏松治疗及早期负重活动，预防性抗菌药物术后24小时内停用。术后恢复顺利，未发生谵妄、肺部感染及切口感染。复查X线示骨折复位良好，颈干角恢复，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}大腿{{少量残余肿胀|无明显肿胀}}，双下肢等长，' + DISTAL + '。助行器保护下可行走，按耐受负重。',

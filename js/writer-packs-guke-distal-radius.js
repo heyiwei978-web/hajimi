@@ -20,7 +20,7 @@
   const FRACTURE = '{side}桡骨远端关节内骨折（AO/OTA 2R3C1型，远折端向背侧移位），' + ULNA;
   const REDUCED = '复位后X线示桡骨短缩约{{#短缩:4mm|5mm|3.5mm}}，背倾约{{#背倾:15°|12°|20°}}，关节面台阶约{{#台阶:2.5mm|3mm}}';
 
-  const COMPLAINT = CAUSE + '致{side}腕部疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}腕部肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -80,7 +80,7 @@
         '\n' + '继续切口换药及手指功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}腕部疼痛、肿胀伴活动受限' + INJURY_TIME + '入院，查体{side}腕部肿胀，腕背侧隆起，桡骨远端压痛、骨擦感，影像示' + FRACTURE + '，' + REDUCED + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}腕部肿胀，腕背侧隆起，桡骨远端压痛、骨擦感，影像示' + FRACTURE + '，' + REDUCED + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予石膏托固定、抬高患肢、消肿镇痛，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下经桡侧腕屈肌入路行{treatment}，术中出血' + BLOOD + '，未输血。术后予抬高患肢、镇痛及手指功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，无明显并发症。复查X线示骨折复位良好，掌倾角及尺偏角恢复，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}腕部{{少量残余肿胀|无明显肿胀}}，支具固定在位，手指末梢血运良好，感觉正常，可完全握拳，拇指对掌有力。',

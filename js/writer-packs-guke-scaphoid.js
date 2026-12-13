@@ -19,7 +19,7 @@
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
   const FRACTURE = '{side}腕舟骨腰部骨折（Herbert B2型），骨折端移位约{{#移位:1.5mm|2mm|1.2mm}}，侧位舟骨内角约{{#舟骨内角:40°|38°|45°}}';
 
-  const COMPLAINT = CAUSE + '致{side}腕桡侧疼痛伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}腕桡侧疼痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -79,7 +79,7 @@
         '\n' + '继续切口换药及手指功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}腕桡侧疼痛伴活动受限' + INJURY_TIME + '入院，查体{side}腕桡侧肿胀，鼻烟窝及舟骨结节压痛，拇指纵向挤压痛阳性，影像示' + FRACTURE + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}腕桡侧肿胀，鼻烟窝及舟骨结节压痛，拇指纵向挤压痛阳性，影像示' + FRACTURE + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予拇人字石膏托固定、抬高患肢及镇痛，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下经掌侧入路行{treatment}，置入无头空心加压螺钉1枚，术中出血少，未输血。术后予支具固定、镇痛及手指功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，无明显并发症。复查X线示骨折复位良好，螺钉位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口{{对合良好，无红肿渗液，未拆线|愈合良好，已拆线}}，{side}腕部{{少量残余肿胀|无明显肿胀}}，拇人字支具固定在位，手指血运及感觉运动正常，示指至小指可完全握拳。',

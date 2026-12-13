@@ -26,7 +26,7 @@
   const FRACTURE = '{side}三踝骨折（Lauge-Hansen旋后外旋型Ⅳ度，Danis-Weber B型）：腓骨远端下胫腓联合水平斜形骨折，内踝横形骨折，后踝骨块约占胫骨远端关节面30%并台阶移位，距骨向外后方半脱位';
   const FOOT = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，足趾背伸、跖屈有力，足背、足底及足外侧感觉正常';
 
-  const COMPLAINT = CAUSE + '致{side}踝部疼痛、肿胀伴活动受限' + INJURY_TIME;
+  const COMPLAINT = '外伤致{side}踝部肿痛伴活动受限' + INJURY_TIME;
   const docs = {
     admission: {
       complaint: COMPLAINT,
@@ -86,7 +86,7 @@
         '\n' + '继续切口换药及功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}踝部疼痛、肿胀伴活动受限' + INJURY_TIME + '入院，查体{side}踝部明显肿胀，内踝、外踝及后踝压痛、骨擦感，影像示' + FRACTURE + '。',
+      admission: '患者因' + COMPLAINT + '入院，查体{side}踝部明显肿胀，内踝、外踝及后踝压痛、骨擦感，影像示' + FRACTURE + '。',
       admitDiagnosis: '{diagnosis}',
       course: '入院后予石膏托固定、抬高患肢、冰敷消肿、镇痛及VTE预防，{side}踝部肿胀消退、皮肤出现皱褶后，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}：俯卧位经后外侧入路支撑钢板固定后踝，拉力螺钉加后侧抗滑钢板固定腓骨，改仰卧位以2枚空心螺钉固定内踝，术中外旋应力试验示下胫腓联合稳定，术中出血' + BLOOD + '，未输血。术后予抬高患肢、镇痛、VTE预防及功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，未发生切口感染及皮缘坏死。复查X线示踝穴对称，内侧间隙正常，后踝关节面平整，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口对合良好，无红肿渗液，未拆线，{side}踝部{{少量残余肿胀|无明显肿胀}}，' + FOOT + '。石膏托固定在位，扶双拐{side}下肢不负重行走。',
