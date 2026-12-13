@@ -17,7 +17,6 @@
   "documents": {
     ".github/pull_request_template.md": "review-template",
     "AGENTS.md": "always",
-    "docs/agent-context-evaluation.md": "on-demand",
     "docs/backup.md": "on-demand",
     "docs/clavicle-complete-case-20261025.md": "historical-evidence",
     "docs/clinical-identity-ledger-update-plan.md": "on-demand",

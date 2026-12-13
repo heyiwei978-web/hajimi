@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | `id` | 是 | 小写字母、数字、连字符，全库唯一，例如 `ortho-exam-shoulder` |
 | `title` | 是 | 配件库里显示的名称 |
-| `category` | 是 | `exam` 专科检查 / `plan` 诊疗计划 / `course` 病程 / `comorbidity` 合并症 / `other` |
+| `category` | 是 | 分类以 `node scripts/writer-authoring-schema.mjs` 输出的 `module.categories` 为准 |
 | `treatment` | 否 | `any`（默认）/ `surgery` 只用于手术主体 / `medical` 只用于非手术主体 |
 | `slots` | 是 | 可装的槽位，`{doc, slot}`，取值见第四节 |
 | `side` | 否 | `true` 表示分左右侧填写；书写台按病例主体的侧别出表，双侧时左右各填一份 |
@@ -36,7 +36,7 @@
 | --- | --- |
 | `id` | 英文字母开头，只含字母数字，配件内唯一 |
 | `label` | 表单上显示的名称 |
-| `type` | `text` 自由填写 / `choice` 单选 / `multi` 多选（用「、」相连）/ `number` 数字 |
+| `type` | 类型见生成的 `module.parameterTypes`；多选用「、」连接 |
 | `choices` | `choice`、`multi` 必填，可选值列表 |
 | `unit` | `number` 可选，生成时紧跟在数字后，例如 `°`、`mmHg` |
 
@@ -71,17 +71,7 @@
 
 需要时也可以给 `inspection` 传部位特有的视诊选项（默认：肿胀、瘀斑、畸形、皮肤破损、水疱）。
 
-膝关节（`ortho-exam-knee`）已经写好，可作为样例：
-
-```js
-limbExam({id: 'ortho-exam-knee', title: '膝关节查体', region: '膝关节',
-  motions: [{id: 'Flex', name: '屈曲'}, {id: 'Ext', name: '伸直'}],
-  tests: [{id: 'Lachman', name: 'Lachman 试验'}, {id: 'AnteriorDrawer', name: '前抽屉试验'},
-    {id: 'PosteriorDrawer', name: '后抽屉试验'}, {id: 'McMurray', name: 'McMurray 试验'}],
-  ready: true, source: {author: '…', review: '…'}})
-```
-
-现有部位和审核状态以 `js/writer-modules-ortho.js` 及 `test/writer-modules.test.js` 为准；不再维护容易过期的待补列表。新增部位照 `limbExam({...})` 编写，仍需负责人医学审核。
+现有样例直接读取 `js/writer-modules-ortho.js` 中的 `ortho-exam-knee`；各部位与审核状态以源文件及 `test/writer-modules.test.js` 为准。新增配件默认 `ready: false`，医学审核后才可启用。
 
 ## 六、内容底线
 

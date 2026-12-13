@@ -18,7 +18,7 @@
 | 医学源数据 | content/clinical-library/source/、docs/clinical-identity-ledger-update-plan.md、docs/new-disease-workflow.md |
 | API、安全、私有资料 | FIREWALL.md、docs/error-monitoring.md、docs/private-gallery.md |
 | 发布、备份 | docs/deployment-workflow.md、docs/backup.md |
-| Agent 文档审计 | config/agent-context.json、scripts/agent-context.mjs、docs/agent-context-evaluation.md |
+| Agent 文档清单 | config/agent-context.json、scripts/agent-context.mjs |
 
 ## 2. 技术约束
 
@@ -35,7 +35,7 @@ npm ci → npm run lint → npm test → npm run audit:quality:check → npm run
 
 ## 5. 注册与构建
 
-导航、科室、栏目归属改 config/site-modules.mjs；路由同步 vercel.json，运行 npm run sync:nav。手机底部固定组件须考虑 --site-tabbar-height 与安全区。公开文件通过 scripts/public-assets.mjs；docs/、config/、scripts/、content/ 和 Markdown 不得发布。心电图来源、顶栏与资产版本由相应构建脚本维护；先查源码及对应测试，不手工复制生成逻辑。
+导航、科室、栏目归属以 config/site-modules.mjs 为准；路由同步 vercel.json，运行 npm run sync:nav。公开文件通过 scripts/public-assets.mjs；docs/、config/、scripts/、content/ 和 Markdown 不得发布。手机底部固定组件须考虑 --site-tabbar-height 与安全区。
 
 ## 6. 医学内容（最高风险）
 
@@ -69,8 +69,8 @@ baseline.json、records.jsonl、retiredChain 等历史账本不改写；永久 I
 
 ## 9. Git 与发布
 
-分支使用 feat/、fix/、perf/、refactor/、security/、content/、clinical/、docs/、chore/；提交简短前缀。PR 记录工具/模型、类型、医学审核状态、范围、原因、影响页面、实际检查结果、截图（界面改动）、风险。CI 与预览通过、医学审核完成且负责人明确授权后才能合并。合并后核对对应生产提交 READY 及正式域名；异常如实报告，不自行回滚。不手动创建生产部署、提升、修改别名/域名或回滚，除非具体授权；保留历史禁用分支配置。详见 docs/deployment-workflow.md。
+分支使用 feat/、fix/、perf/、refactor/、security/、content/、clinical/、docs/、chore/；提交简短前缀。PR 记录工具/模型、类型、医学审核状态、范围、原因、影响页面、实际检查结果、截图（界面改动）、风险。合并条件见第 0 节。合并后核对对应生产提交 READY 及正式域名；异常如实报告，不自行回滚。不手动创建生产部署、提升、修改别名/域名或回滚，除非具体授权；保留历史禁用分支配置。详见 docs/deployment-workflow.md。
 
 ## 10. 完成报告与停止条件
 
-列明文件、目的、命令、实际结果、移动/桌面验证、医学/身份/安全/发布影响、未完成事项。缺乏医学授权、需变更账本/安全/发布边界、要求冲突或需访问生产数据时停止，不猜测；具体更新的文档与本文件冲突时报告冲突，不将旧计划当作授权。
+按第 9 节报告改动、验证、医学/身份/安全/发布影响与未完成事项。缺乏医学授权、需变更账本/安全/发布边界、要求冲突或需访问生产数据时停止，不猜测；具体更新的文档与本文件冲突时报告冲突，不将旧计划当作授权。
