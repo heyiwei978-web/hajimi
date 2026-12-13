@@ -1,5 +1,6 @@
 /* 病历书写台阶段二：本例数值（体征、出入量、检验）的项目字典、时间段归属与插入文字。
-   规则见 docs/record-writer-phase2-plan-20261206.md 第四节。只做计算，不含病例内容；
+   规则见 docs/record-writer-phase2-plan-20261206.md 第四节（入院记录的检验此后改列「实验室检查」，
+   见 docs/record-writer-fields-20261213.md）。只做计算，不含病例内容；
    不用检验资料的参考范围判断异常，异常标记只照抄化验单。依赖 writer-core.js。 */
 globalThis.HajimiWriterValues = (() => {
   'use strict';
@@ -92,17 +93,20 @@ globalThis.HajimiWriterValues = (() => {
     const split = Core.isSurgery(state) ? surgerySplit({surgeryStartAt: fact('surgeryStartAt'), plannedAt: fact('plannedAt')}) : {at: null, planned: false};
     const beforeSplit = to => split.at === null ? to : Math.min(to, split.at - 60000);
     const need = (time, label) => time === null ? {awaiting: label} : null;
+    // 入院记录：检验进实验室检查，出入量进辅助检查，时间段相同。
+    const admitResults = kinds => need(admit, '入院时间') || {kinds, from: admit, to: beforeSplit(admit + 24 * HOUR), pick: 'all', outside: true,
+      label: '院外结果及入院后 24 小时内' + (split.at === null ? '' : '、手术开始前') + '的结果'};
     const rules = {
       admission: {
         vitals: () => need(admit, '入院时间') || {kinds: ['vital'], from: admit, to: admit + 24 * HOUR, pick: 'earliest', label: '入院后 24 小时内，每项最早一次'},
-        aux: () => need(admit, '入院时间') || {kinds: ['lab', 'output'], from: admit, to: beforeSplit(admit + 24 * HOUR), pick: 'all', outside: true,
-          label: '院外结果及入院后 24 小时内' + (split.at === null ? '' : '、手术开始前') + '的结果'}
+        labs: () => admitResults(['lab']),
+        aux: () => admitResults(['output'])
       },
       first: {
         features: () => need(admit, '入院时间') || {from: admit, to: beforeSplit(admit + 8 * HOUR), pick: 'latest', outside: true, label: '院外结果及入院后 8 小时内，每项最近一次'}
       },
       attending: {
-        condition: () => need(admit, '入院时间') || {from: admit, to: beforeSplit(admit + 48 * HOUR), pick: 'latest',
+        record: () => need(admit, '入院时间') || {from: admit, to: beforeSplit(admit + 48 * HOUR), pick: 'latest',
           label: '入院后 48 小时内' + (split.at === null ? '' : '、手术开始前') + '，每项最近一次'}
       },
       preop: {
@@ -113,7 +117,7 @@ globalThis.HajimiWriterValues = (() => {
         management: () => need(end, prefix + '手术结束时间') || {from: end, to: endOfDay(end), pick: 'all', label: prefix + '手术结束后至当日 24 点'}
       },
       daily: {
-        exam: () => {
+        record: () => {
           if (doc.postDay) {
             if (end === null) return {awaiting: prefix + '手术结束时间'};
             const from = dayStart(end) + doc.postDay * DAY;

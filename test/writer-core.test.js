@@ -25,9 +25,11 @@ const textOf = (doc, id) => doc.slots[id].segments.map(segment => segment.text);
 test('八类文书与模拟院内空白文书的栏目分类一致', () => {
   assert.deepEqual(Core.DOCS.map(doc => doc.title),
     ['入院记录', '首次病程记录', '主治医师首次查房记录', '术前小结', '手术记录', '术后首次病程记录', '日常病程记录', '出院记录']);
-  // docs/record-writer-hospital-blank-20261206.md「汇总」：锁定 / 引用 / 书写 / 需核对并复制的必填栏。
-  const summary = {admission: [4, 3, 9, 8], first: [2, 1, 4, 4], attending: [2, 0, 4, 3], preop: [2, 4, 3, 3],
-    operation: [2, 5, 4, 3], postop: [2, 0, 3, 3], daily: [3, 0, 5, 4], discharge: [2, 2, 4, 4]};
+  // docs/record-writer-hospital-blank-20261206.md「汇总」：锁定 / 引用 / 书写 / 需核对并复制的必填栏；
+  // 此后的调整见 docs/record-writer-fields-20261213.md（入院记录多了引用栏「实验室检查」；
+  // 主治医师首次查房记录、日常病程记录各合成一个书写框）。
+  const summary = {admission: [4, 4, 9, 8], first: [2, 1, 4, 4], attending: [2, 0, 2, 1], preop: [2, 4, 3, 3],
+    operation: [2, 5, 4, 3], postop: [2, 0, 3, 3], daily: [3, 0, 2, 1], discharge: [2, 2, 4, 4]};
   for (const doc of Core.DOCS) {
     const count = kind => doc.fields.filter(field => field.kind === kind).length;
     const core = doc.fields.filter(field => field.kind === 'write' && field.required && field.input !== 'select').length;
@@ -39,6 +41,16 @@ test('八类文书与模拟院内空白文书的栏目分类一致', () => {
     const ids = fieldsOf(layout(), doc.type).map(field => field.id);
     assert.ok(doc.fields.filter(field => field.kind === 'lock' || field.input === 'select').every(field => !ids.includes(field.id)), doc.title);
   }
+});
+
+test('入院记录：实验室检查单列在辅助检查前，和辅助检查一样是院内引用的可选栏', () => {
+  const ids = fieldsOf(layout(), 'admission').map(field => field.id);
+  assert.equal(ids.indexOf('labs') + 1, ids.indexOf('aux'));
+  const labs = byId(Core.docDef('admission').fields, 'labs');
+  assert.equal(labs.name, '实验室检查');
+  assert.equal(labs.kind, 'ref');
+  assert.equal(labs.required, false);
+  assert.equal(labs.packOmit, undefined, '病种包病例也显示');
 });
 
 test('不从前一份诊断自动带入的栏没有带入来源', () => {
@@ -131,6 +143,19 @@ test('院内栏名、顺序和附加栏：改名重开核对，调顺序保留�
   assert.equal(fieldsOf(lay, 'first').at(-1).id, 'xabc');
 });
 
+test('已存的栏目顺序里没有的新栏跟在默认顺序的前一栏后面，附加栏仍排在最后', () => {
+  // 模拟新增「实验室检查」之前存下的院内顺序：调过顺序、改过栏名、加过附加栏。
+  const before = ['hpi', 'complaint', 'past', 'personal', 'marital', 'family', 'vitals', 'exam', 'specialty', 'aux', 'diagnosis', 'xold'];
+  const saved = {admission: {order: before, names: {aux: '辅助检查（院内）'}, extras: [{id: 'xold', name: '附加栏甲'}]}};
+  const lay = Core.normalizeLayout(saved);
+  const order = lay.admission.order;
+  assert.deepEqual(order.slice(0, 2), ['hpi', 'complaint'], '保留已存的顺序');
+  assert.equal(order[order.indexOf('aux') - 1], 'labs', '新栏排在辅助检查前面');
+  assert.equal(order.at(-1), 'xold', '附加栏仍在最后');
+  assert.equal(byId(fieldsOf(lay, 'admission'), 'aux').label, '辅助检查（院内）');
+  assert.deepEqual(order, Core.normalizeLayout(lay).admission.order, '再次读取顺序不变');
+});
+
 test('栏目设置只接受结构字段，丢弃异常值', () => {
   const lay = Core.normalizeLayout({first: {order: ['plan', 'plan', 'nope', 'identity'], names: {plan: 5, features: ' 甲 ', bogus: '乙'},
     extras: [{id: 'bad id', name: 'x'}, {id: 'xok', name: '  '}, {id: 'xgood', name: '丙', text: '不应保存的内容'}]}, unknown: {}});
@@ -158,6 +183,23 @@ test('整份复制：须全部核对，省略不适用和留空的院内引用�
   assert.equal(result.text, '术中诊断：虚构intraDiagnosis\n\n手术名称：\n虚构手术名称\n\n手术经过、术中所见及处理：\n虚构process\n\n出血量、输血、引流：虚构一；虚构二');
   assert.equal(Core.fieldText(byId(fields, 'blood'), '  甲 \n\n 乙  '), '甲；乙');
   assert.equal(Core.fieldText(byId(fields, 'process'), '\n甲  \n乙\n'), '甲\n乙');
+});
+
+test('主治医师首次查房记录、日常病程记录各是一个书写框：整份复制不带栏名，各段逐行拼接、文字不变', () => {
+  for (const type of ['attending', 'daily']) {
+    const {state, lay, doc, fields} = filled(type);
+    assert.deepEqual(fields.map(field => field.id), ['record'], type);
+    put(state, doc, 'record', '虚构病情。');
+    Core.addSegment(state, doc, 'record', {text: '虚构意见。\n虚构计划。'});
+    Core.setChecked(state, doc, fields[0], true);
+    assert.equal(Core.documentText(state, doc, fields).text, '虚构病情。\n虚构意见。\n虚构计划。', type);
+    assert.equal(Core.documentText(state, doc, fields, {labelBreak: false, gap: 'line'}).text, '虚构病情。\n虚构意见。\n虚构计划。', type);
+    // 院内加了附加栏就不止一个框，照常带栏名。
+    lay[type].extras.push({id: 'xnote', name: '附加栏甲', single: true});
+    const more = fieldsOf(Core.normalizeLayout(lay), type);
+    Core.setNotApplicable(doc, byId(more, 'xnote'), true);
+    assert.equal(Core.documentText(state, doc, more).text, byId(more, 'record').label + '：\n虚构病情。\n虚构意见。\n虚构计划。', type);
+  }
 });
 
 test('文书可加可减：按诊疗方式默认配装，非手术收起手术文书但保留草稿', () => {
@@ -333,14 +375,15 @@ test('进度只统计需要处理的栏', () => {
   assert.deepEqual(Core.progress(state, doc, fields), {done: 1, total: 5});
 });
 
-test('按病种包生成的病例：与主诊断无关的五栏留空时不显示、不计入进度，写了内容的照常显示', () => {
+test('按病种包生成的病例：与主诊断无关的五栏和生命体征栏留空时不显示、不计入进度，写了内容的照常显示', () => {
   const {state, lay, doc, fields} = filled('admission');
   const ids = list => list.map(field => field.id);
   assert.deepEqual(ids(Core.shownFields(state, doc, fields)), ids(fields), '不用病种包时全部显示');
   assert.deepEqual(Core.progress(state, doc, fields), {done: 0, total: 8});
   state.pack = {id: 'pack-guke-fictional'};
   const shown = Core.shownFields(state, doc, fields);
-  assert.deepEqual(ids(fields).filter(id => !ids(shown).includes(id)), ['past', 'personal', 'marital', 'family', 'exam']);
+  // 生命体征院内引用护理入院评估，病种包不写，也不显示（负责人 2026-12-13）。
+  assert.deepEqual(ids(fields).filter(id => !ids(shown).includes(id)), ['past', 'personal', 'marital', 'family', 'vitals', 'exam']);
   assert.deepEqual(Core.progress(state, doc, shown), {done: 0, total: 3}, '只剩主诉、现病史、专科情况要处理');
   put(state, doc, 'past', '虚构既往史');
   assert.ok(ids(Core.shownFields(state, doc, fields)).includes('past'), '已经写了内容的栏照常显示，复制时不漏');

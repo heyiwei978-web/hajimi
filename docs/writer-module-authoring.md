@@ -62,13 +62,13 @@
 
 | 文书 `doc` | 槽位 `slot` |
 | --- | --- |
-| `admission` 入院记录 | `complaint` 主诉、`hpi` 现病史、`past` 既往史、`personal` 个人史、`marital` 婚育史月经史、`family` 家族史、`vitals` 生命体征、`exam` 系统查体、`specialty` 专科情况、`aux` 辅助检查、`diagnosis` 初步诊断 |
+| `admission` 入院记录 | `complaint` 主诉、`hpi` 现病史、`past` 既往史、`personal` 个人史、`marital` 婚育史月经史、`family` 家族史、`vitals` 生命体征、`exam` 系统查体、`specialty` 专科情况、`labs` 实验室检查、`aux` 辅助检查、`diagnosis` 初步诊断 |
 | `first` 首次病程 | `features` 病例特点、`basis` 诊断依据、`differential` 鉴别诊断、`diagnosis` 初步诊断、`plan` 诊疗计划 |
-| `attending` 主治首次查房 | `condition` 病情及补充、`opinion` 诊断意见、`plan` 诊疗意见 |
+| `attending` 主治首次查房 | `record` 查房记录（院内一个框，负责人 2026-12-13） |
 | `preop` 术前小结 | `summary` 简要病情、`preDiagnosis` 术前诊断、`indication` 手术指征、`operation` 拟施手术、`anesthesia` 麻醉、`date` 拟手术日期、`prep` 术前准备与注意事项 |
 | `operation` 手术记录 | `times`、`preDiagnosis`、`intraDiagnosis`、`name`、`team`、`anesthesia`、`process` 手术经过、`blood`、`specimen` |
 | `postop` 术后首次病程 | `brief` 手术简要情况、`management` 术后处理措施、`watch` 术后观察事项 |
-| `daily` 日常病程 | `change` 病情变化、`exam` 查体及检查所见、`assessment` 分析与评估、`plan` 处理及计划 |
+| `daily` 日常病程 | `record` 病程记录（院内一个框，负责人 2026-12-13） |
 | `discharge` 出院记录 | `admission` 入院情况、`admitDiagnosis`、`course` 诊疗经过、`status` 出院情况、`dischargeDiagnosis`、`orders` 出院医嘱 |
 
 ## 五、骨科查体：GPT 需要补写的内容

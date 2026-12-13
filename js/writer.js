@@ -397,7 +397,7 @@
     const input = segment.parts ? packEditor(doc, field, segment, label, slotView)
       : field.input === 'single'
         ? el('input', {id, className: 'writer-input', autocomplete: 'off', value: segment.text, 'aria-label': label})
-        : el('textarea', {id, className: 'writer-input', rows: field.kind === 'ref' ? 2 : 4, value: segment.text, 'aria-label': label});
+        : el('textarea', {id, className: 'writer-input', rows: field.rows || (field.kind === 'ref' ? 2 : 4), value: segment.text, 'aria-label': label});
     if (field.hint && index === 0 && !segment.parts) input.placeholder = field.hint;
     const checkButton = el('button', {type: 'button', className: 'writer-small writer-advanced-only'});
     const module = segment.module !== 'free' ? Modules?.byId(segment.module) : null;
@@ -549,7 +549,8 @@
     const previous = target.value;
     const fields = fieldsOf(current).filter(field => field.input !== 'single');
     target.replaceChildren(...fields.map(field => el('option', {value: field.id, text: field.label})));
-    const keep = fields.find(field => field.id === previous) || fields.find(field => field.id === 'aux') || fields[0];
+    const keep = fields.find(field => field.id === previous) || fields.find(field => field.id === 'labs')
+      || fields.find(field => field.id === 'aux') || fields[0];
     if (keep) target.value = keep.id;
     $('writerLabInsert').disabled = !fields.length;
   }

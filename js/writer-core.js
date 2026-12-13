@@ -1,6 +1,7 @@
 /* 病历书写台（/writer）的栏目结构、核对状态、时限与复制规则。
    只定义空白文书结构和计算规则，不含病例正文；页面与单元测试共用。
-   栏目来自 docs/record-writer-hospital-blank-20261206.md（模拟院内空白文书）。 */
+   栏目来自 docs/record-writer-hospital-blank-20261206.md（模拟院内空白文书），
+   负责人此后的调整见 docs/record-writer-fields-20261213.md。 */
 globalThis.HajimiWriterCore = (() => {
   'use strict';
   const HOUR = 3600000;
@@ -10,6 +11,7 @@ globalThis.HajimiWriterCore = (() => {
   // kind：lock 院内系统带入（不填写、不复制）；ref 院内可引用（可选手写）；write 医生书写。
   // input：multi 多行；single 单行（复制时换行改为「；」）；select 院内下拉，书写台只提示。
   // side：与侧别相关，修改侧别后回到待核对。source：可从本例入院初步诊断带入。
+  // rows：手写时输入框的默认行数（一栏写整份记录的用 8 行）。
   // packOmit：与主诊断无关、病种包也不写的栏；按病种包生成的病例里留空时不显示（见 shownFields）。
   const f = (id, name, kind, extra = {}) => Object.freeze({id, name, kind, input: 'multi', required: kind === 'write', ...extra});
   const lockIdentity = f('identity', '患者信息、记录时间', 'lock');
@@ -26,9 +28,11 @@ globalThis.HajimiWriterCore = (() => {
       f('personal', '个人史', 'write', {packOmit: true}),
       f('marital', '婚育史、月经史', 'write', {packOmit: true}),
       f('family', '家族史', 'write', {packOmit: true}),
-      f('vitals', '体格检查 · 生命体征', 'ref', {hint: '院内引用护理入院评估'}),
+      f('vitals', '体格检查 · 生命体征', 'ref', {hint: '院内引用护理入院评估', packOmit: true}),
       f('exam', '体格检查 · 系统查体', 'write', {packOmit: true}),
       f('specialty', '专科情况', 'write', {side: true}),
+      // 化验单列「实验室检查」，影像、心电图等仍写辅助检查（负责人 2026-12-13）。
+      f('labs', '实验室检查', 'ref', {required: false, hint: '院外或入院前结果可手写'}),
       f('aux', '辅助检查', 'ref', {required: false, hint: '院外或入院前结果可手写'}),
       f('diagnosis', '初步诊断', 'ref', {source: 'diagnosis'}),
       lockSign
@@ -45,9 +49,8 @@ globalThis.HajimiWriterCore = (() => {
     {type: 'attending', title: '主治医师首次查房记录', fields: [
       lockIdentity,
       f('doctor', '查房医师（姓名、职称）', 'write', {input: 'select'}),
-      f('condition', '病情及补充病史、体征', 'write'),
-      f('opinion', '诊断意见及依据', 'write'),
-      f('plan', '诊疗意见', 'write'),
+      // 查房记录在院内是一个框（负责人 2026-12-13）。
+      f('record', '查房记录', 'write', {rows: 8, hint: '病情及补充病史、体征；诊断意见及依据；诊疗意见'}),
       f('signature', '上级医师审签', 'lock')
     ]},
     {type: 'preop', title: '术前小结', surgery: true, fields: [
@@ -85,10 +88,8 @@ globalThis.HajimiWriterCore = (() => {
       f('identity', '患者信息', 'lock'),
       f('recordTime', '记录时间', 'lock'),
       f('recordType', '记录类型', 'write', {input: 'select'}),
-      f('change', '病情变化与主诉', 'write'),
-      f('exam', '查体及检查所见', 'write'),
-      f('assessment', '分析与评估', 'write'),
-      f('plan', '处理及计划', 'write'),
+      // 每次病程（含上级医师查房、术后第 N 天）在院内是一个框（负责人 2026-12-13）。
+      f('record', '病程记录', 'write', {rows: 8, hint: '病情变化与主诉；查体及检查所见；分析与评估；处理及计划'}),
       lockSign
     ]},
     {type: 'discharge', title: '出院记录', fields: [
@@ -114,9 +115,16 @@ globalThis.HajimiWriterCore = (() => {
       const extras = Array.isArray(own.extras) ? own.extras
         .filter(item => item && /^x[0-9a-z]{1,12}$/.test(item.id) && typeof item.name === 'string' && item.name.trim())
         .slice(0, 20).map(item => ({id: item.id, name: item.name.trim().slice(0, 40), single: item.single === true})) : [];
-      const ids = [...doc.fields.filter(copyable).map(field => field.id), ...extras.map(item => item.id)];
+      const defaults = doc.fields.filter(copyable).map(field => field.id);
+      const ids = [...defaults, ...extras.map(item => item.id)];
       const order = Array.isArray(own.order) ? own.order.filter((id, index, list) => ids.includes(id) && list.indexOf(id) === index) : [];
-      for (const id of ids) if (!order.includes(id)) order.push(id);
+      // 已存顺序里没有的栏（如后来新增的栏）跟在默认顺序中前一栏的后面，而不是排到最后；附加栏仍排在最后。
+      defaults.forEach((id, index) => {
+        if (order.includes(id)) return;
+        const previous = defaults.slice(0, index).reverse().find(item => order.includes(item));
+        order.splice(previous === undefined ? order.length : order.indexOf(previous) + 1, 0, id);
+      });
+      for (const item of extras) if (!order.includes(item.id)) order.push(item.id);
       const names = {};
       if (own.names && typeof own.names === 'object') {
         for (const id of ids) {
@@ -397,8 +405,10 @@ globalThis.HajimiWriterCore = (() => {
   // 一个槽对应医院一个输入框：槽内各段按顺序拼成一段。
   const slotText = (doc, field, format) => formatBody(field, fieldText(field, filledSegments(doc, field.id).map(segment => clean(segment.text)).join('\n')), format);
   // 整份复制：全部可复制栏须已核对、标为不适用，或为留空的院内引用栏。
+  // 只有一栏的文书（查房记录、病程记录）对应院内一个框，复制时不带栏名。
   function documentText(state, doc, fields, format) {
     const fmt = normalizeFormat(format);
+    const labels = fmt.labels && fields.length > 1;
     const blocked = [];
     const parts = [];
     for (const field of fields) {
@@ -410,7 +420,7 @@ globalThis.HajimiWriterCore = (() => {
       }
       const body = slotText(doc, field, fmt);
       const inline = field.input === 'single' || fmt.merge || !fmt.labelBreak;
-      parts.push(fmt.labels ? field.label + '：' + (inline ? body : '\n' + body) : body);
+      parts.push(labels ? field.label + '：' + (inline ? body : '\n' + body) : body);
     }
     return {blocked, text: blocked.length ? '' : parts.join(fmt.gap === 'blank' ? '\n\n' : '\n')};
   }

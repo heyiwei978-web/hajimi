@@ -43,7 +43,7 @@ test('骨科查体配件：七个配件均已可用，新补五个部位已经�
   assert.deepEqual(added.map(module => module.title), ['肩关节查体', '肘关节查体', '腕关节与手查体', '髋关节查体', '踝关节与足查体']);
   for (const module of exams) {
     assert.equal(module.side, true);
-    assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['admission.specialty', 'postop.watch', 'daily.exam', 'discharge.status']);
+    assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['admission.specialty', 'postop.watch', 'daily.record', 'discharge.status']);
     // 只有项目与可选值，没有任何参数默认值。
     assert.ok(module.params.every(param => !('default' in param) && !('value' in param)), module.id);
   }
@@ -150,7 +150,7 @@ test('诊疗计划两套固定模板：关节置换与创伤，只用于手术�
   assert.deepEqual(plans.map(module => module.title), ['诊疗计划 · 关节置换', '诊疗计划 · 创伤']);
   for (const module of plans) {
     assert.equal(module.treatment, 'surgery');
-    assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['first.plan', 'attending.plan']);
+    assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['first.plan', 'attending.record']);
     const text = Modules.render(module, {}, [], {treatmentName: '虚构术式'});
     assert.match(text, /^1\. /);
     assert.match(text, /拟.*行虚构术式/);

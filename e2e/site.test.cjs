@@ -3705,18 +3705,23 @@ test('writer adds and removes documents and segments around the case core', asyn
     await page.locator('#writerAddDoc').click();
     assert.match(await todo.innerText(), /主治医师首次查房记录/);
     assert.equal(await page.locator('#writerDocTitle').innerText(), '主治医师首次查房记录');
-    // 一个槽装两段，逐段核对后整栏才算已核对。
-    const plan = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^诊疗意见$/})});
-    await plan.locator('.writer-input').first().fill('虚构意见甲');
-    await plan.getByRole('button',{name:'诊疗意见 加一段'}).click();
-    await plan.getByRole('textbox',{name:'诊疗意见 第 2 段'}).fill('虚构意见乙');
-    await plan.getByRole('button',{name:'标为已核对 诊疗意见 第 1 段'}).click();
-    assert.equal(await plan.getAttribute('data-status'), 'pending');
-    await plan.getByRole('button',{name:'标为已核对 诊疗意见 第 2 段'}).click();
-    assert.equal(await plan.getAttribute('data-status'), 'checked');
-    await plan.getByRole('button',{name:'上移诊疗意见 第 2 段'}).click();
-    assert.equal(await plan.getByRole('textbox',{name:'诊疗意见 第 1 段'}).inputValue(), '虚构意见乙');
-    await plan.getByRole('button',{name:'复制本栏'}).click();
+    // 查房记录在院内是一个框：一个槽装两段，逐段核对后整栏才算已核对。
+    assert.deepEqual(await page.locator('.writer-field-card .writer-slot-title').allInnerTexts(), ['查房记录']);
+    const record = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^查房记录$/})});
+    await record.locator('.writer-input').first().fill('虚构意见甲');
+    await record.getByRole('button',{name:'查房记录 加一段'}).click();
+    await record.getByRole('textbox',{name:'查房记录 第 2 段'}).fill('虚构意见乙');
+    await record.getByRole('button',{name:'标为已核对 查房记录 第 1 段'}).click();
+    assert.equal(await record.getAttribute('data-status'), 'pending');
+    await record.getByRole('button',{name:'标为已核对 查房记录 第 2 段'}).click();
+    assert.equal(await record.getAttribute('data-status'), 'checked');
+    await record.getByRole('button',{name:'上移查房记录 第 2 段'}).click();
+    assert.equal(await record.getByRole('textbox',{name:'查房记录 第 1 段'}).inputValue(), '虚构意见乙');
+    await record.getByRole('button',{name:'复制本栏'}).click();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()), '虚构意见乙\n虚构意见甲');
+    // 只有一个框，整份复制不带栏名。
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份主治医师首次查房记录/);
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()), '虚构意见乙\n虚构意见甲');
     // 有内容的文书移除前确认；取消则保留。
     page.once('dialog', dialog => dialog.dismiss());
@@ -3867,17 +3872,17 @@ test('writer turns pasted lab results into a sentence and appends it without sto
     await page.locator('#writerApplyPack').click();
     await writerStatus(page, /已生成/);
     await page.locator('#writerLabs summary').click();
-    assert.equal(await page.locator('#writerLabTarget').inputValue(), 'aux', '默认追加到辅助检查');
+    assert.equal(await page.locator('#writerLabTarget').inputValue(), 'labs', '默认追加到实验室检查');
     await page.locator('#writerLabInput').fill(['项目\t结果\t单位\t参考范围', '白细胞计数(WBC)\t6.50\t10^9/L\t3.50--9.50', '血红蛋白(HGB)\t98\tg/L\t130--175', 'D-二聚体 0.32 mg/L FEU <0.55'].join('\n'));
     assert.equal(await page.locator('#writerLabOutput').innerText(), '血常规示白细胞6.50×10⁹/L，血红蛋白98g/L↓；凝血功能示D-二聚体0.32mg/L FEU。');
     assert.match(await page.locator('#writerLabNote').innerText(), /识别 3 项；未识别 1 行/);
     await page.locator('#writerLabMode').selectOption('abnormal');
     assert.equal(await page.locator('#writerLabOutput').innerText(), '血常规示血红蛋白98g/L↓，余所列项目在参考范围内。');
     await page.locator('#writerLabInsert').click();
-    await writerStatus(page, /已追加到「辅助检查」/);
+    await writerStatus(page, /已追加到「实验室检查」/);
     assert.equal(await page.locator('#writerLabInput').inputValue(), '', '追加后清空原文');
-    const aux = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^辅助检查$/})});
-    assert.equal(await aux.locator('textarea.writer-input').last().inputValue(), '血常规示血红蛋白98g/L↓，余所列项目在参考范围内。');
+    const labs = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^实验室检查$/})});
+    assert.equal(await labs.locator('textarea.writer-input').last().inputValue(), '血常规示血红蛋白98g/L↓，余所列项目在参考范围内。');
     const stored = await page.evaluate(()=>JSON.stringify({local:{...localStorage}, session:{...sessionStorage}}));
     assert.doesNotMatch(stored, /血红蛋白|98|二聚体/, '化验内容不进浏览器存储');
     assert.deepEqual(errors, []);
@@ -3903,11 +3908,11 @@ test('writer generates an arthroplasty case from the disease pack with only the 
     assert.equal(await page.locator('#writerCase [name=treatmentName]').inputValue(), '右全膝关节置换术');
     assert.match(await page.locator('#writerTodo').innerText(), /术后第 1 天病程[\s\S]*术后第 3 天病程/);
     assert.equal(await page.locator('.writer-blank').count(), 0, '没有要填写的空');
-    // 病种包只写与主诊断有关的内容：入院记录不再列出留空的既往史、个人史、婚育史、家族史和系统查体。
+    // 病种包只写与主诊断有关的内容：入院记录不再列出留空的既往史、个人史、婚育史、家族史、系统查体和院内引用的生命体征。
     await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^入院记录$/})}).click();
     const titles = await page.locator('#writerFields .writer-slot-title').allInnerTexts();
-    assert.deepEqual(titles.filter(title=>/既往史|个人史|婚育史|家族史|系统查体/.test(title)), [], '病种包病例不显示与主诊断无关的五栏');
-    assert.ok(['主诉','现病史','专科情况'].every(title=>titles.includes(title)), '主线栏照常显示：'+titles.join('、'));
+    assert.deepEqual(titles.filter(title=>/既往史|个人史|婚育史|家族史|系统查体|生命体征/.test(title)), [], '病种包病例不显示与主诊断无关的五栏和生命体征栏');
+    assert.ok(['主诉','现病史','专科情况','实验室检查','辅助检查'].every(title=>titles.includes(title)), '主线栏照常显示：'+titles.join('、'));
     // 改有名称的选项，其他文书同步。
     const hpi = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^现病史$/})});
     const course = hpi.locator('.writer-chip').first();

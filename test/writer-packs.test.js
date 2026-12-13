@@ -19,8 +19,8 @@ const fixture = (extra = {}) => ({
   docs: {
     admission: {specialty: '{side}侧{{轻度|中度|重度}}肿胀，压痛{{阳性|阴性}}，活动度{{?活动度}}。', diagnosis: '{diagnosis}'},
     first: {plan: '1. 拟行{treatment}。\n2. {{|术前宣教。}}'},
-    'postday-1': {exam: '术后第1天：切口{{干燥|渗液}}。'},
-    'postday-3': {exam: '术后第3天：{{?当日情况}}。'}
+    'postday-1': {record: '术后第1天：切口{{干燥|渗液}}。'},
+    'postday-3': {record: '术后第3天：{{?当日情况}}。'}
   },
   ready: true, source: {author: '测试', review: '测试'}, ...extra
 });
@@ -71,12 +71,12 @@ test('模板拆成文字、选项、空和主体信息', () => {
 test('格式校验能指出常见错误', () => {
   assert.deepEqual(Packs.problems(fixture()), []);
   const bad = Packs.problems(fixture({id: 'tka', title: '', diagnosis: '', treatment: {kind: 'x'}, ready: true, source: {},
-    docs: {nope: {a: 'x'}, admission: {identity: 'x', hpi: '', specialty: '{{未闭合', exam: '{foo}'}, 'postday-0': {exam: 'x'}}}));
+    docs: {nope: {a: 'x'}, admission: {identity: 'x', hpi: '', specialty: '{{未闭合', exam: '{foo}'}, 'postday-0': {record: 'x'}}}));
   for (const pattern of [/须以 pack- 开头/, /缺少 title/, /缺少 diagnosis/, /treatment\.kind/, /文书 nope/, /admission\.identity/,
     /admission\.hpi 内容为空/, /未配对/, /只能引用/, /postday-0/, /source\.author/, /source\.review/]) {
     assert.ok(bad.some(message => pattern.test(message)), String(pattern));
   }
-  const medical = Packs.problems(fixture({treatment: {kind: 'medical'}, docs: {operation: {process: 'x'}, 'postday-1': {exam: 'x'}}}));
+  const medical = Packs.problems(fixture({treatment: {kind: 'medical'}, docs: {operation: {process: 'x'}, 'postday-1': {record: 'x'}}}));
   assert.ok(medical.some(message => /手术文书 operation/.test(message)));
   assert.ok(medical.some(message => /非手术病种包不能写 postday-1/.test(message)));
   assert.deepEqual(Packs.register([fixture({id: 'pack-dup'}), fixture({id: 'pack-dup'})]), ['pack-dup：id 重复']);
@@ -157,8 +157,8 @@ test('主体时间直接写进文字；同名的空填一次同步到入院至�
     admission: {hpi: '病程{{?病程}}，拟于{plannedDate}手术。'},
     first: {features: '病程{{?病程}}。'},
     postop: {brief: '手术于{surgeryStart}开始、{surgeryEnd}结束。'},
-    'postday-1': {exam: '引流{{?引流情况}}。'},
-    'postday-2': {exam: '引流{{?引流情况}}。'},
+    'postday-1': {record: '引流{{?引流情况}}。'},
+    'postday-2': {record: '引流{{?引流情况}}。'},
     discharge: {course: '于{surgeryDate}手术，病程{{?病程}}。'}
   }})]);
   const state = freshCase();
@@ -175,9 +175,9 @@ test('主体时间直接写进文字；同名的空填一次同步到入院至�
   assert.equal(segmentOf(state, 'postop', 'brief').text, '手术于09:05开始、10:40结束。');
   assert.equal(segmentOf(state, 'discharge', 'course').text, '于12月8日手术，病程虚构病程。');
   const [day1, day2] = Core.dailyKeys(state);
-  const drain = segmentOf(state, day1, 'exam');
+  const drain = segmentOf(state, day1, 'record');
   assert.equal(Packs.setPart(state, drain, 1, '虚构引流').length, 1, '术后各天的空不同步');
-  assert.equal(segmentOf(state, day2, 'exam').text, '引流【待填写：引流情况】。');
+  assert.equal(segmentOf(state, day2, 'record').text, '引流【待填写：引流情况】。');
   // 之后再加的文书沿用已填的值。
   Core.removeDoc(state, 'first');
   Packs.apply(state, Packs.byId('pack-shared'));
@@ -211,7 +211,7 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
     admission: {hpi: '病程{{#病程:5年|3年}}，{{阴性|阳性}}。', specialty: '麻醉{{#麻醉:腰麻|全麻}}。'},
     first: {features: '病程{{#病程:5年|3年}}，{{阴性|阳性}}。'},
     operation: {anesthesia: '{{#麻醉:腰麻|全麻}}'},
-    'postday-1': {exam: '病程{{#病程:5年|3年}}。'}
+    'postday-1': {record: '病程{{#病程:5年|3年}}。'}
   }})]);
   const state = freshCase();
   Packs.apply(state, Packs.byId('pack-named'));
@@ -224,7 +224,7 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
   assert.equal(features.parts[1].touched, true, '同步过来的选项也算已看过');
   Packs.setPart(state, hpi, 3, '阳性');
   assert.equal(features.text, '病程3年，阴性。', '无名称的选项不同步');
-  assert.equal(segmentOf(state, Core.dailyKeys(state)[0], 'exam').text, '病程5年。', '术后各天不同步');
+  assert.equal(segmentOf(state, Core.dailyKeys(state)[0], 'record').text, '病程5年。', '术后各天不同步');
   Packs.setPart(state, segmentOf(state, 'operation', 'anesthesia'), 0, '全麻');
   assert.equal(segmentOf(state, 'admission', 'specialty').text, '麻醉全麻。');
   // 之后再加的文书沿用已选的值。
@@ -237,11 +237,11 @@ test('有名称的选项在各份文书里同步，术后各天和无名称的�
 test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N，生成时另装这些文书并设定第二次手术术式', () => {
   const pack = fixture({id: 'pack-second', treatment: {kind: 'surgery', name: '{side}虚构一期术', second: '{side}虚构二期术'}, docs: {
     operation: {anesthesia: '{{#一期麻醉:腰麻|全麻}}', process: '行{treatment}。'},
-    'postday-1': {exam: '一期术后第1天：切口{{干燥|渗液}}。'},
+    'postday-1': {record: '一期术后第1天：切口{{干燥|渗液}}。'},
     preop2: {date: '{secondPlannedDate}'},
     operation2: {anesthesia: '{{#二期麻醉:腰麻|全麻}}', process: '于{secondSurgeryDate}行{secondTreatment}。'},
     postop2: {brief: '手术于{secondSurgeryStart}开始、{secondSurgeryEnd}结束，行{secondTreatment}。'},
-    'postday2-1': {exam: '二期术后第1天：切口{{干燥|渗液}}。'}
+    'postday2-1': {record: '二期术后第1天：切口{{干燥|渗液}}。'}
   }});
   assert.deepEqual(Packs.problems(pack), []);
   Packs.register([pack]);
@@ -271,8 +271,8 @@ test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N�
   // 两次手术用不同名称的选项各自选择；两次术后的同一天病程分开。
   assert.equal(Packs.setPart(state, segmentOf(state, 'operation2', 'anesthesia'), 0, '全麻').length, 1);
   assert.equal(segmentOf(state, 'operation', 'anesthesia').text, '腰麻');
-  Packs.setPart(state, segmentOf(state, day21, 'exam'), 1, '渗液');
-  assert.equal(segmentOf(state, day1, 'exam').text, '一期术后第1天：切口干燥。');
+  Packs.setPart(state, segmentOf(state, day21, 'record'), 1, '渗液');
+  assert.equal(segmentOf(state, day1, 'record').text, '一期术后第1天：切口干燥。');
   assert.deepEqual(Packs.apply(state, Packs.byId('pack-second')), {filled: 0, skipped: 8}, '再生成不重复装第二次手术的文书');
   assert.equal(Core.dailyKeys(state).length, 2);
 
@@ -281,7 +281,7 @@ test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N�
   const unused = Packs.problems(fixture({id: 'pack-second-unused', treatment: {kind: 'surgery', name: '虚构术', second: '虚构二期术'}}));
   assert.ok(unused.some(message => /treatment\.second 只用于/.test(message)));
   const medical = Packs.problems(fixture({id: 'pack-second-medical', treatment: {kind: 'medical', second: '虚构二期术'},
-    docs: {operation2: {process: '虚构'}, 'postday2-1': {exam: '虚构'}, discharge2: {course: '虚构'}, 'postday2-0': {exam: '虚构'}}}));
+    docs: {operation2: {process: '虚构'}, 'postday2-1': {record: '虚构'}, discharge2: {course: '虚构'}, 'postday2-0': {record: '虚构'}}}));
   for (const pattern of [/手术文书 operation2/, /不能写 postday2-1/, /文书 discharge2 不存在/, /文书 postday2-0 不存在/]) {
     assert.ok(medical.some(message => pattern.test(message)), String(pattern));
   }
@@ -352,7 +352,7 @@ test('胫骨平台骨折基础包与伴腓总神经损伤关联包：各自独�
   assert.match(text(a, 'operation', 'process'), /注意保护腓总神经/);
   assert.match(text(a, 'admission', 'aux'), /Schatzker Ⅱ型/);
   // 骨筋膜室综合征的观察写进术后各天。
-  for (const key of Core.dailyKeys(a)) assert.match(text(a, key, 'exam'), /骨筋膜室|小腿软/);
+  for (const key of Core.dailyKeys(a)) assert.match(text(a, key, 'record'), /骨筋膜室|小腿软/);
 });
 
 test('病种包生成的文字没有「术术后」等重复字', () => {
@@ -396,7 +396,7 @@ test('股骨颈骨折全髋与人工股骨头置换、粗隆间骨折、胫腓�
   assert.match(segmentOf(pm, 'operation', 'process').text, /^[\s\S]*先处理后踝骨折[\s\S]*插入胫骨髓内钉/);
   for (const state of [tib, pm]) {
     assert.match(textOf(state), /下胫腓联合/);
-    for (const key of Core.dailyKeys(state)) assert.match(segmentOf(state, key, 'exam').text, /骨筋膜室|小腿软/);
+    for (const key of Core.dailyKeys(state)) assert.match(segmentOf(state, key, 'record').text, /骨筋膜室|小腿软/);
   }
 });
 
@@ -604,7 +604,7 @@ test('按《洛克伍德成人骨折》补齐的关联包：继承基础包、�
   assert.match(segmentOf(pilon, 'operation2', 'process').text, /外固定架及针道一并消毒铺巾[\s\S]*胫骨远端内侧锁定钢板[\s\S]*拆除外固定架/);
   assert.equal(segmentOf(pilon, 'operation2', 'name').text, pilon.facts.secondTreatmentName);
   assert.equal(segmentOf(pilon, 'preop2', 'preDiagnosis').text, '左胫骨Pilon骨折伴腓骨骨折（跨踝关节外固定架固定术后）');
-  assert.doesNotMatch(segmentOf(pilon, days(1)[2], 'plan').text, /出院/, '一期术后第3天不出院');
+  assert.doesNotMatch(segmentOf(pilon, days(1)[2], 'record').text, /出院/, '一期术后第3天不出院');
   assert.match(segmentOf(pilon, 'discharge', 'course').text, /入院次日[\s\S]*外固定架固定术[\s\S]*入院后第12天[\s\S]*切开复位内固定术/);
   // 两次手术的麻醉方式各自选择。
   Packs.setPart(pilon, segmentOf(pilon, 'operation', 'anesthesia'), 0, '全身麻醉');
@@ -624,9 +624,35 @@ test('神经损伤病种包统一写营养神经治疗：入院诊疗计划、�
   }
 });
 
+test('入院检验分两栏：化验写实验室检查，影像和心电图写辅助检查；病例特点、术前小结仍合成一句并同步', () => {
+  // 负责人 2026-12-13：辅助检查里的实验室检查单列。
+  for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
+    const {labs, aux} = pack.docs.admission;
+    assert.match(labs || '', /^\{\{#入院检验:/, pack.id + ' 实验室检查写入院检验');
+    assert.doesNotMatch(labs, /心电图|X线|CT|MRI/, pack.id + ' 实验室检查不写心电图和影像');
+    assert.match(aux, /\n心电图示[^\n]*。$/, pack.id + ' 心电图写在辅助检查最后一行');
+    assert.doesNotMatch(aux, /血常规|凝血功能|肝肾功能|电解质/, pack.id + ' 辅助检查不再写化验');
+  }
+  const cases = [
+    ['pack-guke-patella', '入院检验', '血常规示白细胞轻度升高', [['admission', 'labs'], ['first', 'features'], ['preop', 'summary']]],
+    ['pack-guke-cervical', '心电图', '窦性心动过缓', [['admission', 'aux'], ['first', 'features'], ['preop', 'summary']]],
+    ['pack-guke-femoral-shaft', '心电图', '窦性心动过速', [['admission', 'aux'], ['first', 'features'], ['preop', 'summary']]]
+  ];
+  for (const [id, name, value, places] of cases) {
+    const state = freshCase('右侧');
+    Packs.apply(state, Packs.byId(id));
+    const [doc, slot] = places[0];
+    const segment = segmentOf(state, doc, slot);
+    const index = segment.parts.findIndex(part => part.t === 'choice' && part.name === name);
+    assert.ok(index >= 0, id + ' ' + name);
+    Packs.setPart(state, segment, index, segment.parts[index].options.find(option => option.startsWith(value)));
+    for (const [otherDoc, otherSlot] of places) assert.match(segmentOf(state, otherDoc, otherSlot).text, new RegExp(value), id + ' ' + otherDoc + '.' + otherSlot);
+  }
+});
+
 test('同一数值在多份文书里用同名选项，改一处全部跟着变', () => {
   const cases = [
-    ['pack-guke-fnf-tha', '髋臼软骨', '轻度退变', [['admission', 'aux'], ['attending', 'opinion'], ['preop', 'indication']]],
+    ['pack-guke-fnf-tha', '髋臼软骨', '轻度退变', [['admission', 'aux'], ['attending', 'record'], ['preop', 'indication']]],
     ['pack-guke-intertrochanteric', '尖顶距', '18mm', [['operation', 'process'], ['postop', 'brief']]]
   ];
   for (const [id, name, value, places] of cases) {
@@ -677,9 +703,9 @@ test('我的默认：只记改过的选项（不记空里填的内容），下�
 test('我的默认：第一次和第二次手术同一位置的选项分开记，互不套用', () => {
   const pack = fixture({id: 'pack-mine-second', treatment: {kind: 'surgery', name: '{side}虚构一期术', second: '{side}虚构二期术'}, docs: {
     operation: {process: '行{treatment}，切口{{一期缝合|延期缝合}}。'},
-    'postday-1': {exam: '术后第1天：{{体温正常|低热}}。'},
+    'postday-1': {record: '术后第1天：{{体温正常|低热}}。'},
     operation2: {process: '行{secondTreatment}，切口{{一期缝合|延期缝合}}。'},
-    'postday2-1': {exam: '术后第1天：{{体温正常|低热}}。'}
+    'postday2-1': {record: '术后第1天：{{体温正常|低热}}。'}
   }});
   assert.deepEqual(Packs.problems(pack), []);
   Packs.register([pack]);
@@ -690,11 +716,11 @@ test('我的默认：第一次和第二次手术同一位置的选项分开记�
   Packs.setPart(first, op2, closure, '延期缝合');
   const [day1] = Core.dailyKeys(first);
   assert.equal(first.docs[day1].stage, undefined);
-  const exam = segmentOf(first, day1, 'exam');
-  const fever = exam.parts.findIndex(part => part.t === 'choice');
-  Packs.setPart(first, exam, fever, '低热');
+  const record = segmentOf(first, day1, 'record');
+  const fever = record.parts.findIndex(part => part.t === 'choice');
+  Packs.setPart(first, record, fever, '低热');
   const saved = Packs.myChoices(first);
-  assert.deepEqual(saved, {['operation2.process.' + closure]: '延期缝合', ['postday-1.exam.' + fever]: '低热'});
+  assert.deepEqual(saved, {['operation2.process.' + closure]: '延期缝合', ['postday-1.record.' + fever]: '低热'});
 
   const next = freshCase('右侧');
   Packs.apply(next, Packs.byId('pack-mine-second'));
@@ -703,7 +729,7 @@ test('我的默认：第一次和第二次手术同一位置的选项分开记�
   assert.deepEqual([next.docs[next1].stage, next.docs[next21].stage], [undefined, 2]);
   assert.match(segmentOf(next, 'operation2', 'process').text, /切口延期缝合/);
   assert.match(segmentOf(next, 'operation', 'process').text, /切口一期缝合/, '第二次手术的选项不套用到第一次');
-  assert.match(segmentOf(next, next1, 'exam').text, /低热/);
-  assert.match(segmentOf(next, next21, 'exam').text, /体温正常/, '第一次手术后的选项不套用到第二次');
+  assert.match(segmentOf(next, next1, 'record').text, /低热/);
+  assert.match(segmentOf(next, next21, 'record').text, /体温正常/, '第一次手术后的选项不套用到第二次');
   assert.equal(Packs.applyMyChoices(next, {['operation.process.' + closure]: '延期缝合'}), 1, '第一次手术的键不变，已存的我的默认照常套用');
 });

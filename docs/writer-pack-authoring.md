@@ -40,16 +40,18 @@
 
 | 文书键 | 常用栏目 |
 | --- | --- |
-| `admission` | `complaint` 主诉、`hpi` 现病史、`specialty` 专科情况、`aux` 辅助检查、`diagnosis` 初步诊断 |
+| `admission` | `complaint` 主诉、`hpi` 现病史、`specialty` 专科情况、`labs` 实验室检查、`aux` 辅助检查、`diagnosis` 初步诊断 |
 | `first` | `features`、`basis`、`differential`、`diagnosis`、`plan` |
-| `attending` | `condition`、`opinion`、`plan` |
+| `attending` | `record` 查房记录（一个框） |
 | `preop` | `summary`、`preDiagnosis`、`indication`、`operation`、`anesthesia`、`prep` |
 | `operation` | `preDiagnosis`、`intraDiagnosis`、`name`、`anesthesia`、`process` |
 | `postop` | `brief`、`management`、`watch` |
-| `postday-N` | `change`、`exam`、`assessment`、`plan` |
+| `postday-N` | `record` 病程记录（一个框） |
 | `discharge` | `admission`、`admitDiagnosis`、`course`、`status`、`dischargeDiagnosis`、`orders` |
 
-既往史、个人史、婚育史、家族史和入院记录的系统查体与主诊断无关，病种包不写；按病种包生成的病例里，这几栏留空时书写台不显示、不计入进度（`writer-core.js` 的 `packOmit`，负责人 2026-12-12 要求病种包只为写得快）。非手术病种包（`treatment.kind: 'medical'`）不能写手术文书和 `postday-N`。
+主治医师首次查房记录和术后第 N 天病程在院内各是一个框（负责人 2026-12-13），只写 `record` 一栏：原来分栏写的内容按「病情及体征 → 诊断意见 → 诊疗意见」或「病情变化 → 查体及检查所见 → 分析与评估 → 处理及计划」的顺序逐行写在一栏里，不加小标题。
+
+既往史、个人史、婚育史、家族史和入院记录的系统查体与主诊断无关，病种包不写；按病种包生成的病例里，这几栏留空时书写台不显示、不计入进度（`writer-core.js` 的 `packOmit`，负责人 2026-12-12 要求病种包只为写得快）。入院记录的「体格检查 · 生命体征」院内引用护理入院评估，病种包也不写，同样留空时不显示（负责人 2026-12-13）。非手术病种包（`treatment.kind: 'medical'`）不能写手术文书和 `postday-N`。
 
 **第二次手术**（同一次住院的分期手术，例如先外固定、肿胀消退后再内固定）：第二次手术的文书键在类型后加 2——`preop2`、`operation2`、`postop2`，其后的术后病程写成 `postday2-1`、`postday2-2`、`postday2-3`；栏目与第一次手术的同类文书相同。写了这些文书的病种包须在 `treatment.second` 写第二次手术的术式模板（可用 `{side}`），生成时填进病例主体的「第二次手术术式」；没写第二次手术文书的病种包不要写 `treatment.second`。书写台里第二次手术的文书排在出院记录之前，标题加「（第二次手术）」，时限按病例主体里第二次手术的拟手术、开始、结束时间计算。
 
@@ -71,7 +73,7 @@
         specialty: '{side}某部位{{轻度|中度|重度}}肿胀，压痛{{阳性|阴性}}，主动活动度约{{?主动活动度}}。'
       },
       first: {plan: '1. 完善术前检查。\n2. 拟行{treatment}。'},
-      'postday-1': {exam: '切口敷料{{干燥|少量渗血}}，患肢末梢血运{{良好|欠佳}}。'}
+      'postday-1': {record: '切口敷料{{干燥|少量渗血}}，患肢末梢血运{{良好|欠佳}}。'}
     },
     ready: false,
     source: {author: '起草人；参考来源', review: '待负责人医学审核'}
@@ -95,6 +97,7 @@
   - 不写既往合并症（高血压、糖尿病、冠心病等）的选项，也不写随之而来的糖尿病饮食、低盐低脂饮食、内科（心内科）评估、「空腹血糖略高」等；饮食写「普通饮食」。
   - 与主诊断直接相关的既往情况照写在现病史、病例特点等栏里，例如膝骨关节炎既往保守治疗效果不佳、股骨头坏死的饮酒或激素史、非典型股骨骨折的骨质疏松症病史及抗骨质疏松药物史。
   - `test/writer-packs.test.js` 会检查这几条。
+- **入院检验分两栏写**（负责人 2026-12-13）：化验（血常规、凝血功能、肝肾功能、电解质等）写在 `admission.labs`「实验室检查」，影像和心电图写在 `admission.aux`「辅助检查」，心电图放在辅助检查最后一行。常量分成化验 `LAB_TESTS`（`{{#入院检验:…}}`）和心电图 `ECG`；病例特点、术前小结仍用 `LABS = LAB_TESTS + '，' + ECG` 合成一句。心电图结论随病例不同时写成有名称的选项 `{{#心电图:…}}`，各文书同步。`test/writer-packs.test.js` 会检查。
 
 ## 六、关联病种包（基础包＋伴并发症）
 
