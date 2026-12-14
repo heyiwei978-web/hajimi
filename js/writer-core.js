@@ -47,7 +47,7 @@ globalThis.HajimiWriterCore = (() => {
       picked('place', '讨论地点'),
       picked('host', '主持人'),
       picked('members', '参加人员'),
-      f('opinion', '讨论意见', 'write', {rows: 8}),
+      f('opinion', '讨论内容', 'write', {rows: 8, hint: '院内格子提示为「讨论意见」'}),
       f('name', '手术名称', 'write', {input: 'single', side: true}),
       picked('date', '拟实施手术及操作日期时间'),
       picked('surgeon', '手术者'),

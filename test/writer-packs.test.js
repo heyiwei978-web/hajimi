@@ -609,6 +609,51 @@ test('神经损伤病种包统一写营养神经治疗：入院诊疗计划、�
   }
 });
 
+test('院内格子写全：首次病程、术前讨论、术前小结生成后没有待补的格子，可整份复制', () => {
+  // 负责人 2026-12-14：打开院内病历逐格粘贴，首次病程记录的中医各格、术前讨论意见、术前小结的手术禁忌都由病种包写好。
+  const layout = Core.normalizeLayout(null);
+  for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
+    const state = freshCase('左侧');
+    Packs.apply(state, pack);
+    for (const key of ['first', 'discussion', 'preop', 'operation', 'discharge', ...(pack.docs.preop2 ? ['discussion2', 'preop2'] : [])]) {
+      const missing = Core.checkAll(state, state.docs[key], Core.layoutFields(layout, state.docs[key].type)).map(item => item.label);
+      // 手术记录的术中诊断按术中实际所见填写，不预填（docs/writer-pack-authoring.md）。
+      assert.deepEqual(missing.filter(label => label !== '术中诊断'), [], pack.id + ' ' + key + ' 还有待补：' + missing.join('、'));
+    }
+  }
+});
+
+test('嵌在院内固定文字里的格子接得上：现病史结尾、诊疗计划序号、手术禁忌与注意事项', () => {
+  const Common = globalThis.HajimiWriterPackCommon;
+  const sets = Object.values(Common.tcm);
+  for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
+    const {first, preop, discussion} = pack.docs;
+    // 院内其后接「，今为求进一步诊治，以…收入我科。发病以来，神志清晰……」。
+    assert.doesNotMatch(first.hpi, /收入院|转入我院|入院。|伤后神志|发病以来|[。；，]$/, pack.id + ' 现病史结尾：' + first.hpi.slice(-30));
+    // 中医各格用共用内容，同一类病种写法一致。
+    const set = sets.find(item => item.basis === first.tcmBasis);
+    assert.ok(set, pack.id + ' 中医诊断依据取自共用内容');
+    assert.equal(first.tcmDiagnosis, set.diagnosis, pack.id);
+    assert.equal(first.tcmDifferential, set.differential, pack.id);
+    const lines = first.plan.split('\n');
+    lines.forEach((line, index) => assert.ok(line.startsWith((index + 1) + '. '), pack.id + ' 诊疗计划第 ' + (index + 1) + ' 条序号：' + line.slice(0, 20)));
+    assert.equal(lines.at(-1).replace(/^\d+\. /, ''), set.plan, pack.id + ' 诊疗计划最后一条是中医治疗措施');
+    for (const [key, doc] of [['preop', preop], ['preop2', pack.docs.preop2]]) {
+      if (!doc) continue;
+      assert.match(doc.contraindication, /，无手术禁忌。$/, pack.id + ' ' + key + ' 手术禁忌');
+      assert.doesNotMatch(doc.contraindication, /已完成|沟通/, pack.id + ' ' + key + ' 准备与沟通写在注意事项');
+      assert.doesNotMatch(doc.prep, /注意事项：/, pack.id + ' ' + key + ' 栏名已是注意事项');
+    }
+    // 基础包的讨论意见取自共用内容；关联包可按术式改个别字（如肩关节 Latarjet 术后用吊带）。
+    if (pack.extends) assert.match(discussion.opinion, /^住院医师汇报病史：[\s\S]*\n讨论意见：[\s\S]*\n主持人总结：/, pack.id);
+    else assert.ok(Object.values(Common.opinion).includes(discussion.opinion), pack.id + ' 讨论意见取自共用内容');
+  }
+  // 讨论意见后院内接「患者诊断明确……根据讨论意见拟实施{手术名称}」，讨论意见不再重复这句结论。
+  for (const opinion of Object.values(Common.opinion)) assert.doesNotMatch(opinion, /诊断明确|无明显手术禁忌/);
+  const html = fs.readFileSync(new URL('../writer.html', import.meta.url), 'utf8');
+  assert.ok(html.indexOf('/writer-packs-common.js') < html.indexOf('/writer-packs-guke-'), '共用内容在病种包之前加载');
+});
+
 test('辅助检查在院内是一个格子：化验在前，影像居中，心电图在最后，连成一段', () => {
   // 负责人 2026-12-14：首次病程记录只有一个辅助检查格子；入院检验和心电图仍用同名选项。
   for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
