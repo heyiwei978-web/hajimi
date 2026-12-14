@@ -64,7 +64,7 @@
 | --- | --- |
 | `first` 首次病程 | `complaint` 主诉、`hpi` 现病史、`disease` 病种、`specialty` 专科检查、`aux` 辅助检查、`tcmDiagnosis` 中医初步诊断、`diagnosis` 西医初步诊断、`tcmBasis` 中医诊断依据、`basis` 西医诊断依据、`tcmDifferential` 中医鉴别诊断、`differential` 西医鉴别诊断、`plan` 诊疗计划 |
 | `attending` 主治首次查房 | `record` 查房记录（院内一个框，负责人 2026-12-13） |
-| `discussion` 术前讨论 | `opinion` 讨论意见、`name` 手术名称 |
+| `discussion` 术前讨论 | `opinion` 讨论内容、`name` 手术名称 |
 | `preop` 术前小结 | `preDiagnosis` 术前诊断、`indication` 手术指征、`contraindication` 手术禁忌、`operation` 手术方式、`anesthesia` 拟施麻醉方式、`prep` 注意事项 |
 | `operation` 手术记录 | `preDiagnosis` 术前诊断、`intraDiagnosis` 术中诊断、`name` 手术名称、`anesthesia` 麻醉方式、`process` 手术经过 |
 | `postop` 术后首次病程 | `brief` 手术简要情况、`management` 术后处理措施、`watch` 术后观察事项 |

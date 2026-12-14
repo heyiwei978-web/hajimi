@@ -12,6 +12,8 @@
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
+  const COMMON = globalThis.HajimiWriterPackCommon;
+  const TCM = COMMON.tcm.fracture;
   const ANESTHESIA = '{{#麻醉方式:腰硬联合麻醉|蛛网膜下腔麻醉|神经阻滞复合全身麻醉|全身麻醉}}';
   const LAB_TESTS = '{{#入院检验:血常规、凝血功能、肝肾功能、电解质及血糖未见明显异常|血常规示白细胞轻度升高，凝血功能、肝肾功能及电解质未见明显异常}}';
   const ECG = '心电图示窦性心律';
@@ -30,14 +32,17 @@
   const docs = {
     first: {
       complaint: COMPLAINT,
-      hpi: '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}足中部疼痛、肿胀，不能站立行走，无昏迷及其他部位疼痛。急诊X线提示{side}跖跗关节骨折脱位，予手法复位、石膏托固定后收入院。伤后神志清楚，精神可，大小便正常。',
+      hpi: '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}足中部疼痛、肿胀，不能站立行走，无昏迷及其他部位疼痛。急诊X线提示{side}跖跗关节骨折脱位，予手法复位、石膏托固定',
       disease: '“{diagnosis}”',
       specialty: '石膏托固定在位，拆除后见{side}足中部明显肿胀，足底内侧皮下淤血斑，皮肤完整，跖跗关节处压痛明显，前足被动外展、旋前时中足疼痛加重；足部张力不高，足趾被动牵拉痛阴性；' + FOOT + '。',
       aux: LAB_TESTS + '。' + '{side}足正位、斜位及侧位X线示' + INJURY + '，侧位示第2跖骨基底向背侧半脱位。{side}足CT三维重建示第2跖骨基底内侧撕脱骨块，第2、3跖跗关节背外侧脱位，第4、5跖跗关节半脱位，内侧楔骨与中间楔骨间隙正常，骰骨未见压缩骨折。手法复位后复查X线示跖跗关节对位改善，第1、2跖骨基底间隙仍增宽。' + ECG + '。',
+      tcmDiagnosis: TCM.diagnosis,
+      tcmBasis: TCM.basis,
+      tcmDifferential: TCM.differential,
       basis: '1. 明确外伤史，伤后{side}足中部疼痛、肿胀，不能站立行走。\n2. 查体足底内侧皮下淤血斑，跖跗关节处压痛，前足外展、旋前应力痛阳性。\n3. X线及CT示' + INJURY + '。',
       differential: '1. 单纯跖骨基底骨折：CT示第2、3跖跗关节脱位，第1、2跖骨基底间隙增宽，可排除。\n2. 骰骨压缩骨折：CT示骰骨未见压缩骨折，可排除。\n3. 足部骨筋膜室综合征：足部张力不高，足趾被动牵拉痛阴性，不支持，已列入每2小时观察。',
       diagnosis: '{diagnosis}',
-      plan: '1. 骨科护理常规，一级护理，普通饮食。\n2. 石膏托固定，患肢抬高高于心脏水平，冰敷，多模式镇痛。\n3. 每2小时观察足部张力、足趾被动牵拉痛、足背动脉搏动及足趾感觉运动。\n4. 完善术前检查。\n5. Caprini评分为中危，予健侧足底静脉泵机械预防，术后加用低分子肝素药物预防。\n6. 跖跗关节骨折脱位属不稳定损伤，具备手术指征；先行抬高、冰敷消肿，{side}足背肿胀消退、皮肤出现皱褶后行{treatment}。'
+      plan: COMMON.withTcm('1. 骨科护理常规，一级护理，普通饮食。\n2. 石膏托固定，患肢抬高高于心脏水平，冰敷，多模式镇痛。\n3. 每2小时观察足部张力、足趾被动牵拉痛、足背动脉搏动及足趾感觉运动。\n4. 完善术前检查。\n5. Caprini评分为中危，予健侧足底静脉泵机械预防，术后加用低分子肝素药物预防。\n6. 跖跗关节骨折脱位属不稳定损伤，具备手术指征；先行抬高、冰敷消肿，{side}足背肿胀消退、皮肤出现皱褶后行{treatment}。', TCM)
     },
     attending: {
       record: '患者诉{side}足中部疼痛{{较入院时减轻|无明显变化}}，精神、饮食及大小便正常。查体：石膏托固定在位，{side}足背肿胀{{较前减轻|同前}}，足部张力不高，' + FOOT + '。复核X线及CT示' + INJURY + '；手法复位后第1、2跖骨基底间隙仍增宽。' +
@@ -45,14 +50,16 @@
         '\n' + '继续抬高患肢、冰敷消肿，观察足部张力，每日观察皮肤皱褶征；皮肤出现皱褶后完成术前讨论，行{treatment}。'
     },
     discussion: {
-      name: '{treatment}'
+      name: '{treatment}',
+      opinion: COMMON.opinion.fixation
     },
     preop: {
       preDiagnosis: '{diagnosis}',
       indication: INJURY + '，属不稳定损伤，闭合复位后第1、2跖骨基底间隙仍增宽，具备切开复位内固定指征。',
+      contraindication: '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉术前评估可耐受手术；{side}足背皮肤皱褶征阳性，无手术禁忌。',
       operation: '{treatment}',
       anesthesia: ANESTHESIA,
-      prep: '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉术前评估可耐受手术；{side}足背皮肤皱褶征阳性；已完成手术侧别标识、C臂及内固定准备、禁食水及围手术期宣教；创伤性关节炎、复位丢失、切口感染、足背神经血管损伤及二次手术取出内固定等风险及替代治疗方案已沟通。\n注意事项：内侧切口位于第1、2跖骨间，保护足背动脉及腓深神经；外侧切口位于第4跖骨背侧，保护腓浅神经分支；两切口间保留宽皮桥；复位标准为正位第2跖骨内缘与中间楔骨内缘对齐、斜位第4跖骨内缘与骰骨内缘对齐、侧位跖跗关节背侧无台阶；外侧柱以克氏针固定，保留活动度。'
+      prep: '已完成手术侧别标识、C臂及内固定准备、禁食水及围手术期宣教；创伤性关节炎、复位丢失、切口感染、足背神经血管损伤及二次手术取出内固定等风险及替代治疗方案已沟通。\n内侧切口位于第1、2跖骨间，保护足背动脉及腓深神经；外侧切口位于第4跖骨背侧，保护腓浅神经分支；两切口间保留宽皮桥；复位标准为正位第2跖骨内缘与中间楔骨内缘对齐、斜位第4跖骨内缘与骰骨内缘对齐、侧位跖跗关节背侧无台阶；外侧柱以克氏针固定，保留活动度。'
     },
     operation: {
       preDiagnosis: '{diagnosis}',
@@ -96,7 +103,14 @@
   // 关联包：单纯韧带型Lisfranc损伤（无撕脱骨块，MRI示Lisfranc韧带复合体完全断裂），一期第2、3跖跗关节融合，外侧柱克氏针固定不融合，内固定不常规取出。
   const INJURY_L = '{side}跖跗关节脱位（单纯韧带型Lisfranc损伤，Myerson B2型）：第1跖跗关节对位正常，第1、2跖骨基底间隙增宽约4mm，未见撕脱骨块，第2至第5跖骨基底向外侧移位';
   const FIX_L = '第2和第3跖跗关节去除关节软骨后以背侧加压锁定钢板融合固定，Lisfranc螺钉固定内侧楔骨与第2跖骨基底，第4和第5跖跗关节克氏针固定';
+  const DISLOCATION = COMMON.tcm.dislocation;
   const fusion = variant([
+    // 单纯韧带型损伤无骨折：中医按脱位病，术前讨论按关节复位固定交代风险。
+    ['first', 'tcmDiagnosis', TCM.diagnosis, DISLOCATION.diagnosis],
+    ['first', 'tcmBasis', TCM.basis, DISLOCATION.basis],
+    ['first', 'tcmDifferential', TCM.differential, DISLOCATION.differential],
+    ['first', 'plan', TCM.plan, DISLOCATION.plan],
+    ['discussion', 'opinion', COMMON.opinion.fixation, COMMON.opinion.jointFixation],
     ['first', 'aux', '{side}足CT三维重建示第2跖骨基底内侧撕脱骨块，', '{side}足CT三维重建示跖跗关节诸骨未见骨折，'],
     ['first', 'aux', '骰骨未见压缩骨折。', '骰骨未见压缩骨折。{side}足MRI示Lisfranc韧带复合体（背侧、骨间及跖侧韧带）完全断裂。'],
     ['first', 'basis', '3. X线及CT示' + INJURY + '。', '3. X线及CT示' + INJURY + '；MRI示Lisfranc韧带复合体完全断裂。'],

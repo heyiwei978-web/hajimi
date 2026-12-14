@@ -7,7 +7,7 @@
 ## 一、新建一个病种包要改的三个地方
 
 1. 新建 `js/writer-packs-<科室>-<病种>.js`，例如 `js/writer-packs-guke-tka.js`，写法见第四节样例。
-2. `writer.html` 底部加一行，放在 `writer-packs.js` 之后、`writer.js` 之前：
+2. `writer.html` 底部加一行，放在 `writer-packs.js`、`writer-packs-common.js` 之后，`writer.js` 之前：
    `<script defer src="/writer-packs-guke-tka.js?v=1"></script>`
 3. `scripts/public-assets.mjs` 的 `PUBLIC_SCRIPTS` 和 `DIRECTORY_SCRIPTS` 两处都加上文件名。
 
@@ -42,7 +42,7 @@
 | --- | --- |
 | `first` | `complaint` 主诉、`hpi` 现病史、`disease` 病种、`specialty` 专科检查、`aux` 辅助检查、`tcmDiagnosis` 中医初步诊断、`diagnosis` 西医初步诊断、`tcmBasis` 中医诊断依据、`basis` 西医诊断依据、`tcmDifferential` 中医鉴别诊断、`differential` 西医鉴别诊断、`plan` 诊疗计划 |
 | `attending` | `record` 查房记录（一个框） |
-| `discussion` | `opinion` 讨论意见、`name` 手术名称 |
+| `discussion` | `opinion` 讨论内容（院内格子提示为讨论意见）、`name` 手术名称 |
 | `preop` | `preDiagnosis` 术前诊断、`indication` 手术指征、`contraindication` 手术禁忌、`operation` 手术方式、`anesthesia` 拟施麻醉方式、`prep` 注意事项 |
 | `operation` | `preDiagnosis`、`intraDiagnosis`、`name`、`anesthesia`、`process` 手术经过 |
 | `postop` | `brief`、`management`、`watch` |
@@ -103,6 +103,15 @@
   - 不写既往合并症（高血压、糖尿病、冠心病等）的选项，也不写随之而来的糖尿病饮食、低盐低脂饮食、内科（心内科）评估、「空腹血糖略高」等；饮食写「普通饮食」。
   - 与主诊断直接相关的既往情况照写在现病史、诊断依据等栏里，例如膝骨关节炎既往保守治疗效果不佳、股骨头坏死的饮酒或激素史、非典型股骨骨折的骨质疏松症病史及抗骨质疏松药物史。
   - `test/writer-packs.test.js` 会检查这几条。
+- **中医各格和术前讨论意见用共用内容**（负责人 2026-12-14）：院内首次病程记录有中医初步诊断、中医诊断依据、中医鉴别诊断，诊疗计划最后一条是中医治疗措施；术前讨论记录有讨论意见。这些按病种类别写在 `js/writer-packs-common.js`（`globalThis.HajimiWriterPackCommon`），病种包按类别引用，改一处全部跟着变：
+  - 文件开头取 `const COMMON = globalThis.HajimiWriterPackCommon;`、`const TCM = COMMON.tcm.<类别>;`。类别：`fracture` 骨折、`dislocation` 关节脱位、`instability` 复发性肩关节脱位、`spine` 颈椎脱位伴脊髓损伤、`tendon` 肌腱断裂、`kneeOa` 膝骨关节炎、`hipOa` 髋关节骨关节炎、`onfh` 股骨头坏死。
+  - `first` 写 `tcmDiagnosis: TCM.diagnosis`、`tcmBasis: TCM.basis`、`tcmDifferential: TCM.differential`；诊疗计划写成 `plan: COMMON.withTcm('1. …\n2. …', TCM)`，中医治疗措施自动排在最后一条并接上序号。
+  - `discussion` 写 `name: '{treatment}'`、`opinion: COMMON.opinion.<类别>`。类别：`fixation` 骨折复位固定、`jointFixation` 关节脱位复位固定、`arthroplasty` 关节置换、`softTissue` 韧带肌腱修复重建、`spine` 颈椎前路、`reduction` 闭合复位。讨论意见后院内接「患者诊断明确……根据讨论意见拟实施{手术名称}」，讨论意见不重复这句结论。
+  - 关联包病种类别不同时，用 `variant` 把整句换成另一类别的共用内容（例如单纯韧带型 Lisfranc 损伤换成 `dislocation`、桡骨头置换换成 `arthroplasty`）。
+  - 中医方药只写方名，不写药味和剂量。
+- **术前小结的手术禁忌和注意事项分两格**（负责人 2026-12-14）：`preop.contraindication` 写术前检查、麻醉评估、软组织条件等结论，以「，无手术禁忌。」结尾；`preop.prep` 第一行写已完成的准备和已沟通的风险，第二行写术中注意事项，不再写「注意事项：」栏名。
+- **现病史接院内固定文字**（负责人 2026-12-14）：`first.hpi` 院内其后接「，今为求进一步诊治，以…收入我科。发病以来，神志清晰，精神一般，睡眠良好，饮食正常，大小便正常。」，所以不写收入院、转入我院和一般情况，结尾不加标点。留置导尿等与主诊断有关的情况照写。
+- 以上几条和整套生成后首次病程记录、术前讨论记录、术前小结没有待补的格子，`test/writer-packs.test.js` 会检查。
 - **辅助检查一个格子**（负责人 2026-12-14）：院内首次病程记录只有一个辅助检查格子，`first.aux` 先写化验 `LAB_TESTS`（`{{#入院检验:…}}`），再写影像，心电图 `ECG` 放最后，连成一段、不换行。心电图结论随病例不同时写成有名称的选项 `{{#心电图:…}}`，各文书同步。`test/writer-packs.test.js` 会检查。
 
 ## 六、关联病种包（基础包＋伴并发症）

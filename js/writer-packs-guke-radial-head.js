@@ -10,6 +10,8 @@
    医学内容，需负责人审核。 */
 (() => {
   'use strict';
+  const COMMON = globalThis.HajimiWriterPackCommon;
+  const TCM = COMMON.tcm.fracture;
   const ANESTHESIA = '{{#麻醉方式:臂丛神经阻滞麻醉|全身麻醉}}';
   const LAB_TESTS = '{{#入院检验:血常规、凝血功能、肝肾功能、电解质及血糖未见明显异常|血常规示白细胞轻度升高，凝血功能、肝肾功能及电解质未见明显异常}}';
   const ECG = '心电图示窦性心律';
@@ -26,14 +28,17 @@
   const docs = {
     first: {
       complaint: COMPLAINT,
-      hpi: '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}肘外侧疼痛、肿胀，肘关节屈伸及前臂旋转受限，无手指麻木，无腕部疼痛，无昏迷及其他部位疼痛。{{急诊X线提示桡骨头骨折，予长臂后托固定后收入院|外院X线提示桡骨头骨折，予长臂后托固定后转入我院}}。伤后神志清楚，精神可，大小便正常。',
+      hpi: '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}肘外侧疼痛、肿胀，肘关节屈伸及前臂旋转受限，无手指麻木，无腕部疼痛，无昏迷及其他部位疼痛。{{急诊X线提示桡骨头骨折，予长臂后托固定|外院X线提示桡骨头骨折，予长臂后托固定}}',
       disease: '“{diagnosis}”',
       specialty: '{side}肘关节外侧{{肿胀|明显肿胀}}，皮肤完整，桡骨头压痛明显，前臂旋转时疼痛加重并可触及骨擦感；肘关节屈伸约{{30°～100°|40°～90°}}，前臂旋前约{{30°|20°}}、旋后约{{20°|10°}}，' + BLOCK + '。肘关节内侧无压痛，外翻应力试验肘关节稳定；腕部及下尺桡关节无压痛，前臂骨间膜区无压痛。{side}桡动脉搏动可触及，手指末梢血运良好；伸拇、伸指有力，手部感觉运动正常。',
       aux: LAB_TESTS + '。' + '{side}肘关节正侧位及桡骨头位X线、CT三维重建示' + FRACTURE + '，关节面台阶约{{2.5mm|3mm}}，肱尺关节及肱桡关节对位正常，冠突、尺骨鹰嘴及肱骨小头未见骨折。{side}腕关节正侧位X线示下尺桡关节对位正常，尺骨变异无改变。' + ECG + '。',
+      tcmDiagnosis: TCM.diagnosis,
+      tcmBasis: TCM.basis,
+      tcmDifferential: TCM.differential,
       basis: '1. 明确跌倒手掌撑地外伤史，伤后{side}肘外侧疼痛、肿胀及活动受限。\n2. 查体桡骨头压痛，' + BLOCK + '。\n3. X线及CT示' + FRACTURE + '。',
       differential: '1. 肘关节恐怖三联征：肱尺关节对位正常，冠突完整，可排除。\n2. Essex-Lopresti损伤：腕部及下尺桡关节无压痛，前臂骨间膜区无压痛，腕关节X线示下尺桡关节正常，可排除。\n3. 肱骨小头骨折：CT示肱骨小头完整，可排除。',
       diagnosis: '{diagnosis}',
-      plan: '1. 骨科护理常规，二级护理，普通饮食。\n2. 长臂后托固定，患肢抬高、冰敷，多模式镇痛。\n3. 观察手指血运及伸拇、伸指功能。\n4. 完善术前检查。\n5. Caprini评分为低危，予早期下床活动及踝泵运动预防VTE。\n6. Mason Ⅱ型骨折移位并前臂旋转机械性阻挡，具备手术指征，计划入院后' + TIMING + '行{treatment}。'
+      plan: COMMON.withTcm('1. 骨科护理常规，二级护理，普通饮食。\n2. 长臂后托固定，患肢抬高、冰敷，多模式镇痛。\n3. 观察手指血运及伸拇、伸指功能。\n4. 完善术前检查。\n5. Caprini评分为低危，予早期下床活动及踝泵运动预防VTE。\n6. Mason Ⅱ型骨折移位并前臂旋转机械性阻挡，具备手术指征，计划入院后' + TIMING + '行{treatment}。', TCM)
     },
     attending: {
       record: '患者诉{side}肘外侧疼痛{{较入院时减轻|无明显变化}}，无手指麻木，精神、饮食及大小便正常。查体：后托固定在位，{side}肘外侧肿胀{{较前减轻|同前}}，桡骨头压痛，外翻稳定，下尺桡关节无压痛，伸拇、伸指有力，手部感觉正常。复核CT示' + FRACTURE + '。' +
@@ -41,14 +46,16 @@
         '\n' + '完成术前讨论，核对{side}侧手术标识、影像及内固定准备，于入院后' + TIMING + '经Kocher入路行{treatment}；继续制动、抬高及消肿。'
     },
     discussion: {
-      name: '{treatment}'
+      name: '{treatment}',
+      opinion: COMMON.opinion.fixation
     },
     preop: {
       preDiagnosis: '{diagnosis}',
       indication: FRACTURE + '，' + BLOCK + '，具备切开复位内固定指征。',
+      contraindication: '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉术前评估可耐受手术，无手术禁忌。',
       operation: '{treatment}',
       anesthesia: ANESTHESIA,
-      prep: '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉术前评估可耐受手术；已完成手术侧别标识、器械及内固定准备、禁食水及围手术期宣教；手术风险及替代治疗方案（含桡骨头置换）已沟通。\n注意事项：前臂旋前位显露，使骨间后神经远离术野，向远端显露不超过桡骨颈；于外侧尺骨副韧带前方切开关节囊，保护外侧尺骨副韧带；无头加压螺钉钉尾埋于软骨下；固定后检查前臂旋转无阻挡；修复环状韧带及关节囊。'
+      prep: '已完成手术侧别标识、器械及内固定准备、禁食水及围手术期宣教；手术风险及替代治疗方案（含桡骨头置换）已沟通。\n前臂旋前位显露，使骨间后神经远离术野，向远端显露不超过桡骨颈；于外侧尺骨副韧带前方切开关节囊，保护外侧尺骨副韧带；无头加压螺钉钉尾埋于软骨下；固定后检查前臂旋转无阻挡；修复环状韧带及关节囊。'
     },
     operation: {
       preDiagnosis: '{diagnosis}',
@@ -91,6 +98,7 @@
 
   // 关联包：粉碎骨折（Mason Ⅲ型），骨折块3块以上内固定难以获得稳定，行桡骨头置换。
   const arthroplasty = variant([
+    ['discussion', 'opinion', COMMON.opinion.fixation, COMMON.opinion.arthroplasty],
     ['*', '', FRACTURE, '{side}桡骨头粉碎骨折（Mason Ⅲ型，累及整个桡骨头，骨折块{{#骨块:4块|3块|5块}}，移位明显）'],
     ['first', 'aux', '，关节面台阶约{{2.5mm|3mm}}', ''],
     ['first', 'plan', 'Mason Ⅱ型骨折移位并前臂旋转机械性阻挡，具备手术指征，', 'Mason Ⅲ型粉碎骨折，内固定难以获得稳定，具备桡骨头置换指征，'],

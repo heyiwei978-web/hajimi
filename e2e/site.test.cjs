@@ -3932,7 +3932,14 @@ test('writer generates an arthroplasty case from the disease pack with only the 
     };
     assert.equal(await slotCopy('主诉'), '右膝关节疼痛伴活动受限10年');
     assert.equal(await slotCopy('病种'), '“右膝骨关节炎”');
-    assert.match(await slotCopy('诊疗计划'), /于入院后第2天行右全膝关节置换术/);
+    assert.match(await slotCopy('诊疗计划'), /于入院后第2天行右全膝关节置换术[\s\S]*\n7\. 中医治疗措施：以“补益肝肾、强筋健骨、通络止痛”为治疗原则/);
+    // 中医各格由病种包写好，首次病程记录可整份核对复制。
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份首次病程记录/);
+    const firstNote = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(firstNote, /\n\n中医初步诊断：膝痹病（肝肾亏虚证）\n\n西医初步诊断：右膝骨关节炎\n\n中医诊断依据：\n患者年老，肝肾亏虚/);
+    assert.match(firstNote, /\n\n现病史：\n患者10年前[^\n]*症状改善不明显\n\n病种：/, '现病史结尾接院内的「，今为求进一步诊治」');
     await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^出院记录$/})}).click();
     let asked='';
     page.once('dialog', dialog => {asked=dialog.message();dialog.accept();});
