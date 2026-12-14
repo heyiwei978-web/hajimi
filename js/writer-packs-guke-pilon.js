@@ -18,7 +18,6 @@
   const ANESTHESIA = '{{#麻醉方式:腰硬联合麻醉|蛛网膜下腔麻醉|全身麻醉|神经阻滞复合全身麻醉}}';
   const LAB_TESTS = '{{#入院检验:血常规、凝血功能、肝肾功能、电解质及血糖未见明显异常|血常规示白细胞轻度升高，凝血功能、肝肾功能及电解质未见明显异常}}';
   const ECG = '心电图示窦性心律';
-  const LABS = LAB_TESTS + '，' + ECG;
   const INJURY_TIME = '{{#受伤时间:5小时|3小时|1天}}';
   const CAUSE = '{{#致伤原因:高处坠落足部着地|驾车发生交通事故|骑电动车摔倒}}';
   const TIMING = '{{#手术时机:第10天|第8天|第12天}}';
@@ -32,16 +31,12 @@
   const ATTENDING_OPINION = '目前诊断为{diagnosis}。Pilon骨折关节面移位、干骺端粉碎，伴软组织严重肿胀及张力性水疱，急诊切开内固定切口并发症风险高，按分期原则先行跟骨牵引恢复长度、消肿，肿胀消退、皮肤出现皱褶后一期切开复位内固定：先固定腓骨恢复长度，再经前内侧入路以距骨穹窿为模板复位关节面，拉力螺钉固定，干骺端植骨，胫骨远端内侧锁定钢板支撑，前内侧切口与腓骨后外侧切口间保留宽皮桥。';
   const ATTENDING_PLAN = '继续跟骨牵引、抬高、冰敷及水疱护理，每日观察皮肤皱褶征；皮肤出现皱褶、水疱上皮化后完成术前讨论，行{treatment}。';
   const docs = {
-    admission: {
+    first: {
       complaint: COMPLAINT,
       hpi: '患者' + INJURY_TIME + '前' + CAUSE + '，伤后即感{side}踝部疼痛、肿胀、畸形，不能站立行走，无昏迷及其他部位疼痛。{{急诊X线提示胫腓骨远端骨折，予手法复位、石膏托固定后收入院|外院X线提示胫腓骨远端骨折，予石膏托固定后转入我院}}。伤后神志清楚，精神可，大小便正常。',
+      disease: '“{diagnosis}”',
       specialty: '石膏托固定在位，拆除后见{side}小腿下段及踝部明显肿胀，皮肤完整，{{内侧可见数个张力性水疱|前方可见数个张力性水疱}}，踝部畸形，胫骨远端压痛明显，可触及骨擦感，踝关节活动受限。小腿骨筋膜室张力不高，足趾被动牵拉痛阴性；' + FOOT + '。',
-      labs: LAB_TESTS + '。',
-      aux: '{side}踝关节正侧位及踝穴位X线示' + FRACTURE + '。跟骨牵引后{side}踝关节CT三维重建示关节面为单一矢状面劈裂骨折线，内侧骨块向近端移位，外侧骨块（含Chaput结节及Volkmann结节）完整，干骺端粉碎伴骨缺损。\n' + ECG + '。',
-      diagnosis: '{diagnosis}'
-    },
-    first: {
-      features: '患者因“' + COMPLAINT + '”入院。查体：{side}小腿下段及踝部明显肿胀，可见张力性水疱，皮肤完整，胫骨远端压痛、骨擦感，小腿骨筋膜室张力不高，' + FOOT + '。影像示' + FRACTURE + '。' + LABS + '。',
+      aux: LAB_TESTS + '。' + '{side}踝关节正侧位及踝穴位X线示' + FRACTURE + '。跟骨牵引后{side}踝关节CT三维重建示关节面为单一矢状面劈裂骨折线，内侧骨块向近端移位，外侧骨块（含Chaput结节及Volkmann结节）完整，干骺端粉碎伴骨缺损。' + ECG + '。',
       basis: '1. 轴向暴力致伤，伤后{side}踝部疼痛、肿胀、畸形，不能站立行走。\n2. 查体胫骨远端压痛、骨擦感，踝部畸形。\n3. X线及CT示' + FRACTURE + '。',
       differential: '1. 三踝骨折：骨折主体为胫骨远端负重关节面劈裂及干骺端粉碎，非单纯踝部骨折，可排除。\n2. 开放性骨折：皮肤完整，水疱下无骨折端外露，可排除。\n3. 急性骨筋膜室综合征：小腿张力不高、足趾被动牵拉痛阴性，不支持，已列入每2小时观察。',
       diagnosis: '{diagnosis}',
@@ -52,8 +47,10 @@
         '\n' + ATTENDING_OPINION +
         '\n' + ATTENDING_PLAN
     },
+    discussion: {
+      name: '{treatment}'
+    },
     preop: {
-      summary: '患者因“' + COMPLAINT + '”入院。入院后予跟骨牵引及消肿治疗，目前{side}踝部肿胀消退，皮肤出现皱褶，水疱已上皮化。查体及影像支持{diagnosis}。' + LABS + '。',
       preDiagnosis: '{diagnosis}',
       indication: FRACTURE + '，关节面移位，软组织条件已允许手术，具备切开复位内固定指征。',
       operation: '{treatment}',
@@ -90,8 +87,6 @@
         '\n' + '继续切口换药及功能训练；计划今日出院。'
     },
     discharge: {
-      admission: '患者因' + CAUSE + '致{side}踝部疼痛、肿胀伴活动受限' + INJURY_TIME + '入院，查体{side}小腿下段及踝部明显肿胀伴张力性水疱，胫骨远端压痛、骨擦感，影像示' + FRACTURE + '。',
-      admitDiagnosis: '{diagnosis}',
       course: '入院后予{side}跟骨骨牵引、抬高患肢、冰敷、水疱护理及VTE预防，{side}踝部肿胀消退、皮肤出现皱褶后，完成术前讨论及知情沟通，于入院后' + TIMING + '在' + ANESTHESIA + '下行{treatment}，先固定腓骨恢复长度，再经前内侧入路解剖复位关节面，拉力螺钉、干骺端植骨及胫骨远端内侧锁定钢板固定，术中出血' + BLOOD + '，未输血。术后予抬高患肢、镇痛、VTE预防及功能训练，预防性抗菌药物术后24小时内停用。术后恢复顺利，未发生切口皮肤坏死、感染及骨筋膜室综合征。复查X线及CT示关节面平整，力线恢复，内固定位置满意。',
       status: '体温正常，饮食、睡眠及大小便正常，切口对合良好，无红肿渗液，未拆线，{side}踝部{{少量残余肿胀|无明显肿胀}}，' + FOOT + '。石膏托固定在位，扶双拐{side}下肢不负重行走。',
       orders: '1. 保持切口清洁干燥，术后14天门诊拆线。\n2. 石膏托固定至拆线，拆线后改用行走靴并开始踝关节主动屈伸训练；扶双拐{side}下肢不负重' + NWB + '，术后' + NWB + '开始部分负重，术后12周完全负重。\n3. 休息时抬高患肢高于心脏水平。\n4. 按出院处方完成VTE预防疗程，不自行增减或叠加抗凝药。\n5. 按出院处方口服镇痛药物。\n6. 术后2周、6周、3个月、6个月门诊复查{side}踝关节正侧位X线。\n7. 已向患者及家属交代返院指征：切口红肿渗液或皮肤发黑、持续发热、小腿肿痛明显加重、足趾麻木发凉、胸闷气促，以及切口渗血增多、黑便、血尿。'
@@ -101,9 +96,9 @@
   const problems = [];
   const edit = (out, edits) => globalThis.HajimiWriterPacks.replaceText(out, edits, problems);
   const variant = edits => globalThis.HajimiWriterPacks.variant(docs, edits, problems);
-  // 第二次手术的文书：由基础包的术前小结、手术记录、术后首程及术后第 1–3 天病程改写。
+  // 第二次手术的文书：由基础包的术前讨论、术前小结、手术记录、术后首程及术后第 1–3 天病程改写。
   function secondSurgery(edits) {
-    const keys = {preop: 'preop2', operation: 'operation2', postop: 'postop2', 'postday-1': 'postday2-1', 'postday-2': 'postday2-2', 'postday-3': 'postday2-3'};
+    const keys = {discussion: 'discussion2', preop: 'preop2', operation: 'operation2', postop: 'postop2', 'postday-1': 'postday2-1', 'postday-2': 'postday2-2', 'postday-3': 'postday2-3'};
     const out = {};
     for (const [from, to] of Object.entries(keys)) out[to] = {...docs[from]};
     return edit(out, edits);
@@ -121,7 +116,7 @@
   const FRAME = '外固定架固定牢固，针道清洁';
   const plan2 = '先固定腓骨恢复长度，再经前内侧入路以距骨穹窿为模板复位关节面，拉力螺钉固定，干骺端植骨，胫骨远端内侧锁定钢板支撑，前内侧切口与腓骨后外侧切口间保留宽皮桥';
   const stagedBase = variant([
-    ['admission', 'aux', '跟骨牵引后{side}踝关节CT三维重建示', '{side}踝关节CT三维重建示'],
+    ['first', 'aux', '跟骨牵引后{side}踝关节CT三维重建示', '{side}踝关节CT三维重建示'],
     ['first', 'plan', docs.first.plan, '1. 骨科护理常规，一级护理，普通饮食。\n2. 石膏托固定，患肢抬高高于心脏水平，冰敷，多模式镇痛。\n3. 张力性水疱无菌抽液、保留疱皮，凡士林纱布覆盖。\n4. 每2小时观察小腿骨筋膜室张力、足趾被动牵拉痛、足背动脉搏动及足部感觉运动。\n5. Caprini评分为高危，予健侧足底静脉泵机械预防，入院行双下肢静脉超声检查，一期术后12小时起予低分子肝素皮下注射，二期术前12小时停用。\n6. Pilon骨折关节面移位、胫骨远端短缩，软组织肿胀明显伴张力性水疱，按分期原则处理：完善术前检查，于入院次日行{treatment}，恢复胫骨长度及力线、稳定骨折并利于消肿；{side}踝部肿胀消退、皮肤出现皱褶后行{secondTreatment}。'],
     ['attending', 'record', '跟骨牵引在位，{side}踝部肿胀{{较前减轻|同前}}，', '石膏托固定在位，{side}小腿下段及踝部明显肿胀，'],
     ['attending', 'record', ATTENDING_OPINION, '目前诊断为{diagnosis}。Pilon骨折关节面移位、干骺端粉碎、胫骨远端短缩，伴软组织严重肿胀及张力性水疱，早期切开内固定切口并发症风险高，按分期原则处理：一期行跨踝关节外固定架固定，恢复胫骨长度及力线，复查CT明确骨折块形态、制订二期方案，胫骨螺纹半针置于远离二期切口及钢板的部位；{side}踝部肿胀消退、皮肤出现皱褶、水疱上皮化后，二期拆除外固定架并切开复位内固定：' + plan2 + '。'],
@@ -134,7 +129,6 @@
   // 第一次手术：闭合复位跨踝关节外固定架固定。术前诊断、拟施手术名称、手术名称沿用基础包（{diagnosis}、{treatment}）。
   const exfix = {
     preop: {
-      summary: '患者因“' + COMPLAINT + '”入院。查体{side}小腿下段及踝部明显肿胀伴张力性水疱，胫骨远端压痛、骨擦感，小腿骨筋膜室张力不高，' + FOOT + '。X线及CT支持{diagnosis}。' + LABS + '。',
       indication: FRACTURE + '，伴软组织严重肿胀及张力性水疱，早期切开内固定切口并发症风险高，具备一期跨踝关节外固定架固定指征，以恢复胫骨长度及力线、稳定骨折并利于软组织消肿。',
       anesthesia: ANESTHESIA1,
       prep: '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉术前评估可耐受手术；已完成手术侧别标识、C臂及外固定架准备、禁食水及围手术期宣教；针道感染、螺纹针松动、血管神经损伤等风险及分期手术方案已沟通。\n注意事项：张力性水疱处不置针；胫骨螺纹半针置于胫骨干前内侧面、骨折区近端，远离二期切口及钢板放置区域；跟骨贯穿针由内向外置入，保护胫后神经血管束；纵向牵引恢复胫骨长度及力线，距骨位于胫骨下方，踝关节置于中立位；连接杆避开二期切口及透视区域。'
@@ -172,8 +166,6 @@
     ['*', '', '{treatment}', '{secondTreatment}'],
     ['*', '', ANESTHESIA, ANESTHESIA2],
     ['*', '', BLOOD, BLOOD2],
-    ['preop2', 'summary', '入院后予跟骨牵引及消肿治疗，目前', '于入院次日行{treatment}，术后抬高患肢、消肿及针道护理，目前'],
-    ['preop2', 'summary', '水疱已上皮化。查体', '水疱已上皮化，针道清洁。查体'],
     ['preop2', 'preDiagnosis', '{diagnosis}', '{diagnosis}（跨踝关节外固定架固定术后）'],
     ['preop2', 'indication', FRACTURE + '，关节面移位，软组织条件已允许手术，具备切开复位内固定指征。', FRACTURE_EF + '，关节面移位，软组织条件已允许手术，具备二期切开复位内固定指征。'],
     ['preop2', 'prep', '水疱已上皮化；已完成', '水疱已上皮化，针道清洁无感染；已完成'],

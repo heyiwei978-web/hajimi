@@ -8,7 +8,8 @@
   const Packs = globalThis.HajimiWriterPacks;
   const Labs = globalThis.HajimiWriterLabs;
   const UI_KEY = 'hajimi-writer-ui-v1';
-  const LAYOUT_KEY = 'hajimi-writer-layout-v1';
+  // v2：栏目按院内真实空白文书重排（2026-12-14），模拟版时期存的栏名、顺序不再适用。
+  const LAYOUT_KEY = 'hajimi-writer-layout-v2';
   const FORMAT_KEY = 'hajimi-writer-format-v1';
   const MINE_KEY = 'hajimi-writer-mine-v1';
   const $ = id => document.getElementById(id);
@@ -19,7 +20,7 @@
   let layout = loadLayout();
   let format = loadFormat();
   let mine = loadMine();
-  let current = 'admission';
+  let current = 'first';
   let inputSeq = 0;
 
   function newCase() {
@@ -87,7 +88,9 @@
       if (raw && typeof raw === 'object') {
         for (const [id, map] of Object.entries(raw)) {
           if (!Packs?.byId(id) || !map || typeof map !== 'object') continue;
-          const clean = Object.fromEntries(Object.entries(map).filter(([key, value]) => typeof value === 'string' && key.length <= 80 && value.length <= 300).slice(0, 500));
+          // 主诉、现病史、专科情况已从入院记录移到首次病程记录，文字不变，选项位置照旧（2026-12-14）。
+          const clean = Object.fromEntries(Object.entries(map).filter(([key, value]) => typeof value === 'string' && key.length <= 80 && value.length <= 300).slice(0, 500)
+            .map(([key, value]) => [key.replace(/^admission\.(complaint|hpi|specialty)\./, 'first.$1.'), value]));
           if (Object.keys(clean).length) out[id] = clean;
         }
       }
@@ -168,7 +171,7 @@
 
   const docOf = key => state.docs[key];
   const typeOf = key => docOf(key).type;
-  const fieldsOf = key => Core.shownFields(state, docOf(key), Core.layoutFields(layout, typeOf(key)));
+  const fieldsOf = key => Core.layoutFields(layout, typeOf(key));
   function titleOf(key) {
     const doc = docOf(key);
     if (doc.type !== 'daily') return Core.docDef(doc.type).title + (doc.stage === 2 ? '（第二次手术）' : '');
@@ -220,7 +223,7 @@
     state.facts[target.name] = target.value;
     if (target.name === 'treatmentKind') {
       // 改为手术时补上缺少的手术文书；改为非手术时收起手术文书，草稿保留。
-      if (Core.isSurgery(state)) for (const type of ['preop', 'operation', 'postop']) Core.addDoc(state, type);
+      if (Core.isSurgery(state)) for (const def of Core.DOCS) if (def.surgery) Core.addDoc(state, def.type);
       applyTreatment();
       renderAll();
       return;
@@ -241,7 +244,7 @@
   function clearCase() {
     if (caseHasContent() && !confirm('清空本例的主体信息和全部草稿？清空后无法恢复。')) return;
     state = newCase();
-    current = 'admission';
+    current = 'first';
     $('writerManual').hidden = true;
     if (Labs) clearLabs();
     fillCaseForm();
@@ -320,12 +323,10 @@
     const daily = doc.type === 'daily';
     $('writerRecordAtField').hidden = !daily;
     $('writerRecordAt').value = daily ? doc.recordAt : '';
-    const locked = def.fields.filter(field => field.kind === 'lock');
-    const selects = def.fields.filter(field => field.input === 'select');
-    $('writerLockedCount').textContent = String(locked.length + selects.length);
-    $('writerLocked').replaceChildren(
-      ...locked.map(field => el('li', {text: field.name})),
-      ...selects.map(field => el('li', {text: field.name + '（院内下拉选择）'})));
+    // 院内带入或在院内直接填写的格子，按院内顺序列出。
+    const outside = def.fields.filter(field => !Core.copyable(field));
+    $('writerLockedCount').textContent = String(outside.length);
+    $('writerLocked').replaceChildren(...outside.map(field => el('li', {text: field.name + (field.input === 'select' ? '（院内选择或填写）' : '')})));
     $('writerFields').replaceChildren(...fieldsOf(current).map(field => slotCard(doc, field)));
     renderLabTargets();
     renderLayout();
@@ -549,8 +550,7 @@
     const previous = target.value;
     const fields = fieldsOf(current).filter(field => field.input !== 'single');
     target.replaceChildren(...fields.map(field => el('option', {value: field.id, text: field.label})));
-    const keep = fields.find(field => field.id === previous) || fields.find(field => field.id === 'labs')
-      || fields.find(field => field.id === 'aux') || fields[0];
+    const keep = fields.find(field => field.id === previous) || fields.find(field => field.id === 'aux') || fields[0];
     if (keep) target.value = keep.id;
     $('writerLabInsert').disabled = !fields.length;
   }
@@ -835,7 +835,7 @@
       const keys = Core.addSecondSurgery(state);
       applyTreatment();
       select(keys.find(key => !Core.hasContent(docOf(key))) || keys[0]);
-      notify(missing ? '已添加第二次手术的' + missing + '份文书，请在病例主体补填第二次手术的术式和时间。' : '第二次手术的术前小结、手术记录和术后首次病程已经在清单里。');
+      notify(missing ? '已添加第二次手术的' + missing + '份文书，请在病例主体补填第二次手术的术式和时间。' : '第二次手术的术前讨论、术前小结、手术记录和术后首次病程已经在清单里。');
     });
     $('writerAddSecondPostop').addEventListener('click', () => {
       const result = Core.addPostopDays(state, 2);

@@ -44,55 +44,50 @@ test('数值校验与单位提示不做换算', () => {
   assert.equal(Values.unitDiffers({itemId: '', unit: '任意'}, items), false, '自定义项目不提示');
 });
 
-test('入院记录：生命体征取 24 小时内每项最早一次；实验室检查含院外结果、止于手术开始；出入量列在辅助检查', () => {
+test('首次病程记录辅助检查：检验和出入量，含院外结果，取入院后 8 小时内全部结果，止于手术开始；体征院内直接填', () => {
   const state = surgeryCase();
-  const t1 = add(state, '体温', '2026-12-06T08:10', {itemId: 'vital:temp', unit: '℃'});
-  add(state, '体温', '2026-12-06T14:00', {itemId: 'vital:temp', unit: '℃'});
-  add(state, '体温', '2026-12-07T08:01', {itemId: 'vital:temp', unit: '℃'});
-  add(state, '体温', '2026-12-06T07:59', {itemId: 'vital:temp', unit: '℃'});
+  add(state, '体温', '2026-12-06T08:10', {itemId: 'vital:temp', unit: '℃'});
   const outside = add(state, '血红蛋白', '2026-12-01T10:00', {source: 'outside'});
   const hb = add(state, '血红蛋白', '2026-12-06T09:00');
-  add(state, '血红蛋白', '2026-12-07T08:01');
-  const vitals = Values.candidates(state, 'admission', 'vitals', items);
-  assert.deepEqual(vitals.inside, [t1]);
-  assert.equal(vitals.others.length, 6);
-  assert.deepEqual(Values.candidates(state, 'admission', 'labs', items).inside, [outside, hb], '体征不进入实验室检查');
+  const hb2 = add(state, '血红蛋白', '2026-12-06T16:00');
+  add(state, '血红蛋白', '2026-12-06T16:01');
   const drain = add(state, '引流量', '2026-12-06T10:00', {itemId: 'output:drain', unit: 'mL', period: '过去 24 小时'});
-  assert.deepEqual(Values.candidates(state, 'admission', 'aux', items).inside, [drain], '检验不进入辅助检查，出入量照旧列在辅助检查');
-  assert.deepEqual(Values.candidates(state, 'admission', 'labs', items).inside, [outside, hb], '出入量不进入实验室检查');
-  // 手术开始早于入院后 24 小时，则实验室检查止于手术开始前。
+  assert.deepEqual(Values.candidates(state, 'first', 'aux', items).inside, [outside, hb, drain, hb2], '体征不进入辅助检查');
+  assert.equal(Values.candidates(state, 'first', 'vitals', items), null, '体征数值院内直接填，书写台不插入');
+  // 手术开始早于入院后 8 小时，则止于手术开始前。
   state.facts.surgeryStartAt = '2026-12-06T12:00';
   add(state, '钾', '2026-12-06T11:59', {unit: 'mmol/L'});
   add(state, '钾', '2026-12-06T12:00', {unit: 'mmol/L'});
-  assert.deepEqual(ids(Values.candidates(state, 'admission', 'labs', items).inside), ['血红蛋白@12-01 10:00', '血红蛋白@12-06 09:00', '钾@12-06 11:59']);
+  assert.deepEqual(ids(Values.candidates(state, 'first', 'aux', items).inside),
+    ['血红蛋白@12-01 10:00', '血红蛋白@12-06 09:00', '引流量@12-06 10:00', '钾@12-06 11:59']);
 });
 
-test('首次病程 8 小时、主治查房 48 小时，均取最近一次且不越过手术开始', () => {
+test('主治查房取 48 小时内每项最近一次，不列院外结果，不越过手术开始', () => {
   const state = surgeryCase();
   add(state, '钾', '2026-12-06T09:00');
-  add(state, '钾', '2026-12-06T16:00');
   add(state, '钾', '2026-12-06T16:01');
   add(state, '钾', '2026-12-08T08:00');
   add(state, '钠', '2026-12-05T08:00', {source: 'outside'});
-  assert.deepEqual(ids(Values.candidates(state, 'first', 'features', items).inside), ['钠@12-05 08:00', '钾@12-06 16:00']);
   assert.deepEqual(ids(Values.candidates(state, 'attending', 'record', items).inside), ['钾@12-08 08:00'], '主治查房不列院外结果');
   state.facts.surgeryStartAt = '2026-12-07T10:00';
   assert.deepEqual(ids(Values.candidates(state, 'attending', 'record', items).inside), ['钾@12-06 16:01']);
 });
 
-test('术前小结以实际手术开始划界，未填时按拟手术时间并说明', () => {
+test('术前术后以实际手术开始划界，未填时按拟手术时间并说明', () => {
   const state = surgeryCase();
-  add(state, '血红蛋白', '2026-12-08T09:29');
-  add(state, '血红蛋白', '2026-12-08T09:30');
-  let result = Values.candidates(state, 'preop', 'summary', items);
-  assert.deepEqual(ids(result.inside), ['血红蛋白@12-08 09:29']);
+  state.facts.surgeryStartAt = '2026-12-06T12:00';
+  add(state, '血红蛋白', '2026-12-06T11:59');
+  add(state, '血红蛋白', '2026-12-06T12:00');
+  let result = Values.candidates(state, 'first', 'aux', items);
+  assert.deepEqual(ids(result.inside), ['血红蛋白@12-06 11:59']);
   assert.doesNotMatch(result.slot.label, /拟手术/);
   state.facts.surgeryStartAt = '';
-  result = Values.candidates(state, 'preop', 'summary', items);
-  assert.deepEqual(ids(result.inside), []);
+  state.facts.plannedAt = '2026-12-06T12:00';
+  result = Values.candidates(state, 'first', 'aux', items);
+  assert.deepEqual(ids(result.inside), ['血红蛋白@12-06 11:59']);
   assert.match(result.slot.label, /按拟手术时间划分/);
   state.facts.plannedAt = '';
-  assert.deepEqual(Values.candidates(state, 'preop', 'summary', items).slot, {awaiting: '手术开始或拟手术时间'});
+  assert.doesNotMatch(Values.candidates(state, 'first', 'aux', items).slot.label, /手术开始前/, '没有手术时间时不划界');
   assert.equal(Core.deadline(state, 'preop', 0).label, '待补手术开始或拟手术时间');
   state.facts.surgeryStartAt = '2026-12-08T10:00';
   assert.equal(Core.deadline(state, 'preop', 0).due, at('2026-12-08T10:00'), '术前小结截止于实际手术开始');
@@ -136,12 +131,13 @@ test('日常病程取记录时间当日且不晚于记录时间；出院取前 2
 test('只有规划中的栏目可插入数值，没有测量时刻的数值不参与', () => {
   const state = surgeryCase();
   add(state, '钾', '');
-  const result = Values.candidates(state, 'admission', 'aux', items);
+  const result = Values.candidates(state, 'first', 'aux', items);
   assert.equal(result.untimed, 1);
   assert.deepEqual(result.inside, []);
   assert.equal(Values.candidates(state, 'operation', 'process', items), null, '手术记录不插入数值');
   assert.equal(Values.candidates(state, 'discharge', 'course', items), null, '诊疗经过不插入数值');
-  assert.equal(Values.candidates(state, 'admission', 'hpi', items), null);
+  assert.equal(Values.candidates(state, 'first', 'hpi', items), null);
+  assert.equal(Values.candidates(state, 'preop', 'indication', items), null, '术前小结的病历摘要院内取自首次病程记录');
   // 非手术住院没有术前术后分界。
   state.facts.treatmentKind = 'medical';
   add(state, '钾', '2026-12-06T20:00');
@@ -166,8 +162,8 @@ test('插入文字逐行带日期时刻，照抄化验单标记，注明院外�
 
 test('引用的数值被修改或删除后，该栏回到待核对；重新核对后不再提示', () => {
   const state = surgeryCase();
-  const doc = state.docs[Core.addDoc(state, 'admission')];
-  const field = Core.layoutFields(Core.normalizeLayout(null), 'admission').find(item => item.id === 'aux');
+  const doc = state.docs[Core.addDoc(state, 'first')];
+  const field = Core.layoutFields(Core.normalizeLayout(null), 'first').find(item => item.id === 'aux');
   const a = add(state, '血红蛋白', '2026-12-06T09:00');
   const b = add(state, '钾', '2026-12-06T09:00', {unit: 'mmol/L'});
   const segment = Core.addSegment(state, doc, 'aux', {text: Values.insertText([a, b])});
@@ -190,22 +186,18 @@ test('引用的数值被修改或删除后，该栏回到待核对；重新核�
   assert.deepEqual(Core.staleRefs(state, doc, 'aux', segment.id), [], '清空正文同时清除引用');
 });
 
-test('第二次手术的术前小结、术后首程和术后病程按第二次手术的时间取值', () => {
+test('第二次手术的术后首程和术后病程按第二次手术的时间取值', () => {
   const state = surgeryCase();
   Object.assign(state.facts, {secondPlannedAt: '2026-12-11T09:00', secondStartAt: '2026-12-11T09:30', secondEndAt: '2026-12-11T11:00'});
-  const [preop2, , postop2] = Core.addSecondSurgery(state);
+  const postop2 = Core.addSecondSurgery(state).find(key => state.docs[key].type === 'postop');
   const [day1] = Core.addPostopDays(state, 2).added;
-  add(state, '血红蛋白', '2026-12-08T09:29');
-  add(state, '血红蛋白', '2026-12-10T08:00');
+  add(state, '血红蛋白', '2026-12-08T23:40');
   add(state, '血红蛋白', '2026-12-11T09:29');
   add(state, '血红蛋白', '2026-12-11T11:00');
   add(state, '血红蛋白', '2026-12-12T07:00');
-  const preop = Values.candidates(state, preop2, 'summary', items);
-  assert.deepEqual(ids(preop.inside), ['血红蛋白@12-11 09:29']);
-  assert.equal(preop.slot.label, '入院后至第二次手术开始前，每项最近一次');
   assert.deepEqual(ids(Values.candidates(state, postop2, 'management', items).inside), ['血红蛋白@12-11 11:00']);
   assert.deepEqual(ids(Values.candidates(state, day1, 'record', items).inside), ['血红蛋白@12-12 07:00']);
-  assert.deepEqual(ids(Values.candidates(state, 'preop', 'summary', items).inside), ['血红蛋白@12-08 09:29'], '第一次手术的文书不变');
+  assert.deepEqual(ids(Values.candidates(state, 'postop', 'management', items).inside), ['血红蛋白@12-08 23:40'], '第一次手术的文书不变');
   state.facts.secondEndAt = '';
   assert.deepEqual(Values.candidates(state, postop2, 'management', items).slot, {awaiting: '第二次手术结束时间'});
 });
