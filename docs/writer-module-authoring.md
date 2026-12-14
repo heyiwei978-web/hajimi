@@ -67,7 +67,7 @@
 | `discussion` 术前讨论 | `opinion` 讨论内容、`name` 手术名称 |
 | `preop` 术前小结 | `preDiagnosis` 术前诊断、`indication` 手术指征、`contraindication` 手术禁忌、`operation` 手术方式、`anesthesia` 拟施麻醉方式、`prep` 注意事项 |
 | `operation` 手术记录 | `preDiagnosis` 术前诊断、`intraDiagnosis` 术中诊断、`name` 手术名称、`anesthesia` 麻醉方式、`process` 手术经过 |
-| `postop` 术后首次病程 | `brief` 手术简要情况、`management` 术后处理措施、`watch` 术后观察事项 |
+| `postop` 术后首次病程 | `surgery` 手术简要情况、`care` 术后观察及处理（院内是一段，两栏之间是院内生命体征格子，负责人 2026-12-14） |
 | `daily` 日常病程 | `record` 住院病程（院内一个框，负责人 2026-12-13） |
 | `discharge` 出院记录 | `course` 诊疗经过、`status` 出院情况、`orders` 出院医嘱 |
 

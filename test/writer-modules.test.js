@@ -43,7 +43,7 @@ test('骨科查体配件：七个配件均已可用，新补五个部位已经�
   assert.deepEqual(added.map(module => module.title), ['肩关节查体', '肘关节查体', '腕关节与手查体', '髋关节查体', '踝关节与足查体']);
   for (const module of exams) {
     assert.equal(module.side, true);
-    assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['first.specialty', 'postop.watch', 'daily.record', 'discharge.status']);
+    assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['first.specialty', 'postop.care', 'daily.record', 'discharge.status']);
     // 只有项目与可选值，没有任何参数默认值。
     assert.ok(module.params.every(param => !('default' in param) && !('value' in param)), module.id);
   }

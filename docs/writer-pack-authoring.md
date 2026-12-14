@@ -42,7 +42,7 @@
 | `discussion` | `opinion` 讨论内容（院内格子提示为讨论意见）、`name` 手术名称 |
 | `preop` | `preDiagnosis` 术前诊断、`indication` 手术指征、`contraindication` 手术禁忌、`operation` 手术方式、`anesthesia` 拟施麻醉方式、`prep` 注意事项 |
 | `operation` | `preDiagnosis`、`intraDiagnosis`、`name`、`anesthesia`、`process` 手术经过 |
-| `postop` | `brief`、`management`、`watch` |
+| `postop` | `surgery`、`care` |
 | `postday-N` | `record` 住院病程（一个框） |
 | `discharge` | `course` 诊疗经过、`status` 出院情况、`orders` 出院医嘱 |
 
@@ -56,7 +56,7 @@
 
 体温、脉率、呼吸、血压、心率在院内首次病程记录里直接填数值，病种包不写。非手术病种包（`treatment.kind: 'medical'`）不能写手术文书和 `postday-N`。
 
-**第二次手术**（同一次住院的分期手术，例如先外固定、肿胀消退后再内固定）：第二次手术的文书键在类型后加 2——`discussion2`、`preop2`、`operation2`、`postop2`，其后的术后病程写成 `postday2-1`、`postday2-2`、`postday2-3`；栏目与第一次手术的同类文书相同。写了这些文书的病种包须在 `treatment.second` 写第二次手术的术式模板（可用 `{side}`），生成时填进病例主体的「第二次手术术式」；没写第二次手术文书的病种包不要写 `treatment.second`。书写台里第二次手术的文书排在出院记录之前，标题加「（第二次手术）」，时限按病例主体里第二次手术的拟手术、开始、结束时间计算。
+**第二次手术**（同一次住院的分期手术，例如先外固定、肿胀消退后再内固定）：第二次手术的文书键在类型后加 2——`discussion2`、`preop2`、`operation2`、`postop2`，其后的术后病程写成 `postday2-1`、`postday2-2`、`postday2-3`；栏目与第一次手术的同类文书相同。写了这些文书的病种包须在 `treatment.second` 写第二次手术的术式模板（可用 `{side}`），生成时填进病例主体的「第二次手术术式」；没写第二次手术文书的病种包不要写 `treatment.second`。书写台里第二次手术的文书排在出院记录之前，标题加「（第二次手术）」。
 
 有名称的选项和同名的空在两次手术之间也同步。两次手术不同的值（例如两次的麻醉方式、体位、出血量）请用不同的名称或标签，例如 `{{#一期麻醉方式:…}}` 和 `{{#二期麻醉方式:…}}`、`{{?一期出血量}}` 和 `{{?二期出血量}}`。
 
