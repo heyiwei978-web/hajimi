@@ -285,7 +285,7 @@ test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N�
   }
 });
 
-test('关节置换与创伤病种包：除侧别外全部预设，没有要填写的空，也不含病人身份信息', () => {
+test('关节置换与创伤病种包：除侧别和术后首程的手术起止时间、术中诊断外全部预设，也不含病人身份信息', () => {
   const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif', 'pack-guke-ac-joint', 'pack-guke-scapula', 'pack-guke-clavicle', 'pack-guke-shoulder-instability', 'pack-guke-humeral-shaft', 'pack-guke-distal-humerus', 'pack-guke-olecranon', 'pack-guke-radial-head', 'pack-guke-forearm-shaft', 'pack-guke-scaphoid', 'pack-guke-metacarpal', 'pack-guke-cervical', 'pack-guke-pelvic-ring', 'pack-guke-acetabulum', 'pack-guke-hip-dislocation', 'pack-guke-subtrochanteric', 'pack-guke-atypical-femur', 'pack-guke-femoral-shaft', 'pack-guke-distal-femur', 'pack-guke-periprosthetic-femur', 'pack-guke-quadriceps-tendon', 'pack-guke-knee-dislocation', 'pack-guke-pilon', 'pack-guke-ankle', 'pack-guke-talus', 'pack-guke-lisfranc',
     'pack-guke-humeral-shaft-radial', 'pack-guke-distal-humerus-ulnar', 'pack-guke-olecranon-plate', 'pack-guke-radial-head-arthroplasty', 'pack-guke-forearm-shaft-open', 'pack-guke-scaphoid-proximal', 'pack-guke-metacarpal-neck', 'pack-guke-clavicle-distal', 'pack-guke-ac-joint-button', 'pack-guke-scapula-floating', 'pack-guke-shoulder-latarjet',
     'pack-guke-cervical-traction', 'pack-guke-pelvic-ring-apc3', 'pack-guke-acetabulum-sciatic', 'pack-guke-hip-dislocation-pipkin', 'pack-guke-atypical-femur-incomplete', 'pack-guke-femoral-shaft-neck', 'pack-guke-distal-femur-hoffa', 'pack-guke-periprosthetic-knee', 'pack-guke-patellar-tendon', 'pack-guke-knee-dislocation-peroneal', 'pack-guke-pilon-staged', 'pack-guke-ankle-syndesmosis', 'pack-guke-talus-hawkins3', 'pack-guke-lisfranc-fusion'];
@@ -295,21 +295,24 @@ test('关节置换与创伤病种包：除侧别外全部预设，没有要填�
     assert.equal(pack.treatment.kind, 'surgery');
     const texts = [pack.diagnosis, pack.treatment.name, pack.treatment.second || '', ...Object.values(pack.docs).flatMap(Object.values)];
     for (const text of texts) {
-      assert.doesNotMatch(text, /\{\{\?/, id + ' 不留要填写的空：' + text.slice(0, 30));
+      // 只有手术起止时间和术中诊断按本例填写（术后首次病程记录，术中诊断与手术记录同一个空）。
+      for (const [, label] of text.matchAll(/\{\{\?([^}]*)\}\}/g)) assert.match(label, /^(二期)?(手术起止时间|术中诊断)$/, id + ' 不留要填写的空：' + text.slice(0, 30));
       assert.doesNotMatch(text, /某某|床号|住院号|20\d\d-|\d+月\d+日/, id + '：' + text.slice(0, 30));
     }
     // 分期手术的病种包另有第二次手术的术前讨论、术前小结、手术记录、术后首程和术后第 1–3 天病程。
     const second = pack.treatment.second ? ['discussion2', 'preop2', 'operation2', 'postop2', 'postday2-1', 'postday2-2', 'postday2-3'] : [];
     assert.deepEqual(Object.keys(pack.docs), ['first', 'attending', 'discussion', 'preop', 'operation', 'postop', 'postday-1', 'postday-2', 'postday-3', 'discharge', ...second], id);
-    assert.equal(pack.docs.operation.intraDiagnosis, undefined, '术中诊断不预填');
-    assert.equal(pack.docs.operation2?.intraDiagnosis, undefined, '第二次手术的术中诊断也不预填');
+    assert.equal(pack.docs.operation.intraDiagnosis, '{{?术中诊断}}', '术中诊断不预填，按本例填写');
+    if (pack.docs.operation2) assert.equal(pack.docs.operation2.intraDiagnosis, '{{?二期术中诊断}}', '第二次手术的术中诊断分开填');
     assert.equal(pack.docs.discussion.name, '{treatment}', '术前讨论的手术名称随术式');
     // 只选侧别，生成的整套里没有任何【待填写】。
     const state = freshCase('左侧');
     Packs.apply(state, pack);
     const all = Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text)));
-    assert.ok(all.length >= 29, id + ' 生成整套：首程 9 栏、查房、术前讨论、术前小结 5 栏、手术记录 4 栏、术后首程 3 栏、术后 3 天、出院 3 栏');
-    assert.ok(all.every(text => !/【待填写/.test(text)), id + ' 生成后没有待填写');
+    assert.ok(all.length >= 29, id + ' 生成整套：首程、查房、术前讨论、术前小结、手术记录、术后首程、术后 3 天、出院');
+    // 只选侧别，生成的整套里只有手术起止时间和术中诊断待填写。
+    const blanks = new Set(all.flatMap(text => [...text.matchAll(/【待填写：([^】]*)】/g)].map(match => match[1])));
+    assert.deepEqual([...blanks].sort(), (second.length ? ['二期手术起止时间', '二期术中诊断', '手术起止时间', '术中诊断'] : ['手术起止时间', '术中诊断']).sort(), id + ' 待填写');
   }
   assert.deepEqual(Packs.relatedOf(Packs.byId('pack-guke-tha-onfh')).map(pack => pack.id), ['pack-guke-tha-oa']);
   const state = freshCase('右侧');
@@ -615,7 +618,7 @@ test('院内格子写全：首次病程、术前讨论、术前小结生成后�
     Packs.apply(state, pack);
     for (const key of ['first', 'discussion', 'preop', 'operation', 'discharge', ...(pack.docs.preop2 ? ['discussion2', 'preop2'] : [])]) {
       const missing = Core.checkAll(state, state.docs[key], Core.layoutFields(layout, state.docs[key].type)).map(item => item.label);
-      // 手术记录的术中诊断按术中实际所见填写，不预填（docs/writer-pack-authoring.md）。
+      // 手术记录的术中诊断按术中实际所见填写，不预填，与术后首次病程记录同一个空（docs/writer-pack-authoring.md）。
       assert.deepEqual(missing.filter(label => label !== '术中诊断'), [], pack.id + ' ' + key + ' 还有待补：' + missing.join('、'));
     }
   }
@@ -884,4 +887,28 @@ test('我的默认里自己写的栏：主要诊断和术式可保存，生成�
   Core.setSegmentText(next.docs[daily], 'record', Core.firstSegment(next, next.docs[daily], 'record').id, '虚构病程');
   assert.equal(Packs.saveAll(next, all), 2);
   assert.deepEqual(all.texts, {'case.diagnosis': '{side}膝关节骨性关节炎', 'case.treatment': '{side}虚构术（改）'}, '仍按病种包原文的栏不另存，诊断栏仍引用主要诊断');
+});
+
+test('术后首次病程记录按院内模板：生命体征之前是手术简要情况，之后是术后观察及处理；术中诊断与手术记录填一次', () => {
+  for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
+    for (const [postop, operation, stage] of [['postop', 'operation', ''], ...(pack.docs.postop2 ? [['postop2', 'operation2', '二期']] : [])]) {
+      const {surgery, care} = pack.docs[postop];
+      const where = pack.id + ' ' + postop;
+      assert.deepEqual(Object.keys(pack.docs[postop]), ['surgery', 'care'], where);
+      assert.ok(surgery.startsWith('患者于今日{{?' + stage + '手术起止时间}}在'), where + ' 开头：' + surgery.slice(0, 30));
+      assert.match(surgery, new RegExp('下[^。]*行\\{(second)?[tT]reatment\\}[^。]*。术中诊断：\\{\\{\\?' + stage + '术中诊断\\}\\}。手术简要经过：'), where);
+      assert.equal(surgery.split('（详见手术记录）').length, 2, where + ' 写一次详见手术记录');
+      assert.match(surgery, /术毕安返病房，神志清楚[^。]*。$/, where + ' 结尾：' + surgery.slice(-30));
+      assert.doesNotMatch(surgery, /生命体征/, where + ' 生命体征在院内格子里写');
+      assert.match(care, /^术后需密切观察[^\n]+。术后给予[^\n]+。$/, where + '：' + care.slice(0, 30));
+      assert.equal(pack.docs[operation].intraDiagnosis, '{{?' + stage + '术中诊断}}', where);
+    }
+  }
+  const state = freshCase('左侧');
+  Packs.apply(state, Packs.byId('pack-guke-pilon-staged'));
+  const intra = segmentOf(state, 'operation', 'intraDiagnosis');
+  assert.equal(Packs.setPart(state, intra, 0, '虚构术中诊断').length, 2, '手术记录填了，术后首程跟着有');
+  assert.match(segmentOf(state, 'postop', 'surgery').text, /术中诊断：虚构术中诊断。/);
+  assert.match(segmentOf(state, 'postop2', 'surgery').text, /术中诊断：【待填写：二期术中诊断】。/, '第二次手术分开填');
+  assert.equal(Core.docDef('postop').fields.find(field => field.id === 'vitals').kind, 'lock');
 });
