@@ -1,13 +1,9 @@
-/* 病历书写台（/writer）的栏目结构、核对状态、时限与复制规则。
+/* 病历书写台（/writer）的栏目结构、核对状态与复制规则。
    只定义空白文书结构和计算规则，不含病例正文；页面与单元测试共用。
    栏目按院内真实空白文书逐格替换（docs/record-writer-hospital-real-20261214.md）；
    模拟基线见 docs/record-writer-hospital-blank-20261206.md，其后的调整见 docs/record-writer-fields-20261213.md。 */
 globalThis.HajimiWriterCore = (() => {
   'use strict';
-  const HOUR = 3600000;
-  const DAY = 24 * HOUR;
-  const BEIJING = 8 * HOUR;
-
   // kind：lock 院内系统带入（不填写、不复制）；ref 院内可引用（可选手写）；write 医生书写。
   // input：multi 多行；single 单行（复制时换行改为「；」）；select 院内选择或直接填写（人员、时间等），书写台只列出、不复制。
   // side：与侧别相关，修改侧别后回到待核对。source：可从本例主要诊断带入。
@@ -149,31 +145,11 @@ globalThis.HajimiWriterCore = (() => {
     });
   }
 
-  // 北京时间：datetime-local 字符串按 UTC+8 解释，不受设备时区影响。
-  function parseTime(value) {
-    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(String(value || ''));
-    if (!match) return null;
-    const [, y, mo, d, h, mi] = match.map(Number);
-    const ms = Date.UTC(y, mo - 1, d, h, mi) - BEIJING;
-    const check = new Date(ms + BEIJING);
-    return check.getUTCMonth() === mo - 1 && check.getUTCDate() === d ? ms : null;
-  }
-  function formatTime(ms) {
-    const t = new Date(ms + BEIJING);
-    const pad = n => String(n).padStart(2, '0');
-    return (t.getUTCMonth() + 1) + '月' + t.getUTCDate() + '日 ' + pad(t.getUTCHours()) + ':' + pad(t.getUTCMinutes());
-  }
-  const endOfDay = ms => Math.floor((ms + BEIJING) / DAY) * DAY - BEIJING + DAY - 60000;
-
-  // 主体：主要诊断＋诊疗方式（手术 / 非手术），以及侧别、病情等级和关键时间。
+  // 主体：主要诊断＋诊疗方式（手术 / 非手术）和侧别。时间由院内系统记录，书写台不填（负责人 2026-12-14）。
   function createCase() {
     return {
-      facts: {label: '', diagnosis: '', treatmentKind: 'surgery', treatmentName: '', side: '', severity: 'stable',
-        admitAt: '', plannedAt: '', surgeryStartAt: '', surgeryEndAt: '', dischargeAt: '',
-        secondTreatmentName: '', secondPlannedAt: '', secondStartAt: '', secondEndAt: ''},
+      facts: {label: '', diagnosis: '', treatmentKind: 'surgery', treatmentName: '', side: '', secondTreatmentName: ''},
       docs: {},
-      values: [],
-      valueSeq: 0,
       seq: 0,
       segSeq: 0
     };
@@ -204,7 +180,7 @@ globalThis.HajimiWriterCore = (() => {
     }
     state.seq += 1;
     const key = 'daily-' + state.seq;
-    state.docs[key] = blankDoc('daily', {postDay: options.postDay || 0, recordAt: options.recordAt || '', ...(second ? {stage: 2} : {})});
+    state.docs[key] = blankDoc('daily', {postDay: options.postDay || 0, ...(second ? {stage: 2} : {})});
     return key;
   }
   function addSecondSurgery(state) {
@@ -228,7 +204,7 @@ globalThis.HajimiWriterCore = (() => {
       if (Object.values(state.docs).some(doc => doc.type === 'daily' && doc.postDay === day && stageOf(doc) === stage)) continue;
       added.push(addDoc(state, 'daily', {postDay: day, stage}));
     }
-    return {added, needsTime: parseTime(state.facts[stage === 2 ? 'secondEndAt' : 'surgeryEndAt']) === null};
+    return added;
   }
   function dailyKeys(state) {
     return Object.keys(state.docs).filter(key => state.docs[key].type === 'daily')
@@ -288,29 +264,10 @@ globalThis.HajimiWriterCore = (() => {
     if (!segment) return;
     segment.text = String(text);
     if (segment.text.trim()) slot(doc, slotId).na = false;
-    else delete segment.refs;
   }
-  // 本例数值的内容快照；数值改动或删除后，引用它的段落回到待核对（阶段二）。
-  function valueSnapshot(state, id) {
-    const record = (state.values || []).find(item => item.id === id);
-    return record ? JSON.stringify([record.item, record.value, record.unit, record.at, record.source, record.flag, record.period]) : 'deleted';
-  }
-  const refsKey = (state, segment) => Object.keys(segment?.refs || {}).sort().map(id => id + '=' + valueSnapshot(state, id)).join('|');
-  // 插入数值：在段落上记下引用的数值及其当时的内容，供之后判断是否已修改。
-  function addRefs(state, doc, slotId, segmentId, ids) {
-    const segment = segmentOf(doc, slotId, segmentId);
-    if (!segment) return;
-    segment.refs = segment.refs || {};
-    for (const ref of ids) segment.refs[ref] = valueSnapshot(state, ref);
-  }
-  function staleRefs(state, doc, slotId, segmentId) {
-    const refs = segmentOf(doc, slotId, segmentId)?.refs || {};
-    return Object.keys(refs).filter(ref => refs[ref] !== valueSnapshot(state, ref));
-  }
-  // 核对签名：段落正文、栏名、影响该栏的主体信息以及段落引用的数值。任一变化，已核对的段落回到待核对。
+  // 核对签名：段落正文、栏名和影响该栏的主体信息。任一变化，已核对的段落回到待核对。
   function signature(state, field, text, segment) {
-    return JSON.stringify([field.label, text, field.side || segment?.sideDependent ? state.facts.side : '', field.source ? state.facts.diagnosis : '',
-      refsKey(state, segment)]);
+    return JSON.stringify([field.label, text, field.side || segment?.sideDependent ? state.facts.side : '', field.source ? state.facts.diagnosis : '']);
   }
   // 段落里还有【待填写…】占位时视为待补，不能核对和复制。
   const PLACEHOLDER = /【待填写[^】]*】/;
@@ -322,14 +279,6 @@ globalThis.HajimiWriterCore = (() => {
     const segment = segmentOf(doc, field.id, segmentId);
     if (!segment) return;
     const confirm = checked && segment.text.trim() && !PLACEHOLDER.test(segment.text);
-    // 重新核对即确认已按当前数值修改：以当前数值为准，不再提示「已修改」。
-    if (confirm) {
-      for (const ref of Object.keys(segment.refs || {})) {
-        const now = valueSnapshot(state, ref);
-        if (now === 'deleted') delete segment.refs[ref];
-        else segment.refs[ref] = now;
-      }
-    }
     segment.checkedSig = confirm ? signature(state, field, segment.text, segment) : '';
   }
   const filledSegments = (doc, id) => (doc.slots[id]?.segments || []).filter(segment => segment.text.trim());
@@ -425,65 +374,12 @@ globalThis.HajimiWriterCore = (() => {
     return [];
   }
 
-  // 时限（《病历书写基本规范》，术后连续病程按负责人确认的 3 天）。
-  const RULES = Object.freeze({
-    first: {base: 'admitAt', hours: 8, rule: '入院后 8 小时内', need: '入院时间'},
-    attending: {base: 'admitAt', hours: 48, rule: '入院后 48 小时内', need: '入院时间'},
-    discussion: {base: 'surgeryStartAt', fallback: 'plannedAt', hours: 0, rule: '手术前完成', need: '手术开始或拟手术时间'},
-    preop: {base: 'surgeryStartAt', fallback: 'plannedAt', hours: 0, rule: '手术前完成', need: '手术开始或拟手术时间'},
-    operation: {base: 'surgeryEndAt', hours: 24, rule: '术后 24 小时内', need: '手术结束时间'},
-    postop: {base: 'surgeryEndAt', hours: 0, rule: '术后即时完成', need: '手术结束时间'},
-    discharge: {base: 'dischargeAt', hours: 24, rule: '出院后 24 小时内', need: '出院时间'}
-  });
-  const INTERVAL = Object.freeze({critical: 1, serious: 2, stable: 3});
-  const SEVERITY = Object.freeze({critical: '病危', serious: '病重', stable: '病情稳定'});
-  function level(due, now, done) {
-    if (done) return 'done';
-    if (now > due) return 'overdue';
-    return due - now <= 2 * HOUR ? 'soon' : 'ok';
-  }
-  const SECOND_FACT = Object.freeze({plannedAt: 'secondPlannedAt', surgeryStartAt: 'secondStartAt', surgeryEndAt: 'secondEndAt'});
-  function deadline(state, key, now) {
-    const secondType = SECOND.find(type => secondKey(type) === key);
-    const doc = state.docs[key] || (secondType ? blankDoc(secondType, {stage: 2}) : blankDoc(key));
-    const type = doc.type;
-    const second = doc.stage === 2;
-    const fact = name => state.facts[second && SECOND_FACT[name] ? SECOND_FACT[name] : name];
-    const prefix = second ? '第二次' : '';
-    if (type === 'daily') {
-      if (doc.postDay) {
-        const end = parseTime(fact('surgeryEndAt'));
-        if (end === null) return {level: 'awaiting', label: '待补' + prefix + '手术结束时间'};
-        const due = endOfDay(end + doc.postDay * DAY);
-        return {level: level(due, now, doc.done), due, label: (second ? '第二次手术后第 ' : '术后第 ') + doc.postDay + ' 天内（' + formatTime(due) + ' 前）'};
-      }
-      return {level: doc.done ? 'done' : 'none', label: doc.recordAt ? '记录于 ' + formatTime(parseTime(doc.recordAt)) : '待补记录时间'};
-    }
-    const rule = RULES[type];
-    const base = parseTime(fact(rule.base)) ?? (rule.fallback ? parseTime(fact(rule.fallback)) : null);
-    if (base === null) return {level: doc.done ? 'done' : 'awaiting', label: '待补' + prefix + rule.need};
-    const due = base + rule.hours * HOUR;
-    return {level: level(due, now, doc.done), due, label: rule.rule + '（' + formatTime(due) + (rule.hours ? ' 前）' : '）')};
-  }
-  // 下一份日常病程：自最近一份已记录时间的日常病程（没有则自入院）起按病情等级计算。
-  function nextDaily(state, now) {
-    const times = dailyKeys(state).map(key => parseTime(state.docs[key].recordAt)).filter(ms => ms !== null);
-    const start = times.length ? Math.max(...times) : parseTime(state.facts.admitAt);
-    if (start === null) return {level: 'awaiting', label: '待补入院时间'};
-    const days = INTERVAL[state.facts.severity] || 3;
-    const due = start + days * DAY;
-    const discharge = parseTime(state.facts.dischargeAt);
-    if (discharge !== null && discharge <= due) return {level: 'none', label: '出院前不再需要'};
-    return {level: level(due, now, false), due, label: SEVERITY[state.facts.severity] + '至少每 ' + days + ' 天 1 次（' + formatTime(due) + ' 前）'};
-  }
-
   return Object.freeze({
-    DOCS, docDef, copyable, normalizeLayout, layoutFields, parseTime, formatTime,
+    DOCS, docDef, copyable, normalizeLayout, layoutFields,
     createCase, isSurgery, defaultLoadout, addDoc, removeDoc, addPostopDays, dailyKeys, docList, hiddenDocs, addableTypes,
     SECOND, addSecondSurgery, hasSecondSurgery,
     slot, addSegment, firstSegment, removeSegment, moveSegment, setSegmentText, segmentStatus, setSegmentChecked,
     fieldStatus, setChecked, setNotApplicable, fillFromCase, hasContent, progress,
-    fieldText, slotText, documentText, FORMAT_DEFAULT, normalizeFormat, checkAll, deadline, nextDaily, SEVERITY,
-    SECOND_FACT, addRefs, staleRefs, endOfDay, DAY, HOUR
+    fieldText, slotText, documentText, FORMAT_DEFAULT, normalizeFormat, checkAll
   });
 })();

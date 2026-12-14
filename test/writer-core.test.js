@@ -9,7 +9,6 @@ const read = file => fs.readFileSync(new URL('../' + file, import.meta.url), 'ut
 const layout = () => Core.normalizeLayout(null);
 const fieldsOf = (lay, type) => Core.layoutFields(lay, type);
 const byId = (fields, id) => fields.find(field => field.id === id);
-const at = value => Core.parseTime(value);
 
 function filled(type) {
   const state = Core.createCase();
@@ -229,9 +228,9 @@ test('文书可加可减：按诊疗方式默认配装，非手术收起手术�
   assert.deepEqual(Core.addableTypes(state), ['daily'], '非手术主体不能加手术文书');
   state.facts.treatmentKind = 'surgery';
   assert.deepEqual(textOf(state.docs.operation, 'process'), ['虚构经过']);
-  assert.equal(Core.addPostopDays(state).added.length, 0, '不重复添加术后病程');
+  assert.equal(Core.addPostopDays(state).length, 0, '不重复添加术后病程');
   Core.removeDoc(state, 'daily-2');
-  assert.equal(Core.addPostopDays(state).added.length, 1);
+  assert.equal(Core.addPostopDays(state).length, 1);
   Core.removeDoc(state, 'attending');
   assert.deepEqual(Core.addableTypes(state), ['attending', 'daily']);
   assert.equal(Core.addDoc(state, 'attending'), 'attending');
@@ -273,90 +272,32 @@ test('一个槽可以装多段：逐段核对，整栏汇总，按顺序拼成�
   assert.equal(Core.slotText(doc, complaint), '虚构一；虚构二');
 });
 
-test('北京时间解析与显示不受设备时区影响', () => {
-  assert.equal(at('2026-12-06T08:30'), Date.UTC(2026, 11, 6, 0, 30));
-  assert.equal(at('2026-02-30T08:30'), null);
-  assert.equal(at('2026-12-06 08:30'), null);
-  assert.equal(at(''), null);
-  assert.equal(Core.formatTime(Date.UTC(2026, 11, 5, 16, 5)), '12月6日 00:05');
-});
-
-test('时限：首程、主治查房、术前讨论、术前小结、手术、术后首程、出院', () => {
+test('术后第 1–3 天病程一次加三份，已有的天数不重复添加', () => {
   const state = Core.createCase();
-  const now = at('2026-12-06T09:00');
-  assert.deepEqual(Core.deadline(state, 'first', now), {level: 'awaiting', label: '待补入院时间'});
-  state.facts.admitAt = '2026-12-06T08:00';
-  assert.equal(Core.deadline(state, 'first', now).due, at('2026-12-06T16:00'));
-  assert.equal(Core.deadline(state, 'attending', now).due, at('2026-12-08T08:00'));
-  assert.equal(Core.deadline(state, 'first', at('2026-12-06T14:30')).level, 'soon');
-  assert.equal(Core.deadline(state, 'first', at('2026-12-06T16:01')).level, 'overdue');
-  state.docs[Core.addDoc(state, 'first')].done = true;
-  assert.equal(Core.deadline(state, 'first', at('2026-12-06T16:01')).level, 'done');
-  assert.match(Core.deadline(state, 'preop', now).label, /拟手术时间/);
-  assert.match(Core.deadline(state, 'discussion', now).label, /拟手术时间/);
-  state.facts.plannedAt = '2026-12-07T09:00';
-  assert.equal(Core.deadline(state, 'preop', now).due, at('2026-12-07T09:00'));
-  assert.equal(Core.deadline(state, 'discussion', now).due, at('2026-12-07T09:00'));
-  assert.match(Core.deadline(state, 'discussion', now).label, /^手术前完成/);
-  state.facts.surgeryEndAt = '2026-12-07T23:30';
-  assert.equal(Core.deadline(state, 'operation', now).due, at('2026-12-08T23:30'));
-  assert.equal(Core.deadline(state, 'postop', now).due, at('2026-12-07T23:30'));
-  assert.match(Core.deadline(state, 'postop', now).label, /即时/);
-  state.facts.dischargeAt = '2026-12-15T10:00';
-  assert.equal(Core.deadline(state, 'discharge', now).due, at('2026-12-16T10:00'));
-});
-
-test('术后连续 3 天病程按日历日截止，跨午夜结束的手术按结束当天计算', () => {
-  const state = Core.createCase();
-  const {added, needsTime} = Core.addPostopDays(state);
-  assert.equal(added.length, 3);
-  assert.equal(needsTime, true);
-  assert.deepEqual(Core.deadline(state, added[0], 0), {level: 'awaiting', label: '待补手术结束时间'});
-  state.facts.surgeryEndAt = '2026-12-07T00:20';
+  const added = Core.addPostopDays(state);
   assert.deepEqual(added.map(key => state.docs[key].postDay), [1, 2, 3]);
-  assert.deepEqual(added.map(key => Core.deadline(state, key, 0).due), [at('2026-12-08T23:59'), at('2026-12-09T23:59'), at('2026-12-10T23:59')]);
-  assert.match(Core.deadline(state, added[2], 0).label, /术后第 3 天内/);
+  assert.deepEqual(Core.addPostopDays(state), []);
 });
 
-test('同一次住院第二次手术：另装术前讨论、术前小结、手术记录、术后首程和术后病程，排在出院记录前，时限按第二次手术时间', () => {
+test('同一次住院第二次手术：另装术前讨论、术前小结、手术记录、术后首程和术后病程，排在出院记录前', () => {
   const state = Core.createCase();
   Core.defaultLoadout(state);
-  const first = Core.addPostopDays(state).added;
+  const first = Core.addPostopDays(state);
   assert.equal(Core.hasSecondSurgery(state), false);
   assert.deepEqual(Core.addSecondSurgery(state), ['discussion2', 'preop2', 'operation2', 'postop2']);
   assert.deepEqual(Core.addSecondSurgery(state), ['discussion2', 'preop2', 'operation2', 'postop2'], '不重复添加');
   assert.equal(Core.hasSecondSurgery(state), true);
   assert.deepEqual(Core.SECOND.map(type => [state.docs[type + '2'].type, state.docs[type + '2'].stage]), [['discussion', 2], ['preop', 2], ['operation', 2], ['postop', 2]],
     '类型不变，栏目与第一次手术共用');
-  const {added, needsTime} = Core.addPostopDays(state, 2);
+  const added = Core.addPostopDays(state, 2);
   assert.equal(added.length, 3);
-  assert.equal(needsTime, true);
   assert.deepEqual(added.map(key => [state.docs[key].postDay, state.docs[key].stage]), [[1, 2], [2, 2], [3, 2]]);
-  assert.equal(Core.addPostopDays(state, 2).added.length, 0, '不重复添加第二次手术后病程');
-  assert.equal(Core.addPostopDays(state).added.length, 0, '第一次手术后病程按自己的天数判断');
+  assert.equal(Core.addPostopDays(state, 2).length, 0, '不重复添加第二次手术后病程');
+  assert.equal(Core.addPostopDays(state).length, 0, '第一次手术后病程按自己的天数判断');
   assert.deepEqual(Core.docList(state), ['first', 'attending', 'discussion', 'preop', 'operation', 'postop', ...first,
     'discussion2', 'preop2', 'operation2', 'postop2', ...added, 'discharge']);
   assert.throws(() => Core.addDoc(state, 'first', {stage: 2}), /第二次手术只有/);
   assert.throws(() => Core.addDoc(state, 'daily', {stage: 2}), /第二次手术只有/, '第二次手术后病程须写术后第几天');
-
-  const now = at('2026-12-10T09:00');
-  assert.deepEqual(Core.deadline(state, 'preop2', now), {level: 'awaiting', label: '待补第二次手术开始或拟手术时间'});
-  assert.deepEqual(Core.deadline(state, 'discussion2', now), {level: 'awaiting', label: '待补第二次手术开始或拟手术时间'});
-  assert.deepEqual(Core.deadline(state, 'operation2', now), {level: 'awaiting', label: '待补第二次手术结束时间'});
-  assert.deepEqual(Core.deadline(Core.createCase(), 'postop2', now), {level: 'awaiting', label: '待补第二次手术结束时间'}, '未装的文书也按第二次手术提示');
-  assert.deepEqual(Core.deadline(state, added[0], now), {level: 'awaiting', label: '待补第二次手术结束时间'});
-  Object.assign(state.facts, {surgeryStartAt: '2026-12-07T09:10', surgeryEndAt: '2026-12-07T10:30', secondPlannedAt: '2026-12-17T09:00'});
-  assert.equal(Core.deadline(state, 'preop', now).due, at('2026-12-07T09:10'));
-  assert.equal(Core.deadline(state, 'preop2', now).due, at('2026-12-17T09:00'));
-  assert.equal(Core.deadline(state, 'discussion2', now).due, at('2026-12-17T09:00'));
-  Object.assign(state.facts, {secondStartAt: '2026-12-17T09:30', secondEndAt: '2026-12-17T12:00'});
-  assert.equal(Core.deadline(state, 'preop2', now).due, at('2026-12-17T09:30'));
-  assert.equal(Core.deadline(state, 'operation2', now).due, at('2026-12-18T12:00'));
-  assert.equal(Core.deadline(state, 'postop2', now).due, at('2026-12-17T12:00'));
-  assert.equal(Core.deadline(state, 'operation', now).due, at('2026-12-08T10:30'), '第一次手术的时限不变');
-  assert.deepEqual(first.map(key => Core.deadline(state, key, now).due), [at('2026-12-08T23:59'), at('2026-12-09T23:59'), at('2026-12-10T23:59')]);
-  assert.deepEqual(added.map(key => Core.deadline(state, key, now).due), [at('2026-12-18T23:59'), at('2026-12-19T23:59'), at('2026-12-20T23:59')]);
-  assert.match(Core.deadline(state, added[0], now).label, /^第二次手术后第 1 天内/);
 
   // 非手术主体收起两次手术的文书；去掉第二次手术的全部文书后不再算有第二次手术。
   state.facts.treatmentKind = 'medical';
@@ -365,23 +306,6 @@ test('同一次住院第二次手术：另装术前讨论、术前小结、手�
   state.facts.treatmentKind = 'surgery';
   for (const key of ['discussion2', 'preop2', 'operation2', 'postop2', ...added]) Core.removeDoc(state, key);
   assert.equal(Core.hasSecondSurgery(state), false);
-});
-
-test('下一份日常病程按病情等级计算，出院前不再提示', () => {
-  const state = Core.createCase();
-  assert.equal(Core.nextDaily(state, 0).level, 'awaiting');
-  state.facts.admitAt = '2026-12-06T08:00';
-  assert.equal(Core.nextDaily(state, 0).due, at('2026-12-09T08:00'));
-  state.facts.severity = 'serious';
-  assert.equal(Core.nextDaily(state, 0).due, at('2026-12-08T08:00'));
-  state.facts.severity = 'critical';
-  const key = Core.addDoc(state, 'daily', {recordAt: '2026-12-07T10:00'});
-  Core.addDoc(state, 'daily', {recordAt: ''});
-  assert.equal(Core.nextDaily(state, 0).due, at('2026-12-08T10:00'));
-  assert.match(Core.nextDaily(state, 0).label, /病危至少每 1 天 1 次/);
-  assert.match(Core.deadline(state, key, 0).label, /记录于 12月7日 10:00/);
-  state.facts.dischargeAt = '2026-12-08T09:00';
-  assert.equal(Core.nextDaily(state, 0).label, '出院前不再需要');
 });
 
 test('进度只统计需要处理的栏', () => {
@@ -393,18 +317,24 @@ test('进度只统计需要处理的栏', () => {
   assert.deepEqual(Core.progress(state, doc, fields), {done: 1, total: 12});
 });
 
-test('页面只在内存中保存病例，持久化仅限栏目设置、复制格式、界面偏好和我的默认选项', () => {
+test('页面只在内存中保存病例，持久化仅限栏目设置、复制格式、界面偏好和医生点「保存」存下的我的默认', () => {
   const page = read('js/writer.js');
   assert.doesNotMatch(page, /sessionStorage/);
   assert.deepEqual([...page.matchAll(/localStorage\.(\w+)\(([^,)]+)/g)].map(match => match[1] + ' ' + match[2]),
-    ['getItem LAYOUT_KEY', 'setItem LAYOUT_KEY', 'getItem FORMAT_KEY', 'setItem FORMAT_KEY', 'getItem MINE_KEY', 'setItem MINE_KEY', 'getItem UI_KEY', 'setItem UI_KEY']);
+    ['getItem LAYOUT_KEY', 'setItem LAYOUT_KEY', 'getItem FORMAT_KEY', 'setItem FORMAT_KEY', 'getItem MINE_KEY', 'getItem TEXT_KEY',
+      'setItem MINE_KEY', 'setItem TEXT_KEY', 'getItem UI_KEY', 'setItem UI_KEY']);
   // 复制格式只存经 normalizeFormat 过滤的几个开关。
   assert.match(page, /localStorage\.setItem\(FORMAT_KEY, JSON\.stringify\(format\)\)/);
   assert.match(page, /format = Core\.normalizeFormat\(\{labels:/);
-  // 我的默认只存病种包选项文字：唯一来源是 Packs.myChoices，读取时只保留字符串。
+  // 我的默认只经 Packs.saveSlot / saveCase / saveAll 写入（空里按本例填写的不记），且只在医生点「保存」时写入。
   assert.match(page, /localStorage\.setItem\(MINE_KEY, JSON\.stringify\(mine\)\)/);
-  assert.deepEqual([...page.matchAll(/mine\[[^\]]+\] = ([^;]+);/g)].map(match => match[1]), ['choices']);
-  assert.match(page, /const choices = Packs\.myChoices\(state\);/);
+  assert.match(page, /localStorage\.setItem\(TEXT_KEY, JSON\.stringify\(texts\)\)/);
+  assert.deepEqual([...page.matchAll(/\b(mine|texts)\[[^\]]+\] = /g)].map(match => match[0]), ['mine[id] = ', 'texts[id] = '], '只在 ownOf 里建空对象');
+  assert.deepEqual([...page.matchAll(/Packs\.(save\w+)\(/g)].map(match => match[1]), ['saveSlot', 'saveCase', 'saveAll']);
+  for (const name of ['saveField', 'saveCaseFact', 'saveMyDefaults']) assert.equal(page.match(new RegExp('\\b' + name + '\\b', 'g')).length, 2, name + ' 只定义一次、只由一个按钮触发');
+  assert.match(page, /addEventListener\('click', saveMyDefaults\)/, '保存全部只由按钮触发');
+  assert.match(page, /small\('保存', \(\) => saveField\(doc, field\)/, '保存一栏只由本栏的保存按钮触发');
+  assert.match(page, /addEventListener\('click', \(\) => saveCaseFact\(node\.dataset\.mine\)\)/, '保存主要诊断和术式只由按钮触发');
   assert.match(page, /localStorage\.setItem\(UI_KEY, JSON\.stringify\(\{advanced: event\.target\.checked\}\)\)/, '界面偏好只存是否高级编辑');
   assert.match(page, /localStorage\.setItem\(LAYOUT_KEY, JSON\.stringify\(layout\)\)/);
   assert.deepEqual([...page.matchAll(/fetch\('([^']+)'/g)].map(match => match[1]), ['/api/session']);

@@ -26,7 +26,7 @@
 
   <section class="writer-privacy" aria-label="隐私说明">
     <strong>本例内容只在当前标签页内存中，刷新、关闭或清空即移除</strong>
-    <span>不保存、不上传；粘贴的化验单原文也只在本页处理。患者身份由医院系统带入，这里不需要也请勿填写姓名、住院号；用病例标签区分病例。浏览器只记住院内栏名、顺序、附加栏、复制格式和你存的「我的默认」选项（只记选了哪个选项，不记填写的内容）。</span>
+    <span>只有你点「保存」的栏会作为「我的默认」存在本浏览器，不上传；粘贴的化验单原文只在本页处理。患者身份由医院系统带入，这里不需要也请勿填写姓名、住院号，保存前也请确认栏里没有；用病例标签区分病例。浏览器还记住院内栏名、顺序、附加栏和复制格式。</span>
   </section>
 
   <p id="writerLogin" class="writer-login" hidden>需要先<a href="/admin">登录管理入口</a>才能使用书写台。</p>
@@ -46,44 +46,42 @@
       </div>
       <div id="writerPackRelated" class="writer-pack-related" hidden></div>
       <div class="writer-pack-mine">
-        <button type="button" id="writerMineSave" class="writer-button writer-secondary">把当前选项存为我的默认</button>
+        <button type="button" id="writerMineSave" class="writer-button writer-secondary">把全部改动存为我的默认</button>
         <button type="button" id="writerMineClear" class="writer-button writer-secondary">清除我的默认</button>
         <span id="writerMineNote" class="writer-tip"></span>
       </div>
       <div class="writer-grid">
-        <label class="writer-field writer-span">主要诊断 <em>必填</em>
-          <input name="diagnosis" maxlength="200" autocomplete="off" placeholder="已确认的主要诊断，供各文书诊断栏带入">
-        </label>
+        <div class="writer-field writer-span">
+          <label for="writerDiagnosis">主要诊断 <em>必填</em></label>
+          <div class="writer-inline">
+            <input id="writerDiagnosis" name="diagnosis" maxlength="200" autocomplete="off" placeholder="已确认的主要诊断，供各文书诊断栏带入">
+            <button type="button" class="writer-small writer-ghost" data-mine="diagnosis" aria-label="把主要诊断保存为我的默认" hidden>保存</button>
+          </div>
+        </div>
         <label class="writer-field">诊疗方式
           <select name="treatmentKind"><option value="surgery">手术</option><option value="medical">非手术</option></select>
         </label>
-        <label class="writer-field" data-surgery>术式
-          <input name="treatmentName" maxlength="100" autocomplete="off" placeholder="拟施或已施手术">
-        </label>
-        <label class="writer-field" data-second hidden>第二次手术术式
-          <input name="secondTreatmentName" maxlength="100" autocomplete="off" placeholder="同一次住院的第二次手术">
-        </label>
+        <div class="writer-field writer-wide" data-surgery>
+          <label for="writerTreatment">术式</label>
+          <div class="writer-inline">
+            <input id="writerTreatment" name="treatmentName" maxlength="100" autocomplete="off" placeholder="拟施或已施手术">
+            <button type="button" class="writer-small writer-ghost" data-mine="treatment" aria-label="把术式保存为我的默认" hidden>保存</button>
+          </div>
+        </div>
+        <div class="writer-field writer-wide" data-second hidden>
+          <label for="writerSecondTreatment">第二次手术术式</label>
+          <div class="writer-inline">
+            <input id="writerSecondTreatment" name="secondTreatmentName" maxlength="100" autocomplete="off" placeholder="同一次住院的第二次手术">
+            <button type="button" class="writer-small writer-ghost" data-mine="second" aria-label="把第二次手术术式保存为我的默认" hidden>保存</button>
+          </div>
+        </div>
         <label class="writer-field">适用侧别
           <select name="side"><option value="">未填</option><option>左侧</option><option>右侧</option><option>双侧</option><option>不适用</option></select>
-        </label>
-        <label class="writer-field">病情等级
-          <select name="severity"><option value="stable">病情稳定</option><option value="serious">病重</option><option value="critical">病危</option></select>
         </label>
         <label class="writer-field">病例标签
           <input name="label" maxlength="30" autocomplete="off" placeholder="例如：3 床">
         </label>
       </div>
-      <fieldset class="writer-times">
-        <legend>实际时间（北京时间）</legend>
-        <label class="writer-field">入院<input type="datetime-local" name="admitAt"></label>
-        <label class="writer-field" data-surgery>拟手术<input type="datetime-local" name="plannedAt"></label>
-        <label class="writer-field" data-surgery>手术开始<input type="datetime-local" name="surgeryStartAt"></label>
-        <label class="writer-field" data-surgery>手术结束<input type="datetime-local" name="surgeryEndAt"></label>
-        <label class="writer-field" data-second hidden>第二次拟手术<input type="datetime-local" name="secondPlannedAt"></label>
-        <label class="writer-field" data-second hidden>第二次手术开始<input type="datetime-local" name="secondStartAt"></label>
-        <label class="writer-field" data-second hidden>第二次手术结束<input type="datetime-local" name="secondEndAt"></label>
-        <label class="writer-field">出院<input type="datetime-local" name="dischargeAt"></label>
-      </fieldset>
     </form>
 
     <div class="writer-columns">
@@ -91,7 +89,6 @@
         <h2 id="writerTodoTitle">本例文书</h2>
         <ol id="writerTodo" class="writer-todo-list"></ol>
         <p id="writerHidden" class="writer-tip" hidden></p>
-        <p id="writerNextDaily" class="writer-next"></p>
         <div class="writer-todo-actions">
           <label class="writer-field writer-add-doc">添加文书
             <select id="writerAddDocType"></select>
@@ -107,16 +104,12 @@
         <div class="writer-doc-head">
           <div>
             <h2 id="writerDocTitle" tabindex="-1"></h2>
-            <p id="writerDeadline" class="writer-deadline"></p>
           </div>
           <div class="writer-doc-toggles">
             <label class="writer-done"><input type="checkbox" id="writerDone"> 已在医院系统完成</label>
             <label class="writer-done"><input type="checkbox" id="writerAdvanced"> 高级编辑</label>
           </div>
         </div>
-        <label id="writerRecordAtField" class="writer-field writer-record-at" hidden>本份记录时间
-          <input type="datetime-local" id="writerRecordAt">
-        </label>
         <details class="writer-locked">
           <summary>院内系统带入或直接在院内填写（<span id="writerLockedCount">0</span> 栏）</summary>
           <ul id="writerLocked"></ul>
@@ -196,7 +189,6 @@
   <p id="writerStatus" class="writer-status" role="status" aria-live="polite"></p>
 </main>
 <script defer src="/writer-core.js?v=1"></script>
-<script defer src="/writer-values.js?v=1"></script>
 <script defer src="/writer-modules.js?v=1"></script>
 <script defer src="/writer-modules-ortho.js?v=1"></script>
 <script defer src="/writer-modules-plan.js?v=1"></script>
