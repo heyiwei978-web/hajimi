@@ -159,7 +159,7 @@ test('同名的空填一次同步到入院至出院的各份文书，术后各�
   Packs.register([fixture({id: 'pack-shared', docs: {
     first: {hpi: '病程{{?病程}}，拟行{treatment}。'},
     preop: {indication: '病程{{?病程}}。'},
-    postop: {brief: '{side}侧手术顺利，{otherSide}侧无异常。'},
+    postop: {surgery: '{side}侧手术顺利，{otherSide}侧无异常。'},
     'postday-1': {record: '引流{{?引流情况}}。'},
     'postday-2': {record: '引流{{?引流情况}}。'},
     discharge: {course: '行{treatment}，病程{{?病程}}。'}
@@ -167,14 +167,14 @@ test('同名的空填一次同步到入院至出院的各份文书，术后各�
   const state = freshCase();
   Packs.apply(state, Packs.byId('pack-shared'));
   assert.equal(segmentOf(state, 'first', 'hpi').text, '病程【待填写：病程】，拟行右虚构术。');
-  assert.equal(segmentOf(state, 'postop', 'brief').text, '右侧手术顺利，左侧无异常。');
+  assert.equal(segmentOf(state, 'postop', 'surgery').text, '右侧手术顺利，左侧无异常。');
   const hpi = segmentOf(state, 'first', 'hpi');
   const changed = Packs.setPart(state, hpi, hpi.parts.findIndex(part => part.t === 'blank'), '虚构病程');
   assert.equal(changed.length, 3);
   assert.equal(segmentOf(state, 'preop', 'indication').text, '病程虚构病程。');
   state.facts.side = '双侧';
   Packs.refresh(state);
-  assert.equal(segmentOf(state, 'postop', 'brief').text, '双侧手术顺利，【待填写：对侧】侧无异常。', '双侧病例没有对侧');
+  assert.equal(segmentOf(state, 'postop', 'surgery').text, '双侧手术顺利，【待填写：对侧】侧无异常。', '双侧病例没有对侧');
   assert.equal(segmentOf(state, 'discharge', 'course').text, '行双虚构术，病程虚构病程。');
   const [day1, day2] = Core.dailyKeys(state);
   const drain = segmentOf(state, day1, 'record');
@@ -241,7 +241,7 @@ test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N�
     'postday-1': {record: '一期术后第1天：切口{{干燥|渗液}}。'},
     preop2: {indication: '{{?二期手术时机}}'},
     operation2: {anesthesia: '{{#二期麻醉:腰麻|全麻}}', process: '行{secondTreatment}。'},
-    postop2: {brief: '{side}侧行{secondTreatment}。'},
+    postop2: {surgery: '{side}侧行{secondTreatment}。'},
     'postday2-1': {record: '二期术后第1天：切口{{干燥|渗液}}。'}
   }});
   assert.deepEqual(Packs.problems(pack), []);
@@ -255,7 +255,7 @@ test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N�
   assert.deepEqual(Core.docList(state), ['first', 'attending', 'discussion', 'preop', 'operation', 'postop', day1, 'preop2', 'operation2', 'postop2', day21, 'discharge']);
   assert.equal(segmentOf(state, 'preop2', 'indication').text, '【待填写：二期手术时机】');
   assert.equal(segmentOf(state, 'operation2', 'process').text, '行左虚构二期术。');
-  assert.equal(segmentOf(state, 'postop2', 'brief').text, '左侧行左虚构二期术。');
+  assert.equal(segmentOf(state, 'postop2', 'surgery').text, '左侧行左虚构二期术。');
   // 侧别改了，病种包生成的第二次手术术式跟着变；手改过的不再覆盖。
   state.facts.side = '右侧';
   Packs.refresh(state);
@@ -601,7 +601,7 @@ test('神经损伤病种包统一写营养神经治疗：入院诊疗计划、�
   for (const id of ids) {
     const state = freshCase('左侧');
     Packs.apply(state, Packs.byId(id));
-    for (const [doc, slot] of [['first', 'plan'], ['postop', 'management'], ['discharge', 'course'], ['discharge', 'orders']]) {
+    for (const [doc, slot] of [['first', 'plan'], ['postop', 'care'], ['discharge', 'course'], ['discharge', 'orders']]) {
       assert.match(segmentOf(state, doc, slot).text, /营养神经治疗/, id + ' ' + doc + '.' + slot);
     }
   }
@@ -675,7 +675,7 @@ test('辅助检查在院内是一个格子：化验在前，影像居中，心�
 test('同一数值在多份文书里用同名选项，改一处全部跟着变', () => {
   const cases = [
     ['pack-guke-fnf-tha', '髋臼软骨', '轻度退变', [['first', 'aux'], ['attending', 'record'], ['preop', 'indication']]],
-    ['pack-guke-intertrochanteric', '尖顶距', '18mm', [['operation', 'process'], ['postop', 'brief']]]
+    ['pack-guke-intertrochanteric', '尖顶距', '18mm', [['operation', 'process'], ['postop', 'surgery']]]
   ];
   for (const [id, name, value, places] of cases) {
     const state = freshCase('左侧');
@@ -718,7 +718,7 @@ test('我的默认：只记改过的选项（不记空里填的内容），下�
   Packs.apply(next, Packs.byId('pack-guke-intertrochanteric'));
   assert.equal(Packs.applyMyChoices(next, {...saved, '#不存在': 'x', '#麻醉方式': '不在选项里'}), 2);
   assert.match(segmentOf(next, 'operation', 'process').text, /Gamma3髓内钉[\s\S]*远端锁定螺钉2枚/);
-  assert.match(segmentOf(next, 'postop', 'brief').text, /Gamma3髓内钉/, '同名选项在其他文书也套用');
+  assert.match(segmentOf(next, 'postop', 'surgery').text, /Gamma3髓内钉/, '同名选项在其他文书也套用');
   const chosen = segmentOf(next, 'operation', 'process').parts[nail];
   assert.equal(chosen.touched, false, '套用后仍标为默认，提醒核对');
   assert.equal(Packs.applyMyChoices(next, saved), 0, '已套用过的不重复计数');

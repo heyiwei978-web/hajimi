@@ -33,7 +33,7 @@ test('八类文书按院内真实空白文书逐格对齐', () => {
     discussion: ['讨论内容', '手术名称'],
     preop: ['术前诊断', '手术指征', '手术禁忌', '手术方式', '拟施麻醉方式', '注意事项'],
     operation: ['术前诊断', '术中诊断', '手术名称', '麻醉方式', '手术经过'],
-    postop: ['手术简要情况', '术后处理措施', '术后应特别注意观察的事项'],
+    postop: ['手术简要情况', '术后观察及处理'],
     daily: ['住院病程'],
     discharge: ['诊疗经过', '出院情况', '出院医嘱']
   };
@@ -44,6 +44,7 @@ test('八类文书按院内真实空白文书逐格对齐', () => {
   assert.deepEqual(lockedOrPicked('discussion'), ['identity', 'place', 'host', 'members', 'date', 'surgeon', 'signature']);
   assert.deepEqual(lockedOrPicked('preop'), ['identity', 'summary', 'signature']);
   assert.deepEqual(lockedOrPicked('operation'), ['identity', 'endTime', 'surgeon', 'assistants', 'anesthetist', 'signature']);
+  assert.deepEqual(lockedOrPicked('postop'), ['identity', 'vitals', 'signature'], '术后首程的生命体征在院内格子里填');
   assert.deepEqual(lockedOrPicked('discharge'), ['identity', 'admission', 'admitDiagnosis', 'dischargeDiagnosis', 'signature']);
   assert.deepEqual(Core.DOCS.filter(doc => doc.surgery).map(doc => doc.type), ['discussion', 'preop', 'operation', 'postop']);
 });

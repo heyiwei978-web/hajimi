@@ -8,7 +8,7 @@
   // 查体配件可装的槽位：首次病程专科检查、术后首程观察、日常病程记录、出院情况。
   const EXAM_SLOTS = Object.freeze([
     {doc: 'first', slot: 'specialty'},
-    {doc: 'postop', slot: 'watch'},
+    {doc: 'postop', slot: 'care'},
     {doc: 'daily', slot: 'record'},
     {doc: 'discharge', slot: 'status'}
   ]);

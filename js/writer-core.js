@@ -73,12 +73,13 @@ globalThis.HajimiWriterCore = (() => {
       f('process', '手术经过', 'write', {side: true, rows: 8, hint: '含术中所见、出血量、输血、引流'}),
       f('signature', '手术记录者签名', 'lock')
     ]},
+    // 院内是一段（负责人 2026-12-14 给的模板）：手术简要情况，其后院内「生命体征：P、R、BP」格子，再接术后观察及处理。
     {type: 'postop', title: '术后首次病程记录', surgery: true, fields: [
       lockIdentity,
-      f('brief', '手术简要情况', 'write', {side: true, hint: '手术时间、麻醉、术式、术中诊断'}),
-      f('management', '术后处理措施', 'write'),
-      f('watch', '术后应特别注意观察的事项', 'write'),
-      lockSign
+      f('surgery', '手术简要情况', 'write', {side: true, hint: '手术时间、麻醉、术式、术中诊断、手术简要经过及出血；院内其后接「生命体征：P、R、BP」'}),
+      f('vitals', '生命体征 · P、R、BP（院内直接填数值）', 'lock'),
+      f('care', '术后观察及处理', 'write', {side: true, hint: '术后需密切观察的事项；术后给予的处理'}),
+      f('signature', '主治医师签名', 'lock')
     ]},
     {type: 'daily', title: '日常病程记录', repeat: true, fields: [
       f('identity', '患者信息', 'lock'),
