@@ -30,7 +30,7 @@
 | `{secondPlannedDate}` `{secondSurgeryDate}` | 第二次手术的拟手术日期、手术日期（取第二次手术开始时间），显示为「X月X日」 | `拟于{secondPlannedDate}行{secondTreatment}` |
 | `{secondSurgeryStart}` `{secondSurgeryEnd}` | 第二次手术开始、结束时刻，显示为「HH:mm」 | `手术于{secondSurgeryStart}开始` |
 
-**同名的空只填一次**：入院记录、首次病程、查房、术前小结、手术记录、术后首程、出院记录里标签相同的 `{{?标签}}` 共用一个值，在任何一处填写，其他各处同步。术后第 N 天病程里的空每天分开填。所以同一件事请用同一个标签（例如都写 `{{?出血量}}`），每天不同的事放在 `postday-N` 里。
+**同名的空只填一次**：首次病程、查房、术前讨论、术前小结、手术记录、术后首程、出院记录里标签相同的 `{{?标签}}` 共用一个值，在任何一处填写，其他各处同步。术后第 N 天病程里的空每天分开填。所以同一件事请用同一个标签（例如都写 `{{?出血量}}`），每天不同的事放在 `postday-N` 里。
 
 `diagnosis` 和 `treatment.name` 字段本身也可以用 `{side}`，生成时会填进病例主体；之后改侧别，仍是病种包生成的诊断和术式会跟着改。
 
@@ -40,20 +40,26 @@
 
 | 文书键 | 常用栏目 |
 | --- | --- |
-| `admission` | `complaint` 主诉、`hpi` 现病史、`specialty` 专科情况、`labs` 实验室检查、`aux` 辅助检查、`diagnosis` 初步诊断 |
-| `first` | `features`、`basis`、`differential`、`diagnosis`、`plan` |
+| `first` | `complaint` 主诉、`hpi` 现病史、`disease` 病种、`specialty` 专科检查、`aux` 辅助检查、`tcmDiagnosis` 中医初步诊断、`diagnosis` 西医初步诊断、`tcmBasis` 中医诊断依据、`basis` 西医诊断依据、`tcmDifferential` 中医鉴别诊断、`differential` 西医鉴别诊断、`plan` 诊疗计划 |
 | `attending` | `record` 查房记录（一个框） |
-| `preop` | `summary`、`preDiagnosis`、`indication`、`operation`、`anesthesia`、`prep` |
-| `operation` | `preDiagnosis`、`intraDiagnosis`、`name`、`anesthesia`、`process` |
+| `discussion` | `opinion` 讨论意见、`name` 手术名称 |
+| `preop` | `preDiagnosis` 术前诊断、`indication` 手术指征、`contraindication` 手术禁忌、`operation` 手术方式、`anesthesia` 拟施麻醉方式、`prep` 注意事项 |
+| `operation` | `preDiagnosis`、`intraDiagnosis`、`name`、`anesthesia`、`process` 手术经过 |
 | `postop` | `brief`、`management`、`watch` |
-| `postday-N` | `record` 病程记录（一个框） |
-| `discharge` | `admission`、`admitDiagnosis`、`course`、`status`、`dischargeDiagnosis`、`orders` |
+| `postday-N` | `record` 住院病程（一个框） |
+| `discharge` | `course` 诊疗经过、`status` 出院情况、`orders` 出院医嘱 |
+
+栏目按院内真实空白文书一格一栏（负责人 2026-12-14，[record-writer-hospital-real-20261214.md](record-writer-hospital-real-20261214.md)）：入院记录由院内按首次病程记录生成，书写台不再单列；术前小结的病历摘要、出院记录的入院情况和入院、出院诊断由院内自动带入，病种包不写。嵌在院内固定文字里的格子要能直接接上前后文：
+- `first.complaint` 写在院内「以“…”为主诉」的引号里，一句话，不带引号和句末标点；
+- `first.hpi` 院内其后接「，今为求进一步诊治，以{病种}收入我科。发病以来，神志清晰……」，结尾不再写收入院和一般情况；
+- `first.disease` 写在「以…收入我科」中间；
+- `discussion.name` 写 `{treatment}`，与术前小结的手术方式、手术记录的手术名称一致。
 
 主治医师首次查房记录和术后第 N 天病程在院内各是一个框（负责人 2026-12-13），只写 `record` 一栏：原来分栏写的内容按「病情及体征 → 诊断意见 → 诊疗意见」或「病情变化 → 查体及检查所见 → 分析与评估 → 处理及计划」的顺序逐行写在一栏里，不加小标题。
 
-既往史、个人史、婚育史、家族史和入院记录的系统查体与主诊断无关，病种包不写；按病种包生成的病例里，这几栏留空时书写台不显示、不计入进度（`writer-core.js` 的 `packOmit`，负责人 2026-12-12 要求病种包只为写得快）。入院记录的「体格检查 · 生命体征」院内引用护理入院评估，病种包也不写，同样留空时不显示（负责人 2026-12-13）。非手术病种包（`treatment.kind: 'medical'`）不能写手术文书和 `postday-N`。
+体温、脉率、呼吸、血压、心率在院内首次病程记录里直接填数值，病种包不写。非手术病种包（`treatment.kind: 'medical'`）不能写手术文书和 `postday-N`。
 
-**第二次手术**（同一次住院的分期手术，例如先外固定、肿胀消退后再内固定）：第二次手术的文书键在类型后加 2——`preop2`、`operation2`、`postop2`，其后的术后病程写成 `postday2-1`、`postday2-2`、`postday2-3`；栏目与第一次手术的同类文书相同。写了这些文书的病种包须在 `treatment.second` 写第二次手术的术式模板（可用 `{side}`），生成时填进病例主体的「第二次手术术式」；没写第二次手术文书的病种包不要写 `treatment.second`。书写台里第二次手术的文书排在出院记录之前，标题加「（第二次手术）」，时限按病例主体里第二次手术的拟手术、开始、结束时间计算。
+**第二次手术**（同一次住院的分期手术，例如先外固定、肿胀消退后再内固定）：第二次手术的文书键在类型后加 2——`discussion2`、`preop2`、`operation2`、`postop2`，其后的术后病程写成 `postday2-1`、`postday2-2`、`postday2-3`；栏目与第一次手术的同类文书相同。写了这些文书的病种包须在 `treatment.second` 写第二次手术的术式模板（可用 `{side}`），生成时填进病例主体的「第二次手术术式」；没写第二次手术文书的病种包不要写 `treatment.second`。书写台里第二次手术的文书排在出院记录之前，标题加「（第二次手术）」，时限按病例主体里第二次手术的拟手术、开始、结束时间计算。
 
 有名称的选项和同名的空在两次手术之间也同步。两次手术不同的值（例如两次的麻醉方式、体位、出血量）请用不同的名称或标签，例如 `{{#一期麻醉方式:…}}` 和 `{{#二期麻醉方式:…}}`、`{{?一期出血量}}` 和 `{{?二期出血量}}`。
 
@@ -69,10 +75,10 @@
     diagnosis: '{side}某病',
     treatment: {kind: 'surgery', name: '{side}某术式'},
     docs: {
-      admission: {
-        specialty: '{side}某部位{{轻度|中度|重度}}肿胀，压痛{{阳性|阴性}}，主动活动度约{{?主动活动度}}。'
+      first: {
+        specialty: '{side}某部位{{轻度|中度|重度}}肿胀，压痛{{阳性|阴性}}，主动活动度约{{?主动活动度}}。',
+        plan: '1. 完善术前检查。\n2. 拟行{treatment}。'
       },
-      first: {plan: '1. 完善术前检查。\n2. 拟行{treatment}。'},
       'postday-1': {record: '切口敷料{{干燥|少量渗血}}，患肢末梢血运{{良好|欠佳}}。'}
     },
     ready: false,
@@ -93,11 +99,11 @@
   - `test/writer-packs.test.js` 会检查所有病种包（含可选项）里有没有这类写法。
 - 主体时间（`{plannedDate}` 等）可选用，但会在时间未填时出现【待填写】，预设型病种包里尽量用选项代替。
 - **只写与主诊断有关的内容**（负责人 2026-12-12）：病种包是为了写得快，不是写一份完整病历。主诊断相关的内容写全，旁支不写：
-  - 主诉写在 `admission.complaint`，照搬首次病程「病例特点」里「患者因“…”入院」引号内那句，两处用同一个常量（如 `COMPLAINT`）；关联包改了这句时，主诉一并改。
+  - 主诉写在 `first.complaint`，用一个常量（如 `COMPLAINT`）；关联包改了这句时，用到它的各栏一并改。
   - 不写既往合并症（高血压、糖尿病、冠心病等）的选项，也不写随之而来的糖尿病饮食、低盐低脂饮食、内科（心内科）评估、「空腹血糖略高」等；饮食写「普通饮食」。
-  - 与主诊断直接相关的既往情况照写在现病史、病例特点等栏里，例如膝骨关节炎既往保守治疗效果不佳、股骨头坏死的饮酒或激素史、非典型股骨骨折的骨质疏松症病史及抗骨质疏松药物史。
+  - 与主诊断直接相关的既往情况照写在现病史、诊断依据等栏里，例如膝骨关节炎既往保守治疗效果不佳、股骨头坏死的饮酒或激素史、非典型股骨骨折的骨质疏松症病史及抗骨质疏松药物史。
   - `test/writer-packs.test.js` 会检查这几条。
-- **入院检验分两栏写**（负责人 2026-12-13）：化验（血常规、凝血功能、肝肾功能、电解质等）写在 `admission.labs`「实验室检查」，影像和心电图写在 `admission.aux`「辅助检查」，心电图放在辅助检查最后一行。常量分成化验 `LAB_TESTS`（`{{#入院检验:…}}`）和心电图 `ECG`；病例特点、术前小结仍用 `LABS = LAB_TESTS + '，' + ECG` 合成一句。心电图结论随病例不同时写成有名称的选项 `{{#心电图:…}}`，各文书同步。`test/writer-packs.test.js` 会检查。
+- **辅助检查一个格子**（负责人 2026-12-14）：院内首次病程记录只有一个辅助检查格子，`first.aux` 先写化验 `LAB_TESTS`（`{{#入院检验:…}}`），再写影像，心电图 `ECG` 放最后，连成一段、不换行。心电图结论随病例不同时写成有名称的选项 `{{#心电图:…}}`，各文书同步。`test/writer-packs.test.js` 会检查。
 
 ## 六、关联病种包（基础包＋伴并发症）
 
@@ -110,9 +116,8 @@ globalThis.HajimiWriterPacks.register([{
   title: '胫骨平台骨折伴腓总神经损伤',
   diagnosis: '{side}胫骨平台骨折伴{side}腓总神经损伤',
   docs: {
-    admission: {specialty: '……足背伸及伸趾{{无力|不能}}，小腿外侧及足背感觉{{减退|消失}}……'},
-    discharge: {orders: '……神经功能随访……'},
-    first: {differential: null}            // 写 null 表示去掉基础包的这一栏
+    first: {specialty: '……足背伸及伸趾{{无力|不能}}，小腿外侧及足背感觉{{减退|消失}}……', differential: null},  // 写 null 表示去掉基础包的这一栏
+    discharge: {orders: '……神经功能随访……'}
   },
   ready: false, source: {author: '…', review: '待负责人医学审核'}
 }]);

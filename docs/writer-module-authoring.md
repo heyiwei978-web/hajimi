@@ -62,14 +62,16 @@
 
 | 文书 `doc` | 槽位 `slot` |
 | --- | --- |
-| `admission` 入院记录 | `complaint` 主诉、`hpi` 现病史、`past` 既往史、`personal` 个人史、`marital` 婚育史月经史、`family` 家族史、`vitals` 生命体征、`exam` 系统查体、`specialty` 专科情况、`labs` 实验室检查、`aux` 辅助检查、`diagnosis` 初步诊断 |
-| `first` 首次病程 | `features` 病例特点、`basis` 诊断依据、`differential` 鉴别诊断、`diagnosis` 初步诊断、`plan` 诊疗计划 |
+| `first` 首次病程 | `complaint` 主诉、`hpi` 现病史、`disease` 病种、`specialty` 专科检查、`aux` 辅助检查、`tcmDiagnosis` 中医初步诊断、`diagnosis` 西医初步诊断、`tcmBasis` 中医诊断依据、`basis` 西医诊断依据、`tcmDifferential` 中医鉴别诊断、`differential` 西医鉴别诊断、`plan` 诊疗计划 |
 | `attending` 主治首次查房 | `record` 查房记录（院内一个框，负责人 2026-12-13） |
-| `preop` 术前小结 | `summary` 简要病情、`preDiagnosis` 术前诊断、`indication` 手术指征、`operation` 拟施手术、`anesthesia` 麻醉、`date` 拟手术日期、`prep` 术前准备与注意事项 |
-| `operation` 手术记录 | `times`、`preDiagnosis`、`intraDiagnosis`、`name`、`team`、`anesthesia`、`process` 手术经过、`blood`、`specimen` |
+| `discussion` 术前讨论 | `opinion` 讨论意见、`name` 手术名称 |
+| `preop` 术前小结 | `preDiagnosis` 术前诊断、`indication` 手术指征、`contraindication` 手术禁忌、`operation` 手术方式、`anesthesia` 拟施麻醉方式、`prep` 注意事项 |
+| `operation` 手术记录 | `preDiagnosis` 术前诊断、`intraDiagnosis` 术中诊断、`name` 手术名称、`anesthesia` 麻醉方式、`process` 手术经过 |
 | `postop` 术后首次病程 | `brief` 手术简要情况、`management` 术后处理措施、`watch` 术后观察事项 |
-| `daily` 日常病程 | `record` 病程记录（院内一个框，负责人 2026-12-13） |
-| `discharge` 出院记录 | `admission` 入院情况、`admitDiagnosis`、`course` 诊疗经过、`status` 出院情况、`dischargeDiagnosis`、`orders` 出院医嘱 |
+| `daily` 日常病程 | `record` 住院病程（院内一个框，负责人 2026-12-13） |
+| `discharge` 出院记录 | `course` 诊疗经过、`status` 出院情况、`orders` 出院医嘱 |
+
+栏目按院内真实空白文书排列（[record-writer-hospital-real-20261214.md](record-writer-hospital-real-20261214.md)）；入院记录由院内按首次病程记录生成，书写台不再单列。院内自动带入的格子（术前小结病历摘要、出院记录入院情况及入院、出院诊断）和院内直接填写的数值、人员、时间不是槽位。
 
 ## 五、骨科查体：GPT 需要补写的内容
 

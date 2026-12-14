@@ -20,7 +20,7 @@ function caseWith(facts = {}) {
   Core.defaultLoadout(state);
   return state;
 }
-const sample = (extra = {}) => ({id: 'sample-module', title: '示例', category: 'exam', slots: [{doc: 'admission', slot: 'specialty'}],
+const sample = (extra = {}) => ({id: 'sample-module', title: '示例', category: 'exam', slots: [{doc: 'first', slot: 'specialty'}],
   params: [{id: 'a', label: '甲', type: 'text'}, {id: 'b', label: '乙', type: 'choice', choices: ['一', '二']},
     {id: 'c', label: '丙', type: 'multi', choices: ['x', 'y']}, {id: 'n', label: '丁', type: 'number', unit: '°'}],
   output: {lines: ['甲：{a}', '乙{b}，丙{c}', '丁{n}'], joiner: '，', end: '。'}, ready: false, ...extra});
@@ -43,7 +43,7 @@ test('骨科查体配件：七个配件均已可用，新补五个部位已经�
   assert.deepEqual(added.map(module => module.title), ['肩关节查体', '肘关节查体', '腕关节与手查体', '髋关节查体', '踝关节与足查体']);
   for (const module of exams) {
     assert.equal(module.side, true);
-    assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['admission.specialty', 'postop.watch', 'daily.record', 'discharge.status']);
+    assert.deepEqual(module.slots.map(slot => slot.doc + '.' + slot.slot), ['first.specialty', 'postop.watch', 'daily.record', 'discharge.status']);
     // 只有项目与可选值，没有任何参数默认值。
     assert.ok(module.params.every(param => !('default' in param) && !('value' in param)), module.id);
   }
@@ -66,7 +66,7 @@ test('新增查体配件只输出已选侧别的实测项目，不自动填充�
   assert.equal(Modules.render(ankle, values, ['left', 'right']),
     '左踝部及足：踝背伸0°，Thompson 小腿挤压试验阴性。\n右踝部及足：踝跖屈25°。');
   const state = caseWith({side: '左侧'});
-  const options = Modules.forSlot(state, 'admission', 'specialty');
+  const options = Modules.forSlot(state, 'first', 'specialty');
   const reviewed = options.filter(option => /医学审核通过/.test(option.module.source?.review || ''));
   assert.equal(reviewed.length, 5);
   for (const {module, reason} of reviewed) assert.equal(reason, '', module.id);
@@ -74,9 +74,9 @@ test('新增查体配件只输出已选侧别的实测项目，不自动填充�
 
 test('格式校验能指出常见错误', () => {
   assert.deepEqual(Modules.problems(sample()), []);
-  const bad = Modules.problems(sample({id: 'Bad Id', category: 'x', treatment: 'y', slots: [{doc: 'admission', slot: 'identity'}, {doc: 'nope', slot: 'a'}],
+  const bad = Modules.problems(sample({id: 'Bad Id', category: 'x', treatment: 'y', slots: [{doc: 'first', slot: 'identity'}, {doc: 'nope', slot: 'a'}],
     params: [{id: 'a', label: '', type: 'date'}, {id: 'a', label: '重', type: 'choice'}], output: {lines: ['{zz}']}, side: true, ready: true}));
-  for (const pattern of [/id 只能/, /category/, /treatment/, /admission\.identity/, /nope\.a/, /缺少 label/, /type 只能/, /参数 id 重复/, /缺少 choices/,
+  for (const pattern of [/id 只能/, /category/, /treatment/, /first\.identity/, /nope\.a/, /缺少 label/, /type 只能/, /参数 id 重复/, /缺少 choices/,
     /\{zz\}/, /prefix 须包含 \{side\}/, /source\.author/, /source\.review/]) {
     assert.ok(bad.some(message => pattern.test(message)), String(pattern));
   }
@@ -110,39 +110,39 @@ test('分侧配件按主体侧别生成，双侧左右各一段', () => {
 
 test('槽位旁只列出能装的配件，并说明不能装的原因', () => {
   const state = caseWith({side: '左侧'});
-  const options = Modules.forSlot(state, 'admission', 'specialty');
+  const options = Modules.forSlot(state, 'first', 'specialty');
   const reason = id => options.find(option => option.module.id === id)?.reason;
   assert.equal(reason('ortho-exam-knee'), '');
   assert.equal(reason('ortho-exam-shoulder'), '');
   Modules.register([sample({id: 'sample-draft'})]);
-  assert.equal(Modules.forSlot(state, 'admission', 'specialty').find(option => option.module.id === 'sample-draft').reason, '内容待补，暂不可用');
-  assert.equal(Modules.forSlot(state, 'admission', 'hpi').length, 0);
+  assert.equal(Modules.forSlot(state, 'first', 'specialty').find(option => option.module.id === 'sample-draft').reason, '内容待补，暂不可用');
+  assert.equal(Modules.forSlot(state, 'first', 'hpi').length, 0);
   state.facts.side = '';
-  assert.equal(Modules.forSlot(state, 'admission', 'specialty').find(option => option.module.id === 'ortho-exam-knee').reason, '请先在病例主体里填写左侧、右侧或双侧');
+  assert.equal(Modules.forSlot(state, 'first', 'specialty').find(option => option.module.id === 'ortho-exam-knee').reason, '请先在病例主体里填写左侧、右侧或双侧');
   Modules.register([sample({id: 'sample-surgery', treatment: 'surgery', ready: true, source: {author: '测试', review: '测试'}})]);
   state.facts.treatmentKind = 'medical';
-  assert.equal(Modules.forSlot(state, 'admission', 'specialty').find(option => option.module.id === 'sample-surgery').reason, '只适用于手术主体');
+  assert.equal(Modules.forSlot(state, 'first', 'specialty').find(option => option.module.id === 'sample-surgery').reason, '只适用于手术主体');
 });
 
 test('配件段落：有【待填写】时不能核对；分侧配件随主体侧别重开核对', () => {
   const state = caseWith({side: '左侧'});
-  const doc = state.docs.admission;
-  const field = Core.layoutFields(Core.normalizeLayout(null), 'admission').find(item => item.id === 'exam');
+  const doc = state.docs.first;
+  const field = Core.layoutFields(Core.normalizeLayout(null), 'first').find(item => item.id === 'basis');
   const knee = Modules.byId('ortho-exam-knee');
   const text = Modules.render(knee, {left: {inspection: ['肿胀'], romFlex: '90'}}, ['left']);
-  const segment = Core.addSegment(state, doc, 'exam', {module: knee.id, params: {}, text: text + '【待填写：肌力】', sideDependent: true});
+  const segment = Core.addSegment(state, doc, 'basis', {module: knee.id, params: {}, text: text + '【待填写：肌力】', sideDependent: true});
   assert.equal(segment.generated, segment.text);
   assert.equal(Core.segmentStatus(state, field, segment), 'missing');
   Core.setSegmentChecked(state, doc, field, segment.id, true);
   assert.equal(Core.fieldStatus(state, doc, field), 'missing', '占位未补，整栏仍为待补');
-  Core.setSegmentText(doc, 'exam', segment.id, text);
+  Core.setSegmentText(doc, 'basis', segment.id, text);
   Core.setSegmentChecked(state, doc, field, segment.id, true);
   assert.equal(Core.fieldStatus(state, doc, field), 'checked');
   state.facts.side = '右侧';
-  assert.equal(Core.fieldStatus(state, doc, field), 'pending', '系统查体栏本身不分侧，但分侧配件段落要重新核对');
+  assert.equal(Core.fieldStatus(state, doc, field), 'pending', '诊断依据栏本身不分侧，但分侧配件段落要重新核对');
   assert.deepEqual(Core.checkAll(state, doc, [field]), []);
-  Core.addSegment(state, doc, 'exam', {text: '另一段【待填写：部位】'});
-  assert.deepEqual(Core.checkAll(state, doc, [field]).map(item => item.id), ['exam']);
+  Core.addSegment(state, doc, 'basis', {text: '另一段【待填写：部位】'});
+  assert.deepEqual(Core.checkAll(state, doc, [field]).map(item => item.id), ['basis']);
 });
 
 test('诊疗计划两套固定模板：关节置换与创伤，只用于手术主体，须按本例补完【待填写】', () => {

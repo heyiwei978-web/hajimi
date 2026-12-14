@@ -17,8 +17,8 @@ const Packs = globalThis.HajimiWriterPacks;
 const fixture = (extra = {}) => ({
   id: 'pack-fixture', title: '虚构病种 · 虚构术式', diagnosis: '{side}虚构病', treatment: {kind: 'surgery', name: '{side}虚构术'},
   docs: {
-    admission: {specialty: '{side}侧{{轻度|中度|重度}}肿胀，压痛{{阳性|阴性}}，活动度{{?活动度}}。', diagnosis: '{diagnosis}'},
-    first: {plan: '1. 拟行{treatment}。\n2. {{|术前宣教。}}'},
+    first: {specialty: '{side}侧{{轻度|中度|重度}}肿胀，压痛{{阳性|阴性}}，活动度{{?活动度}}。', diagnosis: '{diagnosis}'},
+    attending: {record: '1. 拟行{treatment}。\n2. {{|术前宣教。}}'},
     'postday-1': {record: '术后第1天：切口{{干燥|渗液}}。'},
     'postday-3': {record: '术后第3天：{{?当日情况}}。'}
   },
@@ -71,9 +71,10 @@ test('模板拆成文字、选项、空和主体信息', () => {
 test('格式校验能指出常见错误', () => {
   assert.deepEqual(Packs.problems(fixture()), []);
   const bad = Packs.problems(fixture({id: 'tka', title: '', diagnosis: '', treatment: {kind: 'x'}, ready: true, source: {},
-    docs: {nope: {a: 'x'}, admission: {identity: 'x', hpi: '', specialty: '{{未闭合', exam: '{foo}'}, 'postday-0': {record: 'x'}}}));
-  for (const pattern of [/须以 pack- 开头/, /缺少 title/, /缺少 diagnosis/, /treatment\.kind/, /文书 nope/, /admission\.identity/,
-    /admission\.hpi 内容为空/, /未配对/, /只能引用/, /postday-0/, /source\.author/, /source\.review/]) {
+    docs: {nope: {a: 'x'}, admission: {hpi: 'x'}, first: {identity: 'x', hpi: '', specialty: '{{未闭合', basis: '{foo}'}, preop: {summary: 'x'},
+      'postday-0': {record: 'x'}}}));
+  for (const pattern of [/须以 pack- 开头/, /缺少 title/, /缺少 diagnosis/, /treatment\.kind/, /文书 nope/, /文书 admission 不存在/, /first\.identity/,
+    /first\.hpi 内容为空/, /preop\.summary 不是可填写的栏目/, /未配对/, /只能引用/, /postday-0/, /source\.author/, /source\.review/]) {
     assert.ok(bad.some(message => pattern.test(message)), String(pattern));
   }
   const medical = Packs.problems(fixture({treatment: {kind: 'medical'}, docs: {operation: {process: 'x'}, 'postday-1': {record: 'x'}}}));
@@ -85,16 +86,16 @@ test('格式校验能指出常见错误', () => {
 test('一键生成整套：设定主体，装上术后病程，只填空白栏', () => {
   Packs.register([fixture()]);
   const state = freshCase();
-  state.docs.first.slots.plan = {segments: [], na: false};
-  Core.addSegment(state, state.docs.first, 'plan', {text: '已手写的计划'});
+  state.docs.attending.slots.record = {segments: [], na: false};
+  Core.addSegment(state, state.docs.attending, 'record', {text: '已手写的计划'});
   const result = Packs.apply(state, Packs.byId('pack-fixture'));
   assert.deepEqual(result, {filled: 4, skipped: 1});
   assert.equal(state.facts.diagnosis, '右虚构病');
   assert.equal(state.facts.treatmentName, '右虚构术');
   assert.equal(state.facts.treatmentKind, 'surgery');
-  assert.deepEqual(state.docs.first.slots.plan.segments.map(segment => segment.text), ['已手写的计划'], '已有内容的栏不覆盖');
-  assert.equal(segmentOf(state, 'admission', 'specialty').text, '右侧轻度肿胀，压痛阳性，活动度【待填写：活动度】。');
-  assert.equal(segmentOf(state, 'admission', 'diagnosis').text, '右虚构病');
+  assert.deepEqual(state.docs.attending.slots.record.segments.map(segment => segment.text), ['已手写的计划'], '已有内容的栏不覆盖');
+  assert.equal(segmentOf(state, 'first', 'specialty').text, '右侧轻度肿胀，压痛阳性，活动度【待填写：活动度】。');
+  assert.equal(segmentOf(state, 'first', 'diagnosis').text, '右虚构病');
   const post = Core.dailyKeys(state).map(key => state.docs[key].postDay);
   assert.deepEqual(post, [1, 3]);
   // 再生成一次不重复装术后病程，也不覆盖。
@@ -105,9 +106,9 @@ test('一键生成整套：设定主体，装上术后病程，只填空白栏',
 test('改选项和填空：文字随之更新，点过的选项不再算默认；【待填写】未补不能核对', () => {
   const state = freshCase();
   Packs.apply(state, Packs.byId('pack-fixture'));
-  const doc = state.docs.admission;
-  const field = Core.layoutFields(Core.normalizeLayout(null), 'admission').find(item => item.id === 'specialty');
-  const segment = segmentOf(state, 'admission', 'specialty');
+  const doc = state.docs.first;
+  const field = Core.layoutFields(Core.normalizeLayout(null), 'first').find(item => item.id === 'specialty');
+  const segment = segmentOf(state, 'first', 'specialty');
   assert.equal(Packs.docUntouched(doc), 2);
   assert.equal(Core.fieldStatus(state, doc, field), 'missing');
   Packs.setPart(state, segment, 2, '中度');
@@ -123,14 +124,14 @@ test('改选项和填空：文字随之更新，点过的选项不再算默认�
   Packs.refresh(state);
   assert.equal(segment.text, '左侧中度肿胀，压痛阳性，活动度0°～100°。');
   assert.equal(state.facts.diagnosis, '左虚构病');
-  assert.equal(segmentOf(state, 'admission', 'diagnosis').text, '左虚构病');
+  assert.equal(segmentOf(state, 'first', 'diagnosis').text, '左虚构病');
   assert.equal(Core.fieldStatus(state, doc, field), 'pending');
   // 手动改过的主要诊断不再随侧别自动改。
   state.facts.diagnosis = '手改诊断';
   state.facts.side = '右侧';
   Packs.refresh(state);
   assert.equal(state.facts.diagnosis, '手改诊断');
-  assert.equal(segmentOf(state, 'admission', 'diagnosis').text, '手改诊断');
+  assert.equal(segmentOf(state, 'first', 'diagnosis').text, '手改诊断');
   // 改成自由编辑后不再按片段生成。
   Packs.detach(segment);
   Core.setSegmentText(doc, 'specialty', segment.id, '自由文字');
@@ -142,7 +143,7 @@ test('改选项和填空：文字随之更新，点过的选项不再算默认�
 test('选项可以为空，表示不写', () => {
   const state = freshCase();
   Packs.apply(state, Packs.byId('pack-fixture'));
-  state.docs.first.slots.plan.segments = [];
+  Core.slot(state.docs.first, 'plan').segments = [];
   const parts = Packs.parse('1. 拟行{treatment}。{{|另加宣教。}}');
   Core.addSegment(state, state.docs.first, 'plan', {module: 'pack:test', parts, text: Packs.render(parts, state.facts)});
   const segment = state.docs.first.slots.plan.segments[0];
@@ -154,8 +155,8 @@ test('选项可以为空，表示不写', () => {
 
 test('主体时间直接写进文字；同名的空填一次同步到入院至出院的各份文书，术后各天分开', () => {
   Packs.register([fixture({id: 'pack-shared', docs: {
-    admission: {hpi: '病程{{?病程}}，拟于{plannedDate}手术。'},
-    first: {features: '病程{{?病程}}。'},
+    first: {hpi: '病程{{?病程}}，拟于{plannedDate}手术。'},
+    preop: {indication: '病程{{?病程}}。'},
     postop: {brief: '手术于{surgeryStart}开始、{surgeryEnd}结束。'},
     'postday-1': {record: '引流{{?引流情况}}。'},
     'postday-2': {record: '引流{{?引流情况}}。'},
@@ -164,12 +165,12 @@ test('主体时间直接写进文字；同名的空填一次同步到入院至�
   const state = freshCase();
   state.facts.plannedAt = '2026-12-08T09:00';
   Packs.apply(state, Packs.byId('pack-shared'));
-  assert.equal(segmentOf(state, 'admission', 'hpi').text, '病程【待填写：病程】，拟于12月8日手术。');
+  assert.equal(segmentOf(state, 'first', 'hpi').text, '病程【待填写：病程】，拟于12月8日手术。');
   assert.equal(segmentOf(state, 'postop', 'brief').text, '手术于【待填写：手术开始时间】开始、【待填写：手术结束时间】结束。');
-  const hpi = segmentOf(state, 'admission', 'hpi');
+  const hpi = segmentOf(state, 'first', 'hpi');
   const changed = Packs.setPart(state, hpi, hpi.parts.findIndex(part => part.t === 'blank'), '虚构病程');
   assert.equal(changed.length, 3);
-  assert.equal(segmentOf(state, 'first', 'features').text, '病程虚构病程。');
+  assert.equal(segmentOf(state, 'preop', 'indication').text, '病程虚构病程。');
   Object.assign(state.facts, {surgeryStartAt: '2026-12-08T09:05', surgeryEndAt: '2026-12-08T10:40'});
   Packs.refresh(state);
   assert.equal(segmentOf(state, 'postop', 'brief').text, '手术于09:05开始、10:40结束。');
@@ -179,66 +180,65 @@ test('主体时间直接写进文字；同名的空填一次同步到入院至�
   assert.equal(Packs.setPart(state, drain, 1, '虚构引流').length, 1, '术后各天的空不同步');
   assert.equal(segmentOf(state, day2, 'record').text, '引流【待填写：引流情况】。');
   // 之后再加的文书沿用已填的值。
-  Core.removeDoc(state, 'first');
+  Core.removeDoc(state, 'preop');
   Packs.apply(state, Packs.byId('pack-shared'));
-  assert.equal(segmentOf(state, 'first', 'features').text, '病程虚构病程。');
+  assert.equal(segmentOf(state, 'preop', 'indication').text, '病程虚构病程。');
 });
 
 test('关联病种包：伴并发症的病种包按栏覆盖基础包，两者独立生成，并互相列为关联', () => {
   Packs.register([fixture({id: 'pack-rel-base', title: '虚构骨折', diagnosis: '{side}虚构骨折', docs: {
-    admission: {specialty: '{side}侧肿胀，足背伸{{正常|受限}}。', hpi: '基础现病史。'},
-    first: {plan: '基础计划。'}
+    first: {specialty: '{side}侧肿胀，足背伸{{正常|受限}}。', hpi: '基础现病史。', plan: '基础计划。'}
   }})]);
   assert.deepEqual(Packs.register([{id: 'pack-rel-variant', extends: 'pack-rel-base', title: '虚构骨折伴神经损伤', diagnosis: '{side}虚构骨折伴神经损伤',
-    docs: {admission: {specialty: '{side}侧肿胀，足背伸{{无力|不能}}。', hpi: null}, discharge: {orders: '神经随访。'}},
+    docs: {first: {specialty: '{side}侧肿胀，足背伸{{无力|不能}}。', hpi: null}, discharge: {orders: '神经随访。'}},
     ready: true, source: {author: '测试', review: '测试'}}]), []);
   const variant = Packs.byId('pack-rel-variant');
   assert.equal(variant.treatment.kind, 'surgery', '未写的字段沿用基础包');
-  assert.deepEqual(Object.keys(variant.docs), ['admission', 'first', 'discharge']);
-  assert.equal(variant.docs.admission.hpi, undefined, '写 null 表示去掉基础包的这一栏');
+  assert.deepEqual(Object.keys(variant.docs), ['first', 'discharge']);
+  assert.equal(variant.docs.first.hpi, undefined, '写 null 表示去掉基础包的这一栏');
   assert.equal(variant.docs.first.plan, '基础计划。');
   assert.deepEqual(Packs.relatedOf(variant).map(pack => pack.id), ['pack-rel-base']);
   assert.deepEqual(Packs.relatedOf(Packs.byId('pack-rel-base')).map(pack => pack.id), ['pack-rel-variant']);
   const state = freshCase();
   Packs.apply(state, variant);
   assert.equal(state.facts.diagnosis, '右虚构骨折伴神经损伤');
-  assert.equal(segmentOf(state, 'admission', 'specialty').text, '右侧肿胀，足背伸无力。');
+  assert.equal(segmentOf(state, 'first', 'specialty').text, '右侧肿胀，足背伸无力。');
   assert.ok(Packs.register([{id: 'pack-rel-orphan', extends: 'pack-nope', title: 'x', docs: {}}]).some(message => message.includes('基础病种包 pack-nope 不存在')));
 });
 
 test('有名称的选项在各份文书里同步，术后各天和无名称的选项不同步', () => {
   Packs.register([fixture({id: 'pack-named', docs: {
-    admission: {hpi: '病程{{#病程:5年|3年}}，{{阴性|阳性}}。', specialty: '麻醉{{#麻醉:腰麻|全麻}}。'},
-    first: {features: '病程{{#病程:5年|3年}}，{{阴性|阳性}}。'},
+    first: {hpi: '病程{{#病程:5年|3年}}，{{阴性|阳性}}。', specialty: '麻醉{{#麻醉:腰麻|全麻}}。'},
+    preop: {indication: '病程{{#病程:5年|3年}}，{{阴性|阳性}}。'},
     operation: {anesthesia: '{{#麻醉:腰麻|全麻}}'},
     'postday-1': {record: '病程{{#病程:5年|3年}}。'}
   }})]);
   const state = freshCase();
   Packs.apply(state, Packs.byId('pack-named'));
-  const hpi = segmentOf(state, 'admission', 'hpi');
+  const hpi = segmentOf(state, 'first', 'hpi');
   assert.deepEqual(hpi.parts[1], {t: 'choice', options: ['5年', '3年'], value: '5年', touched: false, name: '病程'});
   const changed = Packs.setPart(state, hpi, 1, '3年');
   assert.equal(changed.length, 2);
-  const features = segmentOf(state, 'first', 'features');
-  assert.equal(features.text, '病程3年，阴性。');
-  assert.equal(features.parts[1].touched, true, '同步过来的选项也算已看过');
+  const indication = segmentOf(state, 'preop', 'indication');
+  assert.equal(indication.text, '病程3年，阴性。');
+  assert.equal(indication.parts[1].touched, true, '同步过来的选项也算已看过');
   Packs.setPart(state, hpi, 3, '阳性');
-  assert.equal(features.text, '病程3年，阴性。', '无名称的选项不同步');
+  assert.equal(indication.text, '病程3年，阴性。', '无名称的选项不同步');
   assert.equal(segmentOf(state, Core.dailyKeys(state)[0], 'record').text, '病程5年。', '术后各天不同步');
   Packs.setPart(state, segmentOf(state, 'operation', 'anesthesia'), 0, '全麻');
-  assert.equal(segmentOf(state, 'admission', 'specialty').text, '麻醉全麻。');
+  assert.equal(segmentOf(state, 'first', 'specialty').text, '麻醉全麻。');
   // 之后再加的文书沿用已选的值。
-  Core.removeDoc(state, 'first');
+  Core.removeDoc(state, 'preop');
   Packs.apply(state, Packs.byId('pack-named'));
-  assert.equal(segmentOf(state, 'first', 'features').text, '病程3年，阴性。');
-  assert.equal(Packs.problems(fixture({id: 'pack-named-bad', docs: {admission: {hpi: '{{#:甲|乙}}'}}})).length, 0, '空名称按普通选项处理');
+  assert.equal(segmentOf(state, 'preop', 'indication').text, '病程3年，阴性。');
+  assert.equal(Packs.problems(fixture({id: 'pack-named-bad', docs: {first: {hpi: '{{#:甲|乙}}'}}})).length, 0, '空名称按普通选项处理');
 });
 
 test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N，生成时另装这些文书并设定第二次手术术式', () => {
   const pack = fixture({id: 'pack-second', treatment: {kind: 'surgery', name: '{side}虚构一期术', second: '{side}虚构二期术'}, docs: {
     operation: {anesthesia: '{{#一期麻醉:腰麻|全麻}}', process: '行{treatment}。'},
     'postday-1': {record: '一期术后第1天：切口{{干燥|渗液}}。'},
-    preop2: {date: '{secondPlannedDate}'},
+    preop2: {indication: '{secondPlannedDate}'},
     operation2: {anesthesia: '{{#二期麻醉:腰麻|全麻}}', process: '于{secondSurgeryDate}行{secondTreatment}。'},
     postop2: {brief: '手术于{secondSurgeryStart}开始、{secondSurgeryEnd}结束，行{secondTreatment}。'},
     'postday2-1': {record: '二期术后第1天：切口{{干燥|渗液}}。'}
@@ -251,12 +251,12 @@ test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N�
   assert.equal(state.facts.secondTreatmentName, '左虚构二期术');
   const [day1, day21] = Core.dailyKeys(state);
   assert.deepEqual([state.docs[day1].stage, state.docs[day21].stage], [undefined, 2]);
-  assert.deepEqual(Core.docList(state), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', day1, 'preop2', 'operation2', 'postop2', day21, 'discharge']);
-  assert.equal(segmentOf(state, 'preop2', 'date').text, '【待填写：第二次手术拟手术日期】');
+  assert.deepEqual(Core.docList(state), ['first', 'attending', 'discussion', 'preop', 'operation', 'postop', day1, 'preop2', 'operation2', 'postop2', day21, 'discharge']);
+  assert.equal(segmentOf(state, 'preop2', 'indication').text, '【待填写：第二次手术拟手术日期】');
   assert.equal(segmentOf(state, 'operation2', 'process').text, '于【待填写：第二次手术日期】行左虚构二期术。');
   Object.assign(state.facts, {secondPlannedAt: '2026-12-17T09:00', secondStartAt: '2026-12-17T09:30', secondEndAt: '2026-12-17T12:05'});
   Packs.refresh(state);
-  assert.equal(segmentOf(state, 'preop2', 'date').text, '12月17日');
+  assert.equal(segmentOf(state, 'preop2', 'indication').text, '12月17日');
   assert.equal(segmentOf(state, 'postop2', 'brief').text, '手术于09:30开始、12:05结束，行左虚构二期术。');
   // 侧别改了，病种包生成的第二次手术术式跟着变；手改过的不再覆盖。
   state.facts.side = '右侧';
@@ -300,17 +300,17 @@ test('关节置换与创伤病种包：除侧别外全部预设，没有要填�
       assert.doesNotMatch(text, /\{\{\?/, id + ' 不留要填写的空：' + text.slice(0, 30));
       assert.doesNotMatch(text, /某某|床号|住院号|20\d\d-|\d+月\d+日|\{(plannedDate|surgeryDate|surgeryStart|surgeryEnd|admitDate|dischargeDate|secondPlannedDate|secondSurgeryDate|secondSurgeryStart|secondSurgeryEnd)\}/, id + '：' + text.slice(0, 30));
     }
-    // 分期手术的病种包另有第二次手术的术前小结、手术记录、术后首程和术后第 1–3 天病程。
-    const second = pack.treatment.second ? ['preop2', 'operation2', 'postop2', 'postday2-1', 'postday2-2', 'postday2-3'] : [];
-    assert.deepEqual(Object.keys(pack.docs), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', 'postday-1', 'postday-2', 'postday-3', 'discharge', ...second], id);
+    // 分期手术的病种包另有第二次手术的术前讨论、术前小结、手术记录、术后首程和术后第 1–3 天病程。
+    const second = pack.treatment.second ? ['discussion2', 'preop2', 'operation2', 'postop2', 'postday2-1', 'postday2-2', 'postday2-3'] : [];
+    assert.deepEqual(Object.keys(pack.docs), ['first', 'attending', 'discussion', 'preop', 'operation', 'postop', 'postday-1', 'postday-2', 'postday-3', 'discharge', ...second], id);
     assert.equal(pack.docs.operation.intraDiagnosis, undefined, '术中诊断不预填');
     assert.equal(pack.docs.operation2?.intraDiagnosis, undefined, '第二次手术的术中诊断也不预填');
-    assert.equal(pack.docs.discharge.dischargeDiagnosis, undefined, '出院诊断不预填');
+    assert.equal(pack.docs.discussion.name, '{treatment}', '术前讨论的手术名称随术式');
     // 只选侧别，生成的整套里没有任何【待填写】。
     const state = freshCase('左侧');
     Packs.apply(state, pack);
     const all = Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text)));
-    assert.ok(all.length >= 30, id);
+    assert.ok(all.length >= 29, id + ' 生成整套：首程 9 栏、查房、术前讨论、术前小结 5 栏、手术记录 4 栏、术后首程 3 栏、术后 3 天、出院 3 栏');
     assert.ok(all.every(text => !/【待填写/.test(text)), id + ' 生成后没有待填写');
   }
   assert.deepEqual(Packs.relatedOf(Packs.byId('pack-guke-tha-onfh')).map(pack => pack.id), ['pack-guke-tha-oa']);
@@ -318,16 +318,16 @@ test('关节置换与创伤病种包：除侧别外全部预设，没有要填�
   Packs.apply(state, Packs.byId('pack-guke-tha-oa'));
   assert.equal(state.facts.diagnosis, '右髋关节骨关节炎');
   assert.equal(state.facts.treatmentName, '右全髋关节置换术');
-  assert.match(segmentOf(state, 'admission', 'aux').text, /Kellgren-Lawrence/);
+  assert.match(segmentOf(state, 'first', 'aux').text, /Kellgren-Lawrence/);
   assert.match(segmentOf(state, 'operation', 'process').text, /后外侧入路/);
   const tka = freshCase('右侧');
   Packs.apply(tka, Packs.byId('pack-guke-tka'));
-  assert.match(segmentOf(tka, 'admission', 'specialty').text, /^右膝轻度内翻畸形/);
+  assert.match(segmentOf(tka, 'first', 'specialty').text, /^右膝轻度内翻畸形/);
   // 有名称的选项（病程、麻醉方式、假体类型等）在各份文书里一致。
-  const hpi = segmentOf(tka, 'admission', 'hpi');
+  const hpi = segmentOf(tka, 'first', 'hpi');
   Packs.setPart(tka, hpi, hpi.parts.findIndex(part => part.name === '病程'), '10年');
-  assert.match(segmentOf(tka, 'first', 'features').text, /活动受限10年/);
-  assert.match(segmentOf(tka, 'discharge', 'admission').text, /活动受限10年/);
+  assert.match(segmentOf(tka, 'first', 'complaint').text, /活动受限10年/);
+  assert.equal(segmentOf(tka, 'discussion', 'name').text, '右全膝关节置换术');
 });
 
 test('胫骨平台骨折基础包与伴腓总神经损伤关联包：各自独立、互相关联，神经相关内容只在关联包里', () => {
@@ -344,13 +344,13 @@ test('胫骨平台骨折基础包与伴腓总神经损伤关联包：各自独�
   assert.equal(b.facts.diagnosis, '左胫骨平台骨折伴左腓总神经损伤');
   assert.equal(a.facts.treatmentName, b.facts.treatmentName);
   const text = (state, key, slot) => segmentOf(state, key, slot).text;
-  assert.match(text(a, 'admission', 'specialty'), /踝及足趾背伸、跖屈有力/);
-  assert.match(text(b, 'admission', 'specialty'), /踝背伸肌力0级[\s\S]*足下垂/);
+  assert.match(text(a, 'first', 'specialty'), /踝及足趾背伸、跖屈有力/);
+  assert.match(text(b, 'first', 'specialty'), /踝背伸肌力0级[\s\S]*足下垂/);
   assert.doesNotMatch(Object.values(a.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text))).join(''), /踝足矫形器|显露腓总神经|伴.腓总神经损伤|足下垂/, '基础包不含神经损伤的诊疗内容');
   assert.match(text(b, 'discharge', 'orders'), /踝足矫形器[\s\S]*肌电图/);
   assert.match(text(b, 'operation', 'process'), /显露腓总神经/);
   assert.match(text(a, 'operation', 'process'), /注意保护腓总神经/);
-  assert.match(text(a, 'admission', 'aux'), /Schatzker Ⅱ型/);
+  assert.match(text(a, 'first', 'aux'), /Schatzker Ⅱ型/);
   // 骨筋膜室综合征的观察写进术后各天。
   for (const key of Core.dailyKeys(a)) assert.match(text(a, key, 'record'), /骨筋膜室|小腿软/);
 });
@@ -391,7 +391,7 @@ test('股骨颈骨折全髋与人工股骨头置换、粗隆间骨折、胫腓�
   assert.deepEqual(Packs.relatedOf(Packs.byId('pack-guke-tibial-spiral-pm')).map(pack => pack.id), ['pack-guke-tibial-spiral']);
   assert.equal(pm.facts.diagnosis, '左胫腓骨骨折（胫骨下段螺旋形骨折、腓骨上段骨折）伴左后踝骨折');
   assert.equal(tib.facts.treatmentName, pm.facts.treatmentName);
-  assert.match(segmentOf(tib, 'admission', 'aux').text, /后踝及内外踝未见骨折/);
+  assert.match(segmentOf(tib, 'first', 'aux').text, /后踝及内外踝未见骨折/);
   assert.doesNotMatch(textOf(tib), /拉力螺钉|后踝骨折内固定/, '基础包不含后踝固定');
   assert.match(segmentOf(pm, 'operation', 'process').text, /^[\s\S]*先处理后踝骨折[\s\S]*插入胫骨髓内钉/);
   for (const state of [tib, pm]) {
@@ -412,7 +412,7 @@ test('病种包不写不确定的内容：没有「必要时」「如有」「�
   }
 });
 
-test('病种包只写与主诊断有关的内容：主诉照搬病例特点，不写合并症选项，饮食写普通饮食', () => {
+test('病种包只写与主诊断有关的内容：主诉是嵌在院内引号里的一句，不写合并症选项，饮食写普通饮食', () => {
   // 负责人 2026-12-12：病种包为加快书写，不做完整病历。既往高血压、糖尿病、冠心病等合并症选项，
   // 以及随之而来的糖尿病饮食、低盐低脂饮食、内科（心内科）评估、空腹血糖略高都不写；与主诊断直接相关的既往史照写。
   const sideline = /既往体健|高血压|糖尿病|冠心病|低盐低脂|心内科|内科评估|空腹血糖/;
@@ -425,13 +425,12 @@ test('病种包只写与主诊断有关的内容：主诉照搬病例特点，�
     }
     const state = freshCase('右侧');
     Packs.apply(state, pack);
-    const quote = segmentOf(state, 'first', 'features').text.match(/^患者因“(.+?)”入院/);
-    assert.ok(quote, pack.id + ' 病例特点以「患者因“…”入院」开头');
-    assert.equal(segmentOf(state, 'admission', 'complaint').text, quote[1], pack.id + ' 主诉照搬病例特点引号内那句');
+    // 院内写成「以“{主诉}”为主诉」：一句话，不换行，不带引号和句末标点。
+    assert.match(segmentOf(state, 'first', 'complaint').text, /^[^\n“”"。；]+$/, pack.id + ' 主诉');
   }
-  // 非典型股骨骨折与长期抗骨质疏松药物有关，骨质疏松症病史照写，不再给合并症选项。
+  // 非典型股骨骨折与长期抗骨质疏松药物有关，骨质疏松症用药史照写，不再给合并症选项。
   for (const id of ['pack-guke-atypical-femur', 'pack-guke-atypical-femur-incomplete']) {
-    assert.match(Packs.byId(id).docs.first.features, /既往有骨质疏松症病史，/, id);
+    assert.match(Packs.byId(id).docs.first.basis, /骨质疏松症长期应用双膦酸盐类药物/, id);
   }
 });
 
@@ -580,7 +579,9 @@ test('按《洛克伍德成人骨折》补齐的关联包：继承基础包、�
   assert.equal(pilon.facts.treatmentName, '左胫骨Pilon骨折闭合复位跨踝关节外固定架固定术');
   assert.equal(pilon.facts.secondTreatmentName, '左跨踝关节外固定架拆除、胫骨Pilon骨折及腓骨骨折切开复位内固定术');
   const days = stage => Core.dailyKeys(pilon).filter(key => (pilon.docs[key].stage === 2 ? 2 : 1) === stage);
-  assert.deepEqual(Core.docList(pilon), ['admission', 'first', 'attending', 'preop', 'operation', 'postop', ...days(1), 'preop2', 'operation2', 'postop2', ...days(2), 'discharge']);
+  assert.deepEqual(Core.docList(pilon), ['first', 'attending', 'discussion', 'preop', 'operation', 'postop', ...days(1),
+    'discussion2', 'preop2', 'operation2', 'postop2', ...days(2), 'discharge']);
+  assert.equal(segmentOf(pilon, 'discussion2', 'name').text, pilon.facts.secondTreatmentName);
   assert.deepEqual([days(1).length, days(2).length], [3, 3]);
   const exfix = segmentOf(pilon, 'operation', 'process').text;
   assert.match(exfix, /螺纹半针2枚[\s\S]*跟骨结节[\s\S]*由内向外置入5\.0mm贯穿针1枚[\s\S]*距骨位于胫骨下方/);
@@ -608,35 +609,29 @@ test('神经损伤病种包统一写营养神经治疗：入院诊疗计划、�
   }
 });
 
-test('入院检验分两栏：化验写实验室检查，影像和心电图写辅助检查；病例特点、术前小结仍合成一句并同步', () => {
-  // 负责人 2026-12-13：辅助检查里的实验室检查单列。
+test('辅助检查在院内是一个格子：化验在前，影像居中，心电图在最后，连成一段', () => {
+  // 负责人 2026-12-14：首次病程记录只有一个辅助检查格子；入院检验和心电图仍用同名选项。
   for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
-    const {labs, aux} = pack.docs.admission;
-    assert.match(labs || '', /^\{\{#入院检验:/, pack.id + ' 实验室检查写入院检验');
-    assert.doesNotMatch(labs, /心电图|X线|CT|MRI/, pack.id + ' 实验室检查不写心电图和影像');
-    assert.match(aux, /\n心电图示[^\n]*。$/, pack.id + ' 心电图写在辅助检查最后一行');
-    assert.doesNotMatch(aux, /血常规|凝血功能|肝肾功能|电解质/, pack.id + ' 辅助检查不再写化验');
+    const {aux} = pack.docs.first;
+    assert.match(aux, /^\{\{#入院检验:/, pack.id + ' 辅助检查先写入院检验');
+    assert.match(aux, /心电图示[^。]*。$/, pack.id + ' 心电图写在辅助检查最后');
+    assert.doesNotMatch(aux, /\n/, pack.id + ' 辅助检查连成一段');
   }
-  const cases = [
-    ['pack-guke-patella', '入院检验', '血常规示白细胞轻度升高', [['admission', 'labs'], ['first', 'features'], ['preop', 'summary']]],
-    ['pack-guke-cervical', '心电图', '窦性心动过缓', [['admission', 'aux'], ['first', 'features'], ['preop', 'summary']]],
-    ['pack-guke-femoral-shaft', '心电图', '窦性心动过速', [['admission', 'aux'], ['first', 'features'], ['preop', 'summary']]]
-  ];
-  for (const [id, name, value, places] of cases) {
+  for (const [id, name, value] of [['pack-guke-patella', '入院检验', '血常规示白细胞轻度升高'], ['pack-guke-cervical', '心电图', '窦性心动过缓'],
+    ['pack-guke-femoral-shaft', '心电图', '窦性心动过速']]) {
     const state = freshCase('右侧');
     Packs.apply(state, Packs.byId(id));
-    const [doc, slot] = places[0];
-    const segment = segmentOf(state, doc, slot);
+    const segment = segmentOf(state, 'first', 'aux');
     const index = segment.parts.findIndex(part => part.t === 'choice' && part.name === name);
     assert.ok(index >= 0, id + ' ' + name);
     Packs.setPart(state, segment, index, segment.parts[index].options.find(option => option.startsWith(value)));
-    for (const [otherDoc, otherSlot] of places) assert.match(segmentOf(state, otherDoc, otherSlot).text, new RegExp(value), id + ' ' + otherDoc + '.' + otherSlot);
+    assert.match(segment.text, new RegExp(value), id);
   }
 });
 
 test('同一数值在多份文书里用同名选项，改一处全部跟着变', () => {
   const cases = [
-    ['pack-guke-fnf-tha', '髋臼软骨', '轻度退变', [['admission', 'aux'], ['attending', 'record'], ['preop', 'indication']]],
+    ['pack-guke-fnf-tha', '髋臼软骨', '轻度退变', [['first', 'aux'], ['attending', 'record'], ['preop', 'indication']]],
     ['pack-guke-intertrochanteric', '尖顶距', '18mm', [['operation', 'process'], ['postop', 'brief']]]
   ];
   for (const [id, name, value, places] of cases) {
