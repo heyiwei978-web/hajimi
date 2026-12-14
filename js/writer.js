@@ -1,5 +1,6 @@
 /* 病历书写台（/writer）页面：病例主体＋可加减的文书与段落（改版 M1）。
-   病例内容只在本页内存中；localStorage 只保存院内栏名、顺序、附加栏、复制格式和「我的默认」选项（只记病种包自带的选项文字；都不含病例内容）。
+   病例内容只在本页内存中；localStorage 只保存院内栏名、顺序、附加栏、复制格式，以及医生点「保存」存下的「我的默认」
+   （按病种包记改过的选项和自己写的栏，空里按本例填写的内容不记）。
    不把栏目内容写进报错信息或控制台（见 docs/record-writer-plan-20261206.md）。 */
 (() => {
   'use strict';
@@ -12,14 +13,15 @@
   const LAYOUT_KEY = 'hajimi-writer-layout-v2';
   const FORMAT_KEY = 'hajimi-writer-format-v1';
   const MINE_KEY = 'hajimi-writer-mine-v1';
+  const TEXT_KEY = 'hajimi-writer-mine-text-v1';
   const $ = id => document.getElementById(id);
   const STATUS_TEXT = {missing: '待补', pending: '待核对', checked: '已核对', na: '不适用', ref: '院内引用 · 可不填'};
-  const LEVEL_TEXT = {overdue: '已超时', soon: '即将到时', ok: '', done: '已完成', awaiting: '', none: ''};
 
   let state = newCase();
   let layout = loadLayout();
   let format = loadFormat();
   let mine = loadMine();
+  let texts = loadTexts();
   let current = 'first';
   let inputSeq = 0;
 
@@ -80,7 +82,7 @@
     renderFormat();
   }
 
-  // 我的默认：{病种包 id: {选项键: 选项文字}}；读取时只保留字符串，防止异常数据。
+  // 我的默认：选项 {病种包 id: {选项键: 选项文字}}，自己写的栏 {病种包 id: {文书.栏: 模板}}；读取时只保留字符串，防止异常数据。
   function loadMine() {
     try {
       const raw = JSON.parse(localStorage.getItem(MINE_KEY) || 'null');
@@ -99,39 +101,91 @@
       return {};
     }
   }
+  function loadTexts() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(TEXT_KEY) || 'null');
+      const out = {};
+      if (raw && typeof raw === 'object') {
+        for (const [id, map] of Object.entries(raw)) {
+          if (!Packs?.byId(id) || !map || typeof map !== 'object') continue;
+          const clean = Object.fromEntries(Object.entries(map).filter(([key, value]) => typeof value === 'string' && value.length <= 8000
+            && (Packs.OWN_KEY.test(key) || /^case\.(diagnosis|treatment|second)(@双)?$/.test(key))).slice(0, 300));
+          if (Object.keys(clean).length) out[id] = clean;
+        }
+      }
+      return out;
+    } catch {
+      return {};
+    }
+  }
   function saveMine() {
     try {
       localStorage.setItem(MINE_KEY, JSON.stringify(mine));
+      localStorage.setItem(TEXT_KEY, JSON.stringify(texts));
       return true;
     } catch {
       notify('浏览器不允许保存，「我的默认」仅在本页有效。');
       return false;
     }
   }
+  const mineCount = id => Object.keys(mine[id] || {}).length + Object.keys(texts[id] || {}).length;
   function renderMine() {
     const id = $('writerPack').value;
-    const count = Object.keys(mine[id] || {}).length;
+    const count = mineCount(id);
     $('writerMineNote').textContent = id && count ? '这个病种包已存「我的默认」' + count + ' 处，生成时自动套用（仍标黄，请核对）。' : '';
     $('writerMineClear').disabled = !count;
     $('writerMineSave').disabled = !state.pack;
+    for (const node of document.querySelectorAll('[data-mine]')) node.hidden = !state.pack;
+  }
+  // 本病种包的我的默认，保存时就地修改，保存后去掉空的部分。
+  function ownOf(id) {
+    return {choices: mine[id] || (mine[id] = {}), texts: texts[id] || (texts[id] = {})};
+  }
+  function storeOwn(id) {
+    if (!Object.keys(mine[id] || {}).length) delete mine[id];
+    if (!Object.keys(texts[id] || {}).length) delete texts[id];
+    const done = saveMine();
+    renderMine();
+    return done;
+  }
+  const SIDE_NOTE = side => side === '双侧' ? '（双侧病例单独保存，左右侧病例仍用原来的）' : '';
+  // 保存一栏：仍按病种包原文的只记选项，自己写的记整栏；以后选这个病种包生成时套用。
+  function saveField(doc, field) {
+    const pack = state.pack && Packs.byId(state.pack.id);
+    if (!pack) return;
+    const result = Packs.saveSlot(state, doc, field.id, ownOf(pack.id));
+    if (!storeOwn(pack.id)) return;
+    if (result.kind === 'text') notify('已保存「' + field.label + '」：以后选「' + pack.title + '」生成时，这一栏直接用你写的' + SIDE_NOTE(state.facts.side) + '。');
+    else if (result.kind === 'choices' && result.count) notify('已保存「' + field.label + '」改过的 ' + result.count + ' 处选项，以后选「' + pack.title + '」生成时套用。');
+    else notify('「' + field.label + '」和病种包原文一样，以后生成时用病种包原文。');
+  }
+  const CASE_LABEL = {diagnosis: '主要诊断', treatment: '术式', second: '第二次手术术式'};
+  function saveCaseFact(name) {
+    const pack = state.pack && Packs.byId(state.pack.id);
+    if (!pack) return;
+    const result = Packs.saveCase(state, name, ownOf(pack.id));
+    if (!storeOwn(pack.id)) return;
+    notify(result.kind === 'text' ? '已保存' + CASE_LABEL[name] + '：以后选「' + pack.title + '」生成时用你写的' + SIDE_NOTE(state.facts.side) + '。'
+      : CASE_LABEL[name] + '和病种包原文一样，以后生成时用病种包原文。');
   }
   function saveMyDefaults() {
-    if (!state.pack) { notify('请先按病种包生成整套，再把选项存为我的默认。'); return; }
+    if (!state.pack) { notify('请先按病种包生成整套，再保存为我的默认。'); return; }
     const pack = Packs.byId(state.pack.id);
-    const choices = Packs.myChoices(state);
-    const count = Object.keys(choices).length;
-    if (count) mine[pack.id] = choices; else delete mine[pack.id];
-    if (!saveMine()) return;
+    const own = ownOf(pack.id);
+    const text = Packs.saveAll(state, own);
+    const choices = Object.keys(own.choices).length;
+    if (!storeOwn(pack.id)) return;
     $('writerPack').value = pack.id;
     showRelated();
-    notify(count ? '已把本例 ' + count + ' 处改过的选项存为「' + pack.title + '」的我的默认。只记选项，不记填写的内容。'
-      : '本例没有改过的选项，「' + pack.title + '」不保存我的默认。');
+    notify(text || choices ? '已保存「' + pack.title + '」的我的默认：自己写的 ' + text + ' 栏、改过的选项 ' + choices + ' 处。空里按本例填写的不保存。'
+      : '本例和病种包原文一样，「' + pack.title + '」不保存我的默认。');
   }
   function clearMyDefaults() {
     const pack = Packs.byId($('writerPack').value);
-    if (!pack || !mine[pack.id]) return;
-    if (!confirm('清除「' + pack.title + '」的我的默认？以后生成时改回病种包自带的默认选项。')) return;
+    if (!pack || !mineCount(pack.id)) return;
+    if (!confirm('清除「' + pack.title + '」的我的默认？以后生成时改回病种包原文和默认选项。')) return;
     delete mine[pack.id];
+    delete texts[pack.id];
     saveMine();
     renderMine();
     notify('已清除「' + pack.title + '」的我的默认。');
@@ -181,7 +235,7 @@
   }
   const docSegments = doc => Object.values(doc.slots).flatMap(slot => slot.segments);
   const segments = () => Object.values(state.docs).flatMap(docSegments);
-  const caseHasContent = () => Object.entries(state.facts).some(([key, value]) => value.trim() && !['treatmentKind', 'severity'].includes(key))
+  const caseHasContent = () => Object.entries(state.facts).some(([key, value]) => value.trim() && key !== 'treatmentKind')
     || Object.values(state.docs).some(Core.hasContent);
   // 有改动但还没复制过（单栏或整份）的内容，离开页面前提醒。
   const uncopied = list => list.some(segment => segment.text.trim() && segment.copied !== segment.text);
@@ -228,17 +282,15 @@
       renderAll();
       return;
     }
-    if (['side', 'diagnosis', 'treatmentName', 'admitAt', 'plannedAt', 'surgeryStartAt', 'surgeryEndAt', 'dischargeAt',
-      'secondTreatmentName', 'secondPlannedAt', 'secondStartAt', 'secondEndAt'].includes(target.name)) {
-      // 病种包段落里的侧别、诊断、术式和时间随主体更新；仍是病种包生成的主要诊断和术式也随侧别更新。
-      renderDeadline();
+    if (['side', 'diagnosis', 'treatmentName', 'secondTreatmentName'].includes(target.name)) {
+      // 病种包段落里的侧别、诊断和术式随主体更新；仍是病种包生成的主要诊断和术式也随侧别更新。
       if (Packs) {
         Packs.refresh(state);
         const form = $('writerCase');
         for (const name of ['diagnosis', 'treatmentName', 'secondTreatmentName']) if (form.elements[name] !== target) form.elements[name].value = state.facts[name];
         renderDoc();
       } else refreshStatuses();
-    } else renderDeadline();
+    }
     renderTodo();
   }
   function clearCase() {
@@ -255,26 +307,21 @@
 
   /* ---------- 文书清单 ---------- */
   function renderTodo() {
-    const now = Date.now();
     const items = Core.docList(state).map(key => {
       const doc = docOf(key);
       const progress = Core.progress(state, doc, fieldsOf(key));
-      const due = Core.deadline(state, key, now);
       const copied = Core.hasContent(doc) && !uncopied(docSegments(doc));
       return el('li', {},
         el('button', {type: 'button', className: 'writer-todo-item', 'aria-current': key === current ? 'true' : null,
           onclick: () => select(key)},
         el('strong', {text: titleOf(key)}),
-        el('span', {className: 'writer-progress', text: '已核对 ' + progress.done + '/' + progress.total + (copied ? ' · 已复制' : '')}),
-        el('span', {className: 'writer-due writer-due-' + due.level, text: [LEVEL_TEXT[due.level], due.label].filter(Boolean).join(' · ')})));
+        el('span', {className: 'writer-progress', text: ['已核对 ' + progress.done + '/' + progress.total, copied ? '已复制' : '', doc.done ? '已在医院系统完成' : '']
+          .filter(Boolean).join(' · ')})));
     });
     $('writerTodo').replaceChildren(...items);
     const hidden = Core.hiddenDocs(state);
     $('writerHidden').hidden = !hidden.length;
     $('writerHidden').textContent = hidden.length ? '已收起 ' + hidden.length + ' 份手术文书，诊疗方式改回手术后恢复，草稿仍在。' : '';
-    const next = Core.nextDaily(state, now);
-    $('writerNextDaily').textContent = '下一份日常病程：' + [LEVEL_TEXT[next.level], next.label].filter(Boolean).join(' · ');
-    $('writerNextDaily').className = 'writer-next writer-due-' + next.level;
     $('writerAddDocType').replaceChildren(...Core.addableTypes(state).map(type => el('option', {value: type,
       text: type === 'daily' ? '日常病程（再加一份）' : Core.docDef(type).title})));
   }
@@ -289,8 +336,9 @@
     const type = $('writerAddDocType').value;
     if (!type) return;
     const key = Core.addDoc(state, type);
+    const used = Packs && state.pack ? Packs.fillDaily(state, key, texts[state.pack.id]) : 0;
     select(key);
-    notify('已添加' + titleOf(key) + (type === 'daily' ? '，请填写本份记录时间。' : '。'));
+    notify('已添加' + titleOf(key) + (used ? '，已套用我的默认。' : '。'));
   }
   function removeDocument() {
     if (!current) return;
@@ -305,24 +353,13 @@
   }
 
   /* ---------- 当前文书 ---------- */
-  function renderDeadline() {
-    if (!current) return;
-    const due = Core.deadline(state, current, Date.now());
-    const node = $('writerDeadline');
-    node.textContent = [LEVEL_TEXT[due.level], due.label].filter(Boolean).join(' · ');
-    node.className = 'writer-deadline writer-due-' + due.level;
-  }
   function renderDoc() {
     $('writerDoc').hidden = !current;
     if (!current) return;
     const doc = docOf(current);
     const def = Core.docDef(doc.type);
     $('writerDocTitle').textContent = titleOf(current);
-    renderDeadline();
     $('writerDone').checked = doc.done;
-    const daily = doc.type === 'daily';
-    $('writerRecordAtField').hidden = !daily;
-    $('writerRecordAt').value = daily ? doc.recordAt : '';
     // 院内带入或在院内直接填写的格子，按院内顺序列出。
     const outside = def.fields.filter(field => !Core.copyable(field));
     $('writerLockedCount').textContent = String(outside.length);
@@ -361,6 +398,7 @@
             notify('已带入，核对后再标为已核对。');
           } else notify('病例主体还没有填写主要诊断。');
         }) : null,
+        state.pack ? small('保存', () => saveField(doc, field), {'aria-label': '把' + field.label + '保存为我的默认'}) : null,
         small('复制本栏', async () => {
           const text = Core.slotText(doc, field, format);
           if (!text) { notify(field.label + '为空，没有可复制的内容。'); return; }
@@ -532,8 +570,8 @@
     const pack = Packs?.byId($('writerPack').value);
     if (!pack) { notify('请先选择病种包。'); return; }
     if (Packs.usesSide(pack) && !['左侧', '右侧', '双侧'].includes(state.facts.side)) { notify('这个病种包分左右，请先选适用侧别。'); return; }
-    const result = Packs.apply(state, pack);
-    const used = Packs.applyMyChoices(state, mine[pack.id]);
+    const result = Packs.apply(state, pack, texts[pack.id]);
+    const used = result.mine + Packs.applyMyChoices(state, mine[pack.id]);
     fillCaseForm();
     const list = Core.docList(state);
     current = list.includes(current) ? current : list[0] || '';
@@ -818,6 +856,7 @@
     $('writerApplyPack').addEventListener('click', applyPack);
     $('writerPack').addEventListener('change', showRelated);
     $('writerMineSave').addEventListener('click', saveMyDefaults);
+    for (const node of document.querySelectorAll('[data-mine]')) node.addEventListener('click', () => saveCaseFact(node.dataset.mine));
     $('writerMineClear').addEventListener('click', clearMyDefaults);
     $('writerAdvanced').addEventListener('change', event => {
       applyAdvanced(event.target.checked);
@@ -825,33 +864,27 @@
     });
     $('writerAddDoc').addEventListener('click', addDocument);
     $('writerAddPostop').addEventListener('click', () => {
-      const result = Core.addPostopDays(state);
-      if (!result.added.length) { notify('术后第 1–3 天病程已经在清单里。'); return; }
-      select(result.added[0]);
-      notify('已添加 ' + result.added.length + ' 份术后病程。' + (result.needsTime ? '补填手术结束时间后显示截止时间。' : ''));
+      const added = Core.addPostopDays(state);
+      if (!added.length) { notify('术后第 1–3 天病程已经在清单里。'); return; }
+      select(added[0]);
+      notify('已添加 ' + added.length + ' 份术后病程。');
     });
     $('writerAddSecond').addEventListener('click', () => {
       const missing = Core.SECOND.filter(type => !state.docs[type + '2']).length;
       const keys = Core.addSecondSurgery(state);
       applyTreatment();
       select(keys.find(key => !Core.hasContent(docOf(key))) || keys[0]);
-      notify(missing ? '已添加第二次手术的' + missing + '份文书，请在病例主体补填第二次手术的术式和时间。' : '第二次手术的术前讨论、术前小结、手术记录和术后首次病程已经在清单里。');
+      notify(missing ? '已添加第二次手术的' + missing + '份文书，请在病例主体补填第二次手术的术式。' : '第二次手术的术前讨论、术前小结、手术记录和术后首次病程已经在清单里。');
     });
     $('writerAddSecondPostop').addEventListener('click', () => {
-      const result = Core.addPostopDays(state, 2);
-      if (!result.added.length) { notify('第二次手术后第 1–3 天病程已经在清单里。'); return; }
-      select(result.added[0]);
-      notify('已添加 ' + result.added.length + ' 份第二次手术后病程。' + (result.needsTime ? '补填第二次手术结束时间后显示截止时间。' : ''));
+      const added = Core.addPostopDays(state, 2);
+      if (!added.length) { notify('第二次手术后第 1–3 天病程已经在清单里。'); return; }
+      select(added[0]);
+      notify('已添加 ' + added.length + ' 份第二次手术后病程。');
     });
     $('writerRemoveDoc').addEventListener('click', removeDocument);
-    $('writerRecordAt').addEventListener('change', event => {
-      docOf(current).recordAt = event.target.value;
-      renderDeadline();
-      renderTodo();
-    });
     $('writerDone').addEventListener('change', event => {
       docOf(current).done = event.target.checked;
-      renderDeadline();
       renderTodo();
     });
     $('writerCheckCopy').addEventListener('click', () => copyDocument(true));
@@ -873,7 +906,6 @@
       event.preventDefault();
       event.returnValue = '';
     });
-    setInterval(() => { renderTodo(); renderDeadline(); }, 60000);
   }
 
   // 未登录时不显示书写台；本地静态预览没有接口时照常显示。
