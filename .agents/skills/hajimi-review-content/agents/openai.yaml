@@ -1,0 +1,4 @@
+interface:
+  display_name: "哈基米 · 医学资料整理与核对"
+  short_description: "区分固定病历、书写台病种包和图文资料，核对来源、差异及审核范围"
+  default_prompt: "用 $hajimi-review-content 梳理一批待入库的教学图文，列出来源、图文对应、可见范围和待审核项。"

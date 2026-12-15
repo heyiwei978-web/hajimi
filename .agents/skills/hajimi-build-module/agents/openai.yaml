@@ -1,0 +1,4 @@
+interface:
+  display_name: "哈基米 · 新建栏目与功能"
+  short_description: "从实际操作和样例提炼最小原型，接入工作站的导航、路由与搜索"
+  default_prompt: "用 $hajimi-build-module 规划一个可从临床入口打开的新栏目，先用一个样例说明操作路径和验收标准。"
