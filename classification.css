@@ -64,7 +64,6 @@ body.class-page{margin:0;background:var(--cl-bg);color:var(--cl-ink);font-family
 .patella-atlas{margin:16px 0;border:1px solid var(--ds-line-strong);border-radius:16px;background:var(--ds-surface);scroll-margin-top:88px}
 .patella-atlas summary{cursor:pointer;color:var(--ds-blue-strong);background:var(--ds-blue-50);padding:16px;border-radius:inherit}
 .patella-heading{font-weight:750;font-size:17px;line-height:1.8}
-.patella-review{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:6px;background:var(--ds-surface);border:1px solid var(--ds-line-strong);font-size:13px;vertical-align:middle}
 .patella-caption{display:block;color:var(--ds-text);font-size:14px;margin-top:4px}
 .patella-body{max-width:640px;margin:auto;padding:0 10px 16px}
 .patella-notice,.patella-error{font-size:14px;line-height:1.65;color:var(--ds-text);margin:14px 0}

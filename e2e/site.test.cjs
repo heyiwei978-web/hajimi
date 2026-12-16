@@ -1592,7 +1592,7 @@ test('every original orthopedic disease now explains fracture-line morphology an
  }finally{await context.close();}
 });
 
-test('patella atlas keeps review outside all 25 cards and respects original subtype links',async()=>{
+test('patella atlas shows 25 cards without a pending review label and preserves subtype links',async()=>{
   for(const width of [390,1440]){
     const {page,context,errors}=await pageFor(width);
     try{
@@ -1605,7 +1605,8 @@ test('patella atlas keeps review outside all 25 cards and respects original subt
       assert.equal(await page.locator('.class-type-detailed').count(),7);
       assert.equal(await panel.locator('img').count(),0);
       assert.equal(requests.length,0);
-      assert.equal(await panel.locator('.patella-review').textContent(),'待医学审核');
+      assert.equal(await panel.locator('.patella-heading').textContent(),'髌骨骨折教学图谱');
+      assert.doesNotMatch(await panel.textContent(),/待医学审核/);
       await panel.locator('summary').click();
       const pic=panel.locator('img');
       assert.equal(await panel.locator('optgroup').count(),6);
@@ -1638,7 +1639,8 @@ test('patella atlas keeps review outside all 25 cards and respects original subt
       assert.equal(new URL(page.url()).hash,'#patella-16');
       await pic.evaluate(el=>el.decode());
       assert.ok((await pic.getAttribute('src')).startsWith('/assets/patella-16-'));
-      assert.ok(await panel.locator('summary .patella-review').isVisible());
+      assert.doesNotMatch(await panel.innerText(),/待医学审核/);
+      assert.match(await panel.locator('.patella-notice').innerText(),/AI 教学示意/);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.goto(base+'/classification/guke/femoral-neck');
       await page.locator('.class-detail-intro').waitFor();
