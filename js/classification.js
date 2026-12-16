@@ -65,6 +65,50 @@ function cards(){
  field.addEventListener('input',run);
  const q=new URLSearchParams(location.search).get('q');if(q){field.value=q;run();}
 }
+function mountPatellaAtlas(){
+ const template=document.getElementById('patellaAtlas');
+ if(!template)return;
+ const fragment=template.content.cloneNode(true);
+ const panel=fragment.querySelector('details');
+ const picker=panel.querySelector('select');
+ const [previous,next]=panel.querySelectorAll('button');
+ const view=panel.querySelector('a');
+ const picture=new Image(1400,2610);
+ picture.decoding='async';
+ const error=panel.querySelector('[role="status"]');
+ const options=Array.from(picker.options);
+ function show(index,updateUrl){
+  const option=options[index];
+  if(!option)return;
+  picker.selectedIndex=index;
+  previous.disabled=index===0;
+  next.disabled=index===options.length-1;
+  if(updateUrl)history.replaceState(history.state,'','#patella-'+option.dataset.card);
+  if(picture.getAttribute('src')===option.dataset.src)return;
+  error.hidden=true;
+  picture.alt=option.parentElement.label+'，图 '+option.textContent+'，骨折形态与手术指征';
+  view.href=option.dataset.src;
+  picture.src=option.dataset.src;
+  if(!picture.parentNode)view.append(picture);
+ }
+ picture.addEventListener('error',()=>{error.hidden=false;});
+ picker.addEventListener('change',()=>show(picker.selectedIndex,true));
+ previous.addEventListener('click',()=>show(picker.selectedIndex-1,true));
+ next.addEventListener('click',()=>show(picker.selectedIndex+1,true));
+ panel.addEventListener('toggle',()=>{
+  if(panel.open)show(picker.selectedIndex,false);
+ });
+ function followCardLink(){
+  const index=options.findIndex(o=>location.hash==='#patella-'+o.dataset.card);
+  if(index<0&&location.hash!=='#patella-atlas')return;
+  panel.open=true;
+  show(index<0?0:index,false);
+  panel.scrollIntoView({block:'start'});
+ }
+ app.querySelector('.class-detail-intro').after(fragment);
+ window.addEventListener('hashchange',followCardLink);
+ followCardLink();
+}
 function details(d){
  setCrumbs('<span>›</span><a href="/classification/guke">骨科</a><span>›</span><span>'+esc(d.name)+'</span>');
  const x=extended[d.id],tx=treatments[d.id];
@@ -93,6 +137,7 @@ function details(d){
  '<section id="class-indications" class="class-content-section"><div class="class-section-label">03 / TREATMENT DECISIONS</div><h3>保守治疗与手术指征</h3><div class="class-decision"><span>本病种总体判断（逐型要点见各分型卡片）</span><p>'+esc(d.decision)+'</p></div><p class="class-asterisk">分型标签只是治疗决策的一部分。必须结合影像的实际移位/稳定性、患者年龄、合并伤、软组织条件、功能需要和麻醉风险。</p>'+treatmentSources+'</section>'+
  '<section id="class-sources" class="class-content-section"><div class="class-section-label">04 / EVIDENCE</div><h3>手术指征对应依据</h3>'+refs+'</section>'+
  '<div class="class-more">'+recordLink+'<a href="/classification/guke">骨科所有病种 →</a></div></article></div>';
+ if(d.id==='patella')mountPatellaAtlas();
  const jump=hash=>{
   if(!/^#type-\d+$/.test(hash))return;
   const target=document.getElementById(hash.slice(1));

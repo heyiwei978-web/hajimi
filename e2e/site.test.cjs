@@ -25,14 +25,15 @@ async function serveSite(publicRoot) {
     const direct=pathname==='/'?'/index.html':pathname;
     // Match Vercel's filesystem precedence so the homepage cannot silently
     // fall back to the much heavier clinical entry point after deployment.
-    const directFile=/^\/(?:assets\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json)$/.test(direct)&&fs.existsSync(path.join(publicRoot,direct.slice(1)));
+    const publicFile=/^\/(?:assets\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg)$/;
+    const directFile=publicFile.test(direct)&&fs.existsSync(path.join(publicRoot,direct.slice(1)));
     const target = directFile?direct:rewrite?.destination || pathname;
-    if (!/^\/(?:assets\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json)$/.test(target)) {res.writeHead(404);res.end();return;}
+    if (!publicFile.test(target)) {res.writeHead(404);res.end();return;}
     const file = path.join(publicRoot, target.slice(1));
     if (!fs.existsSync(file)) {res.writeHead(404);res.end();return;}
     for (const header of config.headers.find(rule=>rule.source==='/(.*)')?.headers || []) res.setHeader(header.key,header.value);
     const type = target.endsWith('.css') ? 'text/css' : target.endsWith('.js') ? 'application/javascript' : target.endsWith('.json')?'application/json':'text/html';
-    res.setHeader('Content-Type', type+'; charset=utf-8');
+    res.setHeader('Content-Type', target.endsWith('.jpg')?'image/jpeg':type+'; charset=utf-8');
     fs.createReadStream(file).pipe(res);
   });
   await new Promise(resolve=>site.listen(0,'127.0.0.1',resolve));
@@ -1589,6 +1590,45 @@ test('every original orthopedic disease now explains fracture-line morphology an
   }
   assert.deepEqual(errors,[]);
  }finally{await context.close();}
+});
+
+test('patella atlas keeps review outside the ten cards and respects original subtype links',async()=>{
+  for(const width of [390,1440]){
+    const {page,context,errors}=await pageFor(width);
+    try{
+      const requests=[];
+      page.on('request',r=>{if(r.url().includes('/assets/patella-'))requests.push(r.url());});
+      const path=base+'/classification/guke/patella';
+      await page.goto(path+'#type-7');
+      const panel=page.locator('#patella-atlas');
+      await panel.locator('summary').waitFor();
+      assert.equal(await page.locator('.class-type-detailed').count(),7);
+      assert.equal(await panel.locator('img').count(),0);
+      assert.equal(requests.length,0);
+      assert.equal(await panel.locator('.patella-review').textContent(),'待医学审核');
+      await panel.locator('summary').click();
+      const pic=panel.locator('img');
+      for(let i=0;i<10;i++){
+        if(i)await panel.locator('select').selectOption({index:i});
+        await pic.evaluate(el=>el.decode());
+        assert.equal(await pic.evaluate(el=>el.naturalWidth),1400);
+        assert.equal(await page.locator('#class-images img').count(),0);
+        assert.ok((await pic.getAttribute('src')).startsWith('/assets/patella-'+(16+i)+'-'));
+        assert.equal(await pic.getAttribute('src'),await panel.locator('a').getAttribute('href'));
+      }
+      assert.ok(await panel.getByRole('button',{name:'下一张'}).isDisabled());
+      await panel.getByRole('button',{name:'上一张'}).click();
+      assert.equal(new URL(page.url()).hash,'#patella-24');
+      await page.reload();
+      await pic.waitFor();
+      assert.equal(await panel.locator('select').evaluate(el=>el.selectedIndex),8);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.goto(base+'/classification/guke/femoral-neck');
+      await page.locator('.class-detail-intro').waitFor();
+      assert.equal(await panel.count(),0);
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
 });
 
 test('classification subtype search, comparison table and deep anchors work on phones and desktop',async()=>{

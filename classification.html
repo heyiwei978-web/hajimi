@@ -31,6 +31,41 @@
 <footer class="class-footer"><span>哈基米工作站 · 分型与手术指征资料库</span><a href="/">返回首页 ↑</a></footer>
 <p class="site-disclaimer" role="note">本站为教学示例与临床参考资料，仅供参考，不替代医生的临床判断。</p>
 </main>
+<template id="patellaAtlas">
+  <details class="patella-atlas" id="patella-atlas">
+    <summary>
+      <span class="patella-heading">髌骨骨折教学图谱 <span class="patella-review">待医学审核</span></span>
+      <span class="patella-caption">应力骨折与假体周围骨折 · 图 16–25</span>
+    </summary>
+    <div class="patella-body">
+      <p class="patella-notice">AI 教学示意，仅供形态对照。不能据图测量、诊断或决定手术。</p>
+      <nav class="patella-controls" aria-label="教学图卡翻页">
+        <button type="button" aria-label="上一张">上一张</button>
+        <select aria-label="选择髌骨骨折图卡">
+          <optgroup label="髌骨应力骨折">
+            <option data-card="16">16 横形 · 无移位</option>
+            <option data-card="17">17 外侧纵形 · 无移位</option>
+            <option data-card="18">18 横形 · 移位</option>
+            <option data-card="19">19 外侧纵形 · 移位</option>
+            <option data-card="20">20 慢性横形 · 骨不连</option>
+          </optgroup>
+          <optgroup label="假体周围髌骨骨折">
+            <option data-card="21">21 Ⅰ型 · 组件稳定</option>
+            <option data-card="22">22 Ⅱ型 · 组件稳定</option>
+            <option data-card="23">23 Ⅱ型 · 组件松动</option>
+            <option data-card="24">24 ⅢA型 · 骨量良好</option>
+            <option data-card="25">25 ⅢB型 · 骨量不足</option>
+          </optgroup>
+        </select>
+        <button type="button" aria-label="下一张">下一张</button>
+      </nav>
+      <a class="patella-view" target="_blank" rel="noopener">
+        <span>在新窗口放大原图 ↗</span>
+      </a>
+      <p class="patella-error" role="status" hidden>图卡暂时未能加载，请重新打开原图或刷新页面。</p>
+    </div>
+  </details>
+</template>
 <script defer src="/classification-data.js?v=20261010-classification1"></script>
 <script async src="/classification.js?v=20261010-treatment1"></script>
 </body></html>
