@@ -1650,6 +1650,47 @@ test('patella atlas shows 25 cards without a pending review label and preserves 
   }
 });
 
+test('lower atlas keeps review labels outside images and respects crosswalk and deep links',async()=>{
+  for(const width of [390,1440]){
+    const {page,context,errors}=await pageFor(width);
+    try{
+      const path=base+'/classification/guke/lower-limb';
+      await page.goto(base+'/classification/guke');
+      await page.locator('a.lower-entry').click();
+      const first=page.locator('.ll-card').first();
+      await first.waitFor();
+      assert.equal(await page.locator('.ll-card').count(),24);
+      assert.equal(await first.locator('.ll-state').textContent(),'待医学审核');
+      await first.click();
+      const dialog=page.locator('dialog.ll-dialog[open]');
+      await dialog.locator('img').evaluate(el=>el.decode());
+      assert.match(await dialog.locator('.ll-side').innerText(),/手术指征/);
+      assert.equal(await dialog.locator('.ll-top .ll-state').innerText(),'待医学审核');
+      assert.match(new URL(page.url()).hash,/^#lower-L/);
+      await page.keyboard.press('ArrowRight');
+      const id=await dialog.locator('.ll-top strong').innerText();
+      await page.reload();
+      assert.equal(await dialog.locator('.ll-top strong').innerText(),id);
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'hidden'});
+      await page.locator('.ll-tools input').fill('Garden');
+      assert.match(await first.innerText(),/Garden/);
+      await page.locator('.ll-switch button').last().click();
+      await page.locator('.ll-comparison').first().waitFor();
+      await page.locator('.ll-examples button').first().click();
+      await dialog.locator('img').evaluate(el=>el.decode());
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.goto(path+'?review=approved#lower-P25');
+      await dialog.locator('img').evaluate(el=>el.decode());
+      assert.match(await dialog.locator('img').getAttribute('src'),/^\/assets\/patella-25-/);
+      assert.doesNotMatch(await dialog.innerText(),/待医学审核/);
+      await page.goto(base+'/classification/guke/femoral-neck');
+      assert.equal(await page.locator('a.lower-entry').getAttribute('href'),'/classification/guke/lower-limb?item=108');
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+});
+
 test('classification subtype search, comparison table and deep anchors work on phones and desktop',async()=>{
  for(const width of [320,375,1440]){
   const {page,context,errors}=await pageFor(width);
