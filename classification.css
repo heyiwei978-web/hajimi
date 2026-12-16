@@ -61,6 +61,23 @@ body.class-page{margin:0;background:var(--cl-bg);color:var(--cl-ink);font-family
 .class-detail-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .class-detail-links a{font-size:12px;color:var(--ds-blue);text-decoration:none;padding:8px 10px;background:var(--ds-blue-50);border-radius:7px}
 .class-content-section{scroll-margin-top:80px}
+.patella-atlas{margin:16px 0;border:1px solid var(--ds-line-strong);border-radius:16px;background:var(--ds-surface);scroll-margin-top:88px}
+.patella-atlas summary{cursor:pointer;color:var(--ds-blue-strong);background:var(--ds-blue-50);padding:16px;border-radius:inherit}
+.patella-heading{font-weight:750;font-size:17px;line-height:1.8}
+.patella-review{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:6px;background:var(--ds-surface);border:1px solid var(--ds-line-strong);font-size:13px;vertical-align:middle}
+.patella-caption{display:block;color:var(--ds-text);font-size:14px;margin-top:4px}
+.patella-body{max-width:640px;margin:auto;padding:0 10px 16px}
+.patella-notice,.patella-error{font-size:14px;line-height:1.65;color:var(--ds-text);margin:14px 0}
+.patella-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+.patella-controls button,.patella-controls select{min-width:0;min-height:44px;font:inherit;font-size:14px;color:var(--ds-blue-strong);background:var(--ds-surface);border:1px solid var(--ds-line-strong);border-radius:9px;padding:6px 9px;cursor:pointer}
+.patella-controls button:disabled{cursor:default;color:var(--ds-muted);background:var(--ds-bg);border-color:var(--ds-line)}
+.patella-view{display:block;color:var(--ds-blue);font-size:14px;text-align:right;margin-top:12px}
+.patella-view img{width:100%;height:auto;display:block;cursor:zoom-in;margin-top:6px;border:1px solid var(--ds-line);border-radius:9px}
+@media(max-width:440px){
+ .patella-controls{grid-template-columns:1fr 1fr}
+ .patella-controls select{grid-area:1/1/2/-1;width:100%}
+}
+@media print{.patella-controls,.patella-view span{display:none}}
 .class-content-section h3{font-size:22px;margin:10px 0 8px}.class-section-sub{font-size:12px;color:#637b82;line-height:1.9;margin:0 0 19px}
 .class-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .class-type{border:1px solid var(--ds-line);background:#fbfcfe;border-radius:11px;padding:16px;position:relative}
