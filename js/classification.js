@@ -15,8 +15,8 @@ const parts=location.pathname.replace(/\/+$/,'').split('/').filter(Boolean);
 const department=parts[1],slug=parts[2];
 const lazyUrls=Object.fromEntries([...document.querySelectorAll('meta[name="hajimi-lazy-script"]')].map(meta=>{const url=meta.getAttribute('content')||'';return [url.split('?')[0].slice(1),url];}));
 const detailFile=id=>Object.keys(DETAIL_FILES).find(file=>DETAIL_FILES[file].includes(id));
-const lowerAtlas=department==='guke'&&slug==='lower-limb';
-const needed=lowerAtlas?['classification-lower-atlas.js']:department!=='guke'?[]:!slug?Object.keys(DETAIL_FILES):detailFile(slug)?[detailFile(slug),TREATMENT_FILE]:[];
+const isAtlas=department==='guke'&&(slug==='upper-limb'||slug==='lower-limb');
+const needed=isAtlas?['classification-lower-atlas.js']:department!=='guke'?[]:!slug?Object.keys(DETAIL_FILES):detailFile(slug)?[detailFile(slug),TREATMENT_FILE]:[];
 // 按顺序执行（async=false）；加载失败时照常显示已有内容，与原先 defer 脚本失败时的表现一致。
 const loadScript=file=>new Promise(resolve=>{const script=document.createElement('script');script.src=lazyUrls[file]||'/'+file;script.async=false;script.onload=script.onerror=()=>resolve();document.head.appendChild(script);});
 const loads=needed.map(loadScript);
@@ -55,11 +55,12 @@ function groupNav(){
  areas.map(a=>'<section><h3>'+esc(a)+'</h3>'+data.entries.filter(d=>d.area===a).map(d=>'<a class="'+(slug===d.id?'selected':'')+'" href="/classification/guke/'+esc(d.id)+'" '+(slug===d.id?'aria-current="page"':'')+'>'+esc(d.name)+'</a>').join('')+'</section>').join('')+'</nav>';
 }
 const atlasItems={'pelvic-ring':103,acetabulum:105,'femoral-neck':108,intertrochanteric:109,'distal-femur':112,patella:113,'tibial-plateau':115,'tibial-shaft':117,pilon:119,ankle:120,talus:125,calcaneus:132};
-function linkLowerAtlas(item){
+const upperItems={'proximal-humerus':63,'distal-humerus':59,clavicle:64,'distal-radius':45,scaphoid:33};
+function linkAtlas(item,upper=false){
  const link=document.createElement('a');
- link.className='lower-entry';
- link.href='/classification/guke/lower-limb'+(item?'?item='+item:'');
- link.textContent=item?'本病种教学图卡与分型对照 →':'下肢骨折图谱 · 分型、手术指征与新旧编码对照 →';
+ link.className=upper?'upper-entry':'lower-entry';
+ link.href='/classification/guke/'+(upper?'upper':'lower')+'-limb'+(item?'?item='+item:'');
+ link.textContent=item?'本病种教学图卡与分型对照 →':(upper?'上肢':'下肢')+'骨折图谱 · 分型、手术指征与新旧编码对照 →';
  const anchor=app.querySelector(item?'.class-detail-links':'.class-dept-title');
  if(anchor)anchor.after(link);
 }
@@ -68,7 +69,8 @@ function cards(){
  app.innerHTML='<div class="class-dept-title"><div><span>ORTHOPAEDICS</span><h2>骨科 · 分型与手术指征</h2><p>按解剖部位排列的17个首批骨折分型档案。已收录真实术前影像文献入口，未完成的亚型继续保留核实标记。</p></div><a href="/classification">切换科室 ↑</a></div>'+
  '<div class="class-layout">'+groupNav()+'<section class="class-main"><label class="class-search-label" for="diseaseFilter">搜索骨科疾病或分型</label><input id="diseaseFilter" class="class-filter" type="search" placeholder="例如：股骨颈 / Schatzker / AO/OTA / Pilon" autocomplete="off">'+
  '<div id="diseaseList">'+areas.map(a=>'<section class="class-area"><div class="class-area-heading"><h3>'+esc(a)+'</h3><span>'+data.entries.filter(d=>d.area===a).length+' 个病种</span></div><div class="class-disease-grid">'+data.entries.filter(d=>d.area===a).map(d=>'<a class="class-disease-card" href="/classification/guke/'+esc(d.id)+'"><small>'+esc(d.system)+'</small><h4>'+esc(d.name)+' <span>↗</span></h4><p>'+groupSize(d)+' 条分型／亚型 · '+d.figures.length+' 组文献图源</p><b>查看分型及指征 →</b></a>').join('')+'</div></section>').join('')+'</div><p id="filterEmpty" hidden>未找到匹配病种，请更换关键词。</p></section></div>';
- linkLowerAtlas();
+ linkAtlas();
+ linkAtlas(undefined,true);
  const field=document.getElementById('diseaseFilter');const sections=[...document.querySelectorAll('.class-area')];
  const searchIndex=data.entries.map(d=>normalize([d.name,d.system,d.area,...(extended[d.id]?.types||[]).flat()].join(' ')));
  const cardIndex=new Map([...document.querySelectorAll('.class-disease-card')].map(el=>[el,data.entries.findIndex(d=>el.getAttribute('href')==='/classification/guke/'+d.id)]));
@@ -149,7 +151,8 @@ function details(d){
  '<section id="class-sources" class="class-content-section"><div class="class-section-label">04 / EVIDENCE</div><h3>手术指征对应依据</h3>'+refs+'</section>'+
  '<div class="class-more">'+recordLink+'<a href="/classification/guke">骨科所有病种 →</a></div></article></div>';
  if(d.id==='patella')mountPatellaAtlas();
- if(atlasItems[d.id])linkLowerAtlas(atlasItems[d.id]);
+ if(atlasItems[d.id])linkAtlas(atlasItems[d.id]);
+ if(upperItems[d.id])linkAtlas(upperItems[d.id],true);
  const jump=hash=>{
   if(!/^#type-\d+$/.test(hash))return;
   const target=document.getElementById(hash.slice(1));
@@ -162,9 +165,10 @@ function details(d){
 function render(){
  extended=window.HAJIMI_CLASSIFICATION_DETAILS||{};
  treatments=window.HAJIMI_CLASSIFICATION_TREATMENTS||{};
-if(lowerAtlas){
- setCrumbs('<span>›</span><a href="/classification/guke">骨科</a><span>›</span><span>下肢骨折图谱</span>');
- if(window.mountLowerLimbAtlas)window.mountLowerLimbAtlas(app);
+if(isAtlas){
+ const upper=slug==='upper-limb';
+ setCrumbs('<span>›</span><a href="/classification/guke">骨科</a><span>›</span><span>'+(upper?'上肢':'下肢')+'骨折图谱</span>');
+ if(window.mountLimbAtlas)window.mountLimbAtlas(app,upper?'upper':'lower');
  else app.textContent='图谱脚本暂未加载，请刷新重试。';
 }
 else if(!department)departments();

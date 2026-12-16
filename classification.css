@@ -163,7 +163,7 @@ body.class-page{margin:0;background:var(--cl-bg);color:var(--cl-ink);font-family
 .class-loading{min-height:100vh}
 
 /* Lower limb teaching atlas */
-.lower-entry{display:block;width:fit-content;max-width:100%;margin:16px 0;padding:12px 16px;color:var(--ds-blue-strong);background:var(--ds-blue-50);border:1px solid var(--ds-blue-100);border-radius:12px;text-decoration:none;font-weight:700}
+.upper-entry,.lower-entry{display:block;width:fit-content;max-width:100%;margin:16px 0;padding:12px 16px;color:var(--ds-blue-strong);background:var(--ds-blue-50);border:1px solid var(--ds-blue-100);border-radius:12px;text-decoration:none;font-weight:700}
 .ll-intro,.ll-controls,.ll-head,.ll-top,.ll-examples,.ll-switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ll-intro{justify-content:space-between;margin:22px 0 14px}
 .ll-intro h1{margin:0;color:var(--ds-ink);font-size:clamp(22px,3vw,30px)}
@@ -232,6 +232,6 @@ html:has(.ll-dialog[open]),body:has(.ll-dialog[open]){overflow:hidden}
   .ll-intro{gap:6px}
 }
 @media print{
-  .ll-top,.ll-tools,.ll-controls,.lower-entry{display:none}
+  .ll-top,.ll-tools,.ll-controls,.lower-entry,.upper-entry{display:none}
   .ll-card,.ll-comparison{break-inside:avoid}
 }
