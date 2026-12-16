@@ -29,6 +29,14 @@ export const PUBLIC_FILES=[...PUBLIC_PAGES,...PUBLIC_STYLES,...PUBLIC_SCRIPTS];
 
 // Only these teaching cards may be copied from the atlas. Never publish the source directory.
 export const PATELLA_CARDS = [
+  '01-transverse-aligned.jpg', '02-transverse-displaced.jpg',
+  '03-transverse-secondary.jpg', '04-vertical.jpg',
+  '05-marginal.jpg', '06-stellate-aligned.jpg',
+  '07-stellate-displaced.jpg', '08-comminuted.jpg',
+  '09-upper-avulsion.jpg', '10-lower-avulsion.jpg',
+  '11-lower-comminuted.jpg', '12-pediatric-sleeve.jpg',
+  '13-osteochondral.jpg', '14-postharvest-transverse.jpg',
+  '15-postharvest-vertical.jpg',
   '16-stress-transverse.jpg', '17-stress-lateral.jpg',
   '18-stress-transverse-displaced.jpg', '19-stress-lateral-displaced.jpg',
   '20-stress-nonunion.jpg', '21-periprosthetic-i.jpg',

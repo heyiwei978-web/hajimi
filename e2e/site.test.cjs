@@ -1592,7 +1592,7 @@ test('every original orthopedic disease now explains fracture-line morphology an
  }finally{await context.close();}
 });
 
-test('patella atlas keeps review outside the ten cards and respects original subtype links',async()=>{
+test('patella atlas keeps review outside all 25 cards and respects original subtype links',async()=>{
   for(const width of [390,1440]){
     const {page,context,errors}=await pageFor(width);
     try{
@@ -1608,12 +1608,18 @@ test('patella atlas keeps review outside the ten cards and respects original sub
       assert.equal(await panel.locator('.patella-review').textContent(),'待医学审核');
       await panel.locator('summary').click();
       const pic=panel.locator('img');
-      for(let i=0;i<10;i++){
+      assert.equal(await panel.locator('optgroup').count(),6);
+      assert.equal(await panel.locator('option').count(),25);
+      await pic.waitFor();
+      assert.ok(await panel.getByRole('button',{name:'上一张'}).isDisabled());
+      for(let i=0;i<25;i++){
+        const id=String(i+1).padStart(2,'0');
         if(i)await panel.locator('select').selectOption({index:i});
         await pic.evaluate(el=>el.decode());
-        assert.equal(await pic.evaluate(el=>el.naturalWidth),1400);
+        assert.equal(await pic.evaluate(el=>el.naturalWidth),i<15?1050:1400);
         assert.equal(await page.locator('#class-images img').count(),0);
-        assert.ok((await pic.getAttribute('src')).startsWith('/assets/patella-'+(16+i)+'-'));
+        assert.ok((await pic.getAttribute('src')).startsWith('/assets/patella-'+id+'-'));
+        assert.equal(await panel.locator('option:checked').getAttribute('data-card'),id);
         assert.equal(await pic.getAttribute('src'),await panel.locator('a').getAttribute('href'));
       }
       assert.ok(await panel.getByRole('button',{name:'下一张'}).isDisabled());
@@ -1621,7 +1627,18 @@ test('patella atlas keeps review outside the ten cards and respects original sub
       assert.equal(new URL(page.url()).hash,'#patella-24');
       await page.reload();
       await pic.waitFor();
-      assert.equal(await panel.locator('select').evaluate(el=>el.selectedIndex),8);
+      assert.equal(await panel.locator('select').evaluate(el=>el.selectedIndex),23);
+      for(const id of ['01','16','21','15']){
+        await page.goto(path+'#patella-'+id);
+        await page.waitForFunction(card=>document.querySelector('#patella-atlas option:checked')?.dataset.card===card,id);
+        await pic.evaluate(el=>el.decode());
+        assert.ok((await pic.getAttribute('src')).startsWith('/assets/patella-'+id+'-'));
+      }
+      await panel.getByRole('button',{name:'下一张'}).click();
+      assert.equal(new URL(page.url()).hash,'#patella-16');
+      await pic.evaluate(el=>el.decode());
+      assert.ok((await pic.getAttribute('src')).startsWith('/assets/patella-16-'));
+      assert.ok(await panel.locator('summary .patella-review').isVisible());
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.goto(base+'/classification/guke/femoral-neck');
       await page.locator('.class-detail-intro').waitFor();
