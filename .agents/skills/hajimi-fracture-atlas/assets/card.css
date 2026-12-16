@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#142e3d;font:20px/1.52 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+main{width:700px;padding:21px 28px 20px;--tone:#9c401b;--paper:#fff1e9;overflow-wrap:anywhere}
+.nonoperative{--tone:#09685e;--paper:#e6f5ef}
+.clarify{--tone:#2a516c;--paper:#edf4fa}
+header,h2,footer{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+header,footer,.source,.view{font-size:16px;color:#465f71}
+header b,.view{flex-shrink:0;max-width:40%}
+h1,h2,p{margin:0}
+h1{font-size:23px;color:#153246}
+h2{font-size:28px;line-height:1.4;margin:16px 0 10px}
+h2 span:first-child{flex:1}
+.num{color:var(--tone);font-size:22px;margin-right:10px}
+.view{font-weight:400}
+.intro,.call{margin-top:12px;padding:10px 14px;font-size:21px;font-weight:700}
+.intro{color:var(--tone);background:var(--paper);border-left:5px solid}
+.call{color:#582c19;background:#fff4ec;font-weight:500;border-radius:6px}
+.call b,.call strong{color:#92361b}
+b{margin-right:8px}
+img,.placeholder{width:100%;display:block;border-radius:8px}
+.placeholder{aspect-ratio:1;display:grid;place-content:center;background:#eef2f5;color:#425c6b;text-align:center}
+p{margin-top:10px}
+.form{font-size:21px}
+.metric{font-size:18px}
+strong{white-space:nowrap}
+.source,footer{margin-top:14px;border-top:1px solid #ccdae2;padding-top:9px}
+.demo{color:#7c301c;font-weight:700;text-align:center;background:#ffe5cf;padding:10px}
