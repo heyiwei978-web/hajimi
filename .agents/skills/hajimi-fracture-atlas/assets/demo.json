@@ -1,0 +1,30 @@
+{
+  "mode": "demo",
+  "slug": "training-region",
+  "version": "demo-1",
+  "title": "虚构部位图谱 · 排版演练",
+  "credit": "模拟数据",
+  "sources": [
+    { "id": "A", "status": "demo", "cite": "虚构资料甲 · 模拟页一", "scope": "仅供测试版式和分组", "supports": ["morphology", "conservative"] },
+    { "id": "B", "status": "demo", "cite": "虚构资料乙 · 模拟表二", "scope": "仅供检验分级与指征的区分", "supports": ["morphology", "classification"] }
+  ],
+  "cards": [
+    {
+      "id": "01", "key": "first", "group": "演练组甲", "lane": "nonoperative",
+      "title": "虚构类型甲", "view": "示例视角甲", "alt": "占位区域甲",
+      "morphology": "这里只放可见形态的描述。没有真实骨折或病例。",
+      "indication": "演练如何分别填写观察前提与转入评估的条件。", "note": "仅验证长短文字的显示效果。",
+      "refs": ["A"], "metrics": []
+    },
+    {
+      "id": "02", "key": "second", "group": "演练组乙", "lane": "clarify",
+      "title": "虚构类型乙", "view": "示例视角乙", "alt": "占位区域乙",
+      "morphology": "虚构演练，不包含真实解剖信息。",
+      "indication": "仅有分级依据，手术与非手术条件均待核。", "note": "演练表未说明恰好等于 73 格时如何归类。",
+      "refs": ["B"],
+      "metrics": [
+        { "role": "classification", "name": "纸片宽度", "op": ">", "value": "73", "unit": "格", "context": "虚构标尺，仅用于演练分组", "ref": "B" }
+      ]
+    }
+  ]
+}
