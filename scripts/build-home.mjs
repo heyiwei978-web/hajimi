@@ -1,5 +1,5 @@
 import {readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync} from 'node:fs';
-import {publishLowerAtlas} from './lower-atlas.mjs';
+import {publishLimbAtlas} from './lower-atlas.mjs';
 import {writeErrorReporter} from './error-reporter.mjs';
 import {fileURLToPath} from 'node:url';
 import {compileClinicalSite} from './clinical-compiler.mjs';
@@ -133,7 +133,8 @@ export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_
   if (clinical) writeNoteCases(directory, manifest, clinical.publication);
   const ecg=compileEcg(directory);
   publishPatellaCards(directory);
-  publishLowerAtlas(directory);
+  publishLimbAtlas(directory,'lower');
+  publishLimbAtlas(directory,'upper');
   // Written before asset versioning so /search and /materials/library pick up content-hashed URLs.
   const search=writeSiteSearch(directory,manifest,clinical?.publication.published);
   writePinyinRuntime(directory);

@@ -3,13 +3,17 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {PATELLA_CARDS} from './public-assets.mjs';
 
-const source = new URL('../content/fracture-atlas/lower-limb/', import.meta.url);
 const digest = data => createHash('sha256').update(data).digest('hex');
 const text = value => typeof value === 'string' && value.trim() && !/[\u0000-\u0008]|file:\/\/|[A-Za-z]:\\|<script/i.test(value);
 const references = refs => Array.isArray(refs) && refs.every(s => typeof s==='string' && /^https:\/\/[^<>\s]+$/.test(s));
-const checked = (condition,message) => { if (!condition) throw new Error('Lower atlas: '+message); };
+const checked = (condition,message) => { if (!condition) throw new Error('Fracture atlas: '+message); };
 
-export function publishLowerAtlas(directory) {
+export function publishLimbAtlas(directory,limb) {
+  checked(limb==='lower' || limb==='upper','unknown region');
+  const upper=limb==='upper';
+  const source=new URL('../content/fracture-atlas/'+limb+'-limb/',import.meta.url);
+  const prefix=upper?'arm-':'leg-';
+  const allowedId=upper?/^U\d{3}-\d{2,3}$/ : /^(?:L\d{3}-\d{2,3}|X\d{2}|P\d{2})$/;
   const input = JSON.parse(readFileSync(new URL('catalog.json',source),'utf8'));
   const destination = new URL('assets/',directory);
   const seen = new Set(), keys = new Set(), images = new Set();
@@ -24,7 +28,7 @@ export function publishLowerAtlas(directory) {
   }
   const cards = input.cards.map(row => {
     const {id,key,group,n,title,view,lane,morph,ind,note,cite,refs,region,width,height,review,artwork,file,sha,thumbSha}=row;
-    checked(/^(?:L\d{3}-\d{2,3}|X\d{2}|P\d{2})$/.test(id) && !seen.has(id),'duplicate or invalid ID '+id);
+    checked(allowedId.test(id) && !seen.has(id),'duplicate or invalid ID '+id);
     checked(/^[a-z0-9-]+$/.test(key) && !keys.has(key),'key '+id);
     checked([group,title,view,morph,ind,note,cite].every(text) && references(refs),'missing text or references '+id);
     checked(Number.isInteger(n) && Number.isInteger(region) && sections[region] && width>=1000 && height>width,'geometry '+id);
@@ -40,9 +44,9 @@ export function publishLowerAtlas(directory) {
       src='/assets/'+prior;
     } else {
       checked(file===id+'-'+key+'.jpg','unexpected path '+id);
-      src=image('cards/'+file,'leg-'+id,sha);
+      src=image('cards/'+file,prefix+id,sha);
     }
-    const thumb=image('thumbs/'+id+'.jpg','leg-thumb-'+id,thumbSha);
+    const thumb=image('thumbs/'+id+'.jpg',prefix+'thumb-'+id,thumbSha);
     const card={id,key,group,n,title,view,lane,morph,ind,note,cite,refs,region,width,height,review,artwork,src,thumb};
     if (row.criterion) {
       const {name,rule,source}=row.criterion;
@@ -57,11 +61,11 @@ export function publishLowerAtlas(directory) {
     return {n,system,type,detail,ind,pages,keys:examples,refs};
   });
   const body = JSON.stringify({sections,cards,matrix});
-  const name='lower-atlas-'+digest(body).slice(0,12)+'.json';
+  const name=limb+'-atlas-'+digest(body).slice(0,12)+'.json';
   writeFileSync(new URL(name,destination),body);
   const file=new URL('classification.html',directory);
   const html=readFileSync(file,'utf8');
-  const marker='name="lower-atlas-index" content=""';
+  const marker='name="'+limb+'-atlas-index" content=""';
   checked(html.split(marker).length===2,'missing catalog reference');
-  writeFileSync(file,html.replace(marker,'name="lower-atlas-index" content="/assets/'+name+'"'));
+  writeFileSync(file,html.replace(marker,'name="'+limb+'-atlas-index" content="/assets/'+name+'"'));
 }

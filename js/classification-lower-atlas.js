@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const labels={nonoperative:'可考虑非手术',evaluate:'重点评估手术',clarify:'需补充评估'};
-  const itemAreas={103:[103,104],105:[105],108:[108,4],109:[109,110],112:[112,18],113:[113,114,6,19],115:[115,116,20],117:[117,118,5],119:[119],120:[120,121,122,123,124,7,21],125:[125,126,127,128,129,130,131],132:[132,133,134,135,11]};
+  const lowerAreas={103:[103,104],105:[105],108:[108,4],109:[109,110],112:[112,18],113:[113,114,6,19],115:[115,116,20],117:[117,118,5],119:[119],120:[120,121,122,123,124,7,21],125:[125,126,127,128,129,130,131],132:[132,133,134,135,11]};
   const node=(tag,text,cls)=>{
     const el=document.createElement(tag);
     if(text!==undefined)el.textContent=text;
@@ -21,7 +21,7 @@
     return a;
   };
   const normalized=value=>String(value).normalize('NFKC').toLowerCase().replace(/[\s/·–—-]+/g,'');
-  const status=card=>card.review==='approved'?'已审髌骨原图':'待医学审核';
+  const status=card=>card.review==='approved'?(card.id.startsWith('P')?'已审髌骨原图':'已医学审核'):'待医学审核';
   const stateBadge=card=>node('span',status(card),'ll-state '+(card.review==='approved'?'ll-approved':'ll-pending'));
   const references=refs=>{
     const group=node('details',undefined,'ll-refs');
@@ -29,9 +29,13 @@
     for(const [i,url] of refs.entries())group.append(linkTo(url,(i+1)+' · '+new URL(url).hostname+' ↗',true));
     return group;
   };
-  window.mountLowerLimbAtlas=async root=>{
-    const meta=document.querySelector('meta[name="lower-atlas-index"]');
-    const busy=node('p','正在读取下肢骨折图谱…');
+  window.mountLimbAtlas=async (root,limb)=>{
+    const upper=limb==='upper';
+    const name=upper?'上肢':'下肢';
+    const anchor='#'+limb+'-';
+    const itemAreas=upper?{63:[63,22],59:[59,60,23],64:[64,65,66,67],45:[45,46,47],33:[33]}:lowerAreas;
+    const meta=document.querySelector('meta[name="'+limb+'-atlas-index"]');
+    const busy=node('p','正在读取'+name+'骨折图谱…');
     busy.setAttribute('role','status');
     root.replaceChildren(busy);
     let model;
@@ -50,19 +54,19 @@
     const byId=new Map(cards.map(c=>[c.id,c]));
     const intro=node('section',undefined,'ll-intro');
     const total=cards.filter(c=>c.review==='pending').length;
-    document.title='下肢骨折分型图谱与手术指征｜哈基米工作站';
+    document.title=name+'骨折分型图谱与手术指征｜哈基米工作站';
     const main=root.closest('main');
     main?.querySelector('.class-hero')?.remove();
     main?.querySelector('.class-notice')?.remove();
     root.removeAttribute('aria-live');
-    const heading=node('h1','下肢骨折分型图谱');
+    const heading=node('h1',name+'骨折分型图谱');
     const back=linkTo('/classification/guke','返回骨科目录');
     const summary=node('p',cards.length+' 张图卡　·　'+total+' 张待医学审核　·　'+matrix.length+' 条分型与判读对照');
     intro.append(heading,back,summary,node('p','教学示意，不能据图量测或单独决定手术。新增图卡与分型对照均待医学审核。','ll-safety'));
     const advisory=node('details',undefined,'ll-advice');
     advisory.append(node('summary','读图说明、来源与审核范围'),
       node('p','依据《洛克伍德－格林成人骨折》第 8 版中文三卷核订版。页码按中文印刷页。各版分型、复位质量、非手术前提与手术指征应分别核对。历史分型与重叠组合可在“分型对照”检索。'),
-      node('p','P 号引用原髌骨 AI 教学图，原审核范围仅限这 25 张。L 对应核订版条目，X 为补充情境。其余图卡及新增对照待医学审核。治疗分组只描述图例情境，不可据图量测、诊断或独立决定手术。开放伤、灌注异常和疑似筋膜室综合征需紧急评估。'),
+      node('p',upper?'U 号对应核订版条目与组内图号。图中移位、病灶及假体组件仅作示意。治疗分组依赖软组织、血运、功能、复位与影像等临床条件，开放伤、灌注受损和疑似筋膜室综合征需紧急评估。':'P 号引用原髌骨 AI 教学图，原审核范围仅限这 25 张。L 对应核订版条目，X 为补充情境。其余图卡及新增对照待医学审核。治疗分组只描述图例情境，不可据图量测、诊断或独立决定手术。开放伤、灌注异常和疑似筋膜室综合征需紧急评估。'),
       node('p','图形包括原创矢量示意及骨表面模型的正交投影。三维示意保留解剖外形，另绘骨折、缺损与组件投影。虚线或着色提示需核实的区域，不能据此确定松动、病理诊断或愈合。'),
       linkTo('https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html','BodyParts3D',true),
       document.createTextNode(', © The Database Center for Life Science licensed under '),
@@ -78,10 +82,12 @@
       return el;
     };
     const search=field('按分型、图号或手术条件查找',node('input'));
-    search.type='search';search.placeholder='例如 Garden、42B2、关节面';
+    search.type='search';search.placeholder=upper?'例如 Neer、U063、舟骨':'例如 Garden、42B2、关节面';
     const section=select('解剖分区',[['','全部部位'],...sections.map((s,i)=>[i,s])]);
     const lane=select('评估方向',[['','全部方向'],...Object.entries(labels)]);
-    const pending=select('审核状态',[['','全部状态'],['pending','待医学审核'],['approved','已审髌骨原图']]);
+    const reviews=[['','全部状态'],['pending','待医学审核']];
+    if(total<cards.length)reviews.push(['approved',upper?'已医学审核':'已审髌骨原图']);
+    const pending=select('审核状态',reviews);
     const controls=node('div',undefined,'ll-controls');
     const mode=node('div',undefined,'ll-switch');
     const announce=node('span');
@@ -112,17 +118,22 @@
       }
       if(page)params.set('page',String(page+1));
       const value=params.toString();
-      history.replaceState(history.state,'',location.pathname+(value?'?'+value:'')+(id?'#lower-'+id:''));
+      history.replaceState(history.state,'',location.pathname+(value?'?'+value:'')+(id?anchor+id:''));
     }
     function material(a,b){
       const p=node('p');p.append(node('strong',a+'　'),document.createTextNode(b));return p;
     }
-    function open(card){
+    let sequence=[];
+    function examples(row){
+      return row.keys.map(key=>byKey.get(key)).filter(Boolean);
+    }
+    function open(card,group){
       if(!card)return;
-      index=which?-1:rows.indexOf(card);
-      const before=button('上一张',()=>open(rows[index-1]));
-      const after=button('下一张',()=>open(rows[index+1]));
-      before.disabled=index<1;after.disabled=index<0||index>=rows.length-1;
+      sequence=group||(which?examples(rows.find(r=>r.keys.includes(card.key))||{keys:[card.key]}):rows);
+      index=sequence.indexOf(card);
+      const before=button('上一张',()=>open(sequence[index-1],sequence));
+      const after=button('下一张',()=>open(sequence[index+1],sequence));
+      before.disabled=index<1;after.disabled=index<0||index>=sequence.length-1;
       const title=node('strong',card.id);
       const close=button('关闭',()=>dialog.close());
       const previousFocus=bar.contains(document.activeElement)?document.activeElement.textContent:'';
@@ -167,9 +178,9 @@
       const el=node('article',undefined,'ll-comparison');
       el.append(node('small',c.system+'　·　待医学审核'),node('h3',c.type),node('p',c.detail),material('手术评估',c.ind),material('资料定位',c.pages));
       const links=node('div',undefined,'ll-examples');
-      for(const key of c.keys){
-        const card=byKey.get(key);
-        if(card)links.append(button(card.id+' · '+card.title,()=>open(card)));
+      const group=examples(c);
+      for(const card of group){
+        links.append(button(card.id+' · '+card.title,()=>open(card,group)));
       }
       if(links.childElementCount)el.append(links);
       if(c.refs.length)el.append(references(c.refs));
@@ -180,7 +191,7 @@
     const textIndex=new Map();
     const imageTerms=new Map();
     for(const row of matrix){
-      textIndex.set(row,normalized([row.system,row.type,row.detail,row.ind,...row.keys.map(k=>byKey.get(k)?.group)].join(' ')));
+      textIndex.set(row,normalized([row.system,row.type,row.detail,row.ind,...examples(row).flatMap(c=>[c.id,c.group,c.title])].join(' ')));
       for(const k of row.keys)imageTerms.set(k,(imageTerms.get(k)||'')+' '+row.system+' '+row.type);
     }
     for(const c of cards){
@@ -225,9 +236,9 @@
       });
     }
     dialog.addEventListener('keydown',event=>{
-      if(which||index<0)return;
-      if(event.key==='ArrowLeft'&&index>0)open(rows[index-1]);
-      if(event.key==='ArrowRight'&&index<rows.length-1)open(rows[index+1]);
+      if(index<0)return;
+      if(event.key==='ArrowLeft'&&index>0)open(sequence[index-1],sequence);
+      if(event.key==='ArrowRight'&&index<sequence.length-1)open(sequence[index+1],sequence);
     });
     dialog.addEventListener('close',()=>{
       if(!which && index>=0){
@@ -237,7 +248,7 @@
       }else updateUrl();
     });
     const jumpToCard=hash=>{
-      const row=byId.get(hash.replace(/^#lower-/,''));
+      const row=hash.startsWith(anchor)?byId.get(hash.slice(anchor.length)):undefined;
       if(row){if(!which&&!rows.includes(row)){reset();render();}open(row);}
     };
     const initial=location.hash;

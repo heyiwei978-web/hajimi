@@ -1650,6 +1650,64 @@ test('patella atlas shows 25 cards without a pending review label and preserves 
   }
 });
 
+test('upper atlas isolates image requests, keeps its review labels outside the cards and links from disease pages',async()=>{
+  for(const width of [390,1440]){
+    const {page,context,errors}=await pageFor(width);
+    try{
+      const seen=[];
+      page.on('request',r=>{if(/\/assets\/(upper-atlas|lower-atlas|arm-|leg-)/.test(r.url()))seen.push(r.url());});
+      await page.goto(base+'/classification/guke');
+      const entry=page.locator('a.upper-entry');
+      await entry.waitFor();
+      assert.equal(seen.length,0);
+      await entry.click();
+      await page.locator('.ll-card').first().waitFor();
+      assert.equal(await page.locator('.ll-card').count(),24);
+      assert.equal(await page.locator('.ll-pending').count(),24);
+      assert.equal(seen.filter(url=>url.includes('/assets/arm-U')).length,0);
+      assert.match(await page.locator('.ll-intro h1').textContent(),/上肢/);
+      await page.locator('.ll-tools input').fill('U063-01');
+      await page.locator('.ll-card').click();
+      const dialog=page.locator('.ll-dialog[open]');
+      await dialog.locator('img').evaluate(img=>img.decode());
+      assert.match(await dialog.locator('.ll-side').innerText(),/手术指征/);
+      assert.equal(await dialog.locator('.ll-top .ll-state').innerText(),'待医学审核');
+      assert.equal(new URL(page.url()).hash,'#upper-U063-01');
+      await page.reload();
+      assert.equal(await dialog.locator('.ll-top strong').innerText(),'U063-01');
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'hidden'});
+      await page.locator('.ll-tools input').fill('Worland');
+      await page.locator('.ll-switch button').last().click();
+      await page.locator('.ll-examples button').first().click();
+      await dialog.locator('img').evaluate(img=>img.decode());
+      assert.match(await dialog.locator('img').getAttribute('src'),/^\/assets\/arm-U022-/);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const exampleId=await dialog.locator('.ll-top strong').innerText();
+      await page.keyboard.press('Escape');
+      await page.locator('.ll-tools input').fill(exampleId);
+      assert.ok(await page.locator('.ll-examples button').filter({hasText:exampleId}).count()>0);
+      await page.locator('.ll-tools input').fill('Garnavos');
+      const pair=page.locator('.ll-comparison').filter({hasText:'M · 中段'}).locator('.ll-examples button');
+      const ids=(await pair.allTextContents()).map(value=>value.split(' · ')[0]);
+      assert.equal(ids.length,2);
+      await pair.first().click();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await dialog.locator('.ll-top strong').innerText(),ids[1]);
+      await dialog.getByRole('button',{name:'上一张'}).click();
+      assert.equal(await dialog.locator('.ll-top strong').innerText(),ids[0]);
+      await page.keyboard.press('Escape');
+      await page.goto(base+'/classification/guke/scaphoid#type-1');
+      assert.equal(await entry.getAttribute('href'),'/classification/guke/upper-limb?item=33');
+      await entry.click();
+      await page.locator('.ll-card').first().waitFor();
+      assert.ok(await page.locator('.ll-card').evaluateAll(cards=>cards.every(c=>c.dataset.card.startsWith('U033-'))));
+      assert.equal(seen.filter(url=>/\/assets\/(lower-atlas|leg-)/.test(url)).length,0);
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+});
+
 test('lower atlas keeps review labels outside images and respects crosswalk and deep links',async()=>{
   for(const width of [390,1440]){
     const {page,context,errors}=await pageFor(width);
