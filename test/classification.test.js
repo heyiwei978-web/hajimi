@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {test} from 'node:test';
 import {sourcePath} from '../scripts/public-assets.mjs';
+import {subtypeFigures} from '../scripts/subtype-figures.mjs';
 const files=[
  'classification-data.js',
  'classification-detail-v2-lower.js',
@@ -14,6 +15,23 @@ function catalog(){
  for(const f of files)runInNewContext(readFileSync(new URL('../'+sourcePath(f),import.meta.url),'utf8'),context,{filename:f});
  return {data:context.window.HAJIMI_CLASSIFICATION_DATA,details:context.window.HAJIMI_CLASSIFICATION_DETAILS};
 }
+test('subtype figures resolve by full name and retain the source classification version',()=>{
+ const {details}=catalog();
+ const models=['upper','lower'].map(limb=>JSON.parse(readFileSync(new URL('../content/fracture-atlas/'+limb+'-limb/catalog.json',import.meta.url),'utf8')));
+ assert.deepEqual(Object.keys(subtypeFigures).sort(),Object.keys(details).sort());
+ for(const [slug,groups] of Object.entries(subtypeFigures)){
+  assert.deepEqual(Object.keys(groups).sort(),Array.from(details[slug].types,t=>t[0]).sort(),slug);
+  const ids=Object.values(groups).flat();
+  assert.ok(models.some(model=>ids.every(id=>model.cards.some(c=>c.id===id))),slug);
+  for(const links of Object.values(groups))assert.ok(links.length&&new Set(links).size===links.length);
+ }
+ assert.deepEqual(subtypeFigures['distal-femur']['33A1'],['L112-10','L112-11']);
+ assert.deepEqual(subtypeFigures['distal-femur']['33A2'],['L112-01']);
+ assert.deepEqual(subtypeFigures['tibial-shaft']['42C3'],['L117-10']);
+ assert.deepEqual(subtypeFigures['femoral-neck']['Garden Ⅲ'],['L108-03']);
+ assert.deepEqual(subtypeFigures.acetabulum['联合型·T形'],['L105-14']);
+ assert.deepEqual(subtypeFigures.patella['星芒状'],['P06','P07']);
+});
 test('17 orthopedic disease dossiers each have detailed fracture morphology, differentiators and references',()=>{
  const {data,details}=catalog();
  assert.equal(data.entries.length,17);

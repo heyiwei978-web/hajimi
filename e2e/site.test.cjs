@@ -1537,7 +1537,8 @@ test('classification is a separate department-first hub with 17 orthopedic dossi
     assert.equal(await page.locator('.class-type').count(),4);
     assert.match(await page.locator('#class-images').innerText(),/Figure 1a/);
     assert.match(await page.locator('#class-sources').innerText(),/AAOS/);
-    assert.equal(await page.locator('img').count(),0,'unlicensed clinical radiographs must not be embedded');
+    assert.equal(await page.locator('#class-images img').count(),0,'unlicensed clinical radiographs must not be embedded');
+    assert.equal(await page.locator('.class-type-detailed .ll-examples img').count(),4);
     await page.goto(base+'/classification/shennei',{waitUntil:'networkidle'});
     assert.match(await page.locator('.class-error').innerText(),/待建设/);
     assert.deepEqual(errors,[]);
@@ -1584,12 +1585,72 @@ test('every original orthopedic disease now explains fracture-line morphology an
    assert.equal(await page.locator('.class-treatment-sources').count(),1,'missing treatment scope '+id);
    assert((await page.locator('.class-differentials li').count())>=2,'missing adjacent-type comparisons for '+id);
    assert((await page.locator('.class-classification-refs a').count())>=1,'missing authoritative classification reference for '+id);
-   assert.equal(await page.locator('img').count(),0,'do not embed candidate x-rays without image permission');
+   assert.equal(await cards.locator('.ll-examples').count(),n,'a teaching example for each subtype '+id);
+   assert.equal(await page.locator('#class-images img').count(),0,'do not embed candidate x-rays without image permission');
+   assert.ok(await page.locator('img').evaluateAll(ims=>ims.every(im=>
+    im.closest('.ll-examples')&&im.loading==='lazy'&&/^\/assets\/(leg|arm)-thumb-[PLU][0-9-]+-[a-f0-9]{12}\.jpg$/.test(im.getAttribute('src')))),id);
    const spill=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(spill,false,'mobile horizontal overflow at '+id);
   }
   assert.deepEqual(errors,[]);
  }finally{await context.close();}
+});
+
+test('inline fracture examples stay next to their subtype and return to the same entry',async()=>{
+ for(const width of [390,1440]){
+  const {page,context,errors}=await pageFor(width);
+  try{
+   await page.goto(base+'/classification/guke/femoral-neck#type-3');
+   const type=page.locator('#type-3');
+   await type.waitFor();
+   const tile=type.locator('.ll-examples button');
+   assert.equal(await tile.count(),1);
+   assert.match(await tile.locator('img').getAttribute('src'),/leg-thumb-L108-03-/);
+   assert.equal(await tile.locator('.ll-state').innerText(),'待医学审核');
+   await tile.click();
+   const dialog=page.locator('.ll-dialog[open]');
+   await dialog.locator('img').evaluate(img=>img.decode());
+   assert.equal(await dialog.locator('.ll-top strong').innerText(),'L108-03');
+   assert.ok(await dialog.getByRole('button',{name:'下一张'}).isDisabled());
+   await page.keyboard.press('Escape');
+   await dialog.waitFor({state:'hidden'});
+   assert.equal(new URL(page.url()).hash,'#type-3');
+   assert.ok(await tile.evaluate(b=>document.activeElement===b));
+   await page.locator('.class-comparison summary').click();
+   assert.equal(await page.locator('.class-comparison tbody tr .ll-examples img').count(),4);
+   await page.goto(base+'/classification/guke/upper-limb?q=Garnavos');
+   const match=page.locator('.ll-tile').filter({has:page.locator('[data-card="U061-02"]')});
+   await match.waitFor();
+   assert.match(await match.innerText(),/Garnavos/);
+   await match.locator('.ll-card').click();
+   assert.match(await dialog.locator('.ll-current').innerText(),/Garnavos · M · 中段/);
+   await page.keyboard.press('Escape');
+   await dialog.waitFor({state:'hidden'});
+   await page.locator('.ll-switch button').last().click();
+   const row=page.locator('.ll-comparison').filter({hasText:'M · 中段'});
+   const images=row.locator('.ll-examples img');
+   assert.equal(await images.count(),2);
+   assert.match(await images.nth(1).getAttribute('src'),/arm-thumb-U061-05-/);
+   await images.nth(1).click();
+   await dialog.locator('img').evaluate(img=>img.decode());
+   assert.equal(await dialog.locator('.ll-top strong').innerText(),'U061-05');
+   assert.match(await dialog.locator('.ll-side').innerText(),/Garnavos/);
+   await page.keyboard.press('Escape');
+   await dialog.waitFor({state:'hidden'});
+   assert.equal(await page.locator('.ll-tools input').inputValue(),'Garnavos');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await page.locator('.ll-tools input').fill('10-B5');
+   const empty=page.locator('.ll-comparison').filter({hasText:'Tossy'});
+   assert.match(await empty.innerText(),/暂无对应配图/);
+   assert.equal(await empty.locator('img').count(),0);
+   await page.locator('.ll-tools input').fill('U063-01');
+   assert.equal(await page.locator('.ll-card').getAttribute('data-card'),'U063-01');
+   await page.locator('.ll-switch button').first().click();
+   await page.locator('.ll-tools input').fill('Herbert B2');
+   assert.equal(await page.locator('.ll-card[data-card="U033-04"]').count(),1);
+   assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+ }
 });
 
 test('patella atlas shows 25 cards without a pending review label and preserves subtype links',async()=>{

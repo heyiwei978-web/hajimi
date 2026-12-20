@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {PATELLA_CARDS} from './public-assets.mjs';
+import {subtypeFigures} from './subtype-figures.mjs';
 
 const digest = data => createHash('sha256').update(data).digest('hex');
 const text = value => typeof value === 'string' && value.trim() && !/[\u0000-\u0008]|file:\/\/|[A-Za-z]:\\|<script/i.test(value);
@@ -67,5 +68,20 @@ export function publishLimbAtlas(directory,limb) {
   const html=readFileSync(file,'utf8');
   const marker='name="'+limb+'-atlas-index" content=""';
   checked(html.split(marker).length===2,'missing catalog reference');
-  writeFileSync(file,html.replace(marker,'name="'+limb+'-atlas-index" content="/assets/'+name+'"'));
+  // Dossiers need only their own examples, not the entire limb atlas.
+  const byId=new Map(cards.map(c=>[c.id,c]));
+  const tags=['name="'+limb+'-atlas-index" content="/assets/'+name+'"'];
+  for(const [slug,groups] of Object.entries(subtypeFigures)){
+    const ids=[...new Set(Object.values(groups).flat())];
+    if(!ids.some(id=>byId.has(id)))continue;
+    const examples=ids.map(id=>{
+      checked(byId.has(id),'unknown figure '+id+' in '+slug);
+      return byId.get(id);
+    });
+    const subset=JSON.stringify({groups,cards:examples});
+    const asset='subtypes-'+slug+'-'+digest(subset).slice(0,12)+'.json';
+    writeFileSync(new URL(asset,destination),subset);
+    tags.push('name="subtypes-'+slug+'" content="/assets/'+asset+'"');
+  }
+  writeFileSync(file,html.replace(marker,tags.join('>\n<meta ')));
 }
