@@ -4,7 +4,7 @@
 
 按《洛克伍德－格林成人骨折》第 8 版中文三卷核订版建立索引。U 后三位是条目号，连字符后是组内图号。部分条目为相关脱位、临床判读或补充分型，同一损伤可对应多个体系。教材页码与补充链接供逐项复核。
 
-骨性图形采用原创矢量示意或骨面三维投影。投影图另绘骨折线、组件、病灶及需核查的区域，不能由此判断松动、组织学或血运。
+本图谱的 533 张写实教学插图由 AI 依据原教学图生成。原图包含原创矢量示意及骨表面三维投影，另绘骨折线、组件、病灶及需核查的区域。相同视角的全骨图和局部放大图取自同一张母图。图中细节不能用于判断松动、组织学或血运。
 [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html), © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
 ## 锁骨、肩胛骨与肩带

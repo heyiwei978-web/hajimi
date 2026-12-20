@@ -4,7 +4,7 @@
 
 原书定位依据《洛克伍德－格林成人骨折》第 8 版中文三卷核订版。各条目列出印刷页码，补充分型与版本差异见图卡和索引。重叠历史分型、组合编码与需临床资料的分级见分型对照，不能从图示推断检查结果。
 
-图形包括原创矢量教学示意、骨表面三维投影和已审髌骨 AI 教学图。三维骨表面经正交投影，另绘裂纹、组件和病变标识。
+本次更新的 666 张写实教学插图由 AI 依据原教学图生成。原图包含原创矢量示意及骨表面三维投影，另绘裂纹、组件和病变标识。相同视角的全骨图和局部放大图取自同一张母图。不同视角及剖面图按原图注明的方向展示。髌骨原图 P01 至 P25 及变异鉴别图 L006-01、L006-02 保持原样。
 [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html), © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
 编号 L 为核订版条目与组内序号，P 沿用原髌骨编号，X 为跨章补充。下表只列教学对应，处理须结合复位、稳定性、合并伤、全身情况及检查结果。
