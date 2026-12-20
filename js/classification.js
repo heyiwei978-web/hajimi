@@ -16,7 +16,10 @@ const department=parts[1],slug=parts[2];
 const lazyUrls=Object.fromEntries([...document.querySelectorAll('meta[name="hajimi-lazy-script"]')].map(meta=>{const url=meta.getAttribute('content')||'';return [url.split('?')[0].slice(1),url];}));
 const detailFile=id=>Object.keys(DETAIL_FILES).find(file=>DETAIL_FILES[file].includes(id));
 const isAtlas=department==='guke'&&(slug==='upper-limb'||slug==='lower-limb');
-const needed=isAtlas?['classification-lower-atlas.js']:department!=='guke'?[]:!slug?Object.keys(DETAIL_FILES):detailFile(slug)?[detailFile(slug),TREATMENT_FILE]:[];
+const isDossier=department==='guke'&&!!detailFile(slug);
+const needed=isAtlas?['classification-lower-atlas.js']:department!=='guke'?[]:!slug?Object.keys(DETAIL_FILES):isDossier?[detailFile(slug),TREATMENT_FILE,'classification-lower-atlas.js']:[];
+const figureIndex=isDossier&&document.querySelector('meta[name="subtypes-'+slug+'"]')?.content;
+const figuresReady=figureIndex?fetch(figureIndex,{credentials:'same-origin'}).then(response=>response.ok?response.json():null).catch(()=>null):null;
 // 按顺序执行（async=false）；加载失败时照常显示已有内容，与原先 defer 脚本失败时的表现一致。
 const loadScript=file=>new Promise(resolve=>{const script=document.createElement('script');script.src=lazyUrls[file]||'/'+file;script.async=false;script.onload=script.onerror=()=>resolve();document.head.appendChild(script);});
 const loads=needed.map(loadScript);
@@ -26,8 +29,8 @@ const domReady=new Promise(resolve=>{
  if(window.HAJIMI_CLASSIFICATION_DATA||document.readyState==='complete'){resolve();return;}
  document.addEventListener('DOMContentLoaded',resolve,{once:true});window.addEventListener('load',resolve,{once:true});
 });
-Promise.all([domReady,...loads]).then(main);
-function main(){
+Promise.all([figuresReady,domReady,...loads]).then(([illustrations])=>main(illustrations));
+function main(illustrations){
 const data=window.HAJIMI_CLASSIFICATION_DATA;
 const app=document.getElementById('classificationApp');
 if(!data||!Array.isArray(data.entries)||!app){if(app)app.textContent='分型资料暂时无法加载。';return;}
@@ -153,6 +156,14 @@ function details(d){
  if(d.id==='patella')mountPatellaAtlas();
  if(atlasItems[d.id])linkAtlas(atlasItems[d.id]);
  if(upperItems[d.id])linkAtlas(upperItems[d.id],true);
+ if(illustrations&&window.mountSubtypeFigures){
+  window.mountSubtypeFigures(app,illustrations,d.name);
+ }else if(isDossier){
+  const note=document.createElement('p');
+  note.className='class-section-sub';
+  note.textContent='配图暂时无法加载，可继续阅读分型，或从页首进入图谱。';
+  app.querySelector('.class-type-grid').before(note);
+ }
  const jump=hash=>{
   if(!/^#type-\d+$/.test(hash))return;
   const target=document.getElementById(hash.slice(1));
