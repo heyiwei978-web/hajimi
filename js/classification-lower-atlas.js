@@ -67,7 +67,9 @@
     advisory.append(node('summary','读图说明、来源与审核范围'),
       node('p','依据《洛克伍德－格林成人骨折》第 8 版中文三卷核订版。页码按中文印刷页。各版分型、复位质量、非手术前提与手术指征应分别核对。历史分型与重叠组合可在“分型对照”检索。'),
       node('p',upper?'U 号对应核订版条目与组内图号。图中移位、病灶及假体组件仅作示意。治疗分组依赖软组织、血运、功能、复位与影像等临床条件，开放伤、灌注受损和疑似筋膜室综合征需紧急评估。':'P 号引用原髌骨 AI 教学图，原审核范围仅限这 25 张。L 对应核订版条目，X 为补充情境。其余图卡及新增对照待医学审核。治疗分组只描述图例情境，不可据图量测、诊断或独立决定手术。开放伤、灌注异常和疑似筋膜室综合征需紧急评估。'),
-      node('p','图形包括原创矢量示意及骨表面模型的正交投影。三维示意保留解剖外形，另绘骨折、缺损与组件投影。虚线或着色提示需核实的区域，不能据此确定松动、病理诊断或愈合。'),
+      node('p',cards.some(card=>card.artwork==='realistic'&&!card.id.startsWith('P'))?
+        '写实插图由 AI 依据原教学图生成。部分原图参考骨表面模型投影。同一视角的全骨图与局部放大图取自同一张母图。不同视角和剖面图请按图注对照。插图没有测量比例，不能据此判断松动、病理诊断或愈合。':
+        '图形包括原创矢量示意及骨表面模型的正交投影。三维示意保留解剖外形，另绘骨折、缺损与组件投影。虚线或着色提示需核实的区域，不能据此确定松动、病理诊断或愈合。'),
       linkTo('https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html','BodyParts3D',true),
       document.createTextNode(', © The Database Center for Life Science licensed under '),
       linkTo('https://creativecommons.org/licenses/by/4.0/','CC Attribution 4.0 International',true));
