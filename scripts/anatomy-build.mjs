@@ -32,6 +32,10 @@ export function publishAnatomy(directory) {
     return '/assets/' + name;
   }
   const manifest = JSON.parse(read('../content/anatomy/manifest.json'));
+  if (manifest.tree !== 'IS-A' || manifest.review !== 'pending' ||
+      Object.keys(manifest.models).sort().join() !== 'body,left,right') {
+    throw new Error('Incomplete anatomy manifest');
+  }
   const viewer = publishViewer(emit);
   for (const [view, model] of Object.entries(manifest.models)) {
     if (!['body','left','right'].includes(view)) throw new Error('Unknown anatomy view');
@@ -44,8 +48,9 @@ export function publishAnatomy(directory) {
   }
   const url = emit('manifest.json', JSON.stringify(manifest));
   // Keep the small bilingual directory available even if model requests fail.
-  const parts = manifest.parts.map(({id, representation, en, zh, side, region, layer, key}) =>
-    ({id, representation, en, zh, side, region, layer, key}));
+  const parts = manifest.parts.map(({id, representation, en, zh, side, region, layer, key, sources}) =>
+    ({id, representation, en, zh, side, region, layer, key,
+      elements: sources.length === 1 ? sources[0].element : sources.length + ' 个元素'}));
   const data = JSON.stringify({viewer, parts, models: manifest.models}).replaceAll('<', '\\u003c');
   const page = new URL('anatomy.html', directory);
   const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url).replace('ANATOMY_DATA', () => data);

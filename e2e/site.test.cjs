@@ -4365,7 +4365,7 @@ test('orthopedic exam shows full editable tibial plateau text on selection and i
 // 同时跑不改变检查内容，只是更快；CI 作业有时间上限（见 .github/workflows/security-smoke.yml）。
 test('every page fits phone and tablet widths: no sideways scrolling and nothing cut off at the edges',async()=>{
   const pages=[...new Map(config.rewrites.filter(rule=>!/[:*]|.\/$/.test(rule.source)).map(rule=>[rule.destination,[rule.source]])).values()];
-  pages.push(['/404.html'],['/bl/guke','.ortho-disease-card'],['/bl/guke/TKA','#caseWorkspace .record-book-section'],
+  pages.push(['/anatomy', '#parts button'], ['/404.html'],['/bl/guke','.ortho-disease-card'],['/bl/guke/TKA','#caseWorkspace .record-book-section'],
     ['/classification/guke/femoral-neck','#class-types'],['/pathway?p=tha','#dynamicPathway .pathway-title-card'],
     ['/ecg/atlas'],['/search?q=房颤','section[aria-labelledby="site-search-ecg"] .site-search-hit']);
   const results=await Promise.allSettled([360,390,768].map(async width=>{
@@ -4433,6 +4433,107 @@ test('学习 → 骨科解剖：独立加载、左右切换、目录与只读分
       await page.getByText(/Schatzker/).first().waitFor();
       assert.equal(page.url(), base + '/classification/guke/tibial-plateau');
       assert.equal(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage])), before);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
+// Project the actual source patella's centre through the default orthographic
+// camera. Choosing the femur first ensures the canvas pick changes selection.
+test('骨科解剖：双侧髌骨源元素、画布点选、肌肉分层与可见性', async () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'content/anatomy/manifest.json')));
+  for (const width of [390, 1366]) {
+    const {page, context, errors} = await pageFor(width, {hasTouch: width === 390, isMobile: width === 390});
+    try {
+      const models = [];
+      page.on('request', r => { if (r.url().endsWith('.glb')) models.push(r.url()); });
+      await page.goto(base + '/anatomy');
+      const volume = page.locator('#volume');
+      const ready = async () => {
+        await volume.waitFor({state: 'visible'});
+        await settle(page);
+      };
+      await ready();
+      assert.equal(models.length, 1);
+      assert.match(models[0], /right-bone/);
+      for (const [view, femur, id, fj] of [['right','FMA24474','FMA24486','FJ3381'], ['left','FMA24475','FMA24487','FJ3275']]) {
+        await page.locator('[data-view="' + view + '"]').click();
+        await ready();
+        const entry = manifest.parts.find(p => p.id === id);
+        const [min, max] = entry.sources[0].bounds;
+        const camera = manifest.models[view];
+        const rect = await volume.boundingBox();
+        const scale = Math.min(rect.width/camera.width, rect.height/camera.height);
+        const position = {
+          x: rect.width/2 + ((min[0]+max[0])/2000-camera.center[0])*scale,
+          y: rect.height/2 - ((min[2]+max[2])/2000-camera.center[1])*scale
+        };
+        await page.locator('[data-id="' + femur + '"]').click();
+        assert.equal(await page.locator('#fma').textContent(), femur);
+        if (width === 390) await volume.tap({position});
+        else await volume.click({position});
+        assert.equal(await page.locator('#fma').textContent(), id);
+        assert.equal(await page.locator('#elements').textContent(), fj);
+        await page.locator('#muscle').click();
+        await ready();
+        assert.ok(models.some(url => url.includes(view + '-muscle')));
+        await page.locator('#bone').click();
+        await ready();
+        assert.match(await page.locator('#detailType').textContent(), /肌肉/);
+        await page.locator('#solo').click();
+        assert.equal(await page.locator('#solo').getAttribute('aria-pressed'), 'true');
+        await page.locator('#alpha').fill('45');
+        assert.equal(await page.locator('#alphaValue').textContent(), '45%');
+        await page.locator('#hidePart').click();
+        assert.equal(await page.locator('#hidePart').textContent(), '显示');
+        await page.locator('[data-id="' + femur + '"]').click();
+        await ready();
+        assert.equal(await page.locator('#bone').getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator('#fma').textContent(), femur);
+        await page.locator('#restore').click();
+        await ready();
+        assert.equal(await page.locator('#alphaValue').textContent(), '100%');
+      }
+      await page.locator('[data-view="body"]').click();
+      await ready();
+      assert.match(models.at(-1), /body-bone/);
+      const body = manifest.models.body;
+      const rect = await volume.boundingBox();
+      const scale = Math.min(rect.width/body.width, rect.height/body.height);
+      const [min, max] = manifest.parts.find(p => p.id === 'FMA24486').sources[0].bounds;
+      const position = {
+        x: rect.width/2 + ((min[0]+max[0])/2000-body.center[0])*scale,
+        y: rect.height/2 - ((min[2]+max[2])/2000-body.center[1])*scale
+      };
+      if (width === 390) await volume.tap({position});
+      else await volume.click({position});
+      assert.equal(await page.locator('#fma').textContent(), 'FMA24486');
+      await page.locator('#focusKnee').click();
+      await ready();
+      assert.equal(await page.locator('[data-view="right"]').getAttribute('aria-pressed'), 'true');
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
+test('骨科解剖：弱网、无 WebGL 及模型下载失败均保留真实投影和目录', async () => {
+  for (const failure of ['offline-model', 'webgl', 'save-data']) {
+    const {page, context, errors} = await pageFor(390);
+    try {
+      const glbs = [];
+      page.on('request', r => { if (r.url().endsWith('.glb')) glbs.push(r.url()); });
+      if (failure === 'offline-model') await page.route('**/*.glb', route => route.abort());
+      if (failure === 'webgl') await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+      if (failure === 'save-data') await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'connection', {value: {saveData: true}});
+      });
+      await page.goto(base + '/anatomy/?structure=FMA24477');
+      await page.waitForFunction(() => !document.querySelector('#projection').hidden && document.querySelector('#projection').naturalWidth > 0);
+      assert.equal(glbs.length, failure === 'offline-model' ? 1 : 0);
+      assert.equal(await page.locator('#fma').textContent(), 'FMA24477');
+      await page.fill('#filter', 'patella');
+      await page.locator('[data-id="FMA24487"]').click();
+      assert.equal(await page.locator('#representation').textContent(), 'BP8378');
       assert.deepEqual(errors, []);
     } finally { await context.close(); }
   }

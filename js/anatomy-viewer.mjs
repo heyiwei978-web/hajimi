@@ -90,6 +90,7 @@ export function makeViewer(canvas, onPick, onLoss) {
       if (!mesh.isMesh) return;
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
       mesh.material = new MeshStandardMaterial({roughness: .65});
+      mesh.userData.layer = layer;
       mesh.userData.base = new Color(layer === 'bone' ? 0xf1dfc7 : 0xc8564d);
       meshes.push(mesh);
     });
@@ -114,7 +115,9 @@ export function makeViewer(canvas, onPick, onLoss) {
       const material = mesh.material;
       if (mesh.name === selected) material.color.setHex(0x39c9cb);
       else material.color.copy(mesh.userData.base);
-      material.opacity = (opacity.get(mesh.name) ?? 100) / 100;
+      const muscle = mesh.userData.layer === 'muscle';
+      const baseOpacity = muscle && selected !== mesh.name ? 65 : 100;
+      material.opacity = (opacity.get(mesh.name) ?? baseOpacity) / 100;
       material.transparent = material.opacity < 1;
       material.depthWrite = !material.transparent;
     }

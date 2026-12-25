@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import struct
 import zipfile
 from pathlib import Path
@@ -73,17 +74,29 @@ def resolve(source, selection):
                 used.add(element)
                 path = names[element]
                 data = archive.read(path)
+                header = data[:1500].decode('utf-8', errors='replace')
+                fields = dict(re.findall(r'^# ([^:\n]+?)\s*:\s*([^\n]*)', header, re.M))
+                check(fields.get('File ID') == element and 'Bounds(mm)' in fields, f'Unexpected metadata in {path}')
+                if item.get('expectedElement'):
+                    check(fields.get('Concept ID') == fma and fields.get('Representation ID') == bp,
+                          f'Knee OBJ header mismatch: {path}')
                 mesh = trimesh.load(io.BytesIO(data), file_type='obj', force='mesh',
                                     skip_materials=True, process=False)
                 mesh.merge_vertices(merge_tex=True, merge_norm=True)
                 mesh.remove_unreferenced_vertices()
                 check(len(mesh.faces) and np.isfinite(mesh.vertices).all(), f'Invalid OBJ: {path}')
+                reported = np.array([float(x) for x in re.findall(r'-?\d+\.\d+', fields['Bounds(mm)'])])
+                check(reported.size == 6 and np.allclose(reported, mesh.bounds.ravel(), atol=1.5),
+                      f'Unexpected millimeter bounds in {path}')
                 meshes.append(mesh)
                 sources.append(dict(element=element, file=path, sha256=sha(data),
+                                    concept=fields.get('Concept ID'), representation=fields.get('Representation ID'),
                                     triangles=len(mesh.faces), bounds=mesh.bounds.tolist()))
             source_mesh = trimesh.util.concatenate(meshes)
             print(fma, bp, en, len(ids), len(source_mesh.faces), source_mesh.bounds.round(1).tolist())
             resolved.append((dict(item, sources=sources, review='pending'), meshes))
+    bones = {src['element'] for item, _ in resolved if item['layer'] == 'bone' for src in item['sources']}
+    check(set(elements['FMA5018']) <= bones, 'Overview missing a bone-organ element')
     return resolved, {p.name: sha(p.read_bytes()) for p in files}
 
 
@@ -231,10 +244,11 @@ def export(resolved, inputs, output):
                     license='https://creativecommons.org/licenses/by/4.0/',
                     notice='https://dbarchive.biosciencedbc.jp/update_histories/180',
                     review='pending', inputs=inputs, models=models,
-                    transform='OBJ (x,y,z) to glTF (x,z,-y) / 1000. Per-element decimation, no mirroring.',
+                    transform='OBJ millimeters (x,y,z) to glTF meters (x,z,-y) / 1000. No viewer-generated mirrors.',
+                    reduction='Per ELEMENT allocation by triangle count, minimum target 72. Body 1600, knee 15000 per concept.',
                     parts=list(index.values()))
     (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
-                                         encoding='utf-8')
+                                         encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

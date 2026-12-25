@@ -66,6 +66,7 @@
     $('partEnglish').textContent = p.en;
     $('fma').textContent = p.id;
     $('representation').textContent = p.representation;
+    $('elements').textContent = p.elements;
     $('partTools').hidden = !active;
     $('hidePart').textContent = visible(p) ? '隐藏' : '显示';
     $('solo').textContent = state.solo ? '退出单显' : '单独显示';
@@ -76,8 +77,7 @@
     $('focusKnee').hidden = !body || !knee(p);
     if (knee(p)) $('focusKnee').textContent = '进入' + views[p.side] + '详情 →';
     $('atlasLink').hidden = p.key !== 'tibia';
-    $('scope').textContent = !models[state.view] ? '仅供核对名称与索引。全身骨架、膝关节几何和肌肉分层待接入。'
-      : body ? '全身仅供骨性定位。可选左右膝查看局部，其他区域精细结构待补。'
+    $('scope').textContent = body ? '全身仅供骨性定位。可选左右膝查看局部，其他区域精细结构待补。'
       : '仅展示所列骨骼与部分肌肉。前后交叉韧带、半月板等结构待补。左右按模型自身区分。';
     directory();
     if (active) scene.style(state);
@@ -90,12 +90,9 @@
     $('dimension').hidden = !available;
     $('dimension').textContent = '加载三维';
     $('stageStatus').textContent = reason;
-    const model = models[state.view];
-    poster.hidden = !model;
-    if (model) {
-      poster.alt = views[state.view] + '骨骼正面投影，静态图';
-      poster.src = model.poster.url;
-    }
+    poster.hidden = false;
+    poster.alt = views[state.view] + '骨骼正面投影，静态图';
+    poster.src = models[state.view].poster.url;
     render();
   }
   poster.onerror = () => {
@@ -109,15 +106,19 @@
     fallback('三维上下文丢失，请刷新重试。');
   }
 
+  function canRender() {
+    try {
+      return viewer && canvas.getContext('webgl2', {alpha: true, antialias: true});
+    } catch {
+      return false;
+    }
+  }
+
   async function load(reset = false) {
     request?.abort();
     const model = models[state.view];
-    if (!model) {
-      available = false;
-      return fallback('模型待核验，当前仅提供文字目录。');
-    }
     if (flat || !available) return fallback('静态骨骼图 · 可用目录查阅结构');
-    if (!scene && (!viewer || !canvas.getContext('webgl2', {alpha: true, antialias: true}))) {
+    if (!scene && !canRender()) {
       available = false;
       return fallback('不支持 WebGL 2，已切换到二维骨骼图。');
     }
@@ -143,7 +144,8 @@
       mode = '3d';
       if (reset) scene.orient();
       else scene.resize();
-      $('stageStatus').textContent = '拖动旋转 · 双指或滚轮缩放 · 点击选取';
+      $('stageStatus').textContent = '拖动旋转\n' +
+        (matchMedia('(pointer: coarse)').matches ? '双指缩放' : '滚轮缩放') + '\n点击选取';
       render();
     } catch {
       if (!controller.signal.aborted) fallback('三维加载失败，可用目录或重试三维。');
@@ -172,15 +174,17 @@
     state.selected = p.id;
     state.solo = false;
     state.hidden.delete(p.id);
-    if (mode === '3d' && !state.layers.has(p.layer)) {
+    if (!state.layers.has(p.layer)) {
       state.layers.add(p.layer);
-      load();
-    } else render();
+      if (mode !== 'flat') return load();
+    }
+    render();
   }
   for (const tab of tabs) tab.onclick = () => {
     const view = tab.dataset.view;
     const current = byId.get(state.selected);
-    const pair = view === 'body' ? (current.layer === 'bone' ? current : null)
+    const pair = view === 'body'
+      ? current.layer === 'bone' ? current : parts.find(p => p.key === 'patella' && p.side === current.side)
       : parts.find(p => p.key === current.key && p.side === view && knee(p));
     changeView(view, pair);
   };
@@ -198,6 +202,7 @@
   $('larger').onclick = () => scene.zoom(1.25);
   $('smaller').onclick = () => scene.zoom(.8);
   for (const layer of Object.keys(layers)) $(layer).onclick = () => {
+    if (state.solo) scene.orient();
     state.solo = false;
     if (state.layers.has(layer)) {
       state.layers.delete(layer);
@@ -212,6 +217,7 @@
   $('hidePart').onclick = () => {
     const p = byId.get(state.selected);
     if (!visible(p)) return choose(p.id);
+    if (state.solo) scene.orient();
     state.solo = false;
     state.hidden.add(p.id);
     render();
@@ -251,11 +257,6 @@
       $('parts').querySelector('[aria-current=true]')?.focus({preventScroll: true});
     }
   };
-  if (!models.body) {
-    const bodyTab = document.querySelector('[data-view="body"]');
-    bodyTab.textContent = '全身待补';
-    bodyTab.disabled = true;
-  }
   const initial = byId.get(new URLSearchParams(location.search).get('structure'));
   changeView(initial ? (knee(initial) ? initial.side : 'body') : 'right', initial);
 })();

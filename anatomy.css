@@ -30,10 +30,9 @@
 #dimension{right:12px;top:10px}
 .ana-camera:not([hidden]){right:12px;bottom:14px;display:grid;gap:6px}
 .ana-camera :is(#larger,#smaller){font-size:20px;line-height:1}
-#stageStatus{left:12px;bottom:14px;max-width:calc(100% - 88px);padding:5px 10px;border-radius:6px;pointer-events:none}
+#stageStatus{left:12px;bottom:14px;max-width:28%;white-space:pre-line;text-wrap:balance;padding:5px 10px;border-radius:6px;pointer-events:none}
 .ana-controls,.ana-list-title,.ana-alpha,.ana-data div{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ana-controls{padding:10px 12px}
-.ana-controls{flex-wrap:wrap}
+.ana-controls{padding:10px 12px;flex-wrap:wrap}
 .ana-controls div,.ana-actions{display:flex;gap:7px}
 .ana-controls :is(#restore,#lookup){border:0;color:var(--ds-blue);padding:6px}
 .ana-panel{padding:16px}

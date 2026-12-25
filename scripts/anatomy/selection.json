@@ -68,5 +68,7 @@
   {"id": "FMA23467", "representation": "BP8233", "zh": "右尺骨", "en": "right ulna", "key": "ulna", "side": "right", "region": "上肢", "layer": "bone"},
   {"id": "FMA23468", "representation": "BP9070", "zh": "左尺骨", "en": "left ulna", "key": "ulna", "side": "left", "region": "上肢", "layer": "bone"},
   {"id": "FMA16586", "representation": "BP8768", "zh": "右髋骨", "en": "right hip bone", "key": "hip-bone", "side": "right", "region": "骨盆", "layer": "bone"},
-  {"id": "FMA16587", "representation": "BP8950", "zh": "左髋骨", "en": "left hip bone", "key": "hip-bone", "side": "left", "region": "骨盆", "layer": "bone"}
+  {"id": "FMA16587", "representation": "BP8950", "zh": "左髋骨", "en": "left hip bone", "key": "hip-bone", "side": "left", "region": "骨盆", "layer": "bone"},
+  {"id": "FMA54736", "representation": "BP8414", "zh": "下鼻甲", "en": "inferior nasal concha", "key": "inferior-nasal-concha", "side": "group", "region": "头颈", "layer": "bone"},
+  {"id": "FMA45096", "representation": "BP8273", "zh": "足部籽骨", "en": "sesamoid bone of foot", "key": "foot-sesamoid", "side": "group", "region": "足部", "layer": "bone"}
 ]

@@ -88,6 +88,12 @@ is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
 KIND, either express or implied.
 
 
+## BodyParts3D 4.0
+
+BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+
+The [official IS-A archive](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) supplies the anatomy meshes. See the [license](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) and [correction of older OBJ headers](https://dbarchive.biosciencedbc.jp/update_histories/180). Changes include structure selection, vertex merging, simplification, axis and unit conversion, GLB export, shading, highlighting and 2D projection. The screenshots in docs/anatomy-preview use these derivatives. See the [source manifest](content/anatomy/manifest.json) and [conversion notes](docs/anatomy-preview.md).
+
 ## Three.js 0.180.0
 
 Only the anatomy viewer loads the self-hosted modules from https://github.com/mrdoob/three.js/tree/r180, including OrbitControls, GLTFLoader and BufferGeometryUtils.
