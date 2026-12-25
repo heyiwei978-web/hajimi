@@ -119,6 +119,13 @@
           "FMA45957": 3842,
           "FMA45960": 3052
         }
+      },
+      "fascia": {
+        "sha256": "d074205a75d63c3b59fac73a6a49714bf41c3a7d4f9e002465e03d1a22874529",
+        "bytes": 206872,
+        "triangles": {
+          "FMA58776": 17172
+        }
       }
     },
     "left": {
@@ -160,11 +167,18 @@
           "FMA45958": 3842,
           "FMA45961": 3052
         }
+      },
+      "fascia": {
+        "sha256": "af96899bdfeba72a4f69efbd149dda096c3883d7f61fd79e00ec812f9d74716d",
+        "bytes": 206868,
+        "triangles": {
+          "FMA58777": 17172
+        }
       }
     }
   },
   "transform": "OBJ millimeters (x,y,z) to glTF meters (x,z,-y) / 1000. No viewer-generated mirrors.",
-  "reduction": "Per ELEMENT allocation by triangle count, minimum target 72. Body 1600, knee 15000 per concept.",
+  "reduction": "Per ELEMENT allocation by triangle count, minimum target 72. Body 1600, knee 15000 per concept. Fascia retains all faces.",
   "parts": [
     {
       "id": "FMA24474",
@@ -1248,6 +1262,74 @@
               116.992,
               -5.80911,
               423.261
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA58776",
+      "representation": "BP5628",
+      "zh": "右髂胫束",
+      "en": "right iliotibial tract",
+      "key": "iliotibial-tract",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "fascia",
+      "expectedElement": "FJ1423",
+      "sources": [
+        {
+          "element": "FJ1423",
+          "file": "isa_BP3D_4.0_obj_99/FJ1423.obj",
+          "sha256": "95808077a49e7c023ce324cc22b6da80d32c09cbcade1ed67529977d3b912a5a",
+          "concept": "FMA58776",
+          "representation": "BP5628",
+          "triangles": 17172,
+          "bounds": [
+            [
+              -162.519,
+              -113.37,
+              314.287
+            ],
+            [
+              -91.8024,
+              -32.6369,
+              945.152
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA58777",
+      "representation": "BP8856",
+      "zh": "左髂胫束",
+      "en": "left iliotibial tract",
+      "key": "iliotibial-tract",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "fascia",
+      "expectedElement": "FJ1423M",
+      "sources": [
+        {
+          "element": "FJ1423M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1423M.obj",
+          "sha256": "8824cc2bf1090d9d450a1fadcacd4ce8d396bc038b0ad1809b3401c0a6baa7f1",
+          "concept": "FMA58777",
+          "representation": "BP8856",
+          "triangles": 17172,
+          "bounds": [
+            [
+              91.8023,
+              -113.37,
+              314.287
+            ],
+            [
+              162.519,
+              -32.6368,
+              945.152
             ]
           ]
         }

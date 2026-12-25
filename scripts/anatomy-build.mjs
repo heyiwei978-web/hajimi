@@ -39,16 +39,16 @@ export function publishAnatomy(directory) {
   }
   const viewer = publishViewer(emit);
   const detail = JSON.parse(read('../content/anatomy/detail/manifest.json'));
-  if (detail.archive !== '20110915' || detail.review !== 'pending' || detail.parts.length !== 32 ||
+  if (detail.archive !== '20110915' || detail.review !== 'pending' || detail.parts.length !== 34 ||
       !/^[0-9a-f]{64}$/.test(detail.inputs['BodyParts3D_3.0_obj_95.zip']) ||
       Object.keys(detail.models).sort().join() !== 'left,right') {
     throw new Error('Incomplete detailed anatomy manifest');
   }
   function publishModels(source, fine) {
     for (const [view, model] of Object.entries(source.models)) {
-      const layers = view === 'body' ? ['bone','poster'] : ['bone','muscle','poster'];
+      const layers = view === 'body' ? ['bone','poster'] : ['bone','muscle','fascia','poster'];
       for (const layer of layers) {
-        const compressed = fine && layer === 'muscle';
+        const compressed = fine && (layer === 'muscle' || layer === 'fascia');
         const ext = layer === 'poster' ? '.webp' : compressed ? '.glb.gz' : '.glb';
         const name = view + '-' + layer + ext;
         const file = (fine ? 'detail/' : '') + name;

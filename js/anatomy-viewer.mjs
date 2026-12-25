@@ -1,29 +1,109 @@
 import {
-  Box3, Color, DirectionalLight, Group, HemisphereLight, MeshStandardMaterial,
-  OrthographicCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer
+  Box3, DirectionalLight, Group, HemisphereLight, MeshBasicMaterial, MeshStandardMaterial,
+  OrthographicCamera, PCFSoftShadowMap, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
 } from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
-export function makeViewer(canvas, onPick, onLoss) {
+// Keep the tissue colour and baked visibility on the selected surface.
+// With an orthographic camera the viewing direction is constant in eye space.
+function tissue(mesh, layer) {
+  const material = new MeshStandardMaterial({
+    color: {bone: 0xf0dfc8, muscle: 0xb94e42, fascia: 0xf3cc86}[layer],
+    roughness: layer === 'bone' ? .64 : .69,
+    vertexColors: Boolean(mesh.geometry.attributes.color)
+  });
+  const accent = mesh.userData.accent = {value: 0};
+  material.onBeforeCompile = shader => {
+    shader.uniforms.accent = accent;
+    shader.fragmentShader = 'uniform float accent;\n' + shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      'float rim = 1.0 - abs(normal.z);\n' +
+      'outgoingLight = mix(outgoingLight, vec3(0.017, 0.68, 0.63), accent * (0.09 + 0.84 * smoothstep(0.24, 0.83, rim)));\n' +
+      '#include <opaque_fragment>'
+    );
+  };
+  return material;
+}
+
+export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
   const renderer = new WebGLRenderer({canvas, alpha: true, antialias: true});
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.01, 20);
   const controls = new OrbitControls(camera, canvas);
   controls.minZoom = 0.25;
   controls.maxZoom = 12;
   controls.screenSpacePanning = true;
+  controls.zoomToCursor = true;
   const root = new Group();
   const light = new DirectionalLight(0xfff4e2, 2.25);
-  light.position.set(-4, 6, 5);
+  // One camera-relative soft shadow. Only opaque surfaces cast into it.
+  renderer.shadowMap.type = PCFSoftShadowMap;
+  light.castShadow = true;
+  light.shadow.mapSize.set(1024, 1024);
+  light.shadow.normalBias = .00045;
+  light.shadow.bias = -.00006;
+  light.shadow.intensity = .58;
+  Object.assign(light.shadow.camera, {near: .05, far: 1.8});
   const rim = new DirectionalLight(0xc4eaff, 1.7);
   rim.position.set(3, 2, -4);
   const fill = new HemisphereLight(0xffffff, 0xabbed6, 1.35);
   // Orbit the key and rim with the eye. In particular an inferior view of the
   // condyles should not leave every surface facing away from the key light.
-  camera.add(light, rim);
-  scene.add(root, fill, camera);
+  camera.add(rim);
+  scene.add(root, fill, camera, light, light.target);
+
+  // At rest only, render the pickable surfaces to a small depth-tested mask.
+  // A label on a bounding box could point outside the bone or through a muscle.
+  const mask = new WebGLRenderTarget(1, 1);
+  const white = new MeshBasicMaterial({color: 0xffffff});
+  const black = new MeshBasicMaterial({color: 0});
+  let marked, pendingLabel;
+  function label() {
+    if (!marked || canvas.hidden || !marked.visible || !marked.userData.pickable) return;
+    const width = 180, height = Math.round(width * canvas.clientHeight / canvas.clientWidth);
+    if (!Number.isFinite(height) || !height || height > 720) return;
+    mask.setSize(width, height);
+    const pixels = new Uint8Array(width * height * 4);
+    const saved = root.children.map(mesh => [mesh, mesh.material, mesh.visible]);
+    try {
+      for (const [mesh] of saved) {
+        if (!mesh.userData.pickable) mesh.visible = false;
+        mesh.material = mesh === marked ? white : black;
+      }
+      renderer.shadowMap.autoUpdate = false;
+      renderer.setRenderTarget(mask);
+      renderer.render(scene, camera);
+      renderer.readRenderTargetPixels(mask, 0, 0, width, height, pixels);
+    } finally {
+      renderer.setRenderTarget(null);
+      renderer.shadowMap.autoUpdate = true;
+      for (const [mesh, material, visible] of saved) {
+        mesh.material = material;
+        mesh.visible = visible;
+      }
+    }
+    // Distance to the silhouette, preferring the centre of the field on ties.
+    const depth = new Uint16Array(width * height);
+    for (let i = width; i < depth.length; i++) {
+      if (pixels[i * 4] && i % width) depth[i] = 1 + Math.min(depth[i - 1], depth[i - width]);
+    }
+    // Leave room for a 5 CSS pixel marker even at a thin occlusion edge.
+    let best = 0, score = Math.max(1, 6 * width / canvas.clientWidth);
+    for (let i = depth.length - width - 1; i >= 0; i--) {
+      if (!depth[i]) continue;
+      const x = i % width, y = Math.floor(i / width);
+      depth[i] = Math.min(depth[i], 1 + depth[i + 1], 1 + depth[i + width], width - x, height - y);
+      const weight = depth[i] - .01 * Math.hypot(x - width / 2, y - height / 2);
+      if (weight > score) {
+        score = weight;
+        best = i;
+      }
+    }
+    if (best) onAnchor(marked.name, (best % width + .5) / width, 1 - (Math.floor(best / width) + .5) / height);
+    else onAnchor(marked.name);
+  }
 
   // Static while idle. Controls, resize and state changes share a single frame.
   let frame = 0;
@@ -32,7 +112,19 @@ export function makeViewer(canvas, onPick, onLoss) {
     if (frame || canvas.hidden) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      if (!canvas.hidden) renderer.render(scene, camera);
+      if (canvas.hidden) return;
+      clearTimeout(pendingLabel);
+      onAnchor(null);
+      light.target.position.copy(controls.target);
+      light.position.set(-.48, .54, .52).applyQuaternion(camera.quaternion).add(controls.target);
+      const radius = Math.max(.09, Math.min(.75, Math.max(camera.top, camera.right) / camera.zoom));
+      const shadow = light.shadow.camera;
+      if (shadow.right !== radius) {
+        Object.assign(shadow, {left: -radius, right: radius, top: radius, bottom: -radius});
+        shadow.updateProjectionMatrix();
+      }
+      renderer.render(scene, camera);
+      if (marked) pendingLabel = setTimeout(label, 110);
     });
   }
   function resize() {
@@ -44,13 +136,19 @@ export function makeViewer(canvas, onPick, onLoss) {
     camera.right = half * w / h;
     camera.left = -camera.right;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+    // Supersample small 1x viewports as well, with a bounded render budget.
+    const density = Math.min(2, Math.max(pixelRatio, Math.sqrt(1_250_000 / (w * h))));
+    renderer.setSize(Math.round(w * density), Math.round(h * density), false);
     redraw();
   }
-  function orient(back = false) {
+  function orient(direction = 'front', side) {
     controls.target.fromArray(model.center);
     camera.position.copy(controls.target);
-    camera.position.z += back ? -3 : 3;
+    if (direction === 'lateral' || direction === 'medial') {
+      // Source X is positive towards the model's left. Look in from the
+      // outside of the selected leg for a lateral view, inside for medial.
+      camera.position.x += (side === 'right' ? -3 : 3) * (direction === 'lateral' ? 1 : -1);
+    } else camera.position.z += direction === 'back' ? -3 : 3;
     camera.zoom = 1;
     camera.far = 20;
     controls.update();
@@ -58,7 +156,13 @@ export function makeViewer(canvas, onPick, onLoss) {
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
-  controls.addEventListener('change', redraw);
+  let interacting = false;
+  controls.addEventListener('start', () => { interacting = true; });
+  controls.addEventListener('end', () => { interacting = false; });
+  controls.addEventListener('change', () => {
+    if (interacting) onRotate();
+    redraw();
+  });
   canvas.addEventListener('webglcontextlost', onLoss);
 
   const ray = new Raycaster();
@@ -77,7 +181,8 @@ export function makeViewer(canvas, onPick, onLoss) {
     const p = new Vector2((event.clientX - rect.left) / rect.width * 2 - 1,
       1 - (event.clientY - rect.top) / rect.height * 2);
     ray.setFromCamera(p, camera);
-    const hit = ray.intersectObjects(root.children, false).find(item => item.object.visible);
+    ray.far = camera.far;
+    const hit = ray.intersectObjects(root.children.filter(m => m.visible && m.userData.pickable), false)[0];
     if (hit) onPick(hit.object.name);
   });
 
@@ -102,12 +207,8 @@ export function makeViewer(canvas, onPick, onLoss) {
     gltf.scene.traverse(mesh => {
       if (!mesh.isMesh) return;
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
-      mesh.material = new MeshStandardMaterial({
-        roughness: layer === 'bone' ? .62 : .74,
-        vertexColors: Boolean(mesh.geometry.attributes.color)
-      });
+      mesh.material = tissue(mesh, layer);
       mesh.userData.layer = layer;
-      mesh.userData.base = new Color(layer === 'bone' ? 0xf1dfc7 : 0xc8564d);
       meshes.push(mesh);
     });
     if (!meshes.length) throw new Error('Empty model');
@@ -124,9 +225,10 @@ export function makeViewer(canvas, onPick, onLoss) {
       const previous = model;
       model = next;
       const fine = model.fine;
-      fill.intensity = fine ? 1.0 : 1.35;
-      light.intensity = fine ? 2.65 : 2.25;
-      rim.intensity = fine ? 2.15 : 1.7;
+      renderer.shadowMap.enabled = Boolean(fine);
+      fill.intensity = fine ? .85 : 1.25;
+      light.intensity = fine ? 2.88 : 2.4;
+      rim.intensity = fine ? 1.9 : 1.65;
       if (previous) {
         // Keep the orbit and zoom for direct density comparisons. Each scene
         // uses its own measured joint centre, with no registration of meshes.
@@ -137,18 +239,24 @@ export function makeViewer(canvas, onPick, onLoss) {
       } else orient();
     }
   }
-  function style({selected, hidden, solo, opacity, layers}) {
+  function style({selected, hidden, solo, opacity, pierce, labels}) {
+    marked = labels ? root.children.find(mesh => mesh.name === selected) : null;
     for (const mesh of root.children) {
       mesh.visible = !hidden.has(mesh.name) && (!solo || selected === mesh.name);
       const material = mesh.material;
-      if (mesh.name === selected && !solo) material.color.setHex(0x39c9cb);
-      else material.color.copy(mesh.userData.base);
-      const muscle = mesh.userData.layer === 'muscle';
-      const overlay = muscle && layers.has('bone') && selected !== mesh.name;
-      const baseOpacity = overlay ? (model.fine ? 84 : 65) : 100;
-      material.opacity = (opacity.get(mesh.name) ?? baseOpacity) / 100;
-      material.transparent = material.opacity < 1;
+      const through = pierce && mesh.userData.layer !== 'bone';
+      mesh.userData.pickable = !through;
+      mesh.userData.accent.value = mesh.name === selected && !solo ? 1 : 0;
+      material.opacity = through ? .12 : (opacity.get(mesh.name) ?? 100) / 100;
+      // Three's OPAQUE shader forces alpha=1. Recompile only on transitions
+      // across that boundary, never while dragging within the translucent range.
+      const translucent = material.opacity < 1;
+      if (material.transparent !== translucent) {
+        material.transparent = translucent;
+        material.needsUpdate = true;
+      }
       material.depthWrite = !material.transparent;
+      mesh.castShadow = mesh.receiveShadow = Boolean(model.fine) && !material.transparent;
     }
     redraw();
   }

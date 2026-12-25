@@ -42,7 +42,7 @@ test('GLB 节点逐个匹配区域、层和侧别，单区域不超过 5 MB', ()
     const poster = file(view + '-poster.webp');
     assert.equal(digest(poster), model.poster.sha256);
     let total = poster.length;
-    for (const layer of view === 'body' ? ['bone'] : ['bone', 'muscle']) {
+    for (const layer of view === 'body' ? ['bone'] : ['bone', 'muscle', 'fascia']) {
       const bytes = file(view + '-' + layer + '.glb');
       total += bytes.length;
       assert.equal(digest(bytes), model[layer].sha256);
@@ -62,8 +62,8 @@ test('GLB 节点逐个匹配区域、层和侧别，单区域不超过 5 MB', ()
         if (view !== 'body') assert.equal(pos.min[0] + pos.max[0] > 0, view === 'left');
         const count = gltf.accessors[primitive.indices].count;
         assert.equal(count, model[layer].triangles[node.name] * 3);
-        if (view !== 'body' && layer === 'bone') {
-          // No reduction on the local bones. Validate both the frame and the
+        if (view !== 'body' && (layer === 'bone' || layer === 'fascia')) {
+          // No reduction on the local bones or the iliotibial tract. Validate both the frame and the
           // retained triangle count against the source OBJ, not just node names.
           const [source] = expected.find(p => p.id === node.name).sources;
           const [lo, hi] = source.bounds;

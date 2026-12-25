@@ -4631,3 +4631,101 @@ test('骨科解剖：不支持解压时使用轻量版，精细肌肉下载失�
     } finally { await context.close(); }
   }
 });
+
+test('骨科解剖：标注可见性、筋膜独立来源、三层透视选骨与侧向骨面', async () => {
+  for (const width of [390, 1366]) {
+    const {page, context, errors} = await pageFor(width, {hasTouch: width === 390, isMobile: width === 390});
+    try {
+      const canvas = page.locator('#volume'), marker = page.locator('#marker');
+      const requests = [];
+      page.on('request', r => { if (r.url().includes('fascia-')) requests.push(r.url()); });
+      const ready = async () => {
+        await canvas.waitFor({state: 'visible'});
+        await settle(page);
+      };
+      const toggle = async id => {
+        await page.locator('#' + id).click();
+        await ready();
+      };
+      const angle = async value => {
+        await page.locator('#angle').selectOption(value);
+        await ready();
+      };
+      await page.goto(base + '/anatomy');
+      await ready();
+      for (const [side, name, fma, fj, femur, patella] of [
+        ['right', '右', 'FMA58776', 'FJ1423', 'FMA24474', 'FMA24486'],
+        ['left', '左', 'FMA58777', 'FJ1423M', 'FMA24475', 'FMA24487']
+      ]) {
+        await page.locator('[data-view="' + side + '"]').click();
+        await ready();
+        await marker.waitFor({state: 'visible'});
+        assert.equal(await marker.locator('text').textContent(), name + '髌骨');
+        // A sliver of the patella is visible in the bone-only posterior view.
+        // Verify complete occlusion with the posterior muscle layer enabled.
+        await toggle('muscle');
+        await angle('back');
+        await page.waitForFunction(() => document.getElementById('labels').title.includes('被遮挡'));
+        assert.ok(await marker.isHidden(), 'The patella must not be labelled through muscle');
+        await angle('front');
+        assert.ok(!requests.some(url => url.includes(side + '-fascia-')));
+        await toggle('fascia');
+        assert.match(requests.at(-1), new RegExp('detail-' + side + '-fascia-.*glb.gz$'));
+        await angle('lateral');
+        await marker.waitFor({state: 'visible'});
+        assert.equal(await marker.locator('text').textContent(), name + '髂胫束');
+        assert.equal(await page.locator('#elements').textContent(), fma + '.obj');
+        await toggle('labels');
+        assert.ok(await marker.isHidden());
+        await angle('front');
+        const box = await canvas.boundingBox();
+        // The anterior thigh covers the femoral shaft. Test the very same
+        // rendered pixel before and after switching to the bone-only ray.
+        const position = {x: box.width / 2, y: box.height * .2};
+        const pick = () => width === 390 ? canvas.tap({position}) : canvas.click({position});
+        const green = async () => {
+          const clip = {x: box.x + position.x - 3, y: box.y + position.y - 3, width: 6, height: 6};
+          const png = await page.screenshot({clip});
+          return page.evaluate(async encoded => {
+            const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+            const img = await createImageBitmap(new Blob([bytes], {type: 'image/png'}));
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
+            let sum = 0;
+            for (let i = 1; i < pixels.length; i += 4) sum += pixels[i];
+            return 4 * sum / pixels.length;
+          }, png.toString('base64'));
+        };
+        const covered = await green();
+        await pick();
+        assert.match(await page.locator('#detailType').textContent(), /肌肉/);
+        await toggle('pierce');
+        assert.ok(await green() > covered + 25, 'The overlay must actually become translucent');
+        // Entering this mode may already focus the femur. Start on a different
+        // bone so that the next assertion requires an actual ray intersection.
+        await page.locator('[data-id="' + patella + '"]').click();
+        assert.equal(await page.locator('#fma').textContent(), patella);
+        await pick();
+        assert.equal(await page.locator('#fma').textContent(), femur);
+        await angle('patella');
+        assert.equal(await page.locator('#fma').textContent(), patella);
+        assert.equal(await page.locator('#solo').getAttribute('aria-pressed'), 'true');
+        assert.doesNotMatch(await page.locator('#stageStatus').textContent(), /局部裁切/);
+        await angle('tibia');
+        assert.match(await page.locator('#stageStatus').textContent(), /局部裁切/);
+        await toggle('homeView');
+        assert.equal(await page.locator('#solo').getAttribute('aria-pressed'), 'false');
+        await page.locator('[data-id="' + fma + '"]').click();
+        await toggle('lite');
+        assert.equal(await page.locator('#elements').textContent(), fj);
+        assert.ok(requests.at(-1).includes(side + '-fascia-') && !requests.at(-1).includes('detail-'));
+        await toggle('restore');
+        await toggle('fine');
+        assert.equal(await page.locator('#fascia').getAttribute('aria-pressed'), 'false');
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});

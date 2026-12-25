@@ -31,6 +31,8 @@
   {"id": "FMA45958", "representation": "BP9217", "zh": "左腓肠肌内侧头", "en": "medial head of left gastrocnemius", "key": "gastrocnemius-medial", "side": "left", "region": "膝关节", "layer": "muscle", "expectedElement": "FJ1397M"},
   {"id": "FMA45960", "representation": "BP5541", "zh": "右腓肠肌外侧头", "en": "lateral head of right gastrocnemius", "key": "gastrocnemius-lateral", "side": "right", "region": "膝关节", "layer": "muscle", "expectedElement": "FJ1394"},
   {"id": "FMA45961", "representation": "BP7939", "zh": "左腓肠肌外侧头", "en": "lateral head of left gastrocnemius", "key": "gastrocnemius-lateral", "side": "left", "region": "膝关节", "layer": "muscle", "expectedElement": "FJ1394M"},
+  {"id": "FMA58776", "representation": "BP5628", "zh": "右髂胫束", "en": "right iliotibial tract", "key": "iliotibial-tract", "side": "right", "region": "膝关节", "layer": "fascia", "expectedElement": "FJ1423"},
+  {"id": "FMA58777", "representation": "BP8856", "zh": "左髂胫束", "en": "left iliotibial tract", "key": "iliotibial-tract", "side": "left", "region": "膝关节", "layer": "fascia", "expectedElement": "FJ1423M"},
   {"id": "FMA52734", "representation": "BP8209", "zh": "额骨", "en": "frontal bone", "key": "frontal-bone", "side": "group", "region": "头颈", "layer": "bone"},
   {"id": "FMA9613", "representation": "BP9058", "zh": "顶骨", "en": "parietal bone", "key": "parietal-bone", "side": "group", "region": "头颈", "layer": "bone"},
   {"id": "FMA52735", "representation": "BP9177", "zh": "枕骨", "en": "occipital bone", "key": "occipital-bone", "side": "group", "region": "头颈", "layer": "bone"},

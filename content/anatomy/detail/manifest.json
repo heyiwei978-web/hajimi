@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "dataset": "BodyParts3D 3.0",
   "archive": "20110915",
   "reductionPercent": 95,
@@ -15,7 +15,7 @@
   },
   "review": "pending",
   "transform": "XYZ to (X,Z,-Y) / 1000. Millimetre scale inferred from bounds. No mirroring.",
-  "processing": "Merge coincident vertices. Retain all bone faces. Per-bone ambient visibility (128 rays). Muscle QEM target 26% with topology and normal preservation, gzip.",
+  "processing": "Merge coincident vertices. Retain all bone faces. Per-bone ambient visibility (128 rays). Muscle and fascia QEM target 26% with topology and normal preservation, gzip.",
   "models": {
     "right": {
       "center": [
@@ -59,6 +59,15 @@
           "FMA22591": 2976,
           "FMA45957": 16840,
           "FMA45960": 12766
+        }
+      },
+      "fascia": {
+        "bytes": 569106,
+        "sha256": "0f540d8c65d79a1077e265b93df167b13dab5078fc18778ae7a9f38e2c844596",
+        "glbBytes": 759868,
+        "glbSha256": "659756461dda03cfa2ff1062b7f07629ac4f1b55f6a208f0d5475ae9d41490f3",
+        "triangles": {
+          "FMA58776": 63260
         }
       }
     },
@@ -104,6 +113,15 @@
           "FMA22592": 2906,
           "FMA45958": 16936,
           "FMA45961": 12664
+        }
+      },
+      "fascia": {
+        "bytes": 571809,
+        "sha256": "0558f79e575114599319288cf3dace79363901f60c0a1f49420fc399e95090c0",
+        "glbBytes": 764908,
+        "glbSha256": "7387fc8a411a402e5ce9b62a06761deb660a4e998bb5d57dd98a4ad0c3440488",
+        "triangles": {
+          "FMA58777": 63670
         }
       }
     }
@@ -1116,6 +1134,70 @@
       "relativeVolumeChange": 0.00020708181371520418,
       "outputTriangles": 12664,
       "outputVertices": 6334
+    },
+    {
+      "id": "FMA58776",
+      "key": "iliotibial-tract",
+      "en": "right iliotibial tract",
+      "zh": "右髂胫束",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "fascia",
+      "file": "BodyParts3D_3.0_obj_95/FMA58776.obj",
+      "sha256": "0f98a68e273def2f0df44fbb1faec5e6a2b774f5bccc78b684066bf481c06f81",
+      "bytes": 17361507,
+      "vertices": 126539,
+      "triangles": 243308,
+      "review": "pending",
+      "bounds": [
+        [
+          -156.677,
+          -125.102,
+          366.87
+        ],
+        [
+          -87.5441,
+          -46.0753,
+          952.83
+        ]
+      ],
+      "uniquePositions": 121652,
+      "maxBoundsChangeMm": 0.010603094599161977,
+      "relativeVolumeChange": 1.9731830226521474e-05,
+      "outputTriangles": 63260,
+      "outputVertices": 31628
+    },
+    {
+      "id": "FMA58777",
+      "key": "iliotibial-tract",
+      "en": "left iliotibial tract",
+      "zh": "左髂胫束",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "fascia",
+      "file": "BodyParts3D_3.0_obj_95/FMA58777.obj",
+      "sha256": "4a656571b9b0e44a24ef4ef849dfaf0a93c1dc8dc2a8fa9b5313c4eab3b3a335",
+      "bytes": 17283172,
+      "vertices": 125612,
+      "triangles": 244884,
+      "review": "pending",
+      "bounds": [
+        [
+          86.2338,
+          -125.099,
+          366.889
+        ],
+        [
+          155.361,
+          -46.0999,
+          952.823
+        ]
+      ],
+      "uniquePositions": 122450,
+      "maxBoundsChangeMm": 0.07837222961359203,
+      "relativeVolumeChange": 4.924285934559958e-05,
+      "outputTriangles": 63670,
+      "outputVertices": 31843
     }
   ]
 }

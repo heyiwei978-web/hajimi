@@ -225,7 +225,7 @@ def export(resolved, inputs, output):
             model[layer] = dict(sha256=sha(data), bytes=len(data), **stats)
             print(name, len(data), 'bytes')
 
-        for layer in ['bone'] if view == 'body' else ['bone', 'muscle']:
+        for layer in ['bone'] if view == 'body' else ['bone', 'muscle', 'fascia']:
             meshes = {}
             for item, source_meshes in resolved:
                 if layer != item['layer']:
@@ -234,7 +234,7 @@ def export(resolved, inputs, output):
                     continue
                 # Simplify each ELEMENT independently, retaining separate small bones.
                 total = sum(len(m.faces) for m in source_meshes)
-                target = 1600 if view == 'body' else 15000
+                target = total if layer == 'fascia' else (1600 if view == 'body' else 15000)
                 simplified = [simplify(m, max(72, round(target*len(m.faces)/total))) for m in source_meshes]
                 mesh = trimesh.util.concatenate(simplified)
                 mesh.vertices = mesh.vertices[:, [0, 2, 1]] * [.001, .001, -.001]
@@ -255,7 +255,7 @@ def export(resolved, inputs, output):
                     notice='https://dbarchive.biosciencedbc.jp/update_histories/180',
                     review='pending', inputs=inputs, models=models,
                     transform='OBJ millimeters (x,y,z) to glTF meters (x,z,-y) / 1000. No viewer-generated mirrors.',
-                    reduction='Per ELEMENT allocation by triangle count, minimum target 72. Body 1600, knee 15000 per concept.',
+                    reduction='Per ELEMENT allocation by triangle count, minimum target 72. Body 1600, knee 15000 per concept. Fascia retains all faces.',
                     parts=list(index.values()))
     (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
                                          encoding='utf-8', newline='\n')

@@ -19,7 +19,7 @@ test('3.0 直接映射官方原子器官文件，独立于 4.0 的 BP、FJ 和�
     assert.match(detail.inputs[f], /^[0-9a-f]{64}$/);
   }
   const entries = new Map(lite.parts.filter(p => p.region === '膝关节').map(p => [p.id, p]));
-  assert.equal(entries.size, 32);
+  assert.equal(entries.size, 34);
   assert.equal(new Set(detail.parts.map(p => p.sha256)).size, entries.size);
   for (const p of detail.parts) {
     const old = entries.get(p.id);
@@ -36,6 +36,10 @@ test('3.0 直接映射官方原子器官文件，独立于 4.0 的 BP、FJ 和�
   }
   assert.equal(entries.size, 0);
   assert.deepEqual(Object.keys(detail.models).sort(), ['left','right']);
+  const fascia = detail.parts.filter(p => p.layer === 'fascia');
+  assert.deepEqual(fascia.map(p => [p.id, p.side, p.triangles, p.outputTriangles]), [
+    ['FMA58776','right',243308,63260], ['FMA58777','left',244884,63670]
+  ]);
   assert.deepEqual(detail.parts.filter(p => p.key === 'patella').map(p => p.outputTriangles), [1334,1338]);
 });
 
@@ -59,13 +63,13 @@ function checkEdges(indices, vertexCount) {
   for (const count of edges.values()) assert.equal(count, 0);
 }
 
-test('精细模型的双层 GLB、封闭边、骨骼坐标、三角面、投影以及 5 MB 预算', () => {
+test('精细模型的三层 GLB、封闭边、骨骼坐标、三角面、投影以及 5 MB 预算', () => {
   for (const side of ['right', 'left']) {
     const model = detail.models[side];
     const poster = file('detail/' + side + '-poster.webp');
     assert.equal(sha(poster), model.poster.sha256);
     let total = poster.length;
-    for (const layer of ['bone','muscle']) {
+    for (const layer of ['bone','muscle','fascia']) {
       const asset = model[layer];
       const data = file('detail/' + side + '-' + layer + (layer === 'bone' ? '.glb' : '.glb.gz'));
       assert.equal(data.length, asset.bytes);

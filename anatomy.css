@@ -30,7 +30,18 @@
 .ana-screen canvas:active{cursor:grabbing}
 .ana-screen button,.ana-screen #stageStatus,.ana-screen #orientation{color:var(--ds-blue-50);background:color-mix(in srgb,var(--ds-ink) 85%,transparent);font-size:12px}
 .ana-screen button{border-color:color-mix(in srgb,var(--ds-line) 25%,transparent);padding:5px 9px}
-#orientation,#dimension,.ana-camera,#stageStatus{position:absolute}
+#orientation,#dimension,.ana-camera,#stageStatus,#angle,#marker,#pierce,#labels{position:absolute}
+#angle{field-sizing:content;top:10px;left:12px;padding:0 6px;min-height:40px;border:1px solid color-mix(in srgb,var(--ds-line) 25%,transparent);color:var(--ds-blue-50);background:var(--ds-ink);border-radius:9px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#angle option,#angle optgroup{background:var(--ds-surface);color:var(--ds-text)}
+#labels{top:10px;right:88px}
+#pierce{bottom:14px;left:12px}
+#marker{inset:0;pointer-events:none;color:var(--ds-blue-100)}
+#marker circle{fill:var(--ds-blue)}
+#marker polyline{filter:drop-shadow(0 1px 1px var(--ds-ink))}
+#marker rect{fill:var(--ds-blue-50)}
+#marker text{font-size:13px;font-weight:650;fill:var(--ds-blue-strong)}
+#stageStatus:empty{display:none}
+#pierce:not([hidden])~#stageStatus{bottom:60px}
 #orientation{top:14px;left:14px;padding:5px 10px;border-radius:6px;font-weight:650;pointer-events:none}
 #dimension{right:12px;top:10px}
 .ana-camera:not([hidden]){right:12px;bottom:14px;display:grid;gap:6px}
@@ -39,6 +50,12 @@
 .ana-controls,.ana-list-title,.ana-alpha,.ana-data div{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ana-controls{padding:10px 12px;flex-wrap:wrap}
 .ana-controls div,.ana-actions{display:flex;gap:7px}
+.ana-controls button{padding-inline:10px}
+@media(max-width:374px){
+  .ana-controls,.ana-controls div{gap:3px}
+  .ana-controls{padding-inline:6px}
+  .ana-controls button{padding-inline:7px}
+}
 .ana-controls :is(#restore,#lookup){border:0;color:var(--ds-blue);padding:6px}
 .ana-panel{padding:16px}
 .ana-caption,.ana-list-title span,.ana-data dt,.ana-credit,.ana-note,#partEnglish{font-size:13px;color:var(--ds-muted)}
@@ -91,6 +108,6 @@
   #parts{max-height:none}
 }
 @media print{
-  .ana-directory,.ana-camera:not([hidden]),.ana-controls,.ana-views,.anatomy button,#alpha,.ana-alpha,#stageStatus{display:none}
+  .ana-directory,#angle,.ana-camera:not([hidden]),.ana-controls,.ana-views,.anatomy button,#alpha,.ana-alpha,#stageStatus{display:none}
   .ana-layout{display:block}
 }
