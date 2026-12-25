@@ -1,4 +1,4 @@
-"""Build only the approved subset of a local, unmodified BodyParts3D 4.0 archive."""
+"""Prepare an unreviewed teaching subset of a local, unmodified BodyParts3D 4.0 archive."""
 import argparse
 import csv
 import hashlib
@@ -37,7 +37,10 @@ def rows(file):
                 yield [value.strip() for value in row]
 
 
-def resolve(source, tree, selection):
+def resolve(source, selection):
+    # IS-A includes the thigh and calf muscles. BP identifiers from PART-OF
+    # are not interchangeable, even where both trees point to the same FJ.
+    tree = 'isa'
     files = [source / f'{tree}_{suffix}' for suffix in
              ('parts_list_e.txt', 'element_parts.txt', 'BP3D_4.0_obj_99.zip')]
     concepts = {}
@@ -62,6 +65,8 @@ def resolve(source, tree, selection):
             check(bp == item['representation'] and en == item['en'], f'Index changed: {fma}')
             ids = elements.get(fma, [])
             check(ids, f'No ELEMENT mapping: {fma}')
+            if 'expectedElement' in item:
+                check(ids == [item['expectedElement']], f'Unexpected ELEMENT: {fma} {ids}')
             meshes, sources = [], []
             for element in sorted(ids):
                 check(element not in used, f'Duplicate ELEMENT {element}')
@@ -222,7 +227,7 @@ def export(resolved, inputs, output):
                 save('poster', projection(meshes, model))
             save(layer, encode_glb(meshes), triangles={f: len(m.faces) for f, m in meshes.items()})
         check(sum(a['bytes'] for a in model.values() if isinstance(a, dict)) <= 5_000_000, 'Size limit')
-    manifest = dict(version='1.0', dataset='BodyParts3D 4.0', credit=CREDIT, source=SOURCE,
+    manifest = dict(version='1.0', dataset='BodyParts3D 4.0', tree='IS-A', credit=CREDIT, source=SOURCE,
                     license='https://creativecommons.org/licenses/by/4.0/',
                     notice='https://dbarchive.biosciencedbc.jp/update_histories/180',
                     review='pending', inputs=inputs, models=models,
@@ -235,11 +240,10 @@ def export(resolved, inputs, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
-    parser.add_argument('--tree', choices=['partof', 'isa'], default='partof')
     parser.add_argument('--inspect', action='store_true')
     parser.add_argument('--out', type=Path, default=HERE.parents[1] / 'content/anatomy')
     args = parser.parse_args()
     records = json.loads((HERE / 'selection.json').read_text(encoding='utf-8'))
-    items, hashes = resolve(args.source, args.tree, records)
+    items, hashes = resolve(args.source, records)
     if not args.inspect:
         export(items, hashes, args.out)
