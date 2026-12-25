@@ -94,6 +94,7 @@
     const active = mode === '3d';
     const high = detailedView();
     $('quality').hidden = body;
+    $('openFocus').hidden = !active || !high || !visible(p) || typeof dialog.showModal !== 'function';
     $('orientation').hidden = active;
     $('marker').hidden = true;
     $('angle').hidden = $('labels').hidden = !active;
@@ -170,6 +171,7 @@
     render();
   };
   function lost() {
+    if (dialog.open) dialog.close();
     available = false;
     fallback('三维上下文丢失，请刷新重试。');
   }
@@ -385,6 +387,102 @@
     } else {
       $('parts').querySelector('[aria-current=true]')?.focus({preventScroll: true});
     }
+  };
+  const dialog = $('closeUp');
+  let focusIndex, focus;
+  function focusStatus(source, message) {
+    const {part, entry} = focus;
+    const bone = part.layer === 'bone';
+    $('focusSource').setAttribute('aria-pressed', String(source));
+    $('focusStandard').setAttribute('aria-pressed', String(!source));
+    const older = bone && source;
+    const note = bone ? (older ? '2009 归档 · 独立单骨' : '精细 3.0 · 单骨') : '3.0 · 膝周局部裁切';
+    const numbers = entry && (source ? entry.triangles : entry.baselineTriangles);
+    const suffix = numbers ? ' · ' + numbers.toLocaleString('zh-CN') + (bone ? ' 面（整骨）' : ' 面') : '';
+    $('focusStatus').textContent = message || note + suffix;
+    $('focusNote').textContent = bone
+      ? '两版独立居中，密度不代表医学准确度。' + (part.key === 'patella' ? '整骨显示。' : '仅显示关节端。') +
+        (older && part.key === 'femur' ? '含内壳，外表面 ' + entry.outerTriangles.toLocaleString('zh-CN') + ' 面。' : '')
+      : '同一 3.0 模型，比较膝周原面和简化面。裁切边缘不代表结构起止点。';
+    $('focusTerms').hidden = !focusIndex;
+    if (focusIndex) {
+      const terms = older ? focusIndex.bone : focusIndex.soft;
+      $('focusCredit').textContent = terms.credit + ' · ' + (source ? entry.file : part.id + '.obj') +
+        ' · 坐标转换、合并重合顶点、压缩' + (!source && !bone ? '、简化' : '');
+      $('focusConditions').textContent = older
+        ? 'Standard License · ' + terms.license + '\nAdditional License\n' + terms.additional.join('\n') : '';
+      $('focusLicense').href = terms.terms;
+    }
+  }
+  async function requestSurface() {
+    const here = focus;
+    here.controller?.abort();
+    const controller = here.controller = new AbortController();
+    const {signal} = controller;
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    $('focusSource').disabled = true;
+    focusStatus(false, '正在加载单个结构，当前网格可旋转…');
+    try {
+      if (!focusIndex) {
+        const response = await fetch($('focusManifest').href, {signal});
+        if (!response.ok) throw new Error('Missing close-up index');
+        const data = await response.json();
+        signal.throwIfAborted();
+        focusIndex = data;
+      }
+      const {part} = here;
+      const entry = focusIndex.parts[part.id];
+      if (entry.id !== part.id || entry.side !== part.side || entry.layer !== part.layer ||
+          entry.source !== (part.layer === 'bone' ? '20090209' : '20110915') ||
+          !entry.url.startsWith('/assets/anatomy-focus-' + part.id + '-')) throw new Error('Invalid close-up');
+      here.entry = entry;
+      await here.view.replace(entry, signal);
+      signal.throwIfAborted();
+      focusStatus(true);
+    } catch {
+      if (focus === here && here.controller === controller) {
+        here.view.standard();
+        focusStatus(false, '特写加载失败，已保留当前网格。点右侧选项重试。');
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (focus === here && here.controller === controller) $('focusSource').disabled = false;
+    }
+  }
+  $('openFocus').onclick = () => {
+    if (focus || !detailedView() || mode !== '3d') return;
+    const part = byId.get(state.selected);
+    $('focusName').textContent = part.zh + ' · 特写';
+    $('focusStandard').textContent = part.layer === 'bone' ? '精细 3.0' : '简化面';
+    $('focusSource').textContent = part.layer === 'bone' ? '2009 骨面' : '原始面';
+    $('focusTerms').open = false;
+    dialog.showModal();
+    focus = {part, view: scene.closeUp(part, $('focusSlot')), label: canvas.getAttribute('aria-label')};
+    canvas.setAttribute('aria-label', part.zh + '独立特写，可拖动旋转和缩放。');
+    requestSurface();
+  };
+  $('focusStandard').onclick = () => {
+    const current = focus.controller;
+    focus.controller = null;
+    current?.abort();
+    $('focusSource').disabled = false;
+    focus.view.standard();
+    focusStatus(false);
+  };
+  $('focusSource').onclick = () => {
+    if ($('focusSource').getAttribute('aria-pressed') !== 'true') requestSurface();
+  };
+  $('focusReset').onclick = () => focus.view.reset();
+  $('focusIn').onclick = () => scene.zoom(1.25);
+  $('focusOut').onclick = () => scene.zoom(.8);
+  $('leaveFocus').onclick = () => dialog.close();
+  dialog.onclose = () => {
+    if (!focus) return;
+    focus.controller?.abort();
+    focus.view.close();
+    canvas.setAttribute('aria-label', focus.label);
+    focus = null;
+    render();
   };
   const initial = byId.get(new URLSearchParams(location.search).get('structure'));
   changeView(initial ? (knee(initial) ? initial.side : 'body') : 'right', initial);

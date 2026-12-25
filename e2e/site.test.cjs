@@ -4729,3 +4729,115 @@ test('骨科解剖：标注可见性、筋膜独立来源、三层透视选骨�
     } finally { await context.close(); }
   }
 });
+
+test('骨科解剖：按需单结构特写、原视角切换、缓存及退出恢复', async () => {
+  for (const width of [390, 1366]) {
+    const {page, context, errors} = await pageFor(width, {hasTouch: width === 390, isMobile: width === 390});
+    try {
+      // No Network Information API. Opening the atlas must not prefetch high-resolution files.
+      await page.addInitScript(() => Object.defineProperty(navigator, 'connection', {value: undefined}));
+      const requested = [];
+      page.on('request', r => { if (r.url().includes('anatomy-focus-')) requested.push(r.url()); });
+      await page.goto(base + '/study');
+      await page.locator('a[href="/anatomy"]').click();
+      const atlas = page.locator('.ana-stage #volume');
+      const ready = async () => {
+        await atlas.waitFor({state: 'visible'});
+        await settle(page);
+      };
+      const active = async () => {
+        await page.locator('#focusSource[aria-pressed="true"]').waitFor({state: 'visible'});
+        await settle(page);
+      };
+      const click = id => page.locator('#' + id).click();
+      await ready();
+      assert.deepEqual(requested, []);
+      await click('openFocus');
+      await active();
+      assert.ok(await page.locator('#focusSlot #volume').isVisible());
+      assert.equal(await atlas.count(), 0);
+      assert.equal(requested.length, 2);
+      assert.ok(requested[1].includes('FMA24486-'));
+      assert.match(await page.locator('#focusStatus').textContent(), /2009/);
+      await click('focusIn');
+      await click('focusStandard');
+      assert.match(await page.locator('#focusStatus').textContent(), /精细 3.0/);
+      await click('focusSource');
+      await active();
+      await page.keyboard.press('Escape');
+      await ready();
+      assert.equal(await page.locator('#fma').textContent(), 'FMA24486');
+      await click('openFocus');
+      await active();
+      assert.equal(requested.length, 2);
+      await click('leaveFocus');
+      await ready();
+      await page.locator('[data-view="left"]').click();
+      await ready();
+      await click('muscle');
+      await ready();
+      await click('fascia');
+      await ready();
+      await page.locator('#alpha').fill('65');
+      await page.locator('#angle').selectOption('lateral');
+      await click('openFocus');
+      await active();
+      assert.ok(requested.at(-1).includes('FMA58777-'));
+      assert.match(await page.locator('#focusStatus').textContent(), /膝周局部裁切/);
+      assert.match(await page.locator('#focusCredit').textContent(), /CC BY 4\.0/);
+      assert.ok(await page.locator('#closeUp').evaluate(d => d.scrollWidth <= d.clientWidth));
+      await click('leaveFocus');
+      await ready();
+      assert.equal(await page.locator('#alpha').inputValue(), '65');
+      assert.equal(await page.locator('#angle').inputValue(), 'lateral');
+      for (const layer of ['bone', 'muscle', 'fascia']) {
+        assert.equal(await page.locator('#' + layer).getAttribute('aria-pressed'), 'true');
+      }
+      await click('lite');
+      await ready();
+      assert.ok(await page.locator('#openFocus').isHidden());
+      assert.equal(requested.length, 3);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
+test('骨科解剖：特写下载失败和中途退出保留原场景，可重试', async () => {
+  const {page, context, errors} = await pageFor(390, {hasTouch: true, isMobile: true});
+  try {
+    let attempt = 0;
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    const match = '**/anatomy-focus-FMA38932-*.glb.gz';
+    await page.route(match, async route => {
+      attempt++;
+      if (attempt === 1) return route.abort();
+      if (attempt === 2) {
+        await gate;
+        return route.abort();
+      }
+      return route.continue();
+    });
+    await page.goto(base + '/anatomy?structure=FMA38932');
+    const atlas = page.locator('.ana-stage #volume');
+    await atlas.waitFor({state: 'visible'});
+    await page.locator('#openFocus').click();
+    await page.waitForFunction(() => document.getElementById('focusStatus').textContent.includes('失败'));
+    assert.ok(await page.locator('#focusSlot #volume').isVisible());
+    assert.equal(await page.locator('#focusStandard').getAttribute('aria-pressed'), 'true');
+    const blocked = page.waitForRequest(match);
+    await page.locator('#focusSource').click();
+    await blocked;
+    await page.locator('#leaveFocus').click();
+    await atlas.waitFor({state: 'visible'});
+    release();
+    assert.equal(await page.locator('#fma').textContent(), 'FMA38932');
+    await page.locator('#openFocus').click();
+    await page.locator('#focusSource[aria-pressed="true"]').waitFor({state: 'visible'});
+    assert.equal(attempt, 3);
+    await page.locator('#leaveFocus').click();
+    await atlas.waitFor({state: 'visible'});
+    assert.ok(await page.locator('#projection').isHidden());
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});

@@ -1,6 +1,6 @@
 import {
   Box3, DirectionalLight, Group, HemisphereLight, MeshBasicMaterial, MeshStandardMaterial,
-  OrthographicCamera, PCFSoftShadowMap, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
+  OrthographicCamera, PCFSoftShadowMap, Plane, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
 } from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -107,7 +107,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
 
   // Static while idle. Controls, resize and state changes share a single frame.
   let frame = 0;
-  let model;
+  let model, inspecting = false;
   function redraw() {
     if (frame || canvas.hidden) return;
     frame = requestAnimationFrame(() => {
@@ -160,7 +160,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
   controls.addEventListener('start', () => { interacting = true; });
   controls.addEventListener('end', () => { interacting = false; });
   controls.addEventListener('change', () => {
-    if (interacting) onRotate();
+    if (interacting && !inspecting) onRotate();
     redraw();
   });
   canvas.addEventListener('webglcontextlost', onLoss);
@@ -175,7 +175,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
     if (start && Math.hypot(start.clientX - event.clientX, start.clientY - event.clientY) > 5) start = null;
   });
   canvas.addEventListener('pointerup', event => {
-    if (!start || start.pointerId !== event.pointerId) return;
+    if (inspecting || !start || start.pointerId !== event.pointerId) return;
     start = null;
     const rect = canvas.getBoundingClientRect();
     const p = new Vector2((event.clientX - rect.left) / rect.width * 2 - 1,
@@ -190,8 +190,8 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
   // so a slow muscle request cannot join bones from another source or side.
   const loader = new GLTFLoader();
   const cache = new Map();
-  async function load(asset, layer, signal) {
-    if (cache.has(asset.url)) return cache.get(asset.url);
+  async function load(asset, layer, signal, store = cache) {
+    if (store.has(asset.url)) return store.get(asset.url);
     const response = await fetch(asset.url, {signal});
     if (!response.ok) throw new Error('GLB request failed');
     let bytes = await response.arrayBuffer();
@@ -213,7 +213,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
     });
     if (!meshes.length) throw new Error('Empty model');
     signal.throwIfAborted();
-    cache.set(asset.url, meshes);
+    store.set(asset.url, meshes);
     return meshes;
   }
   async function show(next, layers, signal) {
@@ -299,5 +299,119 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
   function isSurface() {
     return camera.far < 20;
   }
-  return {show, style, orient, zoom, resize, fit, surface, isSurface};
+  // Move the existing canvas into the dialog. Only one mesh is attached,
+  // including during rapid switches or when returning to the three-layer view.
+  const surfaces = new Map();
+  function closeUp(part, slot) {
+    const meshes = root.children.slice();
+    const original = meshes.find(m => m.name === part.id);
+    const snapshot = {
+      model, target: controls.target.clone(), position: camera.position.clone(),
+      zoom: camera.zoom, far: camera.far, parent: canvas.parentNode, next: canvas.nextSibling
+    };
+    const bone = part.layer === 'bone';
+    const level = model.center[1];
+    const baseline = original.clone(false);
+    baseline.material = tissue(baseline, part.layer);
+    const key = part.key, sign = part.side === 'right' ? -1 : 1;
+    let current, centre;
+    const span = {patella: .058, fibula: .063, tibia: .108, femur: .115}[key] || .105;
+    const direction = new Vector3(0, 0, 1);
+    if (key === 'patella' || /^(popliteus|semimembranosus|semitendinosus|gastrocnemius)/.test(key)) direction.z = -1;
+    if (key === 'tibia' || key === 'femur') direction.set(0, key === 'tibia' ? 1 : -1, .001);
+    if (key === 'fibula') direction.set(sign, .5, .25);
+    if (/^(iliotibial|biceps|vastus-lateralis)/.test(key)) direction.set(sign, 0, .15);
+    if (/^(sartorius|vastus-medialis)/.test(key)) direction.set(-sign, 0, .4);
+    direction.normalize().multiplyScalar(3);
+    inspecting = true;
+    clearTimeout(pendingLabel);
+    marked = null;
+    slot.append(canvas);
+    renderer.localClippingEnabled = true;
+    model = {width: span, height: bone ? span : .128, fine: true};
+
+    function reset() {
+      controls.target.copy(centre);
+      camera.position.copy(centre).add(direction);
+      camera.zoom = 1;
+      camera.far = 20;
+      controls.update();
+      resize();
+    }
+    function display(mesh) {
+      const geometry = mesh.geometry;
+      if (!geometry.boundingBox) geometry.computeBoundingBox();
+      const box = geometry.boundingBox;
+      const end = key === 'femur' ? box.min.y : box.max.y;
+      const low = !bone ? level - .075 : key === 'femur' ? end : end - .075;
+      const high = !bone ? level + .075 : key === 'femur' ? end + .075 : end;
+      const planes = [new Plane(new Vector3(0, 1, 0), -low), new Plane(new Vector3(0, -1, 0), high)];
+      mesh.material.clippingPlanes = key === 'patella' ? null : planes;
+      mesh.material.clipShadows = true;
+      mesh.visible = mesh.castShadow = mesh.receiveShadow = true;
+      root.clear();
+      root.add(mesh);
+      // For 3.0 soft tissue keep exactly the same camera. Each independent
+      // 2009 bone is centred from its own extrema, never registered to 3.0.
+      if (bone || !centre) {
+        const local = new Box3(), point = new Vector3();
+        const positions = geometry.attributes.position;
+        for (let i = 0; i < positions.count; i++) {
+          point.fromBufferAttribute(positions, i);
+          if (point.y >= low && point.y <= high) local.expandByPoint(point);
+        }
+        const next = local.getCenter(new Vector3());
+        if (centre) {
+          const delta = next.clone().sub(centre);
+          camera.position.add(delta);
+          controls.target.add(delta);
+        }
+        centre = next;
+      }
+      if (!current) reset();
+      else {
+        controls.update();
+        redraw();
+      }
+      current = mesh;
+    }
+    display(baseline);
+    return {
+      reset,
+      standard: () => display(baseline),
+      async replace(asset, signal) {
+        const loaded = await load(asset, part.layer, signal, surfaces);
+        signal.throwIfAborted();
+        if (loaded.length !== 1 || loaded[0].name !== part.id) throw new Error('Structure mismatch');
+        display(loaded[0]);
+        // Bounded GPU cache. Eviction never disposes the main atlas buffers.
+        surfaces.delete(asset.url);
+        surfaces.set(asset.url, loaded);
+        while (surfaces.size > 2) {
+          const oldest = surfaces.keys().next().value;
+          for (const mesh of surfaces.get(oldest)) {
+            mesh.material.dispose();
+            mesh.geometry.dispose();
+          }
+          surfaces.delete(oldest);
+        }
+      },
+      close() {
+        root.clear();
+        root.add(...meshes);
+        baseline.material.dispose();
+        renderer.localClippingEnabled = false;
+        snapshot.parent.insertBefore(canvas, snapshot.next);
+        model = snapshot.model;
+        controls.target.copy(snapshot.target);
+        camera.position.copy(snapshot.position);
+        camera.zoom = snapshot.zoom;
+        camera.far = snapshot.far;
+        controls.update();
+        inspecting = false;
+        resize();
+      }
+    };
+  }
+  return {show, style, orient, zoom, resize, fit, surface, isSurface, closeUp};
 }

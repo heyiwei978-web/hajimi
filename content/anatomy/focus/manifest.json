@@ -1,0 +1,1452 @@
+{
+  "version": "1.0",
+  "review": "pending",
+  "bandMm": 75,
+  "transform": "XYZ to (X,Z,-Y)/1000. Merge coincident points, float32, gzip. No mirroring.",
+  "bone": {
+    "archive": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20090209/BodyParts3D-vtk-0.1.zip",
+    "terms": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20090209/README_e.html#Sec3",
+    "inputs": {
+      "partsList.txt": "21ae9f53d23033f7ad8a7f1e72c27b8affb4c88b7f74b1f2f50086a3e1690f43",
+      "README_e.html": "a732a5a84513f2d98f66e776cd29fd0899c5fe2f2da7190730ea0878c96c2a66"
+    },
+    "credit": "BodyParts3D, Copyright© 2008 The Database Center for Life Science licensed by CC Attribution-Share Alike 2.1 Japan",
+    "license": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+    "additional": [
+      "1. You must display this Additional License along with the Standard License when distributing any derivative work based on part of whole of the data from this database.",
+      "2. When you conduct research by using this database, and describe the research results in an article or paper, you always need to cite this database, and specify the name and URL of this database in the article or paper.",
+      "3.You need to contact the Licensor shown below to request a license for use of this database or any part thereof not licensed under the Standard License and the above Additional License.",
+      "Research Organization of Information and Systems, Database Center for Life Science, info [at] dbcls [dot] rois [dot] ac [dot] jp"
+    ],
+    "use": "Isolated VTK bones only. All faces, per-bone ambient visibility. No registration."
+  },
+  "soft": {
+    "archive": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/BodyParts3D_3.0_obj_95.zip",
+    "inputs": {
+      "README_e.html": "6b555cb60621ab5ceaeab9b6dd0eda8cdf1828b993b77e7289684450656daf43",
+      "parts_list_e.txt": "824a34ed939a53375037d0d68b88ad2b63b1f0ae15a585632af2a63c2ab2e4af",
+      "composite_parts.txt": "17cd3611eb6b46558f983f890273fdb19f93806150ed95f6611acf4b81e90bc2",
+      "BodyParts3D_3.0_obj_95.zip": "4d9459548a723f528df26df62e7debf5dc24c58d983dc4f1889e02117dad2ded"
+    },
+    "terms": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html#Sec3",
+    "credit": "BodyParts3D, Copyright© The Database Center for Life Science, licensed under CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "use": "Entire source faces intersecting +/-75 mm from knee level. Open boundaries."
+  },
+  "parts": {
+    "FMA24474": {
+      "id": "FMA24474",
+      "key": "femur",
+      "en": "right femur",
+      "zh": "右股骨",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "bone",
+      "source": "20090209",
+      "phase": "2.0",
+      "file": "BodyParts3D-vtk-0.1/FMA24474.vtk",
+      "sha256": "35765ed36e77b3010d832a8a5fe0c4a7fdfb1294e7d42bb03819761e49b6ef2a",
+      "sourceTriangles": 46802,
+      "bounds": [
+        [
+          -145.546,
+          -110.61,
+          402.839
+        ],
+        [
+          -40.2947,
+          -29.2076,
+          843.121
+        ]
+      ],
+      "review": "pending",
+      "outerTriangles": 22698,
+      "baselineTriangles": 12990,
+      "outerAreaMm2": 59406.437227215676,
+      "baselineAreaMm2": 59402.227638006734,
+      "bytes": 434967,
+      "digest": "70989b8ae59d353024b8da26c064d6601939830b2096d7bc7cfd6312905da5dd",
+      "glbBytes": 657136,
+      "glbSha256": "0de46fa5f36cab9d09111da17acd3adefd201338e9af62cb9d7774a52c38f86b",
+      "triangles": 46802,
+      "vertices": 23405
+    },
+    "FMA24475": {
+      "id": "FMA24475",
+      "key": "femur",
+      "en": "left femur",
+      "zh": "左股骨",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "bone",
+      "source": "20090209",
+      "phase": "2.0",
+      "file": "BodyParts3D-vtk-0.1/FMA24475.vtk",
+      "sha256": "d07af6d59cb1ef058f3ee6ac242b9a1a29c68279f342f17f4a80a2c3c7c01b17",
+      "sourceTriangles": 47074,
+      "bounds": [
+        [
+          44.7343,
+          -111.684,
+          402.366
+        ],
+        [
+          145.078,
+          -32.3358,
+          843.035
+        ]
+      ],
+      "review": "pending",
+      "outerTriangles": 23044,
+      "baselineTriangles": 13202,
+      "outerAreaMm2": 59385.895038650895,
+      "baselineAreaMm2": 59326.1957894643,
+      "bytes": 433236,
+      "digest": "89e610ab72dd594bf65d790750fa3b8f823fa785cc836c35ab08010dd70bcbe2",
+      "glbBytes": 660944,
+      "glbSha256": "5c7e2b9cb5fbab9b8d3ce03b65aec4026cb976213f40681b10136cacb1d90e80",
+      "triangles": 47074,
+      "vertices": 23541
+    },
+    "FMA24477": {
+      "id": "FMA24477",
+      "key": "tibia",
+      "en": "right tibia",
+      "zh": "右胫骨",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "bone",
+      "source": "20090209",
+      "phase": "2.0",
+      "file": "BodyParts3D-vtk-0.1/FMA24477.vtk",
+      "sha256": "db55253a220101b9e19fbdcacec7b4f906e13e2b72242694f290518add526ed6",
+      "sourceTriangles": 13782,
+      "bounds": [
+        [
+          -124.058,
+          -97.4615,
+          63.4249
+        ],
+        [
+          -48.0293,
+          -23.0695,
+          409.349
+        ]
+      ],
+      "review": "pending",
+      "outerTriangles": 13782,
+      "baselineTriangles": 6850,
+      "outerAreaMm2": 39933.69103234308,
+      "baselineAreaMm2": 39772.85393927293,
+      "bytes": 129322,
+      "digest": "0a8e6b2d6683d67be7fe77e032240b5e9bbe1867dcc94d266f6ef04253ff7103",
+      "glbBytes": 194824,
+      "glbSha256": "788752820c9b34d941a4eaa43811e0b8fef1cad3185e07abd533873f588930b0",
+      "triangles": 13782,
+      "vertices": 6893
+    },
+    "FMA24478": {
+      "id": "FMA24478",
+      "key": "tibia",
+      "en": "left tibia",
+      "zh": "左胫骨",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "bone",
+      "source": "20090209",
+      "phase": "2.0",
+      "file": "BodyParts3D-vtk-0.1/FMA24478.vtk",
+      "sha256": "6c6572da3e247e8f18462f40515d07406f712921b97d56472d0ac1f17323f17a",
+      "sourceTriangles": 14046,
+      "bounds": [
+        [
+          53.4736,
+          -99.4997,
+          62.7244
+        ],
+        [
+          129.229,
+          -25.5602,
+          408.638
+        ]
+      ],
+      "review": "pending",
+      "outerTriangles": 14046,
+      "baselineTriangles": 6822,
+      "outerAreaMm2": 39906.617902784055,
+      "baselineAreaMm2": 39706.186508640705,
+      "bytes": 129876,
+      "digest": "31ba4f8c14d4488c00d205fd2fb708ef102f9e5b2f949f2ef980da8217f0cd6b",
+      "glbBytes": 198516,
+      "glbSha256": "932b97d3af611e68db8d603f8ebb3b321e5b40a218ecffc8c95b5245e3acf39d",
+      "triangles": 14046,
+      "vertices": 7025
+    },
+    "FMA24486": {
+      "id": "FMA24486",
+      "key": "patella",
+      "en": "right patella",
+      "zh": "右髌骨",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "bone",
+      "source": "20090209",
+      "phase": "2.0",
+      "file": "BodyParts3D-vtk-0.1/FMA24486.vtk",
+      "sha256": "ad1a1418a09c06389bf063ab15dcced37af99cea88c113e129e8d8b522d02b8d",
+      "sourceTriangles": 2670,
+      "bounds": [
+        [
+          -106.647,
+          -107.36,
+          399.4
+        ],
+        [
+          -65.0338,
+          -86.3304,
+          438.481
+        ]
+      ],
+      "review": "pending",
+      "outerTriangles": 2670,
+      "baselineTriangles": 1334,
+      "outerAreaMm2": 3256.9856816565034,
+      "baselineAreaMm2": 3252.025623151565,
+      "bytes": 25372,
+      "digest": "5cc0980fd44a194a44a6b20714d474c9101481ea8866b950617a01310cce755b",
+      "glbBytes": 39248,
+      "glbSha256": "af4ceaa43ca4b0e9ebc9e31cbae2975efc3944fd7e90a37c9be5393fefe0f8aa",
+      "triangles": 2670,
+      "vertices": 1337
+    },
+    "FMA24487": {
+      "id": "FMA24487",
+      "key": "patella",
+      "en": "left patella",
+      "zh": "左髌骨",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "bone",
+      "source": "20090209",
+      "phase": "2.0",
+      "file": "BodyParts3D-vtk-0.1/FMA24487.vtk",
+      "sha256": "38d9702cf38240455071bc0b4a86d3c223655af3166ebdf77604aa38e5d190db",
+      "sourceTriangles": 2676,
+      "bounds": [
+        [
+          64.3016,
+          -114.494,
+          399.025
+        ],
+        [
+          106.392,
+          -94.5119,
+          438.679
+        ]
+      ],
+      "review": "pending",
+      "outerTriangles": 2676,
+      "baselineTriangles": 1338,
+      "outerAreaMm2": 3256.6694713276647,
+      "baselineAreaMm2": 3243.9606155520223,
+      "bytes": 25098,
+      "digest": "962ac1a80d7572adbf20336f95bc2c97bcd021f132d2cbe54827b61bfac8773c",
+      "glbBytes": 39332,
+      "glbSha256": "c4464b55ebf84d4934a1a325b3a267098bdbec2ee77297019cc6aa85c61d4b0d",
+      "triangles": 2676,
+      "vertices": 1340
+    },
+    "FMA24480": {
+      "id": "FMA24480",
+      "key": "fibula",
+      "en": "right fibula",
+      "zh": "右腓骨",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "bone",
+      "source": "20090209",
+      "phase": "2.0",
+      "file": "BodyParts3D-vtk-0.1/FMA24480.vtk",
+      "sha256": "ceb7d7b6bdf39800dbfb744b99fd1227f35c23c8138957ad9b0740a92e5d5a1c",
+      "sourceTriangles": 9244,
+      "bounds": [
+        [
+          -134.97,
+          -62.496,
+          45.791
+        ],
+        [
+          -93.58,
+          -25.0446,
+          396.354
+        ]
+      ],
+      "review": "pending",
+      "outerTriangles": 9244,
+      "baselineTriangles": 4622,
+      "outerAreaMm2": 16384.203321508718,
+      "baselineAreaMm2": 16385.07150371599,
+      "bytes": 85229,
+      "digest": "065b700370801d85a0504cfaf8d9f51727863929ffe99b6ee630433ae8db389a",
+      "glbBytes": 131292,
+      "glbSha256": "3b9c421891743cfc8d186a5e4748af0041381b2ac4216c45561504b975e792d6",
+      "triangles": 9244,
+      "vertices": 4624
+    },
+    "FMA24481": {
+      "id": "FMA24481",
+      "key": "fibula",
+      "en": "left fibula",
+      "zh": "左腓骨",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "bone",
+      "source": "20090209",
+      "phase": "2.0",
+      "file": "BodyParts3D-vtk-0.1/FMA24481.vtk",
+      "sha256": "baacaea613dc7efc647697fa6bf70700bf38064249be5e685da022dd3f3fbf02",
+      "sourceTriangles": 9116,
+      "bounds": [
+        [
+          93.1719,
+          -63.7176,
+          46.0904
+        ],
+        [
+          133.717,
+          -27.1346,
+          396.787
+        ]
+      ],
+      "review": "pending",
+      "outerTriangles": 9116,
+      "baselineTriangles": 4544,
+      "outerAreaMm2": 16358.9162069962,
+      "baselineAreaMm2": 16337.691138452636,
+      "bytes": 82333,
+      "digest": "111445ccb9d58bf767643be370ce754ab76ee32ed27c4e8567e0e44b02115c11",
+      "glbBytes": 129496,
+      "glbSha256": "c31e7a81929d83c4a42d071cfb051c61bde4f6987870068a4458a7a79785364d",
+      "triangles": 9116,
+      "vertices": 4560
+    },
+    "FMA38928": {
+      "id": "FMA38928",
+      "key": "rectus-femoris",
+      "en": "right rectus femoris",
+      "zh": "右股直肌",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA38928.obj",
+      "sha256": "8c0ad9006c5aeecd7ddac63b97544cc6a2cb06a86263ff315d87cbf75933cfd7",
+      "sourceTriangles": 82990,
+      "bounds": [
+        [
+          -144.205,
+          -156.248,
+          345.585
+        ],
+        [
+          -65.1696,
+          -88.9211,
+          873.516
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 4845,
+      "baselineErrorMm": {
+        "count": 12624,
+        "p95": 0.135526368021965,
+        "maximum": 0.384012907743454
+      },
+      "errorMm": {
+        "count": 12624,
+        "p95": 6.978277951930065e-06,
+        "maximum": 1.4843379176454619e-05
+      },
+      "bytes": 201797,
+      "digest": "76e50940ad2d7120cbac519deab0949b52e68cbc8fad3d2050273e69336572da",
+      "glbBytes": 305428,
+      "glbSha256": "05445a912c5dce71e06ed02f70aa9a2095d0ee6ac0f4f825953a6054649efe53",
+      "triangles": 25340,
+      "vertices": 12718
+    },
+    "FMA38929": {
+      "id": "FMA38929",
+      "key": "rectus-femoris",
+      "en": "left rectus femoris",
+      "zh": "左股直肌",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA38929.obj",
+      "sha256": "30480966c487e5034aa0394f2ab4e21c28b0a8062dfc19a42defe8ef05f9cce6",
+      "sourceTriangles": 82050,
+      "bounds": [
+        [
+          64.0464,
+          -156.22,
+          345.618
+        ],
+        [
+          142.904,
+          -89.2561,
+          873.491
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 4599,
+      "baselineErrorMm": {
+        "count": 12642,
+        "p95": 0.11809371523559088,
+        "maximum": 0.3941616415977478
+      },
+      "errorMm": {
+        "count": 12642,
+        "p95": 6.956462698326496e-06,
+        "maximum": 1.4843806638964452e-05
+      },
+      "bytes": 201389,
+      "digest": "554734c769aae31a988358a94c052a64b9c99b156bac0dba791fe8b9bf7421ff",
+      "glbBytes": 305812,
+      "glbSha256": "63892d0e6626b475d3ef2c5a20c966b78f8b12186c05b917f12b03f197b978ef",
+      "triangles": 25382,
+      "vertices": 12729
+    },
+    "FMA38930": {
+      "id": "FMA38930",
+      "key": "vastus-lateralis",
+      "en": "right vastus lateralis",
+      "zh": "右股外侧肌",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA38930.obj",
+      "sha256": "ee9fc3eb011d3ee4c47eb810c2ed0db947e065b5d11ce1a57064e7f22cd54fed",
+      "sourceTriangles": 95564,
+      "bounds": [
+        [
+          -154.554,
+          -140.027,
+          358.361
+        ],
+        [
+          -82.0213,
+          -63.223,
+          801.1
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 3608,
+      "baselineErrorMm": {
+        "count": 8655,
+        "p95": 0.147324465215206,
+        "maximum": 0.7088552713394165
+      },
+      "errorMm": {
+        "count": 8655,
+        "p95": 6.662045143457362e-06,
+        "maximum": 1.36267626658082e-05
+      },
+      "bytes": 139830,
+      "digest": "ab688b017f07ffca8b56a020a110ffd8943287cb7b566e84f09329c9e87c7af8",
+      "glbBytes": 212220,
+      "glbSha256": "171fe9e93806faeaff45cba275de98522d175d9d4cdfd0c211a0f10018e36098",
+      "triangles": 17495,
+      "vertices": 8873
+    },
+    "FMA38931": {
+      "id": "FMA38931",
+      "key": "vastus-lateralis",
+      "en": "left vastus lateralis",
+      "zh": "左股外侧肌",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA38931.obj",
+      "sha256": "a97dcf20141c39b9c0a0cb68b86d229354b95746ce0f670dbfffacb493b83b24",
+      "sourceTriangles": 94474,
+      "bounds": [
+        [
+          81.5358,
+          -140.015,
+          358.382
+        ],
+        [
+          153.244,
+          -63.2243,
+          801.116
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 3419,
+      "baselineErrorMm": {
+        "count": 8268,
+        "p95": 0.12069598734378809,
+        "maximum": 0.659855842590332
+      },
+      "errorMm": {
+        "count": 8268,
+        "p95": 6.587043981198802e-06,
+        "maximum": 1.451055231882492e-05
+      },
+      "bytes": 132297,
+      "digest": "41d0c06018dc642526fa24ceffc637214b63af19b3f4b32f0847025ab2130496",
+      "glbBytes": 202736,
+      "glbSha256": "c51ec581e8af1d0e75ee016b444cb3c28391f86c69d1bfb3f35491c3965d1f8a",
+      "triangles": 16715,
+      "vertices": 8473
+    },
+    "FMA38932": {
+      "id": "FMA38932",
+      "key": "vastus-medialis",
+      "en": "right vastus medialis",
+      "zh": "右股内侧肌",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA38932.obj",
+      "sha256": "a94adc0c4513c16a818f5134357027febcd863c424ab7b72af08502225ffb5fc",
+      "sourceTriangles": 65814,
+      "bounds": [
+        [
+          -102.693,
+          -145.303,
+          359.551
+        ],
+        [
+          -33.1334,
+          -78.9566,
+          754.252
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 4150,
+      "baselineErrorMm": {
+        "count": 8487,
+        "p95": 0.12826457172632216,
+        "maximum": 0.8606956601142883
+      },
+      "errorMm": {
+        "count": 8487,
+        "p95": 7.054806883388665e-06,
+        "maximum": 1.4191648006089963e-05
+      },
+      "bytes": 141165,
+      "digest": "7f639cf129c4ff7467719d380f85a2cd1418d8af85d75d7edd5a0972e6ea3c52",
+      "glbBytes": 208672,
+      "glbSha256": "459578133fbd5f716e4f3d1f7913f739a2fb7b8702cda7fab9e58299db610c61",
+      "triangles": 17210,
+      "vertices": 8720
+    },
+    "FMA38933": {
+      "id": "FMA38933",
+      "key": "vastus-medialis",
+      "en": "left vastus medialis",
+      "zh": "左股内侧肌",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA38933.obj",
+      "sha256": "363450cc21c30fbf393ee7ed90ca82ca8843f08748b935f21c3b25335e3385ac",
+      "sourceTriangles": 64980,
+      "bounds": [
+        [
+          31.8415,
+          -145.31,
+          359.579
+        ],
+        [
+          101.366,
+          -78.9653,
+          754.1
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 4048,
+      "baselineErrorMm": {
+        "count": 8044,
+        "p95": 0.11410412676632399,
+        "maximum": 0.5039363503456116
+      },
+      "errorMm": {
+        "count": 8044,
+        "p95": 6.806875148868124e-06,
+        "maximum": 1.5209118828352075e-05
+      },
+      "bytes": 133010,
+      "digest": "c86b6a260ca9a7b2b9b312b07c6fa3f007b7db017b6e1b104bdcf05fba78bd2c",
+      "glbBytes": 197864,
+      "glbSha256": "47abc33fdddad105caa73d1c5241e825daa28d80cc2bf60797aea3e4a6568c98",
+      "triangles": 16312,
+      "vertices": 8269
+    },
+    "FMA38934": {
+      "id": "FMA38934",
+      "key": "vastus-intermedius",
+      "en": "right vastus intermedius",
+      "zh": "右股中间肌",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA38934.obj",
+      "sha256": "31c07c148f25a19686223683ed8ecb5f6bb4fc771e74ae0ebdf1841acba75370",
+      "sourceTriangles": 61866,
+      "bounds": [
+        [
+          -129.491,
+          -134.921,
+          372.65
+        ],
+        [
+          -74.671,
+          -88.4824,
+          768.4
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 3510,
+      "baselineErrorMm": {
+        "count": 8276,
+        "p95": 0.11468760669231415,
+        "maximum": 0.38787510991096497
+      },
+      "errorMm": {
+        "count": 8276,
+        "p95": 5.895591243643139e-06,
+        "maximum": 1.2417556717991829e-05
+      },
+      "bytes": 133114,
+      "digest": "5246842428433183998d513a2d65bb493267b593ff593812e2c7f88af9b1bc30",
+      "glbBytes": 202552,
+      "glbSha256": "193be5eee5f0f28d1e02622795e51ea1a03d7d5da570c408dd259bb09818e6db",
+      "triangles": 16734,
+      "vertices": 8448
+    },
+    "FMA38935": {
+      "id": "FMA38935",
+      "key": "vastus-intermedius",
+      "en": "left vastus intermedius",
+      "zh": "左股中间肌",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA38935.obj",
+      "sha256": "12ea2a8012072c0f73c51c6eee9d95f03bc5f9e490aa642d3244243c6383007b",
+      "sourceTriangles": 61374,
+      "bounds": [
+        [
+          73.3953,
+          -134.904,
+          372.7
+        ],
+        [
+          128.183,
+          -88.5167,
+          767.981
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 3404,
+      "baselineErrorMm": {
+        "count": 7912,
+        "p95": 0.09926662333309651,
+        "maximum": 0.29725009202957153
+      },
+      "errorMm": {
+        "count": 7912,
+        "p95": 5.896062066312877e-06,
+        "maximum": 1.4488552551483735e-05
+      },
+      "bytes": 127164,
+      "digest": "95f70b70353a40213606ca3f0f34861273ec65d79ef5ef3d696759e9cdc11cb5",
+      "glbBytes": 193664,
+      "glbSha256": "a4a348c24036432ca2480a5e0c0c7b7cb072da82bc168e770aff3aaf5766c9a1",
+      "triangles": 15990,
+      "vertices": 8080
+    },
+    "FMA22354": {
+      "id": "FMA22354",
+      "key": "sartorius",
+      "en": "right sartorius",
+      "zh": "右缝匠肌",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA22354.obj",
+      "sha256": "afe55ffb5a578062b731fb9e485888368f76528092f1f7ca9f784d2a4ca1fcb7",
+      "sourceTriangles": 52418,
+      "bounds": [
+        [
+          -121.148,
+          -153.589,
+          323.595
+        ],
+        [
+          -21.2764,
+          -66.3352,
+          904.833
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 3164,
+      "baselineErrorMm": {
+        "count": 7082,
+        "p95": 0.09251622222363946,
+        "maximum": 0.6312960982322693
+      },
+      "errorMm": {
+        "count": 7082,
+        "p95": 5.549521233660926e-06,
+        "maximum": 1.4571039173461031e-05
+      },
+      "bytes": 127634,
+      "digest": "e8e8f969744e8605881d70db79d693a8e4f756c2b81a2d03b130d06e9738099e",
+      "glbBytes": 172800,
+      "glbSha256": "c1f9928af04e803a3775fe4fb17381cb015ebf5a96fbe09f1b1654af7d308bbb",
+      "triangles": 14285,
+      "vertices": 7193
+    },
+    "FMA22355": {
+      "id": "FMA22355",
+      "key": "sartorius",
+      "en": "left sartorius",
+      "zh": "左缝匠肌",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA22355.obj",
+      "sha256": "435948e7dca2a813760d61bfdf332dfa7539d578852f693f0a83d18f5c23db40",
+      "sourceTriangles": 51474,
+      "bounds": [
+        [
+          19.9848,
+          -153.577,
+          323.718
+        ],
+        [
+          119.796,
+          -66.388,
+          904.674
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 3155,
+      "baselineErrorMm": {
+        "count": 6846,
+        "p95": 0.07347375154495239,
+        "maximum": 0.37161365151405334
+      },
+      "errorMm": {
+        "count": 6846,
+        "p95": 5.8234753623764846e-06,
+        "maximum": 1.4450903108809143e-05
+      },
+      "bytes": 121979,
+      "digest": "6cc14719dc27d25dc6d4842541d453bfb5b18bfd401373dc98215e4a9e2c6863",
+      "glbBytes": 166832,
+      "glbSha256": "f1a77f04e29fb8ab4d38fcd75df138ba0808b995e379563e5d9742e0f1b156fa",
+      "triangles": 13769,
+      "vertices": 6954
+    },
+    "FMA22358": {
+      "id": "FMA22358",
+      "key": "semitendinosus",
+      "en": "right semitendinosus",
+      "zh": "右半腱肌",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA22358.obj",
+      "sha256": "403a9a4b0f256fe2991b5d4cab39a6b484775adc264a39baf21ce98bafcd1a92",
+      "sourceTriangles": 43550,
+      "bounds": [
+        [
+          -67.186,
+          -81.1719,
+          327.268
+        ],
+        [
+          -32.3094,
+          -24.7069,
+          772.886
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 2964,
+      "baselineErrorMm": {
+        "count": 6770,
+        "p95": 0.1123697843402624,
+        "maximum": 0.39397865533828735
+      },
+      "errorMm": {
+        "count": 6770,
+        "p95": 6.200676784828825e-06,
+        "maximum": 1.4466071661445312e-05
+      },
+      "bytes": 121659,
+      "digest": "6f0ac88831afd02d789385516fc1e3c3fbb69ce2d1bdb46ab668f04c884a2bad",
+      "glbBytes": 165056,
+      "glbSha256": "d8c80fe9eb85a5dbf61f9027077196fa2ab0a10aa6c1f9163a0981669b936c5b",
+      "triangles": 13651,
+      "vertices": 6865
+    },
+    "FMA22359": {
+      "id": "FMA22359",
+      "key": "semitendinosus",
+      "en": "left semitendinosus",
+      "zh": "左半腱肌",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA22359.obj",
+      "sha256": "bad068b1ffa93ec9cec295ac3e8bb83a26628bb9b511224d41b8cc44e777035c",
+      "sourceTriangles": 42538,
+      "bounds": [
+        [
+          31.0097,
+          -80.982,
+          327.435
+        ],
+        [
+          65.8828,
+          -24.6962,
+          772.355
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 2641,
+      "baselineErrorMm": {
+        "count": 6068,
+        "p95": 0.08764823079109191,
+        "maximum": 0.29694652557373047
+      },
+      "errorMm": {
+        "count": 6068,
+        "p95": 6.22537188519345e-06,
+        "maximum": 1.4666775314253755e-05
+      },
+      "bytes": 108269,
+      "digest": "8586357491770d1b79e06e8520f1040fccabbdc326d6073878e8f703d96d4a2f",
+      "glbBytes": 148188,
+      "glbSha256": "aac9490e658710cb9ed5c3eefd2e1539b921b995a710889be5ca6b8bdff8fb9c",
+      "triangles": 12236,
+      "vertices": 6167
+    },
+    "FMA22448": {
+      "id": "FMA22448",
+      "key": "semimembranosus",
+      "en": "right semimembranosus",
+      "zh": "右半膜肌",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA22448.obj",
+      "sha256": "a9d2c40791d5d86f6eb69c2d15658fc3555197655df89a99c5977cba2bdb6999",
+      "sourceTriangles": 74564,
+      "bounds": [
+        [
+          -76.8617,
+          -84.2862,
+          359.975
+        ],
+        [
+          -15.1184,
+          -30.7926,
+          764.394
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 5460,
+      "baselineErrorMm": {
+        "count": 12342,
+        "p95": 0.1241976577788591,
+        "maximum": 0.35493266582489014
+      },
+      "errorMm": {
+        "count": 12342,
+        "p95": 6.761825989087807e-06,
+        "maximum": 1.424255060555879e-05
+      },
+      "bytes": 227819,
+      "digest": "8ce11dc38a556b0d557f06d31fdc3b8006a8d132667b39ed568e693fed408b8e",
+      "glbBytes": 302036,
+      "glbSha256": "0c7fdcba6f8ad179ad436efaedf0c8abeab87e6095bf1e3f1a592273a7102629",
+      "triangles": 24958,
+      "vertices": 12626
+    },
+    "FMA22449": {
+      "id": "FMA22449",
+      "key": "semimembranosus",
+      "en": "left semimembranosus",
+      "zh": "左半膜肌",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA22449.obj",
+      "sha256": "d71ed1cf52cef4d7d24b844ef34c24d12d128f679904fb14ca05426ac8fd9019",
+      "sourceTriangles": 72126,
+      "bounds": [
+        [
+          13.8212,
+          -84.2656,
+          359.984
+        ],
+        [
+          75.5697,
+          -30.7996,
+          764.289
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 5076,
+      "baselineErrorMm": {
+        "count": 12178,
+        "p95": 0.10516755990684032,
+        "maximum": 0.3352479934692383
+      },
+      "errorMm": {
+        "count": 12178,
+        "p95": 6.900191237946274e-06,
+        "maximum": 1.3394414054346271e-05
+      },
+      "bytes": 222706,
+      "digest": "b03bc688621a9eb64d6fbdb017946f945ffe7922a22d117f95c3aa7aceab85b4",
+      "glbBytes": 297832,
+      "glbSha256": "a50e98b23348a6ecf21d79de889d5678d71475fdeaf8a2b3801f5783cac29b65",
+      "triangles": 24622,
+      "vertices": 12444
+    },
+    "FMA45888": {
+      "id": "FMA45888",
+      "key": "biceps-long",
+      "en": "long head of right biceps femoris",
+      "zh": "右股二头肌长头",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA45888.obj",
+      "sha256": "714fb1689d6573b6dcc3c2e78ff2d5d6d7eb91444e7212066030e3f88a5eb246",
+      "sourceTriangles": 73098,
+      "bounds": [
+        [
+          -124.932,
+          -77.73,
+          367.957
+        ],
+        [
+          -49.0805,
+          -23.6988,
+          780.908
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 3212,
+      "baselineErrorMm": {
+        "count": 6099,
+        "p95": 0.1397728919982909,
+        "maximum": 1.416329026222229
+      },
+      "errorMm": {
+        "count": 6099,
+        "p95": 5.4219539833866235e-06,
+        "maximum": 1.4694523997604847e-05
+      },
+      "bytes": 112144,
+      "digest": "60f7050472e131180a8c0f25deb654161751dcb2e1de8206efe32037015fec57",
+      "glbBytes": 150248,
+      "glbSha256": "d07ac81bef0b37daaaf0098f08921143e02b1773ebd75241ecd019b8bf15280a",
+      "triangles": 12385,
+      "vertices": 6264
+    },
+    "FMA45889": {
+      "id": "FMA45889",
+      "key": "biceps-long",
+      "en": "long head of left biceps femoris",
+      "zh": "左股二头肌长头",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA45889.obj",
+      "sha256": "b9dd75b5da4274c6c0126c7329ca24464ce60f0aa5f3f25ba14cc1b0cc86a758",
+      "sourceTriangles": 74180,
+      "bounds": [
+        [
+          47.8818,
+          -77.7033,
+          368.423
+        ],
+        [
+          123.605,
+          -23.7319,
+          780.743
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 3158,
+      "baselineErrorMm": {
+        "count": 5998,
+        "p95": 0.10064897686243048,
+        "maximum": 0.6784406900405884
+      },
+      "errorMm": {
+        "count": 5998,
+        "p95": 5.370976964513827e-06,
+        "maximum": 1.4916950021870434e-05
+      },
+      "bytes": 108652,
+      "digest": "277191b3c9a8dc14278e883ceab5084037febfb15fa6311e1df28b27339217b7",
+      "glbBytes": 147368,
+      "glbSha256": "6d09349047386d0bc64afc07c965c352b220cf2fdb5baa0deb480c48325cdab0",
+      "triangles": 12113,
+      "vertices": 6160
+    },
+    "FMA45891": {
+      "id": "FMA45891",
+      "key": "biceps-short",
+      "en": "short head of right biceps femoris",
+      "zh": "右股二头肌短头",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA45891.obj",
+      "sha256": "8dd623b5418c7be5be27678396bf4d405226cb610b7b16e46cedb6f908faac8b",
+      "sourceTriangles": 25478,
+      "bounds": [
+        [
+          -120.243,
+          -84.0724,
+          377.241
+        ],
+        [
+          -84.3978,
+          -43.583,
+          669.027
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 2485,
+      "baselineErrorMm": {
+        "count": 4849,
+        "p95": 0.11304779350757586,
+        "maximum": 0.6893765926361084
+      },
+      "errorMm": {
+        "count": 4849,
+        "p95": 5.588670956058189e-06,
+        "maximum": 1.4307722267403733e-05
+      },
+      "bytes": 88066,
+      "digest": "76ed3e442498e3fea77d28c082f63b22542dbe92bced393723bf33dabaf5a7ce",
+      "glbBytes": 119484,
+      "glbSha256": "a0dae1dd53fa32f6381800c3e10c6ac8192cfa2a227267214c94f34abae2fd1b",
+      "triangles": 9830,
+      "vertices": 4978
+    },
+    "FMA45892": {
+      "id": "FMA45892",
+      "key": "biceps-short",
+      "en": "short head of left biceps femoris",
+      "zh": "左股二头肌短头",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA45892.obj",
+      "sha256": "12dbc2a7ebe5314de6d789576468cea270c198aa6daf91682840c969c95c6ba4",
+      "sourceTriangles": 24698,
+      "bounds": [
+        [
+          83.1102,
+          -84.0479,
+          377.335
+        ],
+        [
+          118.884,
+          -43.5922,
+          668.444
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 2409,
+      "baselineErrorMm": {
+        "count": 4782,
+        "p95": 0.09259809441864486,
+        "maximum": 0.2163068950176239
+      },
+      "errorMm": {
+        "count": 4782,
+        "p95": 5.710416053261724e-06,
+        "maximum": 1.3655382645083591e-05
+      },
+      "bytes": 85978,
+      "digest": "80b16b4adb4095fa26431214f92a5c0ca71ad2f40751be20a097bcef300c127f",
+      "glbBytes": 117776,
+      "glbSha256": "ad231a5f627c0df49bf9ef440b3ccdff3961d429b56dcc5063966b12b328fb3d",
+      "triangles": 9688,
+      "vertices": 4907
+    },
+    "FMA22591": {
+      "id": "FMA22591",
+      "key": "popliteus",
+      "en": "right popliteus",
+      "zh": "右腘肌",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA22591.obj",
+      "sha256": "5ca2338ab624e997a15a999629fad9942e5a73686ba1b1df38b1f2b5bee885d8",
+      "sourceTriangles": 11446,
+      "bounds": [
+        [
+          -113.959,
+          -72.6239,
+          315.862
+        ],
+        [
+          -56.5855,
+          -37.2013,
+          437.05
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 2867,
+      "baselineErrorMm": {
+        "count": 5465,
+        "p95": 0.12729348838329316,
+        "maximum": 0.27620676159858704
+      },
+      "errorMm": {
+        "count": 5465,
+        "p95": 7.687399192946034e-06,
+        "maximum": 1.4302578165370505e-05
+      },
+      "bytes": 99049,
+      "digest": "3bbbdb4292c2f73dd5c77d8926b9dee139c552c8072c04c26b4ffc7eb89a89d5",
+      "glbBytes": 132648,
+      "glbSha256": "926cabf2d53e4f0f9e3b3a216a9d2f68f74a0847f44b44ac3d76556f1c9d106d",
+      "triangles": 10966,
+      "vertices": 5507
+    },
+    "FMA22592": {
+      "id": "FMA22592",
+      "key": "popliteus",
+      "en": "left popliteus",
+      "zh": "左腘肌",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA22592.obj",
+      "sha256": "5d8fb12ce23d54e169633aec313580c2626877f7fea6ec3c0e0f95bbfb12905d",
+      "sourceTriangles": 11178,
+      "bounds": [
+        [
+          55.2864,
+          -72.3861,
+          316.117
+        ],
+        [
+          112.682,
+          -37.2219,
+          437.004
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 2789,
+      "baselineErrorMm": {
+        "count": 5343,
+        "p95": 0.10390599444508548,
+        "maximum": 0.2706364691257477
+      },
+      "errorMm": {
+        "count": 5343,
+        "p95": 7.708268367423434e-06,
+        "maximum": 1.4246798855310772e-05
+      },
+      "bytes": 96075,
+      "digest": "0f157861d4a9060d9c48c4e595f7594861bc4b4f176ae6fcd9316a9e26475548",
+      "glbBytes": 129760,
+      "glbSha256": "0b404a6ad062aa08074481f2ec53bf44bddbe900394532da7cda92771eaf27af",
+      "triangles": 10727,
+      "vertices": 5386
+    },
+    "FMA45957": {
+      "id": "FMA45957",
+      "key": "gastrocnemius-medial",
+      "en": "medial head of right gastrocnemius",
+      "zh": "右腓肠肌内侧头",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA45957.obj",
+      "sha256": "b2c2aff7137494cd669ab2661092e6d003deb29f20a1bc5b6e0cd04b2bfceac3",
+      "sourceTriangles": 64772,
+      "bounds": [
+        [
+          -83.8351,
+          -80.392,
+          186.743
+        ],
+        [
+          -34.2953,
+          2.87817,
+          476.941
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 9212,
+      "baselineErrorMm": {
+        "count": 22202,
+        "p95": 0.09282015450298788,
+        "maximum": 0.7466936111450195
+      },
+      "errorMm": {
+        "count": 22202,
+        "p95": 7.860575033191712e-06,
+        "maximum": 1.4441086022998206e-05
+      },
+      "bytes": 402444,
+      "digest": "e2ffcb3235bbebc1511926e652defd4ff6aa2265e19ec3dea30b57ed9fd69bfd",
+      "glbBytes": 537292,
+      "glbSha256": "70b51eacf8776574cd29cee543e5591bb1c7cd6fcc3978dc4b97ab01db554823",
+      "triangles": 44591,
+      "vertices": 22414
+    },
+    "FMA45958": {
+      "id": "FMA45958",
+      "key": "gastrocnemius-medial",
+      "en": "medial head of left gastrocnemius",
+      "zh": "左腓肠肌内侧头",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA45958.obj",
+      "sha256": "8352233394ee94d26029056633f4ad4d433fdfdaf40873ad2c57d018e5c58258",
+      "sourceTriangles": 65138,
+      "bounds": [
+        [
+          33.0117,
+          -80.3028,
+          186.807
+        ],
+        [
+          82.5164,
+          2.84674,
+          476.628
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 8985,
+      "baselineErrorMm": {
+        "count": 21205,
+        "p95": 0.07189701795578,
+        "maximum": 0.5543564558029175
+      },
+      "errorMm": {
+        "count": 21205,
+        "p95": 7.722730697423685e-06,
+        "maximum": 1.5135316971282009e-05
+      },
+      "bytes": 379077,
+      "digest": "017fb0c5d97d88e44c0778e7afdd59fb427a4d16acfcbbc239bb17c79f0d894d",
+      "glbBytes": 513376,
+      "glbSha256": "f3b6404c41f6d04d12c750e22e99b5aea3c8063f2dfc161b162ee182ee6ecbf2",
+      "triangles": 42584,
+      "vertices": 21425
+    },
+    "FMA45960": {
+      "id": "FMA45960",
+      "key": "gastrocnemius-lateral",
+      "en": "lateral head of right gastrocnemius",
+      "zh": "右腓肠肌外侧头",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA45960.obj",
+      "sha256": "60b063ea787b11369f096bdd5dc702e2b1c2038178f7f225182ffb7604c8eb5b",
+      "sourceTriangles": 49104,
+      "bounds": [
+        [
+          -130.941,
+          -70.2455,
+          199.989
+        ],
+        [
+          -78.5465,
+          5.17604,
+          460.724
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 6622,
+      "baselineErrorMm": {
+        "count": 12465,
+        "p95": 0.09365665465593337,
+        "maximum": 0.2831402122974396
+      },
+      "errorMm": {
+        "count": 12465,
+        "p95": 6.95845019436092e-06,
+        "maximum": 1.5193876606645063e-05
+      },
+      "bytes": 232425,
+      "digest": "7a13d04c9795d6bbafedf3fa5473f39cf91498ec5ad6985e6fc1f0e117c69353",
+      "glbBytes": 304448,
+      "glbSha256": "2b092766fa60af7c758c12991238e6b1c362b8fe2d314dca39fed16c6af7043e",
+      "triangles": 25178,
+      "vertices": 12717
+    },
+    "FMA45961": {
+      "id": "FMA45961",
+      "key": "gastrocnemius-lateral",
+      "en": "lateral head of left gastrocnemius",
+      "zh": "左腓肠肌外侧头",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "muscle",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA45961.obj",
+      "sha256": "cf995b54ef189422369bfd9225b93e6f9e483cda98b140d5e968c69ca325044c",
+      "sourceTriangles": 48710,
+      "bounds": [
+        [
+          77.2455,
+          -70.1314,
+          200.036
+        ],
+        [
+          129.6,
+          5.17118,
+          460.729
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 6697,
+      "baselineErrorMm": {
+        "count": 12870,
+        "p95": 0.08063005842268467,
+        "maximum": 0.2527583837509155
+      },
+      "errorMm": {
+        "count": 12870,
+        "p95": 7.091595875863275e-06,
+        "maximum": 1.4733827811141964e-05
+      },
+      "bytes": 236319,
+      "digest": "f9e39848475f74793a52311702b19d81bdfd117fa2d14d32a39bebbd53b034b9",
+      "glbBytes": 313800,
+      "glbSha256": "389d189b39a5a7020bcbf39e9d0756508229f90ee9c9396cb73bb5bf65531dd2",
+      "triangles": 25971,
+      "vertices": 13100
+    },
+    "FMA58776": {
+      "id": "FMA58776",
+      "key": "iliotibial-tract",
+      "en": "right iliotibial tract",
+      "zh": "右髂胫束",
+      "region": "膝关节",
+      "side": "right",
+      "layer": "fascia",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA58776.obj",
+      "sha256": "0f98a68e273def2f0df44fbb1faec5e6a2b774f5bccc78b684066bf481c06f81",
+      "sourceTriangles": 243308,
+      "bounds": [
+        [
+          -156.677,
+          -125.102,
+          366.87
+        ],
+        [
+          -87.5441,
+          -46.0753,
+          952.83
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 7639,
+      "baselineErrorMm": {
+        "count": 14362,
+        "p95": 0.045311195030808396,
+        "maximum": 0.3472042679786682
+      },
+      "errorMm": {
+        "count": 14362,
+        "p95": 6.7035363372269755e-06,
+        "maximum": 1.4915684005245566e-05
+      },
+      "bytes": 229404,
+      "digest": "fcb49e4a59be7321ecbbb43ea7cef9db40d6daad282ebb4b2b79e43144319ef4",
+      "glbBytes": 347872,
+      "glbSha256": "e4a1a634151921b36cd6c6be29f4d55973f215c097631356b284f1ce47f6fdc4",
+      "triangles": 28862,
+      "vertices": 14494
+    },
+    "FMA58777": {
+      "id": "FMA58777",
+      "key": "iliotibial-tract",
+      "en": "left iliotibial tract",
+      "zh": "左髂胫束",
+      "region": "膝关节",
+      "side": "left",
+      "layer": "fascia",
+      "source": "20110915",
+      "file": "BodyParts3D_3.0_obj_95/FMA58777.obj",
+      "sha256": "4a656571b9b0e44a24ef4ef849dfaf0a93c1dc8dc2a8fa9b5313c4eab3b3a335",
+      "sourceTriangles": 244884,
+      "bounds": [
+        [
+          86.2338,
+          -125.099,
+          366.889
+        ],
+        [
+          155.361,
+          -46.0999,
+          952.823
+        ]
+      ],
+      "review": "pending",
+      "baselineTriangles": 8005,
+      "baselineErrorMm": {
+        "count": 15835,
+        "p95": 0.04331998527050015,
+        "maximum": 0.2690322995185852
+      },
+      "errorMm": {
+        "count": 15835,
+        "p95": 6.79635782034893e-06,
+        "maximum": 1.504347710579168e-05
+      },
+      "bytes": 247104,
+      "digest": "66a8eff20ba561f55f58fa5a4f6f28b008d15ec3a74c1a0190dd1671fda5802b",
+      "glbBytes": 383104,
+      "glbSha256": "da45b27a47c06fd6b7d82efc10d44352cba173210849fd7a0945b9f78e729bbe",
+      "triangles": 31788,
+      "vertices": 15967
+    }
+  }
+}

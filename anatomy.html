@@ -72,6 +72,7 @@
           </optgroup>
         </select>
         <button id="labels" aria-pressed="true" hidden>标注</button>
+        <button id="openFocus" aria-haspopup="dialog" hidden>局部特写</button>
         <button id="pierce" aria-pressed="false" hidden>透视选骨</button>
         <button id="dimension" hidden>切换二维</button>
         <div class="ana-camera" hidden>
@@ -125,7 +126,37 @@
       <div id="parts"></div>
     </section>
   </div>
+  <dialog id="closeUp" aria-labelledby="focusName">
+    <div class="ana-focus-top">
+      <div><h2 id="focusName">单结构特写</h2><p>解剖教学示意，非患者模型，待医学审核</p></div>
+      <button id="leaveFocus" autofocus>返回图谱</button>
+    </div>
+    <div class="ana-screen ana-focus-screen">
+      <div id="focusSlot"></div>
+      <div class="ana-camera">
+        <button id="focusIn" aria-label="特写放大">＋</button>
+        <button id="focusOut" aria-label="特写缩小">−</button>
+        <button id="focusReset">复位</button>
+      </div>
+    </div>
+    <div class="ana-focus-bottom">
+      <div class="ana-focus-switch" role="group" aria-label="同视角对照">
+        <button id="focusStandard" aria-pressed="true">当前网格</button>
+        <button id="focusSource" aria-pressed="false">局部特写</button>
+      </div>
+      <p id="focusStatus" role="status"></p>
+      <p id="focusNote"></p>
+      <details id="focusTerms">
+        <summary>来源、处理与许可</summary>
+        <p id="focusCredit"></p>
+        <p id="focusConditions"></p>
+        <a id="focusLicense" target="_blank" rel="noreferrer">原始归档许可 ↗</a>
+      </details>
+    </div>
+  </dialog>
   <footer class="ana-credit">
+    <p>局部特写按选择下载。肌肉与筋膜沿用 3.0，保留膝周局部原始面。骨面特写单独展示 2009 归档单骨，不与 3.0 或 4.0 拼接。<a id="focusManifest" download href="FOCUS_URL">特写来源清单与许可</a></p>
+    <p>BodyParts3D, Copyright© 2008 The Database Center for Life Science licensed by <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank" rel="noreferrer">CC Attribution-Share Alike 2.1 Japan</a> · <a href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20090209/README_e.html#Sec3" target="_blank" rel="noreferrer">2009 VTK 标准及附加条款</a></p>
     <p>成人男性通用模型，经坐标转换、分层着色与网格简化。仅供教学，不用于诊断、患者测量或手术规划。</p>
     <p>左右按模型自身区分。部分肌肉与髂胫束的官方左右模型高度对称，不能用于比较双侧差异。</p>
     <p>精细膝部采用独立的 3.0 数据（原始减面率 95%），轻量膝部和全身采用 4.0 数据（99%）。精细指网格密度，医学准确性待审核。两个版本不叠加。</p>

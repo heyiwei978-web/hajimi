@@ -64,6 +64,24 @@ export function publishAnatomy(directory) {
   }
   publishModels(manifest, false);
   publishModels(detail, true);
+  // Keep metadata and the 34 optional surfaces out of the initial request.
+  const focus = JSON.parse(read('../content/anatomy/focus/manifest.json'));
+  if (focus.review !== 'pending' || Object.keys(focus.parts).length !== detail.parts.length) {
+    throw new Error('Incomplete anatomy close-ups');
+  }
+  for (const part of detail.parts) {
+    const entry = focus.parts[part.id];
+    const name = part.id + '.glb.gz';
+    const bytes = readFileSync(new URL('../content/anatomy/focus/' + name, import.meta.url));
+    if (entry.review !== 'pending' || entry.layer !== part.layer || entry.side !== part.side ||
+        entry.source !== (part.layer === 'bone' ? '20090209' : '20110915') ||
+        bytes.length !== entry.bytes || digest(bytes) !== entry.digest ||
+        digest(gunzipSync(bytes)) !== entry.glbSha256) {
+      throw new Error('Anatomy close-up mismatch: ' + name);
+    }
+    entry.url = emit('focus-' + name, bytes);
+  }
+  const focusUrl = emit('focus.json', JSON.stringify(focus));
   const url = emit('manifest.json', JSON.stringify(manifest));
   const detailedUrl = emit('detail-manifest.json', JSON.stringify(detail));
   // Keep the small bilingual directory available even if model requests fail.
@@ -74,7 +92,7 @@ export function publishAnatomy(directory) {
   const data = JSON.stringify({viewer, parts, models: manifest.models, detailed: detail.models}).replaceAll('<', '\\u003c');
   const page = new URL('anatomy.html', directory);
   const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url)
-    .replace('DETAIL_URL', detailedUrl).replace('ANATOMY_DATA', () => data);
+    .replace('FOCUS_URL', focusUrl).replace('DETAIL_URL', detailedUrl).replace('ANATOMY_DATA', () => data);
   writeFileSync(page, html);
   mkdirSync(new URL('anatomy/', directory), {recursive: true});
   renameSync(page, new URL('anatomy/index.html', directory));
