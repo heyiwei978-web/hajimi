@@ -1,0 +1,245 @@
+"""Build only the approved subset of a local, unmodified BodyParts3D 4.0 archive."""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import struct
+import zipfile
+from pathlib import Path
+
+import fast_simplification
+import numpy as np
+import trimesh
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+CREDIT = 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International'
+SOURCE = 'https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/'
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def rows(file):
+    with file.open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.reader(stream, delimiter='\t')
+        header = next(reader)
+        check(len(header) == 3, f'Unexpected columns in {file}: {header}')
+        for row in reader:
+            if row:
+                yield [value.strip() for value in row]
+
+
+def resolve(source, tree, selection):
+    files = [source / f'{tree}_{suffix}' for suffix in
+             ('parts_list_e.txt', 'element_parts.txt', 'BP3D_4.0_obj_99.zip')]
+    concepts = {}
+    for fma, bp, en in rows(files[0]):
+        check(fma not in concepts, f'Ambiguous concept {fma}')
+        concepts[fma] = (bp, en)
+    elements = {}
+    for fma, name, element in rows(files[1]):
+        elements.setdefault(fma, []).append(element)
+    used = set()
+    resolved = []
+    with zipfile.ZipFile(files[2]) as archive:
+        names = {}
+        for name in archive.namelist():
+            if name.lower().endswith('.obj'):
+                key = Path(name).stem
+                check(key not in names, f'Ambiguous OBJ {key}')
+                names[key] = name
+        for item in selection:
+            fma = item['id']
+            bp, en = concepts[fma]
+            check(bp == item['representation'] and en == item['en'], f'Index changed: {fma}')
+            ids = elements.get(fma, [])
+            check(ids, f'No ELEMENT mapping: {fma}')
+            meshes, sources = [], []
+            for element in sorted(ids):
+                check(element not in used, f'Duplicate ELEMENT {element}')
+                used.add(element)
+                path = names[element]
+                data = archive.read(path)
+                mesh = trimesh.load(io.BytesIO(data), file_type='obj', force='mesh',
+                                    skip_materials=True, process=False)
+                mesh.merge_vertices(merge_tex=True, merge_norm=True)
+                mesh.remove_unreferenced_vertices()
+                check(len(mesh.faces) and np.isfinite(mesh.vertices).all(), f'Invalid OBJ: {path}')
+                meshes.append(mesh)
+                sources.append(dict(element=element, file=path, sha256=sha(data),
+                                    triangles=len(mesh.faces), bounds=mesh.bounds.tolist()))
+            source_mesh = trimesh.util.concatenate(meshes)
+            print(fma, bp, en, len(ids), len(source_mesh.faces), source_mesh.bounds.round(1).tolist())
+            resolved.append((dict(item, sources=sources, review='pending'), meshes))
+    return resolved, {p.name: sha(p.read_bytes()) for p in files}
+
+
+def simplify(mesh, limit):
+    if len(mesh.faces) > limit:
+        vertices, faces = fast_simplification.simplify(
+            np.asarray(mesh.vertices).copy(), np.asarray(mesh.faces).copy(), target_count=limit)
+        check(len(faces), 'Decimation removed an entire element')
+        mesh = trimesh.Trimesh(vertices, faces, process=False)
+    return mesh
+
+
+def pad(data, byte=b'\x00'):
+    return data + byte * (-len(data) % 4)
+
+
+def encode_glb(meshes):
+    # One named node and primitive per structure. Normals are recomputed by the
+    # viewer on the indexed triangles. Coordinates are already in glTF space.
+    data = bytearray()
+    views, accessors, nodes, objects = [], [], [], []
+
+    def append(values, position):
+        chunk = values.tobytes()
+        views.append(dict(buffer=0, byteOffset=len(data), byteLength=len(chunk),
+                          target=34962 if position else 34963))
+        data.extend(pad(chunk))
+        accessor = dict(bufferView=len(views) - 1, count=len(values),
+                        componentType=5126 if position else 5123,
+                        type='VEC3' if position else 'SCALAR')
+        if position:
+            accessor.update(min=values.min(axis=0).tolist(), max=values.max(axis=0).tolist())
+        accessors.append(accessor)
+        return len(accessors) - 1
+
+    for fma, mesh in meshes.items():
+        check(len(mesh.vertices) < 65535 and len(mesh.faces), f'Invalid primitive: {fma}')
+        position = append(np.asarray(mesh.vertices, dtype='<f4'), True)
+        indices = append(np.asarray(mesh.faces, dtype='<u2').reshape(-1), False)
+        nodes.append(dict(mesh=len(objects), name=fma))
+        objects.append(dict(primitives=[dict(attributes={'POSITION': position}, indices=indices)]))
+    doc = dict(asset=dict(version='2.0', copyright=CREDIT), scene=0,
+               scenes=[dict(nodes=list(range(len(nodes))))], nodes=nodes, meshes=objects,
+               buffers=[dict(byteLength=len(data))], bufferViews=views, accessors=accessors)
+    info = pad(json.dumps(doc, separators=(',', ':')).encode(), b' ')
+    return (struct.pack('<4sIII4s', b'glTF', 2, 28 + len(info) + len(data), len(info), b'JSON')
+            + info + struct.pack('<I4s', len(data), b'BIN\x00') + data)
+
+
+def projection(meshes, camera):
+    """Orthographic, depth-tested bone projection from the published vertices."""
+    height = 1200
+    scale = height / camera['height']
+    width = round(scale * camera['width'])
+    depth = np.full((height, width), -np.inf)
+    image = np.zeros((height, width, 4), dtype=np.uint8)
+    for mesh in meshes.values():
+        points = (mesh.vertices - camera['center']) * [scale, -scale, scale] + [width/2, height/2, 0]
+        shade = np.clip(.55 + .43 * mesh.vertex_normals.dot([-.45, .55, .7]), .35, 1.)
+        for face in mesh.faces:
+            tri = points[face]
+            a, b, c = tri
+            u, v = b - a, c - a
+            det = u[0] * v[1] - u[1] * v[0]
+            if det >= -1e-8:
+                continue
+            x0, y0 = np.maximum(0, np.ceil(tri[:, :2].min(axis=0)).astype(int))
+            x1, y1 = np.minimum([width, height], np.floor(tri[:, :2].max(axis=0)).astype(int) + 1)
+            if x0 >= x1 or y0 >= y1:
+                continue
+            y, x = np.ogrid[y0:y1, x0:x1]
+            s = ((x - a[0]) * v[1] - (y - a[1]) * v[0]) / det
+            t = ((y - a[1]) * u[0] - (x - a[0]) * u[1]) / det
+            z = a[2] + u[2]*s + v[2]*t
+            region = depth[y0:y1, x0:x1]
+            mask = (s >= 0) & (t >= 0) & (s + t <= 1) & (z > region)
+            region[mask] = z[mask]
+            first, second, third = shade[face]
+            intensity = first + (second-first)*s[mask] + (third-first)*t[mask]
+            pixels = image[y0:y1, x0:x1]
+            pixels[mask, :3] = intensity[:, None] * [255, 243, 223]
+            pixels[mask, 3] = 255
+    check(np.isfinite(depth).any(), 'Empty projection')
+    result = Image.fromarray(image).resize((width // 2, height // 2), Image.Resampling.LANCZOS)
+    output = io.BytesIO()
+    result.save(output, format='WEBP', quality=88)
+    return output.getvalue()
+
+
+def camera_for(view, meshes, index):
+    envelope = trimesh.util.concatenate(list(meshes.values())).bounds
+    low, high = envelope
+    if view == 'body':
+        return dict(center=envelope.mean(axis=0).tolist(), width=(high[0]-low[0])*1.22,
+                    height=(high[1]-low[1])*1.11)
+    bounds = {index[k]['key']: mesh.bounds for k, mesh in meshes.items()}
+    tibia, femur, patella = (bounds[k] for k in ('tibia', 'femur', 'patella'))
+    # Articular level from the adjacent bone extrema. No geometry is cut.
+    origin = [(tibia[0, 0] + tibia[1, 0])/2, (tibia[1, 1] + femur[0, 1])/2,
+              (tibia[0, 2] + tibia[1, 2])/2]
+    check(abs(origin[1] - patella[:, 1].mean()) < .08, f'Patella position: {view}')
+    return dict(center=origin, width=.18, height=.24)
+
+
+def export(resolved, inputs, output):
+    output.mkdir(exist_ok=True, parents=True)
+    index = {item['id']: item for item, meshes in resolved}
+    check(len(index) == len(resolved), 'Repeated FMA')
+    models = {}
+    for view in ['body', 'right', 'left']:
+        model = models[view] = {}
+
+        def save(layer, data, **stats):
+            name = view + '-' + layer + ('.webp' if layer == 'poster' else '.glb')
+            (output / name).write_bytes(data)
+            model[layer] = dict(sha256=sha(data), bytes=len(data), **stats)
+            print(name, len(data), 'bytes')
+
+        for layer in ['bone'] if view == 'body' else ['bone', 'muscle']:
+            meshes = {}
+            for item, source_meshes in resolved:
+                if layer != item['layer']:
+                    continue
+                if view != 'body' and (item['region'] != '膝关节' or item['side'] != view):
+                    continue
+                # Simplify each ELEMENT independently, retaining separate small bones.
+                total = sum(len(m.faces) for m in source_meshes)
+                target = 1600 if view == 'body' else 15000
+                simplified = [simplify(m, max(72, round(target*len(m.faces)/total))) for m in source_meshes]
+                mesh = trimesh.util.concatenate(simplified)
+                mesh.vertices = mesh.vertices[:, [0, 2, 1]] * [.001, .001, -.001]
+                if item['side'] in ['right', 'left']:
+                    sign = -1 if item['side'] == 'right' else 1
+                    check(sign * mesh.bounds[:, 0].mean() > 0, 'Side mismatch: ' + item['id'])
+                meshes[item['id']] = mesh
+            check(meshes, f'Empty {view}/{layer}')
+            if layer == 'bone':
+                model.update(camera_for(view, meshes, index))
+                if view == 'body':
+                    check(1.45 < model['height']/1.11 < 2.1, 'Check source units and coverage')
+                save('poster', projection(meshes, model))
+            save(layer, encode_glb(meshes), triangles={f: len(m.faces) for f, m in meshes.items()})
+        check(sum(a['bytes'] for a in model.values() if isinstance(a, dict)) <= 5_000_000, 'Size limit')
+    manifest = dict(version='1.0', dataset='BodyParts3D 4.0', credit=CREDIT, source=SOURCE,
+                    license='https://creativecommons.org/licenses/by/4.0/',
+                    notice='https://dbarchive.biosciencedbc.jp/update_histories/180',
+                    review='pending', inputs=inputs, models=models,
+                    transform='OBJ (x,y,z) to glTF (x,z,-y) / 1000. Per-element decimation, no mirroring.',
+                    parts=list(index.values()))
+    (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
+                                         encoding='utf-8')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('--tree', choices=['partof', 'isa'], default='partof')
+    parser.add_argument('--inspect', action='store_true')
+    parser.add_argument('--out', type=Path, default=HERE.parents[1] / 'content/anatomy')
+    args = parser.parse_args()
+    records = json.loads((HERE / 'selection.json').read_text(encoding='utf-8'))
+    items, hashes = resolve(args.source, args.tree, records)
+    if not args.inspect:
+        export(items, hashes, args.out)

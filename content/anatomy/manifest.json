@@ -1,0 +1,12 @@
+{
+  "status": "pending-source",
+  "models": {},
+  "parts": [
+    {"id":"FMA24474","representation":"BP8920","zh":"右股骨","en":"Right femur","key":"femur","side":"right","region":"膝关节","layer":"bone"},
+    {"id":"FMA24475","representation":"BP9042","zh":"左股骨","en":"Left femur","key":"femur","side":"left","region":"膝关节","layer":"bone"},
+    {"id":"FMA24477","representation":"BP8031","zh":"右胫骨","en":"Right tibia","key":"tibia","side":"right","region":"膝关节","layer":"bone"},
+    {"id":"FMA24478","representation":"BP9202","zh":"左胫骨","en":"Left tibia","key":"tibia","side":"left","region":"膝关节","layer":"bone"},
+    {"id":"FMA24486","representation":"BP8390","zh":"右髌骨","en":"Right patella","key":"patella","side":"right","region":"膝关节","layer":"bone"},
+    {"id":"FMA24487","representation":"BP8378","zh":"左髌骨","en":"Left patella","key":"patella","side":"left","region":"膝关节","layer":"bone"}
+  ]
+}

@@ -22,10 +22,10 @@ async function serveSite(publicRoot) {
     const pathname = new URL(req.url, 'http://localhost').pathname;
     const rewrite = config.rewrites.find(rule => rule.source.endsWith(':path*')
       ? pathname.startsWith(rule.source.slice(0, -':path*'.length)) : pathname === rule.source);
-    const direct=pathname==='/'?'/index.html':pathname;
+    const direct=pathname==='/'?'/index.html':/^\/anatomy\/?$/.test(pathname)?'/anatomy/index.html':pathname;
     // Match Vercel's filesystem precedence so the homepage cannot silently
     // fall back to the much heavier clinical entry point after deployment.
-    const publicFile=/^\/(?:assets\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg)$/;
+    const publicFile=/^\/(?:assets\/|anatomy\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg|webp|glb)$/;
     const directFile=publicFile.test(direct)&&fs.existsSync(path.join(publicRoot,direct.slice(1)));
     const target = directFile?direct:rewrite?.destination || pathname;
     if (!publicFile.test(target)) {res.writeHead(404);res.end();return;}
@@ -33,7 +33,8 @@ async function serveSite(publicRoot) {
     if (!fs.existsSync(file)) {res.writeHead(404);res.end();return;}
     for (const header of config.headers.find(rule=>rule.source==='/(.*)')?.headers || []) res.setHeader(header.key,header.value);
     const type = target.endsWith('.css') ? 'text/css' : target.endsWith('.js') ? 'application/javascript' : target.endsWith('.json')?'application/json':'text/html';
-    res.setHeader('Content-Type', target.endsWith('.jpg')?'image/jpeg':type+'; charset=utf-8');
+    const binary = {'.jpg':'image/jpeg', '.webp':'image/webp', '.glb':'model/gltf-binary'};
+    res.setHeader('Content-Type', binary[path.extname(target)] || type+'; charset=utf-8');
     fs.createReadStream(file).pipe(res);
   });
   await new Promise(resolve=>site.listen(0,'127.0.0.1',resolve));
@@ -4399,4 +4400,40 @@ test('every page fits phone and tablet widths: no sideways scrolling and nothing
   // 三种宽度都跑完再报告，免得一种宽度失败时另外两种还在后台开着页面。
   const failed=results.find(result=>result.status==='rejected');
   if(failed)throw failed.reason;
+});
+
+test('学习 → 骨科解剖：独立加载、左右切换、目录与只读分型链接', async () => {
+  for (const width of [390, 1366]) {
+    const {page, context, errors} = await pageFor(width, {hasTouch: width === 390});
+    try {
+      const requests = [];
+      page.on('request', r => requests.push(new URL(r.url()).pathname));
+      for (const route of ['/', '/writer', '/study']) await page.goto(base + route);
+      assert.ok(!requests.some(path => /anatomy|three|\.glb$/.test(path)));
+      await page.locator('a[href="/anatomy"]').click();
+      await page.locator('#parts button').first().waitFor();
+      assert.equal(await page.locator('.site-nav [aria-current]').getAttribute('href'), '/study');
+      assert.equal(await page.locator('#fma').textContent(), 'FMA24486');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (width === 390) {
+        const stage = await page.locator('.ana-stage').boundingBox();
+        const detail = await page.locator('.ana-detail').boundingBox();
+        assert.ok(stage.y + stage.height <= detail.y);
+      }
+      await page.locator('[data-view="left"]').click();
+      assert.equal(await page.locator('#representation').textContent(), 'BP8378');
+      await page.fill('#filter', '右股骨');
+      await page.locator('[data-id="FMA24474"]').click();
+      assert.equal(await page.locator('#representation').textContent(), 'BP8920');
+      await page.fill('#filter', 'TIBIA');
+      await page.locator('[data-id="FMA24478"]').click();
+      assert.equal(await page.locator('#representation').textContent(), 'BP9202');
+      const before = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]));
+      await page.locator('#atlasLink').click();
+      await page.getByText(/Schatzker/).first().waitFor();
+      assert.equal(page.url(), base + '/classification/guke/tibial-plateau');
+      assert.equal(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage])), before);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
 });
