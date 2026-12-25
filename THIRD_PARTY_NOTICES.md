@@ -88,6 +88,12 @@ is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
 KIND, either express or implied.
 
 
+## BodyParts3D 3.0
+
+BodyParts3D, Copyright© The Database Center for Life Science, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The [official 20110915 archive](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/) supplies the separate detailed knee scenes and comparison renders. See the [version-specific license](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html#Sec3), [atomic source files and changes](content/anatomy/detail/manifest.json) and [visual comparison](docs/anatomy-detail.md). Changes include vertex merging, coordinate transformation, muscle decimation, per-bone ambient visibility, GLB export, lighting, framing, color and projection. The archive does not endorse this preview.
+
 ## BodyParts3D 4.0
 
 BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)

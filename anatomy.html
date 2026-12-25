@@ -21,7 +21,13 @@
 <main id="anatomyMain" class="anatomy">
   <div class="ana-heading">
     <div>
-      <h1>骨科解剖</h1>
+      <div class="ana-title">
+        <h1>骨科解剖</h1>
+        <div class="ana-quality" role="group" aria-label="膝部网格密度" id="quality">
+          <button id="fine" aria-pressed="true">精细 3.0</button>
+          <button id="lite" aria-pressed="false">轻量 4.0</button>
+        </div>
+      </div>
       <p role="note">解剖教学示意，非患者模型，待医学审核</p>
     </div>
     <div class="ana-views" role="group" aria-label="观察区域">
@@ -72,15 +78,16 @@
           <button id="hidePart">隐藏</button>
           <button id="solo">单独显示</button>
         </div>
+        <button id="articular" hidden></button>
         <label class="ana-alpha" for="alpha">不透明度 <output for="alpha" id="alphaValue">100%</output></label>
         <input id="alpha" type="range" min="10" max="100" step="5" value="100">
       </div>
       <button id="focusKnee" hidden></button>
       <dl class="ana-data">
         <div><dt>结构编号</dt><dd id="fma">—</dd></div>
-        <div><dt>模型编号</dt><dd id="representation">—</dd></div>
-        <div><dt>源元素</dt><dd id="elements">—</dd></div>
-        <div><dt>几何来源</dt><dd><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noreferrer">BodyParts3D 4.0 ↗</a></dd></div>
+        <div><dt id="modelField">模型编号</dt><dd id="representation">—</dd></div>
+        <div><dt id="sourceField">源元素</dt><dd id="elements">—</dd></div>
+        <div><dt>几何来源</dt><dd><a id="dataset" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noreferrer">BodyParts3D 4.0 ↗</a></dd></div>
         <div><dt>负责人审核</dt><dd>待医学审核</dd></div>
       </dl>
       <p class="ana-note" id="scope"></p>
@@ -98,8 +105,10 @@
   <footer class="ana-credit">
     <p>成人男性通用模型，经坐标转换、分层着色与网格简化。仅供教学，不用于诊断、患者测量或手术规划。</p>
     <p>左右按模型自身区分。部分肌肉的官方左右模型高度对称，不能用于比较双侧差异。</p>
+    <p>精细膝部采用独立的 3.0 数据（原始减面率 95%），轻量膝部和全身采用 4.0 数据（99%）。精细指网格密度，医学准确性待审核。两个版本不叠加。</p>
+    <p>BodyParts3D, Copyright© The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · <a href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html#Sec3" target="_blank" rel="noreferrer">3.0 许可</a> · <a id="detailManifest" download href="DETAIL_URL">精细模型来源清单</a></p>
     <p>BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC Attribution 4.0 International</a></p>
-    <p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">官方许可</a> · <a href="https://dbarchive.biosciencedbc.jp/update_histories/180" target="_blank" rel="noreferrer">许可更正</a> · <a id="manifest" download href="MANIFEST_URL">模型来源清单</a> · <a href="https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html" target="_blank" rel="noreferrer">SPL Knee Atlas（研究参考，未引入）↗</a></p>
+    <p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">官方许可</a> · <a href="https://dbarchive.biosciencedbc.jp/update_histories/180" target="_blank" rel="noreferrer">许可更正</a> · <a id="manifest" download href="MANIFEST_URL">轻量模型来源清单</a> · <a href="https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html" target="_blank" rel="noreferrer">SPL Knee Atlas（研究参考，未引入）↗</a></p>
   </footer>
 </main>
 <template id="anatomyData">ANATOMY_DATA</template>

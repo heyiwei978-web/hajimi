@@ -25,7 +25,7 @@ async function serveSite(publicRoot) {
     const direct=pathname==='/'?'/index.html':/^\/anatomy\/?$/.test(pathname)?'/anatomy/index.html':pathname;
     // Match Vercel's filesystem precedence so the homepage cannot silently
     // fall back to the much heavier clinical entry point after deployment.
-    const publicFile=/^\/(?:assets\/|anatomy\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg|webp|glb)$/;
+    const publicFile=/^\/(?:assets\/|anatomy\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg|webp|glb(?:\.gz)?)$/;
     const directFile=publicFile.test(direct)&&fs.existsSync(path.join(publicRoot,direct.slice(1)));
     const target = directFile?direct:rewrite?.destination || pathname;
     if (!publicFile.test(target)) {res.writeHead(404);res.end();return;}
@@ -33,7 +33,7 @@ async function serveSite(publicRoot) {
     if (!fs.existsSync(file)) {res.writeHead(404);res.end();return;}
     for (const header of config.headers.find(rule=>rule.source==='/(.*)')?.headers || []) res.setHeader(header.key,header.value);
     const type = target.endsWith('.css') ? 'text/css' : target.endsWith('.js') ? 'application/javascript' : target.endsWith('.json')?'application/json':'text/html';
-    const binary = {'.jpg':'image/jpeg', '.webp':'image/webp', '.glb':'model/gltf-binary'};
+    const binary = {'.jpg':'image/jpeg', '.webp':'image/webp', '.glb':'model/gltf-binary', '.gz':'application/gzip'};
     res.setHeader('Content-Type', binary[path.extname(target)] || type+'; charset=utf-8');
     fs.createReadStream(file).pipe(res);
   });
@@ -4420,6 +4420,8 @@ test('学习 → 骨科解剖：独立加载、左右切换、目录与只读分
         const detail = await page.locator('.ana-detail').boundingBox();
         assert.ok(stage.y + stage.height <= detail.y);
       }
+      assert.equal(await page.locator('#elements').textContent(), 'FMA24486.obj');
+      await page.locator('#lite').click();
       await page.locator('[data-view="left"]').click();
       assert.equal(await page.locator('#representation').textContent(), 'BP8378');
       await page.fill('#filter', '右股骨');
@@ -4447,7 +4449,7 @@ test('骨科解剖：双侧髌骨源元素、画布点选、肌肉分层与可�
     try {
       const models = [];
       page.on('request', r => { if (r.url().endsWith('.glb')) models.push(r.url()); });
-      await page.goto(base + '/anatomy');
+      await page.goto(base + '/anatomy?quality=lite');
       const volume = page.locator('#volume');
       const ready = async () => {
         await volume.waitFor({state: 'visible'});
@@ -4533,7 +4535,98 @@ test('骨科解剖：弱网、无 WebGL 及模型下载失败均保留真实投�
       assert.equal(await page.locator('#fma').textContent(), 'FMA24477');
       await page.fill('#filter', 'patella');
       await page.locator('[data-id="FMA24487"]').click();
-      assert.equal(await page.locator('#representation').textContent(), 'BP8378');
+      assert.equal(await page.locator('#elements').textContent(), failure === 'save-data' ? 'FJ3275' : 'FMA24487.obj');
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
+test('骨科解剖：3.0 按需加载，两层都开启时可以点选双侧髌骨，关节端和轻量版可切换', async () => {
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'content/anatomy/detail/manifest.json')));
+  for (const width of [390, 1366]) {
+    const {page, context, errors} = await pageFor(width, {hasTouch: width === 390, isMobile: width === 390});
+    try {
+      const requests = [];
+      page.on('request', r => { if (r.url().includes('.glb')) requests.push(r.url()); });
+      const canvas = page.locator('#volume');
+      async function ready() {
+        await canvas.waitFor({state: 'visible'});
+        await settle(page);
+      }
+      await page.goto(base + '/anatomy');
+      await ready();
+      assert.equal(requests.length, 1);
+      assert.match(requests[0], /detail-right-bone/);
+      for (const side of ['right', 'left']) {
+        await page.locator('[data-view="' + side + '"]').click();
+        await ready();
+        const part = key => data.parts.find(p => p.side === side && p.key === key);
+        const patella = part('patella');
+        const [lo, hi] = patella.bounds;
+        const c = data.models[side], b = await canvas.boundingBox();
+        const scale = Math.min(b.width/c.width, b.height/c.height);
+        const position = {
+          x: b.width/2 + ((lo[0]+hi[0])/2000-c.center[0])*scale,
+          y: b.height/2 - ((lo[2]+hi[2])/2000-c.center[1])*scale
+        };
+        await page.locator('#muscle').click();
+        await ready();
+        assert.ok(requests.at(-1).includes('detail-' + side + '-muscle'));
+        assert.ok(requests.at(-1).endsWith('.glb.gz'));
+        await page.locator('[data-id="' + part('femur').id + '"]').click();
+        if (width === 390) await canvas.tap({position});
+        else await canvas.click({position});
+        assert.equal(await page.locator('#fma').textContent(), patella.id);
+        assert.equal(await page.locator('#elements').textContent(), patella.id + '.obj');
+        assert.match(await page.locator('#dataset').getAttribute('href'), /20110915/);
+        await page.locator('#lite').click();
+        await ready();
+        assert.equal(await page.locator('#fma').textContent(), patella.id);
+        assert.equal(await page.locator('#elements').textContent(), side === 'right' ? 'FJ3381' : 'FJ3275');
+        assert.equal(await page.locator('#muscle').getAttribute('aria-pressed'), 'true');
+        assert.ok(requests.slice(-2).every(url => !url.includes('detail-') && url.includes(side)));
+        await page.locator('#fine').click();
+        await ready();
+        for (const key of ['femur', 'tibia']) {
+          await page.locator('[data-id="' + part(key).id + '"]').click();
+          await page.locator('#articular').click();
+          assert.equal(await page.locator('#solo').getAttribute('aria-pressed'), 'true');
+          assert.match(await page.locator('#stageStatus').textContent(), /局部裁切/);
+          await page.locator('#solo').click();
+          assert.doesNotMatch(await page.locator('#stageStatus').textContent(), /局部裁切/);
+        }
+      }
+      await page.locator('[data-view="body"]').click();
+      await ready();
+      assert.ok(await page.locator('#quality').isHidden());
+      assert.match(await page.locator('#dataset').textContent(), /4\.0/);
+      assert.match(requests.at(-1), /body-bone/);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
+test('骨科解剖：不支持解压时使用轻量版，精细肌肉下载失败保留同版二维和目录', async () => {
+  for (const unsupported of [true, false]) {
+    const {page, context, errors} = await pageFor(390);
+    try {
+      if (unsupported) await page.addInitScript(() => {
+        Object.defineProperty(window, 'DecompressionStream', {value: undefined});
+      });
+      await page.route('**/*.glb.gz', route => route.abort());
+      await page.goto(base + '/anatomy?structure=FMA38933');
+      if (unsupported) {
+        await page.locator('#volume').waitFor({state: 'visible'});
+        assert.ok(await page.locator('#fine').isDisabled());
+        assert.equal(await page.locator('#elements').textContent(), 'FJ1443M');
+      } else {
+        await page.locator('#projection').waitFor({state: 'visible'});
+        assert.match(await page.locator('#projection').getAttribute('src'), /detail-left-poster/);
+        assert.equal(await page.locator('#elements').textContent(), 'FMA38933.obj');
+        await page.locator('#lite').click();
+        await page.locator('#volume').waitFor({state: 'visible'});
+        assert.equal(await page.locator('#elements').textContent(), 'FJ1443M');
+      }
       assert.deepEqual(errors, []);
     } finally { await context.close(); }
   }

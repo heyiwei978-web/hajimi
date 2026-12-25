@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
 import {existsSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -37,23 +38,43 @@ export function publishAnatomy(directory) {
     throw new Error('Incomplete anatomy manifest');
   }
   const viewer = publishViewer(emit);
-  for (const [view, model] of Object.entries(manifest.models)) {
-    if (!['body','left','right'].includes(view)) throw new Error('Unknown anatomy view');
-    for (const layer of view === 'body' ? ['bone','poster'] : ['bone','muscle','poster']) {
-      const file = view + '-' + layer + (layer === 'poster' ? '.webp' : '.glb');
-      const bytes = readFileSync(new URL('../content/anatomy/' + file, import.meta.url));
-      if (digest(bytes) !== model[layer].sha256) throw new Error('Anatomy digest mismatch: ' + file);
-      model[layer].url = emit(file, bytes);
+  const detail = JSON.parse(read('../content/anatomy/detail/manifest.json'));
+  if (detail.archive !== '20110915' || detail.review !== 'pending' || detail.parts.length !== 32 ||
+      !/^[0-9a-f]{64}$/.test(detail.inputs['BodyParts3D_3.0_obj_95.zip']) ||
+      Object.keys(detail.models).sort().join() !== 'left,right') {
+    throw new Error('Incomplete detailed anatomy manifest');
+  }
+  function publishModels(source, fine) {
+    for (const [view, model] of Object.entries(source.models)) {
+      const layers = view === 'body' ? ['bone','poster'] : ['bone','muscle','poster'];
+      for (const layer of layers) {
+        const compressed = fine && layer === 'muscle';
+        const ext = layer === 'poster' ? '.webp' : compressed ? '.glb.gz' : '.glb';
+        const name = view + '-' + layer + ext;
+        const file = (fine ? 'detail/' : '') + name;
+        const bytes = readFileSync(new URL('../content/anatomy/' + file, import.meta.url));
+        const asset = model[layer];
+        if (digest(bytes) !== asset.sha256 || bytes.length !== asset.bytes ||
+            (compressed && digest(gunzipSync(bytes)) !== asset.glbSha256)) {
+          throw new Error('Anatomy digest mismatch: ' + file);
+        }
+        asset.url = emit((fine ? 'detail-' : '') + name, bytes);
+      }
     }
   }
+  publishModels(manifest, false);
+  publishModels(detail, true);
   const url = emit('manifest.json', JSON.stringify(manifest));
+  const detailedUrl = emit('detail-manifest.json', JSON.stringify(detail));
   // Keep the small bilingual directory available even if model requests fail.
   const parts = manifest.parts.map(({id, representation, en, zh, side, region, layer, key, sources}) =>
     ({id, representation, en, zh, side, region, layer, key,
       elements: sources.length === 1 ? sources[0].element : sources.length + ' 个元素'}));
-  const data = JSON.stringify({viewer, parts, models: manifest.models}).replaceAll('<', '\\u003c');
+  for (const model of Object.values(detail.models)) model.fine = true;
+  const data = JSON.stringify({viewer, parts, models: manifest.models, detailed: detail.models}).replaceAll('<', '\\u003c');
   const page = new URL('anatomy.html', directory);
-  const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url).replace('ANATOMY_DATA', () => data);
+  const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url)
+    .replace('DETAIL_URL', detailedUrl).replace('ANATOMY_DATA', () => data);
   writeFileSync(page, html);
   mkdirSync(new URL('anatomy/', directory), {recursive: true});
   renameSync(page, new URL('anatomy/index.html', directory));

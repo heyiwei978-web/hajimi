@@ -113,7 +113,7 @@ def pad(data, byte=b'\x00'):
     return data + byte * (-len(data) % 4)
 
 
-def encode_glb(meshes):
+def encode_glb(meshes, credit=CREDIT, ambient=None):
     # One named node and primitive per structure. Normals are recomputed by the
     # viewer on the indexed triangles. Coordinates are already in glTF space.
     data = bytearray()
@@ -136,9 +136,19 @@ def encode_glb(meshes):
         check(len(mesh.vertices) < 65535 and len(mesh.faces), f'Invalid primitive: {fma}')
         position = append(np.asarray(mesh.vertices, dtype='<f4'), True)
         indices = append(np.asarray(mesh.faces, dtype='<u2').reshape(-1), False)
+        attributes = {'POSITION': position}
+        if ambient and fma in ambient:
+            shade = ambient[fma]
+            check(len(shade) == len(mesh.vertices), 'Ambient attribute size')
+            rgba = np.column_stack((shade, shade, shade, np.full_like(shade, 255)))
+            views.append(dict(buffer=0, byteOffset=len(data), byteLength=rgba.nbytes, target=34962))
+            data.extend(rgba.tobytes())
+            attributes['COLOR_0'] = len(accessors)
+            accessors.append(dict(bufferView=len(views) - 1, count=len(shade), componentType=5121,
+                                  type='VEC4', normalized=True))
         nodes.append(dict(mesh=len(objects), name=fma))
-        objects.append(dict(primitives=[dict(attributes={'POSITION': position}, indices=indices)]))
-    doc = dict(asset=dict(version='2.0', copyright=CREDIT), scene=0,
+        objects.append(dict(primitives=[dict(attributes=attributes, indices=indices)]))
+    doc = dict(asset=dict(version='2.0', copyright=credit), scene=0,
                scenes=[dict(nodes=list(range(len(nodes))))], nodes=nodes, meshes=objects,
                buffers=[dict(byteLength=len(data))], bufferViews=views, accessors=accessors)
     info = pad(json.dumps(doc, separators=(',', ':')).encode(), b' ')

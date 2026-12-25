@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const {parts, models, viewer} = JSON.parse($('anatomyData').content.textContent);
+  const {parts, models, detailed, viewer} = JSON.parse($('anatomyData').content.textContent);
   const byId = new Map(parts.map(p => [p.id, p]));
   const views = {body: '全身骨架', right: '右膝', left: '左膝'};
   const layers = {bone: '骨骼', muscle: '肌肉'};
@@ -12,6 +12,11 @@
   let scene, request, mode, available = true;
   const slow = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
   let flat = slow;
+  const params = new URLSearchParams(location.search);
+  const supportsDetail = typeof DecompressionStream === 'function';
+  let fine = supportsDetail && !slow && params.get('quality') !== 'lite';
+  const detailedView = () => fine && state.view !== 'body';
+  const currentModel = () => (detailedView() ? detailed : models)[state.view];
   const knee = p => p.region === '膝关节';
   const inView = p => state.view === 'body' ? p.layer === 'bone' : knee(p) && p.side === state.view;
   const visible = p => state.layers.has(p.layer) && !state.hidden.has(p.id) && (!state.solo || state.selected === p.id);
@@ -51,6 +56,11 @@
     const p = byId.get(state.selected);
     const body = state.view === 'body';
     const active = mode === '3d';
+    const high = detailedView();
+    $('quality').hidden = body;
+    $('fine').disabled = !supportsDetail;
+    $('fine').setAttribute('aria-pressed', String(high));
+    $('lite').setAttribute('aria-pressed', String(!high));
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(state.view === tab.dataset.view));
     for (const layer of Object.keys(layers)) {
       $(layer).setAttribute('aria-pressed', String(active ? state.layers.has(layer) : layer === 'bone'));
@@ -65,8 +75,15 @@
     $('partName').textContent = p.zh;
     $('partEnglish').textContent = p.en;
     $('fma').textContent = p.id;
-    $('representation').textContent = p.representation;
-    $('elements').textContent = p.elements;
+    $('modelField').textContent = high ? '源数据' : '模型编号';
+    $('representation').textContent = high ? '3.0 · 95% 减面' : p.representation;
+    $('sourceField').textContent = high ? '源文件' : '源元素';
+    $('elements').textContent = high ? p.id + '.obj' : p.elements;
+    $('dataset').textContent = high ? 'BodyParts3D 3.0 ↗' : 'BodyParts3D 4.0 ↗';
+    $('dataset').href = high ? 'https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html'
+      : 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html';
+    $('articular').hidden = body || !['femur', 'tibia'].includes(p.key) || state.solo;
+    $('articular').textContent = p.key === 'tibia' ? '俯视胫骨平台' : '仰视股骨远端';
     $('partTools').hidden = !active;
     $('hidePart').textContent = visible(p) ? '隐藏' : '显示';
     $('solo').textContent = state.solo ? '退出单显' : '单独显示';
@@ -80,7 +97,12 @@
     $('scope').textContent = body ? '全身仅供骨性定位。可选左右膝查看局部，其他区域精细结构待补。'
       : '仅展示所列骨骼与部分肌肉。前后交叉韧带、半月板等结构待补。左右按模型自身区分。';
     directory();
-    if (active) scene.style(state);
+    if (active) {
+      scene.style(state);
+      const zoom = matchMedia('(pointer: coarse)').matches ? '双指缩放' : '滚轮缩放';
+      $('stageStatus').textContent = scene.isSurface() ? '局部裁切\n拖动旋转\n' + zoom
+        : '拖动旋转\n' + zoom + '\n点击选取';
+    }
   }
 
   function fallback(reason) {
@@ -92,7 +114,7 @@
     $('stageStatus').textContent = reason;
     poster.hidden = false;
     poster.alt = views[state.view] + '骨骼正面投影，静态图';
-    poster.src = models[state.view].poster.url;
+    poster.src = currentModel().poster.url;
     render();
   }
   poster.onerror = () => {
@@ -116,7 +138,7 @@
 
   async function load(reset = false) {
     request?.abort();
-    const model = models[state.view];
+    const model = currentModel();
     if (flat || !available) return fallback('静态骨骼图 · 可用目录查阅结构');
     if (!scene && !canRender()) {
       available = false;
@@ -144,8 +166,6 @@
       mode = '3d';
       if (reset) scene.orient();
       else scene.resize();
-      $('stageStatus').textContent = '拖动旋转\n' +
-        (matchMedia('(pointer: coarse)').matches ? '双指缩放' : '滚轮缩放') + '\n点击选取';
       render();
     } catch {
       if (!controller.signal.aborted) fallback('三维加载失败，可用目录或重试三维。');
@@ -188,6 +208,21 @@
       : parts.find(p => p.key === current.key && p.side === view && knee(p));
     changeView(view, pair);
   };
+  for (const id of ['fine', 'lite']) $(id).onclick = () => {
+    if (fine === (id === 'fine')) return;
+    fine = id === 'fine';
+    const reset = state.solo;
+    state.solo = false;
+    load(reset);
+  };
+  $('articular').onclick = () => {
+    const p = byId.get(state.selected);
+    state.hidden.delete(p.id);
+    state.solo = true;
+    scene.surface(p.id, p.key === 'tibia');
+    render();
+    if (matchMedia('(max-width:999px)').matches) $('anatomyMain').scrollIntoView();
+  };
   $('focusKnee').onclick = () => {
     const p = byId.get(state.selected);
     changeView(p.side, p);
@@ -195,10 +230,13 @@
   $('restore').onclick = () => changeView(state.view);
   $('dimension').onclick = () => {
     flat = mode !== 'flat';
-    load();
+    state.solo = false;
+    load(true);
   };
-  $('front').onclick = () => scene.orient();
-  $('back').onclick = () => scene.orient(true);
+  for (const id of ['front', 'back']) $(id).onclick = () => {
+    scene.orient(id === 'back');
+    render();
+  };
   $('larger').onclick = () => scene.zoom(1.25);
   $('smaller').onclick = () => scene.zoom(.8);
   for (const layer of Object.keys(layers)) $(layer).onclick = () => {
