@@ -31,7 +31,9 @@
       <p role="note">解剖教学示意，非患者模型，待医学审核</p>
     </div>
     <div class="ana-views" role="group" aria-label="观察区域">
-      <button data-view="spl" aria-pressed="true">左膝 MRI</button>
+      <button data-view="spl" aria-pressed="true">左膝教学</button>
+      <button id="mri" aria-pressed="false">原分割</button>
+      <button data-view="context" aria-pressed="false">右膝长段</button>
       <button data-view="body">全身骨架</button>
       <button data-view="right">右膝骨肌</button>
       <button data-view="left">左膝骨肌</button>
@@ -88,7 +90,7 @@
       <div class="ana-controls">
         <p id="modelInfo" role="status" hidden></p>
         <select id="preset" aria-label="左膝分层观察" hidden>
-          <option value="whole">整膝 · 全层</option>
+          <option value="whole">整膝 · 前面</option>
           <option value="front">前面 · 交叉韧带</option>
           <option value="plateau">上面 · 半月板</option>
           <option value="condyle">下面 · 股骨软骨</option>
@@ -97,6 +99,23 @@
           <option value="medial">内侧 · 肌腱与韧带</option>
           <option value="lateral">外侧 · 肌腱与韧带</option>
           <option value="skeleton">骨性标志</option>
+          <option data-teaching value="extensor">前面 · 伸膝装置</option>
+          <option data-teaching value="recess">前面 · 髌上囊与脂肪体</option>
+          <option data-teaching value="capsule">后面 · 关节囊</option>
+          <option data-teaching value="synovial">前面 · 滑膜</option>
+          <option data-teaching value="plicae">前面 · 髌下襞与翼状襞</option>
+          <option data-teaching value="posterior">后面 · 腘斜与弓状韧带</option>
+          <option data-teaching value="cross">后面 · 板股后韧带</option>
+          <option data-teaching value="bursae">滑囊 · 前面浅层</option>
+          <option data-teaching value="deepBursa">滑囊 · 前面深层</option>
+          <option data-teaching value="postBursa">滑囊 · 后面</option>
+          <option data-teaching value="medBursa">滑囊 · 内侧</option>
+          <option data-teaching value="latBursa">滑囊 · 外侧</option>
+          <option data-teaching value="arteries">膝周动脉</option>
+          <option data-teaching value="collateral">内侧 · 浅层与后斜韧带</option>
+          <option data-teaching value="deepMcl">内侧 · 深层与半月板</option>
+          <option data-teaching value="saphenous">内侧 · 隐神经与膝降动脉</option>
+          <option data-teaching value="landmark" disabled>表面定位</option>
           <option value="custom" disabled>自定图层</option>
         </select>
         <div id="layers" role="group" aria-label="模型分层">
@@ -105,7 +124,11 @@
           <button id="meniscus" hidden>半月板</button>
           <button id="ligament" hidden>韧带</button>
           <button id="pad" hidden>脂肪体</button>
-          <button id="tendon" hidden>肌腱/束</button>
+          <button id="tendon" hidden>肌腱</button>
+          <button id="retinaculum" hidden>支持带</button>
+          <button id="membrane" hidden>囊膜</button>
+          <button id="synovium" hidden>滑膜</button>
+          <button id="bursa" hidden>滑囊</button>
           <button id="muscle" aria-pressed="false">肌肉</button>
           <button id="vessel" hidden>血管</button>
           <button id="nerve" hidden>神经</button>
@@ -138,7 +161,7 @@
         <div><dt>负责人审核</dt><dd>待医学审核</dd></div>
       </dl>
       <p class="ana-note" id="scope"></p>
-      <p id="limits" hidden>扫描范围外的延续部分、关节囊、滑膜、髌支持带、股四头肌腱及滑囊等待补。仅供研究教学，禁用于诊疗、测量或手术规划。</p>
+      <p id="limits" hidden>仅供研究教学，禁用于诊疗、测量或手术规划。</p>
       <a id="atlasLink" href="/classification/guke/tibial-plateau" hidden>胫骨平台骨折 · Schatzker 分型 →</a>
     </section>
     <section class="ana-panel ana-directory" aria-label="结构目录">
@@ -147,16 +170,22 @@
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6"/></svg>
         <input id="filter" type="search" aria-label="搜索全部结构的中英文名或编号" placeholder="名称、ACL 或结构编号" autocomplete="off">
       </label>
+      <select id="plate" hidden aria-label="按奈特图版核对部位">
+        <option value="">全部结构 · 按奈特图版查找</option>
+      </select>
+      <p id="plateNote" hidden></p>
       <div id="parts"></div>
     </section>
   </div>
   <footer class="ana-credit">
+    <p>左膝教学版在同一坐标系叠加解剖教学重建（非 MRI 分割）。浅蓝灰示肌腱及髌韧带，紫色示其余韧带，绿色示髌支持带。表面定位只作导航。用「原分割」查看未补建的扫描范围。仅供研究教学，禁用于诊疗、测量或手术规划。<a id="teachingManifest" download href="TEACHING_URL">补建与定位依据</a></p>
     <p>左膝 MRI · <a href="https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html" target="_blank" rel="noreferrer">SPL Knee Atlas ↗</a>（2015） · Jen Richolt、Marianna Jakab、Ron Kikinis。分割面经坐标转换，轻量版另经简化。独立于下列骨肌模型。<a id="splManifest" download href="SPL_URL">来源与转换清单</a></p>
     <p>结构研读参照《奈特人体解剖学彩色图谱》（人民卫生出版社，2015）图 493–499 等。书中左右侧与体位可不同。图号用于查阅，不代表图中每项均已建模。</p>
     <details><summary>3D Slicer 许可与研究用途限制 · 仅适用于 SPL 图谱衍生数据</summary><pre lang="en">SPL_LICENSE</pre></details>
     <p>BodyParts3D 骨肌与全身模型采用成人男性通用数据，经坐标转换、分层着色与网格简化。仅供教学，不用于诊断、患者测量或手术规划。</p>
     <p>左右按模型自身区分。部分肌肉与髂胫束的官方左右模型高度对称，不能用于比较双侧差异。</p>
     <p>精细膝部采用独立的 3.0 数据（原始减面率 95%），轻量膝部和全身采用 4.0 数据（99%）。精细指网格密度，医学准确性待审核。两个版本不叠加。</p>
+    <p>右膝长段为独立对照。Jeevaraaj N Vivekanandan、Juliana Binti Usman，Universiti Malaya（2026）。<a href="https://doi.org/10.22452/RD/5T6TZ7" target="_blank" rel="noreferrer">原始下肢模型 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · 节选、坐标变换及部分减面。<a id="contextManifest" download href="CONTEXT_URL">转换清单</a></p>
     <p>BodyParts3D, Copyright© The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · <a href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html#Sec3" target="_blank" rel="noreferrer">3.0 许可</a> · <a id="detailManifest" download href="DETAIL_URL">精细模型来源清单</a></p>
     <p>BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC Attribution 4.0 International</a></p>
     <p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">官方许可</a> · <a href="https://dbarchive.biosciencedbc.jp/update_histories/180" target="_blank" rel="noreferrer">许可更正</a> · <a id="manifest" download href="MANIFEST_URL">轻量模型来源清单</a></p>

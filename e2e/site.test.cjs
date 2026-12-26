@@ -4751,9 +4751,13 @@ test('骨科解剖：学习入口打开整膝，按层剥离、同位切换源�
         await ready();
       };
       await ready();
-      assert.equal(requested.length, 9);
-      assert.ok(requested.every(u => u.includes('anatomy-spl-mobile-')));
-      assert.equal(await page.locator('#parts button').count(), 48);
+      assert.equal(requested.length, 10);
+      const density = width >= 1000 ? 'native' : 'mobile';
+      assert.equal(requested.filter(u => u.includes('anatomy-spl-' + density + '-')).length, 9);
+      assert.equal(requested.filter(u => u.includes('anatomy-spl-teaching-')).length, 1);
+      assert.equal(await page.locator('#parts [data-id^="SPL"]').count(), 48);
+      assert.equal(await page.locator('#parts [data-id^="ED"]').count(), 42);
+      assert.equal(await page.locator('#parts [data-id^="LM"]').count(), 33);
       assert.equal(await page.locator('#openFocus, #closeUp').count(), 0);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.locator('#parts [data-id="SPL95"]').click();
@@ -4783,7 +4787,7 @@ test('骨科解剖：学习入口打开整膝，按层剥离、同位切换源�
       await ready();
       assert.equal(await page.locator('#fma').textContent(), 'SPL81');
       assert.equal(await page.locator('#angle').inputValue(), 'top');
-      assert.equal(requested.filter(u => u.includes('spl-native-')).length, 4);
+      assert.equal(requested.filter(u => u.includes('spl-native-')).length, width === 390 ? 4 : 9);
       await select('back');
       assert.equal(await page.locator('#fma').textContent(), 'SPL62');
       assert.equal(await page.locator('#vessel').getAttribute('aria-pressed'), 'true');
@@ -4856,4 +4860,67 @@ test('骨科解剖：整膝省流、无 WebGL、无解压和请求失败时可�
       assert.deepEqual(errors, []);
     } finally { await context.close(); }
   }
+});
+
+test('骨科解剖：教学重建与原始分割互斥，表面标志和独立右膝均可追溯', async () => {
+  const {page, context, errors} = await pageFor(390, {hasTouch: true, isMobile: true});
+  try {
+    const files = [];
+    page.on('request', r => { if (r.url().includes('.glb')) files.push(r.url()); });
+    await page.goto(base + '/anatomy?atlas=mri');
+    const ready = () => page.locator('#volume').waitFor({state: 'visible'});
+    await ready();
+    assert.equal(await page.locator('#parts button').count(), 48);
+    assert.ok(files.every(u => u.includes('anatomy-spl-mobile-')));
+    await page.locator('[data-view="spl"]').click();
+    await ready();
+    await page.fill('#filter', '股四头肌腱');
+    await page.locator('[data-id="EDQT"]').click();
+    await ready();
+    assert.match(await page.locator('#representation').textContent(), /教学重建.*非 MRI/);
+    await page.fill('#filter', 'Gerdy');
+    await page.locator('[data-id="LM48"]').click();
+    await ready();
+    assert.equal(await page.locator('#representation').textContent(), '胫骨');
+    await page.locator('#marker').waitFor();
+    await page.selectOption('#preset', 'deepMcl');
+    await ready();
+    assert.equal(await page.locator('#fma').textContent(), 'EDMD');
+    await page.fill('#filter', '');
+    assert.match(await page.locator('[data-id="SPL34"]').textContent(), /未显示/);
+    await page.selectOption('#preset', 'section');
+    await ready();
+    assert.equal(await page.locator('#parts [data-id^="ED"]').count(), 0);
+    assert.equal(files.filter(url => url.includes('teaching-')).length, 1);
+    assert.equal(files.filter(url => url.includes('um-context')).length, 0);
+    await page.locator('[data-view="context"]').click();
+    await ready();
+    assert.equal(await page.locator('#parts button').count(), 32);
+    assert.equal(await page.locator('#parts [data-id^="UM"]').count(), 32);
+    assert.equal(files.filter(url => url.includes('um-context')).length, 1);
+    await page.locator('[data-id="UM16"]').click();
+    await ready();
+    assert.equal(await page.locator('#partName').textContent(), '股二头肌短头');
+    await page.locator('#mri').click();
+    await ready();
+    assert.equal(await page.locator('#parts button').count(), 48);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('骨科解剖：补建文件不可用只显示 MRI，恢复教学版后可重试', async () => {
+  const {page, context, errors} = await pageFor(390);
+  try {
+    const match = '**/anatomy-spl-teaching-*.glb.gz';
+    await page.route(match, route => route.abort());
+    await page.goto(base + '/anatomy?structure=EDMR');
+    await page.locator('#volume').waitFor();
+    assert.equal(await page.locator('#parts button').count(), 48);
+    assert.match(await page.locator('#modelInfo').textContent(), /补建加载失败/);
+    await page.unroute(match);
+    await page.locator('[data-view="spl"]').click();
+    await page.locator('#volume').waitFor();
+    assert.equal(await page.locator('#parts [data-id^="ED"]').count(), 42);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
 });

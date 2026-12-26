@@ -1,0 +1,2483 @@
+{
+  "version": 1,
+  "review": "pending",
+  "notice": "SPL Knee Atlas, September 2015. Jen Richolt, Marianna Jakab, Ron Kikinis. Surgical Planning Laboratory, Brigham and Women’s Hospital. Modified educational visualization: VTK to indexed glTF, rigid axis/unit conversion, optional reduced display mesh. Research only. No clinical use.\n\nhttps://www.openanatomy.org/atlas-pages/atlas-spl-knee.html\n\nhttps://github.com/mhalle/spl-knee-atlas/tree/b8cb94143b88775671737e5bcad7783120ea5066\n\nAll or portions of this licensed product (such portions are the \"Software\") have been obtained under license from The Brigham and Women's Hospital, Inc. and are subject to the following terms and conditions:\n\nPART B. DOWNLOADING AGREEMENT - License from Brigham with Right to\nSublicense (\"Software License\").\n\n1. As used in this Software License, \"you\" means the individual\n   downloading and/or using, reproducing, modifying, displaying and/or\n   distributing the Software and the institution or entity which\n   employs or is otherwise affiliated with such individual in\n   connection therewith. The Brigham and Women's Hospital,\n   Inc. (\"Brigham\") hereby grants you, with right to sublicense, with\n   respect to Brigham's rights in the software, and data, if any,\n   which is the subject of this Software License (collectively, the\n   \"Software\"), a royalty-free, non-exclusive license to use,\n   reproduce, make derivative works of, display and distribute the\n   Software, provided that:\n\n(a) you accept and adhere to all of the terms and conditions of this\nSoftware License;\n\n(b) in connection with any copy of or sublicense of all or any portion\nof the Software, all of the terms and conditions in this Software\nLicense shall appear in and shall apply to such copy and such\nsublicense, including without limitation all source and executable\nforms and on any user documentation, prefaced with the following\nwords: \"All or portions of this licensed product (such portions are\nthe \"Software\") have been obtained under license from The Brigham and\nWomen's Hospital, Inc. and are subject to the following terms and\nconditions:\"\n\n(c) you preserve and maintain all applicable attributions, copyright\nnotices and licenses included in or applicable to the Software;\n\n(d) modified versions of the Software must be clearly identified and\nmarked as such, and must not be misrepresented as being the original\nSoftware; and\n\n(e) you consider making, but are under no obligation to make, the\nsource code of any of your modifications to the Software freely\navailable to others on an open source basis.\n\n2. The license granted in this Software License includes without\n   limitation the right to (i) incorporate the Software into\n   proprietary programs (subject to any restrictions applicable to\n   such programs), (ii) add your own copyright statement to your\n   modifications of the Software, and (iii) provide additional or\n   different license terms and conditions in your sublicenses of\n   modifications of the Software; provided that in each case your use,\n   reproduction or distribution of such modifications otherwise\n   complies with the conditions stated in this Software License.\n\n3. This Software License does not grant any rights with respect to\n   third party software, except those rights that Brigham has been\n   authorized by a third party to grant to you, and accordingly you\n   are solely responsible for (i) obtaining any permissions from third\n   parties that you need to use, reproduce, make derivative works of,\n   display and distribute the Software, and (ii) informing your\n   sublicensees, including without limitation your end-users, of their\n   obligations to secure any such required permissions.\n\n4. The Software has been designed for research purposes only and has\n   not been reviewed or approved by the Food and Drug Administration\n   or by any other agency. YOU ACKNOWLEDGE AND AGREE THAT CLINICAL\n   APPLICATIONS ARE NEITHER RECOMMENDED NOR ADVISED. Any\n   commercialization of the Software is at the sole risk of the party\n   or parties engaged in such commercialization. You further agree to\n   use, reproduce, make derivative works of, display and distribute\n   the Software in compliance with all applicable governmental laws,\n   regulations and orders, including without limitation those relating\n   to export and import control.\n\n5. The Software is provided \"AS IS\" and neither Brigham nor any\n   contributor to the software (each a \"Contributor\") shall have any\n   obligation to provide maintenance, support, updates, enhancements\n   or modifications thereto. BRIGHAM AND ALL CONTRIBUTORS SPECIFICALLY\n   DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES OF ANY KIND INCLUDING,\n   BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR\n   A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL\n   BRIGHAM OR ANY CONTRIBUTOR BE LIABLE TO ANY PARTY FOR DIRECT,\n   INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES\n   HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY ARISING IN ANY WAY\n   RELATED TO THE SOFTWARE, EVEN IF BRIGHAM OR ANY CONTRIBUTOR HAS\n   BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE MAXIMUM\n   EXTENT NOT PROHIBITED BY LAW OR REGULATION, YOU FURTHER ASSUME ALL\n   LIABILITY FOR YOUR USE, REPRODUCTION, MAKING OF DERIVATIVE WORKS,\n   DISPLAY, LICENSE OR DISTRIBUTION OF THE SOFTWARE AND AGREE TO\n   INDEMNIFY AND HOLD HARMLESS BRIGHAM AND ALL CONTRIBUTORS FROM AND\n   AGAINST ANY AND ALL CLAIMS, SUITS, ACTIONS, DEMANDS AND JUDGMENTS\n   ARISING THEREFROM.\n\n6. None of the names, logos or trademarks of Brigham or any of\n   Brigham's affiliates or any of the Contributors, or any funding\n   agency, may be used to endorse or promote products produced in\n   whole or in part by operation of the Software or derived from or\n   based on the Software without specific prior written permission\n   from the applicable party.\n\n7. Any use, reproduction or distribution of the Software which is not\n   in accordance with this Software License shall automatically revoke\n   all rights granted to you under this Software License and render\n   Paragraphs 1 and 2 of this Software License null and void.\n\n8. This Software License does not grant any rights in or to any\n   intellectual property owned by Brigham or any Contributor except\n   those rights expressly granted hereunder.\n\nPART C. MISCELLANEOUS\n\nThis Agreement shall be governed by and construed in accordance with\nthe laws of The Commonwealth of Massachusetts without regard to\nprinciples of conflicts of law. This Agreement shall supercede and\nreplace any license terms that you may have agreed to previously with\nrespect to Slicer.\n",
+  "side": "left",
+  "source": "Original educational reconstruction, not an MRI segmentation",
+  "splArchiveSha256": "77bf29363f0659068ad72b9604adbc4030b1b8ba9a2c5f0ed28c4e9b626fa0a3",
+  "references": {
+    "extensor": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2772911/",
+    "retinacula": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8834464/",
+    "lateral": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2764350/",
+    "genus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6133144/",
+    "fat": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4545008/",
+    "bursae": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3354353/",
+    "recess": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3675245/",
+    "mri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/",
+    "plica": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6036933/",
+    "posterior": "https://pubmed.ncbi.nlm.nih.gov/17403797/",
+    "oblique": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5311875/",
+    "arcuate": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857999/",
+    "popliteus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8173307/",
+    "wrisberg": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7903841/",
+    "medial": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9702019/",
+    "vessels": "https://www.ncbi.nlm.nih.gov/books/NBK544319/",
+    "saphenous": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11671740/",
+    "posteromedial": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8447233/",
+    "root": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9194705/",
+    "variation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4188287/"
+  },
+  "parts": [
+    {
+      "id": "EDQT",
+      "zh": "股四头肌腱",
+      "en": "Quadriceps tendon",
+      "layer": "tendon",
+      "plate": 494,
+      "reference": "extensor",
+      "note": "上接股四头肌，下接髌底。展示扫描范围内共同腱段，未分辨四块肌的腱层。",
+      "view": "whole",
+      "anchors": [
+        {
+          "label": "SPL98",
+          "sourceMm": [
+            28.7826,
+            35.6495,
+            35.1815
+          ],
+          "vertex": 15,
+          "gapMm": 0.0229
+        },
+        {
+          "label": "SPL13",
+          "sourceMm": [
+            -2.3211,
+            47.4266,
+            41.6862
+          ],
+          "vertex": 574,
+          "gapMm": 0.0676
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2108,
+      "minGuardMm": 0.1664,
+      "maxCorrectionMm": 1.5219
+    },
+    {
+      "id": "EDVI",
+      "zh": "股中间肌下段",
+      "en": "Vastus intermedius, distal portion",
+      "layer": "muscle",
+      "plate": 494,
+      "reference": "genus",
+      "note": "股骨前方，股四头肌腱深面。仅示远端肌腱移行区域。",
+      "view": "extensor",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            5.4176,
+            54.3564,
+            18.7172
+          ],
+          "vertex": 324,
+          "gapMm": 5.9714
+        },
+        {
+          "label": "SPL12",
+          "sourceMm": [
+            33.2043,
+            57.9777,
+            10.9516
+          ],
+          "vertex": 463,
+          "gapMm": 0.0682
+        },
+        {
+          "label": "EDQT",
+          "sourceMm": [
+            27.5657,
+            57.8519,
+            28.5177
+          ],
+          "vertex": 407,
+          "gapMm": 0.6913
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1084,
+      "minGuardMm": 6.1676,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDAG",
+      "zh": "膝关节肌",
+      "en": "Articularis genus",
+      "layer": "muscle",
+      "plate": 494,
+      "reference": "genus",
+      "note": "股中间肌深面，沿股骨前方至髌上囊近端，示意囊壁牵拉部。",
+      "view": "recess",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            7.8322,
+            58.0236,
+            17.5675
+          ],
+          "vertex": 55,
+          "gapMm": 0.2577
+        },
+        {
+          "label": "EDVI",
+          "sourceMm": [
+            5.9505,
+            53.8039,
+            24.8553
+          ],
+          "vertex": 230,
+          "gapMm": 1.7512
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1084,
+      "minGuardMm": 0.2279,
+      "maxCorrectionMm": 0.2909
+    },
+    {
+      "id": "EDIT",
+      "zh": "髂胫束膝段延续",
+      "en": "Iliotibial tract to Gerdy tubercle",
+      "layer": "tendon",
+      "plate": 494,
+      "reference": "lateral",
+      "note": "从 SPL43 下缘向前下走行，止于胫骨前外侧 Gerdy 结节区。上段与补段合计为一条束。",
+      "view": "lateral",
+      "anchors": [
+        {
+          "label": "SPL43",
+          "sourceMm": [
+            41.2942,
+            30.0922,
+            -2.5571
+          ],
+          "vertex": 40,
+          "gapMm": 0.0388
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            47.6596,
+            -29.9266,
+            -4.0973
+          ],
+          "vertex": 996,
+          "gapMm": 0.2124
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2108,
+      "minGuardMm": 0.2449,
+      "maxCorrectionMm": 0.2591
+    },
+    {
+      "id": "EDMR",
+      "zh": "髌内侧支持带",
+      "en": "Medial patellar retinaculum",
+      "layer": "retinaculum",
+      "plate": 493,
+      "reference": "retinacula",
+      "note": "由股内侧肌腱膜沿髌骨内缘向内侧关节囊展开，远端延向胫骨前内侧。",
+      "view": "whole",
+      "anchors": [
+        {
+          "label": "SPL98",
+          "sourceMm": [
+            -6.7906,
+            13.4298,
+            41.9756
+          ],
+          "vertex": 834,
+          "gapMm": 0.1344
+        },
+        {
+          "label": "SPL13",
+          "sourceMm": [
+            -21.6366,
+            26.0797,
+            34.3489
+          ],
+          "vertex": 85,
+          "gapMm": 0.1158
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -16.6295,
+            -29.2085,
+            11.4506
+          ],
+          "vertex": 1840,
+          "gapMm": 0.4673
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 4676,
+      "minGuardMm": 0.1492,
+      "maxCorrectionMm": 2.1123
+    },
+    {
+      "id": "EDLR",
+      "zh": "髌外侧支持带",
+      "en": "Lateral patellar retinaculum",
+      "layer": "retinaculum",
+      "plate": 493,
+      "reference": "lateral",
+      "note": "股外侧肌下方，连于髌外缘、髂胫束和外侧囊壁。与内侧分开显示。",
+      "view": "whole",
+      "anchors": [
+        {
+          "label": "SPL98",
+          "sourceMm": [
+            31.8369,
+            35.6263,
+            32.631
+          ],
+          "vertex": 163,
+          "gapMm": 0.0523
+        },
+        {
+          "label": "SPL12",
+          "sourceMm": [
+            35.6079,
+            38.2359,
+            8.8683
+          ],
+          "vertex": 60,
+          "gapMm": 1.1156
+        },
+        {
+          "label": "EDIT",
+          "sourceMm": [
+            45.388,
+            -28.1049,
+            6.0575
+          ],
+          "vertex": 1384,
+          "gapMm": 0.0724
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 3276,
+      "minGuardMm": 0.1335,
+      "maxCorrectionMm": 2.4888
+    },
+    {
+      "id": "EDSF",
+      "zh": "髌上脂肪体",
+      "en": "Suprapatellar fat pad",
+      "layer": "pad",
+      "plate": 498,
+      "reference": "fat",
+      "note": "在股四头肌腱深面、髌上隐窝前方，沿髌底上缘呈楔形。",
+      "view": "recess",
+      "anchors": [
+        {
+          "label": "SPL98",
+          "sourceMm": [
+            18.0879,
+            42.9737,
+            32.5185
+          ],
+          "vertex": 11,
+          "gapMm": 0.0295
+        },
+        {
+          "label": "EDQT",
+          "sourceMm": [
+            21.3657,
+            47.1176,
+            34.3657
+          ],
+          "vertex": 341,
+          "gapMm": 0.2871
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1340,
+      "minGuardMm": 0.0679,
+      "maxCorrectionMm": 3.0719
+    },
+    {
+      "id": "EDST",
+      "zh": "缝匠肌腱",
+      "en": "Sartorius tendon at pes anserinus",
+      "layer": "tendon",
+      "plate": 493,
+      "reference": "medial",
+      "note": "缝匠肌远端由内后方向胫骨前内侧转折，覆盖股薄肌腱与半腱肌腱，示鹅足浅部。",
+      "view": "medial",
+      "anchors": [
+        {
+          "label": "SPL19",
+          "sourceMm": [
+            -21.2656,
+            -42.9542,
+            0.235
+          ],
+          "vertex": 476,
+          "gapMm": 0.0763
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -6.5991,
+            -50.5937,
+            0.5525
+          ],
+          "vertex": 1054,
+          "gapMm": 0.8149
+        },
+        {
+          "label": "SPL48",
+          "sourceMm": [
+            -25.7211,
+            -39.2132,
+            -1.8153
+          ],
+          "vertex": 286,
+          "gapMm": 0.5345
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2108,
+      "minGuardMm": 1.0592,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDSM",
+      "zh": "半膜肌腱",
+      "en": "Semimembranosus tendon, direct arm",
+      "layer": "tendon",
+      "plate": 497,
+      "reference": "posterior",
+      "note": "沿半膜肌远端后内缘下行，直臂达胫骨后内侧，向外上与腘斜韧带相续。",
+      "view": "posterior",
+      "anchors": [
+        {
+          "label": "SPL16",
+          "sourceMm": [
+            -30.9411,
+            -12.9083,
+            -34.3553
+          ],
+          "vertex": 356,
+          "gapMm": 0.0324
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -23.2948,
+            -31.2869,
+            -26.7808
+          ],
+          "vertex": 1047,
+          "gapMm": 0.0298
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2108,
+      "minGuardMm": 0.1691,
+      "maxCorrectionMm": 2.3252
+    },
+    {
+      "id": "EDOP",
+      "zh": "腘斜韧带",
+      "en": "Oblique popliteal ligament",
+      "layer": "ligament",
+      "plate": 497,
+      "reference": "oblique",
+      "note": "由半膜肌腱扩展向外上斜跨囊后壁，至股骨外侧髁后方。又名斜腘韧带。",
+      "view": "posterior",
+      "anchors": [
+        {
+          "label": "EDSM",
+          "sourceMm": [
+            -22.0461,
+            -23.621,
+            -30.8213
+          ],
+          "vertex": 123,
+          "gapMm": 0.1809
+        },
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            23.9497,
+            4.5213,
+            -36.7568
+          ],
+          "vertex": 1093,
+          "gapMm": 2.1705
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2492,
+      "minGuardMm": 0.2294,
+      "maxCorrectionMm": 0.5271
+    },
+    {
+      "id": "EDAR",
+      "zh": "腘弓状韧带",
+      "en": "Arcuate popliteal ligament",
+      "layer": "ligament",
+      "plate": 498,
+      "reference": "arcuate",
+      "note": "从腓骨头后方弓跨腘肌腱，向内汇入关节囊后壁。示典型内侧弓束，分支有变异。",
+      "view": "posterior",
+      "anchors": [
+        {
+          "label": "SPL97",
+          "sourceMm": [
+            40.6573,
+            -29.4324,
+            -46.6395
+          ],
+          "vertex": 59,
+          "gapMm": 0.0785
+        },
+        {
+          "label": "SPL44",
+          "sourceMm": [
+            31.4971,
+            -17.4281,
+            -38.0328
+          ],
+          "vertex": 412,
+          "gapMm": 2.873
+        },
+        {
+          "label": "EDOP",
+          "sourceMm": [
+            20.3571,
+            -5.3192,
+            -38.8698
+          ],
+          "vertex": 691,
+          "gapMm": 2.2449
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2108,
+      "minGuardMm": 0.2094,
+      "maxCorrectionMm": 1.8522
+    },
+    {
+      "id": "EDFH",
+      "zh": "腓骨头后韧带",
+      "en": "Posterior superior tibiofibular ligament",
+      "layer": "ligament",
+      "plate": 498,
+      "reference": "arcuate",
+      "note": "横过近侧胫腓关节后方，连接腓骨头后面和胫骨外侧髁后缘。",
+      "view": "posterior",
+      "anchors": [
+        {
+          "label": "SPL97",
+          "sourceMm": [
+            36.7243,
+            -28.8849,
+            -44.147
+          ],
+          "vertex": 58,
+          "gapMm": 0.0713
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            31.2852,
+            -25.5763,
+            -38.372
+          ],
+          "vertex": 439,
+          "gapMm": 0.2199
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1084,
+      "minGuardMm": 0.2265,
+      "maxCorrectionMm": 3.956
+    },
+    {
+      "id": "EDPL",
+      "zh": "跖肌近段",
+      "en": "Plantaris, proximal belly",
+      "layer": "muscle",
+      "plate": 497,
+      "reference": "posterior",
+      "note": "股骨外侧髁上区起，向内下经腓肠肌外侧头深面。仅示近段，细腱不作延长。",
+      "view": "posterior",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            26.8202,
+            19.7514,
+            -27.0991
+          ],
+          "vertex": 167,
+          "gapMm": 0.1659
+        },
+        {
+          "label": "SPL21",
+          "sourceMm": [
+            19.637,
+            -28.0879,
+            -43.1452
+          ],
+          "vertex": 1361,
+          "gapMm": 0.0621
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2748,
+      "minGuardMm": 0.1902,
+      "maxCorrectionMm": 0.1987
+    },
+    {
+      "id": "EDIM",
+      "zh": "小腿骨间膜近段",
+      "en": "Proximal interosseous membrane of leg",
+      "layer": "membrane",
+      "plate": 497,
+      "reference": "mri",
+      "note": "展示近侧胫腓骨间隙下缘的膜片，胫前血管穿行区域留空。",
+      "view": "posterior",
+      "anchors": [
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            27.7022,
+            -57.454,
+            -14.6335
+          ],
+          "vertex": 128,
+          "gapMm": 1.0928
+        },
+        {
+          "label": "SPL97",
+          "sourceMm": [
+            34.2234,
+            -51.998,
+            -25.843
+          ],
+          "vertex": 9,
+          "gapMm": 0.5025
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 348,
+      "minGuardMm": 0.6521,
+      "maxCorrectionMm": 0.5137
+    },
+    {
+      "id": "EDTR",
+      "zh": "膝横韧带",
+      "en": "Anterior transverse intermeniscal ligament",
+      "layer": "ligament",
+      "plate": 496,
+      "reference": "mri",
+      "note": "沿胫骨平台前缘连两半月板前角区，位于前交叉韧带前方。仅示常见连接型。",
+      "view": "plateau",
+      "anchors": [
+        {
+          "label": "SPL82",
+          "sourceMm": [
+            7.5082,
+            -18.0751,
+            13.6678
+          ],
+          "vertex": 81,
+          "gapMm": 0.0582
+        },
+        {
+          "label": "SPL81",
+          "sourceMm": [
+            20.4423,
+            -14.175,
+            -0.2887
+          ],
+          "vertex": 642,
+          "gapMm": 0.3136
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1316,
+      "minGuardMm": 0.2776,
+      "maxCorrectionMm": 1.1683
+    },
+    {
+      "id": "EDWR",
+      "zh": "板股后韧带",
+      "en": "Posterior meniscofemoral ligament of Wrisberg",
+      "layer": "ligament",
+      "plate": 496,
+      "reference": "wrisberg",
+      "note": "外侧半月板后角至股骨内侧髁外面，经后交叉韧带后方。即后半月板股骨韧带，个体有变异。",
+      "view": "cross",
+      "anchors": [
+        {
+          "label": "SPL81",
+          "sourceMm": [
+            6.7265,
+            -10.3301,
+            -25.1703
+          ],
+          "vertex": 92,
+          "gapMm": 0.0694
+        },
+        {
+          "label": "SPL32",
+          "sourceMm": [
+            -7.5169,
+            -6.0058,
+            -19.9422
+          ],
+          "vertex": 529,
+          "gapMm": 0.0954
+        },
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            -14.2963,
+            -3.491,
+            -16.9202
+          ],
+          "vertex": 744,
+          "gapMm": 0.352
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1580,
+      "minGuardMm": 0.3065,
+      "maxCorrectionMm": 0.9961
+    },
+    {
+      "id": "EDSP",
+      "zh": "髌上囊",
+      "en": "Suprapatellar recess",
+      "layer": "bursa",
+      "plate": 494,
+      "reference": "bursae",
+      "note": "股四头肌腱与股骨之间，自髌底后方向上延伸。 示潜在间隙，厚度仅为辨认。",
+      "view": "recess",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            0.7079,
+            34.8652,
+            20.6468
+          ],
+          "vertex": 50,
+          "gapMm": 4.0214
+        },
+        {
+          "label": "EDSF",
+          "sourceMm": [
+            13.7195,
+            49.0129,
+            29.2909
+          ],
+          "vertex": 353,
+          "gapMm": 2.5198
+        },
+        {
+          "label": "EDAG",
+          "sourceMm": [
+            12.175,
+            50.7024,
+            23.3245
+          ],
+          "vertex": 439,
+          "gapMm": 1.2096
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 0.1807,
+      "maxCorrectionMm": 0.1916
+    },
+    {
+      "id": "EDPP",
+      "zh": "髌前皮下囊",
+      "en": "Subcutaneous prepatellar bursa",
+      "layer": "bursa",
+      "plate": 498,
+      "reference": "bursae",
+      "note": "在髌骨前方、皮下，贴近髌前面。 示潜在间隙，厚度仅为辨认。",
+      "view": "bursae",
+      "anchors": [
+        {
+          "label": "SPL98",
+          "sourceMm": [
+            1.0906,
+            21.4044,
+            46.8247
+          ],
+          "vertex": 219,
+          "gapMm": 0.6455
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 0.8671,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDIP",
+      "zh": "髌下皮下囊",
+      "en": "Superficial infrapatellar bursa",
+      "layer": "bursa",
+      "plate": 498,
+      "reference": "bursae",
+      "note": "在胫骨粗隆和髌韧带远端的浅面。 示潜在间隙，厚度仅为辨认。",
+      "view": "bursae",
+      "anchors": [
+        {
+          "label": "SPL35",
+          "sourceMm": [
+            24.8597,
+            -46.5738,
+            19.0959
+          ],
+          "vertex": 174,
+          "gapMm": 0.4327
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            26.2511,
+            -49.4184,
+            17.0245
+          ],
+          "vertex": 79,
+          "gapMm": 1.9528
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 2.1527,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDDI",
+      "zh": "髌下深囊",
+      "en": "Deep infrapatellar bursa",
+      "layer": "bursa",
+      "plate": 498,
+      "reference": "bursae",
+      "note": "在髌韧带远端与胫骨前面之间，位于髌下脂肪体下方。 示潜在间隙，厚度仅为辨认。",
+      "view": "deepBursa",
+      "anchors": [
+        {
+          "label": "SPL35",
+          "sourceMm": [
+            22.0105,
+            -36.1916,
+            19.0527
+          ],
+          "vertex": 67,
+          "gapMm": 0.0672
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            20.0017,
+            -35.3104,
+            17.7579
+          ],
+          "vertex": 124,
+          "gapMm": 0.3435
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 0.3418,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDAN",
+      "zh": "鹅足囊",
+      "en": "Pes anserine bursa",
+      "layer": "bursa",
+      "plate": 493,
+      "reference": "bursae",
+      "note": "在鹅足诸腱深面，邻近胫侧副韧带胫骨端。 示潜在间隙，厚度仅为辨认。",
+      "view": "medBursa",
+      "anchors": [
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -23.3158,
+            -40.9189,
+            -4.6226
+          ],
+          "vertex": 212,
+          "gapMm": 0.3526
+        },
+        {
+          "label": "SPL34",
+          "sourceMm": [
+            -21.2284,
+            -41.1063,
+            0.4901
+          ],
+          "vertex": 233,
+          "gapMm": 0.1774
+        },
+        {
+          "label": "SPL48",
+          "sourceMm": [
+            -27.1825,
+            -37.9578,
+            -5.299
+          ],
+          "vertex": 99,
+          "gapMm": 0.0505
+        },
+        {
+          "label": "EDST",
+          "sourceMm": [
+            -18.5107,
+            -46.571,
+            0.0068
+          ],
+          "vertex": 318,
+          "gapMm": 0.0421
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 0.4813,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDSB",
+      "zh": "半膜肌腱下囊",
+      "en": "Semimembranosus bursa",
+      "layer": "bursa",
+      "plate": 493,
+      "reference": "bursae",
+      "note": "在半膜肌直腱与胫骨内侧髁后缘之间。与腓肠肌腱下囊分示。 示潜在间隙，厚度仅为辨认。",
+      "view": "medBursa",
+      "anchors": [
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -23.1778,
+            -29.8444,
+            -28.1664
+          ],
+          "vertex": 63,
+          "gapMm": 0.8555
+        },
+        {
+          "label": "EDSM",
+          "sourceMm": [
+            -29.4003,
+            -29.1989,
+            -27.1177
+          ],
+          "vertex": 120,
+          "gapMm": 0.1214
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 1.3969,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDIB",
+      "zh": "髂胫束下囊",
+      "en": "Iliotibial bursa",
+      "layer": "bursa",
+      "plate": 493,
+      "reference": "bursae",
+      "note": "在股骨外上髁与髂胫束深面之间。 示潜在间隙，厚度仅为辨认。",
+      "view": "latBursa",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            39.3399,
+            8.2894,
+            -10.0096
+          ],
+          "vertex": 237,
+          "gapMm": 1.1668
+        },
+        {
+          "label": "EDIT",
+          "sourceMm": [
+            42.0029,
+            12.0351,
+            -6.7613
+          ],
+          "vertex": 317,
+          "gapMm": 0.4035
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 1.4438,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDFB",
+      "zh": "腓侧副韧带下囊",
+      "en": "Bursa deep to fibular collateral ligament",
+      "layer": "bursa",
+      "plate": 495,
+      "reference": "recess",
+      "note": "在腓侧副韧带深面，邻腘肌腱。 示潜在间隙，厚度仅为辨认。",
+      "view": "latBursa",
+      "anchors": [
+        {
+          "label": "SPL33",
+          "sourceMm": [
+            41.6435,
+            -7.5475,
+            -26.3365
+          ],
+          "vertex": 438,
+          "gapMm": 0.0593
+        },
+        {
+          "label": "SPL44",
+          "sourceMm": [
+            41.2714,
+            -0.2782,
+            -20.4324
+          ],
+          "vertex": 202,
+          "gapMm": 0.0502
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 3.0701,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDBB",
+      "zh": "股二头肌腱下囊",
+      "en": "Biceps femoris subtendinous bursa",
+      "layer": "bursa",
+      "plate": 498,
+      "reference": "bursae",
+      "note": "股二头肌腱深面，邻腓侧副韧带远端和腓骨头。 示潜在间隙，厚度仅为辨认。",
+      "view": "latBursa",
+      "anchors": [
+        {
+          "label": "SPL97",
+          "sourceMm": [
+            53.0659,
+            -36.9709,
+            -37.0383
+          ],
+          "vertex": 21,
+          "gapMm": 1.491
+        },
+        {
+          "label": "SPL33",
+          "sourceMm": [
+            50.3314,
+            -26.2584,
+            -33.0795
+          ],
+          "vertex": 375,
+          "gapMm": 0.0441
+        },
+        {
+          "label": "SPL42",
+          "sourceMm": [
+            50.3314,
+            -26.2584,
+            -33.0795
+          ],
+          "vertex": 375,
+          "gapMm": 0.0441
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 1.8215,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDGM",
+      "zh": "腓肠肌内侧头腱下囊",
+      "en": "Medial gastrocnemius subtendinous bursa",
+      "layer": "bursa",
+      "plate": 497,
+      "reference": "bursae",
+      "note": "股骨内侧髁后面与腓肠肌内侧头之间。 示潜在间隙，厚度仅为辨认。",
+      "view": "postBursa",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            -19.1129,
+            1.0563,
+            -28.2566
+          ],
+          "vertex": 188,
+          "gapMm": 2.3375
+        },
+        {
+          "label": "SPL20",
+          "sourceMm": [
+            -13.5773,
+            11.4852,
+            -25.4668
+          ],
+          "vertex": 448,
+          "gapMm": 0.0747
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 0.3111,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDGL",
+      "zh": "腓肠肌外侧头腱下囊",
+      "en": "Lateral gastrocnemius subtendinous bursa",
+      "layer": "bursa",
+      "plate": 497,
+      "reference": "bursae",
+      "note": "股骨外侧髁后面与腓肠肌外侧头之间。 示潜在间隙，厚度仅为辨认。",
+      "view": "postBursa",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            25.046,
+            5.8626,
+            -36.6772
+          ],
+          "vertex": 208,
+          "gapMm": 1.9964
+        },
+        {
+          "label": "SPL21",
+          "sourceMm": [
+            15.9926,
+            9.824,
+            -38.4374
+          ],
+          "vertex": 312,
+          "gapMm": 0.0254
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 0.2462,
+      "maxCorrectionMm": 0.8916
+    },
+    {
+      "id": "EDPR",
+      "zh": "腘肌下隐窝",
+      "en": "Subpopliteal recess",
+      "layer": "bursa",
+      "plate": 495,
+      "reference": "recess",
+      "note": "沿腘肌腱深面自外侧半月板后外缘向下延伸。 示潜在间隙，厚度仅为辨认。",
+      "view": "latBursa",
+      "anchors": [
+        {
+          "label": "SPL44",
+          "sourceMm": [
+            33.36,
+            -15.7451,
+            -33.8573
+          ],
+          "vertex": 283,
+          "gapMm": 0.0553
+        },
+        {
+          "label": "SPL81",
+          "sourceMm": [
+            36.8223,
+            -11.0204,
+            -28.5301
+          ],
+          "vertex": 162,
+          "gapMm": 0.0617
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            27.9329,
+            -24.5647,
+            -36.8696
+          ],
+          "vertex": 432,
+          "gapMm": 0.5905
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1004,
+      "minGuardMm": 0.0344,
+      "maxCorrectionMm": 2.6057
+    },
+    {
+      "id": "EDCA",
+      "zh": "膝关节囊纤维层",
+      "en": "Fibrous capsule of knee",
+      "layer": "membrane",
+      "plate": 493,
+      "reference": "posterior",
+      "note": "沿股骨和胫骨关节缘包绕两侧与后壁，前方在伸膝装置处开放。示意囊壁，未还原全部返折。",
+      "view": "capsule",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            -12.9422,
+            29.0659,
+            19.0793
+          ],
+          "vertex": 184,
+          "gapMm": 0.4069
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -4.8739,
+            -27.6575,
+            -33.3892
+          ],
+          "vertex": 7534,
+          "gapMm": 0.3633
+        },
+        {
+          "label": "SPL81",
+          "sourceMm": [
+            41.2854,
+            -7.7894,
+            -19.7422
+          ],
+          "vertex": 5250,
+          "gapMm": 3.8019
+        },
+        {
+          "label": "SPL82",
+          "sourceMm": [
+            -31.5663,
+            -24.9483,
+            -9.6005
+          ],
+          "vertex": 7133,
+          "gapMm": 2.8951
+        },
+        {
+          "label": "EDOP",
+          "sourceMm": [
+            20.8527,
+            11.0704,
+            -39.0231
+          ],
+          "vertex": 2358,
+          "gapMm": 0.1007
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 16508,
+      "minGuardMm": 0.0918,
+      "maxCorrectionMm": 2.7547
+    },
+    {
+      "id": "EDSY",
+      "zh": "滑膜内外侧部",
+      "en": "Synovial lining, medial and lateral gutters",
+      "layer": "synovium",
+      "plate": 495,
+      "reference": "plica",
+      "note": "位于纤维层内面，示内外侧沟和部分后壁。髁间与交叉韧带处开放，不把整个关节封成实心囊。",
+      "view": "synovial",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            30.1699,
+            18.8385,
+            -25.4776
+          ],
+          "vertex": 5057,
+          "gapMm": 0.142
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -13.7889,
+            -26.2392,
+            13.9512
+          ],
+          "vertex": 4871,
+          "gapMm": 0.7727
+        },
+        {
+          "label": "SPL81",
+          "sourceMm": [
+            41.3301,
+            -7.676,
+            -19.3508
+          ],
+          "vertex": 8126,
+          "gapMm": 2.9591
+        },
+        {
+          "label": "SPL82",
+          "sourceMm": [
+            -31.5663,
+            -24.9483,
+            -9.6005
+          ],
+          "vertex": 4671,
+          "gapMm": 1.3784
+        },
+        {
+          "label": "EDCA",
+          "sourceMm": [
+            22.1167,
+            -20.5422,
+            -37.3017
+          ],
+          "vertex": 9619,
+          "gapMm": 0.0307
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 19864,
+      "minGuardMm": 0.2011,
+      "maxCorrectionMm": 3.2755
+    },
+    {
+      "id": "EDIF",
+      "zh": "髌下滑膜襞",
+      "en": "Infrapatellar plica",
+      "layer": "synovium",
+      "plate": 494,
+      "reference": "plica",
+      "note": "由股骨髁间窝前部向前下方连于髌下脂肪体，位于前交叉韧带前。襞形有个体差异。",
+      "view": "plicae",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            3.5631,
+            -7.1008,
+            -0.6321
+          ],
+          "vertex": 14,
+          "gapMm": 1.3633
+        },
+        {
+          "label": "SPL9",
+          "sourceMm": [
+            4.457,
+            -12.4451,
+            6.7278
+          ],
+          "vertex": 582,
+          "gapMm": 0.0306
+        },
+        {
+          "label": "SPL31",
+          "sourceMm": [
+            3.7402,
+            -10.4574,
+            -2.9832
+          ],
+          "vertex": 176,
+          "gapMm": 0.3139
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1316,
+      "minGuardMm": 0.5628,
+      "maxCorrectionMm": 1.1029
+    },
+    {
+      "id": "EDAM",
+      "zh": "内侧翼状襞",
+      "en": "Medial alar fold",
+      "layer": "synovium",
+      "plate": 494,
+      "reference": "plica",
+      "note": "由髌下襞延向脂肪体侧缘，示翼状返折。形态与范围有变异。",
+      "view": "plicae",
+      "anchors": [
+        {
+          "label": "SPL9",
+          "sourceMm": [
+            -20.0639,
+            -0.9408,
+            24.3123
+          ],
+          "vertex": 580,
+          "gapMm": 0.0391
+        },
+        {
+          "label": "EDIF",
+          "sourceMm": [
+            5.5502,
+            -12.5419,
+            8.1149
+          ],
+          "vertex": 5,
+          "gapMm": 0.3236
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1316,
+      "minGuardMm": 0.5854,
+      "maxCorrectionMm": 0.1839
+    },
+    {
+      "id": "EDAL",
+      "zh": "外侧翼状襞",
+      "en": "Lateral alar fold",
+      "layer": "synovium",
+      "plate": 494,
+      "reference": "plica",
+      "note": "由髌下襞延向脂肪体侧缘，示翼状返折。形态与范围有变异。",
+      "view": "plicae",
+      "anchors": [
+        {
+          "label": "SPL9",
+          "sourceMm": [
+            33.2229,
+            3.7769,
+            24.585
+          ],
+          "vertex": 651,
+          "gapMm": 0.0798
+        },
+        {
+          "label": "EDIF",
+          "sourceMm": [
+            6.4497,
+            -12.5307,
+            7.8908
+          ],
+          "vertex": 15,
+          "gapMm": 0.4254
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1316,
+      "minGuardMm": 0.8378,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDIA",
+      "zh": "膝下内侧动脉",
+      "en": "Inferior medial genicular artery",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "vessels",
+      "note": "自腘动脉向相应胫骨髁绕行，经侧副韧带深部向前。仅示近段走向，远端吻合与管径未确认。",
+      "view": "arteries",
+      "anchors": [
+        {
+          "label": "SPL71",
+          "sourceMm": [
+            11.7796,
+            -22.185,
+            -40.6996
+          ],
+          "vertex": 35,
+          "gapMm": 0.4014
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -30.3496,
+            -28.9388,
+            -8.4491
+          ],
+          "vertex": 652,
+          "gapMm": 0.3205
+        },
+        {
+          "label": "SPL34",
+          "sourceMm": [
+            -31.3832,
+            -28.372,
+            -8.1917
+          ],
+          "vertex": 647,
+          "gapMm": 0.0764
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2204,
+      "minGuardMm": 0.3013,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDIL",
+      "zh": "膝下外侧动脉",
+      "en": "Inferior lateral genicular artery",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "vessels",
+      "note": "自腘动脉向相应胫骨髁绕行，经侧副韧带深部向前。仅示近段走向，远端吻合与管径未确认。",
+      "view": "arteries",
+      "anchors": [
+        {
+          "label": "SPL71",
+          "sourceMm": [
+            16.8184,
+            -18.5507,
+            -39.8965
+          ],
+          "vertex": 35,
+          "gapMm": 0.1458
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            44.6367,
+            -21.16,
+            -22.013
+          ],
+          "vertex": 547,
+          "gapMm": 0.1207
+        },
+        {
+          "label": "SPL33",
+          "sourceMm": [
+            46.4481,
+            -19.3955,
+            -27.0966
+          ],
+          "vertex": 507,
+          "gapMm": 3.2479
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2204,
+      "minGuardMm": 0.2051,
+      "maxCorrectionMm": 2.1081
+    },
+    {
+      "id": "EDMC",
+      "zh": "胫侧副韧带浅层",
+      "en": "Superficial MCL",
+      "layer": "ligament",
+      "plate": 495,
+      "reference": "medial",
+      "note": "从股骨内上髁区沿内侧纵行，示浅层平行纤维。远侧胫骨附着超出扫描下缘。替代合并标签展示。",
+      "view": "collateral",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            -40.522,
+            10.2245,
+            1.8312
+          ],
+          "vertex": 21,
+          "gapMm": 0.2176
+        },
+        {
+          "label": "SPL34",
+          "sourceMm": [
+            -28.7965,
+            -32.889,
+            -4.5566
+          ],
+          "vertex": 636,
+          "gapMm": 0.0967
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -21.4125,
+            -42.8366,
+            -3.3001
+          ],
+          "vertex": 764,
+          "gapMm": 0.3582
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2108,
+      "minGuardMm": 0.2632,
+      "maxCorrectionMm": 0.6345
+    },
+    {
+      "id": "EDMD",
+      "zh": "胫侧副韧带深层",
+      "en": "Deep MCL, meniscofemoral and meniscotibial parts",
+      "layer": "ligament",
+      "plate": 495,
+      "reference": "medial",
+      "note": "从内上髁下方向内侧半月板边缘及胫骨内侧关节缘延伸。示半月板股骨部与半月板胫骨部的连续关系。",
+      "view": "deepMcl",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            -34.6089,
+            -17.0415,
+            -10.9559
+          ],
+          "vertex": 505,
+          "gapMm": 0.4935
+        },
+        {
+          "label": "SPL82",
+          "sourceMm": [
+            -31.4811,
+            -24.5563,
+            -9.0579
+          ],
+          "vertex": 888,
+          "gapMm": 0.3204
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            -30.8015,
+            -27.4628,
+            -9.4627
+          ],
+          "vertex": 1048,
+          "gapMm": 1.1572
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2108,
+      "minGuardMm": 0.5204,
+      "maxCorrectionMm": 0.4871
+    },
+    {
+      "id": "EDPO",
+      "zh": "后斜韧带",
+      "en": "Posterior oblique ligament",
+      "layer": "ligament",
+      "plate": 493,
+      "reference": "posteromedial",
+      "note": "从收肌结节远后方斜向后内侧关节囊和半膜肌腱扩展。独立示后内侧斜行加强部，不能等同全部斜纤维。",
+      "view": "deepMcl",
+      "anchors": [
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            -40.2934,
+            4.8382,
+            -13.2407
+          ],
+          "vertex": 183,
+          "gapMm": 0.1276
+        },
+        {
+          "label": "SPL82",
+          "sourceMm": [
+            -28.8688,
+            -21.0154,
+            -19.518
+          ],
+          "vertex": 785,
+          "gapMm": 1.7411
+        },
+        {
+          "label": "EDSM",
+          "sourceMm": [
+            -26.8545,
+            -25.3442,
+            -28.4745
+          ],
+          "vertex": 999,
+          "gapMm": 0.2467
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2108,
+      "minGuardMm": 0.1713,
+      "maxCorrectionMm": 1.5528
+    },
+    {
+      "id": "EDSN",
+      "zh": "隐神经膝段",
+      "en": "Saphenous nerve at knee",
+      "layer": "nerve",
+      "plate": 492,
+      "reference": "saphenous",
+      "note": "自缝匠肌深面转向膝内侧皮下，随大隐静脉向远侧。上端止于取景边界。",
+      "view": "saphenous",
+      "anchors": [
+        {
+          "label": "SPL19",
+          "sourceMm": [
+            -39.7219,
+            39.9727,
+            -6.6808
+          ],
+          "vertex": 188,
+          "gapMm": 0.0737
+        },
+        {
+          "label": "SPL77",
+          "sourceMm": [
+            -47.1424,
+            -13.6585,
+            -16.5679
+          ],
+          "vertex": 698,
+          "gapMm": 0.3157
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2204,
+      "minGuardMm": 7.7073,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDIN",
+      "zh": "隐神经髌下支",
+      "en": "Infrapatellar branch of saphenous nerve",
+      "layer": "nerve",
+      "plate": 508,
+      "reference": "saphenous",
+      "note": "由隐神经向膝前内侧绕行，示一种浅行类型。分支数量、跨缝匠肌路径及末梢分布有变异。",
+      "view": "saphenous",
+      "anchors": [
+        {
+          "label": "EDSN",
+          "sourceMm": [
+            -47.2536,
+            15.258,
+            -15.1274
+          ],
+          "vertex": 50,
+          "gapMm": 0.1965
+        },
+        {
+          "label": "SPL19",
+          "sourceMm": [
+            -51.2712,
+            11.0497,
+            -15.5472
+          ],
+          "vertex": 116,
+          "gapMm": 0.0971
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 2076,
+      "minGuardMm": 8.1526,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDDG",
+      "zh": "膝降动脉关节支",
+      "en": "Articular branch of descending genicular artery",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "saphenous",
+      "note": "在股内侧肌深面沿股骨内侧下行，向膝内上侧分布。近端股动脉与细小吻合未示。",
+      "view": "saphenous",
+      "anchors": [
+        {
+          "label": "SPL13",
+          "sourceMm": [
+            -32.5703,
+            38.7391,
+            0.736
+          ],
+          "vertex": 205,
+          "gapMm": 0.0358
+        },
+        {
+          "label": "SPL41",
+          "sourceMm": [
+            -31.4561,
+            46.0183,
+            -0.8868
+          ],
+          "vertex": 129,
+          "gapMm": 0.4419
+        },
+        {
+          "label": "SPL95",
+          "sourceMm": [
+            -37.6314,
+            15.1588,
+            4.6045
+          ],
+          "vertex": 478,
+          "gapMm": 3.462
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1788,
+      "minGuardMm": 3.5727,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "EDDS",
+      "zh": "膝降动脉隐支",
+      "en": "Saphenous branch of descending genicular artery",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "saphenous",
+      "note": "与隐神经相邻，经缝匠肌深面延向膝内侧。出支处位于扫描范围以外。",
+      "view": "saphenous",
+      "anchors": [
+        {
+          "label": "SPL19",
+          "sourceMm": [
+            -43.6246,
+            18.7286,
+            -14.2003
+          ],
+          "vertex": 356,
+          "gapMm": 0.0335
+        },
+        {
+          "label": "EDSN",
+          "sourceMm": [
+            -41.9519,
+            -26.3357,
+            -17.7795
+          ],
+          "vertex": 886,
+          "gapMm": 0.2556
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "triangles": 1820,
+      "minGuardMm": 6.3584,
+      "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "LM36",
+      "adjacent": "SPL34",
+      "distanceMm": 0.1802,
+      "parent": "SPL95",
+      "zh": "股骨内上髁",
+      "en": "Medial epicondyle of femur",
+      "plate": 493,
+      "positionMm": [
+        -40.6902,
+        8.57431,
+        0.44727
+      ],
+      "note": "股骨内侧髁上方，邻胫侧副韧带起端。",
+      "view": "medial",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM37",
+      "adjacent": "SPL33",
+      "distanceMm": 2.3961,
+      "parent": "SPL95",
+      "zh": "股骨外上髁",
+      "en": "Lateral epicondyle of femur",
+      "plate": 494,
+      "positionMm": [
+        38.9366,
+        12.0705,
+        -11.9857
+      ],
+      "note": "股骨外侧髁上方，邻腓侧副韧带和髂胫束。",
+      "view": "lateral",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM38",
+      "adjacent": "SPL41",
+      "distanceMm": 0.0,
+      "parent": "SPL95",
+      "zh": "收肌结节区",
+      "en": "Adductor tubercle",
+      "plate": 496,
+      "positionMm": [
+        -37.1985,
+        20.0647,
+        0.01111
+      ],
+      "note": "内上髁近侧，对照大收肌腱下端。",
+      "view": "medial",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM39",
+      "parent": "SPL95",
+      "zh": "股骨内侧髁",
+      "en": "Medial femoral condyle",
+      "plate": 494,
+      "positionMm": [
+        -23.4751,
+        -6.83079,
+        14.1675
+      ],
+      "note": "髁间窝内侧，向下与胫骨内侧髁相对。",
+      "view": "front",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM40",
+      "parent": "SPL95",
+      "zh": "股骨外侧髁",
+      "en": "Lateral femoral condyle",
+      "plate": 494,
+      "positionMm": [
+        26.947,
+        -2.01884,
+        16.7272
+      ],
+      "note": "髁间窝外侧，对照腓骨所在侧。",
+      "view": "front",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM41",
+      "parent": "SPL95",
+      "zh": "股骨腘面",
+      "en": "Popliteal surface of femur",
+      "plate": 498,
+      "positionMm": [
+        3.99693,
+        35.3168,
+        -7.12147
+      ],
+      "note": "股骨远端后面，位于两髁上方。",
+      "view": "back",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM42",
+      "parent": "SPL95",
+      "zh": "股骨髁间窝",
+      "en": "Intercondylar fossa",
+      "plate": 496,
+      "positionMm": [
+        -2.63541,
+        8.6618,
+        -12.1342
+      ],
+      "note": "从后方辨认两侧髁之间的凹陷。",
+      "view": "back",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM43",
+      "adjacent": "SPL44",
+      "distanceMm": 0.0,
+      "parent": "SPL95",
+      "zh": "腘肌腱股骨附着区",
+      "en": "Femoral attachment of popliteus",
+      "plate": 494,
+      "positionMm": [
+        37.1936,
+        3.53987,
+        -16.4707
+      ],
+      "note": "外侧髁外面，邻腘肌腱近端。",
+      "view": "lateral",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM44",
+      "parent": "SPL95",
+      "zh": "关节囊股骨附着区",
+      "en": "Femoral capsular attachment region",
+      "plate": 498,
+      "positionMm": [
+        3.08855,
+        20.9478,
+        -11.3078
+      ],
+      "note": "股骨后面髁上区，示囊壁近端相对位置。",
+      "view": "back",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM45",
+      "parent": "SPL96",
+      "zh": "胫骨内侧髁",
+      "en": "Medial tibial condyle",
+      "plate": 497,
+      "positionMm": [
+        -30.4241,
+        -30.3154,
+        -9.95618
+      ],
+      "note": "胫骨近端内侧，邻胫侧副韧带。",
+      "view": "medial",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM46",
+      "parent": "SPL96",
+      "zh": "胫骨外侧髁",
+      "en": "Lateral tibial condyle",
+      "plate": 497,
+      "positionMm": [
+        48.4483,
+        -29.3883,
+        -9.86277
+      ],
+      "note": "邻近腓骨头，位于其前上方。",
+      "view": "lateral",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM47",
+      "adjacent": "SPL35",
+      "distanceMm": 0.0,
+      "parent": "SPL96",
+      "zh": "胫骨粗隆",
+      "en": "Tibial tuberosity",
+      "plate": 493,
+      "positionMm": [
+        24.8748,
+        -47.1619,
+        17.2076
+      ],
+      "note": "胫骨前面，髌韧带胫骨端所在区域。",
+      "view": "front",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM48",
+      "parent": "SPL96",
+      "zh": "Gerdy 结节区",
+      "en": "Gerdy tubercle",
+      "plate": 494,
+      "positionMm": [
+        41.189,
+        -30.8437,
+        6.06187
+      ],
+      "note": "胫骨外侧髁前外方，髂胫束远端附着区。",
+      "view": "front",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM49",
+      "parent": "SPL96",
+      "zh": "髁间隆起",
+      "en": "Intercondylar eminence",
+      "plate": 495,
+      "positionMm": [
+        9.14258,
+        -12.3767,
+        -14.335
+      ],
+      "note": "胫骨两关节面之间的隆起。",
+      "view": "top",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM50",
+      "parent": "SPL96",
+      "zh": "胫骨内侧上关节面",
+      "en": "Medial tibial plateau",
+      "plate": 495,
+      "positionMm": [
+        -15.306,
+        -24.3345,
+        -4.42991
+      ],
+      "note": "内侧半月板深面。",
+      "view": "top",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM51",
+      "parent": "SPL96",
+      "zh": "胫骨外侧上关节面",
+      "en": "Lateral tibial plateau",
+      "plate": 495,
+      "positionMm": [
+        29.0564,
+        -16.4942,
+        -14.8883
+      ],
+      "note": "外侧半月板深面。",
+      "view": "top",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM52",
+      "adjacent": "SPL31",
+      "distanceMm": 0.0,
+      "parent": "SPL96",
+      "zh": "前交叉韧带胫骨附着区",
+      "en": "ACL tibial insertion",
+      "plate": 495,
+      "positionMm": [
+        1.74335,
+        -15.508,
+        -0.26018
+      ],
+      "note": "髁间前区，按前交叉韧带下端定位。",
+      "view": "top",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM53",
+      "adjacent": "SPL32",
+      "distanceMm": 0.263,
+      "parent": "SPL96",
+      "zh": "后交叉韧带胫骨附着区",
+      "en": "PCL tibial insertion",
+      "plate": 495,
+      "positionMm": [
+        4.59486,
+        -28.817,
+        -30.7322
+      ],
+      "note": "髁间后区向胫骨后面延伸。",
+      "view": "back",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM54",
+      "parent": "SPL96",
+      "zh": "关节囊胫骨附着区",
+      "en": "Tibial capsular attachment region",
+      "plate": 498,
+      "positionMm": [
+        -16.1006,
+        -28.9231,
+        -30.0554
+      ],
+      "note": "后内侧胫骨平台边缘下方，示局部附着。",
+      "view": "back",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM55",
+      "parent": "SPL97",
+      "zh": "腓骨头",
+      "en": "Head of fibula",
+      "plate": 493,
+      "positionMm": [
+        52.6774,
+        -36.7055,
+        -36.8228
+      ],
+      "note": "胫骨近端外侧，股二头肌腱与腓侧副韧带止端。",
+      "view": "lateral",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM56",
+      "parent": "SPL97",
+      "zh": "腓骨颈",
+      "en": "Neck of fibula",
+      "plate": 497,
+      "positionMm": [
+        49.2563,
+        -52.1617,
+        -32.4689
+      ],
+      "note": "腓骨头远侧变细处，邻腓总神经。",
+      "view": "lateral",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM57",
+      "parent": "SPL98",
+      "zh": "髌骨底",
+      "en": "Base of patella",
+      "plate": 494,
+      "positionMm": [
+        12.9056,
+        42.607,
+        32.9524
+      ],
+      "note": "髌骨上缘，对照股四头肌腱。",
+      "view": "front",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM58",
+      "parent": "SPL98",
+      "zh": "髌骨尖",
+      "en": "Apex of patella",
+      "plate": 494,
+      "positionMm": [
+        15.8396,
+        4.9136,
+        31.9876
+      ],
+      "note": "髌骨下端，对照髌韧带。",
+      "view": "front",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM59",
+      "parent": "SPL98",
+      "zh": "髌骨后关节面",
+      "en": "Patellar articular surface",
+      "plate": 494,
+      "positionMm": [
+        10.9575,
+        21.6039,
+        26.0134
+      ],
+      "note": "面向股骨滑车，定位于软骨深面的骨面。",
+      "view": "back",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM60",
+      "parent": "SPL83",
+      "zh": "股骨内侧髁关节面",
+      "en": "Medial femoral articular surface",
+      "plate": 496,
+      "positionMm": [
+        -22.9433,
+        -21.5926,
+        -5.10211
+      ],
+      "note": "股骨内侧髁远端关节软骨表面。",
+      "view": "bottom",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM61",
+      "parent": "SPL83",
+      "zh": "股骨外侧髁关节面",
+      "en": "Lateral femoral articular surface",
+      "plate": 496,
+      "positionMm": [
+        23.7938,
+        -12.5535,
+        -10.1325
+      ],
+      "note": "股骨外侧髁远端关节软骨表面。",
+      "view": "bottom",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM62",
+      "adjacent": "SPL82",
+      "distanceMm": 0.0,
+      "parent": "SPL96",
+      "zh": "内侧半月板前角附着区",
+      "en": "Medial meniscus anterior root region",
+      "plate": 495,
+      "positionMm": [
+        8.28764,
+        -19.3218,
+        13.7822
+      ],
+      "note": "胫骨平台前缘附近，按内侧半月板前角邻面定位。个体间有变异。",
+      "view": "top",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM63",
+      "adjacent": "SPL82",
+      "distanceMm": 1.6019,
+      "parent": "SPL96",
+      "zh": "内侧半月板后角附着区",
+      "en": "Medial meniscus posterior root region",
+      "plate": 495,
+      "positionMm": [
+        -3.31016,
+        -18.7447,
+        -20.9225
+      ],
+      "note": "内侧髁间结节后方、后交叉韧带胫骨端前方。",
+      "view": "top",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM64",
+      "adjacent": "SPL81",
+      "distanceMm": 1.355,
+      "parent": "SPL96",
+      "zh": "外侧半月板前角附着区",
+      "en": "Lateral meniscus anterior root region",
+      "plate": 495,
+      "positionMm": [
+        10.3925,
+        -14.4831,
+        -6.95916
+      ],
+      "note": "髁间前区，邻前交叉韧带胫骨端。",
+      "view": "top",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM65",
+      "adjacent": "SPL81",
+      "distanceMm": 1.9045,
+      "parent": "SPL96",
+      "zh": "外侧半月板后角附着区",
+      "en": "Lateral meniscus posterior root region",
+      "plate": 495,
+      "positionMm": [
+        6.48779,
+        -13.7547,
+        -20.0836
+      ],
+      "note": "外侧髁间结节后内方，邻后交叉韧带。",
+      "view": "top",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM66",
+      "adjacent": "SPL16",
+      "distanceMm": 0.3782,
+      "parent": "SPL96",
+      "zh": "半膜肌腱止点沟区",
+      "en": "Groove for semimembranosus",
+      "plate": 500,
+      "positionMm": [
+        -25.9202,
+        -30.6254,
+        -25.2911
+      ],
+      "note": "胫骨内侧髁后面，半膜肌腱直臂止端。",
+      "view": "back",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM67",
+      "parent": "SPL96",
+      "zh": "滑膜胫骨附着区示例",
+      "en": "Tibial synovial attachment region",
+      "plate": 495,
+      "positionMm": [
+        -25.1458,
+        -26.9545,
+        0.74211
+      ],
+      "note": "示胫骨上关节面内缘附近的局部关系，完整附着线未分割。",
+      "view": "top",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    },
+    {
+      "id": "LM68",
+      "parent": "SPL97",
+      "zh": "腓骨头尖",
+      "en": "Apex of head of fibula",
+      "plate": 500,
+      "positionMm": [
+        41.0815,
+        -27.2359,
+        -44.8405
+      ],
+      "note": "腓骨头后上方突起，邻近弓状韧带。",
+      "view": "back",
+      "side": "left",
+      "review": "pending",
+      "layer": "landmark",
+      "method": "Surface location on SPL native mesh. Not a segmented footprint."
+    }
+  ],
+  "model": {
+    "file": "teaching.glb.gz",
+    "sha256": "937b845ea8c17c3b465f23e12ec87b6f22a21f913e19feb8df9799aa5f46188d",
+    "bytes": 808322,
+    "glbBytes": 1259572,
+    "glbSha256": "ad0dbad6b273b77eba5af89b2a3888e423b9a57f05933ea0a34742ea91afec9a"
+  }
+}

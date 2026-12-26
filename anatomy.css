@@ -14,8 +14,8 @@
 .ana-quality button{min-height:32px;font-size:13px;padding:4px 10px;border-color:transparent;border-radius:8px}
 .ana-heading h1{font-size:23px;line-height:1.3}
 .ana-heading p{color:var(--ds-muted);font-size:13px;margin-top:3px}
-.ana-views{display:grid;gap:4px;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;background:var(--ds-surface);box-shadow:var(--ds-shadow-xs);border:1px solid var(--ds-line);border-radius:12px}
-.ana-views button{border-color:transparent;min-height:38px;padding-inline:1px;font-size:clamp(12px,3.5vw,14px)}
+.ana-views{display:grid;gap:3px;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px;background:var(--ds-surface);box-shadow:var(--ds-shadow-xs);border:1px solid var(--ds-line);border-radius:12px}
+.ana-views button{border-color:transparent;min-height:38px;padding-inline:1px;font-size:clamp(12px,3vw,14px)}
 .ana-layout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .ana-panel,.ana-stage{min-width:0;border:1px solid var(--ds-line);background:var(--ds-surface);box-shadow:var(--ds-shadow-xs);border-radius:16px}
 .ana-stage{overflow:hidden}
@@ -54,7 +54,11 @@
 #modelInfo{flex:0 0 100%;font-size:12px;color:var(--ds-muted)}
 #preset{flex:1;min-width:0;min-height:38px;padding:4px 8px;color:var(--ds-blue-strong);font:inherit;font-weight:600;font-size:14px;background:var(--ds-blue-50);border:1px solid var(--ds-line);border-radius:9px}
 #preset:not([hidden])+#layers{order:1;flex:0 0 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-#preset:not([hidden])+#layers button{min-width:0;padding:4px 0;font-size:13px;min-height:36px}
+#preset:not([hidden])+#layers button{min-width:0;padding:4px 0;font-size:clamp(12px,3vw,13px);min-height:36px}
+@media(max-width:380px){
+  .ana-views{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #preset:not([hidden])+#layers{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 #sliceControl:not([hidden]){display:flex;align-items:center;gap:10px;order:2;flex:0 0 100%;color:var(--ds-muted);font-size:13px}
 #slice{flex:1;min-width:0;margin:0;min-height:34px;accent-color:var(--ds-blue)}
 #limits{font-size:12px;line-height:1.65;color:var(--ds-muted);margin-top:10px}
@@ -88,12 +92,16 @@
 .ana-list-title h2{font-size:17px}
 .ana-search{display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px;color:var(--ds-muted);border:1px solid var(--ds-line);background:var(--ds-bg)}
 .ana-search input{width:100%;min-width:0;height:42px;background:transparent;border:0;padding:0;font-size:16px;color:var(--ds-text)}
+#plate{flex-shrink:0;min-width:0;max-width:100%;height:38px;padding:0 8px;border:1px solid var(--ds-line);border-radius:9px;color:var(--ds-text);background:var(--ds-surface);font:inherit;font-size:13px}
+#plateNote{font-size:12px;line-height:1.65;color:var(--ds-muted);overflow:auto;max-height:144px;flex-shrink:0}
 #parts{overflow:auto;scrollbar-width:thin;max-height:370px}
 #parts h3{font-size:13px;color:var(--ds-muted);margin:12px 6px 6px}
-#parts button{display:grid;width:100%;grid-template-columns:1fr auto;align-items:center;padding:9px 10px;text-align:left;border:0;background:transparent;color:var(--ds-text)}
+#parts button{display:grid;width:100%;grid-template-columns:16px 1fr auto;align-items:center;padding:9px 10px;text-align:left;border:0;background:transparent;color:var(--ds-text)}
 #parts button:focus-visible{outline-offset:-3px}
-#parts small{color:var(--ds-muted);font-size:12px;line-height:1.4;grid-column:1;font-weight:400}
-#parts span{grid-column:2;grid-row:1/3;font-size:12px;color:var(--ds-blue)}
+#parts svg,#layers svg{vertical-align:-1px;border-radius:50%;background:var(--ds-surface);box-shadow:0 0 0 1px var(--ds-line)}
+#layers svg{margin-inline:2px}
+#parts small{color:var(--ds-muted);font-size:12px;line-height:1.4;grid-column:2;font-weight:400}
+#parts span{grid-column:3;grid-row:1/3;font-size:12px;color:var(--ds-blue)}
 #parts button:hover,#parts [aria-current=true]{background:var(--ds-blue-50);color:var(--ds-blue-strong)}
 #parts [aria-current=true]{box-shadow:inset 3px 0 var(--ds-blue)}
 .ana-credit{padding-top:16px;font-size:12px;line-height:1.9}
@@ -102,7 +110,7 @@
   .ana-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
   .ana-title{justify-content:flex-start;gap:22px}
   .ana-heading h1{font-size:28px}
-  .ana-views{min-width:326px}
+  .ana-views{min-width:428px}
   .ana-layout{grid-template-columns:1fr 1fr;gap:16px}
   .ana-stage{grid-column:1/-1}
   .ana-screen{height:50svh}
@@ -113,7 +121,7 @@
   .ana-directory{grid-column:1;grid-row:1}
   .ana-stage{grid-column:2;display:grid;grid-template-rows:minmax(0,1fr) auto}
   .ana-screen{height:auto;min-height:0}
-  #preset:not([hidden])+#layers{grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}
+  #preset:not([hidden])+#layers{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
   .ana-detail{overflow:auto;scrollbar-width:thin}
   .ana-panel{padding:20px}
   #parts{max-height:none}

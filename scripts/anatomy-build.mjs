@@ -66,7 +66,44 @@ function publishKnee(emit) {
   const parts = spl.parts.map(({id, key, en, zh, side, layer, region, aliases, plate, triangles, mobileTriangles}) =>
     ({id, key, en, zh, side, layer, region, aliases, plate, triangles, mobileTriangles, spl: true}));
   const url = emit('spl-manifest.json', JSON.stringify(spl));
-  return {parts, models, url, notice};
+  const supplement = JSON.parse(read(root + 'teaching.json'));
+  if (supplement.review !== 'pending' || supplement.splArchiveSha256 !== spl.archiveSha256 ||
+      supplement.notice !== notice || supplement.side !== 'left' ||
+      new Set(supplement.parts.map(p => p.id)).size !== supplement.parts.length) {
+    throw new Error('Unverified teaching surfaces');
+  }
+  const teachingUrl = emit('spl-teaching.json', JSON.stringify(supplement));
+  const teaching = asset(supplement.model, 'teaching.glb.gz');
+  for (const model of Object.values(models)) model.teaching = teaching;
+  for (const p of supplement.parts) {
+    if (p.review !== 'pending' || p.side !== 'left' || (p.parent
+      ? !parts.some(other => other.id === p.parent) || p.positionMm.length !== 3
+      : !p.id.startsWith('ED') || !supplement.references[p.reference] || !p.anchors.length)) {
+      throw new Error('Invalid teaching part');
+    }
+    parts.push({id: p.id, en: p.en, zh: p.zh, plate: p.plate, layer: p.layer, side: p.side,
+      positionMm: p.positionMm, parent: p.parent, note: p.note, view: p.view,
+      ref: supplement.references[p.reference], teaching: true, spl: true});
+  }
+  return {parts, models, url, teachingUrl, notice};
+}
+
+// Independent long-segment comparison. No registration with the left knee.
+function publishContext(emit) {
+  const root = '../content/anatomy/context/';
+  const info = JSON.parse(read(root + 'manifest.json'));
+  const bytes = readFileSync(new URL(root + 'context.glb.gz', import.meta.url));
+  if (info.review !== 'pending' || info.side !== 'right' || info.parts.length !== 32 ||
+      info.parts.some(p => p.review !== 'pending' || p.side !== 'right') ||
+      info.license !== 'https://creativecommons.org/licenses/by/4.0/' ||
+      digest(bytes) !== info.model.sha256 || digest(gunzipSync(bytes)) !== info.model.glbSha256) {
+    throw new Error('Invalid UM comparison');
+  }
+  const parts = info.parts.map(({id, en, zh, layer, side, triangles}) =>
+    ({id, en, zh, layer, side, triangles, context: true}));
+  const asset = {url: emit('um-context.glb.gz', bytes), glbBytes: info.model.glbBytes};
+  const model = {context: asset, fine: true, center: [-.055, -.325, -.017], height: .27, width: .18};
+  return {model, parts, notice: info.notice, url: emit('um-manifest.json', JSON.stringify(info))};
 }
 
 export function publishAnatomy(directory) {
@@ -117,11 +154,31 @@ export function publishAnatomy(directory) {
       elements: sources.length === 1 ? sources[0].element : sources.length + ' 个元素'}));
   for (const model of Object.values(detail.models)) model.fine = true;
   const knee = publishKnee(emit);
-  const data = JSON.stringify({viewer, parts: [...parts, ...knee.parts], models: manifest.models,
+  const context = publishContext(emit);
+  const plates = JSON.parse(read('../content/anatomy/plates.json'));
+  if (plates.review !== 'pending' || plates.plates.some(p =>
+    p.ids.some(id => !knee.parts.some(part => part.id === id)) || new Set(p.ids).size !== p.ids.length)) {
+    throw new Error('Unmatched plate inventory');
+  }
+  const projections = JSON.parse(read('../content/anatomy/projections.json'));
+  for (const name of ['teaching', 'original', 'context']) {
+    const file = 'projection-' + name + '.webp';
+    const bytes = readFileSync(new URL('../content/anatomy/' + file, import.meta.url));
+    if (digest(bytes) !== projections[name].sha256 || !bytes.includes(name === 'context' ? context.notice : knee.notice)) {
+      throw new Error('Invalid projection or missing rights');
+    }
+    const poster = {url: emit(file, bytes)};
+    if (name === 'context') context.model.poster = poster;
+    else for (const model of Object.values(knee.models)) model[name === 'original' ? 'poster' : 'illustration'] = poster;
+  }
+  const data = JSON.stringify({viewer, plates: plates.plates, parts: [...parts, ...knee.parts, ...context.parts], models: manifest.models,
+    context: context.model,
     detailed: detail.models, specimen: knee.models}).replaceAll('<', '\\u003c');
   const page = new URL('anatomy.html', directory);
   const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url)
     .replace('SPL_URL', knee.url)
+    .replace('CONTEXT_URL', context.url)
+    .replace('TEACHING_URL', knee.teachingUrl)
     .replace('SPL_LICENSE', () => knee.notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;'))
     .replace('DETAIL_URL', detailedUrl).replace('ANATOMY_DATA', () => data);
   writeFileSync(page, html);
