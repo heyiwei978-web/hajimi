@@ -165,7 +165,7 @@ def sections(grid, out, notice):
                    columns=columns, encoding='start pixel * 128 + SPL label. Column order: medial to lateral.',
                    planes=planes)
     name = 'sagittal.json'
-    data = json.dumps(payload, separators=(',', ':')).encode()
+    data = (json.dumps(payload, separators=(',', ':')) + '\n').encode()
     (out/name).write_bytes(data)
     return dict(file=name, sha256=sha(data), bytes=len(data), columns=columns)
 
