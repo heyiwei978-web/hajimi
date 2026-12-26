@@ -1,6 +1,7 @@
 // A checked list of public teaching assets. Never walk or copy an authoring directory.
 import {createHash} from 'node:crypto';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {atlasImageUrl,limbImageName,limbThumbName,patellaImageName} from './atlas-assets.mjs';
 import {PATELLA_CARDS} from './public-assets.mjs';
 import {subtypeFigures} from './subtype-figures.mjs';
 
@@ -9,7 +10,7 @@ const text = value => typeof value === 'string' && value.trim() && !/[\u0000-\u0
 const references = refs => Array.isArray(refs) && refs.every(s => typeof s==='string' && /^https:\/\/[^<>\s]+$/.test(s));
 const checked = (condition,message) => { if (!condition) throw new Error('Fracture atlas: '+message); };
 
-export function publishLimbAtlas(directory,limb) {
+export function publishLimbAtlas(directory,limb,{assetBaseUrl=null}={}) {
   checked(limb==='lower' || limb==='upper','unknown region');
   const upper=limb==='upper';
   const source=new URL('../content/fracture-atlas/'+limb+'-limb/',import.meta.url);
@@ -17,15 +18,17 @@ export function publishLimbAtlas(directory,limb) {
   const allowedId=upper?/^U\d{3}-\d{2,3}$/ : /^(?:L\d{3}-\d{2,3}|X\d{2}|P\d{2})$/;
   const input = JSON.parse(readFileSync(new URL('catalog.json',source),'utf8'));
   const destination = new URL('assets/',directory);
+  mkdirSync(destination,{recursive:true});
   const seen = new Set(), keys = new Set(), images = new Set();
   const sections = input.sections;
   checked(sections.length && sections.every(text),'section names');
-  function image(file,prefix,sha) {
+  // External mode (assetBaseUrl set): still verify the source bytes, but the
+  // image itself is served from R2, so nothing is copied into dist/.
+  function image(file,name,sha) {
     const buffer = readFileSync(new URL(file,source));
     checked(buffer[0]===255 && buffer[1]===216 && buffer[2]===255 && digest(buffer)===sha,file);
-    const name = prefix+'-'+sha.slice(0,12)+'.jpg';
-    writeFileSync(new URL(name,destination),buffer);
-    return '/assets/'+name;
+    if (!assetBaseUrl) writeFileSync(new URL(name,destination),buffer);
+    return atlasImageUrl(assetBaseUrl,name);
   }
   const cards = input.cards.map(row => {
     const {id,key,group,n,title,view,lane,morph,ind,note,cite,refs,region,width,height,review,artwork,file,sha,thumbSha}=row;
@@ -40,14 +43,14 @@ export function publishLimbAtlas(directory,limb) {
     if (id.startsWith('P')) {
       const number=id.slice(1);
       checked(PATELLA_CARDS.includes(file) && file.startsWith(number+'-') && review==='approved','patella reference '+id);
-      const prior='patella-'+number+'-'+sha.slice(0,12)+'.jpg';
-      checked(digest(readFileSync(new URL(prior,destination)))===sha,'patella changed '+id);
-      src='/assets/'+prior;
+      const prior=patellaImageName(number,sha);
+      checked(digest(readFileSync(new URL('../patella/'+file,source)))===sha,'patella changed '+id);
+      src=atlasImageUrl(assetBaseUrl,prior);
     } else {
       checked(file===id+'-'+key+'.jpg','unexpected path '+id);
-      src=image('cards/'+file,prefix+id,sha);
+      src=image('cards/'+file,limbImageName(prefix,id,sha),sha);
     }
-    const thumb=image('thumbs/'+id+'.jpg',prefix+'thumb-'+id,thumbSha);
+    const thumb=image('thumbs/'+id+'.jpg',limbThumbName(prefix,id,thumbSha),thumbSha);
     const card={id,key,group,n,title,view,lane,morph,ind,note,cite,refs,region,width,height,review,artwork,src,thumb};
     if (row.criterion) {
       const {name,rule,source}=row.criterion;
