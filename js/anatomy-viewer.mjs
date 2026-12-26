@@ -1,6 +1,6 @@
 import {
-  Box3, DirectionalLight, Group, HemisphereLight, MeshBasicMaterial, MeshStandardMaterial,
-  OrthographicCamera, PCFSoftShadowMap, Plane, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
+  Box3, DataTexture, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  OrthographicCamera, PCFSoftShadowMap, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
 } from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -9,7 +9,10 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 // With an orthographic camera the viewing direction is constant in eye space.
 function tissue(mesh, layer) {
   const material = new MeshStandardMaterial({
-    color: {bone: 0xf0dfc8, muscle: 0xb94e42, fascia: 0xf3cc86}[layer],
+    color: {bone: 0xf0dfc8, muscle: 0xb94e42, fascia: 0xf3cc86, tendon: 0xe4c7a7,
+      cartilage: 0xa5d5e2, meniscus: 0x387986, ligament: 0xf3d6af, pad: 0xe6ab46,
+      vessel: ['SPL72','SPL77','SPL78'].includes(mesh.name) ? 0x4471b9 : 0xd3383d,
+      nerve: 0xfad55a}[layer],
     roughness: layer === 'bone' ? .64 : .69,
     vertexColors: Boolean(mesh.geometry.attributes.color)
   });
@@ -24,6 +27,66 @@ function tissue(mesh, layer) {
     );
   };
   return material;
+}
+
+// The sagittal cut is the matching label grid, not a filled-in polygon or a
+// diagnostic image. Pixel runs are lossless. The scan and segmentation have
+// different spacings, so all positions below use the segmentation header.
+function makeSection(data) {
+  const {width, height, spacingMm, columns, planes} = data;
+  if (width !== 512 || height !== 119 || planes.length !== 87) throw new Error('Invalid label grid');
+  const ids = new Uint8Array(width * height);
+  function surface() {
+    const map = new DataTexture(new Uint8Array(width * height * 4), width, height);
+    map.colorSpace = SRGBColorSpace;
+    return new MeshBasicMaterial({map, alphaTest: .5});
+  }
+  const paint = surface(), mask = surface();
+  const sheet = new Mesh(new PlaneGeometry(width * spacingMm / 1000, height / 1000), paint);
+  sheet.rotation.y = Math.PI / 2;
+  sheet.visible = false;
+  function update(index, meshes, marked) {
+    sheet.visible = index != null;
+    if (!sheet.visible) return;
+    const plane = (columns[index] - (width - 1) / 2) * spacingMm / 1000;
+    sheet.position.x = plane - .000001;
+    const colors = new Map();
+    for (const mesh of meshes) {
+      if (!mesh.visible || !mesh.userData.pickable || mesh.material.opacity < .5) continue;
+      const rgb = mesh.material.color.getHex();
+      const color = mesh === marked ? 0x39b5ab : rgb;
+      colors.set(Number(mesh.name.slice(3)), [color >> 16, (color >> 8) & 255, color & 255, 255]);
+    }
+    const runs = planes[index];
+    const rgba = paint.map.image.data;
+    const maskPixels = mask.map.image.data;
+    ids.fill(0);
+    rgba.fill(0);
+    maskPixels.fill(0);
+    for (let n = 0; n < runs.length; n++) {
+      const label = runs[n] & 127;
+      if (!colors.has(label)) continue;
+      const start = runs[n] >> 7, end = n + 1 < runs.length ? runs[n+1] >> 7 : ids.length;
+      ids.fill(label, start, end);
+      const value = marked?.name === 'SPL' + label ? 255 : 0;
+      const color = colors.get(label);
+      for (let i = start * 4; i < end * 4; i += 4) {
+        rgba.set(color, i);
+        maskPixels[i] = value;
+        maskPixels[i + 3] = 255;
+      }
+    }
+    paint.map.needsUpdate = mask.map.needsUpdate = true;
+    return plane;
+  }
+  function pick(ray, hit) {
+    if (!sheet.visible) return;
+    const point = ray.intersectObject(sheet, false)[0];
+    if (!point || (hit && hit.distance < point.distance)) return;
+    const index = Math.floor(point.uv.y * height) * width + Math.floor(point.uv.x * width);
+    if (ids[index]) return 'SPL' + ids[index];
+  }
+  return {sheet, mask, paint, pick, update};
 }
 
 export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
@@ -59,7 +122,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
   const mask = new WebGLRenderTarget(1, 1);
   const white = new MeshBasicMaterial({color: 0xffffff});
   const black = new MeshBasicMaterial({color: 0});
-  let marked, pendingLabel;
+  let marked, pendingLabel, cutaway;
   function label() {
     if (!marked || canvas.hidden || !marked.visible || !marked.userData.pickable) return;
     const width = 180, height = Math.round(width * canvas.clientHeight / canvas.clientWidth);
@@ -72,6 +135,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
         if (!mesh.userData.pickable) mesh.visible = false;
         mesh.material = mesh === marked ? white : black;
       }
+      if (cutaway) cutaway.sheet.material = cutaway.mask;
       renderer.shadowMap.autoUpdate = false;
       renderer.setRenderTarget(mask);
       renderer.render(scene, camera);
@@ -79,6 +143,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
     } finally {
       renderer.setRenderTarget(null);
       renderer.shadowMap.autoUpdate = true;
+      if (cutaway) cutaway.sheet.material = cutaway.paint;
       for (const [mesh, material, visible] of saved) {
         mesh.material = material;
         mesh.visible = visible;
@@ -107,7 +172,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
 
   // Static while idle. Controls, resize and state changes share a single frame.
   let frame = 0;
-  let model, inspecting = false;
+  let model;
   function redraw() {
     if (frame || canvas.hidden) return;
     frame = requestAnimationFrame(() => {
@@ -148,6 +213,10 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
       // Source X is positive towards the model's left. Look in from the
       // outside of the selected leg for a lateral view, inside for medial.
       camera.position.x += (side === 'right' ? -3 : 3) * (direction === 'lateral' ? 1 : -1);
+    } else if (direction === 'top' || direction === 'bottom') {
+      // Retain the full joint and the original depth relationships.
+      camera.position.y += direction === 'top' ? 3 : -3;
+      camera.position.z += .001;
     } else camera.position.z += direction === 'back' ? -3 : 3;
     camera.zoom = 1;
     camera.far = 20;
@@ -160,11 +229,13 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
   controls.addEventListener('start', () => { interacting = true; });
   controls.addEventListener('end', () => { interacting = false; });
   controls.addEventListener('change', () => {
-    if (interacting && !inspecting) onRotate();
+    if (interacting) onRotate();
     redraw();
   });
   canvas.addEventListener('webglcontextlost', onLoss);
 
+  // One plane in the original world frame, shared by rendering, mask and picking.
+  const section = new Plane(new Vector3(-1, 0, 0));
   const ray = new Raycaster();
   let start;
   canvas.addEventListener('pointerdown', event => {
@@ -175,23 +246,25 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
     if (start && Math.hypot(start.clientX - event.clientX, start.clientY - event.clientY) > 5) start = null;
   });
   canvas.addEventListener('pointerup', event => {
-    if (inspecting || !start || start.pointerId !== event.pointerId) return;
+    if (!start || start.pointerId !== event.pointerId) return;
     start = null;
     const rect = canvas.getBoundingClientRect();
     const p = new Vector2((event.clientX - rect.left) / rect.width * 2 - 1,
       1 - (event.clientY - rect.top) / rect.height * 2);
     ray.setFromCamera(p, camera);
     ray.far = camera.far;
-    const hit = ray.intersectObjects(root.children.filter(m => m.visible && m.userData.pickable), false)[0];
-    if (hit) onPick(hit.object.name);
+    const hit = ray.intersectObjects(root.children.filter(m => m.visible && m.userData.pickable), false)
+      .find(item => !renderer.clippingPlanes.length || section.distanceToPoint(item.point) >= 0);
+    const name = cutaway?.pick(ray, hit) || hit?.object.name;
+    if (name) onPick(name);
   });
 
   // Cache by content URL. A model swap replaces every layer in one operation,
   // so a slow muscle request cannot join bones from another source or side.
   const loader = new GLTFLoader();
   const cache = new Map();
-  async function load(asset, layer, signal, store = cache) {
-    if (store.has(asset.url)) return store.get(asset.url);
+  async function load(asset, layer, signal) {
+    if (cache.has(asset.url)) return cache.get(asset.url);
     const response = await fetch(asset.url, {signal});
     if (!response.ok) throw new Error('GLB request failed');
     let bytes = await response.arrayBuffer();
@@ -213,14 +286,34 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
     });
     if (!meshes.length) throw new Error('Empty model');
     signal.throwIfAborted();
-    store.set(asset.url, meshes);
+    cache.set(asset.url, meshes);
     return meshes;
   }
-  async function show(next, layers, signal) {
+  async function show(next, layers, signal, sectionRequested) {
+    if (sectionRequested && !cutaway) {
+      const response = await fetch(next.sagittal.url, {signal});
+      if (!response.ok) throw new Error('Section unavailable');
+      const data = await response.json();
+      signal.throwIfAborted();
+      cutaway = makeSection(data);
+      scene.add(cutaway.sheet);
+    }
     const sets = await Promise.all(layers.map(layer => load(next[layer], layer, signal)));
     signal.throwIfAborted();
     root.clear();
     root.add(...sets.flat());
+    // Only keep large SPL geometries for the active density. Never mount
+    // two subjects or both resolutions just to swap between them.
+    if (next !== model) {
+      for (const [url, meshes] of cache) {
+        if (!meshes[0].name.startsWith('SPL') || next[meshes[0].userData.layer]?.url === url) continue;
+        cache.delete(url);
+        for (const mesh of meshes) {
+          mesh.geometry.dispose();
+          mesh.material.dispose();
+        }
+      }
+    }
     if (model !== next) {
       const previous = model;
       model = next;
@@ -239,7 +332,9 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
       } else orient();
     }
   }
-  function style({selected, hidden, solo, opacity, pierce, labels}) {
+  function style({selected, hidden, solo, opacity, pierce, labels, slice}) {
+    const cut = slice != null;
+    renderer.clippingPlanes = cut ? [section] : [];
     marked = labels ? root.children.find(mesh => mesh.name === selected) : null;
     for (const mesh of root.children) {
       mesh.visible = !hidden.has(mesh.name) && (!solo || selected === mesh.name);
@@ -258,6 +353,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
       material.depthWrite = !material.transparent;
       mesh.castShadow = mesh.receiveShadow = Boolean(model.fine) && !material.transparent;
     }
+    if (cutaway) section.constant = cutaway.update(slice, root.children, marked) ?? 0;
     redraw();
   }
   function zoom(factor) {
@@ -299,119 +395,5 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate) {
   function isSurface() {
     return camera.far < 20;
   }
-  // Move the existing canvas into the dialog. Only one mesh is attached,
-  // including during rapid switches or when returning to the three-layer view.
-  const surfaces = new Map();
-  function closeUp(part, slot) {
-    const meshes = root.children.slice();
-    const original = meshes.find(m => m.name === part.id);
-    const snapshot = {
-      model, target: controls.target.clone(), position: camera.position.clone(),
-      zoom: camera.zoom, far: camera.far, parent: canvas.parentNode, next: canvas.nextSibling
-    };
-    const bone = part.layer === 'bone';
-    const level = model.center[1];
-    const baseline = original.clone(false);
-    baseline.material = tissue(baseline, part.layer);
-    const key = part.key, sign = part.side === 'right' ? -1 : 1;
-    let current, centre;
-    const span = {patella: .058, fibula: .063, tibia: .108, femur: .115}[key] || .105;
-    const direction = new Vector3(0, 0, 1);
-    if (key === 'patella' || /^(popliteus|semimembranosus|semitendinosus|gastrocnemius)/.test(key)) direction.z = -1;
-    if (key === 'tibia' || key === 'femur') direction.set(0, key === 'tibia' ? 1 : -1, .001);
-    if (key === 'fibula') direction.set(sign, .5, .25);
-    if (/^(iliotibial|biceps|vastus-lateralis)/.test(key)) direction.set(sign, 0, .15);
-    if (/^(sartorius|vastus-medialis)/.test(key)) direction.set(-sign, 0, .4);
-    direction.normalize().multiplyScalar(3);
-    inspecting = true;
-    clearTimeout(pendingLabel);
-    marked = null;
-    slot.append(canvas);
-    renderer.localClippingEnabled = true;
-    model = {width: span, height: bone ? span : .128, fine: true};
-
-    function reset() {
-      controls.target.copy(centre);
-      camera.position.copy(centre).add(direction);
-      camera.zoom = 1;
-      camera.far = 20;
-      controls.update();
-      resize();
-    }
-    function display(mesh) {
-      const geometry = mesh.geometry;
-      if (!geometry.boundingBox) geometry.computeBoundingBox();
-      const box = geometry.boundingBox;
-      const end = key === 'femur' ? box.min.y : box.max.y;
-      const low = !bone ? level - .075 : key === 'femur' ? end : end - .075;
-      const high = !bone ? level + .075 : key === 'femur' ? end + .075 : end;
-      const planes = [new Plane(new Vector3(0, 1, 0), -low), new Plane(new Vector3(0, -1, 0), high)];
-      mesh.material.clippingPlanes = key === 'patella' ? null : planes;
-      mesh.material.clipShadows = true;
-      mesh.visible = mesh.castShadow = mesh.receiveShadow = true;
-      root.clear();
-      root.add(mesh);
-      // For 3.0 soft tissue keep exactly the same camera. Each independent
-      // 2009 bone is centred from its own extrema, never registered to 3.0.
-      if (bone || !centre) {
-        const local = new Box3(), point = new Vector3();
-        const positions = geometry.attributes.position;
-        for (let i = 0; i < positions.count; i++) {
-          point.fromBufferAttribute(positions, i);
-          if (point.y >= low && point.y <= high) local.expandByPoint(point);
-        }
-        const next = local.getCenter(new Vector3());
-        if (centre) {
-          const delta = next.clone().sub(centre);
-          camera.position.add(delta);
-          controls.target.add(delta);
-        }
-        centre = next;
-      }
-      if (!current) reset();
-      else {
-        controls.update();
-        redraw();
-      }
-      current = mesh;
-    }
-    display(baseline);
-    return {
-      reset,
-      standard: () => display(baseline),
-      async replace(asset, signal) {
-        const loaded = await load(asset, part.layer, signal, surfaces);
-        signal.throwIfAborted();
-        if (loaded.length !== 1 || loaded[0].name !== part.id) throw new Error('Structure mismatch');
-        display(loaded[0]);
-        // Bounded GPU cache. Eviction never disposes the main atlas buffers.
-        surfaces.delete(asset.url);
-        surfaces.set(asset.url, loaded);
-        while (surfaces.size > 2) {
-          const oldest = surfaces.keys().next().value;
-          for (const mesh of surfaces.get(oldest)) {
-            mesh.material.dispose();
-            mesh.geometry.dispose();
-          }
-          surfaces.delete(oldest);
-        }
-      },
-      close() {
-        root.clear();
-        root.add(...meshes);
-        baseline.material.dispose();
-        renderer.localClippingEnabled = false;
-        snapshot.parent.insertBefore(canvas, snapshot.next);
-        model = snapshot.model;
-        controls.target.copy(snapshot.target);
-        camera.position.copy(snapshot.position);
-        camera.zoom = snapshot.zoom;
-        camera.far = snapshot.far;
-        controls.update();
-        inspecting = false;
-        resize();
-      }
-    };
-  }
-  return {show, style, orient, zoom, resize, fit, surface, isSurface, closeUp};
+  return {show, style, orient, zoom, resize, fit, surface, isSurface};
 }

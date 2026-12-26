@@ -1,0 +1,2491 @@
+{
+  "version": "1.0",
+  "review": "pending",
+  "dataset": "SPL Knee Atlas 2015-09",
+  "side": "left",
+  "source": "https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html",
+  "repository": "https://github.com/mhalle/spl-knee-atlas",
+  "commit": "b8cb94143b88775671737e5bcad7783120ea5066",
+  "archiveSha256": "77bf29363f0659068ad72b9604adbc4030b1b8ba9a2c5f0ed28c4e9b626fa0a3",
+  "terms": "https://github.com/Slicer/Slicer/blob/main/License.txt",
+  "termsSha256": "03fc5cd907e5c2004ce199d66318d32a08fa2de2b5b28bee184edda6307d0b86",
+  "notice": "SPL Knee Atlas, September 2015. Jen Richolt, Marianna Jakab, Ron Kikinis. Surgical Planning Laboratory, Brigham and Women’s Hospital. Modified educational visualization: VTK to indexed glTF, rigid axis/unit conversion, optional reduced display mesh. Research only. No clinical use.\n\nhttps://www.openanatomy.org/atlas-pages/atlas-spl-knee.html\n\nhttps://github.com/mhalle/spl-knee-atlas/tree/b8cb94143b88775671737e5bcad7783120ea5066\n\nAll or portions of this licensed product (such portions are the \"Software\") have been obtained under license from The Brigham and Women's Hospital, Inc. and are subject to the following terms and conditions:\n\nPART B. DOWNLOADING AGREEMENT - License from Brigham with Right to\nSublicense (\"Software License\").\n\n1. As used in this Software License, \"you\" means the individual\n   downloading and/or using, reproducing, modifying, displaying and/or\n   distributing the Software and the institution or entity which\n   employs or is otherwise affiliated with such individual in\n   connection therewith. The Brigham and Women's Hospital,\n   Inc. (\"Brigham\") hereby grants you, with right to sublicense, with\n   respect to Brigham's rights in the software, and data, if any,\n   which is the subject of this Software License (collectively, the\n   \"Software\"), a royalty-free, non-exclusive license to use,\n   reproduce, make derivative works of, display and distribute the\n   Software, provided that:\n\n(a) you accept and adhere to all of the terms and conditions of this\nSoftware License;\n\n(b) in connection with any copy of or sublicense of all or any portion\nof the Software, all of the terms and conditions in this Software\nLicense shall appear in and shall apply to such copy and such\nsublicense, including without limitation all source and executable\nforms and on any user documentation, prefaced with the following\nwords: \"All or portions of this licensed product (such portions are\nthe \"Software\") have been obtained under license from The Brigham and\nWomen's Hospital, Inc. and are subject to the following terms and\nconditions:\"\n\n(c) you preserve and maintain all applicable attributions, copyright\nnotices and licenses included in or applicable to the Software;\n\n(d) modified versions of the Software must be clearly identified and\nmarked as such, and must not be misrepresented as being the original\nSoftware; and\n\n(e) you consider making, but are under no obligation to make, the\nsource code of any of your modifications to the Software freely\navailable to others on an open source basis.\n\n2. The license granted in this Software License includes without\n   limitation the right to (i) incorporate the Software into\n   proprietary programs (subject to any restrictions applicable to\n   such programs), (ii) add your own copyright statement to your\n   modifications of the Software, and (iii) provide additional or\n   different license terms and conditions in your sublicenses of\n   modifications of the Software; provided that in each case your use,\n   reproduction or distribution of such modifications otherwise\n   complies with the conditions stated in this Software License.\n\n3. This Software License does not grant any rights with respect to\n   third party software, except those rights that Brigham has been\n   authorized by a third party to grant to you, and accordingly you\n   are solely responsible for (i) obtaining any permissions from third\n   parties that you need to use, reproduce, make derivative works of,\n   display and distribute the Software, and (ii) informing your\n   sublicensees, including without limitation your end-users, of their\n   obligations to secure any such required permissions.\n\n4. The Software has been designed for research purposes only and has\n   not been reviewed or approved by the Food and Drug Administration\n   or by any other agency. YOU ACKNOWLEDGE AND AGREE THAT CLINICAL\n   APPLICATIONS ARE NEITHER RECOMMENDED NOR ADVISED. Any\n   commercialization of the Software is at the sole risk of the party\n   or parties engaged in such commercialization. You further agree to\n   use, reproduce, make derivative works of, display and distribute\n   the Software in compliance with all applicable governmental laws,\n   regulations and orders, including without limitation those relating\n   to export and import control.\n\n5. The Software is provided \"AS IS\" and neither Brigham nor any\n   contributor to the software (each a \"Contributor\") shall have any\n   obligation to provide maintenance, support, updates, enhancements\n   or modifications thereto. BRIGHAM AND ALL CONTRIBUTORS SPECIFICALLY\n   DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES OF ANY KIND INCLUDING,\n   BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR\n   A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL\n   BRIGHAM OR ANY CONTRIBUTOR BE LIABLE TO ANY PARTY FOR DIRECT,\n   INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES\n   HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY ARISING IN ANY WAY\n   RELATED TO THE SOFTWARE, EVEN IF BRIGHAM OR ANY CONTRIBUTOR HAS\n   BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE MAXIMUM\n   EXTENT NOT PROHIBITED BY LAW OR REGULATION, YOU FURTHER ASSUME ALL\n   LIABILITY FOR YOUR USE, REPRODUCTION, MAKING OF DERIVATIVE WORKS,\n   DISPLAY, LICENSE OR DISTRIBUTION OF THE SOFTWARE AND AGREE TO\n   INDEMNIFY AND HOLD HARMLESS BRIGHAM AND ALL CONTRIBUTORS FROM AND\n   AGAINST ANY AND ALL CLAIMS, SUITS, ACTIONS, DEMANDS AND JUDGMENTS\n   ARISING THEREFROM.\n\n6. None of the names, logos or trademarks of Brigham or any of\n   Brigham's affiliates or any of the Contributors, or any funding\n   agency, may be used to endorse or promote products produced in\n   whole or in part by operation of the Software or derived from or\n   based on the Software without specific prior written permission\n   from the applicable party.\n\n7. Any use, reproduction or distribution of the Software which is not\n   in accordance with this Software License shall automatically revoke\n   all rights granted to you under this Software License and render\n   Paragraphs 1 and 2 of this Software License null and void.\n\n8. This Software License does not grant any rights in or to any\n   intellectual property owned by Brigham or any Contributor except\n   those rights expressly granted hereunder.\n\nPART C. MISCELLANEOUS\n\nThis Agreement shall be governed by and construed in accordance with\nthe laws of The Commonwealth of Massachusetts without regard to\nprinciples of conflicts of law. This Agreement shall supercede and\nreplace any license terms that you may have agreed to previously with\nrespect to Slicer.\n",
+  "noticeSha256": "6027eb8038aeeab9785840b6d5fbedc97b03ca54e49b31c8c75111e8d16039dd",
+  "scanSpacingMm": [
+    0.27344,
+    0.27344,
+    1
+  ],
+  "labelSpacingMm": [
+    0.27734019657873127,
+    0.27734019657873127,
+    1
+  ],
+  "transform": "Slicer RAS mm -> glTF (-R,S,A) / 1000. No registration or mirroring.",
+  "processing": "VTK strips to indexed triangles. Remove exact degenerate/duplicate faces. Native keeps all other faces. Mobile QEM 15%, minimum 1300 faces. segMatch: fraction of vertices within 1 voxel per axis of matching label after rounding. mobileErrorMm: source vertex to mobile triangle, P95 and max.",
+  "inputs": {
+    "LICENSE.md": "26ab4d622b3df5b7adb145862696f4b6c2c3ff7f4a24f859880050d665a63bec",
+    "atlasStructure.json": "03f2c9211ef191580604d10c19e03c61ab28e9f76639691c80190a40b2025aa2",
+    "Data/knee.ctbl": "07cd0f28d8621b31b248e911951ed0d66a1b9b271f82b91e16ee013eb691c2f7",
+    "Data/seg.nrrd": "7b1eba4d06a24d8d769fe0342bf57042d6a6d3afb67da04f2749f62007670091"
+  },
+  "sagittal": {
+    "file": "sagittal.json",
+    "sha256": "0a827a672297b7c5740e7cf2885723d82803748e289052b161e5e12dba4c07ae",
+    "bytes": 532602,
+    "columns": [
+      84,
+      88,
+      92,
+      96,
+      100,
+      104,
+      108,
+      112,
+      116,
+      120,
+      124,
+      128,
+      132,
+      136,
+      140,
+      144,
+      148,
+      152,
+      156,
+      160,
+      164,
+      168,
+      172,
+      176,
+      180,
+      184,
+      188,
+      192,
+      196,
+      200,
+      204,
+      208,
+      212,
+      216,
+      220,
+      224,
+      228,
+      232,
+      236,
+      240,
+      244,
+      248,
+      252,
+      256,
+      260,
+      264,
+      268,
+      272,
+      276,
+      280,
+      284,
+      288,
+      292,
+      296,
+      300,
+      304,
+      308,
+      312,
+      316,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      352,
+      356,
+      360,
+      364,
+      368,
+      372,
+      376,
+      380,
+      384,
+      388,
+      392,
+      396,
+      400,
+      404,
+      408,
+      412,
+      416,
+      420,
+      424,
+      428
+    ]
+  },
+  "parts": [
+    {
+      "id": "SPL95",
+      "label": 95,
+      "key": "femur",
+      "en": "femur",
+      "zh": "股骨",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "bone",
+      "region": "膝关节",
+      "file": "Data/Model_95_femur.vtk",
+      "sha256": "d099e5a6717369846badbb753ae690566fd3451b1ce91dde92817d03d7abd32f",
+      "review": "pending",
+      "segMatch": 0.997815,
+      "normalMatch": 1.0,
+      "vertices": 123551,
+      "triangles": 246716,
+      "removed": 0,
+      "surfaceMm2": 17084.6504,
+      "boundsRAS": [
+        [
+          -39.38019943237305,
+          -36.768001556396484,
+          -19.63559913635254
+        ],
+        [
+          41.970001220703125,
+          27.95400047302246,
+          59.051300048828125
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 418,
+      "mobileTriangles": 37006,
+      "mobileErrorMm": [
+        0.009196,
+        0.03873
+      ]
+    },
+    {
+      "id": "SPL96",
+      "label": 96,
+      "key": "tibia",
+      "en": "tibia",
+      "zh": "胫骨",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "bone",
+      "region": "膝关节",
+      "file": "Data/Model_96_tibia.vtk",
+      "sha256": "f37da13f3a5bf4165647358be9f1418fc3a2b4bc6742ceaea57ea5f934b24283",
+      "review": "pending",
+      "segMatch": 0.99589,
+      "normalMatch": 1.0,
+      "vertices": 100741,
+      "triangles": 200290,
+      "removed": 4,
+      "surfaceMm2": 11913.3758,
+      "boundsRAS": [
+        [
+          -49.026100158691406,
+          -39.83259963989258,
+          -58.9547004699707
+        ],
+        [
+          31.09939956665039,
+          18.164600372314453,
+          -12.363100051879883
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1176,
+      "mobileTriangles": 30043,
+      "mobileErrorMm": [
+        0.010967,
+        0.044718
+      ]
+    },
+    {
+      "id": "SPL97",
+      "label": 97,
+      "key": "fibula",
+      "en": "fibula",
+      "zh": "腓骨",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "bone",
+      "region": "膝关节",
+      "file": "Data/Model_97_fibula.vtk",
+      "sha256": "5ad311858fd4ed44999328d0c3d2fca8b1a8aa9ff8390788ca05dee13e6abc49",
+      "review": "pending",
+      "segMatch": 0.996342,
+      "normalMatch": 1.0,
+      "vertices": 19407,
+      "triangles": 38640,
+      "removed": 0,
+      "surfaceMm2": 2594.0203,
+      "boundsRAS": [
+        [
+          -56.01359939575195,
+          -48.48860168457031,
+          -59.09669876098633
+        ],
+        [
+          -27.144399642944336,
+          -21.322500228881836,
+          -26.574399948120117
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 182,
+      "mobileTriangles": 5795,
+      "mobileErrorMm": [
+        0.018328,
+        0.058166
+      ]
+    },
+    {
+      "id": "SPL98",
+      "label": 98,
+      "key": "patella",
+      "en": "patella",
+      "zh": "髌骨",
+      "plate": 494,
+      "aliases": "",
+      "side": "left",
+      "layer": "bone",
+      "region": "膝关节",
+      "file": "Data/Model_98_patella.vtk",
+      "sha256": "592fdfbb7dda4b1a9fe89a5c2d3cc1b5eacfed12490eceda92c3d1d0958ede76",
+      "review": "pending",
+      "segMatch": 0.99768,
+      "normalMatch": 1.0,
+      "vertices": 25004,
+      "triangles": 49862,
+      "removed": 0,
+      "surfaceMm2": 3745.9411,
+      "boundsRAS": [
+        [
+          -34.250099182128906,
+          25.444900512695312,
+          4.441400051116943
+        ],
+        [
+          9.827569961547852,
+          47.83190155029297,
+          43.53630065917969
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 154,
+      "mobileTriangles": 7479,
+      "mobileErrorMm": [
+        0.013007,
+        0.041162
+      ]
+    },
+    {
+      "id": "SPL83",
+      "label": 83,
+      "key": "femoral_cartilage",
+      "en": "femoral cartilage",
+      "zh": "股骨关节软骨",
+      "plate": 498,
+      "aliases": "",
+      "side": "left",
+      "layer": "cartilage",
+      "region": "膝关节",
+      "file": "Data/Model_83_femoral_cartilage.vtk",
+      "sha256": "e57c5b6d3831051dcef49e9db53fdee7010aaa67b9dab1eb9f1c66bd6a170678",
+      "review": "pending",
+      "segMatch": 0.999127,
+      "normalMatch": 1.0,
+      "vertices": 110026,
+      "triangles": 217265,
+      "removed": 3,
+      "surfaceMm2": 12760.6458,
+      "boundsRAS": [
+        [
+          -38.18899917602539,
+          -38.85029983520508,
+          -21.855300903320312
+        ],
+        [
+          39.254798889160156,
+          29.653499603271484,
+          19.618799209594727
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 2975,
+      "mobileTriangles": 32590,
+      "mobileErrorMm": [
+        0.01115,
+        0.059497
+      ]
+    },
+    {
+      "id": "SPL84",
+      "label": 84,
+      "key": "lateral_tibial_cartilage",
+      "en": "lateral tibial cartilage",
+      "zh": "胫骨外侧关节软骨",
+      "plate": 495,
+      "aliases": "",
+      "side": "left",
+      "layer": "cartilage",
+      "region": "膝关节",
+      "file": "Data/Model_84_lateral_tibial_cartilage.vtk",
+      "sha256": "39f1cf56e230f8ab8cc37d234aeb95899e93f25cf667cd658da3ef8a8ee70ab0",
+      "review": "pending",
+      "segMatch": 0.999822,
+      "normalMatch": 1.0,
+      "vertices": 33774,
+      "triangles": 66211,
+      "removed": 5,
+      "surfaceMm2": 3324.001,
+      "boundsRAS": [
+        [
+          -45.41939926147461,
+          -37.97869873046875,
+          -24.186399459838867
+        ],
+        [
+          -2.7056100368499756,
+          4.364459991455078,
+          -11.333200454711914
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1435,
+      "mobileTriangles": 9932,
+      "mobileErrorMm": [
+        0.014286,
+        0.048831
+      ]
+    },
+    {
+      "id": "SPL85",
+      "label": 85,
+      "key": "medial_tibial_cartilage",
+      "en": "medial tibial cartilage",
+      "zh": "胫骨内侧关节软骨",
+      "plate": 495,
+      "aliases": "",
+      "side": "left",
+      "layer": "cartilage",
+      "region": "膝关节",
+      "file": "Data/Model_85_medial_tibial_cartilage.vtk",
+      "sha256": "478f40e578961a33d31479f91fc64a246a163c2e06a1df42accda62f577be838",
+      "review": "pending",
+      "segMatch": 0.998817,
+      "normalMatch": 1.0,
+      "vertices": 22829,
+      "triangles": 44574,
+      "removed": 0,
+      "surfaceMm2": 2226.4093,
+      "boundsRAS": [
+        [
+          3.2734100818634033,
+          -29.330400466918945,
+          -27.76110076904297
+        ],
+        [
+          31.94729995727539,
+          12.705400466918945,
+          -17.061800003051758
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1186,
+      "mobileTriangles": 6685,
+      "mobileErrorMm": [
+        0.012755,
+        0.051975
+      ]
+    },
+    {
+      "id": "SPL86",
+      "label": 86,
+      "key": "patellar_cartilage",
+      "en": "patellar cartilage",
+      "zh": "髌骨关节软骨",
+      "plate": 498,
+      "aliases": "",
+      "side": "left",
+      "layer": "cartilage",
+      "region": "膝关节",
+      "file": "Data/Model_86_patellar_cartilage.vtk",
+      "sha256": "655e2d22eaa107c14983d6404fcd634418ec04a5f2702a4921a95a218cd3afcb",
+      "review": "pending",
+      "segMatch": 0.991526,
+      "normalMatch": 0.9999153020892151,
+      "vertices": 18291,
+      "triangles": 35420,
+      "removed": 0,
+      "surfaceMm2": 2816.9446,
+      "boundsRAS": [
+        [
+          -33.667701721191406,
+          22.399499893188477,
+          9.508219718933105
+        ],
+        [
+          10.424400329589844,
+          43.50310134887695,
+          42.159698486328125
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1210,
+      "mobileTriangles": 5313,
+      "mobileErrorMm": [
+        0.018608,
+        0.121106
+      ]
+    },
+    {
+      "id": "SPL81",
+      "label": 81,
+      "key": "lateral_meniscus",
+      "en": "lateral meniscus",
+      "zh": "外侧半月板",
+      "plate": 495,
+      "aliases": "",
+      "side": "left",
+      "layer": "meniscus",
+      "region": "膝关节",
+      "file": "Data/Model_81_lateral_meniscus.vtk",
+      "sha256": "c161104052b12ef8ad84e2634d0bc75d3d2fd31b87bf10fd40a9fb1f4452b96a",
+      "review": "pending",
+      "segMatch": 0.999677,
+      "normalMatch": 1.0,
+      "vertices": 15458,
+      "triangles": 29545,
+      "removed": 1,
+      "surfaceMm2": 1522.1719,
+      "boundsRAS": [
+        [
+          -44.1078987121582,
+          -33.3932991027832,
+          -15.732199668884277
+        ],
+        [
+          -3.7783501148223877,
+          1.0544099807739258,
+          -5.691919803619385
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 1,
+      "openEdges": 1483,
+      "mobileTriangles": 4432,
+      "mobileErrorMm": [
+        0.023489,
+        0.086093
+      ]
+    },
+    {
+      "id": "SPL82",
+      "label": 82,
+      "key": "medial_meniscus",
+      "en": "medial meniscus",
+      "zh": "内侧半月板",
+      "plate": 495,
+      "aliases": "",
+      "side": "left",
+      "layer": "meniscus",
+      "region": "膝关节",
+      "file": "Data/Model_82_medial_meniscus.vtk",
+      "sha256": "5d347c130656a21af2c9fc5066a55b45df4129a8c415bd4cc8bc39949100ba29",
+      "review": "pending",
+      "segMatch": 0.998985,
+      "normalMatch": 1.0,
+      "vertices": 18715,
+      "triangles": 36620,
+      "removed": 0,
+      "surfaceMm2": 1827.5595,
+      "boundsRAS": [
+        [
+          -11.216099739074707,
+          -24.768699645996094,
+          -25.1466007232666
+        ],
+        [
+          31.56920051574707,
+          17.730899810791016,
+          -15.504199981689453
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 1,
+      "openEdges": 910,
+      "mobileTriangles": 5493,
+      "mobileErrorMm": [
+        0.017668,
+        0.081567
+      ]
+    },
+    {
+      "id": "SPL31",
+      "label": 31,
+      "key": "anterior_cruciate_ligament",
+      "en": "anterior cruciate ligament",
+      "zh": "前交叉韧带",
+      "plate": 496,
+      "aliases": "ACL 前十字韧带",
+      "side": "left",
+      "layer": "ligament",
+      "region": "膝关节",
+      "file": "Data/Model_31_anterior_cruciate_ligament.vtk",
+      "sha256": "f4aeab5174034fdd2169895933b33b40e17cfdcc78aa762a85044670ac4b48cc",
+      "review": "pending",
+      "segMatch": 0.998101,
+      "normalMatch": 0.9999391097850575,
+      "vertices": 8425,
+      "triangles": 16423,
+      "removed": 1,
+      "surfaceMm2": 1100.7678,
+      "boundsRAS": [
+        [
+          -9.036149978637695,
+          -23.285200119018555,
+          -18.73710060119629
+        ],
+        [
+          4.01246976852417,
+          4.611020088195801,
+          14.70199966430664
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 449,
+      "mobileTriangles": 2463,
+      "mobileErrorMm": [
+        0.026448,
+        0.076618
+      ]
+    },
+    {
+      "id": "SPL32",
+      "label": 32,
+      "key": "posterior_cruciate_ligament",
+      "en": "posterior cruciate ligament",
+      "zh": "后交叉韧带",
+      "plate": 496,
+      "aliases": "PCL 后十字韧带",
+      "side": "left",
+      "layer": "ligament",
+      "region": "膝关节",
+      "file": "Data/Model_32_posterior_cruciate_ligament.vtk",
+      "sha256": "ffdb2feb661b2606f87dec7d3a0304dd2318a29b12446a9d68830749c4527cec",
+      "review": "pending",
+      "segMatch": 0.997638,
+      "normalMatch": 1.0,
+      "vertices": 12280,
+      "triangles": 24140,
+      "removed": 0,
+      "surfaceMm2": 1479.419,
+      "boundsRAS": [
+        [
+          -10.53219985961914,
+          -33.84560012817383,
+          -33.11539840698242
+        ],
+        [
+          12.751399993896484,
+          -0.9279109835624695,
+          2.6662099361419678
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 466,
+      "mobileTriangles": 3620,
+      "mobileErrorMm": [
+        0.025912,
+        0.100387
+      ]
+    },
+    {
+      "id": "SPL33",
+      "label": 33,
+      "key": "fibular_collateral_ligament",
+      "en": "fibular collateral ligament",
+      "zh": "腓侧副韧带",
+      "plate": 496,
+      "aliases": "LCL FCL 外侧副韧带",
+      "side": "left",
+      "layer": "ligament",
+      "region": "膝关节",
+      "file": "Data/Model_33_fibular_collateral_ligament.vtk",
+      "sha256": "5482480e3ef71613d1c0849c684a6cd6c41b3db0faae621be41a41a713d6b3e1",
+      "review": "pending",
+      "segMatch": 0.999678,
+      "normalMatch": 0.9999590516358872,
+      "vertices": 12436,
+      "triangles": 24421,
+      "removed": 1,
+      "surfaceMm2": 1678.0088,
+      "boundsRAS": [
+        [
+          -55.17689895629883,
+          -38.9473991394043,
+          -39.511600494384766
+        ],
+        [
+          -27.22599983215332,
+          -9.301360130310059,
+          22.8164005279541
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 495,
+      "mobileTriangles": 3663,
+      "mobileErrorMm": [
+        0.023296,
+        0.09062
+      ]
+    },
+    {
+      "id": "SPL34",
+      "label": 34,
+      "key": "tibial_collateral_ligament",
+      "en": "tibial collateral ligament",
+      "zh": "胫侧副韧带",
+      "plate": 496,
+      "aliases": "MCL 内侧副韧带",
+      "side": "left",
+      "layer": "ligament",
+      "region": "膝关节",
+      "file": "Data/Model_34_tibial_collateral_ligament.vtk",
+      "sha256": "7f7ad9eaa19b760987640c722dd70333b8f4d8d810c91d17faf9442b1e2b81fe",
+      "review": "pending",
+      "segMatch": 0.996891,
+      "normalMatch": 1.0,
+      "vertices": 17049,
+      "triangles": 33707,
+      "removed": 3,
+      "surfaceMm2": 2381.3802,
+      "boundsRAS": [
+        [
+          18.711000442504883,
+          -18.350299835205078,
+          -41.642398834228516
+        ],
+        [
+          43.409400939941406,
+          11.282699584960938,
+          12.673299789428711
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 453,
+      "mobileTriangles": 5055,
+      "mobileErrorMm": [
+        0.020792,
+        0.098219
+      ]
+    },
+    {
+      "id": "SPL35",
+      "label": 35,
+      "key": "patellar_ligament",
+      "en": "patellar ligament",
+      "zh": "髌韧带",
+      "plate": 494,
+      "aliases": "髌腱 patellar tendon",
+      "side": "left",
+      "layer": "ligament",
+      "region": "膝关节",
+      "file": "Data/Model_35_patellar_ligament.vtk",
+      "sha256": "dc9c8b345e73d91f169aa34400fe3203c8019c270cd13a0eb8e482129647f60b",
+      "review": "pending",
+      "segMatch": 0.997661,
+      "normalMatch": 0.9999539947860757,
+      "vertices": 33354,
+      "triangles": 65210,
+      "removed": 0,
+      "surfaceMm2": 4684.8834,
+      "boundsRAS": [
+        [
+          -37.4005012512207,
+          7.839079856872559,
+          -55.6151008605957
+        ],
+        [
+          -0.021375199779868126,
+          45.280601501464844,
+          19.369400024414062
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1590,
+      "mobileTriangles": 9782,
+      "mobileErrorMm": [
+        0.012694,
+        0.055794
+      ]
+    },
+    {
+      "id": "SPL9",
+      "label": 9,
+      "key": "infrapatellar_fat_body",
+      "en": "infrapatellar fat body",
+      "zh": "髌下脂肪体",
+      "plate": 498,
+      "aliases": "髌下脂肪垫 Hoffa",
+      "side": "left",
+      "layer": "pad",
+      "region": "膝关节",
+      "file": "Data/Model_9_infrapatellar_fat_body.vtk",
+      "sha256": "68b27ab4daea14a7049573926c3330c6d1e28dff6ad6192904b29bf2ad0ee1d3",
+      "review": "pending",
+      "segMatch": 0.998442,
+      "normalMatch": 0.9999394216789618,
+      "vertices": 75073,
+      "triangles": 148568,
+      "removed": 6,
+      "surfaceMm2": 9506.2727,
+      "boundsRAS": [
+        [
+          -46.010799407958984,
+          -20.864700317382812,
+          -39.343101501464844
+        ],
+        [
+          30.476499557495117,
+          42.91279983520508,
+          16.813100814819336
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1706,
+      "mobileTriangles": 22284,
+      "mobileErrorMm": [
+        0.014791,
+        0.174672
+      ]
+    },
+    {
+      "id": "SPL41",
+      "label": 41,
+      "key": "adductor_magnus_tendon",
+      "en": "adductor magnus tendon",
+      "zh": "大收肌腱",
+      "plate": 498,
+      "aliases": "",
+      "side": "left",
+      "layer": "tendon",
+      "region": "膝关节",
+      "file": "Data/Model_41_adductor_magnus_tendon.vtk",
+      "sha256": "9860ffb5fefcc2a7a07e93989efeccbae12a3bdb37781f25963dfeef5c7e659f",
+      "review": "pending",
+      "segMatch": 1.0,
+      "normalMatch": 0.990849008642603,
+      "vertices": 14736,
+      "triangles": 21637,
+      "removed": 49,
+      "surfaceMm2": 1015.2113,
+      "boundsRAS": [
+        [
+          18.733800888061523,
+          -15.975500106811523,
+          14.864299774169922
+        ],
+        [
+          41.18339920043945,
+          4.489220142364502,
+          58.02360153198242
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": false,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 15,
+      "openEdges": 6619,
+      "mobileTriangles": 3245,
+      "mobileErrorMm": [
+        0.044668,
+        0.269337
+      ]
+    },
+    {
+      "id": "SPL42",
+      "label": 42,
+      "key": "biceps_femoris_tendon",
+      "en": "biceps femoris tendon",
+      "zh": "股二头肌腱",
+      "plate": 493,
+      "aliases": "",
+      "side": "left",
+      "layer": "tendon",
+      "region": "膝关节",
+      "file": "Data/Model_42_biceps_femoris_tendon.vtk",
+      "sha256": "66f2e8a1f768fa5d7eb20b25c544f6ef7ce75571432030743477c4d9f5317435",
+      "review": "pending",
+      "segMatch": 0.999306,
+      "normalMatch": 0.9997217713888245,
+      "vertices": 23041,
+      "triangles": 43130,
+      "removed": 16,
+      "surfaceMm2": 3075.4554,
+      "boundsRAS": [
+        [
+          -56.87860107421875,
+          -48.1953010559082,
+          -43.78889846801758
+        ],
+        [
+          -28.96929931640625,
+          -24.793899536132812,
+          58.5004997253418
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 2908,
+      "mobileTriangles": 6469,
+      "mobileErrorMm": [
+        0.021833,
+        0.240976
+      ]
+    },
+    {
+      "id": "SPL43",
+      "label": 43,
+      "key": "iliotibial_tract",
+      "en": "iliotibial tract",
+      "zh": "髂胫束",
+      "plate": 493,
+      "aliases": "ITB",
+      "side": "left",
+      "layer": "tendon",
+      "region": "膝关节",
+      "file": "Data/Model_43_iliotibial_tract.vtk",
+      "sha256": "9aaf94ae0ae0476d7fac8a01083d61cba52c05286921b10329ffac3a4840fd06",
+      "review": "pending",
+      "segMatch": 0.997778,
+      "normalMatch": 1.0,
+      "vertices": 9899,
+      "triangles": 19669,
+      "removed": 1,
+      "surfaceMm2": 1646.4932,
+      "boundsRAS": [
+        [
+          -44.17850112915039,
+          -18.121000289916992,
+          29.41939926147461
+        ],
+        [
+          -37.04840087890625,
+          10.688899993896484,
+          58.922698974609375
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 149,
+      "mobileTriangles": 2950,
+      "mobileErrorMm": [
+        0.018373,
+        0.044084
+      ]
+    },
+    {
+      "id": "SPL44",
+      "label": 44,
+      "key": "popliteus_tendon",
+      "en": "popliteus tendon",
+      "zh": "腘肌腱",
+      "plate": 496,
+      "aliases": "",
+      "side": "left",
+      "layer": "tendon",
+      "region": "膝关节",
+      "file": "Data/Model_44_popliteus_tendon.vtk",
+      "sha256": "352dd43e85b8a4f8e113812929ee55cf91faebd0d97d800a3d9c5cee6d4497c1",
+      "review": "pending",
+      "segMatch": 0.998975,
+      "normalMatch": 0.9991149952984125,
+      "vertices": 9752,
+      "triangles": 18079,
+      "removed": 41,
+      "surfaceMm2": 1099.6698,
+      "boundsRAS": [
+        [
+          -42.173301696777344,
+          -40.44850158691406,
+          -33.555999755859375
+        ],
+        [
+          -15.966400146484375,
+          -11.838199615478516,
+          6.785799980163574
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1371,
+      "mobileTriangles": 2711,
+      "mobileErrorMm": [
+        0.033739,
+        0.243307
+      ]
+    },
+    {
+      "id": "SPL46",
+      "label": 46,
+      "key": "soleus_tendon",
+      "en": "soleus tendon",
+      "zh": "比目鱼肌腱",
+      "plate": null,
+      "aliases": "",
+      "side": "left",
+      "layer": "tendon",
+      "region": "膝关节",
+      "file": "Data/Model_46_soleus_tendon.vtk",
+      "sha256": "53f53ba865a6c81757f27ef2bb3e5ad38fad311e9030735b020d9e3d6f5d2571",
+      "review": "pending",
+      "segMatch": 0.996576,
+      "normalMatch": 0.9998108031406678,
+      "vertices": 11976,
+      "triangles": 21142,
+      "removed": 2,
+      "surfaceMm2": 1341.0087,
+      "boundsRAS": [
+        [
+          -50.18330001831055,
+          -48.93080139160156,
+          -59.18230056762695
+        ],
+        [
+          -18.590099334716797,
+          -28.81220054626465,
+          -36.18659973144531
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 2,
+      "openEdges": 2674,
+      "mobileTriangles": 3170,
+      "mobileErrorMm": [
+        0.035404,
+        0.405783
+      ]
+    },
+    {
+      "id": "SPL47",
+      "label": 47,
+      "key": "semitendinosus_tendon",
+      "en": "semitendinosus tendon",
+      "zh": "半腱肌腱",
+      "plate": 493,
+      "aliases": "",
+      "side": "left",
+      "layer": "tendon",
+      "region": "膝关节",
+      "file": "Data/Model_47_semitendinosus_tendon.vtk",
+      "sha256": "1e469d38e4c29bd504ba13364462b2361d2534326dd959c213a17e58628d661c",
+      "review": "pending",
+      "segMatch": 0.998179,
+      "normalMatch": 0.9999029534500049,
+      "vertices": 15924,
+      "triangles": 30913,
+      "removed": 11,
+      "surfaceMm2": 2272.8895,
+      "boundsRAS": [
+        [
+          8.237529754638672,
+          -46.41210174560547,
+          -58.271400451660156
+        ],
+        [
+          32.52579879760742,
+          -2.4788498878479004,
+          59.12710189819336
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": false,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 905,
+      "mobileTriangles": 4637,
+      "mobileErrorMm": [
+        0.026001,
+        0.107314
+      ]
+    },
+    {
+      "id": "SPL48",
+      "label": 48,
+      "key": "gracilis_tendon",
+      "en": "gracilis tendon",
+      "zh": "股薄肌腱",
+      "plate": 493,
+      "aliases": "",
+      "side": "left",
+      "layer": "tendon",
+      "region": "膝关节",
+      "file": "Data/Model_48_gracilis_tendon.vtk",
+      "sha256": "543ea886d07c55c6b391b433d343f95e8eed875ef91a7ef589997eeba3ea3577",
+      "review": "pending",
+      "segMatch": 0.999759,
+      "normalMatch": 0.9989200177879424,
+      "vertices": 8287,
+      "triangles": 15741,
+      "removed": 5,
+      "surfaceMm2": 1114.7511,
+      "boundsRAS": [
+        [
+          18.235700607299805,
+          -26.539400100708008,
+          -45.56589889526367
+        ],
+        [
+          44.26250076293945,
+          -0.28583401441574097,
+          58.349098205566406
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": false,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 1,
+      "openEdges": 797,
+      "mobileTriangles": 2360,
+      "mobileErrorMm": [
+        0.035873,
+        0.140435
+      ]
+    },
+    {
+      "id": "SPL12",
+      "label": 12,
+      "key": "vastus_lateralis_muscle",
+      "en": "vastus lateralis muscle",
+      "zh": "股外侧肌",
+      "plate": 493,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_12_vastus_lateralis_muscle.vtk",
+      "sha256": "5523b61763ec237b3a5f1d4b5f853383a268c68d769d7d5912b74e1fee5916a7",
+      "review": "pending",
+      "segMatch": 0.995548,
+      "normalMatch": 0.9999593214823251,
+      "vertices": 12353,
+      "triangles": 24583,
+      "removed": 1,
+      "surfaceMm2": 1604.0859,
+      "boundsRAS": [
+        [
+          -40.5973014831543,
+          -13.094499588012695,
+          34.705501556396484
+        ],
+        [
+          -18.133899688720703,
+          14.408599853515625,
+          58.94620132446289
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 1,
+      "openEdges": 137,
+      "mobileTriangles": 3687,
+      "mobileErrorMm": [
+        0.017778,
+        0.045741
+      ]
+    },
+    {
+      "id": "SPL13",
+      "label": 13,
+      "key": "vastus_medialis_muscle",
+      "en": "vastus medialis muscle",
+      "zh": "股内侧肌",
+      "plate": 493,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_13_vastus_medialis_muscle.vtk",
+      "sha256": "e3ec243a261d58e9ece05e191c1eee5d6cbf341429d9679673e31661fe5e69f9",
+      "review": "pending",
+      "segMatch": 0.998453,
+      "normalMatch": 1.0,
+      "vertices": 43309,
+      "triangles": 86486,
+      "removed": 0,
+      "surfaceMm2": 5789.3003,
+      "boundsRAS": [
+        [
+          -2.5576000213623047,
+          -4.013979911804199,
+          16.81879997253418
+        ],
+        [
+          41.460601806640625,
+          44.159698486328125,
+          58.928001403808594
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 126,
+      "mobileTriangles": 12972,
+      "mobileErrorMm": [
+        0.00937,
+        0.034178
+      ]
+    },
+    {
+      "id": "SPL15",
+      "label": 15,
+      "key": "biceps_femoris_muscle",
+      "en": "biceps femoris muscle",
+      "zh": "股二头肌",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_15_biceps_femoris_muscle.vtk",
+      "sha256": "81d5a3448193dfe92de2ff5ea55571aa9a8ac19eaa6bae780e5fd1f8ebadb7e4",
+      "review": "pending",
+      "segMatch": 0.998162,
+      "normalMatch": 1.0,
+      "vertices": 37005,
+      "triangles": 73584,
+      "removed": 6,
+      "surfaceMm2": 5248.3302,
+      "boundsRAS": [
+        [
+          -47.650901794433594,
+          -46.86920166015625,
+          -23.390399932861328
+        ],
+        [
+          -15.379500389099121,
+          -16.139799118041992,
+          58.91640090942383
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 466,
+      "mobileTriangles": 11038,
+      "mobileErrorMm": [
+        0.011864,
+        0.037092
+      ]
+    },
+    {
+      "id": "SPL16",
+      "label": 16,
+      "key": "semimembranosus_muscle",
+      "en": "semimembranosus muscle",
+      "zh": "半膜肌",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_16_semimembranosus_muscle.vtk",
+      "sha256": "a4befb43e9634d8e18d49a25cdc8c5f734df89523ea67f2e8d6c068ce2ff3f13",
+      "review": "pending",
+      "segMatch": 0.997736,
+      "normalMatch": 1.0,
+      "vertices": 52552,
+      "triangles": 104900,
+      "removed": 0,
+      "surfaceMm2": 7558.1431,
+      "boundsRAS": [
+        [
+          -10.545000076293945,
+          -47.744300842285156,
+          -32.72200012207031
+        ],
+        [
+          35.784000396728516,
+          -12.107999801635742,
+          58.98059844970703
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 1,
+      "openEdges": 226,
+      "mobileTriangles": 15734,
+      "mobileErrorMm": [
+        0.01057,
+        0.057295
+      ]
+    },
+    {
+      "id": "SPL17",
+      "label": 17,
+      "key": "semitendinosus_muscle",
+      "en": "semitendinosus muscle",
+      "zh": "半腱肌",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_17_semitendinosus_muscle.vtk",
+      "sha256": "b977f33e416b1a5b5d69e8420a06d806ee400721fd7dd18800cdd4052b90c185",
+      "review": "pending",
+      "segMatch": 0.998812,
+      "normalMatch": 1.0,
+      "vertices": 3366,
+      "triangles": 6671,
+      "removed": 1,
+      "surfaceMm2": 486.7002,
+      "boundsRAS": [
+        [
+          8.768210411071777,
+          -46.987300872802734,
+          36.63479995727539
+        ],
+        [
+          21.094900131225586,
+          -39.744998931884766,
+          59.12459945678711
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 53,
+      "mobileTriangles": 1299,
+      "mobileErrorMm": [
+        0.020896,
+        0.051571
+      ]
+    },
+    {
+      "id": "SPL18",
+      "label": 18,
+      "key": "gracilis_muscle",
+      "en": "gracilis muscle",
+      "zh": "股薄肌",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_18_gracilis_muscle.vtk",
+      "sha256": "02394cce26a03b84fd9bef59eb4aa9beb41409c1525a671ca3c7ca4501d543c1",
+      "review": "pending",
+      "segMatch": 0.997752,
+      "normalMatch": 1.0,
+      "vertices": 4004,
+      "triangles": 7794,
+      "removed": 0,
+      "surfaceMm2": 600.4954,
+      "boundsRAS": [
+        [
+          31.988800048828125,
+          -26.823299407958984,
+          28.065500259399414
+        ],
+        [
+          41.173301696777344,
+          -17.208099365234375,
+          59.13420104980469
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 218,
+      "mobileTriangles": 1300,
+      "mobileErrorMm": [
+        0.024263,
+        0.057356
+      ]
+    },
+    {
+      "id": "SPL19",
+      "label": 19,
+      "key": "sartorius_muscle",
+      "en": "sartorius muscle",
+      "zh": "缝匠肌",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_19_sartorius_muscle.vtk",
+      "sha256": "7ccdaf1f01b29ae7c9c44e883d046315bff929804b3e2e104e92ffde550d931d",
+      "review": "pending",
+      "segMatch": 0.998785,
+      "normalMatch": 0.9999841987169358,
+      "vertices": 32105,
+      "triangles": 63286,
+      "removed": 4,
+      "surfaceMm2": 5125.0367,
+      "boundsRAS": [
+        [
+          17.67259979248047,
+          -28.28969955444336,
+          -43.63949966430664
+        ],
+        [
+          53.3390998840332,
+          6.011899948120117,
+          59.030399322509766
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 936,
+      "mobileTriangles": 9493,
+      "mobileErrorMm": [
+        0.013993,
+        0.07104
+      ]
+    },
+    {
+      "id": "SPL20",
+      "label": 20,
+      "key": "medial_head_gastrocnemius_muscle",
+      "en": "medial head gastrocnemius muscle",
+      "zh": "腓肠肌内侧头",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_20_medial_head_gastrocnemius_muscle.vtk",
+      "sha256": "eafe62e9418ebf68f6648bbeb05fc730260dea2893b699099c0159222b77c894",
+      "review": "pending",
+      "segMatch": 0.998449,
+      "normalMatch": 1.0,
+      "vertices": 68978,
+      "triangles": 137387,
+      "removed": 1,
+      "surfaceMm2": 9559.5956,
+      "boundsRAS": [
+        [
+          -10.09589958190918,
+          -63.23970031738281,
+          -58.949798583984375
+        ],
+        [
+          32.372798919677734,
+          -13.509400367736816,
+          18.731199264526367
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 611,
+      "mobileTriangles": 20608,
+      "mobileErrorMm": [
+        0.010791,
+        0.059258
+      ]
+    },
+    {
+      "id": "SPL21",
+      "label": 21,
+      "key": "lateral_head_gastrocnemius_muscle",
+      "en": "lateral head gastrocnemius muscle",
+      "zh": "腓肠肌外侧头",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_21_lateral_head_gastrocnemius_muscle.vtk",
+      "sha256": "7c364bae0a70a792991c5abca2c758099d256a6e20515c7c377845a252e82529",
+      "review": "pending",
+      "segMatch": 0.998171,
+      "normalMatch": 0.9999897366422399,
+      "vertices": 49215,
+      "triangles": 97434,
+      "removed": 6,
+      "surfaceMm2": 7108.5132,
+      "boundsRAS": [
+        [
+          -51.24340057373047,
+          -63.455501556396484,
+          -59.04499816894531
+        ],
+        [
+          -2.2675299644470215,
+          -33.61800003051758,
+          18.82830047607422
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1070,
+      "mobileTriangles": 14615,
+      "mobileErrorMm": [
+        0.015429,
+        0.061379
+      ]
+    },
+    {
+      "id": "SPL22",
+      "label": 22,
+      "key": "popliteus_muscle",
+      "en": "popliteus muscle",
+      "zh": "腘肌",
+      "plate": 497,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_22_popliteus_muscle.vtk",
+      "sha256": "32ddf5f2d265f456db058c50a934a5e93c49e1008004ab797d64f1e7c6219127",
+      "review": "pending",
+      "segMatch": 0.998005,
+      "normalMatch": 0.9999793294472694,
+      "vertices": 24562,
+      "triangles": 48378,
+      "removed": 2,
+      "surfaceMm2": 3135.5064,
+      "boundsRAS": [
+        [
+          -29.48349952697754,
+          -40.7849006652832,
+          -58.95000076293945
+        ],
+        [
+          11.286199569702148,
+          -9.008769989013672,
+          -20.999099731445312
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 786,
+      "mobileTriangles": 7257,
+      "mobileErrorMm": [
+        0.017532,
+        0.060584
+      ]
+    },
+    {
+      "id": "SPL23",
+      "label": 23,
+      "key": "soleus_muscle",
+      "en": "soleus muscle",
+      "zh": "比目鱼肌",
+      "plate": 493,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_23_soleus_muscle.vtk",
+      "sha256": "de461765031335d6f64207736f0dc5730221352bb3555ff28af6d9d674bb1ee8",
+      "review": "pending",
+      "segMatch": 0.999759,
+      "normalMatch": 1.0,
+      "vertices": 16613,
+      "triangles": 32162,
+      "removed": 12,
+      "surfaceMm2": 2120.9113,
+      "boundsRAS": [
+        [
+          -50.86429977416992,
+          -49.59769821166992,
+          -59.19279861450195
+        ],
+        [
+          -3.73934006690979,
+          -31.57819938659668,
+          -35.24639892578125
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1122,
+      "mobileTriangles": 4823,
+      "mobileErrorMm": [
+        0.023491,
+        0.12784
+      ]
+    },
+    {
+      "id": "SPL24",
+      "label": 24,
+      "key": "tibialis_anterior_muscle",
+      "en": "tibialis anterior muscle",
+      "zh": "胫骨前肌",
+      "plate": 493,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_24_tibialis_anterior_muscle.vtk",
+      "sha256": "802c1af92c4569b14801035b0be6406a280f75ab3a1279226a42af1b754628e5",
+      "review": "pending",
+      "segMatch": 0.997696,
+      "normalMatch": 1.0,
+      "vertices": 13454,
+      "triangles": 26527,
+      "removed": 1,
+      "surfaceMm2": 1570.5851,
+      "boundsRAS": [
+        [
+          -48.65610122680664,
+          -21.897499084472656,
+          -59.0442008972168
+        ],
+        [
+          -33.344200134277344,
+          5.579189777374268,
+          -34.05730056762695
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 1,
+      "openEdges": 427,
+      "mobileTriangles": 3978,
+      "mobileErrorMm": [
+        0.019066,
+        0.053162
+      ]
+    },
+    {
+      "id": "SPL25",
+      "label": 25,
+      "key": "extensor_digitorum_longus_muscle",
+      "en": "extensor digitorum longus muscle",
+      "zh": "趾长伸肌",
+      "plate": 494,
+      "aliases": "",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_25_extensor_digitorum_longus_muscle.vtk",
+      "sha256": "1f5d5bc05309c29e84c62f20ff7acdf5b1385138fd3965afcbc499981d77069b",
+      "review": "pending",
+      "segMatch": 0.999666,
+      "normalMatch": 1.0,
+      "vertices": 5988,
+      "triangles": 11738,
+      "removed": 0,
+      "surfaceMm2": 749.2112,
+      "boundsRAS": [
+        [
+          -51.47520065307617,
+          -25.600500106811523,
+          -59.045501708984375
+        ],
+        [
+          -39.47520065307617,
+          -11.791899681091309,
+          -33.922298431396484
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 258,
+      "mobileTriangles": 1760,
+      "mobileErrorMm": [
+        0.024122,
+        0.053548
+      ]
+    },
+    {
+      "id": "SPL26",
+      "label": 26,
+      "key": "peroneus_longus_muscle",
+      "en": "peroneus longus muscle",
+      "zh": "腓骨长肌",
+      "plate": 493,
+      "aliases": "fibularis longus",
+      "side": "left",
+      "layer": "muscle",
+      "region": "膝关节",
+      "file": "Data/Model_26_peroneus_longus_muscle.vtk",
+      "sha256": "e84678f0cd5175dabd5b1473f8f2f03720d95d9a0d980046951f1a251f129905",
+      "review": "pending",
+      "segMatch": 0.998155,
+      "normalMatch": 1.0,
+      "vertices": 7046,
+      "triangles": 13860,
+      "removed": 0,
+      "surfaceMm2": 887.9152,
+      "boundsRAS": [
+        [
+          -57.58190155029297,
+          -41.920501708984375,
+          -59.04439926147461
+        ],
+        [
+          -43.58089828491211,
+          -19.56130027770996,
+          -36.84299850463867
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 248,
+      "mobileTriangles": 2078,
+      "mobileErrorMm": [
+        0.02679,
+        0.083698
+      ]
+    },
+    {
+      "id": "SPL71",
+      "label": 71,
+      "key": "popliteal_artery",
+      "en": "popliteal artery",
+      "zh": "腘动脉",
+      "plate": 499,
+      "aliases": "",
+      "side": "left",
+      "layer": "vessel",
+      "region": "膝关节",
+      "file": "Data/Model_71_popliteal_artery.vtk",
+      "sha256": "200afae4b6627d985a2e82ce00a76424bab9c41542bdff94f9dcaaf8563f87c4",
+      "review": "pending",
+      "segMatch": 0.998199,
+      "normalMatch": 1.0,
+      "vertices": 17770,
+      "triangles": 35112,
+      "removed": 0,
+      "surfaceMm2": 2714.3488,
+      "boundsRAS": [
+        [
+          -23.783300399780273,
+          -44.935699462890625,
+          -59.04199981689453
+        ],
+        [
+          1.9207799434661865,
+          -9.36559009552002,
+          59.08489990234375
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 460,
+      "mobileTriangles": 5267,
+      "mobileErrorMm": [
+        0.026298,
+        0.165009
+      ]
+    },
+    {
+      "id": "SPL72",
+      "label": 72,
+      "key": "popliteal_vein",
+      "en": "popliteal vein",
+      "zh": "腘静脉",
+      "plate": 492,
+      "aliases": "",
+      "side": "left",
+      "layer": "vessel",
+      "region": "膝关节",
+      "file": "Data/Model_72_popliteal_vein.vtk",
+      "sha256": "cc6f81ee36176f09d17e38a4eb6d2879fe22cb4e47010ab4a1c07cc3494fd0ef",
+      "review": "pending",
+      "segMatch": 0.99845,
+      "normalMatch": 0.9999455387128983,
+      "vertices": 28380,
+      "triangles": 55085,
+      "removed": 15,
+      "surfaceMm2": 3711.3986,
+      "boundsRAS": [
+        [
+          -29.29210090637207,
+          -52.4281005859375,
+          -59.04600143432617
+        ],
+        [
+          -3.169339895248413,
+          -13.446499824523926,
+          59.015201568603516
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 3,
+      "openEdges": 1823,
+      "mobileTriangles": 8263,
+      "mobileErrorMm": [
+        0.032443,
+        0.157162
+      ]
+    },
+    {
+      "id": "SPL73",
+      "label": 73,
+      "key": "superior_medial_genicular_artery",
+      "en": "superior medial genicular artery",
+      "zh": "膝上内侧动脉",
+      "plate": 499,
+      "aliases": "",
+      "side": "left",
+      "layer": "vessel",
+      "region": "膝关节",
+      "file": "Data/Model_73_superior_medial_genicular_artery.vtk",
+      "sha256": "7278f477e0f9b8df367fb24bf7d3cb0b113c9d6d7ae3bb7c0c3f63a4d6f5c59a",
+      "review": "pending",
+      "segMatch": 1.0,
+      "normalMatch": 0.9959768423118438,
+      "vertices": 5814,
+      "triangles": 10191,
+      "removed": 5,
+      "surfaceMm2": 247.0545,
+      "boundsRAS": [
+        [
+          -7.707809925079346,
+          -21.54319953918457,
+          29.802000045776367
+        ],
+        [
+          23.9197998046875,
+          22.462299346923828,
+          49.06669998168945
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": false,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 1335,
+      "mobileTriangles": 1529,
+      "mobileErrorMm": [
+        0.039132,
+        0.090746
+      ]
+    },
+    {
+      "id": "SPL74",
+      "label": 74,
+      "key": "superior_lateral_genicular_artery",
+      "en": "superior lateral genicular artery",
+      "zh": "膝上外侧动脉",
+      "plate": 499,
+      "aliases": "",
+      "side": "left",
+      "layer": "vessel",
+      "region": "膝关节",
+      "file": "Data/Model_74_superior_lateral_genicular_artery.vtk",
+      "sha256": "03cfe100d63fd29ef6caf0a5e19236b84bd313f9878bfc8b641909f29e66360c",
+      "review": "pending",
+      "segMatch": 0.999467,
+      "normalMatch": 0.9999323272653448,
+      "vertices": 7508,
+      "triangles": 14777,
+      "removed": 1,
+      "surfaceMm2": 677.8099,
+      "boundsRAS": [
+        [
+          -29.92930030822754,
+          -24.33650016784668,
+          26.054399490356445
+        ],
+        [
+          -6.056950092315674,
+          21.826099395751953,
+          48.864200592041016
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 259,
+      "mobileTriangles": 2216,
+      "mobileErrorMm": [
+        0.039115,
+        0.106866
+      ]
+    },
+    {
+      "id": "SPL75",
+      "label": 75,
+      "key": "middle_genicular_artery",
+      "en": "middle genicular artery",
+      "zh": "膝中动脉",
+      "plate": 499,
+      "aliases": "",
+      "side": "left",
+      "layer": "vessel",
+      "region": "膝关节",
+      "file": "Data/Model_75_middle_genicular_artery.vtk",
+      "sha256": "e612e1cfadf55e7532cbcd14ffddb1f884fda58cff007e9adb7aaa4ae60762fd",
+      "review": "pending",
+      "segMatch": 1.0,
+      "normalMatch": 0.9952728835410399,
+      "vertices": 1242,
+      "triangles": 2327,
+      "removed": 1,
+      "surfaceMm2": 103.9339,
+      "boundsRAS": [
+        [
+          -4.859360218048096,
+          -23.922000885009766,
+          6.133780002593994
+        ],
+        [
+          3.8921000957489014,
+          -16.694499969482422,
+          26.09760093688965
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": false,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 123,
+      "mobileTriangles": 1299,
+      "mobileErrorMm": [
+        0.010743,
+        0.022094
+      ]
+    },
+    {
+      "id": "SPL77",
+      "label": 77,
+      "key": "great_saphenous_vein",
+      "en": "great saphenous vein",
+      "zh": "大隐静脉",
+      "plate": 492,
+      "aliases": "",
+      "side": "left",
+      "layer": "vessel",
+      "region": "膝关节",
+      "file": "Data/Model_77_great_saphenous_vein.vtk",
+      "sha256": "31b01181488a90060bb56fd4ef745f267a06ad8d00a5f3597222b777be5f04eb",
+      "review": "pending",
+      "segMatch": 1.0,
+      "normalMatch": 1.0,
+      "vertices": 7003,
+      "triangles": 13885,
+      "removed": 1,
+      "surfaceMm2": 1081.8517,
+      "boundsRAS": [
+        [
+          26.3164005279541,
+          -17.031200408935547,
+          -58.45640182495117
+        ],
+        [
+          57.19540023803711,
+          -6.899059772491455,
+          58.85029983520508
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 119,
+      "mobileTriangles": 2083,
+      "mobileErrorMm": [
+        0.03612,
+        0.112214
+      ]
+    },
+    {
+      "id": "SPL78",
+      "label": 78,
+      "key": "small_saphenous_vein",
+      "en": "small saphenous vein",
+      "zh": "小隐静脉",
+      "plate": 471,
+      "aliases": "",
+      "side": "left",
+      "layer": "vessel",
+      "region": "膝关节",
+      "file": "Data/Model_78_small_saphenous_vein.vtk",
+      "sha256": "6b01fe97a248d4f4fdfa71fe6fe830a2968ade2d23535241cc0631fffb5be97d",
+      "review": "pending",
+      "segMatch": 1.0,
+      "normalMatch": 1.0,
+      "vertices": 3206,
+      "triangles": 5898,
+      "removed": 0,
+      "surfaceMm2": 354.4262,
+      "boundsRAS": [
+        [
+          -10.746800422668457,
+          -60.56760025024414,
+          -57.910701751708984
+        ],
+        [
+          -3.446239948272705,
+          -46.97629928588867,
+          -5.860640048980713
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 1,
+      "openEdges": 572,
+      "mobileTriangles": 1300,
+      "mobileErrorMm": [
+        0.039953,
+        0.157288
+      ]
+    },
+    {
+      "id": "SPL61",
+      "label": 61,
+      "key": "peroneus_nerve",
+      "en": "peroneus nerve",
+      "zh": "腓总神经",
+      "plate": 493,
+      "aliases": "common fibular nerve",
+      "side": "left",
+      "layer": "nerve",
+      "region": "膝关节",
+      "file": "Data/Model_61_peroneus_nerve.vtk",
+      "sha256": "1175d8da01cd8a96338a8059ed6a04ecd4f1012c01eae9347682282c5936bef0",
+      "review": "pending",
+      "segMatch": 0.999366,
+      "normalMatch": 0.9998611175408546,
+      "vertices": 11038,
+      "triangles": 21601,
+      "removed": 1,
+      "surfaceMm2": 1467.3446,
+      "boundsRAS": [
+        [
+          -53.65520095825195,
+          -52.291500091552734,
+          -58.78950119018555
+        ],
+        [
+          -15.17650032043457,
+          -29.16349983215332,
+          58.536399841308594
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 481,
+      "mobileTriangles": 3240,
+      "mobileErrorMm": [
+        0.034862,
+        0.087659
+      ]
+    },
+    {
+      "id": "SPL62",
+      "label": 62,
+      "key": "tibialis_nerve",
+      "en": "tibialis nerve",
+      "zh": "胫神经",
+      "plate": 528,
+      "aliases": "tibial nerve",
+      "side": "left",
+      "layer": "nerve",
+      "region": "膝关节",
+      "file": "Data/Model_62_tibialis_nerve.vtk",
+      "sha256": "a87a7680f3fccc2ae84e0be30b1e734eb22a4dcb6373a54fca42df3611847d9f",
+      "review": "pending",
+      "segMatch": 0.998613,
+      "normalMatch": 1.0,
+      "vertices": 12973,
+      "triangles": 25104,
+      "removed": 2,
+      "surfaceMm2": 1781.4883,
+      "boundsRAS": [
+        [
+          -16.98940086364746,
+          -48.6870002746582,
+          -58.65549850463867
+        ],
+        [
+          -4.618579864501953,
+          -25.751699447631836,
+          58.83369827270508
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 2,
+      "openEdges": 902,
+      "mobileTriangles": 3766,
+      "mobileErrorMm": [
+        0.037175,
+        0.162151
+      ]
+    },
+    {
+      "id": "SPL63",
+      "label": 63,
+      "key": "muscular_branches_tibialis_nerve",
+      "en": "muscular branches tibialis nerve",
+      "zh": "胫神经肌支",
+      "plate": 505,
+      "aliases": "",
+      "side": "left",
+      "layer": "nerve",
+      "region": "膝关节",
+      "file": "Data/Model_63_muscular_branches_tibialis_nerve.vtk",
+      "sha256": "8736f92afc6e4036b20d0840db0b015b5ca193f87017488f6ae8b055001d1a63",
+      "review": "pending",
+      "segMatch": 0.99782,
+      "normalMatch": 0.9957125707425828,
+      "vertices": 3669,
+      "triangles": 5831,
+      "removed": 21,
+      "surfaceMm2": 265.2894,
+      "boundsRAS": [
+        [
+          -14.344799995422363,
+          -53.271400451660156,
+          -8.60105037689209
+        ],
+        [
+          -4.864429950714111,
+          -44.60459899902344,
+          15.336899757385254
+        ]
+      ],
+      "consistent": false,
+      "mobileConsistent": false,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 1,
+      "openEdges": 1435,
+      "mobileTriangles": 1300,
+      "mobileErrorMm": [
+        0.038896,
+        0.205187
+      ]
+    },
+    {
+      "id": "SPL64",
+      "label": 64,
+      "key": "medial_sural_cutaneous_nerve",
+      "en": "medial sural cutaneous nerve",
+      "zh": "腓肠内侧皮神经",
+      "plate": 528,
+      "aliases": "",
+      "side": "left",
+      "layer": "nerve",
+      "region": "膝关节",
+      "file": "Data/Model_64_medial_sural_cutaneous_nerve.vtk",
+      "sha256": "990ee130b885cb77dda7ed854a14e16ac79ac48d2785845dad7bf44d444a7e2a",
+      "review": "pending",
+      "segMatch": 1.0,
+      "normalMatch": 0.9997388352050144,
+      "vertices": 2188,
+      "triangles": 3829,
+      "removed": 1,
+      "surfaceMm2": 193.0816,
+      "boundsRAS": [
+        [
+          -13.21049976348877,
+          -61.971900939941406,
+          -57.45130157470703
+        ],
+        [
+          -3.8860199451446533,
+          -45.943199157714844,
+          15.157400131225586
+        ]
+      ],
+      "consistent": true,
+      "mobileConsistent": true,
+      "nonManifoldEdges": 0,
+      "mobileNonManifoldEdges": 0,
+      "openEdges": 611,
+      "mobileTriangles": 1300,
+      "mobileErrorMm": [
+        0.024012,
+        0.08323
+      ]
+    }
+  ],
+  "mobile": {
+    "center": [
+      0.0,
+      0.0,
+      -0.005
+    ],
+    "width": 0.145,
+    "height": 0.1536,
+    "bone": {
+      "file": "mobile-bone.glb.gz",
+      "bytes": 802039,
+      "sha256": "0fe5c9046d8a145f509612712121c74a1a5e41d3784a22a5903efdbd5aa70bc3",
+      "glbBytes": 982704,
+      "glbSha256": "8bfe243a40faf3c5ac405105f3bc255e61b2990f09bcb5671a5ebe887efaf9a6",
+      "triangles": {
+        "SPL95": 37006,
+        "SPL96": 30043,
+        "SPL97": 5795,
+        "SPL98": 7479
+      },
+      "maxFloatErrorMm": 3.135501284642918e-06
+    },
+    "cartilage": {
+      "file": "mobile-cartilage.glb.gz",
+      "bytes": 558011,
+      "sha256": "94cea53d31c4245aec2e26420a90592fb8a9af2561f59e3c906e84a06117cdf7",
+      "glbBytes": 689712,
+      "glbSha256": "44a8d4c0281fc3b707b1e33e8ee4e18aa7697745b7b6ba91a457711c3e705be6",
+      "triangles": {
+        "SPL83": 32590,
+        "SPL84": 9932,
+        "SPL85": 6685,
+        "SPL86": 5313
+      },
+      "maxFloatErrorMm": 2.6424350460623223e-06
+    },
+    "meniscus": {
+      "file": "mobile-meniscus.glb.gz",
+      "bytes": 104351,
+      "sha256": "db4c5bf7ff7311aac61225636d81f658745cb1b59827cb4781b16c2872f85053",
+      "glbBytes": 134128,
+      "glbSha256": "b1cf5f8644b27505ccaf1163f6083796e730c9165a37f020288e9b6d8670a9cf",
+      "triangles": {
+        "SPL81": 4432,
+        "SPL82": 5493
+      },
+      "maxFloatErrorMm": 2.057884890236355e-06
+    },
+    "ligament": {
+      "file": "mobile-ligament.glb.gz",
+      "bytes": 248669,
+      "sha256": "d20b6b407fd4ee281bc50c5a92332f2ab6ccab9a36fba564af5a5798f8c858d0",
+      "glbBytes": 317968,
+      "glbSha256": "e906aa1f9d99bba5f802ba90a9e76724e0ec5f695311208255c1ac56774981a9",
+      "triangles": {
+        "SPL31": 2463,
+        "SPL32": 3620,
+        "SPL33": 3663,
+        "SPL34": 5055,
+        "SPL35": 9782
+      },
+      "maxFloatErrorMm": 2.9164828855999446e-06
+    },
+    "pad": {
+      "file": "mobile-pad.glb.gz",
+      "bytes": 228656,
+      "sha256": "3ea7819b810546253a38aea6fd92d7cb9c448b5d6312cfc44f6b6c823e67c4af",
+      "glbBytes": 281548,
+      "glbSha256": "732b3108271bb800b6430b7aa4c10405d509aab90046ce491a2d4e6b262df099",
+      "triangles": {
+        "SPL9": 22284
+      },
+      "maxFloatErrorMm": 2.5843079286255105e-06
+    },
+    "tendon": {
+      "file": "mobile-tendon.glb.gz",
+      "bytes": 291204,
+      "sha256": "6875e86f27fecbb076b38dc775bf22850e37a84ff2c1f104f780fe91b1fa25e5",
+      "glbBytes": 381616,
+      "glbSha256": "51b11a2187f6df88485f1e8147e0d67ff98633b3777e347fae4fd43f65b02c43",
+      "triangles": {
+        "SPL41": 3245,
+        "SPL42": 6469,
+        "SPL43": 2950,
+        "SPL44": 2711,
+        "SPL46": 3170,
+        "SPL47": 4637,
+        "SPL48": 2360
+      },
+      "maxFloatErrorMm": 3.1314960720750502e-06
+    },
+    "muscle": {
+      "file": "mobile-muscle.glb.gz",
+      "bytes": 1093447,
+      "sha256": "a904495ad458832af6dd06f657e315e2c53357b66cf0efdb571e0137b44ba0d7",
+      "glbBytes": 1370212,
+      "glbSha256": "f22307ec201d01f103543a830b54b4aa36b39696001138988e105d144e4b05f1",
+      "triangles": {
+        "SPL12": 3687,
+        "SPL13": 12972,
+        "SPL15": 11038,
+        "SPL16": 15734,
+        "SPL17": 1299,
+        "SPL18": 1300,
+        "SPL19": 9493,
+        "SPL20": 20608,
+        "SPL21": 14615,
+        "SPL22": 7257,
+        "SPL23": 4823,
+        "SPL24": 3978,
+        "SPL25": 1760,
+        "SPL26": 2078
+      },
+      "maxFloatErrorMm": 4.08328549096904e-06
+    },
+    "vessel": {
+      "file": "mobile-vessel.glb.gz",
+      "bytes": 228624,
+      "sha256": "d033db6638359db9bd157b66f6f4dd174799f5b28e12ce643c4710c970f386fc",
+      "glbBytes": 293768,
+      "glbSha256": "61766d440cb79a2934c26894efd0084babe4d3f8ba1815f9941ddba871d69155",
+      "triangles": {
+        "SPL71": 5267,
+        "SPL72": 8263,
+        "SPL73": 1529,
+        "SPL74": 2216,
+        "SPL75": 1299,
+        "SPL77": 2083,
+        "SPL78": 1300
+      },
+      "maxFloatErrorMm": 2.676109623284883e-06
+    },
+    "nerve": {
+      "file": "mobile-nerve.glb.gz",
+      "bytes": 104953,
+      "sha256": "d3dd07b8ce8e3653b0826417ee83b3e9aec77745371b0644a57f9ec83f33a727",
+      "glbBytes": 138604,
+      "glbSha256": "037a4ae8dcded268c23234dfa439c8477a69c5321289f0237ebcac4115d14ffc",
+      "triangles": {
+        "SPL61": 3240,
+        "SPL62": 3766,
+        "SPL63": 1300,
+        "SPL64": 1300
+      },
+      "maxFloatErrorMm": 3.085605598829288e-06
+    }
+  },
+  "native": {
+    "center": [
+      0.0,
+      0.0,
+      -0.005
+    ],
+    "width": 0.145,
+    "height": 0.1536,
+    "bone": {
+      "file": "native-bone.glb.gz",
+      "bytes": 4823277,
+      "sha256": "7513665469bb26a7a3e05d1f89e145eaea1cea9dd2568561f2d3ec73e5d5394c",
+      "glbBytes": 9128456,
+      "glbSha256": "934fbd68add66776aa99a53f5e3c60c2c574d0bc3a164a8b2298eaf03bda6c7b",
+      "triangles": {
+        "SPL95": 246716,
+        "SPL96": 200290,
+        "SPL97": 38640,
+        "SPL98": 49862
+      },
+      "maxFloatErrorMm": 3.1322226616647347e-06
+    },
+    "cartilage": {
+      "file": "native-cartilage.glb.gz",
+      "bytes": 3304268,
+      "sha256": "891a2a5033bb182bff9d8b24b7351c160b5c40c552f9ab6bd3e9620273de0343",
+      "glbBytes": 5712388,
+      "glbSha256": "8caf35470035582ee1f73362bf911583019efc9fb2bda8a884b05ed9449987ee",
+      "triangles": {
+        "SPL83": 217265,
+        "SPL84": 66211,
+        "SPL85": 44574,
+        "SPL86": 35420
+      },
+      "maxFloatErrorMm": 2.692619625833201e-06
+    },
+    "meniscus": {
+      "file": "native-meniscus.glb.gz",
+      "bytes": 621805,
+      "sha256": "f032a99499cc813f66c5f26b1af8a6c48cb9ebc8dab3dc18b239deec8cc27cd6",
+      "glbBytes": 814992,
+      "glbSha256": "dea5738abb82afcb258fb35797c3c29a5c276ed855cfebdbf06e936a423ac239",
+      "triangles": {
+        "SPL81": 29545,
+        "SPL82": 36620
+      },
+      "maxFloatErrorMm": 2.2699218141665557e-06
+    },
+    "ligament": {
+      "file": "native-ligament.glb.gz",
+      "bytes": 1550797,
+      "sha256": "d2f70ec522bd3d66c277cf9081883b8bfd8d6eb58cec3752c88308995555c72b",
+      "glbBytes": 1995368,
+      "glbSha256": "f484eee623b31e9b41904b31ff91b3b05ba307f9c32aa3d0e88a11fe999f424d",
+      "triangles": {
+        "SPL31": 16423,
+        "SPL32": 24140,
+        "SPL33": 24421,
+        "SPL34": 33707,
+        "SPL35": 65210
+      },
+      "maxFloatErrorMm": 3.0022049628173366e-06
+    },
+    "pad": {
+      "file": "native-pad.glb.gz",
+      "bytes": 1348386,
+      "sha256": "940e771a885946174ebf78578d46f5b687504c21fb81d1ac1f9795ba07535a61",
+      "glbBytes": 2691112,
+      "glbSha256": "d033232bec32e96a67bdd6b52f8304e4eb87951ea99447c04c03ea453a6df594",
+      "triangles": {
+        "SPL9": 148568
+      },
+      "maxFloatErrorMm": 2.620063170917847e-06
+    },
+    "tendon": {
+      "file": "native-tendon.glb.gz",
+      "bytes": 1638846,
+      "sha256": "a7e35aa4bf4a3b7b1f3dc59dd09bc10fec5aa211ea122e91cfcf3e7ced195df7",
+      "glbBytes": 2155684,
+      "glbSha256": "7335bb1d4505e90ca9264872c9ceffc50b58ee443a97d48b549fd15d7a96cc91",
+      "triangles": {
+        "SPL41": 21637,
+        "SPL42": 43130,
+        "SPL43": 19669,
+        "SPL44": 18079,
+        "SPL46": 21142,
+        "SPL47": 30913,
+        "SPL48": 15741
+      },
+      "maxFloatErrorMm": 3.1322226616647347e-06
+    },
+    "muscle": {
+      "file": "native-muscle.glb.gz",
+      "bytes": 6833251,
+      "sha256": "8286b401faaae118e2bd5f8d9c5af422bb81e8c91aaccf9c902de4810e205ada",
+      "glbBytes": 9693648,
+      "glbSha256": "81c881cb9c1e420e0bc3bd6a700abc718db224c93d7f87da7e9da5a0d5e17755",
+      "triangles": {
+        "SPL12": 24583,
+        "SPL13": 86486,
+        "SPL15": 73584,
+        "SPL16": 104900,
+        "SPL17": 6671,
+        "SPL18": 7794,
+        "SPL19": 63286,
+        "SPL20": 137387,
+        "SPL21": 97434,
+        "SPL22": 48378,
+        "SPL23": 32162,
+        "SPL24": 26527,
+        "SPL25": 11738,
+        "SPL26": 13860
+      },
+      "maxFloatErrorMm": 4.104999456600299e-06
+    },
+    "vessel": {
+      "file": "native-vessel.glb.gz",
+      "bytes": 1290081,
+      "sha256": "660431796ae0118e2bfc4602c55da898e40766110df3549752a5a4ae74588183",
+      "glbBytes": 1685168,
+      "glbSha256": "c0506b69b628b2ccf982a88de389ffc24e02bfe8cbbc8dbe7985aed47be6ca5a",
+      "triangles": {
+        "SPL71": 35112,
+        "SPL72": 55085,
+        "SPL73": 10191,
+        "SPL74": 14777,
+        "SPL75": 2327,
+        "SPL77": 13885,
+        "SPL78": 5898
+      },
+      "maxFloatErrorMm": 2.7097588559093634e-06
+    },
+    "nerve": {
+      "file": "native-nerve.glb.gz",
+      "bytes": 527310,
+      "sha256": "23b13e82461e76b09c3947631d2fb039a348efeafc6c706e9e6340d50df2cf45",
+      "glbBytes": 705524,
+      "glbSha256": "69fb5d1972089a1e01ea090ff8a62ca27b7b4614bf8a0ff6cbbf9c28fa46a574",
+      "triangles": {
+        "SPL61": 21601,
+        "SPL62": 25104,
+        "SPL63": 5831,
+        "SPL64": 3829
+      },
+      "maxFloatErrorMm": 3.0654408596507064e-06
+    }
+  },
+  "poster": {
+    "file": "poster.webp",
+    "bytes": 18962,
+    "sha256": "bb2ba95a801ec2e3a6d195146e6467428ccb701efcdc9f059435800a65e465c2"
+  }
+}

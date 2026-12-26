@@ -125,7 +125,7 @@ def encode_glb(meshes, credit=CREDIT, ambient=None):
                           target=34962 if position else 34963))
         data.extend(pad(chunk))
         accessor = dict(bufferView=len(views) - 1, count=len(values),
-                        componentType=5126 if position else 5123,
+                        componentType=5126 if position else (5125 if values.itemsize == 4 else 5123),
                         type='VEC3' if position else 'SCALAR')
         if position:
             accessor.update(min=values.min(axis=0).tolist(), max=values.max(axis=0).tolist())
@@ -133,9 +133,9 @@ def encode_glb(meshes, credit=CREDIT, ambient=None):
         return len(accessors) - 1
 
     for fma, mesh in meshes.items():
-        check(len(mesh.vertices) < 65535 and len(mesh.faces), f'Invalid primitive: {fma}')
+        check(len(mesh.vertices) and len(mesh.faces), f'Invalid primitive: {fma}')
         position = append(np.asarray(mesh.vertices, dtype='<f4'), True)
-        indices = append(np.asarray(mesh.faces, dtype='<u2').reshape(-1), False)
+        indices = append(np.asarray(mesh.faces, dtype='<u2' if len(mesh.vertices) < 65535 else '<u4').reshape(-1), False)
         attributes = {'POSITION': position}
         if ambient and fma in ambient:
             shade = ambient[fma]

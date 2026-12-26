@@ -4413,6 +4413,8 @@ test('学习 → 骨科解剖：独立加载、左右切换、目录与只读分
       await page.locator('a[href="/anatomy"]').click();
       await page.locator('#parts button').first().waitFor();
       assert.equal(await page.locator('.site-nav [aria-current]').getAttribute('href'), '/study');
+      assert.equal(await page.locator('#fma').textContent(), 'SPL98');
+      await page.locator('[data-view="right"]').click();
       assert.equal(await page.locator('#fma').textContent(), 'FMA24486');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (width === 390) {
@@ -4553,7 +4555,7 @@ test('骨科解剖：3.0 按需加载，两层都开启时可以点选双侧髌�
         await canvas.waitFor({state: 'visible'});
         await settle(page);
       }
-      await page.goto(base + '/anatomy');
+      await page.goto(base + '/anatomy?atlas=body');
       await ready();
       assert.equal(requests.length, 1);
       assert.match(requests[0], /detail-right-bone/);
@@ -4651,7 +4653,7 @@ test('骨科解剖：标注可见性、筋膜独立来源、三层透视选骨�
         await page.locator('#angle').selectOption(value);
         await ready();
       };
-      await page.goto(base + '/anatomy');
+      await page.goto(base + '/anatomy?atlas=body');
       await ready();
       for (const [side, name, fma, fj, femur, patella] of [
         ['right', '右', 'FMA58776', 'FJ1423', 'FMA24474', 'FMA24486'],
@@ -4730,114 +4732,128 @@ test('骨科解剖：标注可见性、筋膜独立来源、三层透视选骨�
   }
 });
 
-test('骨科解剖：按需单结构特写、原视角切换、缓存及退出恢复', async () => {
+test('骨科解剖：学习入口打开整膝，按层剥离、同位切换源面、回到全身', async () => {
   for (const width of [390, 1366]) {
     const {page, context, errors} = await pageFor(width, {hasTouch: width === 390, isMobile: width === 390});
     try {
-      // No Network Information API. Opening the atlas must not prefetch high-resolution files.
       await page.addInitScript(() => Object.defineProperty(navigator, 'connection', {value: undefined}));
       const requested = [];
-      page.on('request', r => { if (r.url().includes('anatomy-focus-')) requested.push(r.url()); });
+      page.on('request', r => { if (r.url().includes('.glb')) requested.push(r.url()); });
       await page.goto(base + '/study');
       await page.locator('a[href="/anatomy"]').click();
-      const atlas = page.locator('.ana-stage #volume');
+      const canvas = page.locator('#volume');
       const ready = async () => {
-        await atlas.waitFor({state: 'visible'});
+        await canvas.waitFor({state: 'visible'});
         await settle(page);
       };
-      const active = async () => {
-        await page.locator('#focusSource[aria-pressed="true"]').waitFor({state: 'visible'});
-        await settle(page);
+      const select = async name => {
+        await page.selectOption('#preset', name);
+        await ready();
       };
-      const click = id => page.locator('#' + id).click();
       await ready();
-      assert.deepEqual(requested, []);
-      await click('openFocus');
-      await active();
-      assert.ok(await page.locator('#focusSlot #volume').isVisible());
-      assert.equal(await atlas.count(), 0);
-      assert.equal(requested.length, 2);
-      assert.ok(requested[1].includes('FMA24486-'));
-      assert.match(await page.locator('#focusStatus').textContent(), /2009/);
-      await click('focusIn');
-      await click('focusStandard');
-      assert.match(await page.locator('#focusStatus').textContent(), /精细 3.0/);
-      await click('focusSource');
-      await active();
-      await page.keyboard.press('Escape');
+      assert.equal(requested.length, 9);
+      assert.ok(requested.every(u => u.includes('anatomy-spl-mobile-')));
+      assert.equal(await page.locator('#parts button').count(), 48);
+      assert.equal(await page.locator('#openFocus, #closeUp').count(), 0);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.locator('#parts [data-id="SPL95"]').click();
+      const box = await canvas.boundingBox();
+      // Real RAS patella centroid in the front projection, offset superiorly
+      // to avoid the overlying patellar ligament.
+      const scale = Math.min(box.width / .145, box.height / .1536);
+      await page.mouse.click(box.x + box.width / 2 + .011 * scale, box.y + box.height / 2 - .029 * scale);
+      assert.equal(await page.locator('#fma').textContent(), 'SPL98');
+      await page.fill('#filter', 'ACL');
+      await page.locator('[data-id="SPL31"]').click();
       await ready();
-      assert.equal(await page.locator('#fma').textContent(), 'FMA24486');
-      await click('openFocus');
-      await active();
-      assert.equal(requested.length, 2);
-      await click('leaveFocus');
+      assert.equal(await page.locator('#preset').inputValue(), 'front');
+      assert.equal(await page.locator('#partName').textContent(), '前交叉韧带');
+      assert.match(await page.locator('#elements').textContent(), /496.*537/);
+      await page.locator('#hidePart').click();
+      assert.equal(await page.locator('#hidePart').textContent(), '显示');
+      await page.locator('#hidePart').click();
+      await page.locator('#solo').click();
+      assert.equal(await page.locator('#solo').getAttribute('aria-pressed'), 'true');
+      await page.locator('#solo').click();
+      await page.fill('#filter', '外侧半月板');
+      await page.locator('[data-id="SPL81"]').click();
       await ready();
-      await page.locator('[data-view="left"]').click();
+      assert.equal(await page.locator('#angle').inputValue(), 'top');
+      await page.locator('#fine').click();
       await ready();
-      await click('muscle');
+      assert.equal(await page.locator('#fma').textContent(), 'SPL81');
+      assert.equal(await page.locator('#angle').inputValue(), 'top');
+      assert.equal(requested.filter(u => u.includes('spl-native-')).length, 4);
+      await select('back');
+      assert.equal(await page.locator('#fma').textContent(), 'SPL62');
+      assert.equal(await page.locator('#vessel').getAttribute('aria-pressed'), 'true');
+      await page.locator('#lite').click();
       await ready();
-      await click('fascia');
+      await select('section');
+      const cut = await canvas.boundingBox();
+      await page.mouse.click(cut.x + cut.width/2, cut.y + cut.height/2 - .023 * scale);
+      assert.equal(await page.locator('#fma').textContent(), 'SPL95');
+      await page.locator('#slice').fill('23');
+      await settle(page);
+      assert.equal(await page.locator('#slice').inputValue(), '23');
+      await page.locator('#restore').click();
       await ready();
-      await page.locator('#alpha').fill('65');
-      await page.locator('#angle').selectOption('lateral');
-      await click('openFocus');
-      await active();
-      assert.ok(requested.at(-1).includes('FMA58777-'));
-      assert.match(await page.locator('#focusStatus').textContent(), /膝周局部裁切/);
-      assert.match(await page.locator('#focusCredit').textContent(), /CC BY 4\.0/);
-      assert.ok(await page.locator('#closeUp').evaluate(d => d.scrollWidth <= d.clientWidth));
-      await click('leaveFocus');
+      assert.equal(await page.locator('#slice').isVisible(), false);
+      await page.locator('#ligament').click();
       await ready();
-      assert.equal(await page.locator('#alpha').inputValue(), '65');
-      assert.equal(await page.locator('#angle').inputValue(), 'lateral');
-      for (const layer of ['bone', 'muscle', 'fascia']) {
-        assert.equal(await page.locator('#' + layer).getAttribute('aria-pressed'), 'true');
-      }
-      await click('lite');
+      assert.equal(await page.locator('#ligament').getAttribute('aria-pressed'), 'false');
+      await page.locator('[data-view="body"]').click();
       await ready();
-      assert.ok(await page.locator('#openFocus').isHidden());
-      assert.equal(requested.length, 3);
+      assert.equal(await page.locator('#preset').isVisible(), false);
+      assert.equal(await page.locator('#parts [data-id^="SPL"]').count(), 0);
       assert.deepEqual(errors, []);
     } finally { await context.close(); }
   }
 });
 
-test('骨科解剖：特写下载失败和中途退出保留原场景，可重试', async () => {
-  const {page, context, errors} = await pageFor(390, {hasTouch: true, isMobile: true});
+test('骨科解剖：整膝原始面失败时保留轻量版，可重试或切换到独立骨肌场景', async () => {
+  const {page, context, errors} = await pageFor(390);
   try {
-    let attempt = 0;
-    let release;
-    const gate = new Promise(resolve => { release = resolve; });
-    const match = '**/anatomy-focus-FMA38932-*.glb.gz';
-    await page.route(match, async route => {
-      attempt++;
-      if (attempt === 1) return route.abort();
-      if (attempt === 2) {
-        await gate;
-        return route.abort();
-      }
-      return route.continue();
-    });
-    await page.goto(base + '/anatomy?structure=FMA38932');
-    const atlas = page.locator('.ana-stage #volume');
-    await atlas.waitFor({state: 'visible'});
-    await page.locator('#openFocus').click();
-    await page.waitForFunction(() => document.getElementById('focusStatus').textContent.includes('失败'));
-    assert.ok(await page.locator('#focusSlot #volume').isVisible());
-    assert.equal(await page.locator('#focusStandard').getAttribute('aria-pressed'), 'true');
-    const blocked = page.waitForRequest(match);
-    await page.locator('#focusSource').click();
-    await blocked;
-    await page.locator('#leaveFocus').click();
-    await atlas.waitFor({state: 'visible'});
-    release();
-    assert.equal(await page.locator('#fma').textContent(), 'FMA38932');
-    await page.locator('#openFocus').click();
-    await page.locator('#focusSource[aria-pressed="true"]').waitFor({state: 'visible'});
-    assert.equal(attempt, 3);
-    await page.locator('#leaveFocus').click();
-    await atlas.waitFor({state: 'visible'});
-    assert.ok(await page.locator('#projection').isHidden());
+    const match = '**/anatomy-spl-native-ligament-*.glb.gz';
+    await page.route(match, r => r.abort());
+    await page.goto(base + '/anatomy?structure=SPL32');
+    await page.locator('#volume').waitFor();
+    await page.locator('#fine').click();
+    await page.locator('#modelInfo').filter({hasText: '加载失败'}).waitFor();
+    await page.locator('#volume').waitFor();
+    assert.equal(await page.locator('#fma').textContent(), 'SPL32');
+    assert.equal(await page.locator('#lite').getAttribute('aria-pressed'), 'true');
+    await page.unroute(match);
+    await page.locator('#fine').click();
+    await page.locator('#volume').waitFor();
+    assert.equal(await page.locator('#fine').getAttribute('aria-pressed'), 'true');
+    await page.locator('[data-view="left"]').click();
+    await page.locator('#volume').waitFor();
+    assert.equal(await page.locator('#fma').textContent(), 'FMA24487');
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
+});
+
+test('骨科解剖：整膝省流、无 WebGL、无解压和请求失败时可查阅目录与来源', async () => {
+  for (const failure of ['save', 'webgl', 'gzip', 'network']) {
+    const {page, context, errors} = await pageFor(390);
+    try {
+      const models = [];
+      page.on('request', r => { if (r.url().includes('.glb')) models.push(r.url()); });
+      if (failure === 'network') await page.route('**/*.glb.gz', r => r.abort());
+      await page.addInitScript(mode => {
+        if (mode === 'save') Object.defineProperty(navigator, 'connection', {value: {saveData: true}});
+        if (mode === 'webgl') HTMLCanvasElement.prototype.getContext = () => null;
+        if (mode === 'gzip') window.DecompressionStream = undefined;
+      }, failure);
+      await page.goto(base + '/anatomy');
+      await page.waitForFunction(() => !document.querySelector('#projection').hidden && document.querySelector('#projection').naturalWidth > 0);
+      if (failure !== 'network') assert.equal(models.length, 0);
+      await page.fill('#filter', 'PCL');
+      await page.locator('[data-id="SPL32"]').click();
+      assert.equal(await page.locator('#partName').textContent(), '后交叉韧带');
+      assert.match(await page.locator('#dataset').textContent(), /SPL/);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
 });

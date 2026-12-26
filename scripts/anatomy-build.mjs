@@ -24,6 +24,51 @@ function publishViewer(emit) {
     .replace('three/addons/controls/OrbitControls.js', orbit));
 }
 
+// The independent SPL atlas has its own label namespace and paired levels of detail.
+function publishKnee(emit) {
+  const root = '../content/anatomy/spl/';
+  const spl = JSON.parse(read(root + 'manifest.json'));
+  const notice = read(root + 'NOTICE.txt');
+  if (spl.review !== 'pending' || spl.side !== 'left' || spl.parts.length !== 48 ||
+      spl.notice !== notice || digest(notice) !== spl.noticeSha256 ||
+      !notice.includes('PART B. DOWNLOADING AGREEMENT') || !notice.includes('PART C. MISCELLANEOUS')) {
+    throw new Error('Invalid SPL source or notice');
+  }
+  const layers = [...new Set(spl.parts.map(p => p.layer))];
+  const models = {};
+  function asset(entry, name) {
+    if (entry.file !== name) throw new Error('Unexpected SPL file');
+    const bytes = readFileSync(new URL(root + name, import.meta.url));
+    if (bytes.length !== entry.bytes || digest(bytes) !== entry.sha256 ||
+        (name.endsWith('.gz') && digest(gunzipSync(bytes)) !== entry.glbSha256)) {
+      throw new Error('SPL digest mismatch: ' + name);
+    }
+    entry.url = emit('spl-' + name, bytes);
+    return {url: entry.url, bytes: entry.bytes, glbBytes: entry.glbBytes};
+  }
+  const poster = asset(spl.poster, 'poster.webp');
+  const sagittal = asset(spl.sagittal, 'sagittal.json');
+  for (const quality of ['native', 'mobile']) {
+    const model = spl[quality];
+    const {center, width, height} = model;
+    const published = models[quality] = {center, width, height, poster, sagittal, fine: true, spl: true};
+    for (const layer of layers) {
+      const entry = model[layer];
+      const parts = spl.parts.filter(p => p.layer === layer);
+      if (Object.keys(entry.triangles).length !== parts.length || parts.some(p =>
+        p.review !== 'pending' || p.side !== 'left' || p.id !== 'SPL' + p.label ||
+        entry.triangles[p.id] !== (quality === 'native' ? p.triangles : p.mobileTriangles))) {
+        throw new Error('SPL layer mismatch: ' + layer);
+      }
+      published[layer] = asset(entry, quality + '-' + layer + '.glb.gz');
+    }
+  }
+  const parts = spl.parts.map(({id, key, en, zh, side, layer, region, aliases, plate, triangles, mobileTriangles}) =>
+    ({id, key, en, zh, side, layer, region, aliases, plate, triangles, mobileTriangles, spl: true}));
+  const url = emit('spl-manifest.json', JSON.stringify(spl));
+  return {parts, models, url, notice};
+}
+
 export function publishAnatomy(directory) {
   const assets = new URL('assets/', directory);
   mkdirSync(assets, {recursive: true});
@@ -64,24 +109,6 @@ export function publishAnatomy(directory) {
   }
   publishModels(manifest, false);
   publishModels(detail, true);
-  // Keep metadata and the 34 optional surfaces out of the initial request.
-  const focus = JSON.parse(read('../content/anatomy/focus/manifest.json'));
-  if (focus.review !== 'pending' || Object.keys(focus.parts).length !== detail.parts.length) {
-    throw new Error('Incomplete anatomy close-ups');
-  }
-  for (const part of detail.parts) {
-    const entry = focus.parts[part.id];
-    const name = part.id + '.glb.gz';
-    const bytes = readFileSync(new URL('../content/anatomy/focus/' + name, import.meta.url));
-    if (entry.review !== 'pending' || entry.layer !== part.layer || entry.side !== part.side ||
-        entry.source !== (part.layer === 'bone' ? '20090209' : '20110915') ||
-        bytes.length !== entry.bytes || digest(bytes) !== entry.digest ||
-        digest(gunzipSync(bytes)) !== entry.glbSha256) {
-      throw new Error('Anatomy close-up mismatch: ' + name);
-    }
-    entry.url = emit('focus-' + name, bytes);
-  }
-  const focusUrl = emit('focus.json', JSON.stringify(focus));
   const url = emit('manifest.json', JSON.stringify(manifest));
   const detailedUrl = emit('detail-manifest.json', JSON.stringify(detail));
   // Keep the small bilingual directory available even if model requests fail.
@@ -89,10 +116,14 @@ export function publishAnatomy(directory) {
     ({id, representation, en, zh, side, region, layer, key,
       elements: sources.length === 1 ? sources[0].element : sources.length + ' 个元素'}));
   for (const model of Object.values(detail.models)) model.fine = true;
-  const data = JSON.stringify({viewer, parts, models: manifest.models, detailed: detail.models}).replaceAll('<', '\\u003c');
+  const knee = publishKnee(emit);
+  const data = JSON.stringify({viewer, parts: [...parts, ...knee.parts], models: manifest.models,
+    detailed: detail.models, specimen: knee.models}).replaceAll('<', '\\u003c');
   const page = new URL('anatomy.html', directory);
   const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url)
-    .replace('FOCUS_URL', focusUrl).replace('DETAIL_URL', detailedUrl).replace('ANATOMY_DATA', () => data);
+    .replace('SPL_URL', knee.url)
+    .replace('SPL_LICENSE', () => knee.notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;'))
+    .replace('DETAIL_URL', detailedUrl).replace('ANATOMY_DATA', () => data);
   writeFileSync(page, html);
   mkdirSync(new URL('anatomy/', directory), {recursive: true});
   renameSync(page, new URL('anatomy/index.html', directory));
