@@ -1,9 +1,138 @@
 import {
-  Box3, DataTexture, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  Box3, BufferAttribute, DataTexture, FramebufferTexture, LinearFilter, ShaderMaterial, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   OrthographicCamera, PCFSoftShadowMap, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
 } from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+// Read-only display correction, in the vertex order of one source LOD.
+// On switching to the segmentation or section restore the original buffers.
+function finishSurface(mesh, edge) {
+  const {position, normal} = mesh.geometry.attributes;
+  const row = edge.parts[mesh.name];
+  if (!row || row.vertices !== position.count) throw new Error('Display mesh mismatch');
+  const start = edge.start + row.offset;
+  const pairs = new Uint32Array(edge.data, start, row.pairs*2);
+  const deltas = row.deltas && new Int8Array(edge.data, start + pairs.byteLength, position.array.length);
+  const geometry = mesh.geometry;
+  const original = {position: deltas ? position.array.slice() : null, normal: normal.array.slice()};
+  if (row.omit.length) {
+    // The source index buffer is not altered. Only detached sub-mm tendon
+    // flecks outside contact, insertion and cut-plane guards are suppressed.
+    original.index = geometry.index;
+    const faces = new Set(row.omit);
+    const kept = original.index.array.filter((_, i) => !faces.has(Math.floor(i/3)));
+    geometry.setIndex(new BufferAttribute(kept, 1));
+  }
+  if (deltas) {
+    for (let i = 0; i < deltas.length; i++) position.array[i] += deltas[i]*edge.stepMm*.001;
+    geometry.computeVertexNormals();
+  }
+  const n = normal.array;
+  // Reconcile duplicate positions only if their two sheets face the same
+  // way. Do not weld through an insertion, a thin sheet or a scan plane.
+  for (let j = 0; j < pairs.length; j += 2) {
+    const a = 3*pairs[j], b = 3*pairs[j+1];
+    const alignment = n[a]*n[b] + n[a+1]*n[b+1] + n[a+2]*n[b+2];
+    if (alignment < .36) continue;
+    for (let k = 0; k < 3; k++) n[a+k] = n[b+k] = (n[a+k]+n[b+k])*.5;
+  }
+  // One local lighting pass. A crease veto excludes adjacent faces over
+  // about 48 degrees apart. No blur across neighbouring anatomical parts.
+  const index = geometry.index.array;
+  const sum = new Float32Array(n.length);
+  for (let i = 0; i < index.length; i += 3) {
+    for (let k = 0; k < 3; k++) {
+      const a = 3*index[i+k], b = 3*index[i+(k+1)%3];
+      const w = n[a]*n[b]+n[a+1]*n[b+1]+n[a+2]*n[b+2];
+      if (w < .67) continue;
+      for (let j = 0; j < 3; j++) {
+        sum[a+j] += n[b+j]*w;
+        sum[b+j] += n[a+j]*w;
+      }
+    }
+  }
+  for (let i = 0; i < n.length; i++) n[i] += sum[i]*.14;
+  geometry.normalizeNormals();
+  mesh.userData.unmodified = original;
+}
+function displaySurface(mesh, edge) {
+  const original = mesh.userData.unmodified;
+  const geometry = mesh.geometry;
+  if (edge && !original) finishSurface(mesh, edge);
+  else if (!edge && original) {
+    if (original.index) {
+      // Dispose of GPU buffers belonging to this temporary index as well.
+      geometry.dispose();
+      geometry.setIndex(original.index);
+    }
+    if (original.position) geometry.attributes.position.array.set(original.position);
+    geometry.attributes.normal.array.set(original.normal);
+    delete mesh.userData.unmodified;
+  } else return;
+  geometry.attributes.position.needsUpdate = geometry.attributes.normal.needsUpdate = true;
+  geometry.boundingSphere = geometry.boundingBox = null;
+}
+
+// Edge coverage at the display scale, after lighting and MSAA. Read only
+// the current frame, in premultiplied sRGB. A pair of like-coloured samples
+// across the centre protects continuous fine paths in any of four directions.
+// No time accumulation, extrapolation of scan planes or edits to the pick mesh.
+function edgeCoverage(renderer, camera) {
+  let source;
+  const uniforms = {frame: {value: null}, radius: {value: new Vector2()}};
+  const pass = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
+    uniforms, depthTest: false, depthWrite: false,
+    vertexShader: `
+      varying vec2 st;
+      void main() {
+        st = uv;
+        gl_Position = vec4(position.xy, 0., 1.);
+      }`,
+    fragmentShader: `
+      varying vec2 st;
+      uniform sampler2D frame;
+      uniform vec2 radius;
+      float diff(vec4 x) {
+        vec4 d = abs(x);
+        return max(max(d.r, d.g), max(d.b, d.a));
+      }
+      void pair(vec4 c, vec2 dir, inout vec4 sum, inout float keep) {
+        vec4 a = texture2D(frame, st + dir * radius);
+        vec4 b = texture2D(frame, st - dir * radius);
+        keep = min(keep, max(diff(c-a), diff(c-b)));
+        sum += a + b;
+      }
+      void main() {
+        vec4 centre = texture2D(frame, st);
+        vec4 sum = vec4(0.);
+        float keep = 1.;
+        pair(centre, vec2(1., 0.), sum, keep);
+        pair(centre, vec2(0., 1.), sum, keep);
+        pair(centre, vec2(.707, .707), sum, keep);
+        pair(centre, vec2(.707, -.707), sum, keep);
+        vec4 mean = sum * .125;
+        float detail = smoothstep(.045, .24, diff(mean - centre));
+        float isolated = smoothstep(.08, .42, keep);
+        gl_FragColor = mix(centre, mean, detail * (.22 + .48 * isolated));
+      }`
+  }));
+  pass.frustumCulled = false;
+  return () => {
+    const {width, height} = renderer.domElement;
+    const pixels = Math.min(4., .00050 * height * camera.zoom / (camera.top - camera.bottom));
+    if (pixels < .65) return;
+    if (source?.image.width !== width || source.image.height !== height) {
+      source?.dispose();
+      source = new FramebufferTexture(width, height);
+      source.minFilter = source.magFilter = LinearFilter;
+      uniforms.frame.value = source;
+    }
+    uniforms.radius.value.set(pixels / width, pixels / height);
+    renderer.copyFramebufferToTexture(source);
+    renderer.render(pass, camera);
+  };
+}
 
 // Keep the tissue colour and baked visibility on the selected surface.
 // With an orthographic camera the viewing direction is constant in eye space.
@@ -16,6 +145,7 @@ function tissue(mesh, layer, color) {
   const uniforms = mesh.userData.ink = {
     accent: {value: 0}, slab: {value: 0}, pointMm: {value: new Vector3(0, 0, 1000)}
   };
+  const film = ['retinaculum', 'membrane', 'synovium', 'bursa'].includes(layer);
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = 'varying vec3 localMm;\n' + shader.vertexShader.replace(
@@ -27,14 +157,22 @@ function tissue(mesh, layer, color) {
         outgoingLight *= 1.0 + accent * (.055 + rim * .28);
         outgoingLight += vec3(.19, .24, .26) * accent * rim;
         // A visual falloff at the acquisition planes. No extrapolated tissue.
-        float edge = smoothstep(45., 59., abs(localMm.y));
+        float edge = smoothstep(48., 63., abs(localMm.y));
         outgoingLight = mix(outgoingLight, vec3(.008, .027, .034), slab * edge * .985);
         float dist = distance(localMm, pointMm);
         outgoingLight = mix(outgoingLight, vec3(.96,.19,.026), 1.-smoothstep(3.0, 3.45, dist));
         outgoingLight = mix(outgoingLight, vec3(1.), 1.-smoothstep(.15,.43, abs(dist-3.15)));
+        if (${film ? 'true' : 'false'}) {
+          // Grazing light on a thin membrane. Preserve the user's opacity
+          // at zero; never introduce a painted fibre or texture.
+          float grazing = smoothstep(.22, .92, 1. - abs(normal.z));
+          outgoingLight *= 1. + .35 * grazing;
+          diffuseColor.a *= 1. - (1. - grazing) * .22 * (1. - diffuseColor.a);
+        }
         #include <opaque_fragment>
       `);
   };
+  material.customProgramCacheKey = () => film ? 'film' : 'solid';
   return material;
 }
 
@@ -203,6 +341,13 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     else onAnchor(marked.name);
   }
 
+  const cover = edgeCoverage(renderer, camera);
+  let refineEdges = false;
+  function drawScene() {
+    renderer.render(scene, camera);
+    if (refineEdges) cover();
+  }
+
   // Static while idle. Controls, resize and state changes share a single frame.
   let frame = 0;
   let model;
@@ -221,7 +366,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
         Object.assign(shadow, {left: -radius, right: radius, top: radius, bottom: -radius});
         shadow.updateProjectionMatrix();
       }
-      renderer.render(scene, camera);
+      drawScene();
       if (marked) pendingLabel = setTimeout(label, 110);
     });
   }
@@ -239,19 +384,25 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     renderer.setSize(Math.round(w * density), Math.round(h * density), false);
     redraw();
   }
-  function orient(direction = 'front', side) {
+  function orient(direction = 'front', side, extension) {
     controls.target.fromArray(model.center);
+    if (extension) controls.target.y = extension === 'proximal' ? .023 : -.031;
     camera.position.copy(controls.target);
     if (direction === 'lateral' || direction === 'medial') {
       // Source X is positive towards the model's left. Look in from the
       // outside of the selected leg for a lateral view, inside for medial.
       camera.position.x += (side === 'right' ? -3 : 3) * (direction === 'lateral' ? 1 : -1);
+    } else if (direction === 'oblique') {
+      // In direct posterior projection, the anterior tibial and fibular
+      // paths can appear to meet even though their depths differ by 17 mm.
+      camera.position.x += 1.28;
+      camera.position.z -= 2.71;
     } else if (direction === 'top' || direction === 'bottom') {
       // Retain the full joint and the original depth relationships.
       camera.position.y += direction === 'top' ? 3 : -3;
       camera.position.z += .001;
     } else camera.position.z += direction === 'back' ? -3 : 3;
-    camera.zoom = 1;
+    camera.zoom = extension === 'proximal' ? .75 : extension ? .66 : 1;
     camera.far = 20;
     controls.update();
     resize();
@@ -296,8 +447,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   // so a slow muscle request cannot join bones from another source or side.
   const loader = new GLTFLoader();
   const cache = new Map();
-  async function load(asset, layer, signal) {
-    if (cache.has(asset.url)) return cache.get(asset.url);
+  async function readBytes(asset, signal) {
     const response = await fetch(asset.url, {signal});
     if (!response.ok) throw new Error('GLB request failed');
     let bytes = await response.arrayBuffer();
@@ -308,6 +458,21 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
     if (asset.glbBytes && bytes.byteLength !== asset.glbBytes) throw new Error('Unexpected GLB length');
     signal.throwIfAborted();
+    return bytes;
+  }
+  const edges = new Map();
+  async function getEdges(asset, signal) {
+    if (edges.has(asset.url)) return edges.get(asset.url);
+    const data = await readBytes(asset, signal);
+    const size = new DataView(data).getUint32(0, true);
+    const {parts, stepMm} = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, size)));
+    const decoded = {data, parts, stepMm, start: size+4};
+    edges.set(asset.url, decoded);
+    return decoded;
+  }
+  async function load(asset, layer, signal) {
+    if (cache.has(asset.url)) return cache.get(asset.url);
+    const bytes = await readBytes(asset, signal);
     const gltf = await loader.parseAsync(bytes, '');
     const meshes = [];
     gltf.scene.traverse(mesh => {
@@ -336,8 +501,20 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     const required = next.context ? ['context'] : layers.filter(layer => next[layer]);
     if (teaching && !sectionRequested && [...byId.values()].some(p =>
       p.teaching && layers.includes(p.layer))) required.push('teaching');
-    const sets = await Promise.all(required.map(layer => load(next[layer], layer, signal)));
+    const useEdges = teaching && next.spl && !sectionRequested;
+    const [sets, edge] = await Promise.all([
+      Promise.all(required.map(layer => load(next[layer], layer, signal))),
+      useEdges && getEdges(next.edges, signal).catch(() => null)
+    ]);
     signal.throwIfAborted();
+    const sourceMeshes = sets.flat().filter(mesh => mesh.name.startsWith('SPL'));
+    let unavailable = useEdges && !edge;
+    try {
+      for (const mesh of sourceMeshes) displaySurface(mesh, edge);
+    } catch {
+      unavailable = true;
+      for (const mesh of sourceMeshes) displaySurface(mesh, null);
+    }
     root.clear();
     for (const mesh of sets.flat()) {
       if (layers.includes(mesh.userData.layer)) root.add(mesh);
@@ -371,9 +548,11 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
         controls.update();
       } else orient();
     }
+    return unavailable;
   }
   function style({selected, hidden, solo, opacity, pierce, labels, slice, landmark, teaching, preset}) {
     const cut = slice != null;
+    refineEdges = Boolean(teaching && model.spl && !cut && !landmark);
     location = landmark;
     mapPoints = teaching && (preset === 'skeleton' || Boolean(landmark));
     renderer.clippingPlanes = cut ? [section] : [];
@@ -384,8 +563,8 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       const through = pierce && mesh.userData.layer !== 'bone';
       mesh.userData.pickable = !through;
       const {accent, slab, pointMm} = mesh.userData.ink;
-      accent.value = mesh.name === selected && !solo ? 1 : 0;
-      slab.value = teaching && !cut && !solo && !landmark ? 1 : 0;
+      accent.value = labels && mesh.name === selected && !solo ? 1 : 0;
+      slab.value = teaching && !cut && !solo && !landmark && !byId.get(mesh.name)?.guideType ? 1 : 0;
       if (landmark && mesh.name === selected) pointMm.value.fromArray(landmark.positionMm);
       else pointMm.value.set(0, 0, 1000);
       material.opacity = through ? .12 : (opacity.get(mesh.name) ?? 100) / 100;

@@ -1,5 +1,7 @@
 # 左膝教学版与独立右膝长段对照
 
+> 本页记录 e571c47 阶段。最新的[边缘校正与分层图](anatomy-edges.md)和[120 项状态表](anatomy-coverage.md)包括后续新增的 15 项位置示意。
+
 **解剖教学示意，非患者模型，待医学审核。** 仅供研究教学，不能用于诊疗、测量或手术规划。本记录对应草稿 #244，基线为 [3319d3e](https://github.com/heyiwei978-web/hajimi/tree/3319d3e)。[旧版记录](anatomy-joint.md)保留原状。
 
 [学习入口](https://hajimi-git-feat-anatomy-knee-heyiwei978-1117.vercel.app/study) · [教学左膝](https://hajimi-git-feat-anatomy-knee-heyiwei978-1117.vercel.app/anatomy) · [未补建的左膝](https://hajimi-git-feat-anatomy-knee-heyiwei978-1117.vercel.app/anatomy?atlas=mri) · [独立右膝长段](https://hajimi-git-feat-anatomy-knee-heyiwei978-1117.vercel.app/anatomy?atlas=long) · [书图清单](../content/anatomy/plates.json) · [SPL 来源](../content/anatomy/spl/manifest.json) · [补建依据](../content/anatomy/spl/teaching.json) · [马来亚大学来源](../content/anatomy/context/manifest.json)

@@ -64,6 +64,7 @@
           <option value="free" disabled>自由视角</option>
           <option value="front">前面</option>
           <option value="back">后面</option>
+          <option value="oblique" hidden>后外侧</option>
           <option value="top" hidden>上面</option>
           <option value="bottom" hidden>下面</option>
           <optgroup id="sides" label="膝周">
@@ -115,6 +116,16 @@
           <option data-teaching value="collateral">内侧 · 浅层与后斜韧带</option>
           <option data-teaching value="deepMcl">内侧 · 深层与半月板</option>
           <option data-teaching value="saphenous">内侧 · 隐神经与膝降动脉</option>
+          <option data-teaching value="biceps">外侧 · 股二头肌两头方位</option>
+          <option data-teaching value="fibres">内侧 · 胫侧副韧带斜纤维</option>
+          <option data-teaching value="lamina">前面 · 股直肌腱浅层</option>
+          <option data-teaching value="reflection">髁间 · 交叉韧带滑膜返折</option>
+          <option data-teaching value="rim">上面 · 滑膜附着线</option>
+          <option data-teaching value="cavity">外侧 · 关节腔间隙轮廓</option>
+          <option data-teaching value="proximal">膝降动脉 · 共干示例</option>
+          <option data-teaching value="network">前面 · 髌周动脉与胫前返支</option>
+          <option data-teaching value="supply">胫腓动脉 · 扫描外延伸示意</option>
+          <option data-teaching value="deepFlow">后外侧 · 返支与旋腓骨支变异</option>
           <option data-teaching value="landmark" disabled>表面定位</option>
           <option value="custom" disabled>自定图层</option>
         </select>
@@ -178,7 +189,7 @@
     </section>
   </div>
   <footer class="ana-credit">
-    <p>左膝教学版在同一坐标系叠加解剖教学重建（非 MRI 分割）。浅蓝灰示肌腱及髌韧带，紫色示其余韧带，绿色示髌支持带。表面定位只作导航。用「原分割」查看未补建的扫描范围。仅供研究教学，禁用于诊疗、测量或手术规划。<a id="teachingManifest" download href="TEACHING_URL">补建与定位依据</a></p>
+    <p>左膝教学版在同一坐标系叠加解剖教学重建（非 MRI 分割）。浅蓝灰示肌腱及髌韧带，紫色示其余韧带，绿色示髌支持带。表面定位仅供导航。教学版对接缝法线与游离软组织毛边作限幅校正，路径、薄层和区域示意并非实测。用「原分割」查看未补建的扫描范围。仅供研究教学，禁用于诊疗、测量或手术规划。<a id="teachingManifest" download href="TEACHING_URL">补建与定位依据</a></p>
     <p>左膝 MRI · <a href="https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html" target="_blank" rel="noreferrer">SPL Knee Atlas ↗</a>（2015） · Jen Richolt、Marianna Jakab、Ron Kikinis。分割面经坐标转换，轻量版另经简化。独立于下列骨肌模型。<a id="splManifest" download href="SPL_URL">来源与转换清单</a></p>
     <p>结构研读参照《奈特人体解剖学彩色图谱》（人民卫生出版社，2015）图 493–499 等。书中左右侧与体位可不同。图号用于查阅，不代表图中每项均已建模。</p>
     <details><summary>3D Slicer 许可与研究用途限制 · 仅适用于 SPL 图谱衍生数据</summary><pre lang="en">SPL_LICENSE</pre></details>

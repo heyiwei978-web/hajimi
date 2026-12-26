@@ -25,7 +25,7 @@ async function serveSite(publicRoot) {
     const direct=pathname==='/'?'/index.html':/^\/anatomy\/?$/.test(pathname)?'/anatomy/index.html':pathname;
     // Match Vercel's filesystem precedence so the homepage cannot silently
     // fall back to the much heavier clinical entry point after deployment.
-    const publicFile=/^\/(?:assets\/|anatomy\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg|webp|glb(?:\.gz)?)$/;
+    const publicFile=/^\/(?:assets\/|anatomy\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg|webp|bin\.gz|glb(?:\.gz)?)$/;
     const directFile=publicFile.test(direct)&&fs.existsSync(path.join(publicRoot,direct.slice(1)));
     const target = directFile?direct:rewrite?.destination || pathname;
     if (!publicFile.test(target)) {res.writeHead(404);res.end();return;}
@@ -4904,6 +4904,38 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     await page.locator('#mri').click();
     await ready();
     assert.equal(await page.locator('#parts button').count(), 48);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('骨科解剖：教学方位、关节间隙和血管变异仅在教学层显示，边缘包可独立降级', async () => {
+  const {page, context, errors} = await pageFor(390, {hasTouch: true, isMobile: true});
+  try {
+    const match = '**/anatomy-spl-edges-mobile-*.bin.gz';
+    await page.route(match, route => route.abort());
+    const ready = () => page.locator('#volume').waitFor({state: 'visible'});
+    await page.goto(base + '/anatomy?structure=GDJC');
+    await ready();
+    const guides = page.locator('#parts [data-id^="GD"]');
+    assert.equal(await guides.count(), 15);
+    assert.equal(await page.locator('#preset').inputValue(), 'cavity');
+    assert.match(await page.locator('#modelInfo').textContent(), /仅示间隙.*边缘校正不可用/);
+    await page.unroute(match);
+    for (const [preset, id, type] of [['biceps','GDBS','方位区'], ['reflection','GDPF','薄层示意'],
+      ['rim','GDAS','轮廓示意'], ['supply','GDAT','典型路径'], ['deepFlow','GDPR','变异路径']]) {
+      await page.selectOption('#preset', preset);
+      await ready();
+      assert.equal(await page.locator('#fma').textContent(), id);
+      assert.match(await page.locator('#modelInfo').textContent(), new RegExp(type + '.*非 MRI'));
+      assert.doesNotMatch(await page.locator('#modelInfo').textContent(), /边缘校正不可用/);
+    }
+    await page.selectOption('#preset', 'section');
+    await ready();
+    assert.equal(await guides.count(), 0);
+    await page.click('#mri');
+    await ready();
+    assert.equal(await page.locator('#parts button').count(), 48);
+    assert.equal(await guides.count(), 0);
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });

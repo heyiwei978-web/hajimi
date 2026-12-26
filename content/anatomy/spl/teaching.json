@@ -1,11 +1,27 @@
 {
-  "version": 1,
+  "version": 2,
   "review": "pending",
   "notice": "SPL Knee Atlas, September 2015. Jen Richolt, Marianna Jakab, Ron Kikinis. Surgical Planning Laboratory, Brigham and Women’s Hospital. Modified educational visualization: VTK to indexed glTF, rigid axis/unit conversion, optional reduced display mesh. Research only. No clinical use.\n\nhttps://www.openanatomy.org/atlas-pages/atlas-spl-knee.html\n\nhttps://github.com/mhalle/spl-knee-atlas/tree/b8cb94143b88775671737e5bcad7783120ea5066\n\nAll or portions of this licensed product (such portions are the \"Software\") have been obtained under license from The Brigham and Women's Hospital, Inc. and are subject to the following terms and conditions:\n\nPART B. DOWNLOADING AGREEMENT - License from Brigham with Right to\nSublicense (\"Software License\").\n\n1. As used in this Software License, \"you\" means the individual\n   downloading and/or using, reproducing, modifying, displaying and/or\n   distributing the Software and the institution or entity which\n   employs or is otherwise affiliated with such individual in\n   connection therewith. The Brigham and Women's Hospital,\n   Inc. (\"Brigham\") hereby grants you, with right to sublicense, with\n   respect to Brigham's rights in the software, and data, if any,\n   which is the subject of this Software License (collectively, the\n   \"Software\"), a royalty-free, non-exclusive license to use,\n   reproduce, make derivative works of, display and distribute the\n   Software, provided that:\n\n(a) you accept and adhere to all of the terms and conditions of this\nSoftware License;\n\n(b) in connection with any copy of or sublicense of all or any portion\nof the Software, all of the terms and conditions in this Software\nLicense shall appear in and shall apply to such copy and such\nsublicense, including without limitation all source and executable\nforms and on any user documentation, prefaced with the following\nwords: \"All or portions of this licensed product (such portions are\nthe \"Software\") have been obtained under license from The Brigham and\nWomen's Hospital, Inc. and are subject to the following terms and\nconditions:\"\n\n(c) you preserve and maintain all applicable attributions, copyright\nnotices and licenses included in or applicable to the Software;\n\n(d) modified versions of the Software must be clearly identified and\nmarked as such, and must not be misrepresented as being the original\nSoftware; and\n\n(e) you consider making, but are under no obligation to make, the\nsource code of any of your modifications to the Software freely\navailable to others on an open source basis.\n\n2. The license granted in this Software License includes without\n   limitation the right to (i) incorporate the Software into\n   proprietary programs (subject to any restrictions applicable to\n   such programs), (ii) add your own copyright statement to your\n   modifications of the Software, and (iii) provide additional or\n   different license terms and conditions in your sublicenses of\n   modifications of the Software; provided that in each case your use,\n   reproduction or distribution of such modifications otherwise\n   complies with the conditions stated in this Software License.\n\n3. This Software License does not grant any rights with respect to\n   third party software, except those rights that Brigham has been\n   authorized by a third party to grant to you, and accordingly you\n   are solely responsible for (i) obtaining any permissions from third\n   parties that you need to use, reproduce, make derivative works of,\n   display and distribute the Software, and (ii) informing your\n   sublicensees, including without limitation your end-users, of their\n   obligations to secure any such required permissions.\n\n4. The Software has been designed for research purposes only and has\n   not been reviewed or approved by the Food and Drug Administration\n   or by any other agency. YOU ACKNOWLEDGE AND AGREE THAT CLINICAL\n   APPLICATIONS ARE NEITHER RECOMMENDED NOR ADVISED. Any\n   commercialization of the Software is at the sole risk of the party\n   or parties engaged in such commercialization. You further agree to\n   use, reproduce, make derivative works of, display and distribute\n   the Software in compliance with all applicable governmental laws,\n   regulations and orders, including without limitation those relating\n   to export and import control.\n\n5. The Software is provided \"AS IS\" and neither Brigham nor any\n   contributor to the software (each a \"Contributor\") shall have any\n   obligation to provide maintenance, support, updates, enhancements\n   or modifications thereto. BRIGHAM AND ALL CONTRIBUTORS SPECIFICALLY\n   DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES OF ANY KIND INCLUDING,\n   BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR\n   A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL\n   BRIGHAM OR ANY CONTRIBUTOR BE LIABLE TO ANY PARTY FOR DIRECT,\n   INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES\n   HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY ARISING IN ANY WAY\n   RELATED TO THE SOFTWARE, EVEN IF BRIGHAM OR ANY CONTRIBUTOR HAS\n   BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE MAXIMUM\n   EXTENT NOT PROHIBITED BY LAW OR REGULATION, YOU FURTHER ASSUME ALL\n   LIABILITY FOR YOUR USE, REPRODUCTION, MAKING OF DERIVATIVE WORKS,\n   DISPLAY, LICENSE OR DISTRIBUTION OF THE SOFTWARE AND AGREE TO\n   INDEMNIFY AND HOLD HARMLESS BRIGHAM AND ALL CONTRIBUTORS FROM AND\n   AGAINST ANY AND ALL CLAIMS, SUITS, ACTIONS, DEMANDS AND JUDGMENTS\n   ARISING THEREFROM.\n\n6. None of the names, logos or trademarks of Brigham or any of\n   Brigham's affiliates or any of the Contributors, or any funding\n   agency, may be used to endorse or promote products produced in\n   whole or in part by operation of the Software or derived from or\n   based on the Software without specific prior written permission\n   from the applicable party.\n\n7. Any use, reproduction or distribution of the Software which is not\n   in accordance with this Software License shall automatically revoke\n   all rights granted to you under this Software License and render\n   Paragraphs 1 and 2 of this Software License null and void.\n\n8. This Software License does not grant any rights in or to any\n   intellectual property owned by Brigham or any Contributor except\n   those rights expressly granted hereunder.\n\nPART C. MISCELLANEOUS\n\nThis Agreement shall be governed by and construed in accordance with\nthe laws of The Commonwealth of Massachusetts without regard to\nprinciples of conflicts of law. This Agreement shall supercede and\nreplace any license terms that you may have agreed to previously with\nrespect to Slicer.\n",
   "side": "left",
   "source": "Original educational reconstruction, not an MRI segmentation",
   "splArchiveSha256": "77bf29363f0659068ad72b9604adbc4030b1b8ba9a2c5f0ed28c4e9b626fa0a3",
   "references": {
+    "hamstrings": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5524253/",
+    "junction": "https://ijspt.scholasticahq.com/article/162271-diagnostic-musculoskeletal-ultrasound-in-the-evaluation-of-the-lateral-proximal-hamstring-biceps-femoris",
+    "tibial": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2954927/",
+    "quadriceps": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3390516/",
+    "reflection": "https://www.sciencedirect.com/science/article/pii/S1060187209001166",
+    "recesses": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9514523/",
+    "genicular": "https://pubmed.ncbi.nlm.nih.gov/29656968/",
+    "patellar": "https://pubmed.ncbi.nlm.nih.gov/24767718/",
+    "distribution": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-lower-limb/",
+    "routes": "https://pubmed.ncbi.nlm.nih.gov/28352741/",
+    "popliteal": "https://pubmed.ncbi.nlm.nih.gov/26994952/",
+    "recurrent": "https://www.imaios.cn/en/e-anatomy/anatomical-structures/posterior-tibial-recurrent-artery-1553673892",
+    "fibular": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/circumflex-fibular-branch-of-posterior-tibial-artery-right/23992",
+    "anterior": "https://www.kenhub.com/en/library/anatomy/anterior-tibial-artery",
+    "retinacular": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9676305/",
+    "bands": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9720660/",
     "extensor": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2772911/",
     "retinacula": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8834464/",
     "lateral": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2764350/",
@@ -203,40 +219,44 @@
         {
           "label": "SPL98",
           "sourceMm": [
-            -6.7906,
-            13.4298,
-            41.9756
+            -7.3425,
+            14.0366,
+            41.4929
           ],
-          "vertex": 834,
-          "gapMm": 0.1344
+          "vertex": 987,
+          "gapMm": 0.1158
         },
         {
           "label": "SPL13",
           "sourceMm": [
-            -21.6366,
-            26.0797,
-            34.3489
+            -21.3214,
+            24.7268,
+            33.2629
           ],
-          "vertex": 85,
-          "gapMm": 0.1158
+          "vertex": 126,
+          "gapMm": 0.1387
         },
         {
           "label": "SPL96",
           "sourceMm": [
-            -16.6295,
-            -29.2085,
-            11.4506
+            -15.7555,
+            -27.4956,
+            12.4805
           ],
-          "vertex": 1840,
-          "gapMm": 0.4673
+          "vertex": 1844,
+          "gapMm": 0.6631
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "citations": [
+        "retinacula",
+        "retinacular"
+      ],
       "triangles": 4676,
-      "minGuardMm": 0.1492,
-      "maxCorrectionMm": 2.1123
+      "minGuardMm": 0.2179,
+      "maxCorrectionMm": 2.0995
     },
     {
       "id": "EDLR",
@@ -255,36 +275,40 @@
             35.6263,
             32.631
           ],
-          "vertex": 163,
-          "gapMm": 0.0523
+          "vertex": 197,
+          "gapMm": 0.0598
         },
         {
           "label": "SPL12",
           "sourceMm": [
-            35.6079,
-            38.2359,
-            8.8683
+            37.6985,
+            35.0037,
+            7.7168
           ],
-          "vertex": 60,
-          "gapMm": 1.1156
+          "vertex": 180,
+          "gapMm": 5.0584
         },
         {
           "label": "EDIT",
           "sourceMm": [
-            45.388,
-            -28.1049,
-            6.0575
+            40.5514,
+            24.4105,
+            10.8215
           ],
-          "vertex": 1384,
-          "gapMm": 0.0724
+          "vertex": 344,
+          "gapMm": 0.2167
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
+      "citations": [
+        "lateral",
+        "retinacula"
+      ],
       "triangles": 3276,
-      "minGuardMm": 0.1335,
-      "maxCorrectionMm": 2.4888
+      "minGuardMm": 0.0733,
+      "maxCorrectionMm": 2.3428
     },
     {
       "id": "EDSF",
@@ -423,30 +447,34 @@
         {
           "label": "EDSM",
           "sourceMm": [
-            -22.0461,
-            -23.621,
-            -30.8213
+            -23.1212,
+            -19.1846,
+            -32.1326
           ],
-          "vertex": 123,
-          "gapMm": 0.1809
+          "vertex": 75,
+          "gapMm": 0.21
         },
         {
           "label": "SPL95",
           "sourceMm": [
-            23.9497,
-            4.5213,
-            -36.7568
+            23.6597,
+            5.3067,
+            -36.7482
           ],
-          "vertex": 1093,
-          "gapMm": 2.1705
+          "vertex": 1223,
+          "gapMm": 2.3075
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 2492,
-      "minGuardMm": 0.2294,
-      "maxCorrectionMm": 0.5271
+      "citations": [
+        "oblique",
+        "bands"
+      ],
+      "triangles": 2748,
+      "minGuardMm": 0.2645,
+      "maxCorrectionMm": 0.1973
     },
     {
       "id": "EDAR",
@@ -461,40 +489,40 @@
         {
           "label": "SPL97",
           "sourceMm": [
-            40.6573,
-            -29.4324,
-            -46.6395
+            41.4278,
+            -29.0757,
+            -46.708
           ],
-          "vertex": 59,
-          "gapMm": 0.0785
+          "vertex": 58,
+          "gapMm": 0.0841
         },
         {
           "label": "SPL44",
           "sourceMm": [
-            31.4971,
-            -17.4281,
-            -38.0328
+            32.3099,
+            -15.063,
+            -37.2226
           ],
-          "vertex": 412,
-          "gapMm": 2.873
+          "vertex": 442,
+          "gapMm": 3.2851
         },
         {
           "label": "EDOP",
           "sourceMm": [
-            20.3571,
-            -5.3192,
-            -38.8698
+            22.5564,
+            -3.0391,
+            -37.9904
           ],
-          "vertex": 691,
-          "gapMm": 2.2449
+          "vertex": 657,
+          "gapMm": 3.838
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
       "triangles": 2108,
-      "minGuardMm": 0.2094,
-      "maxCorrectionMm": 1.8522
+      "minGuardMm": 0.2659,
+      "maxCorrectionMm": 1.8
     },
     {
       "id": "EDFH",
@@ -509,30 +537,30 @@
         {
           "label": "SPL97",
           "sourceMm": [
-            36.7243,
-            -28.8849,
-            -44.147
+            35.6685,
+            -28.9238,
+            -42.6509
           ],
-          "vertex": 58,
-          "gapMm": 0.0713
+          "vertex": 154,
+          "gapMm": 0.0496
         },
         {
           "label": "SPL96",
           "sourceMm": [
-            31.2852,
-            -25.5763,
-            -38.372
+            29.0715,
+            -26.1432,
+            -37.3998
           ],
-          "vertex": 439,
-          "gapMm": 0.2199
+          "vertex": 486,
+          "gapMm": 0.2174
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
       "triangles": 1084,
-      "minGuardMm": 0.2265,
-      "maxCorrectionMm": 3.956
+      "minGuardMm": 0.2508,
+      "maxCorrectionMm": 3.6208
     },
     {
       "id": "EDPL",
@@ -709,40 +737,40 @@
         {
           "label": "SPL95",
           "sourceMm": [
-            0.7079,
-            34.8652,
-            20.6468
+            0.862,
+            35.791,
+            20.5532
           ],
-          "vertex": 50,
-          "gapMm": 4.0214
+          "vertex": 130,
+          "gapMm": 4.562
         },
         {
           "label": "EDSF",
           "sourceMm": [
-            13.7195,
-            49.0129,
-            29.2909
+            13.7347,
+            48.2368,
+            29.329
           ],
-          "vertex": 353,
-          "gapMm": 2.5198
+          "vertex": 599,
+          "gapMm": 3.0331
         },
         {
           "label": "EDAG",
           "sourceMm": [
-            12.175,
-            50.7024,
-            23.3245
+            10.5689,
+            51.5186,
+            23.3656
           ],
-          "vertex": 439,
-          "gapMm": 1.2096
+          "vertex": 873,
+          "gapMm": 1.5673
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 0.1807,
-      "maxCorrectionMm": 0.1916
+      "triangles": 1852,
+      "minGuardMm": 0.8804,
+      "maxCorrectionMm": 0.0
     },
     {
       "id": "EDPP",
@@ -757,19 +785,19 @@
         {
           "label": "SPL98",
           "sourceMm": [
-            1.0906,
-            21.4044,
-            46.8247
+            1.5301,
+            23.1905,
+            46.8335
           ],
-          "vertex": 219,
-          "gapMm": 0.6455
+          "vertex": 420,
+          "gapMm": 0.4467
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 0.8671,
+      "triangles": 1852,
+      "minGuardMm": 0.5943,
       "maxCorrectionMm": 0.0
     },
     {
@@ -785,29 +813,29 @@
         {
           "label": "SPL35",
           "sourceMm": [
-            24.8597,
-            -46.5738,
-            19.0959
+            23.8776,
+            -45.5826,
+            19.332
           ],
-          "vertex": 174,
-          "gapMm": 0.4327
+          "vertex": 263,
+          "gapMm": 0.8474
         },
         {
           "label": "SPL96",
           "sourceMm": [
-            26.2511,
-            -49.4184,
-            17.0245
+            25.459,
+            -50.2013,
+            16.9531
           ],
-          "vertex": 79,
-          "gapMm": 1.9528
+          "vertex": 73,
+          "gapMm": 2.2638
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 2.1527,
+      "triangles": 1852,
+      "minGuardMm": 2.4111,
       "maxCorrectionMm": 0.0
     },
     {
@@ -823,29 +851,29 @@
         {
           "label": "SPL35",
           "sourceMm": [
-            22.0105,
-            -36.1916,
-            19.0527
+            22.1791,
+            -36.779,
+            18.682
           ],
-          "vertex": 67,
-          "gapMm": 0.0672
+          "vertex": 37,
+          "gapMm": 0.0543
         },
         {
           "label": "SPL96",
           "sourceMm": [
-            20.0017,
-            -35.3104,
-            17.7579
+            22.1738,
+            -36.9757,
+            18.0164
           ],
-          "vertex": 124,
-          "gapMm": 0.3435
+          "vertex": 37,
+          "gapMm": 0.6569
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 0.3418,
+      "triangles": 1852,
+      "minGuardMm": 0.7325,
       "maxCorrectionMm": 0.0
     },
     {
@@ -861,49 +889,49 @@
         {
           "label": "SPL96",
           "sourceMm": [
-            -23.3158,
-            -40.9189,
-            -4.6226
+            -23.6038,
+            -40.9037,
+            -5.0758
           ],
-          "vertex": 212,
-          "gapMm": 0.3526
+          "vertex": 379,
+          "gapMm": 0.6297
         },
         {
           "label": "SPL34",
           "sourceMm": [
-            -21.2284,
-            -41.1063,
-            0.4901
+            -22.0089,
+            -40.6839,
+            0.2967
           ],
-          "vertex": 233,
-          "gapMm": 0.1774
+          "vertex": 407,
+          "gapMm": 0.5373
         },
         {
           "label": "SPL48",
           "sourceMm": [
-            -27.1825,
-            -37.9578,
-            -5.299
+            -26.5303,
+            -37.4933,
+            -1.7339
           ],
-          "vertex": 99,
-          "gapMm": 0.0505
+          "vertex": 200,
+          "gapMm": 0.0446
         },
         {
           "label": "EDST",
           "sourceMm": [
-            -18.5107,
-            -46.571,
-            0.0068
+            -13.8174,
+            -49.6867,
+            2.9496
           ],
-          "vertex": 318,
-          "gapMm": 0.0421
+          "vertex": 817,
+          "gapMm": 0.0681
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 0.4813,
+      "triangles": 1852,
+      "minGuardMm": 0.845,
       "maxCorrectionMm": 0.0
     },
     {
@@ -923,25 +951,25 @@
             -29.8444,
             -28.1664
           ],
-          "vertex": 63,
-          "gapMm": 0.8555
+          "vertex": 114,
+          "gapMm": 1.0824
         },
         {
           "label": "EDSM",
           "sourceMm": [
-            -29.4003,
-            -29.1989,
-            -27.1177
+            -25.7467,
+            -30.246,
+            -28.4062
           ],
-          "vertex": 120,
-          "gapMm": 0.1214
+          "vertex": 103,
+          "gapMm": 0.0623
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 1.3969,
+      "triangles": 1852,
+      "minGuardMm": 1.6199,
       "maxCorrectionMm": 0.0
     },
     {
@@ -957,29 +985,29 @@
         {
           "label": "SPL95",
           "sourceMm": [
-            39.3399,
-            8.2894,
-            -10.0096
+            39.3568,
+            8.5336,
+            -10.238
           ],
-          "vertex": 237,
-          "gapMm": 1.1668
+          "vertex": 444,
+          "gapMm": 1.491
         },
         {
           "label": "EDIT",
           "sourceMm": [
-            42.0029,
-            12.0351,
-            -6.7613
+            41.95,
+            12.0307,
+            -8.9866
           ],
-          "vertex": 317,
-          "gapMm": 0.4035
+          "vertex": 613,
+          "gapMm": 0.7538
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 1.4438,
+      "triangles": 1852,
+      "minGuardMm": 1.8512,
       "maxCorrectionMm": 0.0
     },
     {
@@ -995,29 +1023,29 @@
         {
           "label": "SPL33",
           "sourceMm": [
-            41.6435,
-            -7.5475,
-            -26.3365
+            41.9087,
+            -5.5841,
+            -24.8667
           ],
-          "vertex": 438,
-          "gapMm": 0.0593
+          "vertex": 681,
+          "gapMm": 0.0419
         },
         {
           "label": "SPL44",
           "sourceMm": [
-            41.2714,
-            -0.2782,
-            -20.4324
+            41.9116,
+            -4.0838,
+            -23.3839
           ],
-          "vertex": 202,
-          "gapMm": 0.0502
+          "vertex": 586,
+          "gapMm": 0.0202
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 3.0701,
+      "triangles": 1852,
+      "minGuardMm": 3.0966,
       "maxCorrectionMm": 0.0
     },
     {
@@ -1033,39 +1061,39 @@
         {
           "label": "SPL97",
           "sourceMm": [
-            53.0659,
-            -36.9709,
-            -37.0383
+            53.0265,
+            -36.989,
+            -36.8564
           ],
-          "vertex": 21,
-          "gapMm": 1.491
+          "vertex": 0,
+          "gapMm": 1.5987
         },
         {
           "label": "SPL33",
           "sourceMm": [
-            50.3314,
-            -26.2584,
-            -33.0795
+            49.7863,
+            -25.0121,
+            -34.476
           ],
-          "vertex": 375,
-          "gapMm": 0.0441
+          "vertex": 758,
+          "gapMm": 0.2233
         },
         {
           "label": "SPL42",
           "sourceMm": [
-            50.3314,
-            -26.2584,
-            -33.0795
+            49.7863,
+            -25.0121,
+            -34.476
           ],
-          "vertex": 375,
-          "gapMm": 0.0441
+          "vertex": 758,
+          "gapMm": 0.2233
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 1.8215,
+      "triangles": 1852,
+      "minGuardMm": 2.0327,
       "maxCorrectionMm": 0.0
     },
     {
@@ -1081,29 +1109,29 @@
         {
           "label": "SPL95",
           "sourceMm": [
-            -19.1129,
-            1.0563,
-            -28.2566
+            -20.1237,
+            0.9087,
+            -28.7859
           ],
-          "vertex": 188,
-          "gapMm": 2.3375
+          "vertex": 316,
+          "gapMm": 2.736
         },
         {
           "label": "SPL20",
           "sourceMm": [
-            -13.5773,
-            11.4852,
-            -25.4668
+            -12.0596,
+            -1.8112,
+            -29.3306
           ],
-          "vertex": 448,
-          "gapMm": 0.0747
+          "vertex": 144,
+          "gapMm": 0.0634
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 0.3111,
+      "triangles": 1852,
+      "minGuardMm": 0.8114,
       "maxCorrectionMm": 0.0
     },
     {
@@ -1119,30 +1147,30 @@
         {
           "label": "SPL95",
           "sourceMm": [
-            25.046,
-            5.8626,
-            -36.6772
+            24.362,
+            5.6404,
+            -36.7487
           ],
-          "vertex": 208,
-          "gapMm": 1.9964
+          "vertex": 374,
+          "gapMm": 2.2345
         },
         {
           "label": "SPL21",
           "sourceMm": [
-            15.9926,
-            9.824,
-            -38.4374
+            20.0281,
+            1.6447,
+            -39.2245
           ],
-          "vertex": 312,
-          "gapMm": 0.0254
+          "vertex": 133,
+          "gapMm": 0.0208
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 0.2462,
-      "maxCorrectionMm": 0.8916
+      "triangles": 1852,
+      "minGuardMm": 0.2398,
+      "maxCorrectionMm": 0.2042
     },
     {
       "id": "EDPR",
@@ -1157,40 +1185,40 @@
         {
           "label": "SPL44",
           "sourceMm": [
-            33.36,
-            -15.7451,
-            -33.8573
+            29.8405,
+            -16.3167,
+            -36.2283
           ],
-          "vertex": 283,
-          "gapMm": 0.0553
+          "vertex": 597,
+          "gapMm": 0.0529
         },
         {
           "label": "SPL81",
           "sourceMm": [
-            36.8223,
-            -11.0204,
-            -28.5301
+            38.8384,
+            -11.4866,
+            -26.7853
           ],
-          "vertex": 162,
-          "gapMm": 0.0617
+          "vertex": 228,
+          "gapMm": 0.0479
         },
         {
           "label": "SPL96",
           "sourceMm": [
-            27.9329,
-            -24.5647,
-            -36.8696
+            27.565,
+            -23.8567,
+            -36.7397
           ],
-          "vertex": 432,
-          "gapMm": 0.5905
+          "vertex": 800,
+          "gapMm": 0.64
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
-      "triangles": 1004,
-      "minGuardMm": 0.0344,
-      "maxCorrectionMm": 2.6057
+      "triangles": 1852,
+      "minGuardMm": 0.1817,
+      "maxCorrectionMm": 2.4763
     },
     {
       "id": "EDCA",
@@ -1205,22 +1233,22 @@
         {
           "label": "SPL95",
           "sourceMm": [
-            -12.9422,
-            29.0659,
-            19.0793
+            -11.6833,
+            24.0379,
+            22.0593
           ],
-          "vertex": 184,
-          "gapMm": 0.4069
+          "vertex": 578,
+          "gapMm": 0.3687
         },
         {
           "label": "SPL96",
           "sourceMm": [
-            -4.8739,
-            -27.6575,
-            -33.3892
+            -4.6222,
+            -28.5421,
+            -33.9524
           ],
-          "vertex": 7534,
-          "gapMm": 0.3633
+          "vertex": 7826,
+          "gapMm": 0.3447
         },
         {
           "label": "SPL81",
@@ -1230,7 +1258,7 @@
             -19.7422
           ],
           "vertex": 5250,
-          "gapMm": 3.8019
+          "gapMm": 3.8178
         },
         {
           "label": "SPL82",
@@ -1240,25 +1268,25 @@
             -9.6005
           ],
           "vertex": 7133,
-          "gapMm": 2.8951
+          "gapMm": 2.8776
         },
         {
           "label": "EDOP",
           "sourceMm": [
-            20.8527,
-            11.0704,
-            -39.0231
+            14.8522,
+            3.3177,
+            -37.9874
           ],
-          "vertex": 2358,
-          "gapMm": 0.1007
+          "vertex": 3508,
+          "gapMm": 0.0972
         }
       ],
       "side": "left",
       "review": "pending",
       "method": "Original guided loft in SPL coordinates. Not a segmentation.",
       "triangles": 16508,
-      "minGuardMm": 0.0918,
-      "maxCorrectionMm": 2.7547
+      "minGuardMm": 0.1101,
+      "maxCorrectionMm": 2.6948
     },
     {
       "id": "EDSY",
@@ -1313,12 +1341,12 @@
         {
           "label": "EDCA",
           "sourceMm": [
-            22.1167,
-            -20.5422,
-            -37.3017
+            -14.0795,
+            -25.6468,
+            -30.64
           ],
-          "vertex": 9619,
-          "gapMm": 0.0307
+          "vertex": 4484,
+          "gapMm": 0.0538
         }
       ],
       "side": "left",
@@ -1853,6 +1881,909 @@
       "triangles": 1820,
       "minGuardMm": 6.3584,
       "maxCorrectionMm": 0.0
+    },
+    {
+      "id": "GDBL",
+      "zh": "股二头肌长头",
+      "en": "Long head of biceps femoris",
+      "layer": "muscle",
+      "plate": 493,
+      "reference": "hamstrings",
+      "note": "标出远端肌腱交界偏后、浅侧的长头方向。长头肌腹多在上方，边界因人而异。 橙色为相对方位，SPL15 仍为整体，不能据此划分两头。",
+      "view": "biceps",
+      "anchors": [
+        {
+          "label": "SPL15",
+          "sourceMm": [
+            34.1979,
+            38.2114,
+            -40.9976
+          ],
+          "vertex": 220,
+          "gapMm": 0.8507
+        },
+        {
+          "label": "SPL42",
+          "sourceMm": [
+            37.1121,
+            31.2367,
+            -41.1485
+          ],
+          "vertex": 331,
+          "gapMm": 0.0938
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "region",
+      "evidence": "MRI Anatomy · Fig. 1, distal musculotendinous T junction",
+      "citations": [
+        "hamstrings",
+        "junction"
+      ],
+      "ordinateMm": [
+        21.994,
+        51.006
+      ],
+      "checkedSamples": 1562,
+      "totalSamples": 1562,
+      "outsideSamples": 0,
+      "triangles": 1040,
+      "minGuardMm": 16.7212,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {
+        "SPL42": 324
+      }
+    },
+    {
+      "id": "GDBS",
+      "zh": "股二头肌短头",
+      "en": "Short head of biceps femoris",
+      "layer": "muscle",
+      "plate": 493,
+      "reference": "hamstrings",
+      "note": "标出共同腱前方、偏深侧的短头方向，靠近股骨外侧髁上区。 橙色为相对方位，SPL15 仍为整体，不能据此划分两头。",
+      "view": "biceps",
+      "anchors": [
+        {
+          "label": "SPL15",
+          "sourceMm": [
+            45.8002,
+            10.0323,
+            -28.3943
+          ],
+          "vertex": 454,
+          "gapMm": 0.2511
+        },
+        {
+          "label": "SPL42",
+          "sourceMm": [
+            45.3758,
+            7.5784,
+            -30.5897
+          ],
+          "vertex": 486,
+          "gapMm": 1.0097
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "region",
+      "evidence": "MRI Anatomy · Fig. 1, distal musculotendinous T junction",
+      "citations": [
+        "hamstrings",
+        "junction"
+      ],
+      "ordinateMm": [
+        5.998,
+        52.004
+      ],
+      "checkedSamples": 1562,
+      "totalSamples": 1562,
+      "outsideSamples": 0,
+      "triangles": 1040,
+      "minGuardMm": 9.7412,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {
+        "SPL15": 4
+      }
+    },
+    {
+      "id": "GDOF",
+      "zh": "胫侧副韧带斜纤维",
+      "en": "Oblique fibres of superficial MCL",
+      "layer": "ligament",
+      "plate": 493,
+      "reference": "tibial",
+      "note": "标出浅层中段偏后纤维的斜行方向，近内侧半月板。后斜韧带另列，图示不能划定两束分界。",
+      "view": "fibres",
+      "anchors": [
+        {
+          "label": "SPL34",
+          "sourceMm": [
+            -42.4664,
+            -1.9974,
+            -10.635
+          ],
+          "vertex": 160,
+          "gapMm": 0.2723
+        },
+        {
+          "label": "SPL82",
+          "sourceMm": [
+            -31.357,
+            -20.1616,
+            -4.8502
+          ],
+          "vertex": 513,
+          "gapMm": 5.3007
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "region",
+      "evidence": "Results · superficial MCL, middle portion",
+      "citations": [
+        "tibial",
+        "posteromedial"
+      ],
+      "ordinateMm": [
+        -19.011,
+        4.002
+      ],
+      "checkedSamples": 1562,
+      "totalSamples": 1562,
+      "outsideSamples": 0,
+      "triangles": 1040,
+      "minGuardMm": 3.0481,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {
+        "SPL19": 12,
+        "SPL34": 1
+      }
+    },
+    {
+      "id": "GDRF",
+      "zh": "股直肌腱浅层",
+      "en": "Rectus femoris superficial lamina",
+      "layer": "tendon",
+      "plate": 494,
+      "reference": "quadriceps",
+      "note": "沿股四头肌共同腱前面中央下行，至髌底。薄层示意常见层次，分层和融合高度存在变异。",
+      "view": "lamina",
+      "anchors": [
+        {
+          "label": "EDQT",
+          "sourceMm": [
+            3.553,
+            44.7592,
+            43.3487
+          ],
+          "vertex": 332,
+          "gapMm": 0.0913
+        },
+        {
+          "label": "SPL98",
+          "sourceMm": [
+            19.4761,
+            36.754,
+            38.3332
+          ],
+          "vertex": 576,
+          "gapMm": 2.7667
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "lamina",
+      "evidence": "Gross anatomy · Figs. 1–2",
+      "citations": [
+        "quadriceps",
+        "mri"
+      ],
+      "ordinateMm": [
+        38.123,
+        57.692
+      ],
+      "checkedSamples": 1760,
+      "totalSamples": 1760,
+      "outsideSamples": 0,
+      "triangles": 1172,
+      "minGuardMm": 2.9659,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {
+        "SPL13": 15
+      }
+    },
+    {
+      "id": "GDPF",
+      "zh": "交叉韧带滑膜返折",
+      "en": "Synovial reflection around cruciates",
+      "layer": "synovium",
+      "plate": 494,
+      "reference": "reflection",
+      "note": "取髁间窝下部一小段，示滑膜向交叉韧带前面和侧方返折的方向。交叉韧带在囊内、滑膜腔外。未画出完整反折界线。",
+      "view": "reflection",
+      "anchors": [
+        {
+          "label": "SPL31",
+          "sourceMm": [
+            -1.8441,
+            -12.5283,
+            -4.5049
+          ],
+          "vertex": 19,
+          "gapMm": 0.1508
+        },
+        {
+          "label": "SPL32",
+          "sourceMm": [
+            -8.1833,
+            -10.4166,
+            -10.1345
+          ],
+          "vertex": 1248,
+          "gapMm": 0.5068
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "lamina",
+      "evidence": "Native PCL · synovial reflection on anterior and lateral aspects",
+      "citations": [
+        "reflection",
+        "mri"
+      ],
+      "ordinateMm": [
+        -12.438,
+        -10.642
+      ],
+      "checkedSamples": 4052,
+      "totalSamples": 4052,
+      "outsideSamples": 0,
+      "triangles": 2700,
+      "minGuardMm": 0.6372,
+      "maxCorrectionMm": 0.4643,
+      "overlaySamplesByLabel": {}
+    },
+    {
+      "id": "GDAS",
+      "zh": "滑膜胫骨附着线",
+      "en": "Tibial synovial attachment margins",
+      "layer": "synovium",
+      "plate": 495,
+      "reference": "recesses",
+      "note": "沿两侧胫骨软骨外缘标示滑膜附着的大致区域。髁间与半月板根部留缺口，未测得完整附着线。",
+      "view": "rim",
+      "anchors": [
+        {
+          "label": "SPL84",
+          "sourceMm": [
+            42.3391,
+            -16.9016,
+            -27.9296
+          ],
+          "vertex": 1585,
+          "gapMm": 0.1937
+        },
+        {
+          "label": "SPL85",
+          "sourceMm": [
+            -28.6047,
+            -24.6556,
+            -2.2521
+          ],
+          "vertex": 465,
+          "gapMm": 0.11
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            39.9795,
+            -17.899,
+            -30.7658
+          ],
+          "vertex": 1544,
+          "gapMm": 0.2987
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "boundary",
+      "evidence": "Tibial plateau margins · plate 495 lower panel",
+      "citations": [
+        "recesses",
+        "recess"
+      ],
+      "ordinateMm": [
+        -25.987,
+        -13.205
+      ],
+      "checkedSamples": 6796,
+      "totalSamples": 6796,
+      "outsideSamples": 0,
+      "triangles": 4528,
+      "minGuardMm": 0.2635,
+      "maxCorrectionMm": 3.1513,
+      "overlaySamplesByLabel": {
+        "SPL9": 589,
+        "SPL22": 57,
+        "SPL31": 25,
+        "SPL34": 547,
+        "SPL44": 339,
+        "SPL81": 9,
+        "SPL82": 426,
+        "SPL84": 15,
+        "SPL85": 122,
+        "SPL96": 4
+      }
+    },
+    {
+      "id": "GDJC",
+      "zh": "关节腔间隙轮廓",
+      "en": "Articular cavity interface traces",
+      "layer": "synovium",
+      "plate": 498,
+      "reference": "recess",
+      "note": "两组开放轮廓沿股骨软骨面提示髌股、外侧股胫间隙的位置。轮廓可穿过接触区，线宽不代表间隙。未测得腔体或完整边界。",
+      "view": "cavity",
+      "anchors": [
+        {
+          "label": "SPL83",
+          "sourceMm": [
+            17.8746,
+            -11.5991,
+            0.3467
+          ],
+          "vertex": 624,
+          "gapMm": 0.0188
+        },
+        {
+          "label": "SPL84",
+          "sourceMm": [
+            24.6259,
+            -13.5864,
+            -18.7647
+          ],
+          "vertex": 1743,
+          "gapMm": 0.0325
+        },
+        {
+          "label": "SPL86",
+          "sourceMm": [
+            24.4313,
+            15.4863,
+            24.7048
+          ],
+          "vertex": 959,
+          "gapMm": 0.0392
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "boundary",
+      "evidence": "Plate 498 · lateral sagittal relations",
+      "citations": [
+        "recess",
+        "mri"
+      ],
+      "ordinateMm": [
+        -14.102,
+        15.681
+      ],
+      "checkedSamples": 0,
+      "totalSamples": 5696,
+      "outsideSamples": 0,
+      "triangles": 3792,
+      "minGuardMm": null,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {
+        "SPL9": 533,
+        "SPL81": 237,
+        "SPL83": 2416,
+        "SPL84": 663,
+        "SPL86": 240
+      }
+    },
+    {
+      "id": "GDDG",
+      "zh": "膝降动脉主干",
+      "en": "Descending genicular artery, common stem",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "genicular",
+      "note": "示收肌管下端附近的共干型，向关节支与隐支分行。上方已出扫描，亦可无共干、各支分别起源。 仅示走行，未确认该标本的分支或管径。",
+      "view": "proximal",
+      "anchors": [
+        {
+          "label": "EDDG",
+          "sourceMm": [
+            -26.8077,
+            58.9393,
+            0.5728
+          ],
+          "vertex": 550,
+          "gapMm": 0.0763
+        },
+        {
+          "label": "EDDS",
+          "sourceMm": [
+            -33.6571,
+            58.8986,
+            -7.5793
+          ],
+          "vertex": 817,
+          "gapMm": 0.0734
+        },
+        {
+          "label": "SPL41",
+          "sourceMm": [
+            -27.9623,
+            57.5053,
+            -1.9746
+          ],
+          "vertex": 558,
+          "gapMm": 2.2448
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "course",
+      "evidence": "Results · origin from medial joint line",
+      "citations": [
+        "genicular",
+        "distribution"
+      ],
+      "ordinateMm": [
+        58.838,
+        105.259
+      ],
+      "checkedSamples": 28,
+      "totalSamples": 2466,
+      "outsideSamples": 2438,
+      "triangles": 1640,
+      "minGuardMm": 16.88,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {}
+    },
+    {
+      "id": "GDPN",
+      "zh": "髌动脉网",
+      "en": "Patellar arterial network",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "patellar",
+      "note": "以断开的髌周弧段与髌前支提示膝上、膝下等动脉供血区。吻合数量与交通方式可变，未描出实测闭环。 仅示走行，未确认该标本的分支或管径。",
+      "view": "network",
+      "anchors": [
+        {
+          "label": "SPL98",
+          "sourceMm": [
+            -4.4397,
+            25.5501,
+            47.7989
+          ],
+          "vertex": 1748,
+          "gapMm": 0.3979
+        },
+        {
+          "label": "EDQT",
+          "sourceMm": [
+            -1.4567,
+            39.6093,
+            42.7001
+          ],
+          "vertex": 257,
+          "gapMm": 0.7604
+        },
+        {
+          "label": "SPL35",
+          "sourceMm": [
+            7.6967,
+            0.8602,
+            40.7392
+          ],
+          "vertex": 1292,
+          "gapMm": 0.8279
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "course",
+      "evidence": "Peripatellar anastomotic ring · anterior distribution",
+      "citations": [
+        "patellar",
+        "variation"
+      ],
+      "ordinateMm": [
+        -0.566,
+        44.566
+      ],
+      "checkedSamples": 7284,
+      "totalSamples": 7284,
+      "outsideSamples": 0,
+      "triangles": 4848,
+      "minGuardMm": 0.7717,
+      "maxCorrectionMm": 1.8,
+      "overlaySamplesByLabel": {
+        "SPL9": 6
+      }
+    },
+    {
+      "id": "GDAT",
+      "zh": "胫前动脉",
+      "en": "Anterior tibial artery",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "routes",
+      "note": "取腘肌下缘附近的常见分支型。向前穿骨间膜近端上方，沿膜前方下行。腘动脉分叉及下段在扫描外。 仅示走行，未确认该标本的分支或管径。",
+      "view": "supply",
+      "anchors": [
+        {
+          "label": "SPL71",
+          "sourceMm": [
+            22.6639,
+            -58.5171,
+            -31.5211
+          ],
+          "vertex": 86,
+          "gapMm": 7.0949
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            32.989,
+            -48.6498,
+            -15.3892
+          ],
+          "vertex": 420,
+          "gapMm": 3.8336
+        },
+        {
+          "label": "SPL97",
+          "sourceMm": [
+            35.7318,
+            -53.4242,
+            -24.5927
+          ],
+          "vertex": 299,
+          "gapMm": 2.0329
+        },
+        {
+          "label": "EDIM",
+          "sourceMm": [
+            34.2461,
+            -55.2565,
+            -23.4669
+          ],
+          "vertex": 271,
+          "gapMm": 0.0406
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "course",
+      "evidence": "MDCTA · distance A, common I-A branching",
+      "citations": [
+        "routes",
+        "anterior"
+      ],
+      "ordinateMm": [
+        -119.11,
+        -49.806
+      ],
+      "checkedSamples": 1123,
+      "totalSamples": 2684,
+      "outsideSamples": 1561,
+      "triangles": 1788,
+      "minGuardMm": 1.9192,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {
+        "SPL24": 599
+      }
+    },
+    {
+      "id": "GDPT",
+      "zh": "胫后动脉",
+      "en": "Posterior tibial artery",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "routes",
+      "note": "图中近侧短段示腘动脉延续与胫腓干，在腓动脉分出后向后内侧走行的才是胫后动脉。分支型与高度可变。 仅示走行，未确认该标本的分支或管径。",
+      "view": "supply",
+      "anchors": [
+        {
+          "label": "SPL71",
+          "sourceMm": [
+            21.4537,
+            -58.8339,
+            -31.3233
+          ],
+          "vertex": 5,
+          "gapMm": 2.9169
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            19.1045,
+            -57.1096,
+            -19.4036
+          ],
+          "vertex": 17,
+          "gapMm": 11.4579
+        },
+        {
+          "label": "GDAT",
+          "sourceMm": [
+            22.5345,
+            -67.7313,
+            -27.7559
+          ],
+          "vertex": 88,
+          "gapMm": 0.2114
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "course",
+      "evidence": "MDCTA · intervals A and B, type I-A",
+      "citations": [
+        "routes",
+        "popliteal"
+      ],
+      "ordinateMm": [
+        -121.294,
+        -61.455
+      ],
+      "checkedSamples": 0,
+      "totalSamples": 1798,
+      "outsideSamples": 1798,
+      "triangles": 1196,
+      "minGuardMm": null,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {}
+    },
+    {
+      "id": "GDFA",
+      "zh": "腓动脉",
+      "en": "Fibular artery",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "routes",
+      "note": "示自胫腓干分出、向外下斜行、沿腓骨内侧后方下行的近段。此段全在扫描外，未延长标本腓骨。 仅示走行，未确认该标本的分支或管径。",
+      "view": "supply",
+      "anchors": [
+        {
+          "label": "SPL97",
+          "sourceMm": [
+            31.5999,
+            -59.0239,
+            -32.6647
+          ],
+          "vertex": 7,
+          "gapMm": 39.6623
+        },
+        {
+          "label": "GDPT",
+          "sourceMm": [
+            20.2881,
+            -97.0844,
+            -25.4726
+          ],
+          "vertex": 20,
+          "gapMm": 0.1374
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "course",
+      "evidence": "MDCTA · tibioperoneal trunk length B",
+      "citations": [
+        "routes",
+        "distribution"
+      ],
+      "ordinateMm": [
+        -121.198,
+        -96.275
+      ],
+      "checkedSamples": 0,
+      "totalSamples": 878,
+      "outsideSamples": 878,
+      "triangles": 584,
+      "minGuardMm": null,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {}
+    },
+    {
+      "id": "GDAR",
+      "zh": "胫前返动脉",
+      "en": "Anterior tibial recurrent artery",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "anterior",
+      "note": "由骨间膜前方的胫前动脉向上，经胫骨前肌近侧绕至胫骨外侧髁前面。未封接到髌周网。 仅示走行，未确认该标本的分支或管径。",
+      "view": "network",
+      "anchors": [
+        {
+          "label": "GDAT",
+          "sourceMm": [
+            38.8333,
+            -52.4765,
+            -14.4066
+          ],
+          "vertex": 33,
+          "gapMm": 0.2874
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            45.611,
+            -38.6427,
+            -1.19
+          ],
+          "vertex": 256,
+          "gapMm": 0.4031
+        },
+        {
+          "label": "SPL24",
+          "sourceMm": [
+            41.4083,
+            -45.2856,
+            -6.572
+          ],
+          "vertex": 154,
+          "gapMm": 0.0624
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "course",
+      "evidence": "Anterior tibial artery · recurrent branches",
+      "citations": [
+        "anterior",
+        "distribution"
+      ],
+      "ordinateMm": [
+        -54.383,
+        -9.506
+      ],
+      "checkedSamples": 1928,
+      "totalSamples": 1928,
+      "outsideSamples": 0,
+      "triangles": 1284,
+      "minGuardMm": 0.7503,
+      "maxCorrectionMm": 1.4786,
+      "overlaySamplesByLabel": {
+        "SPL9": 356,
+        "SPL24": 742
+      }
+    },
+    {
+      "id": "GDPR",
+      "zh": "胫后返动脉",
+      "en": "Posterior tibial recurrent artery",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "recurrent",
+      "note": "可缺如。图示从胫前动脉穿骨间膜之前发出、沿腘肌深面上行的变异支。名称中的“后”并非指源自胫后动脉。 仅示走行，未确认该标本的分支或管径。",
+      "view": "deepFlow",
+      "anchors": [
+        {
+          "label": "GDAT",
+          "sourceMm": [
+            28.477,
+            -61.2965,
+            -25.3779
+          ],
+          "vertex": 14,
+          "gapMm": 0.0733
+        },
+        {
+          "label": "SPL22",
+          "sourceMm": [
+            25.6552,
+            -41.0352,
+            -27.5723
+          ],
+          "vertex": 422,
+          "gapMm": 1.0421
+        },
+        {
+          "label": "SPL96",
+          "sourceMm": [
+            28.0757,
+            -36.9631,
+            -30.0782
+          ],
+          "vertex": 543,
+          "gapMm": 0.4003
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "variant",
+      "evidence": "Posterior tibial recurrent · inconstant pre-interosseous branch",
+      "citations": [
+        "recurrent",
+        "distribution"
+      ],
+      "ordinateMm": [
+        -62.286,
+        -37.337
+      ],
+      "checkedSamples": 1442,
+      "totalSamples": 1634,
+      "outsideSamples": 192,
+      "triangles": 1088,
+      "minGuardMm": 0.776,
+      "maxCorrectionMm": 0.132,
+      "overlaySamplesByLabel": {}
+    },
+    {
+      "id": "GDCF",
+      "zh": "旋腓骨支",
+      "en": "Circumflex fibular branch",
+      "layer": "vessel",
+      "plate": 499,
+      "reference": "fibular",
+      "note": "示从胫腓干发出的方向及腓骨颈外侧弧段。比目鱼肌附着附近走廊不清，留空。起源可变，亦可来自胫前动脉。 仅示走行，未确认该标本的分支或管径。",
+      "view": "deepFlow",
+      "anchors": [
+        {
+          "label": "SPL97",
+          "sourceMm": [
+            55.3322,
+            -45.6016,
+            -35.64
+          ],
+          "vertex": 225,
+          "gapMm": 0.9226
+        },
+        {
+          "label": "GDPT",
+          "sourceMm": [
+            21.0964,
+            -74.517,
+            -29.6585
+          ],
+          "vertex": 14,
+          "gapMm": 0.619
+        }
+      ],
+      "side": "left",
+      "review": "pending",
+      "method": "Orientation guide, not a measured tissue or boundary.",
+      "guideType": "variant",
+      "evidence": "Circumflex fibular branch · recurrent course",
+      "citations": [
+        "fibular",
+        "distribution"
+      ],
+      "ordinateMm": [
+        -76.47,
+        -31.577
+      ],
+      "checkedSamples": 1718,
+      "totalSamples": 2386,
+      "outsideSamples": 668,
+      "triangles": 1588,
+      "minGuardMm": 1.2655,
+      "maxCorrectionMm": 0.0,
+      "overlaySamplesByLabel": {}
     },
     {
       "id": "LM36",
@@ -2475,9 +3406,9 @@
   ],
   "model": {
     "file": "teaching.glb.gz",
-    "sha256": "937b845ea8c17c3b465f23e12ec87b6f22a21f913e19feb8df9799aa5f46188d",
-    "bytes": 808322,
-    "glbBytes": 1259572,
-    "glbSha256": "ad0dbad6b273b77eba5af89b2a3888e423b9a57f05933ea0a34742ea91afec9a"
+    "sha256": "3f4acb771fab2c9c33ab277d6d6f6c3bff8b2bbe62474d26700fa4243d48029a",
+    "bytes": 1107190,
+    "glbBytes": 1744928,
+    "glbSha256": "e0fdb910b5a2c16326f4eef462e2986f9870934a4e365c5419e292d149c8972c"
   }
 }

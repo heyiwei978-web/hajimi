@@ -72,17 +72,25 @@ function publishKnee(emit) {
       new Set(supplement.parts.map(p => p.id)).size !== supplement.parts.length) {
     throw new Error('Unverified teaching surfaces');
   }
+  const edgeInfo = JSON.parse(read(root + 'edges.json'));
+  if (edgeInfo.notice !== notice || edgeInfo.source !== spl.archiveSha256 ||
+      edgeInfo.model !== supplement.model.sha256 || edgeInfo.review !== 'pending') {
+    throw new Error('Unmatched display corrections');
+  }
+  for (const quality of ['native', 'mobile']) {
+    models[quality].edges = asset(edgeInfo[quality], 'edges-' + quality + '.bin.gz');
+  }
   const teachingUrl = emit('spl-teaching.json', JSON.stringify(supplement));
   const teaching = asset(supplement.model, 'teaching.glb.gz');
   for (const model of Object.values(models)) model.teaching = teaching;
   for (const p of supplement.parts) {
     if (p.review !== 'pending' || p.side !== 'left' || (p.parent
       ? !parts.some(other => other.id === p.parent) || p.positionMm.length !== 3
-      : !p.id.startsWith('ED') || !supplement.references[p.reference] || !p.anchors.length)) {
+      : !p.id.startsWith(p.guideType ? 'GD' : 'ED') || !supplement.references[p.reference] || !p.anchors.length)) {
       throw new Error('Invalid teaching part');
     }
     parts.push({id: p.id, en: p.en, zh: p.zh, plate: p.plate, layer: p.layer, side: p.side,
-      positionMm: p.positionMm, parent: p.parent, note: p.note, view: p.view,
+      guideType: p.guideType, positionMm: p.positionMm, parent: p.parent, note: p.note, view: p.view,
       ref: supplement.references[p.reference], teaching: true, spl: true});
   }
   return {parts, models, url, teachingUrl, notice};

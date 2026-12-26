@@ -18,6 +18,7 @@ from scipy import ndimage as nd
 from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 
+from guides import REFERENCES as GUIDE_REFS, build_guides
 from compare import load, ROOT
 from convert import check, encode_glb, sha
 HASH = '77bf29363f0659068ad72b9604adbc4030b1b8ba9a2c5f0ed28c4e9b626fa0a3'
@@ -35,6 +36,7 @@ def verify_grid(raw):
 OUT = ROOT / 'spl'
 SPL = json.loads((OUT / 'manifest.json').read_text(encoding='utf8'))
 REFERENCES = {
+    **GUIDE_REFS,
     'extensor': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2772911/',
     'retinacula': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8834464/',
     'lateral': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2764350/',
@@ -149,16 +151,24 @@ def band(points, width, axis, depth, drape=None, **opts):
     return sheet(np.stack([pts-extent, pts, pts+extent], axis=1), depth, drape, **opts)
 
 
-def add(name, zh, en, layer, plate, ref, relation, view, labels, mesh):
-    key = 'ED' + name
+def add(name, zh, en, layer, plate, ref, relation, view, labels, mesh, *,
+        guide_type=None, locator=None, refs=()):
+    key = ('GD' if guide_type else 'ED') + name
     v = mesh.vertices.copy()
     if not mesh.is_winding_consistent:
         mesh.fix_normals()
     check(mesh.is_watertight and mesh.is_winding_consistent, key)
     before = v.copy()
     for _ in range(9):
-        gap = (.65 if layer in ('synovium', 'membrane') or key == 'EDMD' else .27) - xyz_at(FIELD, v)
-        hit = gap > .005
+        target = .65 if layer in ('synovium', 'membrane') or key == 'EDMD' else .27
+        if guide_type and layer == 'vessel':
+            target = .78
+        gap = target - xyz_at(FIELD, v)
+        # A drawn joint-line contour lies on the surface by construction.
+        # Outside the volume there is no field: never extrapolate end slices.
+        if key == 'GDJC':
+            break
+        hit = (gap > .005) & (abs(v[:, 1]) <= 59)
         if not hit.any():
             break
         out = np.stack([xyz_at(g, v[hit]) for g in GRAD], axis=1)
@@ -175,16 +185,30 @@ def add(name, zh, en, layer, plate, ref, relation, view, labels, mesh):
         anchors.append(dict(label='SPL'+str(i) if isinstance(i, int) else i, sourceMm=POS[i][ix[j]].round(4).tolist(),
                             vertex=int(j), gapMm=round(float(d[j]), 4)))
     points = np.vstack([v, mesh.triangles_center])
-    p = xyz_at(FIELD, points)
-    print(key, 'move/max', round(float(distances.max()), 2), 'min', round(float(p.min()), 2),
+    scope = abs(points[:, 1]) <= 59
+    if key == 'GDJC':
+        scope[:] = False
+    p = xyz_at(FIELD, points[scope])
+    clearance = round(float(p.min()), 4) if len(p) else None
+    annotation = {}
+    if guide_type:
+        check(all(r in REFERENCES for r in refs), key)
+        annotation = dict(guideType=guide_type, evidence=locator, citations=refs,
+                          ordinateMm=[round(float(y), 3) for y in (v[:, 1].min(), v[:, 1].max())],
+                          checkedSamples=int(scope.sum()), totalSamples=len(points),
+                          outsideSamples=int((abs(points[:, 1]) > 59).sum()))
+    elif key in ('EDMR', 'EDLR', 'EDOP'):
+        annotation['citations'] = [ref, 'bands' if key == 'EDOP' else 'retinacular' if key == 'EDMR' else 'retinacula']
+    print(key, 'move/max', round(float(distances.max()), 2), 'min', clearance,
           'near', [a['gapMm'] for a in anchors])
-    if p.min() < 0:
-        print('Check', points[np.argmin(p)])
-    check(p.min() >= 0 and key not in MESHES and ref in REFERENCES, key)
+    if len(p) and p.min() < 0:
+        print('Check', points[scope][np.argmin(p)])
+    check((not len(p) or p.min() >= 0) and key not in MESHES and ref in REFERENCES, key)
     PARTS.append(dict(id=key, zh=zh, en=en, layer=layer, plate=plate, reference=ref,
                       note=relation, view=view, anchors=anchors, side='left', review='pending',
-                      method='Original guided loft in SPL coordinates. Not a segmentation.',
-                      triangles=len(mesh.faces), minGuardMm=round(float(p.min()), 4),
+                      method=('Orientation guide, not a measured tissue or boundary.' if guide_type else
+                              'Original guided loft in SPL coordinates. Not a segmentation.'),
+                      **annotation, triangles=len(mesh.faces), minGuardMm=clearance,
                       maxCorrectionMm=round(float(distances.max()), 4)))
     MESHES[key] = mesh
     POS[key] = v
@@ -218,26 +242,28 @@ def anterior():
               2.4, ([1, 0, .2], [95, 96, 83, 81, 9], .42), taper=.56))
     add('MR', '髌内侧支持带', 'Medial patellar retinaculum', 'retinaculum', 493, 'retinacula',
         '由股内侧肌腱膜沿髌骨内缘向内侧关节囊展开，远端延向胫骨前内侧。', 'whole', [98, 13, 96],
-        sheet([[[-4, 34, 40], [-9, 32, 40], [-16, 30, 37], [-23, 26, 34]],
-               [[-8, 26, 44], [-14, 25, 41], [-26, 19, 34], [-36, 11, 18]],
-               [[-8, 19, 43], [-17, 16, 40], [-32, 8, 28], [-41, 3, 6]],
-               [[-3, 9, 39], [-14, 5, 35], [-27, -1, 25], [-39, -8, 6]],
-               [[1, -1, 36], [-11, -5, 32], [-25, -12, 22], [-34, -18, 5]],
-               [[6, -14, 31], [-4, -19, 25], [-17, -23, 17], [-24, -27, 7]],
-               [[10, -27, 22], [3, -30, 20], [-7, -32, 16], [-17, -31, 11]],
-               [[10, -35, 17], [5, -37, 17], [-1, -36, 16], [-10, -34, 13]]],
-              1.6, ([-.6, 0, 1], [95, 96, 83, 9, 82], .72), n=44, w=26))
+        # Thin anterior confluence and a broad transverse extension. The
+        # medial gutter and the fat pad remain visible through the apron.
+        sheet([[[-5, 34, 40], [-10, 33, 40], [-14, 31, 38], [-18, 28, 36]],
+               [[-8, 28, 44], [-14, 25, 41], [-23, 22, 35], [-31, 16, 23]],
+               [[-8, 21, 43], [-17, 17, 40], [-29, 13, 29], [-40, 6, 6]],
+               [[-6, 13, 40], [-15, 9, 37], [-29, 4, 26], [-41, 0, 4]],
+               [[-1, 4, 38], [-13, -2, 33], [-25, -6, 24], [-37, -9, 5]],
+               [[5, -10, 33], [-5, -14, 28], [-14, -18, 23], [-24, -22, 10]],
+               [[9, -25, 24], [3, -26, 22], [-4, -29, 19], [-11, -31, 14]],
+               [[12, -34, 19], [8, -35, 18], [4, -35, 17], [1, -34, 16]]],
+              .73, ([-.6, 0, 1], [95, 96, 83, 9, 82], .5), n=44, w=26, taper=.09))
     add('LR', '髌外侧支持带', 'Lateral patellar retinaculum', 'retinaculum', 493, 'lateral',
         '股外侧肌下方，连于髌外缘、髂胫束和外侧囊壁。与内侧分开显示。', 'whole', [98, 12, 'EDIT'],
-        sheet([[[26, 37, 34], [30, 40, 28], [33, 40, 21], [34, 40, 10]],
+        sheet([[[26, 37, 34], [29, 38, 30], [31, 39, 27], [33, 40, 22]],
                [[32, 32, 32], [33, 33, 29], [37, 31, 22], [40, 28, 8]],
                [[33, 24, 32], [36, 23, 28], [39, 20, 21], [43, 16, 5]],
                [[31, 14, 33], [36, 13, 28], [40, 10, 22], [44, 4, 5]],
                [[30, 3, 34], [36, 1, 31], [42, -1, 22], [46, -9, 6]],
-               [[33, -10, 32], [38, -12, 26], [44, -15, 17], [48, -20, 5]],
+               [[32, -8, 32], [39, -11, 26], [44, -14, 17], [48, -18, 5]],
                [[35, -25, 22], [39, -27, 17], [44, -28, 11], [46, -29, 4]],
-               [[36, -33, 15], [38, -34, 13], [41, -33, 10], [44, -31, 6]]],
-              1.6, ([1, 0, .85], [95, 96, 83, 9, 81], .7), n=40, w=20))
+               [[32, -37, 15], [34, -37, 14], [36, -36, 13], [38, -35, 12]]],
+              .68, ([1, 0, .85], [95, 96, 83, 9, 81], .46), n=40, w=20, taper=.09))
     add('SF', '髌上脂肪体', 'Suprapatellar fat pad', 'pad', 498, 'fat',
         '在股四头肌腱深面、髌上隐窝前方，沿髌底上缘呈楔形。', 'recess', [98, 'EDQT'],
         band([[13, 44, 33], [14, 46, 33], [14, 49, 32], [14, 53, 32]],
@@ -254,20 +280,25 @@ def posterior():
              [5, 7, 8, 9, 10], [1, 0, 0], 3.8))
     add('OP', '腘斜韧带', 'Oblique popliteal ligament', 'ligament', 497, 'oblique',
         '由半膜肌腱扩展向外上斜跨囊后壁，至股骨外侧髁后方。又名斜腘韧带。', 'posterior', ['EDSM', 95],
-        band([[-27, -23, -31], [-17, -20, -30], [-4, -14, -31], [7, -8, -35],
-              [15, -1, -38], [21, 5, -38], [23, 9, -35]],
-             [5, 9, 11, 13, 14, 12, 8], [0, 1, 0], 1.7,
-             ([0, 0, -1], [95, 96, 83, 81, 82, 32], .6), n=38))
+        # Variable upper expansion, tapering centrally between insertions.
+        sheet([[[-27, -26, -30], [-26, -22, -32], [-25, -18, -33]],
+               [[-17, -23, -30], [-17, -19, -32], [-17, -16, -31]],
+               [[-4, -17, -31], [-5, -14, -31], [-6, -11, -30]],
+               [[9, -11, -34], [7, -8, -36], [5, -5, -35]],
+               [[18, -6, -38], [15, -1, -39], [12, 2, -37]],
+               [[24, -2, -36], [21, 5, -39], [18, 9, -38]],
+               [[27, 2, -35], [25, 8, -36], [22, 13, -35]]], 1.02,
+              ([0, 0, -1], [95, 96, 83, 81, 82, 32], .55), n=42, taper=.1))
     add('AR', '腘弓状韧带', 'Arcuate popliteal ligament', 'ligament', 498, 'arcuate',
         '从腓骨头后方弓跨腘肌腱，向内汇入关节囊后壁。示典型内侧弓束，分支有变异。', 'posterior', [97, 44, 'EDOP'],
         band([[43, -31, -46], [40, -24, -44], [35, -17, -42], [29, -9, -39],
               [23, -9, -39], [18, -15, -41], [13, -18, -40]],
-             [5, 5, 6, 8, 8, 7, 4], [1, 1, 0], 1.6,
+             [3.8, 3.2, 3.5, 4.7, 4.5, 3.3, 2.7], [1, 1, 0], .94,
              ([0, 0, -1], [95, 96, 44, 81], .58)))
     add('FH', '腓骨头后韧带', 'Posterior superior tibiofibular ligament', 'ligament', 498, 'arcuate',
         '横过近侧胫腓关节后方，连接腓骨头后面和胫骨外侧髁后缘。', 'posterior', [97, 96],
         band([[39, -30, -43], [36, -29, -42], [32, -27, -40], [29, -25, -37]],
-             [6, 7, 6, 5], [0, 1, 0], 1.4, n=16))
+             [4.8, 5.8, 4.8, 4.2], [0, 1, 0], .91, n=16))
     add('PL', '跖肌近段', 'Plantaris, proximal belly', 'muscle', 497, 'posterior',
         '股骨外侧髁上区起，向内下经腓肠肌外侧头深面。仅示近段，细腱不作延长。', 'posterior', [95, 21],
         band([[27, 24, -16], [28, 20, -28], [29, 15, -36], [30, 8, -39],
@@ -295,17 +326,20 @@ def bursae():
     def sac(name, zh, en, plate, note, view, labels, pts, sizes, axis, depth, drape=None):
         add(name, zh, en, 'bursa', plate, 'bursae' if plate != 495 else 'recess',
             note + ' 示潜在间隙，厚度仅为辨认。', view, labels,
-            band(pts, sizes, axis, depth, drape, n=20, w=12, taper=.08))
+            band(pts, [sizes[0]*.28, *sizes[1:-1], sizes[-1]*.26], axis, depth*.39,
+                 drape, n=28, w=16, taper=.04))
 
     sac('SP', '髌上囊', 'Suprapatellar recess', 494, '股四头肌腱与股骨之间，自髌底后方向上延伸。',
         'recess', [95, 'EDSF', 'EDAG'], [[12, 34, 24], [11, 40, 25], [11, 45, 26], [10, 49, 26], [10, 52, 25]],
         [18, 31, 34, 29, 12], [1, 0, -.08], 2.5, ([0, 0, 1], [95, 83], .45))
     sac('PP', '髌前皮下囊', 'Subcutaneous prepatellar bursa', 498, '在髌骨前方、皮下，贴近髌前面。',
-        'bursae', [98], [[12, 10, 44], [11, 15, 45], [10, 24, 47], [10, 31, 46], [12, 36, 42]],
-        [7, 20, 27, 24, 9], [1, 0, -.16], 1.8, ([0, 0, 1], [98, 35], 1))
+        'bursae', [98], [[13, 9, 43], [12, 13, 44], [11, 20, 45], [11, 25, 46],
+                        [10, 31, 45], [7, 35, 44], [5, 37, 42]],
+        [6, 14, 24, 27, 22, 11, 6], [1, 0, -.16], 1.8, ([0, 0, 1], [98, 35], .51))
     sac('IP', '髌下皮下囊', 'Superficial infrapatellar bursa', 498, '在胫骨粗隆和髌韧带远端的浅面。',
-        'bursae', [35, 96], [[25, -52, 19], [25, -47, 20], [24, -41, 22], [23, -35, 24]],
-        [5, 15, 16, 5], [1, 0, -.18], 1.5, ([0, 0, 1], [96, 35], .9))
+        'bursae', [35, 96], [[25, -52, 19], [25, -48, 19], [25, -43, 21], [24, -39, 22],
+                   [22, -35, 23], [20, -32, 23]],
+        [4, 11, 15, 14, 9, 4], [1, 0, -.18], 1.5, ([0, 0, 1], [96, 35], .9))
     sac('DI', '髌下深囊', 'Deep infrapatellar bursa', 498, '在髌韧带远端与胫骨前面之间，位于髌下脂肪体下方。',
         'deepBursa', [35, 96], [[23, -37, 18], [23, -34, 18], [22, -30, 18.3], [21, -27, 18.5]],
         [5, 15, 19, 8], [1, 0, -.12], 1.35, ([0, 0, 1], [96], .7))
@@ -359,7 +393,7 @@ def capsule():
     delta = unit((rows - [4, 0, -6]) * [1, 0, 1])
     add('CA', '膝关节囊纤维层', 'Fibrous capsule of knee', 'membrane', 493, 'posterior',
         '沿股骨和胫骨关节缘包绕两侧与后壁，前方在伸膝装置处开放。示意囊壁，未还原全部返折。',
-        'capsule', [95, 96, 81, 82, 'EDOP'], sheet(rows + 1.9*delta, 1.15, n=42, w=96))
+        'capsule', [95, 96, 81, 82, 'EDOP'], sheet(rows + 1.79*delta, .86, n=42, w=96))
     syn = rows + .92*delta
     syn[0, :, 1] -= 3
     syn[-1, :, 1] += 3
@@ -492,6 +526,27 @@ def medial():
              1.19, [0, 0, 1], 1.19, n=56, w=8, taper=.85))
 
 
+def check_guides(grid):
+    # Separate, unsmoothed check against the original 512 x 512 x 119 label
+    # lattice. These are overlay samples, not volumetric collision estimates.
+    for part in PARTS:
+        key = part['id']
+        if not part.get('guideType'):
+            continue
+        m = MESHES[key]
+        points = np.vstack([m.vertices, m.triangles_center])
+        x, y, z = points[abs(points[:, 1]) <= 59].T
+        codes, count = np.unique(nd.map_coordinates(
+            grid, (59+y, 255.5+z/SP, 255.5+x/SP), order=0), return_counts=True)
+        labels = {int(k): int(n) for k, n in zip(codes, count) if k}
+        part['overlaySamplesByLabel'] = {f'SPL{k}': n for k, n in labels.items()}
+        if key in ('GDPF', 'GDPR', 'GDCF'):
+            check(not labels, key + ' overlaps ' + str(labels))
+        if part['layer'] == 'vessel':
+            # A drawn anterior branch may run in tibialis anterior or fat.
+            check(set(labels).issubset({9, 24}), key + ' overlaps ' + str(labels))
+
+
 def build(archive):
     global FIELD, GRAD
     check(sha(archive.read_bytes()) == HASH == SPL['archiveSha256'], 'SPL source mismatch')
@@ -509,12 +564,14 @@ def build(archive):
     capsule()
     arteries()
     medial()
+    build_guides(POS, snap, sheet, band, add)
+    check_guides(grid)
     landmarks()
     raw = encode_glb({k: m.copy().apply_scale(.001) for k, m in MESHES.items()}, SPL['notice'])
     data = gzip.compress(raw, compresslevel=9, mtime=0)
     target = OUT / 'teaching.glb.gz'
     target.write_bytes(data)
-    record = dict(version=1, review='pending', notice=SPL['notice'], side='left',
+    record = dict(version=2, review='pending', notice=SPL['notice'], side='left',
                   source='Original educational reconstruction, not an MRI segmentation',
                   splArchiveSha256=HASH, references=REFERENCES, parts=PARTS,
                   model=dict(file=target.name, sha256=sha(data), bytes=len(data),
