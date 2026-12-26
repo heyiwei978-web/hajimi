@@ -4,6 +4,7 @@ import {
 } from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {appearance, declarations, setFinish, surface} from './anatomy-materials.mjs';
 
 // Read-only display correction, in the vertex order of one source LOD.
 // On switching to the segmentation or section restore the original buffers.
@@ -118,9 +119,10 @@ function edgeCoverage(renderer, camera) {
       }`
   }));
   pass.frustumCulled = false;
-  return () => {
+  return crisp => {
     const {width, height} = renderer.domElement;
-    const pixels = Math.min(4., .00050 * height * camera.zoom / (camera.top - camera.bottom));
+    const scale = height * camera.zoom / (camera.top - camera.bottom);
+    const pixels = crisp ? Math.min(1.85, .00029 * scale) : Math.min(4., .00050 * scale);
     if (pixels < .65) return;
     if (source?.image.width !== width || source.image.height !== height) {
       source?.dispose();
@@ -143,6 +145,7 @@ function tissue(mesh, layer, color) {
     vertexColors: Boolean(mesh.geometry.attributes.color)
   });
   const uniforms = mesh.userData.ink = {
+    ...appearance(mesh, layer),
     accent: {value: 0}, slab: {value: 0}, pointMm: {value: new Vector3(0, 0, 1000)}
   };
   const film = ['retinaculum', 'membrane', 'synovium', 'bursa'].includes(layer);
@@ -151,8 +154,8 @@ function tissue(mesh, layer, color) {
     shader.vertexShader = 'varying vec3 localMm;\n' + shader.vertexShader.replace(
       '#include <begin_vertex>', '#include <begin_vertex>\nlocalMm = position * 1000.0;'
     );
-    shader.fragmentShader = 'varying vec3 localMm; uniform vec3 pointMm; uniform float accent, slab;\n' +
-      shader.fragmentShader.replace('#include <opaque_fragment>', `
+    shader.fragmentShader = declarations + 'varying vec3 localMm; uniform vec3 pointMm; uniform float accent, slab;\n' +
+      shader.fragmentShader.replace('#include <normal_fragment_maps>', surface).replace('#include <opaque_fragment>', `
         float rim = smoothstep(.49, .96, 1.0 - abs(normal.z));
         outgoingLight *= 1.0 + accent * (.055 + rim * .28);
         outgoingLight += vec3(.19, .24, .26) * accent * rim;
@@ -164,7 +167,7 @@ function tissue(mesh, layer, color) {
         outgoingLight = mix(outgoingLight, vec3(1.), 1.-smoothstep(.15,.43, abs(dist-3.15)));
         if (${film ? 'true' : 'false'}) {
           // Grazing light on a thin membrane. Preserve the user's opacity
-          // at zero; never introduce a painted fibre or texture.
+          // at zero.
           float grazing = smoothstep(.22, .92, 1. - abs(normal.z));
           outgoingLight *= 1. + .35 * grazing;
           diffuseColor.a *= 1. - (1. - grazing) * .22 * (1. - diffuseColor.a);
@@ -342,10 +345,10 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   }
 
   const cover = edgeCoverage(renderer, camera);
-  let refineEdges = false;
+  let refineEdges = false, polished = false;
   function drawScene() {
     renderer.render(scene, camera);
-    if (refineEdges) cover();
+    if (refineEdges) cover(polished);
   }
 
   // Static while idle. Controls, resize and state changes share a single frame.
@@ -373,7 +376,9 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   function resize() {
     if (!model || !canvas.clientHeight) return;
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    const half = Math.max(model.height, model.width * h / w) / 2;
+    // The tall expanded view has no side panels beside the knee.
+    const width = model.spl && canvas.closest('dialog[open]') && h > w ? model.width * .91 : model.width;
+    const half = Math.max(model.height, width * h / w) / 2;
     camera.top = half;
     camera.bottom = -half;
     camera.right = half * w / h;
@@ -534,11 +539,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     if (model !== next) {
       const previous = model;
       model = next;
-      const fine = model.fine;
-      renderer.shadowMap.enabled = Boolean(fine);
-      fill.intensity = fine ? 1.04 : 1.25;
-      light.intensity = fine ? 2.48 : 2.4;
-      rim.intensity = fine ? 1.55 : 1.45;
+      renderer.shadowMap.enabled = Boolean(model.fine);
       if (previous) {
         // Keep the orbit and zoom for direct density comparisons. Each scene
         // uses its own measured joint centre, with no registration of meshes.
@@ -550,8 +551,13 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
     return unavailable;
   }
-  function style({selected, hidden, solo, opacity, pierce, labels, slice, landmark, teaching, preset}) {
+  function style({selected, hidden, solo, opacity, pierce, labels, slice, landmark, teaching, preset, atlas}) {
     const cut = slice != null;
+    polished = Boolean(atlas && (teaching || model.context) && !cut);
+    fill.intensity = polished ? .91 : model.fine ? 1.04 : 1.25;
+    light.intensity = polished ? 2.78 : model.fine ? 2.48 : 2.4;
+    rim.intensity = polished ? 1.72 : model.fine ? 1.55 : 1.45;
+    light.shadow.intensity = polished ? .66 : .52;
     refineEdges = Boolean(teaching && model.spl && !cut && !landmark);
     location = landmark;
     mapPoints = teaching && (preset === 'skeleton' || Boolean(landmark));
@@ -560,6 +566,8 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     for (const mesh of root.children) {
       mesh.visible = !hidden.has(mesh.name) && (!solo || selected === mesh.name);
       const material = mesh.material;
+      material.color.setHex(colorFor(mesh.userData.layer, mesh.name));
+      setFinish(mesh.userData.ink, polished, canvas.clientWidth < 500);
       const through = pierce && mesh.userData.layer !== 'bone';
       mesh.userData.pickable = !through;
       const {accent, slab, pointMm} = mesh.userData.ink;

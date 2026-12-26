@@ -16,7 +16,10 @@
   const guideColors = {GDPF: 0xff8067, GDRF: 0x9fcff7, GDBL: 0xffa758, GDBS: 0xffcd87, GDOF: 0xf1b16f, GDJC: 0xffb35d,
     GDAS: 0xffb35d, GDPT: 0xfc7d6d, GDAT: 0xfc7d6d, GDFA: 0xfc7d6d, GDAR: 0xfc7d6d,
     GDDG: 0xfc7d6d, GDPN: 0xfc7d6d, GDPR: 0xffa339, GDCF: 0xffa339};
-  const colorFor = (layer, id) => guideColors[id] || palette[['SPL72', 'SPL77', 'SPL78'].includes(id) ? 'vein'
+  const atlasPalette = {...palette, bone: 0xf5e5d3, muscle: 0xb85140, tendon: 0x9ab8d4,
+    cartilage: 0x83d1e3, ligament: 0x9882bc, retinaculum: 0x74a491, pad: 0xe5a33b};
+  let colors = palette;
+  const colorFor = (layer, id) => guideColors[id] || colors[['SPL72', 'SPL77', 'SPL78'].includes(id) ? 'vein'
     : ['SPL35', 'UM13'].includes(id) ? 'tendon' : layer];
   const groups = Object.keys(layers).filter(id => id !== 'landmark');
   const allLayers = [...new Set(parts.filter(p => p.spl && !p.teaching).map(p => p.layer))];
@@ -30,9 +33,15 @@
     dot.setAttribute('cx', 6);
     dot.setAttribute('cy', 6);
     dot.setAttribute('r', 5);
-    dot.setAttribute('fill', '#' + colorFor(layer, id).toString(16).padStart(6, '0'));
+    dot.dataset.tissue = layer;
+    if (id) dot.dataset.swatchId = id;
+    tint(dot);
     node.append(dot);
     return node;
+  }
+  function tint(dot) {
+    const {tissue, swatchId: id} = dot.dataset;
+    dot.setAttribute('fill', '#' + colorFor(tissue, id).toString(16).padStart(6, '0'));
   }
   for (const layer of groups) $(layer).prepend(swatch(layer));
   $('vessel').prepend(swatch('vein'));
@@ -123,7 +132,7 @@
   for (const row of plates) plate.add(new Option('图 ' + row.n + ' · ' + row.view, row.n));
   const camera = document.querySelector('.ana-camera');
   const tabs = document.querySelectorAll('[data-view]');
-  const state = {labels: true, hidden: new Set(), opacity: new Map(), layers: new Set()};
+  const state = {atlas: true, labels: true, hidden: new Set(), opacity: new Map(), layers: new Set()};
   let scene, request, mode, available = true;
   const slow = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
   let flat = slow;
@@ -230,6 +239,16 @@
     const long = longView();
     const high = spl ? native : detailedView();
     const isTeaching = augmented();
+    const hasFinish = active && (isTeaching || long);
+    $('finishNote').hidden = !hasFinish;
+    $('finishNote').textContent = state.atlas ? '教学材质示意，非 MRI/组织学测量' : '图层纯色 · 材质示意已关闭';
+    colors = hasFinish && state.atlas ? atlasPalette : palette;
+    $('layers').querySelectorAll('circle').forEach(tint);
+    $('finish').hidden = !hasFinish;
+    $('finish').textContent = state.atlas ? '纯色' : '材质';
+    $('finish').title = state.atlas ? '切换图层纯色' : '显示图谱材质';
+    $('expand').hidden = !active || !dialog.showModal;
+    if (mode === 'flat' && dialog.open) dialog.close();
     const target = effectiveId(p);
     const landmark = p.parent ? p : null;
     $('mri').setAttribute('aria-pressed', String(spl && !teaching));
@@ -257,6 +276,8 @@
           : state.preset === 'cavity' ? '仅示间隙，不表示腔体厚度' : '位置和范围非实测');
     }
     if (state.rawFallback && isTeaching && active) $('modelInfo').textContent += ' · 边缘校正不可用';
+    if (hasFinish) $('modelInfo').textContent += ' · ' + $('finishNote').textContent;
+    $('expandedSource').textContent = long ? '独立右膝长段' : isTeaching ? '左膝 · 含教学重建与示意' : spl ? '左膝 · MRI 原分割' : views[state.view];
     $('preset').hidden = !spl;
     $('preset').value = state.preset;
     $('preset').disabled = !active;
@@ -680,6 +701,25 @@
   }
   $('angle').onchange = event => changeAngle(event.target.value);
   $('homeView').onclick = () => changeAngle('front');
+  const dialog = $('theatre');
+  const screen = canvas.closest('.ana-screen');
+  const stage = screen.parentElement;
+  $('expand').onclick = () => {
+    if (dialog.open) return dialog.close();
+    dialog.prepend(screen);
+    $('expand').textContent = '收起';
+    dialog.showModal();
+    $('expand').focus({preventScroll: true});
+  };
+  dialog.onclose = () => {
+    stage.prepend(screen);
+    $('expand').textContent = '展开';
+    $('expand').focus({preventScroll: true});
+  };
+  $('finish').onclick = () => {
+    state.atlas = !state.atlas;
+    render();
+  };
   $('labels').onclick = () => {
     state.labels = !state.labels;
     render();

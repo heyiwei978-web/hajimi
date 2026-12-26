@@ -18,7 +18,9 @@ function publishViewer(emit) {
   const utils = emit('geometry.js', addon('utils/BufferGeometryUtils.js'));
   const loader = emit('gltf.js', addon('loaders/GLTFLoader.js').replace('../utils/BufferGeometryUtils.js', utils));
   const orbit = emit('orbit.js', addon('controls/OrbitControls.js'));
+  const surface = emit('materials.js', read('../js/anatomy-materials.mjs').replace("from 'three'", "from '" + three + "'"));
   return emit('viewer.js', read('../js/anatomy-viewer.mjs')
+    .replace('./anatomy-materials.mjs', surface)
     .replace("from 'three'", "from '" + three + "'")
     .replace('three/addons/loaders/GLTFLoader.js', loader)
     .replace('three/addons/controls/OrbitControls.js', orbit));

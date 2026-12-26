@@ -60,26 +60,30 @@
           </svg>
         </div>
         <span id="orientation"></span>
-        <select id="angle" aria-label="观察方向和关节面" hidden>
-          <option value="free" disabled>自由视角</option>
-          <option value="front">前面</option>
-          <option value="back">后面</option>
-          <option value="oblique" hidden>后外侧</option>
-          <option value="top" hidden>上面</option>
-          <option value="bottom" hidden>下面</option>
-          <optgroup id="sides" label="膝周">
-            <option value="medial">内侧</option>
-            <option value="lateral">外侧</option>
-          </optgroup>
-          <optgroup id="surfaces" label="单独观察骨面">
-            <option value="tibia">胫骨平台</option>
-            <option value="femur">股骨远端</option>
-            <option value="patella">髌骨后面</option>
-          </optgroup>
-        </select>
-        <button id="labels" aria-pressed="true" hidden>标注</button>
+        <div class="ana-toolbar">
+          <select id="angle" aria-label="观察方向和关节面" hidden>
+            <option value="free" disabled>自由视角</option>
+            <option value="front">前面</option>
+            <option value="back">后面</option>
+            <option value="oblique" hidden>后外侧</option>
+            <option value="top" hidden>上面</option>
+            <option value="bottom" hidden>下面</option>
+            <optgroup id="sides" label="膝周">
+              <option value="medial">内侧</option>
+              <option value="lateral">外侧</option>
+            </optgroup>
+            <optgroup id="surfaces" label="单独观察骨面">
+              <option value="tibia">胫骨平台</option>
+              <option value="femur">股骨远端</option>
+              <option value="patella">髌骨后面</option>
+            </optgroup>
+          </select>
+          <button id="finish" hidden>纯色</button>
+          <button id="expand" aria-controls="theatre" hidden>展开</button>
+          <button id="labels" aria-pressed="true" hidden>标注</button>
+          <button id="dimension" hidden>切换二维</button>
+        </div>
         <button id="pierce" aria-pressed="false" hidden>透视选骨</button>
-        <button id="dimension" hidden>切换二维</button>
         <div class="ana-camera" hidden>
           <button id="larger" aria-label="放大">＋</button>
           <button id="smaller" aria-label="缩小">−</button>
@@ -188,6 +192,11 @@
       <div id="parts"></div>
     </section>
   </div>
+  <dialog id="theatre" aria-label="展开解剖观察区">
+    <p id="expandedSource"></p>
+    <p>解剖教学示意，非患者模型，待医学审核</p>
+    <p id="finishNote">教学材质示意，非 MRI/组织学测量</p>
+  </dialog>
   <footer class="ana-credit">
     <p>左膝教学版在同一坐标系叠加解剖教学重建（非 MRI 分割）。浅蓝灰示肌腱及髌韧带，紫色示其余韧带，绿色示髌支持带。表面定位仅供导航。教学版对接缝法线与游离软组织毛边作限幅校正，路径、薄层和区域示意并非实测。用「原分割」查看未补建的扫描范围。仅供研究教学，禁用于诊疗、测量或手术规划。<a id="teachingManifest" download href="TEACHING_URL">补建与定位依据</a></p>
     <p>左膝 MRI · <a href="https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html" target="_blank" rel="noreferrer">SPL Knee Atlas ↗</a>（2015） · Jen Richolt、Marianna Jakab、Ron Kikinis。分割面经坐标转换，轻量版另经简化。独立于下列骨肌模型。<a id="splManifest" download href="SPL_URL">来源与转换清单</a></p>

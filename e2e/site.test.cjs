@@ -4940,6 +4940,47 @@ test('骨科解剖：教学方位、关节间隙和血管变异仅在教学层�
   } finally { await context.close(); }
 });
 
+test('骨科解剖：教学材质与图层纯色同位切换，展开和原分割维持独立', async () => {
+  const {page, context, errors} = await pageFor(390, {hasTouch: true, isMobile: true});
+  try {
+    const files = [];
+    page.on('request', r => { if (/\.glb|\.bin\.gz/.test(r.url())) files.push(r.url()); });
+    await page.goto(base + '/study');
+    await page.locator('a[href="/anatomy"]').click();
+    const ready = () => page.locator('#volume').waitFor({state: 'visible'});
+    await ready();
+    const finish = page.locator('#finish');
+    assert.match(await page.locator('#modelInfo').textContent(), /教学材质示意，非 MRI\/组织学测量/);
+    const count = files.length;
+    const swatch = () => page.locator('#tendon circle').getAttribute('fill');
+    const blue = await swatch();
+    assert.equal(await page.locator('[data-id="SPL35"] circle').getAttribute('fill'), blue);
+    await page.selectOption('#angle', 'medial');
+    await page.fill('#alpha', '60');
+    await page.click('#expand');
+    await page.locator('#theatre[open] #volume').waitFor();
+    await finish.click();
+    assert.notEqual(await swatch(), blue);
+    assert.equal(await page.locator('#angle').inputValue(), 'medial');
+    assert.equal(await page.locator('#alpha').inputValue(), '60');
+    await page.keyboard.press('Escape');
+    await page.locator('.ana-stage #volume').waitFor();
+    await finish.click();
+    assert.equal(await swatch(), blue);
+    assert.equal(files.length, count);
+    await page.selectOption('#preset', 'section');
+    await ready();
+    assert.ok(await finish.isHidden());
+    await page.click('#mri');
+    await ready();
+    assert.ok(await finish.isHidden());
+    await page.locator('[data-view="context"]').click();
+    await ready();
+    assert.ok(await finish.isVisible());
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('骨科解剖：补建文件不可用只显示 MRI，恢复教学版后可重试', async () => {
   const {page, context, errors} = await pageFor(390);
   try {
