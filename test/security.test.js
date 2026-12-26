@@ -393,7 +393,7 @@ test('security response headers are present and not weakened', () => {
   const headers = Object.fromEntries(config.headers.find(rule => rule.source === '/(.*)').headers.map(item => [item.key,item.value]));
   const csp = Object.fromEntries(headers['Content-Security-Policy'].split(';').map(part => part.trim().split(/\s+/)).map(([name,...values]) => [name,values.join(' ')]));
   assert.deepEqual(csp,{
-    'default-src':"'self'",'script-src':"'self'",'style-src':"'self'",'img-src':"'self' data: blob:",'font-src':"'self'",
+    'default-src':"'self'",'script-src':"'self'",'style-src':"'self'",'img-src':"'self' data: blob: https://assets.wdyxzl.icu https://pub-44a77dbf41ca452fb88ddac9390ec321.r2.dev",'font-src':"'self'",
     'connect-src':"'self'",'frame-src':"'none'",'object-src':"'none'",'base-uri':"'self'",'form-action':"'self'",'frame-ancestors':"'none'"
   });
   assert.equal(headers['X-Content-Type-Options'],'nosniff');

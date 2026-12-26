@@ -40,7 +40,7 @@ PR 描述里写明：执行工具 / 模型（可以多个）、改动类型（�
 - Node 22（与 CI 一致）。测试用 Node 内置 `node --test`，浏览器回归用 Playwright。
 - `vercel.json` 的 CSP 为 `script-src 'self'`、`connect-src 'self'`：
   - 不写内联 `<script>`，不用 `eval` / `new Function`，不在 HTML 属性里写 `onclick=` 等内联事件。
-  - 不请求第三方域名。
+  - 不请求第三方域名。唯一例外：骨折图谱图片可由 `ATLAS_ASSET_BASE_URL` 指向的 Cloudflare R2 域名提供（`img-src` 已放行，见第 5 节图谱条目）。
 - 使用本机中文字体栈；图标只按需内联 Tabler SVG，并保留 `THIRD_PARTY_NOTICES.md` 中的许可说明。
 
 ## 3. 目录速览
@@ -96,6 +96,8 @@ npx playwright install chromium && npm run test:browser   # 构建后跑手机/�
 - **首页**：首页样式和入口内容维护在 `index.html`；`home.html` 由构建生成。
 - **缓存版本号**：构建时 `scripts/asset-versions.mjs` 把 `dist/` 页面里所有 `/文件.css|js?v=…` 替换为该文件内容的哈希。**不需要也不要手动改版本号**；源 HTML 里的 `?v=` 只在不构建直接预览源文件时起作用。新增引用时照样写 `?v=` 即可被接管。
 - **顶栏**：除工作台各页和病历模板库外，所有页面（注册表 `site`）的整个 `<header class="site-header">` 由 `scripts/navigation-build.mjs` 按同一个模板生成：品牌区来自 `SITE_BRAND`，导航来自 `MODULES`；页面只能保留额外的 header 样式类和 `.site-header-right` 里的专属按钮（`.site-header-action`，1180px 以下隐藏）。病历模板库保留自己的顶栏（科室品牌、患者信息、登录），只共用 `<nav class="site-nav">`。往顶栏里加别的内容会让构建失败——需要的话先改模板。源文件里的顶栏与构建结果保持逐字节一致：改完注册表后运行 `npm run sync:nav` 同步源文件，再 `npm run build`（测试 `navigation-build` 会检查两者一致）。
+
+- **骨折图谱图片（R2 外置）**：源图片照旧放 `content/fracture-atlas/` 并登记到对应 `catalog.json`（含 `sha` / `thumbSha`），髌骨图登记在 `scripts/public-assets.mjs` 的 `PATELLA_CARDS`。**不要手动传图、不要把图片复制进 `dist/`、不要改对象命名规则**（命名唯一来源是 `scripts/atlas-assets.mjs`）。合并到 `main` 后，`.github/workflows/atlas-r2-sync.yml` 自动把缺失图片同步到 Cloudflare R2 桶 `hajimi-atlas`（只增不删）；网站构建在 Vercel 设置了 `ATLAS_ASSET_BASE_URL` 时从 R2 加载图片，未设置时回退到把图片复制进 `dist/assets/` 的本地模式。新增图谱部位时同步扩展 `scripts/atlas-assets.mjs` 的清单推导和构建发布逻辑，并补测试。
 
 ## 6. 医学内容（最高风险，必须遵守）
 
