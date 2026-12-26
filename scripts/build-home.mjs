@@ -1,4 +1,5 @@
 import {readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync} from 'node:fs';
+import {publishAnatomy} from './anatomy-build.mjs';
 import {publishLimbAtlas} from './lower-atlas.mjs';
 import {writeErrorReporter} from './error-reporter.mjs';
 import {fileURLToPath} from 'node:url';
@@ -146,6 +147,7 @@ export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_
   if (!recordsEnabled) writePausedLibrary(directory);
   writeErrorReporter(directory);
   writeAssetVersions(directory);
+  publishAnatomy(directory);
   assertPublicResources(directory,JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8')),manifest);
   console.log('Built site in dist/ (record templates '+(recordsEnabled?'enabled':'paused')+')');
   console.log('Built site search index ('+search.documents.length+' entries)');

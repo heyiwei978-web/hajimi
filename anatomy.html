@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f8f8">
+<title>骨科解剖 · 哈基米工作站</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2311697a%22%2F%3E%3Cg%20transform%3D%22translate(4%204)%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206c-2.5-1.7-6-2.2-9-1v13c3-1.2%206.5-1%209%201%202.5-2%206-2.2%209-1V5c-3-1.2-6.5-.7-9%201v13M15%2011h3m-1.5-1.5v3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="/styles.css?v=20261118-merge1">
+<link rel="stylesheet" href="/anatomy.css?v=1">
+<link rel="stylesheet" href="/theme.css?v=20261118-merge1">
+</head>
+<body class="anatomy-page">
+<a class="skip-link" href="#anatomyMain">跳到主要内容</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/"><span class="site-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2.5-1.7-6-2.2-9-1v13c3-1.2 6.5-1 9 1 2.5-2 6-2.2 9-1V5c-3-1.2-6.5-.7-9 1v13M15 11h3m-1.5-1.5v3"/></svg></span><span class="site-brand-text"><strong>哈基米工作站</strong><small>个人医学工作台</small></span></a>
+    <nav class="site-nav" aria-label="主导航"><a href="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1 -1v-7M9 20v-6h6v6"/></svg><span>工作台</span></a><a href="/clinical"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h-2v5a5 5 0 0 0 10 0V4h-2m-3 10v3a4 4 0 0 0 8 0v-2"/><circle cx="17" cy="12" r="3"/></svg><span>临床</span></a><a href="/materials"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14m-9 -3c3.3 -1.5 6.3 -1.5 9 0c2.7 -1.5 5.7 -1.5 9 0V5c-3.3 -1.5 -6.3 -1.5 -9 0c-2.7 -1.5 -5.7 -1.5 -9 0z"/></svg><span>资料</span></a><a class="active" href="/study" aria-current="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -5l-10 5l10 5l10 -5v6M6 11v6a6 3 0 0 0 12 0v-6"/></svg><span>学习</span></a><a href="/personal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg><span>我的</span></a></nav>
+  </div>
+</header>
+<main id="anatomyMain" class="anatomy">
+  <div class="ana-heading">
+    <div>
+      <div class="ana-title">
+        <h1>骨科解剖</h1>
+        <div class="ana-quality" role="group" aria-label="膝部网格密度" id="quality">
+          <button id="fine" aria-pressed="true">精细 3.0</button>
+          <button id="lite" aria-pressed="false">轻量 4.0</button>
+        </div>
+      </div>
+      <p role="note">解剖教学示意，非患者模型，待医学审核</p>
+    </div>
+    <div class="ana-views" role="group" aria-label="观察区域">
+      <button data-view="spl" aria-pressed="true">左膝教学</button>
+      <button id="mri" aria-pressed="false">原分割</button>
+      <button data-view="context" aria-pressed="false">右膝长段</button>
+      <button data-view="body">全身骨架</button>
+      <button data-view="right">右膝骨肌</button>
+      <button data-view="left">左膝骨肌</button>
+    </div>
+  </div>
+  <div class="ana-layout">
+    <section class="ana-stage" aria-label="解剖观察区">
+      <div class="ana-screen">
+        <canvas id="volume" hidden aria-label="三维解剖模型。拖动旋转、滚轮或双指缩放，点击选取，也可以用结构目录选择。"></canvas>
+        <img id="projection" alt="" hidden>
+        <div class="ana-text" id="textOnly" hidden>
+          <span id="textName"></span>
+          <span id="textEnglish" lang="en"></span>
+          <div>
+            <button id="previousPart">上一项</button>
+            <button id="nextPart">下一项</button>
+          </div>
+        </div>
+        <div id="marker" hidden aria-hidden="true">
+          <svg width="100%" height="100%">
+            <polyline fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle r="4" stroke="currentColor" stroke-width="2"/>
+            <g><rect height="28" rx="7"/><text y="19" x="10"></text></g>
+          </svg>
+        </div>
+        <span id="orientation"></span>
+        <div class="ana-toolbar">
+          <select id="angle" aria-label="观察方向和关节面" hidden>
+            <option value="free" disabled>自由视角</option>
+            <option value="front">前面</option>
+            <option value="back">后面</option>
+            <option value="oblique" hidden>后外侧</option>
+            <option value="top" hidden>上面</option>
+            <option value="bottom" hidden>下面</option>
+            <optgroup id="sides" label="膝周">
+              <option value="medial">内侧</option>
+              <option value="lateral">外侧</option>
+            </optgroup>
+            <optgroup id="surfaces" label="单独观察骨面">
+              <option value="tibia">胫骨平台</option>
+              <option value="femur">股骨远端</option>
+              <option value="patella">髌骨后面</option>
+            </optgroup>
+          </select>
+          <button id="finish" hidden>纯色</button>
+          <button id="expand" aria-controls="theatre" hidden>展开</button>
+          <button id="labels" aria-pressed="true" hidden>标注</button>
+          <button id="dimension" hidden>切换二维</button>
+        </div>
+        <button id="pierce" aria-pressed="false" hidden>透视选骨</button>
+        <div class="ana-camera" hidden>
+          <button id="larger" aria-label="放大">＋</button>
+          <button id="smaller" aria-label="缩小">−</button>
+          <button id="homeView" aria-label="回到正面，退出单显">正面</button>
+        </div>
+        <p id="stageStatus" role="status">正在准备解剖图谱…</p>
+        <noscript>请启用 JavaScript 查看模型和结构目录。</noscript>
+      </div>
+      <div class="ana-controls">
+        <p id="modelInfo" role="status" hidden></p>
+        <select id="preset" aria-label="左膝分层观察" hidden>
+          <option value="whole">整膝 · 前面</option>
+          <option value="front">前面 · 交叉韧带</option>
+          <option value="plateau">上面 · 半月板</option>
+          <option value="condyle">下面 · 股骨软骨</option>
+          <option value="back">后面 · 腘窝血管神经</option>
+          <option value="section">矢状面 · 逐层剖视</option>
+          <option value="medial">内侧 · 肌腱与韧带</option>
+          <option value="lateral">外侧 · 肌腱与韧带</option>
+          <option value="skeleton">骨性标志</option>
+          <option data-teaching value="extensor">前面 · 伸膝装置</option>
+          <option data-teaching value="recess">前面 · 髌上囊与脂肪体</option>
+          <option data-teaching value="capsule">后面 · 关节囊</option>
+          <option data-teaching value="synovial">前面 · 滑膜</option>
+          <option data-teaching value="plicae">前面 · 髌下襞与翼状襞</option>
+          <option data-teaching value="posterior">后面 · 腘斜与弓状韧带</option>
+          <option data-teaching value="cross">后面 · 板股后韧带</option>
+          <option data-teaching value="bursae">滑囊 · 前面浅层</option>
+          <option data-teaching value="deepBursa">滑囊 · 前面深层</option>
+          <option data-teaching value="postBursa">滑囊 · 后面</option>
+          <option data-teaching value="medBursa">滑囊 · 内侧</option>
+          <option data-teaching value="latBursa">滑囊 · 外侧</option>
+          <option data-teaching value="arteries">膝周动脉</option>
+          <option data-teaching value="collateral">内侧 · 浅层与后斜韧带</option>
+          <option data-teaching value="deepMcl">内侧 · 深层与半月板</option>
+          <option data-teaching value="saphenous">内侧 · 隐神经与膝降动脉</option>
+          <option data-teaching value="biceps">外侧 · 股二头肌两头方位</option>
+          <option data-teaching value="fibres">内侧 · 胫侧副韧带斜纤维</option>
+          <option data-teaching value="lamina">前面 · 股直肌腱浅层</option>
+          <option data-teaching value="reflection">髁间 · 交叉韧带滑膜返折</option>
+          <option data-teaching value="rim">上面 · 滑膜附着线</option>
+          <option data-teaching value="cavity">外侧 · 关节腔间隙轮廓</option>
+          <option data-teaching value="proximal">膝降动脉 · 共干示例</option>
+          <option data-teaching value="network">前面 · 髌周动脉与胫前返支</option>
+          <option data-teaching value="supply">胫腓动脉 · 扫描外延伸示意</option>
+          <option data-teaching value="deepFlow">后外侧 · 返支与旋腓骨支变异</option>
+          <option data-teaching value="landmark" disabled>表面定位</option>
+          <option value="custom" disabled>自定图层</option>
+        </select>
+        <div id="layers" role="group" aria-label="模型分层">
+          <button id="bone" aria-pressed="true">骨骼</button>
+          <button id="cartilage" hidden>软骨</button>
+          <button id="meniscus" hidden>半月板</button>
+          <button id="ligament" hidden>韧带</button>
+          <button id="pad" hidden>脂肪体</button>
+          <button id="tendon" hidden>肌腱</button>
+          <button id="retinaculum" hidden>支持带</button>
+          <button id="membrane" hidden>囊膜</button>
+          <button id="synovium" hidden>滑膜</button>
+          <button id="bursa" hidden>滑囊</button>
+          <button id="muscle" aria-pressed="false">肌肉</button>
+          <button id="vessel" hidden>血管</button>
+          <button id="nerve" hidden>神经</button>
+          <button id="fascia" aria-pressed="false">筋膜</button>
+        </div>
+        <label id="sliceControl" hidden>内侧<input id="slice" aria-label="矢状面位置，从内侧到外侧" type="range" min="0" max="86" value="51">外侧</label>
+        <button id="lookup" aria-label="查找结构">查找</button>
+        <button id="restore" aria-label="恢复初始">恢复</button>
+      </div>
+    </section>
+    <section class="ana-panel ana-detail" aria-label="选中结构">
+      <p class="ana-caption" id="detailType">结构详情</p>
+      <h2 id="partName" aria-live="polite">请选择结构</h2>
+      <p id="partEnglish" lang="en"></p>
+      <div id="partTools" hidden>
+        <div class="ana-actions">
+          <button id="hidePart">隐藏</button>
+          <button id="solo">单独显示</button>
+        </div>
+        <button id="articular" hidden></button>
+        <label class="ana-alpha" for="alpha">不透明度 <output for="alpha" id="alphaValue">100%</output></label>
+        <input id="alpha" type="range" min="10" max="100" step="5" value="100">
+      </div>
+      <button id="focusKnee" hidden></button>
+      <dl class="ana-data">
+        <div><dt>结构编号</dt><dd id="fma">—</dd></div>
+        <div><dt id="modelField">模型编号</dt><dd id="representation">—</dd></div>
+        <div><dt id="sourceField">源元素</dt><dd id="elements">—</dd></div>
+        <div><dt>几何来源</dt><dd><a id="dataset" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noreferrer">BodyParts3D 4.0 ↗</a></dd></div>
+        <div><dt>负责人审核</dt><dd>待医学审核</dd></div>
+      </dl>
+      <p class="ana-note" id="scope"></p>
+      <p id="limits" hidden>仅供研究教学，禁用于诊疗、测量或手术规划。</p>
+      <a id="atlasLink" href="/classification/guke/tibial-plateau" hidden>胫骨平台骨折 · Schatzker 分型 →</a>
+    </section>
+    <section class="ana-panel ana-directory" aria-label="结构目录">
+      <div class="ana-list-title"><h2>结构目录</h2><span id="count" role="status"></span></div>
+      <label class="ana-search">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6"/></svg>
+        <input id="filter" type="search" aria-label="搜索全部结构的中英文名或编号" placeholder="名称、ACL 或结构编号" autocomplete="off">
+      </label>
+      <select id="plate" hidden aria-label="按奈特图版核对部位">
+        <option value="">全部结构 · 按奈特图版查找</option>
+      </select>
+      <p id="plateNote" hidden></p>
+      <div id="parts"></div>
+    </section>
+  </div>
+  <dialog id="theatre" aria-label="展开解剖观察区">
+    <p id="expandedSource"></p>
+    <p>解剖教学示意，非患者模型，待医学审核</p>
+    <p id="finishNote">教学材质示意，非 MRI/组织学测量</p>
+  </dialog>
+  <footer class="ana-credit">
+    <p>左膝教学版在同一坐标系叠加解剖教学重建（非 MRI 分割）。浅蓝灰示肌腱及髌韧带，紫色示其余韧带，绿色示髌支持带。表面定位仅供导航。教学版对接缝法线与游离软组织毛边作限幅校正，路径、薄层和区域示意并非实测。用「原分割」查看未补建的扫描范围。仅供研究教学，禁用于诊疗、测量或手术规划。<a id="teachingManifest" download href="TEACHING_URL">补建与定位依据</a></p>
+    <p>左膝 MRI · <a href="https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html" target="_blank" rel="noreferrer">SPL Knee Atlas ↗</a>（2015） · Jen Richolt、Marianna Jakab、Ron Kikinis。分割面经坐标转换，轻量版另经简化。独立于下列骨肌模型。<a id="splManifest" download href="SPL_URL">来源与转换清单</a></p>
+    <p>结构研读参照《奈特人体解剖学彩色图谱》（人民卫生出版社，2015）图 493–499 等。书中左右侧与体位可不同。图号用于查阅，不代表图中每项均已建模。</p>
+    <details><summary>3D Slicer 许可与研究用途限制 · 仅适用于 SPL 图谱衍生数据</summary><pre lang="en">SPL_LICENSE</pre></details>
+    <p>BodyParts3D 骨肌与全身模型采用成人男性通用数据，经坐标转换、分层着色与网格简化。仅供教学，不用于诊断、患者测量或手术规划。</p>
+    <p>左右按模型自身区分。部分肌肉与髂胫束的官方左右模型高度对称，不能用于比较双侧差异。</p>
+    <p>精细膝部采用独立的 3.0 数据（原始减面率 95%），轻量膝部和全身采用 4.0 数据（99%）。精细指网格密度，医学准确性待审核。两个版本不叠加。</p>
+    <p>右膝长段为独立对照。Jeevaraaj N Vivekanandan、Juliana Binti Usman，Universiti Malaya（2026）。<a href="https://doi.org/10.22452/RD/5T6TZ7" target="_blank" rel="noreferrer">原始下肢模型 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · 节选、坐标变换及部分减面。<a id="contextManifest" download href="CONTEXT_URL">转换清单</a></p>
+    <p>BodyParts3D, Copyright© The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · <a href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html#Sec3" target="_blank" rel="noreferrer">3.0 许可</a> · <a id="detailManifest" download href="DETAIL_URL">精细模型来源清单</a></p>
+    <p>BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC Attribution 4.0 International</a></p>
+    <p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">官方许可</a> · <a href="https://dbarchive.biosciencedbc.jp/update_histories/180" target="_blank" rel="noreferrer">许可更正</a> · <a id="manifest" download href="MANIFEST_URL">轻量模型来源清单</a></p>
+  </footer>
+</main>
+<template id="anatomyData">ANATOMY_DATA</template>
+<script defer src="/anatomy.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+/* /anatomy only. Mobile reading order: model, selection, directory. */
+.anatomy{--ana-charcoal:#212121;--ana-overlay:rgb(25 25 25 / .78);scroll-margin-top:76px;max-width:1328px;margin:auto;padding:14px max(14px,env(safe-area-inset-right)) 28px max(14px,env(safe-area-inset-left));font-size:14px;line-height:1.55}
+.anatomy :is(p,h1,h2,dl,dd){margin:0}
+.anatomy a{color:var(--ds-blue-strong);text-underline-offset:3px}
+.anatomy button{font:inherit;font-weight:600;min-height:40px;padding:6px 13px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface);color:var(--ds-text);cursor:pointer}
+.anatomy button:disabled{opacity:.48;cursor:default}
+.anatomy button:hover:not(:disabled){border-color:var(--ds-line-strong)}
+.anatomy button[aria-pressed=true],.anatomy #focusKnee{background:var(--ds-blue);color:var(--ds-surface);border-color:var(--ds-blue)}
+.ana-heading{display:grid;gap:12px;margin-bottom:13px}
+.ana-title,.ana-quality:not([hidden]){display:flex;align-items:center;justify-content:space-between}
+.ana-title{gap:12px}
+.ana-quality{padding:3px;background:var(--ds-surface);border-radius:11px;border:1px solid var(--ds-line)}
+.ana-quality:not([hidden]){gap:3px}
+.ana-quality button{min-height:32px;font-size:13px;padding:4px 10px;border-color:transparent;border-radius:8px}
+.ana-heading h1{font-size:23px;line-height:1.3}
+.ana-heading p{color:var(--ds-muted);font-size:13px;margin-top:3px}
+.ana-views{display:grid;gap:3px;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px;background:var(--ds-surface);box-shadow:var(--ds-shadow-xs);border:1px solid var(--ds-line);border-radius:12px}
+.ana-views button{border-color:transparent;min-height:38px;padding-inline:1px;font-size:clamp(12px,3vw,14px)}
+.ana-layout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.ana-panel,.ana-stage{min-width:0;border:1px solid var(--ds-line);background:var(--ds-surface);box-shadow:var(--ds-shadow-xs);border-radius:16px}
+.ana-stage{overflow:hidden}
+.ana-screen{position:relative;isolation:isolate;height:clamp(300px,42svh,480px);background:var(--ana-charcoal);color:var(--ds-surface)}
+.ana-screen :is(canvas,img){width:100%;height:100%;object-fit:contain;vertical-align:top}
+.ana-screen canvas{cursor:grab;touch-action:none}
+.ana-text:not([hidden]){display:grid;place-content:center;gap:8px;height:100%;text-align:center;padding:0 18px}
+.ana-text #textName{font-size:28px;font-weight:650}
+.ana-text #textEnglish{color:var(--ds-blue-100);overflow-wrap:anywhere}
+.ana-text div{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.ana-screen canvas:active{cursor:grabbing}
+.ana-screen button,.ana-screen #stageStatus,.ana-screen #orientation{color:var(--ds-blue-50);background:color-mix(in srgb,var(--ds-ink) 85%,transparent);font-size:12px}
+.ana-screen button{border-color:color-mix(in srgb,var(--ds-line) 25%,transparent);padding:5px 9px}
+.ana-toolbar,#orientation,.ana-camera,#stageStatus,#marker,#pierce{position:absolute}
+.ana-toolbar{inset:8px 10px auto;display:flex;gap:6px;justify-content:flex-end;align-items:center;pointer-events:none}
+.ana-toolbar :is(select,button){pointer-events:auto}
+.ana-screen .ana-toolbar button{background:var(--ana-overlay)}
+.ana-screen .ana-toolbar button[aria-pressed=true]{background:var(--ds-blue)}
+#theatre{max-width:none;max-height:none;width:100%;height:100dvh;inset:0;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) max(8px,env(safe-area-inset-bottom)) env(safe-area-inset-left);background:var(--ana-charcoal);color:var(--ds-blue-100);border:0;font-size:12px;text-align:center}
+#theatre[open]{display:flex;flex-direction:column}
+#theatre .ana-screen{min-height:0;flex:1}
+#theatre::backdrop{background:var(--ana-charcoal)}
+#angle{field-sizing:content;margin-right:auto;min-width:0;max-width:43%;padding:0 6px;min-height:40px;border:1px solid color-mix(in srgb,var(--ds-line) 25%,transparent);color:var(--ds-blue-50);background:var(--ana-overlay);border-radius:9px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#angle option,#angle optgroup{background:var(--ds-surface);color:var(--ds-text)}
+@media(max-width:420px){
+  .ana-toolbar{gap:4px;inset:5px 6px auto}
+  .ana-screen .ana-toolbar button{padding-inline:6px;flex-shrink:0}
+  #angle{padding-inline:2px;font-size:12px}
+}
+#pierce{bottom:14px;left:12px}
+#marker{inset:0;pointer-events:none;color:var(--ds-blue-100)}
+#marker circle{fill:var(--ds-blue)}
+#marker polyline{filter:drop-shadow(0 1px 1px var(--ds-ink))}
+#marker rect{fill:var(--ds-blue-50)}
+#marker text{font-size:13px;font-weight:650;fill:var(--ds-blue-strong)}
+#stageStatus:empty{display:none}
+#pierce:not([hidden])~#stageStatus{bottom:60px}
+#orientation{top:14px;left:14px;padding:5px 10px;border-radius:6px;font-weight:650;pointer-events:none}
+.ana-camera:not([hidden]){right:12px;bottom:14px;display:grid;gap:6px}
+.ana-camera :is(#larger,#smaller){font-size:20px;line-height:1}
+#stageStatus{left:12px;bottom:14px;max-width:28%;white-space:pre-line;text-wrap:balance;padding:5px 10px;border-radius:6px;pointer-events:none}
+.ana-controls,.ana-list-title,.ana-alpha,.ana-data div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ana-controls{padding:10px 12px;flex-wrap:wrap}
+.ana-controls div,.ana-actions{display:flex;gap:7px}
+.ana-controls button{padding-inline:10px}
+#modelInfo{flex:0 0 100%;font-size:12px;color:var(--ds-muted)}
+#preset{flex:1;min-width:0;min-height:38px;padding:4px 8px;color:var(--ds-blue-strong);font:inherit;font-weight:600;font-size:14px;background:var(--ds-blue-50);border:1px solid var(--ds-line);border-radius:9px}
+#preset:not([hidden])+#layers{order:1;flex:0 0 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#preset:not([hidden])+#layers button{min-width:0;padding:4px 0;font-size:clamp(12px,3vw,13px);min-height:36px}
+@media(max-width:380px){
+  .ana-views{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #preset:not([hidden])+#layers{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+#sliceControl:not([hidden]){display:flex;align-items:center;gap:10px;order:2;flex:0 0 100%;color:var(--ds-muted);font-size:13px}
+#slice{flex:1;min-width:0;margin:0;min-height:34px;accent-color:var(--ds-blue)}
+#limits{font-size:12px;line-height:1.65;color:var(--ds-muted);margin-top:10px}
+.ana-credit pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.ana-credit summary{color:var(--ds-blue);cursor:pointer}
+.ana-credit details{margin:4px 0 10px}
+@media(max-width:374px){
+  .ana-controls,.ana-controls div{gap:3px}
+  .ana-controls{padding-inline:6px}
+  .ana-controls button{padding-inline:7px}
+}
+.ana-controls :is(#restore,#lookup){border:0;color:var(--ds-blue);padding:6px}
+.ana-panel{padding:16px}
+.ana-caption,.ana-list-title span,.ana-data dt,.ana-credit,.ana-note,#partEnglish{font-size:13px;color:var(--ds-muted)}
+.ana-caption{letter-spacing:.06em;font-weight:600}
+.ana-detail h2{margin-top:4px;font-size:24px;line-height:1.35}
+#partEnglish{font-size:15px;overflow-wrap:anywhere}
+.ana-actions{margin-top:18px}
+.ana-actions button{flex:1;padding-inline:6px}
+.ana-alpha{margin-top:15px;font-size:13px}
+#alphaValue,.ana-caption{color:var(--ds-blue)}
+#alpha{width:100%;margin:4px 0 0;height:26px;accent-color:var(--ds-blue)}
+#focusKnee,#articular{margin-top:12px;width:100%}
+#articular{color:var(--ds-blue-strong);background:var(--ds-blue-50)}
+.ana-detail .ana-data{margin-top:16px;padding-top:12px;border-top:1px solid var(--ds-line)}
+.ana-data div{padding:5px 0;font-size:13px}
+.ana-data dd{text-align:right;overflow-wrap:anywhere}
+.ana-detail .ana-note{background:var(--ds-bg);padding:12px;margin-top:14px;line-height:1.75;border-radius:8px}
+#atlasLink:not([hidden]){display:block;margin-top:16px;font-size:13px;font-weight:600}
+.ana-directory{display:flex;flex-direction:column;gap:12px}
+.ana-list-title h2{font-size:17px}
+.ana-search{display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px;color:var(--ds-muted);border:1px solid var(--ds-line);background:var(--ds-bg)}
+.ana-search input{width:100%;min-width:0;height:42px;background:transparent;border:0;padding:0;font-size:16px;color:var(--ds-text)}
+#plate{flex-shrink:0;min-width:0;max-width:100%;height:38px;padding:0 8px;border:1px solid var(--ds-line);border-radius:9px;color:var(--ds-text);background:var(--ds-surface);font:inherit;font-size:13px}
+#plateNote{font-size:12px;line-height:1.65;color:var(--ds-muted);overflow:auto;max-height:144px;flex-shrink:0}
+#parts{overflow:auto;scrollbar-width:thin;max-height:370px}
+#parts h3{font-size:13px;color:var(--ds-muted);margin:12px 6px 6px}
+#parts button{display:grid;width:100%;grid-template-columns:16px 1fr auto;align-items:center;padding:9px 10px;text-align:left;border:0;background:transparent;color:var(--ds-text)}
+#parts button:focus-visible{outline-offset:-3px}
+#parts svg,#layers svg{vertical-align:-1px;border-radius:50%;background:var(--ds-surface);box-shadow:0 0 0 1px var(--ds-line)}
+#layers svg{margin-inline:2px}
+#parts small{color:var(--ds-muted);font-size:12px;line-height:1.4;grid-column:2;font-weight:400}
+#parts span{grid-column:3;grid-row:1/3;font-size:12px;color:var(--ds-blue)}
+#parts button:hover,#parts [aria-current=true]{background:var(--ds-blue-50);color:var(--ds-blue-strong)}
+#parts [aria-current=true]{box-shadow:inset 3px 0 var(--ds-blue)}
+.ana-credit{padding-top:16px;font-size:12px;line-height:1.9}
+@media(min-width:721px){
+  .anatomy{padding:24px}
+  .ana-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .ana-title{justify-content:flex-start;gap:22px}
+  .ana-heading h1{font-size:28px}
+  .ana-views{min-width:428px}
+  .ana-layout{grid-template-columns:1fr 1fr;gap:16px}
+  .ana-stage{grid-column:1/-1}
+  .ana-screen{height:50svh}
+}
+@media(min-width:1000px){
+  .ana-layout{grid-template-columns:clamp(228px,21vw,276px) minmax(0,1fr) clamp(250px,23vw,300px);grid-template-rows:clamp(570px,calc(100svh - 270px),820px)}
+  #lookup{display:none}
+  .ana-directory{grid-column:1;grid-row:1}
+  .ana-stage{grid-column:2;display:grid;grid-template-rows:minmax(0,1fr) auto}
+  .ana-screen{height:auto;min-height:0}
+  #preset:not([hidden])+#layers{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
+  .ana-detail{overflow:auto;scrollbar-width:thin}
+  .ana-panel{padding:20px}
+  #parts{max-height:none}
+}
+@media print{
+  .ana-directory,#angle,.ana-camera:not([hidden]),.ana-controls,.ana-views,.anatomy button,#alpha,.ana-alpha,#stageStatus{display:none}
+  .ana-layout{display:block}
+}

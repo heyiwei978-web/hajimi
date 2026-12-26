@@ -15,7 +15,7 @@ export function assertPublicResources(directory,config,manifest){
     const url=new URL(value,'https://assets.invalid/'+from);
     if(url.origin!=='https://assets.invalid'||url.pathname.startsWith('/api/'))return;
     const pathname=decodeURIComponent(url.pathname);
-    if(exists(pathname))return;
+    if(exists(pathname)||exists(pathname.replace(/\/$/,'')+'/index.html'))return;
     const rule=config.rewrites.find(item=>item.source.endsWith(':path*')?pathname.startsWith(item.source.slice(0,-6)):item.source===pathname);
     if(!/\.[a-z0-9]+$/i.test(pathname)&&rule&&exists(rule.destination))return;
     missing.push(from+' -> '+pathname);

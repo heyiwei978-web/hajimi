@@ -1,0 +1,17 @@
+{
+  "teaching": {
+    "file": "projection-teaching.webp",
+    "sha256": "4ba0ccaa643bb09d44b713123b153f00f2bd90d7911bfacdd50b7d60a65792d2",
+    "bytes": 86932
+  },
+  "original": {
+    "file": "projection-original.webp",
+    "sha256": "386d74545bb993307bae60ce7689e0576fbc232ccc8fbe2669537fc571e8fa6e",
+    "bytes": 67332
+  },
+  "context": {
+    "file": "projection-context.webp",
+    "sha256": "28210f2986afdbf63e5e334142a16be938113fa0da3a6c1d6c7b4a25cf6ea4de",
+    "bytes": 39444
+  }
+}

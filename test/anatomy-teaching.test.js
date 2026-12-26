@@ -1,0 +1,222 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import {gunzipSync} from 'node:zlib';
+
+const read = name => readFileSync(new URL('../content/anatomy/' + name, import.meta.url));
+const manifest = name => JSON.parse(read(name + '.json'));
+const digest = data => createHash('sha256').update(data).digest('hex');
+const base = manifest('spl/manifest');
+const supplement = manifest('spl/teaching');
+const context = manifest('context/manifest');
+const plates = manifest('plates');
+const geometry = supplement.parts.filter(p => !p.parent);
+const landmarks = supplement.parts.filter(p => p.parent);
+
+function open(folder, model, notice) {
+  const data = read(folder + '/' + model.file);
+  assert.equal(digest(data), model.sha256);
+  assert.equal(data.length, model.bytes);
+  const bytes = gunzipSync(data);
+  assert.equal(bytes.length, model.glbBytes);
+  assert.equal(digest(bytes), model.glbSha256);
+  const size = bytes.readUInt32LE(12);
+  const info = JSON.parse(bytes.subarray(20, 20+size));
+  assert.equal(info.asset.copyright, notice);
+  const result = new Map();
+  for (const node of info.nodes) {
+    const prim = info.meshes[node.mesh].primitives[0];
+    const accessor = info.accessors[prim.attributes.POSITION];
+    const start = 28 + size + info.bufferViews[accessor.bufferView].byteOffset;
+    const vertex = index => [0,1,2].map(k => 1000*bytes.readFloatLE(start+12*index+4*k));
+    const indices = info.accessors[prim.indices];
+    const wide = indices.componentType === 5125;
+    const offset = 28 + size + info.bufferViews[indices.bufferView].byteOffset;
+    for (let i = 0; i < indices.count; i++) {
+      const id = wide ? bytes.readUInt32LE(offset + 4*i) : bytes.readUInt16LE(offset + 2*i);
+      assert.ok(id < accessor.count);
+    }
+    result.set(node.name, {vertex, count: accessor.count, triangles: indices.count/3,
+      digest: digest(bytes.subarray(start, start+12*accessor.count))});
+  }
+  assert.equal(result.size, info.nodes.length);
+  return result;
+}
+
+test('补建片层保持独立命名和研究许可，关节面标志必须落在真实源顶点上', () => {
+  assert.equal(supplement.review, 'pending');
+  assert.equal(supplement.splArchiveSha256, base.archiveSha256);
+  assert.equal(supplement.notice, base.notice);
+  assert.equal(geometry.length, 57);
+  assert.equal(geometry.filter(p => p.id.startsWith('ED')).length, 42);
+  assert.equal(landmarks.length, 33);
+  const meshes = open('spl', supplement.model, base.notice);
+  assert.deepEqual([...meshes.keys()], geometry.map(p => p.id));
+  assert.equal(new Set([...meshes.values()].map(m => m.digest)).size, geometry.length);
+  assert.ok(Object.values(base.mobile).reduce((n,p) => n+(p.bytes||0), supplement.model.bytes) < 5000000);
+  const layers = new Set(base.parts.map(p => p.layer));
+  for (const layer of layers) {
+    for (const [key, mesh] of open('spl', base.native[layer], base.notice)) meshes.set(key, mesh);
+  }
+  const vertices = new Map();
+  const key = xyz => xyz.map(k => Math.round(k*100)).join('/');
+  const point = (id, xyz) => {
+    const source = meshes.get(id);
+    assert.ok(source);
+    if (!vertices.has(id)) {
+      const keys = new Set();
+      for (let i = 0; i < source.count; i++) keys.add(key(source.vertex(i)));
+      vertices.set(id, keys);
+    }
+    if (vertices.get(id).has(key(xyz))) return;
+    // A rounded coordinate at a bin edge must still coincide within 0.001 mm.
+    for (let i = 0; i < source.count; i++) {
+      if (Math.hypot(...source.vertex(i).map((v,k) => v-xyz[k])) < .001) return;
+    }
+    assert.fail('Unknown source location ' + id);
+  };
+  for (const p of supplement.parts) {
+    assert.equal(p.side, 'left');
+    assert.equal(p.review, 'pending');
+    if (p.parent) {
+      assert.ok(!meshes.has(p.id));
+      point(p.parent, p.positionMm);
+      continue;
+    }
+    assert.match(supplement.references[p.reference], /^https:\/\//);
+    const mesh = meshes.get(p.id);
+    assert.equal(mesh.triangles, p.triangles);
+    if (p.checkedSamples === 0) {
+      assert.ok(['GDPT','GDFA','GDJC'].includes(p.id));
+      assert.equal(p.minGuardMm, null);
+    } else assert.ok(p.minGuardMm >= 0 && p.maxCorrectionMm < 5);
+    for (const {vertex, sourceMm, label, gapMm} of p.anchors) {
+      point(label, sourceMm);
+      const distance = Math.hypot(...mesh.vertex(vertex).map((v,k) => v-sourceMm[k]));
+      assert.ok(Math.abs(distance-gapMm) < .001);
+    }
+  }
+});
+
+test('大学右膝对照与 SPL 隔离，图版遗漏、定位和替代标本分别核算', () => {
+  assert.equal(context.review, 'pending');
+  assert.equal(context.license, 'https://creativecommons.org/licenses/by/4.0/');
+  assert.equal(context.archiveSha256, '0c6c7fa81329dba949e00c7d99de37afef0352368eb5b386eb8034ec0b66ec86');
+  const models = open('context', context.model, context.notice);
+  assert.equal(models.size, 32);
+  assert.ok(context.model.bytes < 5e6);
+  for (const part of context.parts) {
+    assert.equal(part.review, 'pending');
+    assert.equal(part.side, 'right');
+    assert.equal(models.get(part.id).triangles, part.triangles);
+    assert.ok(part.vertexErrorMm[1] < .5);
+    assert.match(part.file, /\.stl$/);
+  }
+  const left = new Set([...base.parts, ...supplement.parts].map(p => p.id));
+  assert.equal(plates.review, 'pending');
+  assert.deepEqual(plates.plates.map(p => p.n), [493,494,495,496,497,498,499]);
+  for (const row of plates.plates) {
+    assert.equal(row.page, row.n+41);
+    assert.equal(row.pdf, row.n+57);
+    assert.equal(new Set(row.ids).size, row.ids.length);
+    assert.ok([...row.ids, ...row.related].every(id => left.has(id) && !models.has(id)));
+    assert.ok(Object.values(row.extra).every(id => models.has(id)));
+  }
+  for (const [name, entry] of Object.entries(manifest('projections'))) {
+    const image = read(entry.file);
+    assert.equal(digest(image), entry.sha256);
+    assert.ok(image.includes(name === 'context' ? context.notice : base.notice));
+  }
+});
+
+test('图版去重保留 120 项，示意线、薄层及方位不可计为分割或独立实测组织', () => {
+  const guides = supplement.parts.filter(p => p.guideType);
+  const ids = [...new Set(plates.plates.flatMap(p => p.ids))];
+  assert.equal(ids.length, 120);
+  for (const [prefix, n] of Object.entries({SPL:40, ED:38, LM:27, GD:15})) {
+    assert.equal(ids.filter(id => id.startsWith(prefix)).length, n);
+  }
+  assert.equal(plates.plates.at(-1).outside.length, 17);
+  assert.equal(guides.length, 15);
+  for (const part of guides) {
+    assert.ok(part.id.startsWith('GD') && !part.parent && part.anchors.length);
+    assert.ok(plates.plates.find(p => p.n === part.plate).ids.includes(part.id));
+    assert.match(part.method, /not a measured tissue/);
+    if (['GDPF','GDPR','GDCF'].includes(part.id)) assert.deepEqual(part.overlaySamplesByLabel, {});
+    if (part.layer === 'vessel') {
+      assert.ok(Object.keys(part.overlaySamplesByLabel).every(id => ['SPL9','SPL24'].includes(id)));
+    }
+    assert.ok(part.evidence && part.note && part.citations.length);
+    for (const key of part.citations) assert.match(supplement.references[key], /^https:\/\//);
+  }
+  const guide = id => guides.find(p => p.id === id);
+  assert.ok(['GDBL','GDBS'].every(id => guide(id).anchors.some(a => a.label === 'SPL15')));
+  assert.ok(guide('GDOF').anchors.some(a => a.label === 'SPL34'));
+  assert.equal(guide('GDJC').guideType, 'boundary');
+  assert.deepEqual(guides.filter(p => p.guideType === 'variant').map(p => p.id).sort(), ['GDCF','GDPR']);
+});
+
+test('教学边缘校正逐顶点核查，原骨、软骨和半月板不移位，断面和附着定位保留', () => {
+  const info = manifest('spl/edges');
+  assert.equal(info.review, 'pending');
+  assert.equal(info.model, supplement.model.sha256);
+  assert.equal(info.source, base.archiveSha256);
+  for (const quality of ['mobile', 'native']) {
+    const asset = info[quality];
+    const bytes = read('spl/' + asset.file);
+    const data = gunzipSync(bytes);
+    assert.equal(asset.bytes, bytes.length);
+    assert.equal(digest(bytes), asset.sha256);
+    assert.equal(data.length, asset.glbBytes);
+    assert.equal(digest(data), asset.glbSha256);
+    const start = 4 + data.readUInt32LE(0);
+    const header = JSON.parse(data.subarray(4, start));
+    assert.equal(header.notice, base.notice);
+    assert.deepEqual(header.parts, asset.parts);
+    assert.equal(header.stepMm, info.stepMm);
+    assert.equal(Object.keys(header.parts).length, 48);
+    const layers = new Set(base.parts.map(p => p.layer));
+    let end = start;
+    let download = asset.bytes + supplement.model.bytes;
+    for (const layer of layers) {
+      download += base[quality][layer].bytes;
+      const meshes = open('spl', base[quality][layer], base.notice);
+      for (const [key, mesh] of meshes) {
+        const row = header.parts[key], offset = start + row.offset;
+        assert.equal(row.vertices, mesh.count);
+        assert.equal(offset%4, 0);
+        for (let i = 0; i < row.pairs; i++) {
+          const indices = [0, 4].map(d => data.readUInt32LE(offset + i*8 + d));
+          assert.notEqual(indices[0], indices[1]);
+          assert.ok(indices.every(k => k < mesh.count));
+          assert.deepEqual(...indices.map(mesh.vertex));
+        }
+        assert.ok(row.omit.every(i => layer === 'tendon' && i >= 0 && i < mesh.triangles));
+        assert.equal(new Set(row.omit).size, row.omit.length);
+        const afterPairs = offset + row.pairs*8;
+        end = Math.max(end, afterPairs + (row.deltas ? 3*mesh.count : 0));
+        if (['bone','cartilage','meniscus'].includes(layer)) {
+          assert.equal(row.deltas, false);
+          assert.equal(row.maxMm, 0);
+          continue;
+        }
+        const anchors = supplement.parts.flatMap(p => (p.anchors || [])
+          .filter(a => a.label === key).map(a => a.sourceMm));
+        let max = 0;
+        for (let i = 0; i < mesh.count; i++) {
+          const j = afterPairs + 3*i;
+          const shift = Math.hypot(data.readInt8(j), data.readInt8(j+1), data.readInt8(j+2))*header.stepMm;
+          if (!shift) continue;
+          max = Math.max(max, shift);
+          const [x,y,z] = mesh.vertex(i);
+          assert.ok(Math.abs(y) < 56.5);
+          assert.ok(anchors.every(a => Math.hypot(x-a[0],y-a[1],z-a[2]) >= 1.5));
+        }
+        assert.ok(max <= .15 && max < info.guardMm && Math.abs(max-row.maxMm) < .000001);
+      }
+    }
+    if (quality === 'mobile') assert.ok(download <= 5000000);
+    assert.equal(end, data.length);
+  }
+});

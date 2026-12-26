@@ -94,7 +94,10 @@ for (const surface of NAV_SURFACES) {
 test('registry routes and vercel.json rewrites cover each other', () => {
   const {rewrites} = JSON.parse(read('vercel.json'));
   const sources = new Set(rewrites.map(rule => rule.source));
-  const claimed = new Set(MODULES.flatMap(module => module.routes));
+  // The preview uses a static directory index. All other routes still require a rewrite.
+  const staticRoutes = MODULES.filter(module => module.staticIndex).flatMap(module => module.routes);
+  assert.deepEqual(staticRoutes, ['/anatomy', '/anatomy/']);
+  const claimed = new Set(MODULES.filter(module => !module.staticIndex).flatMap(module => module.routes));
   for (const route of claimed) assert.ok(sources.has(route), `vercel.json rewrites ${route}`);
   for (const source of sources) assert.ok(claimed.has(source), `rewrite ${source} belongs to a registry module`);
 });
