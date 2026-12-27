@@ -18,5 +18,10 @@
     "file": "projection-leg.webp",
     "sha256": "f1c964cace87981a1cf5ec3ff5c154979da8c57c603aa32a0900a7cfb06973a9",
     "bytes": 86752
+  },
+  "limb": {
+    "file": "projection-limb.webp",
+    "sha256": "1dbdc40500d38b0199a0ca0f6687be42f2000b8f9d287dbb4663b3f3fd782574",
+    "bytes": 99908
   }
 }
