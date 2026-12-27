@@ -4,7 +4,7 @@ import {
 } from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {appearance, declarations, setFinish, surface} from './anatomy-materials.mjs';
+import {appearance, bindJunctions, declarations, setFinish, surface} from './anatomy-materials.mjs';
 
 // Read-only display correction, in the vertex order of one source LOD.
 // On switching to the segmentation or section restore the original buffers.
@@ -81,7 +81,7 @@ function displaySurface(mesh, edge) {
 // No time accumulation, extrapolation of scan planes or edits to the pick mesh.
 function edgeCoverage(renderer, camera) {
   let source;
-  const uniforms = {frame: {value: null}, radius: {value: new Vector2()}};
+  const uniforms = {frame: {value: null}, radius: {value: new Vector2()}, reach: {value: 1}};
   const pass = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
     uniforms, depthTest: false, depthWrite: false,
     vertexShader: `
@@ -94,35 +94,72 @@ function edgeCoverage(renderer, camera) {
       varying vec2 st;
       uniform sampler2D frame;
       uniform vec2 radius;
+      uniform float reach;
       float diff(vec4 x) {
         vec4 d = abs(x);
         return max(max(d.r, d.g), max(d.b, d.a));
       }
+      float chroma(vec3 c) {
+        return max(c.r, max(c.g,c.b)) - min(c.r, min(c.g,c.b));
+      }
       void pair(vec4 c, vec2 dir, inout vec4 sum, inout float keep) {
-        vec4 a = texture2D(frame, st + dir * radius);
-        vec4 b = texture2D(frame, st - dir * radius);
+        vec4 a = texture2D(frame, st + dir);
+        vec4 b = texture2D(frame, st - dir);
         keep = min(keep, max(diff(c-a), diff(c-b)));
         sum += a + b;
       }
+      vec4 ring(vec4 c, vec2 r, out float keep) {
+        vec4 sum = vec4(0.);
+        keep = 1.;
+        pair(c, vec2(r.x, 0.), sum, keep);
+        pair(c, vec2(0., r.y), sum, keep);
+        pair(c, vec2(.707, .707)*r, sum, keep);
+        pair(c, vec2(.707, -.707)*r, sum, keep);
+        return sum * .125;
+      }
       void main() {
         vec4 centre = texture2D(frame, st);
-        vec4 sum = vec4(0.);
-        float keep = 1.;
-        pair(centre, vec2(1., 0.), sum, keep);
-        pair(centre, vec2(0., 1.), sum, keep);
-        pair(centre, vec2(.707, .707), sum, keep);
-        pair(centre, vec2(.707, -.707), sum, keep);
-        vec4 mean = sum * .125;
+        float keep;
+        vec4 mean = ring(centre, radius, keep);
         float detail = smoothstep(.045, .24, diff(mean - centre));
         float isolated = smoothstep(.08, .42, keep);
-        gl_FragColor = mix(centre, mean, detail * (.22 + .48 * isolated));
+        vec4 ink = mix(centre, mean, detail * (.22 + .48 * isolated));
+        // At material boundaries, suppress isolated spurs at a second
+        // scale. Preserve a continuous path and avoid spreading bright
+        // colours into the background or across a transparent overlay.
+        if (reach > 1. && chroma(centre.rgb) < .34 && diff(mean - centre) > .012) {
+          float support;
+          vec4 outer = ring(centre, radius*reach, support);
+          float peak = smoothstep(.022, .107, diff(outer-centre));
+          float spur = smoothstep(.018, .105, support);
+          float thin = smoothstep(.012, .073, keep);
+          float neutral = 1. - smoothstep(.21,.34,max(chroma(centre.rgb),chroma(outer.rgb)));
+          float strength = neutral * peak * (.13 + .83 * spur) * (.27 + .73*thin);
+          // On silhouettes use coverage alone. Keep the local surface
+          // colour, protect narrow paths and don't extend beyond the
+          // inner sampling ring. No dilation into empty background.
+          if (centre.a > .98 && outer.a > .98) {
+            ink = mix(ink, mix(mean, outer, .68), strength);
+          } else if (abs(centre.a - mean.a) > .02) {
+            vec4 local = centre + mean;
+            vec3 colour = local.rgb / max(.001,local.a);
+            float soft = 1. - smoothstep(.19,.33,chroma(colour));
+            float continuity;
+            vec4 distant = ring(centre, radius*reach*1.42, continuity);
+            float coverage = smoothstep(.23,.77,.23*mean.a + .48*outer.a + .29*distant.a);
+            float bend = smoothstep(.045,.33,min(support,continuity));
+            float amount = soft * (.55 + .41*bend);
+            ink = mix(ink, vec4(colour*coverage, coverage), amount);
+          }
+        }
+        gl_FragColor = ink;
       }`
   }));
   pass.frustumCulled = false;
   return crisp => {
     const {width, height} = renderer.domElement;
     const scale = height * camera.zoom / (camera.top - camera.bottom);
-    const pixels = crisp ? Math.min(1.85, .00029 * scale) : Math.min(4., .00050 * scale);
+    const pixels = crisp ? Math.min(2.35, .00031 * scale) : Math.min(4., .00050 * scale);
     if (pixels < .65) return;
     if (source?.image.width !== width || source.image.height !== height) {
       source?.dispose();
@@ -131,6 +168,7 @@ function edgeCoverage(renderer, camera) {
       uniforms.frame.value = source;
     }
     uniforms.radius.value.set(pixels / width, pixels / height);
+    uniforms.reach.value = crisp ? Math.min(6.5, .00067*scale) / pixels : 1;
     renderer.copyFramebufferToTexture(source);
     renderer.render(pass, camera);
   };
@@ -149,13 +187,22 @@ function tissue(mesh, layer, color) {
     accent: {value: 0}, slab: {value: 0}, pointMm: {value: new Vector3(0, 0, 1000)}
   };
   const film = ['retinaculum', 'membrane', 'synovium', 'bursa'].includes(layer);
+  material.defaultAttributeValues = {joinWeight: [0]};
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = 'varying vec3 localMm;\n' + shader.vertexShader.replace(
-      '#include <begin_vertex>', '#include <begin_vertex>\nlocalMm = position * 1000.0;'
+    shader.vertexShader = 'attribute float joinWeight; varying float localJoin; varying vec3 localMm;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\nlocalMm = position * 1000.0; localJoin = joinWeight;'
     );
     shader.fragmentShader = declarations + 'varying vec3 localMm; uniform vec3 pointMm; uniform float accent, slab;\n' +
       shader.fragmentShader.replace('#include <normal_fragment_maps>', surface).replace('#include <opaque_fragment>', `
+        // Keep high-angle specular flashes and self-shadow from drawing
+        // a serrated line at the interface. Use a shared, soft diffuse
+        // shoulder only on the contacting portion of the two surfaces.
+        if (finish > 0. && localJoin > .35) {
+          float border = smoothstep(.35, .84, localJoin);
+          vec3 soft = diffuseColor.rgb * (.77 + .164*max(0., normal.z));
+          outgoingLight = mix(outgoingLight, soft, .86*border);
+        }
         float rim = smoothstep(.49, .96, 1.0 - abs(normal.z));
         outgoingLight *= 1.0 + accent * (.055 + rim * .28);
         outgoingLight += vec3(.19, .24, .26) * accent * rim;
@@ -520,6 +567,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       unavailable = true;
       for (const mesh of sourceMeshes) displaySurface(mesh, null);
     }
+    if (useEdges || next.context) bindJunctions(sets.flat());
     root.clear();
     for (const mesh of sets.flat()) {
       if (layers.includes(mesh.userData.layer)) root.add(mesh);

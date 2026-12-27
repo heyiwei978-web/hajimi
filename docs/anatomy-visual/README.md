@@ -1,5 +1,7 @@
 # 膝关节图谱材质与整膝核验
 
+[后续的肌腱衔接和轮廓复核](junctions/README.md)记录双侧表面渐变、移开肌肉后的轮廓处理及同镜头对照。下文留存首轮材质版的做法与数据。
+
 **解剖教学示意，非患者模型，待医学审核。** 教学材质示意，非 MRI/组织学测量。仅供研究教学，禁用于诊疗、测量或手术规划。
 
 [进入左膝教学](https://hajimi-git-feat-anatomy-knee-heyiwei978-1117.vercel.app/anatomy) · [原分割](https://hajimi-git-feat-anatomy-knee-heyiwei978-1117.vercel.app/anatomy?atlas=mri&quality=native) · [独立右膝](https://hajimi-git-feat-anatomy-knee-heyiwei978-1117.vercel.app/anatomy?atlas=long) · [120 项逐条清单](../anatomy-coverage.md) · [量化结果](checks.json) · [设计依据](design-contract.md)

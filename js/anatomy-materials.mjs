@@ -1,4 +1,4 @@
-import {DataTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, Vector3, Vector4} from 'three';
+import {BufferAttribute, DataTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, Vector3, Vector4} from 'three';
 
 // Teaching appearance only. Axes in each source's own XYZ frame indicate
 // gross courses, not measured fascicles. See docs/anatomy-visual/README.md.
@@ -46,24 +46,130 @@ const courses = {
   UM31: [[.09,-1,-.12], .11], UM32: [[.04,-1,-.04], .09]
 };
 
-// Representative ends of the near-contact strip of each muscle and
-// its labelled tendon (rounded mm), plus an artistic blend radius.
-// Proximity never implies a precise insertion. No bridge over a gap.
-const blends = {
-  SPL13: [-4,46,42,1,58,38,12],
-  SPL15: [46,-19,-39,34,55,-37,8],
-  SPL16: [-26,-32,-26,-29,-1,-37,8],
-  SPL17: [-19,38,-45,-12,58,-42,4],
-  SPL18: [-40,29,-23,-39,57,-24,4],
-  SPL19: [-19,-43,2,-31,-32,-3,8],
-  SPL22: [26,-34,-39,17,-22,-38,8],
-  EDVI: [27,57,28,13,54,33,6],
-  SPL23: [44,-41,-48,25,-56,-37,5],
-  UM17: [-60,-204,32,-65,-204,32,15],
-  UM18: [-52,-263,19,-63,-206,27,12],
-  UM19: [-67,-206,29,-71,-246,21,17],
-  UM20: [-51,-268,24,-59,-212,31,18]
-};
+// Explicit same-scene muscle / tendon pairs. Radii in mm control the
+// illustration, not measured enthesis lengths. SPL12 ends short of EDQT.
+// SPL35 and UM13 join bone to bone and must never acquire a muscle wash.
+const pairs = [
+  ['SPL13','EDQT', 15, 6], ['SPL15','SPL42', 6.5, 3],
+  ['SPL16','EDSM', 9, 3], ['SPL17','SPL47', 3, 2.5],
+  ['SPL18','SPL48', 3.5, 2.5], ['SPL19','EDST', 8, 3],
+  ['SPL22','SPL44', 7, 3], ['EDVI','EDQT', 7, 3],
+  ['SPL23','SPL46', 5, 2.5],
+  ['UM17','UM14', 23, 10], ['UM18','UM14', 14, 9],
+  ['UM19','UM14', 22, 10], ['UM20','UM14', 24, 10]
+];
+
+// Hash each XYZ into all cells its search radius touches. Only eight
+// inserts per point, one lookup per query. Coordinates are local metres
+// in the identity-transformed GLBs. Keys have ample room for both limbs.
+function key(x, y, z) {
+  return (x * 4096 + y) * 4096 + z;
+}
+
+function neighbours(points, radius) {
+  const cells = new Map(), step = radius * 2;
+  for (let i = 0; i < points.length; i += 3) {
+    const x = Math.floor((points[i] - radius)/step);
+    const y = Math.floor((points[i+1] - radius)/step);
+    const z = Math.floor((points[i+2] - radius)/step);
+    for (let j = 0; j < 8; j++) {
+      const k = key(x+(j&1), y+((j>>1)&1), z+(j>>2));
+      const cell = cells.get(k);
+      if (cell) cell.push(i);
+      else cells.set(k, [i]);
+    }
+  }
+  return (x, y, z) => {
+    const cell = cells.get(key(Math.floor(x/step), Math.floor(y/step), Math.floor(z/step)));
+    if (!cell) return -1;
+    let best = radius*radius, nearest = -1;
+    for (let k = 0; k < cell.length; k++) {
+      const i = cell[k];
+      const dx = points[i]-x, dy = points[i+1]-y, dz = points[i+2]-z;
+      const d = dx*dx + dy*dy + dz*dz;
+      if (d <= best) { best = d; nearest = i; }
+    }
+    return nearest;
+  };
+}
+
+function contact(a, b) {
+  // Reduce the dense shared surface to one midpoint per occupied 1.35 mm
+  // cell. Only paired vertices within 1.5 mm can seed the transition.
+  const spacing = .00135;
+  const closest = neighbours(b, .0015), seen = new Set(), samples = [];
+  for (let i = 0; i < a.length; i += 3) {
+    const j = closest(a[i], a[i+1], a[i+2]);
+    if (j < 0) continue;
+    const x = (a[i]+b[j])*.5, y = (a[i+1]+b[j+1])*.5, z = (a[i+2]+b[j+2])*.5;
+    const k = key(Math.round(x/spacing), Math.round(y/spacing), Math.round(z/spacing));
+    if (seen.has(k)) continue;
+    seen.add(k);
+    samples.push(x, y, z);
+  }
+  return new Float32Array(samples);
+}
+
+function weights(geometry, samples, radius) {
+  const {array: a, count} = geometry.attributes.position;
+  const out = new Uint8Array(count);
+  if (!samples.length) return out;
+  const closest = neighbours(samples, radius);
+  for (let i = 0; i < a.length; i += 3) {
+    const j = closest(a[i], a[i+1], a[i+2]);
+    if (j < 0) continue;
+    const x = a[i]-samples[j], y = a[i+1]-samples[j+1], z = a[i+2]-samples[j+2];
+    const t = 1 - Math.sqrt(x*x+y*y+z*z)/radius;
+    out[i/3] = Math.round(t * 255);
+  }
+  return out;
+}
+
+// Every listed muscle has a single partner. Keep only byte weights,
+// never a strong reference from a teaching surface to a discarded LOD.
+const fields = new WeakMap();
+function stampOf(g) {
+  return g.uuid + ':' + g.attributes.position.version;
+}
+
+function addWeight(g, field) {
+  const out = g.attributes.joinWeight.array;
+  for (let i = 0; i < out.length; i++) out[i] = Math.max(out[i], field[i]);
+}
+
+// Baking a single normalised byte per participating vertex avoids a
+// per-fragment search or another model request. Invalidate on a density
+// or layer change. The same tendon can be shared by several muscles.
+const prepared = new WeakMap();
+export function bindJunctions(meshes) {
+  const lookup = new Map(meshes.map(m => [m.name, m.geometry]));
+  const active = pairs.filter(([a,b]) => lookup.has(a) && lookup.has(b));
+  const ids = new Set(pairs.flatMap(([a,b]) => [a,b]).filter(id => lookup.has(id)));
+  const stamp = [...ids].map(id => stampOf(lookup.get(id))).join('/');
+  if ([...ids].every(id => prepared.get(lookup.get(id)) === stamp)) return;
+  for (const id of ids) {
+    const geometry = lookup.get(id);
+    const {position, joinWeight} = geometry.attributes;
+    if (!joinWeight) geometry.setAttribute('joinWeight', new BufferAttribute(new Uint8Array(position.count), 1, true));
+    else {
+      joinWeight.array.fill(0);
+      joinWeight.needsUpdate = true;
+    }
+  }
+  for (const [a,b,ra,rb] of active) {
+    const muscle = lookup.get(a), tendon = lookup.get(b);
+    const match = stampOf(muscle) + '/' + stampOf(tendon);
+    let field = fields.get(muscle);
+    if (field?.match !== match) {
+      const samples = contact(muscle.attributes.position.array, tendon.attributes.position.array);
+      field = {match, a: weights(muscle, samples, ra*.001), b: weights(tendon, samples, rb*.001)};
+      fields.set(muscle, field);
+    }
+    addWeight(muscle, field.a);
+    addWeight(tendon, field.b);
+  }
+  for (const id of ids) prepared.set(lookup.get(id), stamp);
+}
 
 // Medial turn of the pes anserinus and the long sartorius. XY offsets
 // here act on model XZ, not screen coordinates. Last two entries are Y
@@ -120,7 +226,8 @@ function pattern() {
 export function appearance(mesh, layer) {
   const id = mesh.name;
   const [direction, fan = 0] = courses[id] || [];
-  const [x, y, z, u, v, w, radius] = blends[id] || [0,0,0,0,0,0,0];
+  const tendon = pairs.find(([a,b]) => id === a || id === b)?.[1];
+  const endAxis = tendon ? new Vector3(...courses[tendon][0]).normalize() : new Vector3();
   const axis = new Vector3(...(direction || [0,-1,0])).normalize();
   const kind = id.startsWith('GD') ? 0 : ['SPL35','UM13'].includes(id) ? 3 : finishes[layer] || 0;
   const geometry = mesh.geometry;
@@ -132,9 +239,8 @@ export function appearance(mesh, layer) {
     atlasKind: {value: !direction && [2,3,4].includes(kind) ? 6 : kind},
     midPoint: {value: new Vector4(center.x, center.y, center.z, span)},
     arc: {value: new Vector4(...(curves[id] || [0,0,1,0]))},
+    endAxis: {value: endAxis},
     course: {value: new Vector4(axis.x, axis.y, axis.z, fan)},
-    junction: {value: new Vector4(x, y, z, radius)},
-    track: {value: new Vector3(u - x, v - y, w - z)},
     surfaceTile: {value: null}
   };
 }
@@ -147,8 +253,9 @@ export function setFinish(uniforms, enabled, lite) {
 export const declarations = `
   uniform sampler2D surfaceTile;
   uniform float finish, atlasKind;
-  uniform vec3 track;
-  uniform vec4 course, junction, midPoint, arc;
+  varying float localJoin;
+  uniform vec4 course, midPoint, arc;
+  uniform vec3 endAxis;
   // The geometry has no UV seam. Blend projections in object space.
   vec2 stipple(vec3 p, vec3 n) {
     vec3 a = n*n;
@@ -167,7 +274,8 @@ export const surface = `
     if (atlasKind == 1.) {
       vec2 fleck = stipple(p / 178., n);
       vec2 mottling = stipple(p / 1910., n);
-      diffuseColor.rgb *= vec3(1.,.997,.99) + .13*fleck.r + vec3(.05,.08,.135)*mottling.g;
+      diffuseColor.rgb *= vec3(1.,.997,.99) + .12*fleck.r + vec3(.11,.15,.21)*mottling.g;
+      diffuseColor.rgb *= 1. + .11*stipple(p / 580., n).g;
       relief = .027*fleck.g + .052*mottling.r;
       roughnessFactor = .51 + .13*mottling.g;
     } else if (atlasKind >= 5.) {
@@ -198,7 +306,8 @@ export const surface = `
       float along = dot(local, axis);
       vec2 pos = crossSection * (1. + course.w * clamp(along/midPoint.w, -1., 1.));
       pos += midPoint.xz;
-      pos += .34 * sin(crossSection*.23 + along*.14) + .78 * sin(along*.066 - crossSection*.082);
+      pos += .32 * sin(crossSection*.23 + along*.14) + .87 * sin(along*.066 - crossSection*.082);
+      pos += .13 * sin(crossSection*.46 - along*.21) + .046 * sin(along*.77 + crossSection*.21);
       float weight = smoothstep(.23, .77, dot(n,a)*dot(n,a));
       vec2 uv = vec2(pos.x/62., along/102.);
       vec2 vw = vec2(pos.y/62., along/102.);
@@ -208,32 +317,61 @@ export const surface = `
       float roll = 4. * weight * (1. - weight);
       float grain = finish > 1. ? mix(texture2D(surfaceTile, uv * 2.58).r, texture2D(surfaceTile, vw * 2.58).r, weight) - .5 : 0.;
       float fade = (1. - .21 * roll) * (1. - smoothstep(.57, .92, abs(dot(n,axis))));
-      float ridge = (streak.r - .5) * fade;
+      // Uneven reflection along a strand breaks up long, straight bands.
+      vec2 sheen = texture2D(surfaceTile, vec2((pos.x + pos.y) / 376., along / 1460.)).ba - .5;
+      float ridge = (streak.r - .5) * fade * (1. + .45*sheen.r);
       float group = (streak.g - .5) * fade;
-      float glow = smoothstep(.16,.40,ridge+.28*group+.24*grain*fade);
+      float glow = smoothstep(.13,.40,ridge+.28*group+.24*grain*fade+.10*sheen.g*fade);
       vec3 tangent = axis - n*dot(n,axis);
       vec3 halfLight = normalize(vec3(-.33,.37,.87));
       float gloss = dot(mat3(viewMatrix) * tangent, halfLight);
       gloss = pow(max(0., 1. - gloss*gloss), 5.) * fade;
       if (atlasKind == 2.) {
-        vec3 delta = p - junction.xyz;
-        float t = clamp(dot(delta,track) / max(1.,dot(track,track)), 0., 1.);
-        float distanceMm = length(delta - track*t);
-        float nearEnd = junction.w > 0. ? 1. - smoothstep(0., junction.w, distanceMm) : 0.;
-        nearEnd *= .86 + .35*group + .23*ridge;
-        diffuseColor.rgb *= max(.24, 1. + 1.27*ridge + .59*group + .55*grain*fade);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.82,.81,.75), (.145+.30*nearEnd)*glow + .5*nearEnd);
-        roughnessFactor = .62 - .11*gloss - .10*ridge;
-        relief = .093*ridge + .125*group + .03*grain*fade;
+        // Vary the length of each pale, tapering streak along the
+        // existing course. Pale tips reach farther than dark clefts.
+        float strand = .72*group + .64*ridge + .25*grain*fade;
+        float plume = smoothstep(.10, .94, localJoin + strand * localJoin * (1. - localJoin) * 2.45);
+        float tips = smoothstep(.12, .41, strand) * smoothstep(.04, .68, localJoin);
+        float silk = clamp(.79*plume + .28*tips + .22*glow, 0., .97);
+        vec3 belly = diffuseColor.rgb * vec3(1.065,1.12,1.10) * max(.22, 1. + 1.22*ridge + .65*group + .68*grain*fade + .24*sheen.r);
+        vec3 pearl = mix(vec3(.80,.58,.45), vec3(.57,.60,.66), plume);
+        pearl *= 1. + .54*ridge + .24*group + .12*gloss + .10*sheen.g;
+        diffuseColor.rgb = mix(belly, pearl, silk);
+        roughnessFactor = .62 - .11*gloss - .10*ridge - .10*plume;
+        relief = (.093*ridge + .125*group + .03*grain*fade) * (1. - .45*plume);
       } else if (atlasKind == 3.) {
-        diffuseColor.rgb *= 1. + .62*ridge + .20*group + .22*grain*fade;
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.85,.91,.96), .29*glow + .085*gloss);
+        float warmth = smoothstep(.08, .82, localJoin + (.28*group + .14*ridge) * localJoin);
+        diffuseColor.rgb = mix(diffuseColor.rgb * vec3(1.17,1.06,1.), vec3(.54,.58,.65), .91*warmth);
+        diffuseColor.rgb *= 1. + .56*ridge + .31*group + .31*grain*fade + .135*sheen.g;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.89,.94,.97), .36*glow + .13*gloss);
         roughnessFactor = .53 - .14*gloss - .12*ridge;
         relief = .043*ridge + .055*group;
       } else {
         diffuseColor.rgb *= 1. + .36*ridge + .15*group;
         roughnessFactor = .59 - .09*gloss;
         relief = .03*ridge + .045*group;
+      }
+      // The terminal band on each side uses the same tendon frame and
+      // the same phase in object space. Fade out the local projections
+      // here, rather than sliding either texture as the knee rotates.
+      if (endAxis.y < 0.) {
+        vec3 across = normalize(cross(endAxis, vec3(0., 0., 1.)));
+        vec3 deep = cross(endAxis, across);
+        float s = dot(p, endAxis);
+        vec2 fibre = vec2(dot(p, across), dot(p, deep));
+        fibre += .39 * sin(.076*s + .17*fibre) + .14 * sin(.16*s - .08*fibre);
+        float side = smoothstep(.19, .78, dot(n,across)*dot(n,across));
+        vec2 uvEnd = vec2(fibre.x / 54., s / 118.);
+        vec2 vwEnd = vec2(fibre.y / 54., s / 118.);
+        vec2 warp = mix(texture2D(surfaceTile, uvEnd).rg, texture2D(surfaceTile, vwEnd).rg, side) - .5;
+        float thread = (.54*warp.r + .27*warp.g) * (1. - smoothstep(.54,.95,abs(dot(n,endAxis))));
+        float fan = (1. - localJoin)*localJoin;
+        float tips = atlasKind == 2. ? 1.65*group + 1.32*ridge : .38*ridge;
+        float join = smoothstep(.36, .87, localJoin + (tips + .42*thread)*fan);
+        float weave = 1. + thread + .08*sheen.g;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.51,.564,.63) * weave, join*.92);
+        roughnessFactor = mix(roughnessFactor, .47-.08*thread, join);
+        relief = mix(relief, .065*thread, join);
       }
     }
     // Surface gradient in mm. Bound the normal change and keep positions,
