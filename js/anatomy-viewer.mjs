@@ -420,15 +420,19 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       if (marked) pendingLabel = setTimeout(label, 110);
     });
   }
+  let region;
   function resize() {
     if (!model || !canvas.clientHeight) return;
     const w = canvas.clientWidth, h = canvas.clientHeight;
     // The tall expanded view has no side panels beside the knee.
-    const width = model.spl && canvas.closest('dialog[open]') && h > w ? model.width * .91 : model.width;
-    const half = Math.max(model.height, width * h / w) / 2;
-    camera.top = half;
-    camera.bottom = -half;
-    camera.right = half * w / h;
+    const box = region || model;
+    const width = model.spl && canvas.closest('dialog[open]') && h > w ? box.width * .91 : box.width;
+    // Leave the hip below the toolbar without shrinking the foot into the bottom controls.
+    const toolbar = model.extra ? 50 : 0;
+    const span = Math.max(box.height / Math.max(1, h-toolbar), width / w);
+    camera.top = span * (h + toolbar) / 2;
+    camera.bottom = -span * (h - toolbar) / 2;
+    camera.right = span * w / 2;
     camera.left = -camera.right;
     camera.updateProjectionMatrix();
     // Supersample small 1x viewports as well, with a bounded render budget.
@@ -436,14 +440,23 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     renderer.setSize(Math.round(w * density), Math.round(h * density), false);
     redraw();
   }
-  function orient(direction = 'front', side, extension) {
-    controls.target.fromArray(model.center);
+  function orient(direction = 'front', side, extension, frameBox) {
+    region = frameBox;
+    const offset = camera.position.clone().sub(controls.target);
+    controls.target.fromArray((region || model).center);
     if (extension) controls.target.y = extension === 'proximal' ? .023 : -.031;
     camera.position.copy(controls.target);
-    if (direction === 'lateral' || direction === 'medial') {
+    if (direction === 'free') camera.position.add(offset);
+    else if (direction === 'lateral' || direction === 'medial') {
       // Source X is positive towards the model's left. Look in from the
       // outside of the selected leg for a lateral view, inside for medial.
       camera.position.x += (side === 'right' ? -3 : 3) * (direction === 'lateral' ? 1 : -1);
+    } else if (direction === 'dorsal' || direction === 'plantar') {
+      // Sagittal normal to the UM calcaneus → distal forefoot axis in this
+      // pose. Change only the camera, never flatten or rotate the foot itself.
+      const sign = direction === 'dorsal' ? 1 : -1;
+      camera.position.y += 2.07 * sign;
+      camera.position.z += 2.17 * sign;
     } else if (direction === 'oblique') {
       // In direct posterior projection, the anterior tibial and fibular
       // paths can appear to meet even though their depths differ by 17 mm.
@@ -530,7 +543,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     gltf.scene.traverse(mesh => {
       if (!mesh.isMesh) return;
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
-      const kind = layer === 'teaching' || layer === 'context' ? byId.get(mesh.name)?.layer : layer;
+      const kind = layer === 'teaching' || layer === 'context' || layer === 'extra' ? byId.get(mesh.name)?.layer : layer;
       if (!kind) throw new Error('Unknown tissue');
       mesh.material = tissue(mesh, kind, colorFor(kind, mesh.name));
       mesh.userData.layer = kind;
@@ -551,6 +564,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       scene.add(cutaway.sheet);
     }
     const required = next.context ? ['context'] : layers.filter(layer => next[layer]);
+    if (next.extra) required.push('extra');
     if (teaching && !sectionRequested && [...byId.values()].some(p =>
       p.teaching && layers.includes(p.layer))) required.push('teaching');
     const useEdges = teaching && next.spl && !sectionRequested;
@@ -587,6 +601,8 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     if (model !== next) {
       const previous = model;
       model = next;
+      region = null;
+      controls.maxZoom = next.extra ? 48 : 12;
       renderer.shadowMap.enabled = Boolean(model.fine);
       if (previous) {
         // Keep the orbit and zoom for direct density comparisons. Each scene
@@ -599,7 +615,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
     return unavailable;
   }
-  function style({selected, hidden, solo, opacity, pierce, labels, slice, landmark, teaching, preset, atlas}) {
+  function style({selected, hidden, solo, opacity, pierce, reveal, labels, slice, landmark, teaching, preset, atlas}) {
     const cut = slice != null;
     polished = Boolean(atlas && (teaching || model.context) && !cut);
     fill.intensity = polished ? .91 : model.fine ? 1.04 : 1.25;
@@ -616,14 +632,15 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       const material = mesh.material;
       material.color.setHex(colorFor(mesh.userData.layer, mesh.name));
       setFinish(mesh.userData.ink, polished, canvas.clientWidth < 500);
-      const through = pierce && mesh.userData.layer !== 'bone';
+      const through = reveal ? mesh.name !== selected : pierce && mesh.userData.layer !== 'bone';
       mesh.userData.pickable = !through;
       const {accent, slab, pointMm} = mesh.userData.ink;
       accent.value = labels && mesh.name === selected && !solo ? 1 : 0;
       slab.value = teaching && !cut && !solo && !landmark && !byId.get(mesh.name)?.guideType ? 1 : 0;
       if (landmark && mesh.name === selected) pointMm.value.fromArray(landmark.positionMm);
       else pointMm.value.set(0, 0, 1000);
-      material.opacity = through ? .12 : (opacity.get(mesh.name) ?? 100) / 100;
+      const alpha = (opacity.get(mesh.name) ?? 100) / 100;
+      material.opacity = through ? Math.min(alpha, reveal ? (mesh.userData.layer === 'bone' ? .16 : .045) : .12) : alpha;
       // Three's OPAQUE shader forces alpha=1. Recompile only on transitions
       // across that boundary, never while dragging within the translucent range.
       const translucent = material.opacity < 1;

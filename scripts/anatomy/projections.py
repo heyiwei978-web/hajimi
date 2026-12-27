@@ -31,6 +31,6 @@ if __name__ == '__main__':
     spl = (ROOT/'spl'/'NOTICE.txt').read_text(encoding='utf8')
     um = json.loads((ROOT/'context'/'manifest.json').read_text(encoding='utf8'))['notice']
     entries = {k: pack(k, Path(sys.argv[1]), v) for k, v in
-               [('teaching', spl), ('original', spl), ('context', um)]}
+               [('teaching', spl), ('original', spl), ('context', um), ('leg', um)]}
     (ROOT/'projections.json').write_text(json.dumps(entries, indent=2)+'\n',
                                          encoding='utf8', newline='\n')

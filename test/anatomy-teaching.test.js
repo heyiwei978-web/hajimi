@@ -126,8 +126,53 @@ test('大学右膝对照与 SPL 隔离，图版遗漏、定位和替代标本分
   for (const [name, entry] of Object.entries(manifest('projections'))) {
     const image = read(entry.file);
     assert.equal(digest(image), entry.sha256);
-    assert.ok(image.includes(name === 'context' ? context.notice : base.notice));
+    assert.ok(image.includes(name === 'context' || name === 'leg' ? context.notice : base.notice));
   }
+});
+
+test('同侧右下肢从髋至足按原坐标共用 32 项并新增 35 项，不重复标签', () => {
+  const extra = manifest('context/leg');
+  const all = [...context.parts, ...extra.parts];
+  for (const key of ['source','file','license','review','side','archiveSha256','transform','notice']) {
+    assert.equal(extra[key], context[key]);
+  }
+  assert.equal(extra.shared.sha256, context.model.sha256);
+  assert.ok(extra.model.bytes + context.model.bytes <= 5e6);
+  assert.equal(new Set(all.map(p => p.file)).size, 67);
+  assert.equal(new Set(all.map(p => p.sha256)).size, 67);
+  assert.deepEqual(all.map(p => p.id), Array.from({length: 67}, (_,i) => 'UM' + (i+1)));
+  assert.deepEqual(all.reduce((counts, {layer}) => {
+    counts[layer] = (counts[layer] || 0) + 1;
+    return counts;
+  }, {}),
+    {bone:13, cartilage:4, meniscus:1, ligament:5, tendon:2, muscle:42});
+  const meshes = open('context', extra.model, context.notice);
+  assert.equal(meshes.size, 35);
+  for (const part of extra.parts) {
+    assert.equal(part.review, 'pending');
+    assert.equal(part.side, 'right');
+    assert.match(part.sha256, /^[\da-f]{64}$/);
+    assert.ok(part.sourceTriangles >= part.triangles && part.vertexErrorMm[1] < .5);
+    const mesh = meshes.get(part.id);
+    assert.equal(mesh.triangles, part.triangles);
+    // Test actual GLB extrema against the LPS source. Mirroring, moving to a
+    // local origin or swapping posterior/superior coordinates must all fail.
+    const [lo,hi] = part.boundsLPS;
+    const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity];
+    for (let i=0; i<mesh.count; i++) {
+      const pos = mesh.vertex(i);
+      for (let k=0; k<3; k++) {
+        min[k] = Math.min(min[k], pos[k]);
+        max[k] = Math.max(max[k], pos[k]);
+      }
+    }
+    const source = [lo[0],lo[2],-hi[1],hi[0],hi[2],-lo[1]];
+    assert.ok([...min,...max].every((v,k) => Math.abs(v-source[k]) < .5), part.id);
+  }
+  assert.match(all[40].zh, /合并/);
+  assert.match(all[66].file, /Tendon_Archilles/);
+  assert.equal(all[66].zh, '跟腱');
+  assert.ok(manifest('projections').leg);
 });
 
 test('图版去重保留 120 项，示意线、薄层及方位不可计为分割或独立实测组织', () => {

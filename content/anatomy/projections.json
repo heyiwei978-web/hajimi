@@ -13,5 +13,10 @@
     "file": "projection-context.webp",
     "sha256": "28210f2986afdbf63e5e334142a16be938113fa0da3a6c1d6c7b4a25cf6ea4de",
     "bytes": 39444
+  },
+  "leg": {
+    "file": "projection-leg.webp",
+    "sha256": "f1c964cace87981a1cf5ec3ff5c154979da8c57c603aa32a0900a7cfb06973a9",
+    "bytes": 86752
   }
 }

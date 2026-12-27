@@ -43,7 +43,23 @@ const courses = {
   UM25: [[-.07,-1,-.03], .09], UM26: [[.03,-1,-.16], .18],
   UM27: [[.13,-1,-.11], .19], UM28: [[.41,-1,.21], -.16],
   UM29: [[.08,-1,-.07], .12], UM30: [[.11,-1,.04], .15],
-  UM31: [[.09,-1,-.12], .11], UM32: [[.04,-1,-.04], .09]
+  UM31: [[.09,-1,-.12], .11], UM32: [[.04,-1,-.04], .09],
+  // Same UM limb. Approximate courses in its own L/S/−P frame. The sole is
+  // oblique, so the short muscles of the foot run forward as well as down.
+  UM43: [[-.54,-.84,.08], .12], UM44: [[-.51,-.74,.44], .24],
+  UM45: [[-.51,-.77,.38], .20], UM46: [[-.11,-.99,.08], .19],
+  UM47: [[-.12,-.94,.32], .08], UM48: [[-.36,-.91,-.21], .1],
+  UM49: [[-.66,-.66,.38], .1], UM51: [[-.68,-.1,-.73], .12],
+  UM52: [[-.89,-.18,.42], .04], UM53: [[-.88,.22,.42], .04],
+  UM54: [[-1,.1,.12], .04], UM55: [[-.49,-.73,-.48], .10],
+  UM56: [[-.48,-.78,-.4], .15], UM57: [[-.15,-.94,-.3], .15],
+  UM58: [[.11,-.99,-.05], .07], UM59: [[.06,-.99,.08], .06],
+  UM60: [[.06,-1,0], .08], UM61: [[.02,-1,-.08], .10],
+  UM62: [[-.38,-.74,.56], .06], UM63: [[-.05,-.65,.76], .09],
+  UM64: [[-.04,-.67,.74], -.13], UM65: [[-.22,-.7,.68], -.15],
+  UM66: [[-.25,-.75,.62], .12], UM67: [[-.01,-1,-.03], .07]
+  // UM50 turns around the lesser sciatic notch. Leave the surface neutral
+  // rather than running a single diagonal course across both segments.
 };
 
 // Explicit same-scene muscle / tendon pairs. Radii in mm control the
@@ -56,7 +72,8 @@ const pairs = [
   ['SPL22','SPL44', 7, 3], ['EDVI','EDQT', 7, 3],
   ['SPL23','SPL46', 5, 2.5],
   ['UM17','UM14', 23, 10], ['UM18','UM14', 14, 9],
-  ['UM19','UM14', 22, 10], ['UM20','UM14', 24, 10]
+  ['UM19','UM14', 22, 10], ['UM20','UM14', 24, 10],
+  ['UM26','UM67', 17, 8], ['UM27','UM67', 18, 9], ['UM29','UM67', 18, 9]
 ];
 
 // Hash each XYZ into all cells its search radius touches. Only eight

@@ -108,11 +108,11 @@ def coverage(xyz, image, number):
     return round(float(hit.mean()), 6)
 
 
-def mobile(mesh):
+def mobile(mesh, ratio=.15):
     ms = ml.MeshSet()
     ms.add_mesh(ml.Mesh(np.asarray(mesh.vertices), np.asarray(mesh.faces, dtype=np.int32)))
     ms.apply_filter('meshing_decimation_quadric_edge_collapse',
-        targetfacenum=max(1300, round(len(mesh.faces)*.15)), preservetopology=True,
+        targetfacenum=max(1300, round(len(mesh.faces)*ratio)), preservetopology=True,
         preservenormal=True, autoclean=False, optimalplacement=True, qualitythr=.4)
     result = ms.current_mesh()
     small = trimesh.Trimesh(result.vertex_matrix(), result.face_matrix(), process=False)

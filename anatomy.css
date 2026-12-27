@@ -14,7 +14,7 @@
 .ana-quality button{min-height:32px;font-size:13px;padding:4px 10px;border-color:transparent;border-radius:8px}
 .ana-heading h1{font-size:23px;line-height:1.3}
 .ana-heading p{color:var(--ds-muted);font-size:13px;margin-top:3px}
-.ana-views{display:grid;gap:3px;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px;background:var(--ds-surface);box-shadow:var(--ds-shadow-xs);border:1px solid var(--ds-line);border-radius:12px}
+.ana-views{display:grid;gap:3px;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px;background:var(--ds-surface);box-shadow:var(--ds-shadow-xs);border:1px solid var(--ds-line);border-radius:12px}
 .ana-views button{border-color:transparent;min-height:38px;padding-inline:1px;font-size:clamp(12px,3vw,14px)}
 .ana-layout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .ana-panel,.ana-stage{min-width:0;border:1px solid var(--ds-line);background:var(--ds-surface);box-shadow:var(--ds-shadow-xs);border-radius:16px}
@@ -45,6 +45,15 @@
   .ana-screen .ana-toolbar button{padding-inline:6px;flex-shrink:0}
   #angle{padding-inline:2px;font-size:12px}
 }
+#legRegions:not([hidden]){display:grid;position:absolute;top:50%;left:12px;transform:translateY(-50%);gap:4px}
+#legRegions button{padding:5px 10px;background:var(--ana-overlay)}
+#legRegions button[aria-pressed=true]{background:var(--ds-blue)}
+@media(max-width:999px){
+  .ana-stage .ana-screen[data-leg]{height:clamp(390px,51svh,640px)}
+}
+@media(max-height:420px){
+  #theatre #legRegions:not([hidden]){top:50px;left:6px;transform:none;grid-template-columns:repeat(2,1fr)}
+}
 #pierce{bottom:14px;left:12px}
 #marker{inset:0;pointer-events:none;color:var(--ds-blue-100)}
 #marker circle{fill:var(--ds-blue)}
@@ -65,8 +74,16 @@
 #preset{flex:1;min-width:0;min-height:38px;padding:4px 8px;color:var(--ds-blue-strong);font:inherit;font-weight:600;font-size:14px;background:var(--ds-blue-50);border:1px solid var(--ds-line);border-radius:9px}
 #preset:not([hidden])+#layers{order:1;flex:0 0 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 #preset:not([hidden])+#layers button{min-width:0;padding:4px 0;font-size:clamp(12px,3vw,13px);min-height:36px}
+@media(max-width:500px){
+  .ana-views{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ana-views [data-view=leg]{grid-column:span 2}
+  [data-leg]+.ana-controls{padding:7px;gap:6px}
+  [data-leg]+.ana-controls #layers{flex:0 0 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+  [data-leg]+.ana-controls #layers button{font-size:12px;min-width:0;padding:4px 0;line-height:1.4}
+  [data-leg]+.ana-controls #layers svg{display:block;margin:0 auto 3px}
+  [data-leg]+.ana-controls #ligament svg:last-child{display:none}
+}
 @media(max-width:380px){
-  .ana-views{grid-template-columns:repeat(3,minmax(0,1fr))}
   #preset:not([hidden])+#layers{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 #sliceControl:not([hidden]){display:flex;align-items:center;gap:10px;order:2;flex:0 0 100%;color:var(--ds-muted);font-size:13px}
@@ -120,13 +137,14 @@
   .ana-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
   .ana-title{justify-content:flex-start;gap:22px}
   .ana-heading h1{font-size:28px}
-  .ana-views{min-width:428px}
+  .ana-views{min-width:464px}
   .ana-layout{grid-template-columns:1fr 1fr;gap:16px}
   .ana-stage{grid-column:1/-1}
   .ana-screen{height:50svh}
 }
 @media(min-width:1000px){
   .ana-layout{grid-template-columns:clamp(228px,21vw,276px) minmax(0,1fr) clamp(250px,23vw,300px);grid-template-rows:clamp(570px,calc(100svh - 270px),820px)}
+  .ana-layout:has([data-leg]){grid-template-rows:clamp(640px,calc(100svh - 205px),1040px)}
   #lookup{display:none}
   .ana-directory{grid-column:1;grid-row:1}
   .ana-stage{grid-column:2;display:grid;grid-template-rows:minmax(0,1fr) auto}

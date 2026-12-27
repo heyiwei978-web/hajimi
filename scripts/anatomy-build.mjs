@@ -109,11 +109,26 @@ function publishContext(emit) {
       digest(bytes) !== info.model.sha256 || digest(gunzipSync(bytes)) !== info.model.glbSha256) {
     throw new Error('Invalid UM comparison');
   }
-  const parts = info.parts.map(({id, en, zh, layer, side, triangles}) =>
-    ({id, en, zh, layer, side, triangles, context: true}));
+  // Keep the shared 32 surfaces byte-identical and fetch the other 35 only for the full limb.
+  const extra = JSON.parse(read(root + 'leg.json'));
+  const more = readFileSync(new URL(root + 'leg.glb.gz', import.meta.url));
+  const all = [...info.parts, ...extra.parts];
+  if (extra.review !== 'pending' || extra.side !== 'right' || extra.license !== info.license ||
+      extra.archiveSha256 !== info.archiveSha256 || extra.transform !== info.transform ||
+      extra.notice !== info.notice || extra.shared.sha256 !== info.model.sha256 ||
+      bytes.length + more.length > 5e6 || more.length !== extra.model.bytes ||
+      digest(more) !== extra.model.sha256 || digest(gunzipSync(more)) !== extra.model.glbSha256 ||
+      extra.parts.length !== 35 || all.some((p, i) => p.id !== 'UM' + (i+1) || p.review !== 'pending' || p.side !== 'right') ||
+      new Set(all.map(p => p.file)).size !== 67) throw new Error('Invalid UM lower limb');
+  const parts = all.map(({id, en, zh, layer, side, triangles}, i) =>
+    ({id, en, zh, layer, side, triangles, context: true, legOnly: i >= info.parts.length}));
   const asset = {url: emit('um-context.glb.gz', bytes), glbBytes: info.model.glbBytes};
   const model = {context: asset, fine: true, center: [-.055, -.325, -.017], height: .27, width: .18};
-  return {model, parts, notice: info.notice, url: emit('um-manifest.json', JSON.stringify(info))};
+  const leg = {context: asset, extra: {url: emit('um-leg.glb.gz', more), glbBytes: extra.model.glbBytes},
+    fine: true, center: [-.029, -.332, -.022], height: 1.11, width: .32};
+  const url = emit('um-manifest.json', JSON.stringify(info));
+  extra.shared.manifest = url;
+  return {model, leg, parts, notice: info.notice, url, legUrl: emit('um-leg.json', JSON.stringify(extra))};
 }
 
 export function publishAnatomy(directory) {
@@ -171,23 +186,25 @@ export function publishAnatomy(directory) {
     throw new Error('Unmatched plate inventory');
   }
   const projections = JSON.parse(read('../content/anatomy/projections.json'));
-  for (const name of ['teaching', 'original', 'context']) {
+  for (const name of ['teaching', 'original', 'context', 'leg']) {
     const file = 'projection-' + name + '.webp';
     const bytes = readFileSync(new URL('../content/anatomy/' + file, import.meta.url));
-    if (digest(bytes) !== projections[name].sha256 || !bytes.includes(name === 'context' ? context.notice : knee.notice)) {
+    if (digest(bytes) !== projections[name].sha256 || !bytes.includes(name === 'context' || name === 'leg' ? context.notice : knee.notice)) {
       throw new Error('Invalid projection or missing rights');
     }
     const poster = {url: emit(file, bytes)};
-    if (name === 'context') context.model.poster = poster;
+    if (name === 'leg') context.leg.poster = poster;
+    else if (name === 'context') context.model.poster = poster;
     else for (const model of Object.values(knee.models)) model[name === 'original' ? 'poster' : 'illustration'] = poster;
   }
   const data = JSON.stringify({viewer, plates: plates.plates, parts: [...parts, ...knee.parts, ...context.parts], models: manifest.models,
-    context: context.model,
+    context: context.model, leg: context.leg,
     detailed: detail.models, specimen: knee.models}).replaceAll('<', '\\u003c');
   const page = new URL('anatomy.html', directory);
   const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url)
     .replace('SPL_URL', knee.url)
     .replace('CONTEXT_URL', context.url)
+    .replace('LEG_URL', context.legUrl)
     .replace('TEACHING_URL', knee.teachingUrl)
     .replace('SPL_LICENSE', () => knee.notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;'))
     .replace('DETAIL_URL', detailedUrl).replace('ANATOMY_DATA', () => data);

@@ -12,12 +12,13 @@ function sample(name, layer) {
 }
 
 test('左膝和独立右膝的肌腱、肌肉各有明确的教学走向，指示符不画纤维', () => {
-  for (const name of ['spl/manifest', 'spl/teaching', 'context/manifest']) {
+  for (const name of ['spl/manifest', 'spl/teaching', 'context/manifest', 'context/leg']) {
     const {parts} = JSON.parse(readFileSync(new URL('../content/anatomy/' + name + '.json', import.meta.url)));
     for (const {id, layer, parent, guideType} of parts) {
       if (parent) continue;
       const ink = sample(id, layer);
-      if (guideType) assert.equal(ink.atlasKind.value, 0, id);
+      if (id === 'UM50') assert.equal(ink.atlasKind.value, 6);
+      else if (guideType) assert.equal(ink.atlasKind.value, 0, id);
       else if (['muscle','tendon'].includes(layer) || ['SPL35','UM13'].includes(id)) {
         assert.equal(ink.atlasKind.value, layer === 'muscle' ? 2 : 3, id);
         const {x, y, z} = ink.course.value;
@@ -89,16 +90,17 @@ async function parts(path) {
   return meshes;
 }
 
-test('两档左膝和右长段的十三对实际网格双侧着色，保留位置、法线和索引', async () => {
+test('两档左膝和右下肢的十六对实际网格双侧着色，保留位置、法线和索引', async () => {
   for (const density of ['native','mobile','context']) {
-    const meshes = density === 'context' ? await parts('context/context') : [
+    const meshes = density === 'context' ? [...await parts('context/context'), ...await parts('context/leg')] : [
       ...await parts('spl/' + density + '-muscle'),
       ...await parts('spl/' + density + '-tendon'),
       ...await parts('spl/teaching')
     ];
     const find = name => meshes.find(m => m.name === name);
     const linked = density === 'context'
-      ? [['UM17','UM14'],['UM18','UM14'],['UM19','UM14'],['UM20','UM14']]
+      ? [['UM17','UM14'],['UM18','UM14'],['UM19','UM14'],['UM20','UM14'],
+         ['UM26','UM67'],['UM27','UM67'],['UM29','UM67']]
       : [['SPL13','EDQT'],['SPL15','SPL42'],['SPL16','EDSM'],['SPL17','SPL47'],
          ['SPL18','SPL48'],['SPL19','EDST'],['SPL22','SPL44'],['SPL23','SPL46'],['EDVI','EDQT']];
     const snapshot = ({geometry:g}) => [g.attributes.position, g.attributes.normal, g.index].map(a => a.array.slice());
