@@ -25,7 +25,7 @@ async function serveSite(publicRoot) {
     const direct=pathname==='/'?'/index.html':/^\/anatomy\/?$/.test(pathname)?'/anatomy/index.html':pathname;
     // Match Vercel's filesystem precedence so the homepage cannot silently
     // fall back to the much heavier clinical entry point after deployment.
-    const publicFile=/^\/(?:assets\/|anatomy\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg|webp|bin\.gz|glb(?:\.gz)?)$/;
+    const publicFile=/^\/(?:assets\/|anatomy\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg|webp|bin\.gz|glb(?:\.pack\.gz|\.gz)?)$/;
     const directFile=publicFile.test(direct)&&fs.existsSync(path.join(publicRoot,direct.slice(1)));
     const target = directFile?direct:rewrite?.destination || pathname;
     if (!publicFile.test(target)) {res.writeHead(404);res.end();return;}
@@ -4904,8 +4904,34 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     assert.equal(files.filter(url => url.includes('um-leg')).length, 0);
     await page.locator('[data-view="leg"]').click();
     await ready();
-    assert.equal(await page.locator('#parts [data-id^="UM"]').count(), 67);
+    assert.equal(await page.locator('#parts [data-id^="UM"]').count(), 66);
+    assert.equal(await page.locator('#parts button').count(), 169);
+    assert.equal(await page.locator('[data-id="UM41"]').count(), 0);
+    assert.equal(await page.locator('#parts [data-id^="PH"]').count(), 14);
+    await page.selectOption('#limbPreset', 'bones');
+    await ready();
+    assert.equal(await page.locator('#angle').inputValue(), 'dorsal');
+    assert.match(await page.locator('#representation').textContent(), /FMA43253/);
+    await page.locator('#lite').click();
+    await ready();
     assert.equal(await page.locator('#parts button').count(), 67);
+    assert.equal(await page.locator('[data-id="UM41"]').count(), 1);
+    assert.equal(await page.locator('#muscle').getAttribute('aria-pressed'), 'false');
+    assert.equal(await page.locator('#angle').inputValue(), 'dorsal');
+    assert.equal(await page.locator('#parts [data-id^="PH"]').count(), 0);
+    await page.locator('#fine').click();
+    await ready();
+    for (const [preset, name] of [['flexors','趾长屈肌腱'],['dorsal','足背动脉'],['tunnel','胫神经'],['veins','大隐静脉']]) {
+      await page.selectOption('#limbPreset', preset);
+      await ready();
+      assert.equal(await page.locator('#partName').textContent(), name);
+      assert.match(await page.locator('#representation').textContent(), /非分割/);
+    }
+    await page.fill('#filter', 'plantar arch');
+    await page.locator('[data-id="ARDA"]').click();
+    assert.equal(await page.locator('#partName').textContent(), '足底深弓');
+    await page.locator('#restore').click();
+    await ready();
     assert.equal(await page.locator('[data-zone="whole"]').getAttribute('aria-pressed'), 'true');
     await page.selectOption('#angle', 'plantar');
     assert.equal(await page.locator('[data-zone="foot"]').getAttribute('aria-pressed'), 'true');
@@ -4936,17 +4962,49 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     await ready();
     await page.locator('#dimension').click();
     await page.waitForFunction(() => !document.querySelector('#projection').hidden && document.querySelector('#projection').naturalWidth > 0);
-    assert.match(await page.locator('#projection').getAttribute('src'), /projection-leg/);
+    assert.match(await page.locator('#projection').getAttribute('src'), /projection-limb/);
     await page.locator('#dimension').click();
     await ready();
     assert.equal(files.filter(url => url.includes('um-context')).length, 1);
     assert.equal(files.filter(url => url.includes('um-leg')).length, 1);
+    assert.equal(files.filter(url => url.includes('um-support')).length, 1);
+    assert.equal(files.filter(url => url.includes('um-routes')).length, 1);
     await page.locator('[data-view="context"]').click();
     await ready();
     assert.equal(await page.locator('#parts button').count(), 32);
     await page.locator('#mri').click();
     await ready();
     assert.equal(await page.locator('#parts button').count(), 48);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('骨科解剖：足骨入口按需取包，右腿教学层失败可回原模型并重试', async () => {
+  const {page, context, errors} = await pageFor(390, {isMobile:true, hasTouch:true});
+  try {
+    const files = [];
+    page.on('request', r => { if (r.url().includes('.glb')) files.push(r.url()); });
+    const ready = () => page.locator('#volume').waitFor({state:'visible'});
+    await page.goto(base+'/anatomy?atlas=leg&layer=bones');
+    await ready();
+    assert.equal(await page.locator('#fma').textContent(), 'PH11');
+    assert.equal(files.length, 3);
+    assert.ok(files.every(url => !url.includes('um-routes')));
+    const pattern = '**/anatomy-um-routes-*.glb.pack.gz';
+    await page.route(pattern, route => route.abort());
+    await page.selectOption('#limbPreset', 'plantar');
+    await ready();
+    assert.match(await page.locator('#modelInfo').textContent(), /恢复原模型/);
+    assert.equal(await page.locator('#parts button').count(), 67);
+    await page.unroute(pattern);
+    await page.click('#fine');
+    await ready();
+    assert.equal(await page.locator('#parts button').count(), 169);
+    await page.goto(base+'/anatomy?atlas=leg&structure=NRDD');
+    await ready();
+    assert.equal(await page.locator('#angle').inputValue(), 'dorsal');
+    assert.equal(await page.locator('#partName').textContent(), '腓深神经足背内侧支');
+    await page.locator('#marker').waitFor();
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });

@@ -1,3 +1,4 @@
+import {reorder} from './anatomy-transport.mjs';
 import {
   Box3, BufferAttribute, DataTexture, FramebufferTexture, LinearFilter, ShaderMaterial, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   OrthographicCamera, PCFSoftShadowMap, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
@@ -186,12 +187,13 @@ function tissue(mesh, layer, color) {
     ...appearance(mesh, layer),
     accent: {value: 0}, slab: {value: 0}, pointMm: {value: new Vector3(0, 0, 1000)}
   };
+  const swept = mesh.name.startsWith('TN');
   const film = ['retinaculum', 'membrane', 'synovium', 'bursa'].includes(layer);
   material.defaultAttributeValues = {joinWeight: [0]};
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = 'attribute float joinWeight; varying float localJoin; varying vec3 localMm;\n' + shader.vertexShader.replace(
-      '#include <begin_vertex>', '#include <begin_vertex>\nlocalMm = position * 1000.0; localJoin = joinWeight;'
+    shader.vertexShader = 'attribute float joinWeight; varying float localJoin; varying vec3 localMm; varying vec2 strand;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\nlocalMm = position * 1000.0; localJoin = joinWeight;' + (swept ? 'float phi = float(gl_VertexID % 12) * .523598776; strand = vec2(cos(phi),sin(phi));' : 'strand = vec2(0.);')
     );
     shader.fragmentShader = declarations + 'varying vec3 localMm; uniform vec3 pointMm; uniform float accent, slab;\n' +
       shader.fragmentShader.replace('#include <normal_fragment_maps>', surface).replace('#include <opaque_fragment>', `
@@ -222,7 +224,7 @@ function tissue(mesh, layer, color) {
         #include <opaque_fragment>
       `);
   };
-  material.customProgramCacheKey = () => film ? 'film' : 'solid';
+  material.customProgramCacheKey = () => swept ? 'swept' : film ? 'film' : 'solid';
   return material;
 }
 
@@ -452,11 +454,12 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       // outside of the selected leg for a lateral view, inside for medial.
       camera.position.x += (side === 'right' ? -3 : 3) * (direction === 'lateral' ? 1 : -1);
     } else if (direction === 'dorsal' || direction === 'plantar') {
-      // Sagittal normal to the UM calcaneus → distal forefoot axis in this
-      // pose. Change only the camera, never flatten or rotate the foot itself.
-      const sign = direction === 'dorsal' ? 1 : -1;
-      camera.position.y += 2.07 * sign;
-      camera.position.z += 2.17 * sign;
+      // The metatarsal row in this pose also rolls around the long axis.
+      // View the foot along the normal of the local frame in limb.py.
+      const sign = direction === 'dorsal' ? 3 : -3;
+      camera.position.x -= .6379 * sign;
+      camera.position.y += .3762 * sign;
+      camera.position.z += .672 * sign;
     } else if (direction === 'oblique') {
       // In direct posterior projection, the anterior tibial and fibular
       // paths can appear to meet even though their depths differ by 17 mm.
@@ -502,9 +505,22 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       1 - (event.clientY - rect.top) / rect.height * 2);
     ray.setFromCamera(p, camera);
     ray.far = camera.far;
-    const hit = ray.intersectObjects(root.children.filter(m => m.visible && m.userData.pickable && m.material.opacity >= .35), false)
+    const visible = root.children.filter(m => m.visible && m.userData.pickable && m.material.opacity >= .35);
+    const hit = ray.intersectObjects(visible, false)
       .find(item => !renderer.clippingPlanes.length || section.distanceToPoint(item.point) >= 0);
-    const name = cutaway?.pick(ray, hit) || pointName(hit) || hit?.object.name;
+    let name = cutaway?.pick(ray, hit) || pointName(hit) || hit?.object.name;
+    if (!name && model?.support) {
+      // A pixel at the fork of a digital branch may be covered by MSAA
+      // while the ray through its centre misses both sides. Never override
+      // a direct hit. Require agreement of at least two visible neighbours.
+      const nearby = [];
+      for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        ray.setFromCamera(new Vector2(p.x+dx*2/rect.width, p.y+dy*2/rect.height), camera);
+        const first = ray.intersectObjects(visible, false)[0];
+        if (first) nearby.push(first.object.name);
+      }
+      if (nearby.length > 1 && new Set(nearby).size === 1 && byId.get(nearby[0])?.limb === 'course') name = nearby[0];
+    }
     if (name) onPick(name);
   });
 
@@ -523,7 +539,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
     if (asset.glbBytes && bytes.byteLength !== asset.glbBytes) throw new Error('Unexpected GLB length');
     signal.throwIfAborted();
-    return bytes;
+    return asset.packed ? reorder(new Uint8Array(bytes), true).buffer : bytes;
   }
   const edges = new Map();
   async function getEdges(asset, signal) {
@@ -543,7 +559,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     gltf.scene.traverse(mesh => {
       if (!mesh.isMesh) return;
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
-      const kind = layer === 'teaching' || layer === 'context' || layer === 'extra' ? byId.get(mesh.name)?.layer : layer;
+      const kind = ['teaching','context','extra','support','routes'].includes(layer) ? byId.get(mesh.name)?.layer : layer;
       if (!kind) throw new Error('Unknown tissue');
       mesh.material = tissue(mesh, kind, colorFor(kind, mesh.name));
       mesh.userData.layer = kind;
@@ -565,11 +581,20 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
     const required = next.context ? ['context'] : layers.filter(layer => next[layer]);
     if (next.extra) required.push('extra');
+    if (next.support) required.push('support');
+    if (next.routes && (layers.includes('vessel') || layers.includes('nerve'))) required.push('routes');
     if (teaching && !sectionRequested && [...byId.values()].some(p =>
       p.teaching && layers.includes(p.layer))) required.push('teaching');
     const useEdges = teaching && next.spl && !sectionRequested;
     const [sets, edge] = await Promise.all([
-      Promise.all(required.map(layer => load(next[layer], layer, signal))),
+      Promise.all(required.map(async layer => {
+        try {
+          return await load(next[layer], layer, signal);
+        } catch (cause) {
+          if (layer !== 'support' && layer !== 'routes') throw cause;
+          throw Object.assign(new Error('Limb teaching layer unavailable', {cause}), {optionalLimb: true});
+        }
+      })),
       useEdges && getEdges(next.edges, signal).catch(() => null)
     ]);
     signal.throwIfAborted();
@@ -584,6 +609,8 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     if (useEdges || next.context) bindJunctions(sets.flat());
     root.clear();
     for (const mesh of sets.flat()) {
+      // Only one representation of the forefoot at any time.
+      if (mesh.name === 'UM41' && next.support) continue;
       if (layers.includes(mesh.userData.layer)) root.add(mesh);
     }
     // Only keep large SPL geometries for the active density. Never mount

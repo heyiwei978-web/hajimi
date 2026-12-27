@@ -1,11 +1,12 @@
 import {createHash} from 'node:crypto';
-import {gunzipSync} from 'node:zlib';
+import {reorder} from '../js/anatomy-transport.mjs';
+import {gzipSync, gunzipSync} from 'node:zlib';
 import {existsSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
-// Native ESM, no inline import map or runtime CDN. Pin the five transitive
+// Native ESM, no inline import map or runtime CDN. Pin the transitive
 // modules to their actual bytes, including the resolved child URLs.
 function publishViewer(emit) {
   const root = '../node_modules/three/';
@@ -18,9 +19,11 @@ function publishViewer(emit) {
   const utils = emit('geometry.js', addon('utils/BufferGeometryUtils.js'));
   const loader = emit('gltf.js', addon('loaders/GLTFLoader.js').replace('../utils/BufferGeometryUtils.js', utils));
   const orbit = emit('orbit.js', addon('controls/OrbitControls.js'));
+  const transport = emit('transport.js', read('../js/anatomy-transport.mjs'));
   const surface = emit('materials.js', read('../js/anatomy-materials.mjs').replace("from 'three'", "from '" + three + "'"));
   return emit('viewer.js', read('../js/anatomy-viewer.mjs')
     .replace('./anatomy-materials.mjs', surface)
+    .replace('./anatomy-transport.mjs', transport)
     .replace("from 'three'", "from '" + three + "'")
     .replace('three/addons/loaders/GLTFLoader.js', loader)
     .replace('three/addons/controls/OrbitControls.js', orbit));
@@ -122,13 +125,40 @@ function publishContext(emit) {
       new Set(all.map(p => p.file)).size !== 67) throw new Error('Invalid UM lower limb');
   const parts = all.map(({id, en, zh, layer, side, triangles}, i) =>
     ({id, en, zh, layer, side, triangles, context: true, legOnly: i >= info.parts.length}));
-  const asset = {url: emit('um-context.glb.gz', bytes), glbBytes: info.model.glbBytes};
+  const limb = JSON.parse(read(root + 'limb.json'));
+  if (limb.review !== 'pending' || limb.side !== 'right' || limb.license !== info.license ||
+      limb.um[0] !== info.model.glbSha256 || limb.um[1] !== extra.model.glbSha256 ||
+      limb.parts.some(p => p.review !== 'pending' || p.side !== 'right' || !p.plates.length || p.insideBoneSamples) ||
+      new Set([...all, ...limb.parts].map(p => p.id)).size !== 67 + limb.parts.length) {
+    throw new Error('Invalid teaching overlay');
+  }
+  for (const {id, en, zh, layer, side, triangles, plates, zone, angle, kind, note, fma, vein, references} of limb.parts) {
+    parts.push({id, en, zh, layer, side, triangles, context: true, legOnly: true, limb: kind,
+      plates, zone, angle, note, fma, vein, references});
+  }
+  function publish(file) {
+    const raw = readFileSync(new URL(root + file.file, import.meta.url));
+    const glb = gunzipSync(raw);
+    const stream = gzipSync(reorder(glb, false), {level: 9});
+    if (digest(raw) !== file.sha256 || digest(glb) !== file.glbSha256 ||
+        digest(reorder(gunzipSync(stream), true)) !== file.glbSha256) {
+      throw new Error('Limb transport round-trip failed');
+    }
+    const url = emit('um-' + file.file.replace('.glb.gz', '.glb.pack.gz'), stream);
+    file.transport = {url, bytes: stream.length, sha256: digest(stream), codec: 'gzip + anatomy-transport v1'};
+    return {url, bytes: stream.length, glbBytes: glb.length, packed: true};
+  }
+  const asset = publish(info.model);
   const model = {context: asset, fine: true, center: [-.055, -.325, -.017], height: .27, width: .18};
-  const leg = {context: asset, extra: {url: emit('um-leg.glb.gz', more), glbBytes: extra.model.glbBytes},
-    fine: true, center: [-.029, -.332, -.022], height: 1.11, width: .32};
+  const leg = {context: asset, extra: publish(extra.model), support: publish(limb.models.support),
+    routes: publish(limb.models.routes), fine: true, center: [-.029, -.335, -.022], height: 1.13, width: .32};
+  if (asset.bytes + leg.extra.bytes + leg.support.bytes + leg.routes.bytes > 5e6) {
+    throw new Error('Teaching leg exceeds transfer budget');
+  }
   const url = emit('um-manifest.json', JSON.stringify(info));
   extra.shared.manifest = url;
-  return {model, leg, parts, notice: info.notice, url, legUrl: emit('um-leg.json', JSON.stringify(extra))};
+  return {model, leg, parts, notice: info.notice, limbNotice: limb.notice,
+    limbUrl: emit('um-limb.json', JSON.stringify(limb)), url, legUrl: emit('um-leg.json', JSON.stringify(extra))};
 }
 
 export function publishAnatomy(directory) {
@@ -186,14 +216,15 @@ export function publishAnatomy(directory) {
     throw new Error('Unmatched plate inventory');
   }
   const projections = JSON.parse(read('../content/anatomy/projections.json'));
-  for (const name of ['teaching', 'original', 'context', 'leg']) {
+  for (const name of ['teaching', 'original', 'context', 'leg', 'limb']) {
     const file = 'projection-' + name + '.webp';
     const bytes = readFileSync(new URL('../content/anatomy/' + file, import.meta.url));
-    if (digest(bytes) !== projections[name].sha256 || !bytes.includes(name === 'context' || name === 'leg' ? context.notice : knee.notice)) {
+    if (digest(bytes) !== projections[name].sha256 || !bytes.includes(name === 'limb' ? context.limbNotice : name === 'context' || name === 'leg' ? context.notice : knee.notice)) {
       throw new Error('Invalid projection or missing rights');
     }
     const poster = {url: emit(file, bytes)};
-    if (name === 'leg') context.leg.poster = poster;
+    if (name === 'limb') context.leg.illustration = poster;
+    else if (name === 'leg') context.leg.poster = poster;
     else if (name === 'context') context.model.poster = poster;
     else for (const model of Object.values(knee.models)) model[name === 'original' ? 'poster' : 'illustration'] = poster;
   }
@@ -204,6 +235,7 @@ export function publishAnatomy(directory) {
   const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url)
     .replace('SPL_URL', knee.url)
     .replace('CONTEXT_URL', context.url)
+    .replace('LIMB_URL', context.limbUrl)
     .replace('LEG_URL', context.legUrl)
     .replace('TEACHING_URL', knee.teachingUrl)
     .replace('SPL_LICENSE', () => knee.notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;'))

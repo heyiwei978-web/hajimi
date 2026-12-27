@@ -71,7 +71,12 @@
 .ana-controls div,.ana-actions{display:flex;gap:7px}
 .ana-controls button{padding-inline:10px}
 #modelInfo{flex:0 0 100%;font-size:12px;color:var(--ds-muted)}
-#preset{flex:1;min-width:0;min-height:38px;padding:4px 8px;color:var(--ds-blue-strong);font:inherit;font-weight:600;font-size:14px;background:var(--ds-blue-50);border:1px solid var(--ds-line);border-radius:9px}
+#preset,#limbPreset{flex:1;min-width:0;min-height:38px;padding:4px 8px;color:var(--ds-blue-strong);font:inherit;font-weight:600;font-size:14px;background:var(--ds-blue-50);border:1px solid var(--ds-line);border-radius:9px}
+#limbPreset:not([hidden])~#layers{order:1;flex:0 0 100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#limbPreset:not([hidden])~#layers button{min-width:0;padding:4px 0;font-size:13px}
+@media(max-width:600px),(min-width:1000px) and (max-width:1210px){
+  #limbPreset:not([hidden])~#layers{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 #preset:not([hidden])+#layers{order:1;flex:0 0 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 #preset:not([hidden])+#layers button{min-width:0;padding:4px 0;font-size:clamp(12px,3vw,13px);min-height:36px}
 @media(max-width:500px){
@@ -80,8 +85,8 @@
   [data-leg]+.ana-controls{padding:7px;gap:6px}
   [data-leg]+.ana-controls #layers{flex:0 0 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
   [data-leg]+.ana-controls #layers button{font-size:12px;min-width:0;padding:4px 0;line-height:1.4}
-  [data-leg]+.ana-controls #layers svg{display:block;margin:0 auto 3px}
-  [data-leg]+.ana-controls #ligament svg:last-child{display:none}
+  [data-leg]+.ana-controls #limbPreset[hidden]~#layers svg{display:block;margin:0 auto 3px}
+  [data-leg]+.ana-controls #limbPreset[hidden]~#layers #ligament svg:last-child{display:none}
 }
 @media(max-width:380px){
   #preset:not([hidden])+#layers{grid-template-columns:repeat(4,minmax(0,1fr))}

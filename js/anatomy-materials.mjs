@@ -57,6 +57,12 @@ const courses = {
   UM60: [[.06,-1,0], .08], UM61: [[.02,-1,-.08], .10],
   UM62: [[-.38,-.74,.56], .06], UM63: [[-.05,-.65,.76], .09],
   UM64: [[-.04,-.67,.74], -.13], UM65: [[-.22,-.7,.68], -.15],
+  TNTA: [[.5,-1,.1]], TNTP: [[0,-.5,.65]], TNPL: [[-.3,-1,.36]],
+  TNEH: [[.25,-1,.65]], TNFH: [[.12,-1,.86]], TNED: [[.1,-1,.9]],
+  TNFD: [[.06,-1,.6]], TNFB: [[.2,-1,.8]], TNEB: [[.3,-1,.78]],
+  TNAH: [[.04,-.5,1]], TNAM: [[-.1,-.75,.8]], TNBF: [[-.32,-1,.1]],
+  TNSM: [[-.25,-1,.34]], TNPO: [[-.63,1,.93]], TNSA: [[-.68,-1,.4]],
+  TNGR: [[-.39,-1,.37]], TNST: [[-.15,-1,.43]],
   UM66: [[-.25,-.75,.62], .12], UM67: [[-.01,-1,-.03], .07]
   // UM50 turns around the lesser sciatic notch. Leave the surface neutral
   // rather than running a single diagonal course across both segments.
@@ -73,7 +79,13 @@ const pairs = [
   ['SPL23','SPL46', 5, 2.5],
   ['UM17','UM14', 23, 10], ['UM18','UM14', 14, 9],
   ['UM19','UM14', 22, 10], ['UM20','UM14', 24, 10],
-  ['UM26','UM67', 17, 8], ['UM27','UM67', 18, 9], ['UM29','UM67', 18, 9]
+  ['UM26','UM67', 17, 8], ['UM27','UM67', 18, 9], ['UM29','UM67', 18, 9],
+  ['UM30','TNTA', 8, 3], ['UM58','TNTP', 7, 3], ['UM31','TNPL', 10, 4],
+  ['UM59','TNEH', 9, 4], ['UM60','TNFH', 10, 5], ['UM32','TNED', 9, 4],
+  ['UM61','TNFD', 8, 4], ['UM65','TNFB', 6, 3], ['UM64','TNEB', 6, 3],
+  ['UM63','TNAH', 6, 3], ['UM62','TNAM', 6, 3], ['UM15','TNBF', 15, 6],
+  ['UM16','TNBF', 9, 5], ['UM24','TNSM', 11, 5], ['UM28','TNPO', 9, 4],
+  ['UM23','TNSA', 11, 5], ['UM22','TNGR', 11, 4], ['UM25','TNST', 13, 5]
 ];
 
 // Hash each XYZ into all cells its search radius touches. Only eight
@@ -253,7 +265,7 @@ export function appearance(mesh, layer) {
   const span = Math.max(27, geometry.boundingBox.getSize(new Vector3()).y * 500);
   return {
     finish: {value: 0},
-    atlasKind: {value: !direction && [2,3,4].includes(kind) ? 6 : kind},
+    atlasKind: {value: id.startsWith('TN') ? 9 : !direction && [2,3,4].includes(kind) ? 6 : kind},
     midPoint: {value: new Vector4(center.x, center.y, center.z, span)},
     arc: {value: new Vector4(...(curves[id] || [0,0,1,0]))},
     endAxis: {value: endAxis},
@@ -270,6 +282,7 @@ export function setFinish(uniforms, enabled, lite) {
 export const declarations = `
   uniform sampler2D surfaceTile;
   uniform float finish, atlasKind;
+  varying vec2 strand;
   varying float localJoin;
   uniform vec4 course, midPoint, arc;
   uniform vec3 endAxis;
@@ -298,7 +311,17 @@ export const surface = `
     } else if (atlasKind >= 5.) {
       // Soft specular lobe on cartilage, grazing film on thin sheets,
       // low frequency breakup on fat. Keep fine vessels free of patterns.
-      if (atlasKind == 5.) {
+      if (atlasKind == 9.) {
+        // Twelve parallel-transported stations around each teaching tendon.
+        // Cos/sin avoids a longitudinal seam. Attenuate subpixel bands.
+        float phase = atan(strand.y,strand.x) * 17.;
+        float fade = 1. - smoothstep(.8,3.1,fwidth(phase));
+        float fibre = (sin(phase) + .5*sin(2.*phase)) * fade;
+        diffuseColor.rgb *= 1.08 + .13*fibre;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.54,.58,.65), localJoin*.83);
+        roughnessFactor = .415 - .035*fibre;
+        relief = .012*fibre;
+      } else if (atlasKind == 5.) {
         roughnessFactor = .355;
         diffuseColor.rgb *= 1. + .065 * stipple(p/2100.,n).r;
       } else if (atlasKind == 6.) {

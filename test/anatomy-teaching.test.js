@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {gunzipSync} from 'node:zlib';
+import {gunzipSync, gzipSync} from 'node:zlib';
+import {reorder} from '../js/anatomy-transport.mjs';
 
 const read = name => readFileSync(new URL('../content/anatomy/' + name, import.meta.url));
 const manifest = name => JSON.parse(read(name + '.json'));
@@ -11,6 +12,7 @@ const base = manifest('spl/manifest');
 const supplement = manifest('spl/teaching');
 const context = manifest('context/manifest');
 const plates = manifest('plates');
+const limb = manifest('context/limb');
 const geometry = supplement.parts.filter(p => !p.parent);
 const landmarks = supplement.parts.filter(p => p.parent);
 
@@ -126,7 +128,7 @@ test('大学右膝对照与 SPL 隔离，图版遗漏、定位和替代标本分
   for (const [name, entry] of Object.entries(manifest('projections'))) {
     const image = read(entry.file);
     assert.equal(digest(image), entry.sha256);
-    assert.ok(image.includes(name === 'context' || name === 'leg' ? context.notice : base.notice));
+    assert.ok(image.includes(name === 'limb' ? limb.notice : name === 'context' || name === 'leg' ? context.notice : base.notice));
   }
 });
 
@@ -173,6 +175,68 @@ test('同侧右下肢从髋至足按原坐标共用 32 项并新增 35 项，不
   assert.match(all[66].file, /Tendon_Archilles/);
   assert.equal(all[66].zh, '跟腱');
   assert.ok(manifest('projections').leg);
+});
+
+test('右腿图谱按跖列补足 14 块趾骨，异源模板与教学路径不重复原分割', () => {
+  const extra = manifest('context/leg');
+  const augmented = [...context.parts, ...extra.parts].filter(p => p.id !== 'UM41').concat(limb.parts);
+  assert.equal(augmented.length, 169);
+  assert.equal(new Set(augmented.map(p => p.id)).size, 169);
+  assert.equal(limb.review, 'pending');
+  assert.equal(limb.license, context.license);
+  assert.deepEqual(limb.um, [context.model.glbSha256, extra.model.glbSha256]);
+  assert.match(limb.notice, /BodyParts3D/);
+  assert.ok(limb.notice.includes(context.notice));
+  const all = Object.values(limb.models).flatMap(m => [...open('context', m, limb.notice)]);
+  assert.equal(all.length, limb.parts.length);
+  const meshes = new Map(all);
+  assert.equal(new Set(all.map(([,m]) => m.digest)).size, all.length);
+  const ids = prefix => limb.parts.filter(p => p.id.startsWith(prefix));
+  assert.deepEqual(['MT','PH','SE','TN','AR','VE','NR'].map(k => ids(k).length), [5,14,2,21,23,15,23]);
+  assert.equal(new Set(ids('PH').map(p => p.fma)).size, 14);
+  assert.deepEqual(ids('PH').map(p => p.id), ['PH11','PH13', ...[2,3,4,5].flatMap(n => [1,2,3].map(i => 'PH'+n+i))]);
+  for (const part of limb.parts) {
+    assert.equal(part.review, 'pending');
+    assert.equal(part.side, 'right');
+    assert.ok(part.plates.length && part.plates.every(n => n >= 470 && n <= 529));
+    assert.equal(meshes.get(part.id).triangles, part.triangles);
+    if (part.kind === 'component') assert.equal(part.parentSource, 'UM41');
+    else if (part.kind === 'template') {
+      assert.match(part.sha256, /^[0-9a-f]{64}$/);
+      assert.ok(part.scale > 0 && part.reference && part.fma && part.sourceTriangles >= part.triangles);
+    } else {
+      assert.equal(part.insideBoneSamples, 0);
+      assert.equal(part.samples, meshes.get(part.id).count + part.triangles);
+      assert.equal(part.vein, part.id.startsWith('VE'));
+      assert.ok(part.note && part.runs.length);
+      assert.ok(part.runs.every(r => r.stations >= 7 && r.controlsMm.length >= 2));
+    }
+  }
+  // Check distal direction and laterality on decoded geometry.
+  const centre = id => {
+    const {vertex, count} = meshes.get(id);
+    const xyz = [0,0,0];
+    for (let i=0; i<count; i++) vertex(i).forEach((x,j) => { xyz[j] += x/count; });
+    return xyz;
+  };
+  assert.ok(centre('PH13')[0] > centre('PH53')[0]);
+  for (let n=1; n<=5; n++) {
+    const path = ['MT'+n, ...ids('PH'+n).map(p => p.id)].map(centre);
+    assert.ok(path.slice(1).every((p,i) => p[1] < path[i][1]));
+  }
+  assert.ok(manifest('projections').limb);
+});
+
+test('右腿的四个传输包逐字节还原到标准 GLB，总和不超过 5 MB', () => {
+  const files = [context.model, manifest('context/leg').model, ...Object.values(limb.models)];
+  let bytes = 0;
+  for (const file of files) {
+    const glb = gunzipSync(read('context/'+file.file));
+    const packed = gzipSync(reorder(glb, false), {level:9});
+    bytes += packed.length;
+    assert.equal(digest(reorder(gunzipSync(packed), true)), file.glbSha256);
+  }
+  assert.ok(bytes <= 5000000);
 });
 
 test('图版去重保留 120 项，示意线、薄层及方位不可计为分割或独立实测组织', () => {

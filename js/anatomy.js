@@ -2,6 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const {parts, models, detailed, viewer, specimen, context, leg, plates} = JSON.parse($('anatomyData').content.textContent);
+  const originalLeg = {...leg, support: null, routes: null};
   const byId = new Map(parts.map(p => [p.id, p]));
   const views = {leg: '右下肢', context: '右膝长段', spl: '左膝', body: '全身骨架', right: '右膝', left: '左膝'};
   const layers = {bone: '骨骼', cartilage: '关节软骨', meniscus: '半月板', ligament: '韧带', pad: '脂肪体',
@@ -19,7 +20,7 @@
   const atlasPalette = {...palette, bone: 0xf5e5d3, muscle: 0xb85140, tendon: 0x9ab8d4,
     cartilage: 0x83d1e3, ligament: 0x9882bc, retinaculum: 0x74a491, pad: 0xe5a33b};
   let colors = palette;
-  const colorFor = (layer, id) => guideColors[id] || colors[['SPL72', 'SPL77', 'SPL78'].includes(id) ? 'vein'
+  const colorFor = (layer, id) => guideColors[id] || colors[byId.get(id)?.vein || ['SPL72', 'SPL77', 'SPL78'].includes(id) ? 'vein'
     : ['SPL35', 'UM13'].includes(id) ? 'tendon' : layer];
   const groups = Object.keys(layers).filter(id => id !== 'landmark');
   const allLayers = [...new Set(parts.filter(p => p.spl && !p.teaching).map(p => p.layer))];
@@ -146,6 +147,14 @@
   const augmented = () => specimenView() && teaching && state.slice == null;
   const effectiveId = p => p.parent || p.id;
   const legView = () => state.view === 'leg';
+  let original = params.get('source') === 'um';
+  const teachingLeg = () => legView() && !original;
+  const limbSources = {component:'原网格拆分', template:'异源模板配准', tendon:'肌腱教学重建', course:'典型走行示意'};
+  const limbDetail = p => p.limb === 'template'
+    ? '另一主体的 BodyParts3D 右足模板，按跖骨位置缩放和转向。关节间隙仅供教学。'
+    : p.limb === 'component' ? '从 UM41 合并标签按连通性拆出，沿用原坐标。'
+      : p.note + ' 教学重建，非原始分割。位置、粗细和走行待医学审核。';
+  const focusLeg = p => deepLeg.has(p?.id) || Boolean(p?.limb);
   const longView = () => legView() || state.view === 'context';
   // Orthographic windows in the original UM (L, S, -P) frame in metres.
   // Moving between them keeps a single limb and the visible layers.
@@ -154,7 +163,7 @@
     thigh: {center: [-.032, -.107, -.021], width: .29, height: .50},
     knee: {center: context.center, width: .22, height: context.height},
     calf: {center: [-.056, -.52, -.048], width: .24, height: .485},
-    foot: {center: [-.06, -.775, -.022], width: .275, height: .255}
+    foot: {center: [-.06, -.782, -.016], width: .27, height: .266}
   };
   // These labels are buried or visible only through narrow gaps in a full
   // limb. Directory selection fades the surroundings until the user restores
@@ -163,6 +172,7 @@
     'UM42','UM45','UM49','UM50','UM51','UM52','UM53','UM54','UM56','UM58','UM59','UM60','UM61','UM66']);
   const footAngle = angle => angle === 'dorsal' || angle === 'plantar';
   function locatePart(p) {
+    if (p.limb) return [p.zone, p.angle];
     const n = Number(p.id.slice(2));
     if (n === 67) return ['calf', 'back'];
     if (n === 39) return ['foot', 'front'];
@@ -174,12 +184,17 @@
     if (n === 2 || n === 3 || (n >= 26 && n <= 32) || n >= 58) return ['calf', [26,27,28,29,58,60,61].includes(n) ? 'back' : 'front'];
     return ['thigh', [15,16,24,25].includes(n) ? 'back' : 'front'];
   }
-  const contextLayers = [...new Set(parts.filter(p => p.context).map(p => p.layer))];
+  const contextLayers = [...new Set(parts.filter(p => p.context && !p.limb).map(p => p.layer))];
+  const legLayers = [...contextLayers, 'vessel', 'nerve'];
   const detailedView = () => fine && !longView() && !specimenView() && state.view !== 'body';
-  const currentModel = () => legView() ? leg : longView() ? context : specimenView() ? specimen[native ? 'native' : 'mobile']
+  const currentModel = () => legView() ? (original ? originalLeg : leg) : longView() ? context : specimenView() ? specimen[native ? 'native' : 'mobile']
     : (detailedView() ? detailed : models)[state.view];
   const knee = p => p.region === '膝关节';
-  const inView = p => p.context ? legView() || (!p.legOnly && longView()) : p.spl ? specimenView() && (!p.teaching || augmented()) : state.view === 'body' ? p.layer === 'bone' : knee(p) && p.side === state.view;
+  function inLimb(p) {
+    if (!legView()) return !p.legOnly && longView();
+    return original ? !p.limb : p.id !== 'UM41';
+  }
+  const inView = p => p.context ? inLimb(p) : p.spl ? specimenView() && (!p.teaching || augmented()) : state.view === 'body' ? p.layer === 'bone' : knee(p) && p.side === state.view;
   const viewOf = p => p.context ? (p.legOnly || legView() ? 'leg' : 'context') : p.spl ? 'spl' : knee(p) ? p.side : 'body';
   const visible = p => p.parent ? state.selected === p.id : state.layers.has(p.layer) && !state.hidden.has(p.id) && (!state.solo || state.selected === p.id);
 
@@ -231,12 +246,13 @@
         (row.outside.length ? '髋与大腿等超界部位另列。' : '');
     }
     const matches = row ? row.ids.map(id => byId.get(id)) : parts.filter(p => query
-      ? [p.zh, p.en, p.id, p.teaching && p.note, p.representation, p.aliases, p.spl && '左' + p.zh, p.context && '右' + p.zh, p.id === 'UM33' && '髋骨 骨盆 pelvis',
+      ? (!legView() || inView(p)) && [p.zh, p.en, p.id, p.fma, p.limb && p.zh.replace(/\d/g, n => '零一二三四五'[n] || n),
+        p.limb && p.zh.replace('拇', '𧿹'), p.teaching && p.note, p.representation, p.aliases, p.spl && '左' + p.zh, p.context && '右' + p.zh, p.id === 'UM33' && '髋骨 骨盆 pelvis',
         p.id === 'UM41' && '前足 跖骨 趾骨', p.id === 'UM67' && '跟骨腱 calcaneal tendon'].some(value => value && value.toLowerCase().includes(query))
       : inView(p));
     const scroll = $('parts').scrollTop;
     $('parts').replaceChildren();
-    $('count').textContent = (query ? '全部区域 · ' : '') + matches.length + ' 项';
+    $('count').textContent = (query ? (legView() ? '右下肢 · ' : '全部区域 · ') : '') + matches.length + ' 项';
     for (const [layer, label] of Object.entries(layers)) {
       const entries = matches.filter(p => p.layer === layer);
       if (!entries.length) continue;
@@ -247,7 +263,7 @@
         const button = document.createElement('button');
         const name = document.createElement('small');
         const tag = document.createElement('span');
-        name.textContent = (p.context && query ? '马大 · 右下肢 / ' : p.guideType ? kinds[p.guideType] + ' · ' : p.parent ? '定位 · ' : p.teaching ? '补建 · ' : p.spl && query ? 'MRI · 左膝 / ' : '') + p.en;
+        name.textContent = (p.limb ? limbSources[p.limb] + ' · ' : p.context && query ? '马大 · 右下肢 / ' : p.guideType ? kinds[p.guideType] + ' · ' : p.parent ? '定位 · ' : p.teaching ? '补建 · ' : p.spl && query ? 'MRI · 左膝 / ' : '') + p.en;
         button.dataset.id = p.id;
         button.setAttribute('aria-current', String(p.id === state.selected));
         if (mode === '3d' && inView(p) && !visible(p)) tag.textContent = '未显示';
@@ -270,7 +286,9 @@
     $('legRegions').hidden = !legView() || !active;
     for (const button of zones) button.setAttribute('aria-pressed', String(button.dataset.zone === state.zone));
     $('sides').label = legView() ? '右下肢' : '膝周';
-    const high = spl ? native : detailedView();
+    const high = legView() ? teachingLeg() : spl ? native : detailedView();
+    $('limbPreset').hidden = !teachingLeg() || !active;
+    $('limbPreset').value = state.limbPreset || 'whole';
     const isTeaching = augmented();
     const hasFinish = active && (isTeaching || long);
     $('finishNote').hidden = !hasFinish;
@@ -291,7 +309,9 @@
     if (!isTeaching) plate.value = '';
     $('sliceControl').hidden = !active || state.slice == null;
     $('modelInfo').hidden = !spl && !long;
-    if (legView()) $('modelInfo').textContent = '右下肢 · 髋至足 · 67 项';
+    if (legView()) $('modelInfo').textContent = state.failedLimb
+      ? '教学层未能载入，已恢复原模型。点「图谱」重试。'
+      : teachingLeg() ? '右下肢 · 含异源趾骨及教学重建' : '右下肢 · UM 原模型 67 项';
     else if (long) $('modelInfo').textContent = '马来亚大学 · 独立右下肢 · 向外缩放可看长段，未与左膝配准';
     if (spl) {
       const extra = isTeaching && parts.some(p => p.teaching && state.layers.has(p.layer));
@@ -310,17 +330,19 @@
           : state.preset === 'cavity' ? '仅示间隙，不表示腔体厚度' : '位置和范围非实测');
     }
     if (state.rawFallback && isTeaching && active) $('modelInfo').textContent += ' · 边缘校正不可用';
-    if (hasFinish) $('modelInfo').textContent += ' · ' + $('finishNote').textContent;
-    $('expandedSource').textContent = legView() ? '整条右腿 · 髋至足' : long ? '独立右膝长段' : isTeaching ? '左膝 · 含教学重建与示意' : spl ? '左膝 · MRI 原分割' : views[state.view];
+    if (hasFinish && !state.failedLimb) $('modelInfo').textContent += ' · ' +
+      (legView() ? (state.atlas ? '材质示意' : '纯色') : $('finishNote').textContent);
+    $('expandedSource').textContent = legView() ? (original ? '右腿 · UM 原模型' : '右腿 · 含异源趾骨和教学重建') : long ? '独立右膝长段' : isTeaching ? '左膝 · 含教学重建与示意' : spl ? '左膝 · MRI 原分割' : views[state.view];
     $('preset').hidden = !spl;
     $('preset').value = state.preset;
     $('preset').disabled = !active;
-    $('fine').textContent = spl ? (isTeaching ? '原密度' : '原始面') : '精细 3.0';
-    $('lite').textContent = spl ? '轻量' : '轻量 4.0';
+    $('fine').textContent = legView() ? '图谱' : spl ? (isTeaching ? '原密度' : '原始面') : '精细 3.0';
+    $('lite').textContent = legView() ? '原模型' : spl ? '轻量' : '轻量 4.0';
     for (const direction of ['top', 'bottom', 'oblique']) {
       $('angle').querySelector('[value="' + direction + '"]').hidden = !spl;
     }
-    $('quality').hidden = body || long;
+    $('quality').hidden = body || state.view === 'context';
+    $('quality').setAttribute('aria-label', legView() ? '右腿图谱与原模型对照' : '膝部网格密度');
     $('orientation').hidden = active;
     $('marker').hidden = true;
     $('angle').hidden = $('labels').hidden = !active;
@@ -333,12 +355,12 @@
     $('pierce').textContent = state.reveal ? '还原周围' : '透视选骨';
     $('pierce').hidden = !active || state.solo || (!state.reveal && (!state.layers.has('bone') || state.layers.size < 2));
     $('pierce').setAttribute('aria-pressed', String(state.pierce));
-    $('fine').disabled = !supportsDetail || (spl && mode === 'flat');
+    $('fine').disabled = (!supportsDetail && !legView()) || (spl && mode === 'flat');
     $('fine').setAttribute('aria-pressed', String(high));
     $('lite').setAttribute('aria-pressed', String(!high));
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(state.view === tab.dataset.view && (!spl || teaching)));
     for (const layer of groups) {
-      $(layer).hidden = long ? !contextLayers.includes(layer) : spl ? layer === 'fascia' || (!isTeaching && !allLayers.includes(layer)) : !['bone', 'muscle', 'fascia'].includes(layer);
+      $(layer).hidden = long ? !(teachingLeg() ? legLayers : contextLayers).includes(layer) : spl ? layer === 'fascia' || (!isTeaching && !allLayers.includes(layer)) : !['bone', 'muscle', 'fascia'].includes(layer);
       $(layer).setAttribute('aria-pressed', String(active && state.layers.has(layer)));
       $(layer).disabled = !active || body;
     }
@@ -347,7 +369,7 @@
     $('textName').textContent = p.zh;
     $('textEnglish').textContent = p.en;
     $('orientation').textContent = views[state.view] + (active ? ' · 3D' : mode === 'loading' ? '' : textOnly ? ' · 目录' : ' · 二维正面');
-    $('detailType').textContent = (legView() ? '右下肢 · 马来亚大学' : long ? '独立右膝 · 马来亚大学' : p.guideType ? kinds[p.guideType] + ' · 左膝' : p.parent ? '骨面定位 · 左膝' : p.teaching ? '教学补建 · 左膝' : spl ? 'MRI · 左膝' : knee(p) ? '膝周' : p.region) + ' / ' + layers[p.layer] + (active && !visible(p) ? ' · 未显示' : '');
+    $('detailType').textContent = (p.limb ? '右足与下肢 · ' + limbSources[p.limb] : legView() ? '右下肢 · 马来亚大学' : long ? '独立右膝 · 马来亚大学' : p.guideType ? kinds[p.guideType] + ' · 左膝' : p.parent ? '骨面定位 · 左膝' : p.teaching ? '教学补建 · 左膝' : spl ? 'MRI · 左膝' : knee(p) ? '膝周' : p.region) + ' / ' + layers[p.layer] + (active && !visible(p) ? ' · 未显示' : '');
     $('partName').textContent = p.zh;
     $('partEnglish').textContent = p.en;
     $('fma').textContent = p.id;
@@ -358,7 +380,14 @@
     $('dataset').textContent = high ? 'BodyParts3D 3.0 ↗' : 'BodyParts3D 4.0 ↗';
     $('dataset').href = high ? 'https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html'
       : 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html';
-    if (long) {
+    if (p.limb) {
+      $('modelField').textContent = '建模依据';
+      $('representation').textContent = p.fma ? 'BP3D · ' + p.fma : p.limb === 'component' ? 'UM41' : '教学建模 · 非分割';
+      $('sourceField').textContent = p.references && p.vein ? '相邻结构参照' : '奈特图谱';
+      $('elements').textContent = '图 ' + p.plates.join('、');
+      $('dataset').textContent = p.fma ? 'BodyParts3D 3.0 ↗' : p.references ? '补充文献 ↗' : '建模记录 ↗';
+      $('dataset').href = p.fma ? 'https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html' : p.references?.[0] || $('limbManifest').href;
+    } else if (long) {
       $('modelField').textContent = '源数据';
       $('representation').textContent = 'UM · 2026';
       $('sourceField').textContent = '当前网格';
@@ -397,7 +426,9 @@
     $('focusKnee').hidden = !body || !knee(p);
     if (knee(p)) $('focusKnee').textContent = '进入' + views[p.side] + '详情 →';
     $('atlasLink').hidden = p.key !== 'tibia';
-    $('scope').textContent = legView() ? '同一右下肢的 67 个标签。前足骨群、膝半月板各为合并标签。部分趾骨、肌腱以及血管神经未收录。分割边界不代表解剖止点。'
+    $('scope').textContent = p.limb ? limbDetail(p) : teachingLeg()
+      ? '主体来自马来亚大学右下肢。趾骨和籽骨采用另一人体模板配准，新增肌腱和血管神经示意典型走行，足底肌间局部重叠，建议分层观察。切换「原模型」可核对原始范围。'
+      : legView() ? '同一右下肢的 67 个标签。前足骨群、膝半月板各为合并标签。部分趾骨、肌腱以及血管神经未收录。分割边界不代表解剖止点。'
       : long ? '来自另一名成人的右下肢，展示肌腹、股四头肌腱和骨干的连续范围。半月板为合并标签。未导入其他场景的补建结构。'
       : p.parent ? p.note + ' 仅标示参考区域，无独立分割边界。'
       : p.teaching ? p.note : p.id === 'SPL35' ? '髌韧带亦称髌腱，连接髌骨和胫骨粗隆，采用肌腱色。' : spl ? notes[p.layer] : body ? '全身仅供骨性定位。可选左右膝查看局部，其他区域精细结构待补。'
@@ -421,7 +452,7 @@
     poster.hidden = false;
     poster.alt = specimenView() ? (augmented() ? '教学补建与扫描结构' : 'MRI 分割结构') + '正面静态图' : views[state.view] + '骨骼正面投影，静态图';
     if (longView()) poster.alt = legView() ? '右下肢髋至足静态正面图' : '独立右膝长段静态正面图';
-    poster.src = (augmented() ? currentModel().illustration : currentModel().poster)?.url || currentModel().poster?.url || '';
+    poster.src = (teachingLeg() ? leg.illustration : augmented() ? currentModel().illustration : currentModel().poster)?.url || currentModel().poster?.url || '';
     render();
   }
   poster.onerror = () => {
@@ -443,7 +474,11 @@
     }
   }
 
-  function failed(reason, reset) {
+  function failed(reason, reset, optional) {
+    if (optional && teachingLeg() && !state.failedLimb) {
+      original = true;
+      return changeView('leg', null, true);
+    }
     if (state.slice != null) {
       state.slice = null;
       state.preset = 'custom';
@@ -498,8 +533,8 @@
       if (reset) orient(state.angle);
       else scene.resize();
       render();
-    } catch {
-      if (!controller.signal.aborted) failed('三维加载失败，可用目录或重试三维。', reset);
+    } catch (error) {
+      if (!controller.signal.aborted) failed('三维加载失败，可用目录或重试三维。', reset, error.optionalLimb);
     } finally {
       clearTimeout(timer);
     }
@@ -604,10 +639,15 @@
     scene.style(state);
   };
   $('preset').onchange = () => applyPreset($('preset').value);
-  function changeView(view, part) {
+  let openingLayer = params.get('atlas') === 'leg' ? params.get('layer') : null;
+  function changeView(view, part, failedLimb = false, pose = null) {
+    if (part?.limb) original = false;
+    if (part?.id === 'UM41') original = true;
+    state.failedLimb = failedLimb;
+    state.limbPreset = part ? 'custom' : 'whole';
     state.view = view;
     state.zone = 'whole';
-    state.reveal = view === 'leg' && deepLeg.has(part?.id);
+    state.reveal = view === 'leg' && focusLeg(part);
     state.extension = null;
     state.slice = null;
     state.angle = 'front';
@@ -625,7 +665,21 @@
     $('parts').scrollTop = 0;
     if (longView()) {
       state.preset = 'custom';
-      state.layers = new Set(contextLayers);
+      state.layers = new Set(teachingLeg() ? legLayers : contextLayers);
+      const layer = openingLayer;
+      openingLayer = null;
+      if (!part && teachingLeg() && Object.hasOwn(studies, layer)) return showStudy(layer);
+      if (legView() && (pose?.bones || (original && !part && layer === 'bones'))) {
+        state.zone = pose?.zone || 'foot';
+        state.layers = new Set(['bone']);
+        state.limbPreset = state.zone === 'foot' ? 'bones' : 'custom';
+        state.selected = original ? 'UM41' : 'PH11';
+        return load(pose?.angle || 'dorsal');
+      }
+      if (legView() && pose) {
+        state.zone = pose.zone;
+        return load(pose.angle);
+      }
       if (legView() && part) {
         [state.zone, state.angle] = locatePart(part);
         state.pierce = part.layer === 'bone';
@@ -639,6 +693,56 @@
     }
     if (specimenView()) return applyPreset(part ? studyView(part) : 'whole', part);
     load(true);
+  }
+  // Reading views change camera, opacity and layer visibility in place.
+  // The underlying limb and its registration never move independently.
+  const studies = {
+    bones: ['foot', 'dorsal', 'PH11', ['bone']],
+    extensors: ['foot', 'dorsal', 'TNEH', ['bone','muscle','tendon']],
+    flexors: ['foot', 'plantar', 'TNFD', ['bone','muscle','tendon']],
+    tunnel: ['foot', 'medial', 'NRTI', ['bone','muscle','tendon','vessel','nerve']],
+    hamstrings: ['knee', 'back', 'TNBF', ['bone','muscle','tendon','ligament']],
+    arteries: ['whole', 'front', 'ARFA', ['bone','vessel']],
+    veins: ['whole', 'front', 'VEGS', ['bone','vessel']],
+    nerves: ['whole', 'back', 'NRSC', ['bone','nerve']],
+    dorsal: ['foot', 'dorsal', 'ARDP', ['bone','vessel','nerve']],
+    plantar: ['foot', 'plantar', 'ARLP', ['bone','vessel','nerve']]
+  };
+  // Keep the opposite surface out of each dissection, especially when
+  // studying the digital branches against translucent phalanges.
+  const studyParts = {
+    extensors: 'UM30 UM32 UM59 UM64 TNTA TNFT TNEH TNED TNEB TNHB',
+    flexors: 'UM58 UM60 UM61 UM62 UM63 UM65 UM66 TNTP TNPL TNHF TNFH TNFD TNFB TNAH TNAM',
+    tunnel: 'UM58 UM60 UM61 TNTP TNFD TNFH ARPT ARMP ARLP ARMC VETP VEMP VELP NRTI NRMP NRLP NRMC',
+    dorsal: 'ARAT ARFI ARFP ARMT ARMA ARDP ARAC ARLT ARDM ARDB VEDA VEMM VELM VEDG VEGS VESS NRDF NRSF NRSU NRDL NRDD NRDC NRLD NRSN',
+    plantar: 'ARPT ARFI ARMC ARLC ARMP ARLP ARDA ARPM ARDB VETP VEMP VELP VEPD VEPM NRTI NRSU NRMC NRLA NRMP NRLP NRLB NRPD'
+  };
+  $('limbPreset').onchange = () => showStudy($('limbPreset').value);
+  function showStudy(name) {
+    if (!teachingLeg()) return;
+    if (name === 'whole') return changeView('leg');
+    const [zone, angle, selected, enabled] = studies[name];
+    state.limbPreset = name;
+    state.zone = zone;
+    state.selected = selected;
+    state.layers = new Set(enabled);
+    state.reveal = state.solo = state.pierce = false;
+    state.hidden.clear();
+    state.opacity.clear();
+    filter.value = '';
+    const include = studyParts[name]?.split(' ');
+    for (const p of parts.filter(inView)) {
+      if (include && enabled.includes(p.layer) && p.layer !== 'bone' && !include.includes(p.id)) state.hidden.add(p.id);
+      if (p.layer === 'vessel' && ((name === 'arteries' && p.vein) || (name === 'veins' && !p.vein))) state.hidden.add(p.id);
+      if (p.layer === 'bone' && name !== 'bones') {
+        const routes = enabled.includes('vessel') || enabled.includes('nerve');
+        state.opacity.set(p.id, routes ? (zone === 'foot' ? 48 : 25) : 88);
+      }
+      if (name === 'tunnel' && p.layer === 'muscle') state.opacity.set(p.id, 56);
+      if (name === 'flexors' && ['UM63','UM65','UM62','UM66'].includes(p.id)) state.opacity.set(p.id, 14);
+      if (name === 'hamstrings' && ['UM26','UM27'].includes(p.id)) state.opacity.set(p.id, 15);
+    }
+    return load(angle);
   }
   function studyView(part) {
     if (part.teaching) return part.parent ? 'landmark' : part.view;
@@ -667,7 +771,11 @@
     if (!visible(p)) state.preset = 'custom';
     if (state.solo && mode === '3d') orient();
     if (p.layer !== 'bone') state.pierce = false;
-    if (legView() && fromList) state.reveal = deepLeg.has(p.id);
+    if (legView() && fromList) {
+      state.reveal = focusLeg(p);
+      state.limbPreset = 'custom';
+      state.opacity.delete(p.id);
+    }
     if (legView() && fromList && mode !== 'flat') {
       [state.zone, state.angle] = locatePart(p);
       state.pierce = p.layer === 'bone' && (state.layers.size > 1 || !state.layers.has('bone'));
@@ -698,6 +806,12 @@
     changeView(view, pair);
   };
   for (const id of ['fine', 'lite']) $(id).onclick = () => {
+    if (legView()) {
+      if (original === (id === 'lite')) return;
+      original = id === 'lite';
+      const bones = state.layers.size === 1 && state.layers.has('bone');
+      return changeView('leg', null, false, {zone: state.zone, angle: state.angle, bones});
+    }
     if (specimenView()) {
       if (native === (id === 'fine')) return;
       native = id === 'fine';
@@ -755,6 +869,7 @@
   for (const button of zones) button.onclick = () => {
     state.reveal = false;
     state.zone = button.dataset.zone;
+    if (state.limbPreset !== 'whole') state.limbPreset = 'custom';
     changeAngle(state.zone !== 'foot' && footAngle(state.angle) ? 'front' : state.angle);
   };
   $('angle').onchange = event => {
@@ -806,6 +921,7 @@
   $('smaller').onclick = () => scene.zoom(.8);
   for (const layer of groups) $(layer).onclick = () => {
     state.reveal = false;
+    state.limbPreset = 'custom';
     if (state.solo) orient();
     state.solo = false;
     state.preset = 'custom';
@@ -832,6 +948,7 @@
     state.solo = false;
     state.reveal = false;
     state.hidden.add(p.id);
+    state.limbPreset = 'custom';
     state.preset = 'custom';
     render();
   };
@@ -860,7 +977,7 @@
   function step(amount) {
     const entries = parts.filter(inView);
     const index = entries.findIndex(p => p.id === state.selected);
-    choose(entries[(index + amount + entries.length) % entries.length].id);
+    choose(entries[(index + amount + entries.length) % entries.length].id, legView());
   }
   $('previousPart').onclick = () => step(-1);
   $('nextPart').onclick = () => step(1);
