@@ -10,8 +10,40 @@ import json
 
 import numpy as np
 import trimesh
+from scipy.spatial import cKDTree
 
 from limb import BONES, OUT, RayMeshIntersector, check, ft, sha, source, surface, transformed
+
+
+
+def soup(mesh):
+    vertices = mesh.triangles
+    low, high = vertices.min(1), vertices.max(1)
+    centres = (low+high)*.5
+    extent = np.linalg.norm(high-low,axis=1)*.5
+    return vertices, low, high, cKDTree(centres), extent.max()
+
+
+def shared_faces(u, v):
+    # Broad-phase bounding spheres and boxes. Reject a triangle pair
+    # whenever it separates on a face normal or an edge cross product.
+    a, lo, hi, ind, ra = u
+    b, ll, hh, other, rb = v
+    if (hi.max(0) < ll.min(0)).any() or (hh.max(0) < lo.min(0)).any():
+        return 0
+    ids = ind.sparse_distance_matrix(other, ra+rb, output_type='coo_matrix')
+    i, j = ids.row, ids.col
+    close = ((hi[i] >= ll[j]) & (hh[j] >= lo[i])).all(axis=1)
+    if not close.any():
+        return 0
+    x, y = a[i[close]], b[j[close]]
+    e, f = (np.roll(p, -1, axis=1)-p for p in (x,y))
+    n, m = (np.cross(p[:,0],p[:,1]) for p in (e,f))
+    axes = np.concatenate([n[:,None],m[:,None],
+                           np.cross(e[:,:,None,:],f[:,None,:,:]).reshape(-1,9,3),
+                           np.cross(e,n[:,None]),np.cross(f,m[:,None])],axis=1)
+    s, t = (p@axes.transpose(0,2,1) for p in (x,y))
+    return int(((s.max(1) >= t.min(1)) & (t.max(1) >= s.min(1))).all(axis=1).sum())
 
 
 def main():
@@ -28,10 +60,21 @@ def main():
             check(np.allclose(matrix, np.eye(4)) and node not in meshes, node)
             mesh = glb.geometry[key]
             meshes[node] = transformed(mesh.vertices*1000, mesh.faces)
-    check(set(meshes) == set(parts), 'GLB nodes')
+    displayed = {p['id']: p for p in record['retractions']}
+    check(set(meshes) == set(parts) | set(displayed), 'GLB nodes')
+    for key, item in displayed.items():
+        i = int(key[2:])
+        ref, new = um[i], meshes[key]
+        error = np.linalg.norm(ref.vertices-new.vertices, axis=1)
+        check(np.array_equal(ref.faces, new.faces) and new.is_volume, key+' topology')
+        check(abs(error.max()-item['peakMm']) < .001, key+' displacement')
+        check(((ref.face_normals*new.face_normals).sum(1) > 0).all(), key+' inverted face')
+        check(abs(new.volume/ref.volume-item['volumeRatio']) < .0001, key+' volume ratio')
+        print(key, 'peak (mm)', item['peakMm'], 'teaching/source volume', item['volumeRatio'])
+        um[i] = new
     bones = {f'UM{i}': um[i] for i in BONES}
-    bones.update({k: m for k, m in meshes.items() if parts[k]['layer'] == 'bone'})
-    paths = {k: m for k, m in meshes.items() if k not in bones}
+    bones.update({k: m for k, m in meshes.items() if k in parts and parts[k]['layer'] == 'bone'})
+    paths = {k: m for k, m in meshes.items() if k not in bones and k in parts}
 
     def samples(m):
         return np.vstack([m.vertices, m.triangles_center])
@@ -60,18 +103,27 @@ def main():
 
     # Measure primary terminal contacts. Never use the stray slivers of a
     # muscle as anchors. A low distance here is not a measured attachment.
-    def centreline(label):
-        n = parts[label]['runs'][0]['stations']
-        return meshes[label].vertices[:12*n].reshape(-1, 12, 3).mean(axis=1)
+    def lines(label):
+        rings = meshes[label].vertices.reshape(-1,12,3).mean(1)
+        n = np.cumsum([r['stations'] for r in parts[label]['runs']])
+        check(n[-1] == len(rings), label+' stations')
+        return np.split(rings, n[:-1])
 
-    gap = {}
-    for name, i in [('TA',30),('TP',58),('EH',59),('ED',32),('FH',60),('FD',61),('PL',31),
-                    ('BF',15),('PO',28),('SM',24),('SA',23),('GR',22),('ST',25)]:
-        core = max(um[i].split(only_watertight=False, repair=False), key=lambda q: len(q.faces))
-        start = centreline('TN'+name)[0]
-        gap[name] = round(float(np.linalg.norm(start-surface(core, start))), 4)
-    print('Muscle anchor gaps (mm)', gap)
-    check(max(gap.values()) < .1, 'Separated proximal pin')
+    def centreline(label):
+        return lines(label)[0]
+
+    gaps = []
+    for k in paths:
+        for line, run in zip(lines(k), parts[k]['runs']):
+            if 'muscle' not in run:
+                continue
+            muscle = um[int(run['muscle'][2:])]
+            core = max(muscle.split(only_watertight=False, repair=False), key=lambda q: len(q.faces))
+            start = line[run['contactRing']]
+            gaps.append(np.linalg.norm(start-surface(core,start)))
+            check(RayMeshIntersector(core).contains_points(line[:1])[0], k+' open muscle end')
+    print(len(gaps), 'muscle roots, maximum pin gap (mm)', round(float(max(gaps)),5))
+    check(len(gaps) == 24 and max(gaps) < .1, 'Separated proximal pin')
 
     def station(path, axis, y):
         a = path[:, axis] - y
@@ -102,8 +154,82 @@ def main():
     check(station(ft(centreline('TNEH')), 1, 12)[0] > station(ft(centreline('ARDP')), 1, 12)[0],
           'Dorsalis pedis vs EHL')
     check(not contacts(um[64], ['TNED','TNFT','TNEH']), 'Extensor over short extensor')
-    for i in (63,65,66):
-        print('Plantar soft-tissue overlaps, including contacts at insertions', i, contacts(um[i], list(paths)))
+    # Count non-target contacts both ways. Only the explicitly paired
+    # tendon and the last skin-side contact of a motor twig are exempt.
+    for i, pair in [(62,'TNAM'),(63,'TNAH'),(65,'TNFB'),(66,None)]:
+        muscle = 'UM'+str(i)
+        others = [k for k in paths if k != pair and parts[k].get('target') != muscle]
+        check(not contacts(um[i],others), muscle+' path intrusion')
+        for k in others + [name for name in displayed if name != muscle]:
+            check(not contacts(meshes[k],[muscle]), k+' intrusion by '+muscle)
+
+    def coincident(p,q):
+        check(np.linalg.norm(p-q) < .001, 'Detached branch')
+
+    for k in ('NRAH','NRBX','NRFB','NRQP'):
+        data = parts[k]
+        p = centreline(k)
+        coincident(p[0], centreline(data['proximal'])[data['originRing']])
+        muscle = meshes[data['target']]
+        coincident(p[-1], surface(muscle,p[-1]))
+        inside = RayMeshIntersector(muscle).contains_points(meshes[k].vertices[:-12])
+        check(not inside.any(), k+' enters muscle before the target')
+
+    # Common stems terminate at the web. The free borders take a different
+    # supply, and return towards the closest interdigital channel.
+    for i in range(5):
+        digit = str(i+1)
+        key = 'NRD'+digit
+        a,v,n = [lines(pre+digit) for pre in ('ARD','VED','NRD')]
+        for side, web in enumerate([i-1,i]):
+            if 0 <= web < 4:
+                artery, nerve = lines('ARPM')[web][-1], lines('NRPD')[web][-1]
+            else:
+                edge = 'MP' if web < 0 else 'LP'
+                artery, nerve = centreline('AR'+edge)[-1], centreline('NR'+edge)[-1]
+            trunk = n[side*3]
+            coincident(artery, a[side][0])
+            coincident(nerve, trunk[0])
+            coincident(lines('VEPM')[min(3,max(0,web))][0], v[side][-1])
+            coincident(trunk[-1], n[side*3+1][0])
+            coincident(trunk[-1], n[side*3+2][0])
+            twig = parts[key]['runs'][6+side]
+            coincident(trunk[twig['originRing']], n[6+side][0])
+            pad, nail = ft(n[side*3+1][-1]), ft(n[side*3+2][-1])
+            bone = ft(meshes['PH'+digit+'3'].vertices)
+            check(pad[2] < bone[:,2].min() and nail[2] > bone[:,2].max(), key+' orientation')
+            sign = 1 if side == 0 else -1
+            check((ft(trunk[-1])[0]-bone[:,0].mean())*sign > 0, key+' margin')
+    print('10 digital margins, 60 centreline connections, 4 motor branches')
+
+    # Separate the deep and short flexors, and the distinct systems.
+    # Do not reject true same-network junctions at e.g. a bifurcation.
+    plantar = 'TNFD TNFB TNFH TNPL TNHF TNAH TNAM ARLP ARDA VELP VEPD NRLP NRLB NRMP ARPM NRPD VEPM ARMP VEMP'.split()
+    plantar += [k for k,v in parts.items() if v.get('digit') or v.get('target')]
+    dorsal = 'TNEH TNED TNEB TNHB NRDC NRDD NRLD NRDL ARDM ARDP ARAC VEDA VEDG VELM VEMM TNTA TNFT'.split()
+    for title, labels in [('plantar',plantar),('dorsal',dorsal)]:
+        for k in labels:
+            others = [j for j in labels if j != k and (k[:2] != j[:2] or (title == 'plantar' and k.startswith('TN')))]
+            overlap = contacts(meshes[k],others)
+            check(not overlap, k+' '+str(overlap))
+        print(title, len(labels), 'groups,', sum(len(samples(meshes[k])) for k in labels), 'surface samples clear')
+
+    # Resolve thin edge crossings that a vertex / face-centre test misses.
+    # Contacts inside the same branching network, muscle root rings and
+    # corresponding intramuscular targets are deliberately not negatives.
+    targets = {'TNAM':'UM62', 'TNAH':'UM63', 'TNFB':'UM65'}
+    targets.update({k:p['target'] for k,p in parts.items() if p.get('target')})
+    soups = {k:soup(meshes[k]) for k in plantar + list(displayed)}
+    tested = 0
+    for a in soups:
+        for b in soups:
+            if a >= b or targets.get(a) == b or targets.get(b) == a:
+                continue
+            if a[:2] == b[:2] and a[:2] in ('AR','VE','NR'):
+                continue
+            check(not shared_faces(soups[a],soups[b]), a+' intersects '+b)
+            tested += 1
+    print(tested, 'plantar mesh pairs with no intersecting triangles')
 
 
 if __name__ == '__main__':

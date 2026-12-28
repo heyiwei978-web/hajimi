@@ -206,6 +206,48 @@ class Guard:
         return np.linalg.norm(x-start, axis=1).max()
 
 
+PINS = {'TA': {0: 30}, 'TP': {0: 58}, 'PL': {0: 31}, 'EH': {0: 59},
+        'FH': {0: 60}, 'ED': {0: 32}, 'FD': {0: 61}, 'HB': {0: 64},
+        'FB': {j: 65 for j in (0, 3, 6, 9)}, 'EB': {j: 64 for j in range(3)},
+        'AH': {0: 63}, 'AM': {0: 62}, 'BF': {0: 15, 1: 16}, 'SM': {0: 24},
+        'PO': {0: 28}, 'SA': {0: 23}, 'GR': {0: 22}, 'ST': {0: 25}}
+
+
+def ramp(a,b,x):
+    u = np.clip((x-a)/(b-a), 0., 1.)
+    return u*u*(3-2*u)
+
+
+def retract(um):
+    # The local axes point medial, distal and dorsal. Deep to the first
+    # layer, the lateral bundle passes superficial to quadratus plantae.
+    result = {}
+    for i in (62, 63, 65, 66):
+        m = um[i]
+        points = ft(m.vertices)
+        x,y,z = points.T
+        if i == 62:
+            x -= 3.5*ramp(-9,2,x)*ramp(-59,-48,y)*ramp(-33,-44,y)
+            z -= 3.6*ramp(-50,-32,y)*ramp(-11,-22,y)*ramp(-53,-19,z)
+        if i == 63:
+            # Bring the distal belly towards the medial margin and end it
+            # before the medial sesamoid. Retain a continuous muscle surface.
+            f = ramp(20,51,y)
+            x += 3.55*ramp(-68,-50,y)*ramp(-27,-42,y)*ramp(-67,-18,z)+f*(9.2-.20*(x-24))
+            z -= ramp(-24,-3,y)*ramp(-18,0,z)*(3.5+2.4*f)
+            z -= 5.0*ramp(-51,-33,y)*ramp(-6,-22,y)*ramp(-59,-12,z)
+            x += .10*ramp(4,30,y)*ramp(56,35,y)*(x-26)
+            y -= 6.5*ramp(34,62,y)
+        if i == 65:
+            heel = 2.1*ramp(-46,-36,y)*ramp(-23,-31,y)*ramp(-59,-25,z)
+            arch = 5.4*ramp(-45,-29,y)*ramp(12,-9,y)+1.4*ramp(-18,1,y)*ramp(29,15,y)
+            z -= heel + arch*ramp(-67,-18,z)
+        if i == 66:
+            z -= 3.9*ramp(-27,-10,y)*ramp(16,5,x)*ramp(-16,-7,z)
+        result[i] = transformed(world(points),m.faces)
+    return result
+
+
 def sweep(x, radii, ratio, foot_plane):
     # Parallel transport prevents ribbon flips at the ankle. Twelve vertices
     # per ring also provide seam-free angular coordinates to the viewer.
@@ -221,14 +263,43 @@ def sweep(x, radii, ratio, foot_plane):
     depth = np.cross(tangent, side)
     k = 12
     theta = np.arange(k)*2*np.pi/k
-    offset = side[:, None]*np.cos(theta)[:, None] + ratio*depth[:, None]*np.sin(theta)[:, None]
+    offset = side[:, None]*np.cos(theta)[:, None] + np.asarray(ratio).reshape(-1, 1, 1)*depth[:, None]*np.sin(theta)[:, None]
     pts = (x[:, None] + offset*radii[:, None, None]).reshape(-1, 3)
-    j = np.arange(len(pts)-k)
+    return transformed(pts, sweep_faces(len(pts)))
+
+
+def sweep_faces(size):
+    k = 12
+    j = np.arange(size-k)
     after = np.where(j % k == k-1, j-k+1, j+1)
     t = np.arange(1, k-1)
     faces = np.vstack([np.stack([j, after, j+k], 1), np.stack([after, after+k, j+k], 1),
-                       np.stack([t*0, t+1, t], 1), np.stack([t*0, t, t+1], 1)+len(pts)-k])
-    return transformed(pts, faces)
+                       np.stack([t*0, t+1, t], 1), np.stack([t*0, t, t+1], 1)+size-k])
+    return faces
+
+
+
+def with_root(mesh, x, r, muscle):
+    """Blend an elliptical fan into the connected muscle, retaining the pin ring.
+
+    The two inset rings have the same transported frame as the pin. The
+    section therefore stays ordered even at a very oblique insertion.
+    """
+    _, normal = Guard([muscle]).closest(x[:1])
+    forward = unit(x[1]-x[0])
+    # Find an interior point on the muscle side of the contact, behind
+    # the pin plane. The last ring is small enough to hide the flat cap.
+    inward = -unit(forward + .82*normal[0])
+    distances = np.linspace(min(4., 1.55*r[0]), .35, 20)
+    probes = x[0] + inward*distances[:, None]
+    pts = mesh.vertices.reshape(-1, 12, 3)
+    frame = pts[0] - x[0]
+    inner = probes[:,None] + .09*frame
+    mask = RayMeshIntersector(muscle).contains_points(inner.reshape(-1,3)).reshape(-1,12).all(axis=1)
+    check(mask.any(), 'Muscle anchor is facing away from the tendon')
+    offset = inward*distances[np.argmax(mask)]
+    collar = np.vstack([x[0]+offset+.09*frame, x[0]+.54*offset+.75*frame])
+    return transformed(np.vstack([collar, mesh.vertices]), sweep_faces(len(mesh.vertices)+24))
 
 
 class Builder:
@@ -239,7 +310,7 @@ class Builder:
 
         # Some UM muscle labels include isolated, submillimetre slivers
         # beyond the main surface. Anchor only to its connected component.
-        # Neither the source nor its displayed geometry is edited.
+        # A teaching surface can differ from the source at the sole.
         for i in (15, 16, 22, 23, 24, 25, 28, 30, 31, 32, 58, 59, 60, 61, 62, 63, 64, 65):
             self.meshes['UM'+str(i)] = max(um[i].split(only_watertight=False, repair=False),
                                            key=lambda m: len(m.faces))
@@ -252,7 +323,7 @@ class Builder:
         check(key not in self.model, key)
         objects, audit = [], []
         branches = [tuple(point) for points, _, _ in runs for point in points]
-        for points, radius, flatten in runs:
+        for j, (points, radius, flatten) in enumerate(runs):
             controls = np.asarray(points, dtype=float)
             if foot:
                 controls = world(controls)
@@ -264,18 +335,39 @@ class Builder:
             profile = np.atleast_1d(radius)
             r = np.interp(t/s[-1], np.linspace(0, 1, len(profile)), profile)
             clearance = r+.43
+            root = PINS.get(key[2:], {}).get(j) if layer == 'tendon' else None
+            aspect = flatten
             if layer == 'tendon':
                 # Rounded, tapered attachment and muscle ends. The last station
                 # is pinned close to the selected site, not extended into bone.
                 a = .91 if branches.count(tuple(points[0])) > 1 else .53
                 b = .95 if branches.count(tuple(points[-1])) > 1 else .16
                 r *= np.interp(t/s[-1], [0, .055, .91, .985, 1], [a, 1, 1, max(.8, b), b])
+                if key in ('TNHF','TNPB','TNFT'):
+                    # Only a distal segment is known here. Taper the cut
+                    # instead of manufacturing an attachment to a neighbour.
+                    r *= .17 + .83*ramp(0., min(s[-1]*.55, 13.), t)
+                if root:
+                    # A broader, flatter aponeurotic start flows into the cord.
+                    blend = 1-ramp(0., min(.37*s[-1], 4.7*profile[0]), t)
+                    r = np.maximum(r, profile[0]*(.93+.29*blend)*(1-ramp(.5,.9,t/s[-1])))
+                    aspect = flatten*(1-.31*blend)
                 clearance = r+.26
             correction = self.guard.clear(x, clearance)
-            mesh = sweep(x, r, flatten, foot)
+            if root:
+                # The bone guard uses the major radius as a conservative
+                # sphere. Restore the true muscle pin for the flatter rim.
+                # Every exported rim and inset still passes the bone test.
+                x[0] = controls[0]
+            mesh = sweep(x, r, aspect, foot)
+            join = {}
+            if root:
+                muscle = 'UM'+str(root)
+                mesh = with_root(mesh, x, r, self.meshes[muscle])
+                join = dict(muscle=muscle, contactRing=2)
             check(mesh.is_volume and np.isfinite(mesh.vertices).all(), 'Invalid '+key)
             objects.append(mesh)
-            audit.append(dict(controlsMm=controls.round(2).tolist(), stations=len(x),
+            audit.append(dict(controlsMm=controls.round(2).tolist(), stations=len(mesh.vertices)//12, **join,
                               offsetMm=round(correction, 3), radiiMm=profile.tolist(),
                               aspect=flatten, endMm=x[[0, -1]].round(3).tolist()))
         self.model[key] = trimesh.util.concatenate(objects)
@@ -284,14 +376,161 @@ class Builder:
                               vein=vein, plates=plates, note=note, runs=audit))
 
 
+def separate(g, key, obstacles):
+    """Relax a small display clearance between unrelated courses.
+
+    Protect the endpoints (other branches meet there) and use the exported
+    elliptical sections of earlier paths, not just their centre distances.
+    The illustration has no measured vessel or nerve calibres.
+    """
+    m = g.model[key]
+    part = next(p for p in g.item if p['id'] == key)
+    ids = (64,) if part['angle'] == 'dorsal' or key in ('NRLD','VELM') else (62,63,65,66)
+    shells = [g.um[i] for i in ids] + [g.model[k] for k in obstacles]
+    guard = Guard(shells)
+    pos, paths = 0, []
+    for segment in part['runs']:
+        n = segment['stations']
+        rings = m.vertices[pos:pos+n*12].reshape(n, 12, 3)
+        pos += n*12
+        x = rings.mean(1)
+        origin = x.copy()
+        radii = np.linalg.norm(rings[:,0]-x, axis=1)
+        for step in range(12):
+            near, normal = guard.closest(x)
+            d = x-near
+            gap = np.einsum('ij,ij->i', d, normal)
+            # On an oblique edge use the actual separation. The closest
+            # triangle normal alone is unreliable beyond a small open fan.
+            dist = np.linalg.norm(d, axis=1)
+            # The deep arch and the fourth return turn tightly past the
+            # short flexor. Allow for the section between sample rings.
+            margin = .67 if key in ('NRLB','VED4') else .41
+            size = np.where(dist < 3., np.maximum(0., radii+margin-np.where(gap < 0, -dist, dist)), 0.)
+            move = np.where((dist > 1e-5)[:,None], d*np.sign(gap[:,None])/np.maximum(1e-6,dist[:,None]), normal)
+            dx = move*size[:,None]
+            dx[[0,-1]] = 0.
+            if size[1:-1].max() < .025:
+                break
+            x += .28*dx+.72*gaussian_filter1d(dx,.95,axis=0)
+            x[:] = origin + gaussian_filter1d(x-origin, .54, axis=0)
+            g.guard.clear(x, radii+.32)
+            x[[0,-1]] = origin[[0,-1]]
+        peak = np.linalg.norm(x-origin, axis=1).max()
+        segment['spacingMm'] = round(float(peak),3)
+        check(peak < 2., 'Review course spacing for '+key)
+        paths.append(sweep(x, radii, segment['aspect'], True))
+    g.model[key] = trimesh.util.concatenate(paths)
+    check(g.model[key].is_volume, 'Invalid separated course '+key)
+
+
+def space_sole(g):
+    paths = 'TNFD TNFB TNFH TNPL TNHF TNAH TNAM'.split()
+    arteries = 'ARMP ARLP ARDA ARPM ARDB'.split()
+    veins = 'VEMP VELP VEPD VEPM'.split()
+    nerves = 'NRMP NRLP NRLB NRPD'.split()
+    tips = [[prefix+str(i) for i in range(1,6)] for prefix in ('ARD','VED','NRD')]
+    for network, digits in zip((arteries, veins, nerves), tips):
+        for key in network + digits:
+            separate(g, key, paths)
+        paths += network + digits
+
+
+def space_dorsum(g):
+    paths = 'TNEH TNED TNEB TNHB TNTA TNFT'.split()
+    for network in ('ARDP ARAC ARDM', 'NRDD NRDC NRLD NRDL', 'VELM VEDA VEDG'):
+        for key in network.split():
+            separate(g, key, paths)
+        paths += network.split()
+
+
+def digital_skin(g):
+    # Append only after spacing the parent. Place one illustrative skin
+    # twig on each proper digital nerve, branching from an actual ring
+    # near the distal end of its proximal phalanx.
+    for i, ray in enumerate(g.pins):
+        label = 'NRD'+str(i+1)
+        record = next(p for p in g.item if p['id'] == label)
+        nerve = g.model[label]
+        rings = ft(nerve.vertices.reshape(-1,12,3).mean(axis=1))
+        zone = ray[1][:,1].max()
+        for side, index in [(1,0),(-1,3)]:
+            offset = sum(r['stations'] for r in record['runs'][:index])
+            stem = rings[offset:offset+record['runs'][index]['stations']]
+            j = int(np.argmin(abs(stem[:,1]-zone)))
+            a = stem[j]
+            b = stem[min(j+4,len(stem)-1)]
+            reach = np.ptp(ray[1][:,0])*.24
+            bend = (a+b)*.5 + [-side*reach*.17, -.3, -3.6]
+            end = b + [-side*reach, .3, -6.2]
+            controls = world([a, bend, end])
+            s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(controls, axis=0), axis=1))]
+            t = np.linspace(0, 1, 7)
+            x = CubicSpline(s, controls, bc_type='natural')(t*s[-1])
+            r = np.interp(t, [0,.5,1], [.37,.26,.17])
+            twig = sweep(x, r, .85, True)
+            check(twig.is_volume, label+' skin branch')
+            record['runs'].append(dict(branchOf=index, originRing=j, controlsMm=controls.round(2).tolist(),
+                                       stations=len(x), offsetMm=0, radiiMm=[.37,.26,.17],
+                                       aspect=.85, endMm=x[[0,-1]].round(3).tolist()))
+            g.model[label] = trimesh.util.concatenate([g.model[label], twig])
+
+
+def motor_branches(g):
+    """Representative branches ending on the four teaching surfaces.
+
+    Origins snap to a ring on the already spaced parent nerve. Follow the
+    deep surface of the first layer, using only the last narrow segment
+    for contact. Entry sites and variants are not measured here.
+    """
+    data = [
+        ('AH', '拇展肌支', 'Branch to abductor hallucis', 63, 'NRMP', -54,
+         [[32,-49,-15.5], [33,-42,-16]], [33,-36,-12]),
+        ('FB', '趾短屈肌支', 'Branch to flexor digitorum brevis', 65, 'NRMP', -17,
+         [[16,-13,-15], [13,-9,-17]], [9,-6,-18]),
+        ('QP', '足底方肌支', 'Branch to quadratus plantae', 66, 'NRLP', -35,
+         [[15,-35,-19.2], [13,-32,-18.6]], [10,-29,-16]),
+        ('BX', '跟下神经（小趾展肌支）', 'Inferior calcaneal nerve (Baxter nerve)', 62, 'NRLP', -57,
+         [[30,-59,-21], [25,-58,-23], [20,-54,-26], [15,-50,-30.5], [9,-48,-31.9], [2,-45,-30.5]], [-5,-43,-28])]
+    for code, zh, en, i, parent, level, path, target in data:
+        stem = ft(g.model[parent].vertices.reshape(-1,12,3).mean(axis=1))
+        j = np.argmin(abs(stem[:,1]-level))
+        pin = g.anchor('UM'+str(i),target)
+        name = 'NR'+code
+        source = '足底内侧神经' if parent == 'NRMP' else '足底外侧神经'
+        g.draw(name, zh, en, 'nerve', 'foot', 'plantar', [520,521,528],
+               '示'+source+'至相应足底肌的代表路径。末端贴近教学牵开面，未测定实际入肌点。'
+               + ('跟下神经另有感觉支，起源有变异。' if code == 'BX' else ''),
+               [([stem[j], *path, pin], [.78,.59,.4,.15], .85)], foot=True)
+        g.item[-1].update(proximal=parent, originRing=int(j), target='UM'+str(i),
+                          references=['https://pmc.ncbi.nlm.nih.gov/articles/PMC7151198/',
+                                      'https://www.ncbi.nlm.nih.gov/books/NBK537292/'])
+        separate(g, name, 'TNFD TNFB TNFH TNPL ARMP ARLP VEMP VELP'.split())
+
+
 def build(folder):
     from limb_paths import tendons, circulation
     um, credit = source()
     items, model, pins = [], {}, []
     forefoot(um, folder, items, model, pins)
-    gen = Builder(um, model, items, pins)
+    opened = retract(um)
+    changes = []
+    for i, m in opened.items():
+        ref = um[i]
+        delta = np.linalg.norm(m.vertices-ref.vertices, axis=1)
+        ratio = m.volume/ref.volume
+        check(m.is_volume and ratio > .83 and delta.max() < 12 and
+              ((m.face_normals*ref.face_normals).sum(axis=1) > 0).all(), 'Invalid teaching displacement')
+        changes.append(dict(id='UM'+str(i), plates=[520,521,522,523], review='pending',
+                            peakMm=round(float(delta.max()), 3), volumeRatio=round(float(ratio), 4),
+                            triangles=len(m.faces)))
+    gen = Builder({**um, **opened}, model, items, pins)
     tendons(gen)
     circulation(gen, ft, world)
+    space_sole(gen)
+    motor_branches(gen)
+    digital_skin(gen)
+    space_dorsum(gen)
     notice = NOTICE + credit
     output = {}
     for key in ['support', 'routes']:
@@ -320,6 +559,9 @@ def build(folder):
                     print(name, 'inside', count, 'peak', shift, flush=True)
             groups[name] = transformed(m.vertices * .001, m.faces)
             part.update(triangles=len(m.faces), boundsMm=m.bounds.round(3).tolist())
+        if key == 'support':
+            for i, m in opened.items():
+                groups['UM'+str(i)] = transformed(m.vertices*.001, m.faces)
         glb = encode_glb(groups, notice)
         data = gzip.compress(glb, compresslevel=9, mtime=0)
         file = key+'.glb.gz'
@@ -335,8 +577,11 @@ def build(folder):
                   processing='Separate UM41 metatarsals. Replace partial phalanges in teaching view only. '
                              'Fit BP right phalanges by ray using uniform scale and rotation. Keep principal component. '
                              'Fit paired sesamoids below MT1. Sweep teaching paths with clearance at bone surfaces. '
-                             'Use largest connected muscle components for anchors. Plantar soft-tissue labels may overlap.',
-                  models=output, parts=items)
+                             'Use connected muscle anchors with a flared two-ring inset. In teaching mode '
+                             'only, gently retract four UM plantar muscles in their local frame. '
+                             'Alternative displays retain vertex order and face indices. '
+                             'Illustrative dissection, not measured displacement or proof of clearance.',
+                  models=output, retractions=changes, parts=items)
     (OUT/'limb.json').write_text(json.dumps(record, ensure_ascii=False, indent=2)+'\n', encoding='utf8', newline='\n')
 
 
