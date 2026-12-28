@@ -514,7 +514,11 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       // while the ray through its centre misses both sides. Never override
       // a direct hit. Require agreement of at least two visible neighbours.
       const nearby = [];
-      for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      // Cover subpixel twigs as well as the surrounding CSS pixels.
+      // Sample a second, inner ring without widening the hit area.
+      const offsets = [[1,0],[-1,0],[0,1],[0,-1], [.55,0],[-.55,0],[0,.55],[0,-.55],
+        [.38,.38],[.38,-.38],[-.38,.38],[-.38,-.38]];
+      for (const [dx,dy] of offsets) {
         ray.setFromCamera(new Vector2(p.x+dx*2/rect.width, p.y+dy*2/rect.height), camera);
         const first = ray.intersectObjects(visible, false)[0];
         if (first) nearby.push(first.object.name);
@@ -606,11 +610,13 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       unavailable = true;
       for (const mesh of sourceMeshes) displaySurface(mesh, null);
     }
-    if (useEdges || next.context) bindJunctions(sets.flat());
+    // Select one representation per ID before binding muscle attachments.
+    // The source cache retains the four original plantar muscles for UM mode.
+    const active = sets.flatMap((set, i) => next.support && required[i] === 'extra'
+      ? set.filter(m => m.name !== 'UM41' && !next.retracted.includes(m.name)) : set);
+    if (useEdges || next.context) bindJunctions(active);
     root.clear();
-    for (const mesh of sets.flat()) {
-      // Only one representation of the forefoot at any time.
-      if (mesh.name === 'UM41' && next.support) continue;
+    for (const mesh of active) {
       if (layers.includes(mesh.userData.layer)) root.add(mesh);
     }
     // Only keep large SPL geometries for the active density. Never mount

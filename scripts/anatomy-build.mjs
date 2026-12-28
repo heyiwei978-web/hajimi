@@ -132,9 +132,14 @@ function publishContext(emit) {
       new Set([...all, ...limb.parts].map(p => p.id)).size !== 67 + limb.parts.length) {
     throw new Error('Invalid teaching overlay');
   }
-  for (const {id, en, zh, layer, side, triangles, plates, zone, angle, kind, note, fma, vein, references} of limb.parts) {
+  const retracted = limb.retractions.map(p => p.id);
+  if (retracted.join() !== 'UM62,UM63,UM65,UM66' || limb.retractions.some(p =>
+    p.review !== 'pending' || parts.find(o => o.id === p.id)?.triangles !== p.triangles)) {
+    throw new Error('Invalid plantar display surfaces');
+  }
+  for (const {id, en, zh, layer, side, triangles, plates, zone, angle, kind, note, fma, vein, references, digit, target} of limb.parts) {
     parts.push({id, en, zh, layer, side, triangles, context: true, legOnly: true, limb: kind,
-      plates, zone, angle, note, fma, vein, references});
+      plates, zone, angle, note, fma, vein, references, digit, target});
   }
   function publish(file) {
     const raw = readFileSync(new URL(root + file.file, import.meta.url));
@@ -151,7 +156,7 @@ function publishContext(emit) {
   const asset = publish(info.model);
   const model = {context: asset, fine: true, center: [-.055, -.325, -.017], height: .27, width: .18};
   const leg = {context: asset, extra: publish(extra.model), support: publish(limb.models.support),
-    routes: publish(limb.models.routes), fine: true, center: [-.029, -.335, -.022], height: 1.13, width: .32};
+    routes: publish(limb.models.routes), retracted, fine: true, center: [-.029, -.335, -.022], height: 1.13, width: .32};
   if (asset.bytes + leg.extra.bytes + leg.support.bytes + leg.routes.bytes > 5e6) {
     throw new Error('Teaching leg exceeds transfer budget');
   }

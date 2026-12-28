@@ -149,6 +149,7 @@
   const legView = () => state.view === 'leg';
   let original = params.get('source') === 'um';
   const teachingLeg = () => legView() && !original;
+  const retracted = p => teachingLeg() && leg.retracted.includes(p.id);
   const limbSources = {component:'原网格拆分', template:'异源模板配准', tendon:'肌腱教学重建', course:'典型走行示意'};
   const limbDetail = p => p.limb === 'template'
     ? '另一主体的 BodyParts3D 右足模板，按跖骨位置缩放和转向。关节间隙仅供教学。'
@@ -247,7 +248,7 @@
     }
     const matches = row ? row.ids.map(id => byId.get(id)) : parts.filter(p => query
       ? (!legView() || inView(p)) && [p.zh, p.en, p.id, p.fma, p.limb && p.zh.replace(/\d/g, n => '零一二三四五'[n] || n),
-        p.limb && p.zh.replace('拇', '𧿹'), p.teaching && p.note, p.representation, p.aliases, p.spl && '左' + p.zh, p.context && '右' + p.zh, p.id === 'UM33' && '髋骨 骨盆 pelvis',
+        p.limb && p.zh.replace('拇', '𧿹'), p.digit && p.note, p.target && p.note, p.digit === 5 && '小趾' + p.zh.slice(3), p.teaching && p.note, p.representation, p.aliases, p.spl && '左' + p.zh, p.context && '右' + p.zh, p.id === 'UM33' && '髋骨 骨盆 pelvis',
         p.id === 'UM41' && '前足 跖骨 趾骨', p.id === 'UM67' && '跟骨腱 calcaneal tendon'].some(value => value && value.toLowerCase().includes(query))
       : inView(p));
     const scroll = $('parts').scrollTop;
@@ -263,7 +264,7 @@
         const button = document.createElement('button');
         const name = document.createElement('small');
         const tag = document.createElement('span');
-        name.textContent = (p.limb ? limbSources[p.limb] + ' · ' : p.context && query ? '马大 · 右下肢 / ' : p.guideType ? kinds[p.guideType] + ' · ' : p.parent ? '定位 · ' : p.teaching ? '补建 · ' : p.spl && query ? 'MRI · 左膝 / ' : '') + p.en;
+        name.textContent = (p.limb ? limbSources[p.limb] + ' · ' : retracted(p) ? '教学牵开 · ' : p.context && query ? '马大 · 右下肢 / ' : p.guideType ? kinds[p.guideType] + ' · ' : p.parent ? '定位 · ' : p.teaching ? '补建 · ' : p.spl && query ? 'MRI · 左膝 / ' : '') + p.en;
         button.dataset.id = p.id;
         button.setAttribute('aria-current', String(p.id === state.selected));
         if (mode === '3d' && inView(p) && !visible(p)) tag.textContent = '未显示';
@@ -389,7 +390,7 @@
       $('dataset').href = p.fma ? 'https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html' : p.references?.[0] || $('limbManifest').href;
     } else if (long) {
       $('modelField').textContent = '源数据';
-      $('representation').textContent = 'UM · 2026';
+      $('representation').textContent = retracted(p) ? 'UM · 教学牵开' : 'UM · 2026';
       $('sourceField').textContent = '当前网格';
       $('elements').textContent = p.triangles.toLocaleString('zh-CN') + ' 面';
       $('dataset').textContent = 'Universiti Malaya ↗';
@@ -426,8 +427,10 @@
     $('focusKnee').hidden = !body || !knee(p);
     if (knee(p)) $('focusKnee').textContent = '进入' + views[p.side] + '详情 →';
     $('atlasLink').hidden = p.key !== 'tibia';
-    $('scope').textContent = p.limb ? limbDetail(p) : teachingLeg()
-      ? '主体来自马来亚大学右下肢。趾骨和籽骨采用另一人体模板配准，新增肌腱和血管神经示意典型走行，足底肌间局部重叠，建议分层观察。切换「原模型」可核对原始范围。'
+    $('scope').textContent = p.limb ? limbDetail(p) : retracted(p)
+      ? '为显示足底各层关系，图谱中局部牵开了这块肌肉。形状变化是教学示意，未经实测。图 520–523 可核对位置，切换「原模型」可看源表面。'
+      : teachingLeg()
+      ? '主体来自马来亚大学右下肢。趾骨和籽骨采用另一人体模板配准，肌腱和血管神经示意典型走行，足底四块肌肉作教学牵开。切换「原模型」可核对原始范围。'
       : legView() ? '同一右下肢的 67 个标签。前足骨群、膝半月板各为合并标签。部分趾骨、肌腱以及血管神经未收录。分割边界不代表解剖止点。'
       : long ? '来自另一名成人的右下肢，展示肌腹、股四头肌腱和骨干的连续范围。半月板为合并标签。未导入其他场景的补建结构。'
       : p.parent ? p.note + ' 仅标示参考区域，无独立分割边界。'
@@ -706,7 +709,10 @@
     veins: ['whole', 'front', 'VEGS', ['bone','vessel']],
     nerves: ['whole', 'back', 'NRSC', ['bone','nerve']],
     dorsal: ['foot', 'dorsal', 'ARDP', ['bone','vessel','nerve']],
-    plantar: ['foot', 'plantar', 'ARLP', ['bone','vessel','nerve']]
+    plantar: ['foot', 'plantar', 'ARLP', ['bone','vessel','nerve']],
+    plantarArteries: ['foot', 'plantar', 'ARPM', ['bone','vessel']],
+    plantarVeins: ['foot', 'plantar', 'VEPM', ['bone','vessel']],
+    plantarNerves: ['foot', 'plantar', 'NRPD', ['bone','nerve']]
   };
   // Keep the opposite surface out of each dissection, especially when
   // studying the digital branches against translucent phalanges.
@@ -715,8 +721,11 @@
     flexors: 'UM58 UM60 UM61 UM62 UM63 UM65 UM66 TNTP TNPL TNHF TNFH TNFD TNFB TNAH TNAM',
     tunnel: 'UM58 UM60 UM61 TNTP TNFD TNFH ARPT ARMP ARLP ARMC VETP VEMP VELP NRTI NRMP NRLP NRMC',
     dorsal: 'ARAT ARFI ARFP ARMT ARMA ARDP ARAC ARLT ARDM ARDB VEDA VEMM VELM VEDG VEGS VESS NRDF NRSF NRSU NRDL NRDD NRDC NRLD NRSN',
-    plantar: 'ARPT ARFI ARMC ARLC ARMP ARLP ARDA ARPM ARDB VETP VEMP VELP VEPD VEPM NRTI NRSU NRMC NRLA NRMP NRLP NRLB NRPD'
+    plantarArteries: 'ARPT ARFI ARMC ARLC ARMP ARLP ARDA ARPM ARDB ARD1 ARD2 ARD3 ARD4 ARD5',
+    plantarVeins: 'VETP VEMP VELP VEPD VEPM VED1 VED2 VED3 VED4 VED5',
+    plantarNerves: 'NRTI NRSU NRMC NRLA NRMP NRLP NRLB NRPD NRAH NRFB NRBX NRQP NRD1 NRD2 NRD3 NRD4 NRD5'
   };
+  studyParts.plantar = [studyParts.plantarArteries, studyParts.plantarVeins, studyParts.plantarNerves].join(' ');
   $('limbPreset').onchange = () => showStudy($('limbPreset').value);
   function showStudy(name) {
     if (!teachingLeg()) return;

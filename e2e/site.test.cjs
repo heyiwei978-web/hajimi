@@ -4905,7 +4905,7 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     await page.locator('[data-view="leg"]').click();
     await ready();
     assert.equal(await page.locator('#parts [data-id^="UM"]').count(), 66);
-    assert.equal(await page.locator('#parts button').count(), 169);
+    assert.equal(await page.locator('#parts button').count(), 188);
     assert.equal(await page.locator('[data-id="UM41"]').count(), 0);
     assert.equal(await page.locator('#parts [data-id^="PH"]').count(), 14);
     await page.selectOption('#limbPreset', 'bones');
@@ -4921,12 +4921,25 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     assert.equal(await page.locator('#parts [data-id^="PH"]').count(), 0);
     await page.locator('#fine').click();
     await ready();
-    for (const [preset, name] of [['flexors','趾长屈肌腱'],['dorsal','足背动脉'],['tunnel','胫神经'],['veins','大隐静脉']]) {
+    for (const [preset, name] of [['flexors','趾长屈肌腱'],['plantarArteries','足底跖动脉与趾底总动脉'],
+      ['plantarVeins','足底跖静脉'],['plantarNerves','趾底总神经'],['dorsal','足背动脉'],['tunnel','胫神经'],['veins','大隐静脉']]) {
       await page.selectOption('#limbPreset', preset);
       await ready();
       assert.equal(await page.locator('#partName').textContent(), name);
       assert.match(await page.locator('#representation').textContent(), /非分割/);
     }
+    for (const [query, id, label] of [['甲周','NRD1','拇趾趾底固有神经'], ['小趾趾底静脉','VED5','第5趾趾底静脉'],
+      ['第二趾趾底固有动脉','ARD2','第2趾趾底固有动脉'], ['Baxter','NRBX','跟下神经（小趾展肌支）']]) {
+      await page.fill('#filter', query);
+      await page.locator('[data-id="'+id+'"]').click();
+      await ready();
+      assert.equal(await page.locator('#partName').textContent(), label);
+      assert.match(await page.locator('#representation').textContent(), /非分割/);
+      assert.equal(await page.locator('#angle').inputValue(), 'plantar');
+    }
+    await page.fill('#filter', 'UM63');
+    await page.locator('[data-id="UM63"]').click();
+    assert.match(await page.locator('#representation').textContent(), /教学牵开/);
     await page.fill('#filter', 'plantar arch');
     await page.locator('[data-id="ARDA"]').click();
     assert.equal(await page.locator('#partName').textContent(), '足底深弓');
@@ -4999,7 +5012,7 @@ test('骨科解剖：足骨入口按需取包，右腿教学层失败可回原�
     await page.unroute(pattern);
     await page.click('#fine');
     await ready();
-    assert.equal(await page.locator('#parts button').count(), 169);
+    assert.equal(await page.locator('#parts button').count(), 188);
     await page.goto(base+'/anatomy?atlas=leg&structure=NRDD');
     await ready();
     assert.equal(await page.locator('#angle').inputValue(), 'dorsal');

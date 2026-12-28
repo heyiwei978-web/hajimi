@@ -57,7 +57,7 @@ const courses = {
   UM60: [[.06,-1,0], .08], UM61: [[.02,-1,-.08], .10],
   UM62: [[-.38,-.74,.56], .06], UM63: [[-.05,-.65,.76], .09],
   UM64: [[-.04,-.67,.74], -.13], UM65: [[-.22,-.7,.68], -.15],
-  TNTA: [[.5,-1,.1]], TNTP: [[0,-.5,.65]], TNPL: [[-.3,-1,.36]],
+  TNHB: [[.32,-.75,.75]], TNTA: [[.5,-1,.1]], TNTP: [[0,-.5,.65]], TNPL: [[-.3,-1,.36]],
   TNEH: [[.25,-1,.65]], TNFH: [[.12,-1,.86]], TNED: [[.1,-1,.9]],
   TNFD: [[.06,-1,.6]], TNFB: [[.2,-1,.8]], TNEB: [[.3,-1,.78]],
   TNAH: [[.04,-.5,1]], TNAM: [[-.1,-.75,.8]], TNBF: [[-.32,-1,.1]],
@@ -80,12 +80,13 @@ const pairs = [
   ['UM17','UM14', 23, 10], ['UM18','UM14', 14, 9],
   ['UM19','UM14', 22, 10], ['UM20','UM14', 24, 10],
   ['UM26','UM67', 17, 8], ['UM27','UM67', 18, 9], ['UM29','UM67', 18, 9],
-  ['UM30','TNTA', 8, 3], ['UM58','TNTP', 7, 3], ['UM31','TNPL', 10, 4],
-  ['UM59','TNEH', 9, 4], ['UM60','TNFH', 10, 5], ['UM32','TNED', 9, 4],
-  ['UM61','TNFD', 8, 4], ['UM65','TNFB', 6, 3], ['UM64','TNEB', 6, 3],
-  ['UM63','TNAH', 6, 3], ['UM62','TNAM', 6, 3], ['UM15','TNBF', 15, 6],
-  ['UM16','TNBF', 9, 5], ['UM24','TNSM', 11, 5], ['UM28','TNPO', 9, 4],
-  ['UM23','TNSA', 11, 5], ['UM22','TNGR', 11, 4], ['UM25','TNST', 13, 5]
+  ['UM30','TNTA', 12, 5], ['UM58','TNTP', 11, 5], ['UM31','TNPL', 16, 7],
+  ['UM59','TNEH', 14, 7], ['UM60','TNFH', 16, 9], ['UM32','TNED', 14, 7],
+  ['UM61','TNFD', 12, 7], ['UM65','TNFB', 9, 5], ['UM64','TNEB', 9, 5],
+  ['UM64','TNHB', 10, 6],
+  ['UM63','TNAH', 9, 5], ['UM62','TNAM', 9, 5], ['UM15','TNBF', 23, 10],
+  ['UM16','TNBF', 14, 9], ['UM24','TNSM', 17, 9], ['UM28','TNPO', 14, 7],
+  ['UM23','TNSA', 17, 9], ['UM22','TNGR', 17, 7], ['UM25','TNST', 20, 9]
 ];
 
 // Hash each XYZ into all cells its search radius touches. Only eight
@@ -154,8 +155,8 @@ function weights(geometry, samples, radius) {
   return out;
 }
 
-// Every listed muscle has a single partner. Keep only byte weights,
-// never a strong reference from a teaching surface to a discarded LOD.
+// A belly may supply several tendon slips. Cache by both weak keys so
+// neither a discarded level of detail nor a former partner stays alive.
 const fields = new WeakMap();
 function stampOf(g) {
   return g.uuid + ':' + g.attributes.position.version;
@@ -188,11 +189,13 @@ export function bindJunctions(meshes) {
   for (const [a,b,ra,rb] of active) {
     const muscle = lookup.get(a), tendon = lookup.get(b);
     const match = stampOf(muscle) + '/' + stampOf(tendon);
-    let field = fields.get(muscle);
+    if (!fields.has(muscle)) fields.set(muscle, new WeakMap());
+    const partners = fields.get(muscle);
+    let field = partners.get(tendon);
     if (field?.match !== match) {
       const samples = contact(muscle.attributes.position.array, tendon.attributes.position.array);
       field = {match, a: weights(muscle, samples, ra*.001), b: weights(tendon, samples, rb*.001)};
-      fields.set(muscle, field);
+      partners.set(tendon, field);
     }
     addWeight(muscle, field.a);
     addWeight(tendon, field.b);
@@ -314,13 +317,18 @@ export const surface = `
       if (atlasKind == 9.) {
         // Twelve parallel-transported stations around each teaching tendon.
         // Cos/sin avoids a longitudinal seam. Attenuate subpixel bands.
-        float phase = atan(strand.y,strand.x) * 17.;
+        float angle = atan(strand.y,strand.x);
+        float phase = angle * 17.;
         float fade = 1. - smoothstep(.8,3.1,fwidth(phase));
         float fibre = (sin(phase) + .5*sin(2.*phase)) * fade;
-        diffuseColor.rgb *= 1.08 + .13*fibre;
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.54,.58,.65), localJoin*.83);
-        roughnessFactor = .415 - .035*fibre;
-        relief = .012*fibre;
+        // Taper the longitudinal highlights into the broad proximal fan.
+        // The angular coordinate follows each bend in the actual tendon.
+        float band = sin(angle*5.) * (1.-smoothstep(.8,3.1,fwidth(angle)*5.));
+        float root = smoothstep(.025,.92,localJoin + localJoin*(1.-localJoin)*(.52*band+.36*fibre));
+        vec3 silk = mix(diffuseColor.rgb * 1.08, vec3(.51,.564,.63), root);
+        diffuseColor.rgb = silk * (1. + .13*fibre + .075*band);
+        roughnessFactor = mix(.415, .48, root) - .035*fibre;
+        relief = .018*fibre + .015*band;
       } else if (atlasKind == 5.) {
         roughnessFactor = .355;
         diffuseColor.rgb *= 1. + .065 * stipple(p/2100.,n).r;

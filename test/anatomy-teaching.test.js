@@ -180,19 +180,19 @@ test('同侧右下肢从髋至足按原坐标共用 32 项并新增 35 项，不
 test('右腿图谱按跖列补足 14 块趾骨，异源模板与教学路径不重复原分割', () => {
   const extra = manifest('context/leg');
   const augmented = [...context.parts, ...extra.parts].filter(p => p.id !== 'UM41').concat(limb.parts);
-  assert.equal(augmented.length, 169);
-  assert.equal(new Set(augmented.map(p => p.id)).size, 169);
+  assert.equal(augmented.length, 188);
+  assert.equal(new Set(augmented.map(p => p.id)).size, 188);
   assert.equal(limb.review, 'pending');
   assert.equal(limb.license, context.license);
   assert.deepEqual(limb.um, [context.model.glbSha256, extra.model.glbSha256]);
   assert.match(limb.notice, /BodyParts3D/);
   assert.ok(limb.notice.includes(context.notice));
   const all = Object.values(limb.models).flatMap(m => [...open('context', m, limb.notice)]);
-  assert.equal(all.length, limb.parts.length);
+  assert.equal(all.length, limb.parts.length + limb.retractions.length);
   const meshes = new Map(all);
   assert.equal(new Set(all.map(([,m]) => m.digest)).size, all.length);
   const ids = prefix => limb.parts.filter(p => p.id.startsWith(prefix));
-  assert.deepEqual(['MT','PH','SE','TN','AR','VE','NR'].map(k => ids(k).length), [5,14,2,21,23,15,23]);
+  assert.deepEqual(['MT','PH','SE','TN','AR','VE','NR'].map(k => ids(k).length), [5,14,2,21,28,20,32]);
   assert.equal(new Set(ids('PH').map(p => p.fma)).size, 14);
   assert.deepEqual(ids('PH').map(p => p.id), ['PH11','PH13', ...[2,3,4,5].flatMap(n => [1,2,3].map(i => 'PH'+n+i))]);
   for (const part of limb.parts) {
@@ -223,6 +223,24 @@ test('右腿图谱按跖列补足 14 块趾骨，异源模板与教学路径不�
   for (let n=1; n<=5; n++) {
     const path = ['MT'+n, ...ids('PH'+n).map(p => p.id)].map(centre);
     assert.ok(path.slice(1).every((p,i) => p[1] < path[i][1]));
+  }
+  assert.deepEqual(limb.retractions.map(p => p.id), ['UM62','UM63','UM65','UM66']);
+  const um = open('context', extra.model, context.notice);
+  for (const p of limb.retractions) {
+    const source = um.get(p.id), teaching = meshes.get(p.id);
+    assert.equal(p.review, 'pending');
+    assert.equal(teaching.count, source.count);
+    assert.equal(teaching.triangles, source.triangles);
+    assert.notEqual(teaching.digest, source.digest);
+    assert.ok(p.volumeRatio > .83 && p.peakMm < 12);
+  }
+  assert.equal(ids('TN').flatMap(p => p.runs.filter(r => r.muscle && r.contactRing === 2)).length, 24);
+  assert.deepEqual(ids('NR').filter(p => p.target).map(p => p.target).sort(), limb.retractions.map(p => p.id));
+  for (const digit of [1,2,3,4,5]) {
+    const groups = limb.parts.filter(p => p.digit === digit);
+    assert.deepEqual(groups.map(p => p.id), ['ARD','NRD','VED'].map(s => s + digit));
+    assert.deepEqual(groups.map(p => p.runs.length), [2,8,2]);
+    assert.ok(groups.every(p => p.references.length && p.angle === 'plantar' && p.zone === 'foot'));
   }
   assert.ok(manifest('projections').limb);
 });
