@@ -4905,7 +4905,7 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     await page.locator('[data-view="leg"]').click();
     await ready();
     assert.equal(await page.locator('#parts [data-id^="UM"]').count(), 66);
-    assert.equal(await page.locator('#parts button').count(), 188);
+    assert.equal(await page.locator('#parts button').count(), 256);
     assert.equal(await page.locator('[data-id="UM41"]').count(), 0);
     assert.equal(await page.locator('#parts [data-id^="PH"]').count(), 14);
     await page.selectOption('#limbPreset', 'bones');
@@ -4922,10 +4922,22 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     await page.locator('#fine').click();
     await ready();
     for (const [preset, name] of [['flexors','趾长屈肌腱'],['plantarArteries','足底跖动脉与趾底总动脉'],
-      ['plantarVeins','足底跖静脉'],['plantarNerves','趾底总神经'],['dorsal','足背动脉'],['tunnel','胫神经'],['veins','大隐静脉']]) {
+      ['plantarVeins','足底跖静脉'],['plantarNerves','趾底总神经'],['dorsal','足背动脉'],
+      ['ankleLateral','距腓前韧带'],['ankleMedial','三角韧带 · 胫舟部'],['ankleFront','伸肌下支持带'],
+      ['dorsalDeep','腓深神经足背内侧支'],['dorsalArteries','足背动脉'],
+      ['dorsalNerves','腓深神经足背内侧支'],['tunnel','胫神经'],['veins','大隐静脉']]) {
       await page.selectOption('#limbPreset', preset);
       await ready();
       assert.equal(await page.locator('#partName').textContent(), name);
+      assert.match(await page.locator('#representation').textContent(), /非分割/);
+    }
+    assert.ok(await page.locator('#sheath').isVisible());
+    for (const [query, id, angle] of [['ATFL','LGATF','lateral'], ['胫骨前肌腱鞘','SHTA','front'], ['小趾趾背神经','NRX5','dorsal']]) {
+      await page.fill('#filter', query);
+      await page.locator('[data-id="'+id+'"]').click();
+      await ready();
+      assert.equal(await page.locator('#angle').inputValue(), angle);
+      assert.equal(await page.locator('#fma').textContent(), id);
       assert.match(await page.locator('#representation').textContent(), /非分割/);
     }
     for (const [query, id, label] of [['甲周','NRD1','拇趾趾底固有神经'], ['小趾趾底静脉','VED5','第5趾趾底静脉'],
@@ -5012,7 +5024,7 @@ test('骨科解剖：足骨入口按需取包，右腿教学层失败可回原�
     await page.unroute(pattern);
     await page.click('#fine');
     await ready();
-    assert.equal(await page.locator('#parts button').count(), 188);
+    assert.equal(await page.locator('#parts button').count(), 256);
     await page.goto(base+'/anatomy?atlas=leg&structure=NRDD');
     await ready();
     assert.equal(await page.locator('#angle').inputValue(), 'dorsal');

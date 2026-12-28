@@ -1,6 +1,8 @@
-// Lossless transport for the tightly packed UM and teaching GLBs. Leave
-// glTF metadata alone. Put matching byte positions together for gzip and
-// delta-code indices per triangle corner. Reverse before GLTFLoader.
+// Lossless UM transport v2. Predict each coordinate's raw IEEE-754 word
+// from the same axis at the preceding vertex. For indices, predict each
+// corner from the corresponding corner of the preceding triangle. Fold
+// signed modular differences, then group byte lanes for gzip. The loader
+// restores the original glTF bytes before parsing, with no quantisation.
 export function reorder(data, restore) {
   const view = new DataView(data.buffer, data.byteOffset, data.length);
   const start = 28 + view.getUint32(12, true);
@@ -20,9 +22,15 @@ export function reorder(data, restore) {
     }
     const source = new Uint8Array(data.subarray(offset, offset+v.byteLength));
     const target = out.subarray(offset, offset+v.byteLength);
-    if (indices && !restore) {
-      const ids = new Uint16Array(source.buffer);
-      for (let i=ids.length-1; i>=3; i--) ids[i] -= ids[i-3];
+    const Word = indices ? Uint16Array : Uint32Array;
+    const first = indices ? 0 : 3;
+    if (!restore) {
+      const words = new Word(source.buffer);
+      for (let i=words.length-1; i>=first; i--) {
+        const delta = words[i] - (i < 3 ? 0 : words[i-3]);
+        const signed = indices ? (delta << 16) >> 16 : delta | 0;
+        words[i] = (signed << 1) ^ (signed >> 31);
+      }
     }
     for (let lane=0; lane<stride; lane++) {
       for (let i=0; i<count; i++) {
@@ -31,9 +39,12 @@ export function reorder(data, restore) {
         else target[a] = source[b];
       }
     }
-    if (indices && restore) {
-      const ids = new Uint16Array(target.buffer, target.byteOffset, count*3);
-      for (let i=3; i<ids.length; i++) ids[i] += ids[i-3];
+    if (restore) {
+      const words = new Word(target.buffer, target.byteOffset, count*3);
+      for (let i=first; i<words.length; i++) {
+        const delta = (words[i] >>> 1) ^ -(words[i] & 1);
+        words[i] = delta + (i < 3 ? 0 : words[i-3]);
+      }
     }
   }
   return out;

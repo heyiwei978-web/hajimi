@@ -180,8 +180,8 @@ test('同侧右下肢从髋至足按原坐标共用 32 项并新增 35 项，不
 test('右腿图谱按跖列补足 14 块趾骨，异源模板与教学路径不重复原分割', () => {
   const extra = manifest('context/leg');
   const augmented = [...context.parts, ...extra.parts].filter(p => p.id !== 'UM41').concat(limb.parts);
-  assert.equal(augmented.length, 188);
-  assert.equal(new Set(augmented.map(p => p.id)).size, 188);
+  assert.equal(augmented.length, 256);
+  assert.equal(new Set(augmented.map(p => p.id)).size, 256);
   assert.equal(limb.review, 'pending');
   assert.equal(limb.license, context.license);
   assert.deepEqual(limb.um, [context.model.glbSha256, extra.model.glbSha256]);
@@ -192,7 +192,8 @@ test('右腿图谱按跖列补足 14 块趾骨，异源模板与教学路径不�
   const meshes = new Map(all);
   assert.equal(new Set(all.map(([,m]) => m.digest)).size, all.length);
   const ids = prefix => limb.parts.filter(p => p.id.startsWith(prefix));
-  assert.deepEqual(['MT','PH','SE','TN','AR','VE','NR'].map(k => ids(k).length), [5,14,2,21,28,20,32]);
+  assert.deepEqual(['MT','PH','SE','TN','LG','RT','SH','BU','AR','VE','NR'].map(k => ids(k).length),
+    [5,14,2,22,28,5,9,4,36,26,39]);
   assert.equal(new Set(ids('PH').map(p => p.fma)).size, 14);
   assert.deepEqual(ids('PH').map(p => p.id), ['PH11','PH13', ...[2,3,4,5].flatMap(n => [1,2,3].map(i => 'PH'+n+i))]);
   for (const part of limb.parts) {
@@ -224,7 +225,7 @@ test('右腿图谱按跖列补足 14 块趾骨，异源模板与教学路径不�
     const path = ['MT'+n, ...ids('PH'+n).map(p => p.id)].map(centre);
     assert.ok(path.slice(1).every((p,i) => p[1] < path[i][1]));
   }
-  assert.deepEqual(limb.retractions.map(p => p.id), ['UM62','UM63','UM65','UM66']);
+  assert.deepEqual(limb.retractions.map(p => p.id), ['UM62','UM63','UM65','UM66','UM64']);
   const um = open('context', extra.model, context.notice);
   for (const p of limb.retractions) {
     const source = um.get(p.id), teaching = meshes.get(p.id);
@@ -235,7 +236,7 @@ test('右腿图谱按跖列补足 14 块趾骨，异源模板与教学路径不�
     assert.ok(p.volumeRatio > .83 && p.peakMm < 12);
   }
   assert.equal(ids('TN').flatMap(p => p.runs.filter(r => r.muscle && r.contactRing === 2)).length, 24);
-  assert.deepEqual(ids('NR').filter(p => p.target).map(p => p.target).sort(), limb.retractions.map(p => p.id));
+  assert.deepEqual(ids('NR').filter(p => p.target).map(p => p.target).sort(), ['UM62','UM63','UM65','UM66']);
   for (const digit of [1,2,3,4,5]) {
     const groups = limb.parts.filter(p => p.digit === digit);
     assert.deepEqual(groups.map(p => p.id), ['ARD','NRD','VED'].map(s => s + digit));
@@ -243,6 +244,61 @@ test('右腿图谱按跖列补足 14 块趾骨，异源模板与教学路径不�
     assert.ok(groups.every(p => p.references.length && p.angle === 'plantar' && p.zone === 'foot'));
   }
   assert.ok(manifest('projections').limb);
+});
+
+test('右足背和踝部按图版分层，检查实际网格的分叉、附着与腱鞘', () => {
+  const parts = new Map(limb.parts.map(p => [p.id, p]));
+  const meshes = new Map(Object.values(limb.models).flatMap(m => [...open('context', m, limb.notice)]));
+  const centre = (id, index, ring) => {
+    const {runs} = parts.get(id);
+    const n = runs[index].stations;
+    const i = ring < 0 ? n + ring : ring;
+    assert.ok(i >= 0 && i < n, id);
+    const start = 12*(i + runs.slice(0,index).reduce((s,r) => s+r.stations, 0));
+    const average = [0,0,0];
+    for (let j = 0; j < 12; j++) meshes.get(id).vertex(start+j).forEach((v,k) => { average[k] += v/12; });
+    return average;
+  };
+  const gap = (a,b) => Math.hypot(...a.map((x,i) => x-b[i]));
+  let joins = 0, rims = 0;
+  for (const [id,p] of parts) {
+    if (!p.runs) continue;
+    let count = 0;
+    for (const [index,r] of p.runs.entries()) {
+      count += (r.host ? 20 : 12)*r.stations;
+      for (const j of r.joins || []) {
+        assert.ok(gap(centre(id,index,j.at), centre(j.parent,j.run,j.ring)) < .001, id);
+        joins++;
+      }
+      if (r.host) {
+        assert.equal(p.layer, 'sheath');
+        assert.equal(r.rings[1]-r.rings[0]+1, r.stations);
+        for (const i of [0,1]) assert.ok(gap(centre(r.host,0,r.rings[i]), r.controlsMm[i]) < .001, id);
+      }
+      for (const [i,bone] of (r.attachments || []).entries()) {
+        if (!bone) continue;
+        assert.ok(/^(UM|MT)/.test(bone) && r.rimGapMm[i] > 0 && r.rimGapMm[i] < .4, id);
+        rims++;
+      }
+    }
+    assert.equal(meshes.get(id).count, count, id);
+  }
+  assert.equal(joins, 96);
+  assert.equal(rims, 85);
+  assert.deepEqual(parts.get('LGATF').runs[0].attachments, ['UM3','UM34']);
+  assert.deepEqual(parts.get('LGCF').runs[0].attachments, ['UM3','UM35']);
+  assert.deepEqual(parts.get('LGTTN').runs[0].attachments, ['UM2','UM36']);
+  assert.equal(parts.get('RTEI').runs.length, 3);
+  assert.deepEqual(parts.get('SHPC').hosts, ['TNPL','TNPB']);
+  assert.equal(parts.get('NRMB').motorTarget, 'UM64');
+  assert.deepEqual(parts.get('ARPN').runs.map(r => r.joins[0].parent),
+    [1,2,3,4,5].flatMap(i => ['ARD'+i, 'ARD'+i]));
+  for (const [i,pair] of [['NRDC','NRDD'],['NRDD','NRCW'],['NRCW','NRDC'],['NRDC','NRCW'],['NRCW','NRLD']].entries()) {
+    const groups = limb.parts.filter(p => p.dorsalDigit === i+1);
+    assert.deepEqual(groups.map(p => p.id), ['ARX','VEX','NRX'].map(prefix => prefix+(i+1)));
+    assert.ok(groups.every(p => p.angle === 'dorsal' && p.runs.length === 2 && p.references.length));
+    assert.deepEqual(groups[2].runs.map(r => r.joins[0].parent), pair);
+  }
 });
 
 test('右腿的四个传输包逐字节还原到标准 GLB，总和不超过 5 MB', () => {

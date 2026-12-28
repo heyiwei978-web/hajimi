@@ -80,9 +80,9 @@ const pairs = [
   ['UM17','UM14', 23, 10], ['UM18','UM14', 14, 9],
   ['UM19','UM14', 22, 10], ['UM20','UM14', 24, 10],
   ['UM26','UM67', 17, 8], ['UM27','UM67', 18, 9], ['UM29','UM67', 18, 9],
-  ['UM30','TNTA', 12, 5], ['UM58','TNTP', 11, 5], ['UM31','TNPL', 16, 7],
-  ['UM59','TNEH', 14, 7], ['UM60','TNFH', 16, 9], ['UM32','TNED', 14, 7],
-  ['UM61','TNFD', 12, 7], ['UM65','TNFB', 9, 5], ['UM64','TNEB', 9, 5],
+  ['UM30','TNTA', 18, 7], ['UM58','TNTP', 15, 6], ['UM31','TNPL', 19, 8],
+  ['UM59','TNEH', 17, 8], ['UM60','TNFH', 16, 9], ['UM32','TNED', 20, 8],
+  ['UM61','TNFD', 12, 7], ['UM65','TNFB', 9, 5], ['UM64','TNEB', 12, 6],
   ['UM64','TNHB', 10, 6],
   ['UM63','TNAH', 9, 5], ['UM62','TNAM', 9, 5], ['UM15','TNBF', 23, 10],
   ['UM16','TNBF', 14, 9], ['UM24','TNSM', 17, 9], ['UM28','TNPO', 14, 7],
@@ -213,7 +213,7 @@ const curves = {
 
 const finishes = {
   bone: 1, muscle: 2, tendon: 3, ligament: 4, cartilage: 5, meniscus: 5,
-  membrane: 6, retinaculum: 6, synovium: 6, bursa: 6, pad: 7, nerve: 8, vessel: 8
+  membrane: 6, retinaculum: 6, sheath: 6, synovium: 6, bursa: 6, pad: 7, nerve: 8, vessel: 8
 };
 
 // A single original repeating tile. R and G vary across strands at two
@@ -268,7 +268,7 @@ export function appearance(mesh, layer) {
   const span = Math.max(27, geometry.boundingBox.getSize(new Vector3()).y * 500);
   return {
     finish: {value: 0},
-    atlasKind: {value: id.startsWith('TN') ? 9 : !direction && [2,3,4].includes(kind) ? 6 : kind},
+    atlasKind: {value: id.startsWith('TN') ? 9 : /^(LG|RT)/.test(id) ? 10 : !direction && [2,3,4].includes(kind) ? 6 : kind},
     midPoint: {value: new Vector4(center.x, center.y, center.z, span)},
     arc: {value: new Vector4(...(curves[id] || [0,0,1,0]))},
     endAxis: {value: endAxis},
@@ -314,7 +314,20 @@ export const surface = `
     } else if (atlasKind >= 5.) {
       // Soft specular lobe on cartilage, grazing film on thin sheets,
       // low frequency breakup on fat. Keep fine vessels free of patterns.
-      if (atlasKind == 9.) {
+      if (atlasKind == 10.) {
+        // The first coordinate of a swept ribbon crosses its width. Vary
+        // the sheen along the actual fan while filtering unresolved bands.
+        // This is an illustration of direction, not histological data.
+        float s = clamp(strand.x,-1.,1.);
+        float width = fwidth(s);
+        vec2 fine = texture2D(surfaceTile, vec2(s*.137 + .28, dot(p,vec3(.002,.003,.001)))).rg - .5;
+        float fascicle = sin(11.5*s + .36*sin(17.*s))*(1.-smoothstep(.09,.26,width));
+        float rolled = smoothstep(.64,1.,abs(s));
+        float striae = (.40*fine.r + .25*fine.g)*(1.-smoothstep(.04,.22,width)) + .105*fascicle;
+        diffuseColor.rgb *= 1.06 - .17*rolled + striae;
+        roughnessFactor = .46 - .09*striae;
+        relief = .045*striae;
+      } else if (atlasKind == 9.) {
         // Twelve parallel-transported stations around each teaching tendon.
         // Cos/sin avoids a longitudinal seam. Attenuate subpixel bands.
         float angle = atan(strand.y,strand.x);

@@ -187,8 +187,8 @@ function tissue(mesh, layer, color) {
     ...appearance(mesh, layer),
     accent: {value: 0}, slab: {value: 0}, pointMm: {value: new Vector3(0, 0, 1000)}
   };
-  const swept = mesh.name.startsWith('TN');
-  const film = ['retinaculum', 'membrane', 'synovium', 'bursa'].includes(layer);
+  const swept = /^(TN|LG|RT)/.test(mesh.name);
+  const film = ['retinaculum', 'sheath', 'membrane', 'synovium', 'bursa'].includes(layer);
   material.defaultAttributeValues = {joinWeight: [0]};
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
@@ -224,7 +224,7 @@ function tissue(mesh, layer, color) {
         #include <opaque_fragment>
       `);
   };
-  material.customProgramCacheKey = () => swept ? 'swept' : film ? 'film' : 'solid';
+  material.customProgramCacheKey = () => (swept ? 'swept' : 'solid') + (film ? 'Film' : '');
   return material;
 }
 
@@ -449,7 +449,14 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     if (extension) controls.target.y = extension === 'proximal' ? .023 : -.031;
     camera.position.copy(controls.target);
     if (direction === 'free') camera.position.add(offset);
-    else if (direction === 'lateral' || direction === 'medial') {
+    else if (region?.ankle && ['lateral','medial','front','back'].includes(direction)) {
+      // The foot is turned out in the source. Use the same orthogonal
+      // malleolar axes as the teaching reconstruction in limb_ankle.py.
+      const axis = direction === 'lateral' || direction === 'medial';
+      const sign = direction === 'medial' || direction === 'front' ? 1 : -1;
+      camera.position.x += sign * (axis ? 2.4 : -1.8);
+      camera.position.z += sign * (axis ? 1.8 : 2.4);
+    } else if (direction === 'lateral' || direction === 'medial') {
       // Source X is positive towards the model's left. Look in from the
       // outside of the selected leg for a lateral view, inside for medial.
       camera.position.x += (side === 'right' ? -3 : 3) * (direction === 'lateral' ? 1 : -1);
@@ -662,6 +669,13 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     marked = labels ? root.children.find(mesh => mesh.name === selected) : null;
     for (const mesh of root.children) {
       mesh.visible = !hidden.has(mesh.name) && (!solo || selected === mesh.name);
+      // Reuse the same indexed surface for display, labels and picking.
+      // Restore both margins for solo, search and the full nerve layer.
+      const web = byId.get(mesh.name)?.firstWeb;
+      if (web) {
+        const deep = !solo && !reveal && hidden.has('NRDC') && hidden.has('NRCW') && !hidden.has('NRDD');
+        mesh.geometry.setDrawRange(deep ? web[0] : 0, deep ? web[1] : Infinity);
+      }
       const material = mesh.material;
       material.color.setHex(colorFor(mesh.userData.layer, mesh.name));
       setFinish(mesh.userData.ink, polished, canvas.clientWidth < 500);

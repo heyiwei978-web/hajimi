@@ -6,11 +6,11 @@
   const byId = new Map(parts.map(p => [p.id, p]));
   const views = {leg: '右下肢', context: '右膝长段', spl: '左膝', body: '全身骨架', right: '右膝', left: '左膝'};
   const layers = {bone: '骨骼', cartilage: '关节软骨', meniscus: '半月板', ligament: '韧带', pad: '脂肪体',
-    tendon: '肌腱与髂胫束', retinaculum: '髌支持带', muscle: '肌肉', membrane: '纤维膜', synovium: '滑膜',
+    tendon: '肌腱与髂胫束', retinaculum: '支持带', sheath: '腱鞘', muscle: '肌肉', membrane: '纤维膜', synovium: '滑膜',
     bursa: '滑囊与隐窝', vessel: '血管', nerve: '神经', fascia: '筋膜', landmark: '表面标志'};
   const palette = {bone: 0xf4e3c4, muscle: 0xb64438, fascia: 0x7ca8d6, tendon: 0x7fa6cd,
     cartilage: 0x62d6cc, meniscus: 0x157a79, ligament: 0x9981d5, pad: 0xe59821,
-    vessel: 0xeb343f, vein: 0x3367d6, nerve: 0xffe04e, retinaculum: 0x71a982,
+    vessel: 0xeb343f, vein: 0x3367d6, nerve: 0xffe04e, retinaculum: 0x71a982, sheath: 0x2cc7d3,
     membrane: 0xcb908b, synovium: 0xd76091, bursa: 0x42afd7, landmark: 0xf67229};
   const kinds = {region: '方位区', lamina: '薄层示意', boundary: '轮廓示意', course: '典型路径', variant: '变异路径'};
   const guides = parts.filter(p => p.guideType);
@@ -150,7 +150,8 @@
   let original = params.get('source') === 'um';
   const teachingLeg = () => legView() && !original;
   const retracted = p => teachingLeg() && leg.retracted.includes(p.id);
-  const limbSources = {component:'原网格拆分', template:'异源模板配准', tendon:'肌腱教学重建', course:'典型走行示意'};
+  const limbSources = {component:'原网格拆分', template:'异源模板配准', tendon:'肌腱教学重建', course:'典型走行示意',
+    ligament:'韧带教学重建', retinaculum:'支持带教学重建', sheath:'腱鞘开窗示意', bursa:'滑囊位置示意'};
   const limbDetail = p => p.limb === 'template'
     ? '另一主体的 BodyParts3D 右足模板，按跖骨位置缩放和转向。关节间隙仅供教学。'
     : p.limb === 'component' ? '从 UM41 合并标签按连通性拆出，沿用原坐标。'
@@ -164,6 +165,7 @@
     thigh: {center: [-.032, -.107, -.021], width: .29, height: .50},
     knee: {center: context.center, width: .22, height: context.height},
     calf: {center: [-.056, -.52, -.048], width: .24, height: .485},
+    ankle: {center: [-.060, -.719, -.047], width: .155, height: .152, ankle: true},
     foot: {center: [-.06, -.782, -.016], width: .27, height: .266}
   };
   // These labels are buried or visible only through narrow gaps in a full
@@ -186,7 +188,14 @@
     return ['thigh', [15,16,24,25].includes(n) ? 'back' : 'front'];
   }
   const contextLayers = [...new Set(parts.filter(p => p.context && !p.limb).map(p => p.layer))];
-  const legLayers = [...contextLayers, 'vessel', 'nerve'];
+  const legLayers = [...contextLayers, 'retinaculum', 'sheath', 'bursa', 'vessel', 'nerve'];
+  function setAnkleOpacity() {
+    for (const p of parts) {
+      if (p.limb === 'bursa') state.opacity.set(p.id, 78);
+      if (p.limb === 'sheath') state.opacity.set(p.id, 53);
+      if (p.limb === 'retinaculum') state.opacity.set(p.id, 65);
+    }
+  }
   const detailedView = () => fine && !longView() && !specimenView() && state.view !== 'body';
   const currentModel = () => legView() ? (original ? originalLeg : leg) : longView() ? context : specimenView() ? specimen[native ? 'native' : 'mobile']
     : (detailedView() ? detailed : models)[state.view];
@@ -248,7 +257,7 @@
     }
     const matches = row ? row.ids.map(id => byId.get(id)) : parts.filter(p => query
       ? (!legView() || inView(p)) && [p.zh, p.en, p.id, p.fma, p.limb && p.zh.replace(/\d/g, n => '零一二三四五'[n] || n),
-        p.limb && p.zh.replace('拇', '𧿹'), p.digit && p.note, p.target && p.note, p.digit === 5 && '小趾' + p.zh.slice(3), p.teaching && p.note, p.representation, p.aliases, p.spl && '左' + p.zh, p.context && '右' + p.zh, p.id === 'UM33' && '髋骨 骨盆 pelvis',
+        p.limb && p.zh.replace('拇', '𧿹'), (p.digit || p.dorsalDigit) && p.note, p.target && p.note, (p.digit || p.dorsalDigit) === 5 && '小趾' + p.zh.slice(3), p.teaching && p.note, p.representation, p.aliases, p.spl && '左' + p.zh, p.context && '右' + p.zh, p.id === 'UM33' && '髋骨 骨盆 pelvis',
         p.id === 'UM41' && '前足 跖骨 趾骨', p.id === 'UM67' && '跟骨腱 calcaneal tendon'].some(value => value && value.toLowerCase().includes(query))
       : inView(p));
     const scroll = $('parts').scrollTop;
@@ -285,7 +294,7 @@
     const long = longView();
     screen.toggleAttribute('data-leg', legView());
     $('legRegions').hidden = !legView() || !active;
-    for (const button of zones) button.setAttribute('aria-pressed', String(button.dataset.zone === state.zone));
+    for (const button of zones) button.setAttribute('aria-pressed', String(button.dataset.zone === (state.zone === 'ankle' ? 'foot' : state.zone)));
     $('sides').label = legView() ? '右下肢' : '膝周';
     const high = legView() ? teachingLeg() : spl ? native : detailedView();
     $('limbPreset').hidden = !teachingLeg() || !active;
@@ -361,7 +370,7 @@
     $('lite').setAttribute('aria-pressed', String(!high));
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(state.view === tab.dataset.view && (!spl || teaching)));
     for (const layer of groups) {
-      $(layer).hidden = long ? !(teachingLeg() ? legLayers : contextLayers).includes(layer) : spl ? layer === 'fascia' || (!isTeaching && !allLayers.includes(layer)) : !['bone', 'muscle', 'fascia'].includes(layer);
+      $(layer).hidden = long ? !(teachingLeg() ? legLayers : contextLayers).includes(layer) : spl ? layer === 'sheath' || layer === 'fascia' || (!isTeaching && !allLayers.includes(layer)) : !['bone', 'muscle', 'fascia'].includes(layer);
       $(layer).setAttribute('aria-pressed', String(active && state.layers.has(layer)));
       $(layer).disabled = !active || body;
     }
@@ -428,9 +437,11 @@
     if (knee(p)) $('focusKnee').textContent = '进入' + views[p.side] + '详情 →';
     $('atlasLink').hidden = p.key !== 'tibia';
     $('scope').textContent = p.limb ? limbDetail(p) : retracted(p)
-      ? '为显示足底各层关系，图谱中局部牵开了这块肌肉。形状变化是教学示意，未经实测。图 520–523 可核对位置，切换「原模型」可看源表面。'
+      ? p.id === 'UM64'
+        ? '图 516–518 可核对趾短伸肌、伸肌腱和跗外侧动脉。教学版局部牵开肌腹以显示深浅关系，切换「原模型」可看源表面。'
+        : '为显示足底各层关系，图谱中局部牵开了这块肌肉。形状变化是教学示意，未经实测。图 520–523 可核对位置，切换「原模型」可看源表面。'
       : teachingLeg()
-      ? '主体来自马来亚大学右下肢。趾骨和籽骨采用另一人体模板配准，肌腱和血管神经示意典型走行，足底四块肌肉作教学牵开。切换「原模型」可核对原始范围。'
+      ? '主体来自马来亚大学右下肢。趾骨和籽骨采用另一人体模板配准，踝足韧带、支持带、滑囊、腱鞘、肌腱与血管神经作教学示意。足背与足底共牵开五块肌肉。切换「原模型」可核对原始范围。'
       : legView() ? '同一右下肢的 67 个标签。前足骨群、膝半月板各为合并标签。部分趾骨、肌腱以及血管神经未收录。分割边界不代表解剖止点。'
       : long ? '来自另一名成人的右下肢，展示肌腹、股四头肌腱和骨干的连续范围。半月板为合并标签。未导入其他场景的补建结构。'
       : p.parent ? p.note + ' 仅标示参考区域，无独立分割边界。'
@@ -669,6 +680,7 @@
     if (longView()) {
       state.preset = 'custom';
       state.layers = new Set(teachingLeg() ? legLayers : contextLayers);
+      if (teachingLeg()) setAnkleOpacity();
       const layer = openingLayer;
       openingLayer = null;
       if (!part && teachingLeg() && Object.hasOwn(studies, layer)) return showStudy(layer);
@@ -701,14 +713,28 @@
   // The underlying limb and its registration never move independently.
   const studies = {
     bones: ['foot', 'dorsal', 'PH11', ['bone']],
+    ankleLateral: ['ankle', 'lateral', 'LGATF', ['bone','ligament']],
+    ankleMedial: ['ankle', 'medial', 'LGTTN', ['bone','ligament']],
+    syndesmosis: ['ankle', 'back', 'LGPIT', ['bone','ligament']],
+    ankleRoutes: ['ankle', 'front', 'ARMA', ['bone','vessel','nerve','tendon']],
+    ankleBursae: ['ankle', 'lateral', 'BUCR', ['bone','tendon','bursa']],
+    calcaneocuboid: ['foot', 'plantar', 'LGPL', ['bone','tendon','ligament']],
+    ankleFront: ['ankle', 'front', 'RTEI', ['bone','muscle','retinaculum','sheath','tendon']],
+    fibular: ['ankle', 'lateral', 'TNPB', ['bone','muscle','ligament','retinaculum','sheath','tendon']],
+    tunnel: ['ankle', 'medial', 'NRTI', ['bone','muscle','tendon','retinaculum','sheath','vessel','nerve']],
+    midfoot: ['foot', 'dorsal', 'LGTM', ['bone','ligament']],
     extensors: ['foot', 'dorsal', 'TNEH', ['bone','muscle','tendon']],
+    dorsalSuperficial: ['foot', 'dorsal', 'NRDC', ['bone','vessel','nerve']],
+    dorsalDeep: ['foot', 'dorsal', 'NRDD', ['bone','vessel','nerve','muscle','tendon']],
+    dorsal: ['foot', 'dorsal', 'ARDP', ['bone','vessel','nerve']],
+    dorsalArteries: ['foot', 'dorsal', 'ARDP', ['bone','vessel']],
+    dorsalVeins: ['foot', 'dorsal', 'VEDA', ['bone','vessel']],
+    dorsalNerves: ['foot', 'dorsal', 'NRDD', ['bone','nerve']],
     flexors: ['foot', 'plantar', 'TNFD', ['bone','muscle','tendon']],
-    tunnel: ['foot', 'medial', 'NRTI', ['bone','muscle','tendon','vessel','nerve']],
     hamstrings: ['knee', 'back', 'TNBF', ['bone','muscle','tendon','ligament']],
     arteries: ['whole', 'front', 'ARFA', ['bone','vessel']],
     veins: ['whole', 'front', 'VEGS', ['bone','vessel']],
     nerves: ['whole', 'back', 'NRSC', ['bone','nerve']],
-    dorsal: ['foot', 'dorsal', 'ARDP', ['bone','vessel','nerve']],
     plantar: ['foot', 'plantar', 'ARLP', ['bone','vessel','nerve']],
     plantarArteries: ['foot', 'plantar', 'ARPM', ['bone','vessel']],
     plantarVeins: ['foot', 'plantar', 'VEPM', ['bone','vessel']],
@@ -717,14 +743,32 @@
   // Keep the opposite surface out of each dissection, especially when
   // studying the digital branches against translucent phalanges.
   const studyParts = {
+    ankleLateral: 'LGATF LGCF LGPTF LGAIT LGPIT LGIO LGTR LGTCL LGTCI',
+    ankleMedial: 'LGTTN LGTTC LGTTA LGTTP LGTCM LGTCP LGSP LGTN',
+    syndesmosis: 'LGPIT LGIO LGTR LGAIT LGPTF LGTCP LGTTP LGCF',
+    ankleRoutes: 'ARAT ARDP ARFP ARFI ARMA ARMT ARLT ARLC ARPT ARMC VEDP VETA VESS VEGS NRTI NRDF NRSF NRSU NRSN NRMC NRLA NRLD NRDL NRDD NRDC NRCW TNTA TNEH TNED',
+    ankleBursae: 'UM67 BUML BUMM BUCS BUCR',
+    calcaneocuboid: 'TNPL LGPS LGPL LGSP',
+    ankleFront: 'UM30 UM32 UM59 RTES RTEI TNTA TNEH TNFT TNED SHTA SHEH SHED',
+    fibular: 'UM31 TNPL TNPB RTFS RTFI SHPC SHPL SHPB LGCF',
+    tunnel: 'UM58 UM60 UM61 RTFL SHTP SHFD SHFH TNTP TNTC TNFD TNFH ARPT ARMP ARLP ARMC VETP VEMP VELP NRTI NRMP NRLP NRMC',
+    midfoot: 'LGTN LGBN LGBC LGCC LGVN LGCN LGIC LGCU LGTM LGMM',
     extensors: 'UM30 UM32 UM59 UM64 TNTA TNFT TNEH TNED TNEB TNHB',
+    dorsalSuperficial: 'NRSF NRDC NRCW NRSU NRLD NRSN NRX1 NRX2 NRX3 NRX4 NRX5 VEDA VEMM VELM VEDG VEGS VESS VEX1 VEX2 VEX3 VEX4 VEX5 NRDF NRDD',
+    dorsalDeep: 'UM64 TNEB TNHB TNEH TNED ARAT ARDP ARLT ARMT ARAC ARDM ARDB NRDF NRDL NRMB NRDD NRX1 NRX2',
+    dorsalArteries: 'ARAT ARFI ARFP ARMT ARMA ARDP ARAC ARLT ARDM ARDB ARPC ARPD ARX1 ARX2 ARX3 ARX4 ARX5',
+    dorsalVeins: 'VETA VEDP VEDA VEMM VELM VEDG VEGS VESS VEX1 VEX2 VEX3 VEX4 VEX5',
+    dorsalNerves: 'NRDF NRDL NRMB NRDD NRSF NRDC NRCW NRSU NRLD NRSN NRX1 NRX2 NRX3 NRX4 NRX5',
     flexors: 'UM58 UM60 UM61 UM62 UM63 UM65 UM66 TNTP TNPL TNHF TNFH TNFD TNFB TNAH TNAM',
-    tunnel: 'UM58 UM60 UM61 TNTP TNFD TNFH ARPT ARMP ARLP ARMC VETP VEMP VELP NRTI NRMP NRLP NRMC',
-    dorsal: 'ARAT ARFI ARFP ARMT ARMA ARDP ARAC ARLT ARDM ARDB VEDA VEMM VELM VEDG VEGS VESS NRDF NRSF NRSU NRDL NRDD NRDC NRLD NRSN',
     plantarArteries: 'ARPT ARFI ARMC ARLC ARMP ARLP ARDA ARPM ARDB ARD1 ARD2 ARD3 ARD4 ARD5',
     plantarVeins: 'VETP VEMP VELP VEPD VEPM VED1 VED2 VED3 VED4 VED5',
     plantarNerves: 'NRTI NRSU NRMC NRLA NRMP NRLP NRLB NRPD NRAH NRFB NRBX NRQP NRD1 NRD2 NRD3 NRD4 NRD5'
   };
+  studyParts.dorsal = [studyParts.dorsalArteries, studyParts.dorsalVeins, studyParts.dorsalNerves].join(' ');
+  // Only the artery dissection crosses the sole. Fade the parent
+  // vessels behind the perforators and nail-fold branches.
+  const plantarSupply = 'ARPT ARMP ARLP ARDA ARPM ARD1 ARD2 ARD3 ARD4 ARD5'.split(' ');
+  studyParts.dorsalArteries += ' ARPN ' + plantarSupply.join(' ');
   studyParts.plantar = [studyParts.plantarArteries, studyParts.plantarVeins, studyParts.plantarNerves].join(' ');
   $('limbPreset').onchange = () => showStudy($('limbPreset').value);
   function showStudy(name) {
@@ -739,6 +783,7 @@
     state.hidden.clear();
     state.opacity.clear();
     filter.value = '';
+    setAnkleOpacity();
     const include = studyParts[name]?.split(' ');
     for (const p of parts.filter(inView)) {
       if (include && enabled.includes(p.layer) && p.layer !== 'bone' && !include.includes(p.id)) state.hidden.add(p.id);
@@ -747,6 +792,11 @@
         const routes = enabled.includes('vessel') || enabled.includes('nerve');
         state.opacity.set(p.id, routes ? (zone === 'foot' ? 48 : 25) : 88);
       }
+      if (name === 'dorsalArteries' && plantarSupply.includes(p.id)) state.opacity.set(p.id, 32);
+      if (name === 'ankleRoutes' && p.layer === 'tendon') state.opacity.set(p.id, 24);
+      if (name === 'ankleBursae' && p.id === 'UM67') state.opacity.set(p.id, 51);
+      if (name === 'dorsalDeep' && ['muscle','tendon'].includes(p.layer)) state.opacity.set(p.id, p.id === 'UM64' ? 44 : 30);
+      if (name === 'ankleMedial' && ['LGTTN','LGTTC'].includes(p.id)) state.opacity.set(p.id, 69);
       if (name === 'tunnel' && p.layer === 'muscle') state.opacity.set(p.id, 56);
       if (name === 'flexors' && ['UM63','UM65','UM62','UM66'].includes(p.id)) state.opacity.set(p.id, 14);
       if (name === 'hamstrings' && ['UM26','UM27'].includes(p.id)) state.opacity.set(p.id, 15);

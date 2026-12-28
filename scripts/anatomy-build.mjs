@@ -133,13 +133,26 @@ function publishContext(emit) {
     throw new Error('Invalid teaching overlay');
   }
   const retracted = limb.retractions.map(p => p.id);
-  if (retracted.join() !== 'UM62,UM63,UM65,UM66' || limb.retractions.some(p =>
+  if (retracted.join() !== 'UM62,UM63,UM65,UM66,UM64' || limb.retractions.some(p =>
     p.review !== 'pending' || parts.find(o => o.id === p.id)?.triangles !== p.triangles)) {
-    throw new Error('Invalid plantar display surfaces');
+    throw new Error('Invalid foot display surfaces');
   }
-  for (const {id, en, zh, layer, side, triangles, plates, zone, angle, kind, note, fma, vein, references, digit, target} of limb.parts) {
+  for (const {id, en, zh, layer, side, triangles, plates, zone, angle, kind, note, fma, vein, references, digit, dorsalDigit, target, runs} of limb.parts) {
+    // Each digital nerve groups the two margins of one toe. In the deep
+    // dissection only the twigs from NRDD belong in the first web.
+    let firstWeb;
+    if (layer === 'nerve' && dorsalDigit) {
+      let start = 0;
+      for (const run of runs) {
+        // limb.py sweep_faces: 12-sided rings and two 10-triangle caps.
+        const count = 3*(24*(run.stations-1)+20);
+        if (run.joins.some(j => j.parent === 'NRDD')) firstWeb = [start, count];
+        start += count;
+      }
+      if (start !== 3*triangles) throw new Error('Unrecognised digital nerve topology');
+    }
     parts.push({id, en, zh, layer, side, triangles, context: true, legOnly: true, limb: kind,
-      plates, zone, angle, note, fma, vein, references, digit, target});
+      plates, zone, angle, note, fma, vein, references, digit, dorsalDigit, firstWeb, target});
   }
   function publish(file) {
     const raw = readFileSync(new URL(root + file.file, import.meta.url));
@@ -150,7 +163,7 @@ function publishContext(emit) {
       throw new Error('Limb transport round-trip failed');
     }
     const url = emit('um-' + file.file.replace('.glb.gz', '.glb.pack.gz'), stream);
-    file.transport = {url, bytes: stream.length, sha256: digest(stream), codec: 'gzip + anatomy-transport v1'};
+    file.transport = {url, bytes: stream.length, sha256: digest(stream), codec: 'gzip + anatomy-transport v2'};
     return {url, bytes: stream.length, glbBytes: glb.length, packed: true};
   }
   const asset = publish(info.model);
