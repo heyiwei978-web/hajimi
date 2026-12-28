@@ -175,6 +175,85 @@ function edgeCoverage(renderer, camera) {
   };
 }
 
+// Trace the visible fragments of the picked object, in CSS pixels. The dark
+// outer stroke separates the light line from pale bone and tendon. No change
+// to the tissue colour or the pickable meshes.
+function selectionStroke(renderer, camera) {
+  const target = new WebGLRenderTarget(1, 1);
+  const step = new Vector2();
+  const pass = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
+    uniforms: {imageMask: {value: target.texture}, pixel: {value: step}},
+    depthTest: false, depthWrite: false, transparent: true,
+    vertexShader: `
+      varying vec2 st;
+      void main() {
+        st = uv;
+        gl_Position = vec4(position.xy, 0., 1.);
+      }`,
+    fragmentShader: `
+      varying vec2 st;
+      uniform sampler2D imageMask;
+      uniform vec2 pixel;
+      float ink(vec2 shift) {
+        return texture2D(imageMask, st + pixel * shift).r;
+      }
+      float ring(float r) {
+        vec2 a = vec2(r, 0.);
+        vec2 b = vec2(.7071*r);
+        return max(max(max(ink(a), ink(-a)), max(ink(a.yx), ink(-a.yx))),
+                   max(max(ink(b), ink(-b)), max(ink(vec2(b.x, -b.y)), ink(vec2(-b.x, b.y)))));
+      }
+      void main() {
+        float middle = ink(vec2(0.));
+        if (middle > .99) discard;
+        float light = smoothstep(.08, .65, max(ring(.85), ring(1.8)));
+        float shade = smoothstep(.05, .7, ring(2.9));
+        gl_FragColor = vec4(mix(vec3(.01,.09,.13), vec3(.21,1.,.94), light),
+                            (1.-middle)*max(.84*shade, light));
+      }`
+  }));
+  pass.frustumCulled = false;
+  return renderMask => {
+    const canvas = renderer.domElement;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const ratio = Math.min(1.7, 1800 / Math.max(w,h));
+    target.setSize(Math.ceil(w * ratio), Math.ceil(h * ratio));
+    renderMask(target);
+    step.set(1/w, 1/h);
+    renderer.autoClear = false;
+    try {
+      renderer.render(pass, camera);
+    } finally {
+      renderer.autoClear = true;
+    }
+  };
+}
+
+// The four windows share exact f32 border positions. Keep the lighting
+// continuous across a seam even when only one neighbour is visible.
+function joinSkinNormals(meshes) {
+  const common = new Map();
+  for (const mesh of meshes) {
+    const {position, normal} = mesh.geometry.attributes;
+    const bounds = mesh.geometry.boundingBox;
+    for (let i = 0; i < position.count; i++) {
+      const y = position.getY(i);
+      if (y !== bounds.min.y && y !== bounds.max.y) continue;
+      const key = position.getX(i) + ',' + y + ',' + position.getZ(i);
+      const other = common.get(key);
+      if (!other) {
+        common.set(key, {normal, i});
+        continue;
+      }
+      const n = new Vector3().fromBufferAttribute(normal, i)
+        .add(new Vector3().fromBufferAttribute(other.normal, other.i)).normalize();
+      normal.setXYZ(i, n.x, n.y, n.z);
+      other.normal.setXYZ(other.i, n.x, n.y, n.z);
+    }
+  }
+}
+
 // Keep the tissue colour and baked visibility on the selected surface.
 // With an orthographic camera the viewing direction is constant in eye space.
 function tissue(mesh, layer, color) {
@@ -206,7 +285,7 @@ function tissue(mesh, layer, color) {
           outgoingLight = mix(outgoingLight, soft, .86*border);
         }
         float rim = smoothstep(.49, .96, 1.0 - abs(normal.z));
-        outgoingLight *= 1.0 + accent * (.055 + rim * .28);
+        outgoingLight *= 1.0 + accent * (.12 + rim * .28);
         outgoingLight += vec3(.19, .24, .26) * accent * rim;
         // A visual falloff at the acquisition planes. No extrapolated tissue.
         float edge = smoothstep(48., 63., abs(localMm.y));
@@ -316,11 +395,13 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   camera.add(rim);
   scene.add(root, fill, camera, light, light.target);
 
-  // At rest only, render the pickable surfaces to a small depth-tested mask.
+  // The outline stays on during motion. Only the label needs CPU readback.
   // A label on a bounding box could point outside the bone or through a muscle.
   const mask = new WebGLRenderTarget(1, 1);
   const white = new MeshBasicMaterial({color: 0xffffff});
   const black = new MeshBasicMaterial({color: 0});
+  const stroke = selectionStroke(renderer, camera);
+  let drawStroke, showLabel;
   let marked, pendingLabel, cutaway, location, mapPoints;
   const points = [...byId.values()].filter(p => p.parent);
   function pointName(hit) {
@@ -336,8 +417,30 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
     return closest;
   }
+  function renderMask(target, pixels) {
+    const saved = root.children.map(mesh => [mesh, mesh.material, mesh.visible]);
+    try {
+      for (const [mesh] of saved) {
+        if (!mesh.userData.pickable || !mesh.material.opacity || (mesh !== marked && mesh.material.opacity < .35)) mesh.visible = false;
+        mesh.material = mesh === marked ? white : black;
+      }
+      if (cutaway) cutaway.sheet.material = cutaway.mask;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.setRenderTarget(target);
+      renderer.render(scene, camera);
+      if (pixels) renderer.readRenderTargetPixels(target, 0, 0, target.width, target.height, pixels);
+    } finally {
+      renderer.setRenderTarget(null);
+      renderer.shadowMap.autoUpdate = true;
+      if (cutaway) cutaway.sheet.material = cutaway.paint;
+      for (const [mesh, material, visible] of saved) {
+        mesh.material = material;
+        mesh.visible = visible;
+      }
+    }
+  }
   function label() {
-    if (!marked || canvas.hidden || !marked.visible || !marked.userData.pickable) return;
+    if (!marked || canvas.hidden || !marked.visible || !marked.material.opacity || !marked.userData.pickable) return;
     if (location) {
       const p = new Vector3().fromArray(location.positionMm).multiplyScalar(.001);
       const inView = p.clone().project(camera);
@@ -352,26 +455,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     if (!Number.isFinite(height) || !height || height > 720) return;
     mask.setSize(width, height);
     const pixels = new Uint8Array(width * height * 4);
-    const saved = root.children.map(mesh => [mesh, mesh.material, mesh.visible]);
-    try {
-      for (const [mesh] of saved) {
-        if (!mesh.userData.pickable || (mesh !== marked && mesh.material.opacity < .45)) mesh.visible = false;
-        mesh.material = mesh === marked ? white : black;
-      }
-      if (cutaway) cutaway.sheet.material = cutaway.mask;
-      renderer.shadowMap.autoUpdate = false;
-      renderer.setRenderTarget(mask);
-      renderer.render(scene, camera);
-      renderer.readRenderTargetPixels(mask, 0, 0, width, height, pixels);
-    } finally {
-      renderer.setRenderTarget(null);
-      renderer.shadowMap.autoUpdate = true;
-      if (cutaway) cutaway.sheet.material = cutaway.paint;
-      for (const [mesh, material, visible] of saved) {
-        mesh.material = material;
-        mesh.visible = visible;
-      }
-    }
+    renderMask(mask, pixels);
     // Distance to the silhouette, preferring the centre of the field on ties.
     const depth = new Uint16Array(width * height);
     for (let i = width; i < depth.length; i++) {
@@ -398,6 +482,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   function drawScene() {
     renderer.render(scene, camera);
     if (refineEdges) cover(polished);
+    if (drawStroke && marked?.visible && marked.userData.pickable && marked.material.opacity > 0) stroke(renderMask);
   }
 
   // Static while idle. Controls, resize and state changes share a single frame.
@@ -419,7 +504,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
         shadow.updateProjectionMatrix();
       }
       drawScene();
-      if (marked) pendingLabel = setTimeout(label, 110);
+      if (showLabel && marked) pendingLabel = setTimeout(label, 110);
     });
   }
   let region;
@@ -585,6 +670,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       mesh.userData.layer = kind;
       meshes.push(mesh);
     });
+    if (layer === 'skin') joinSkinNormals(meshes);
     if (!meshes.length) throw new Error('Empty model');
     signal.throwIfAborted();
     cache.set(asset.url, meshes);
@@ -601,6 +687,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
     const required = next.context ? ['context'] : layers.filter(layer => next[layer]);
     if (next.extra) required.push('extra');
+    if (next.skin && layers.includes('skin')) required.push('skin');
     if (next.support) required.push('support');
     if (next.routes && (layers.includes('vessel') || layers.includes('nerve'))) required.push('routes');
     if (teaching && !sectionRequested && [...byId.values()].some(p =>
@@ -611,6 +698,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
         try {
           return await load(next[layer], layer, signal);
         } catch (cause) {
+          if (layer === 'skin') throw Object.assign(new Error('Skin unavailable', {cause}), {optionalSkin: true});
           if (layer !== 'support' && layer !== 'routes') throw cause;
           throw Object.assign(new Error('Limb teaching layer unavailable', {cause}), {optionalLimb: true});
         }
@@ -664,7 +752,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
     return unavailable;
   }
-  function style({selected, hidden, solo, opacity, pierce, reveal, labels, slice, landmark, teaching, preset, atlas}) {
+  function style({selected, hidden, solo, opacity, pierce, reveal, labels, highlight, slice, landmark, teaching, preset, atlas}) {
     const cut = slice != null;
     polished = Boolean(atlas && (teaching || model.context) && !cut);
     fill.intensity = polished ? .91 : model.fine ? 1.04 : 1.25;
@@ -675,7 +763,10 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     location = landmark;
     mapPoints = teaching && (preset === 'skeleton' || Boolean(landmark));
     renderer.clippingPlanes = cut ? [section] : [];
-    marked = labels ? root.children.find(mesh => mesh.name === selected) : null;
+    marked = root.children.find(mesh => mesh.name === selected);
+    showLabel = labels;
+    // A landmark belongs to a small region, never highlight the whole bone.
+    drawStroke = !landmark && highlight === selected;
     for (const mesh of root.children) {
       mesh.visible = !hidden.has(mesh.name) && (!solo || selected === mesh.name);
       // Reuse the same indexed surface for display, labels and picking.
@@ -691,7 +782,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       const through = reveal ? mesh.name !== selected : pierce && mesh.userData.layer !== 'bone';
       mesh.userData.pickable = !through;
       const {accent, slab, pointMm} = mesh.userData.ink;
-      accent.value = labels && mesh.name === selected && !solo ? 1 : 0;
+      accent.value = drawStroke && mesh === marked ? 1 : 0;
       slab.value = teaching && !cut && !solo && !landmark && !byId.get(mesh.name)?.guideType ? 1 : 0;
       if (landmark && mesh.name === selected) pointMm.value.fromArray(landmark.positionMm);
       else pointMm.value.set(0, 0, 1000);

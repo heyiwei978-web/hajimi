@@ -166,17 +166,27 @@ function publishContext(emit) {
     file.transport = {url, bytes: stream.length, sha256: digest(stream), codec: 'gzip + anatomy-transport v2'};
     return {url, bytes: stream.length, glbBytes: glb.length, packed: true};
   }
+  const skin = JSON.parse(read(root + 'skin.json'));
+  const inputs = [info.model, extra.model, ...Object.values(limb.models)];
+  if (skin.review !== 'pending' || skin.license !== limb.license || skin.side !== 'right' ||
+      inputs.some(m => skin.inputs[m.file] !== m.glbSha256) ||
+      skin.parts.map(p => p.id).join() !== 'SKTH,SKKN,SKCA,SKFT' ||
+      skin.parts.some(p => p.review !== 'pending' || p.layer !== 'skin' || p.side !== 'right' ||
+        parts.some(part => part.id === p.id))) throw new Error('Invalid skin envelope');
+  for (const {id, en, zh, layer, side, triangles, zone, angle} of skin.parts) {
+    parts.push({id, en, zh, layer, side, triangles, zone, angle, limb: 'envelope', context: true, legOnly: true});
+  }
   const asset = publish(info.model);
   const model = {context: asset, fine: true, center: [-.055, -.325, -.017], height: .27, width: .18};
   const leg = {context: asset, extra: publish(extra.model), support: publish(limb.models.support),
-    routes: publish(limb.models.routes), retracted, fine: true, center: [-.029, -.335, -.022], height: 1.13, width: .32};
-  if (asset.bytes + leg.extra.bytes + leg.support.bytes + leg.routes.bytes > 5e6) {
+    routes: publish(limb.models.routes), skin: publish(skin.model), retracted, fine: true, center: [-.029, -.335, -.022], height: 1.13, width: .32};
+  if (asset.bytes + leg.extra.bytes + leg.support.bytes + leg.routes.bytes + leg.skin.bytes > 5e6) {
     throw new Error('Teaching leg exceeds transfer budget');
   }
   const url = emit('um-manifest.json', JSON.stringify(info));
   extra.shared.manifest = url;
   return {model, leg, parts, notice: info.notice, limbNotice: limb.notice,
-    limbUrl: emit('um-limb.json', JSON.stringify(limb)), url, legUrl: emit('um-leg.json', JSON.stringify(extra))};
+    skinUrl: emit('um-skin.json', JSON.stringify(skin)), limbUrl: emit('um-limb.json', JSON.stringify(limb)), url, legUrl: emit('um-leg.json', JSON.stringify(extra))};
 }
 
 export function publishAnatomy(directory) {
@@ -254,6 +264,7 @@ export function publishAnatomy(directory) {
     .replace('SPL_URL', knee.url)
     .replace('CONTEXT_URL', context.url)
     .replace('LIMB_URL', context.limbUrl)
+    .replace('SKIN_URL', context.skinUrl)
     .replace('LEG_URL', context.legUrl)
     .replace('TEACHING_URL', knee.teachingUrl)
     .replace('SPL_LICENSE', () => knee.notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;'))

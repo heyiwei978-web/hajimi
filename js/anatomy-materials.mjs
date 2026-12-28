@@ -213,7 +213,7 @@ const curves = {
 
 const finishes = {
   bone: 1, muscle: 2, tendon: 3, ligament: 4, cartilage: 5, meniscus: 5,
-  membrane: 6, retinaculum: 6, sheath: 6, synovium: 6, bursa: 6, pad: 7, nerve: 8, vessel: 8
+  membrane: 6, retinaculum: 6, sheath: 6, synovium: 6, bursa: 6, pad: 7, nerve: 8, vessel: 8, skin: 11
 };
 
 // A single original repeating tile. R and G vary across strands at two
@@ -314,7 +314,14 @@ export const surface = `
     } else if (atlasKind >= 5.) {
       // Soft specular lobe on cartilage, grazing film on thin sheets,
       // low frequency breakup on fat. Keep fine vessels free of patterns.
-      if (atlasKind == 10.) {
+      if (atlasKind == 11.) {
+        // One continuous teaching finish across all four peelable regions.
+        vec2 fleck = stipple(p / 154., n);
+        vec2 tint = stipple(p / 1840., n);
+        diffuseColor.rgb *= 1. + .07*fleck.r + vec3(.08,.19,.21)*tint.g;
+        roughnessFactor = .68 + .13*tint.g;
+        relief = .018*fleck.g;
+      } else if (atlasKind == 10.) {
         // The first coordinate of a swept ribbon crosses its width. Vary
         // the sheen along the actual fan while filtering unresolved bands.
         // This is an illustration of direction, not histological data.

@@ -4905,7 +4905,7 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     await page.locator('[data-view="leg"]').click();
     await ready();
     assert.equal(await page.locator('#parts [data-id^="UM"]').count(), 66);
-    assert.equal(await page.locator('#parts button').count(), 256);
+    assert.equal(await page.locator('#parts button').count(), 260);
     assert.equal(await page.locator('[data-id="UM41"]').count(), 0);
     assert.equal(await page.locator('#parts [data-id^="PH"]').count(), 14);
     await page.selectOption('#limbPreset', 'bones');
@@ -5004,6 +5004,80 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
   } finally { await context.close(); }
 });
 
+test('骨科解剖：点选描边独立于标注，皮肤可剥离且失败时不影响皮下模型', async () => {
+  const {page, context, errors} = await pageFor(390, {isMobile:true, hasTouch:true});
+  try {
+    const files = [];
+    page.on('request', r => { if (r.url().includes('um-skin-') && r.url().includes('.glb')) files.push(r.url()); });
+    const volume = page.locator('#volume');
+    const ready = async () => {
+      await volume.waitFor({state:'visible'});
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    };
+    const stroke = async () => {
+      const png = await volume.screenshot();
+      return page.evaluate(async encoded => {
+        const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+        const image = await createImageBitmap(new Blob([bytes], {type:'image/png'}));
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const pixels = ctx.getImageData(0, 0, image.width, image.height).data;
+        let count = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i] < 95 && pixels[i+1] > 226 && pixels[i+2] > 212) count++;
+        }
+        return count;
+      }, png.toString('base64'));
+    };
+    await page.goto(base+'/anatomy?atlas=leg');
+    await ready();
+    assert.equal(files.length, 0);
+    const pattern = '**/anatomy-um-skin-*.glb.pack.gz';
+    await page.route(pattern, r => r.abort());
+    await page.selectOption('#limbPreset', 'skin');
+    await ready();
+    assert.match(await page.locator('#modelInfo').textContent(), /皮肤层加载失败/);
+    assert.equal(await page.locator('#fine').getAttribute('aria-pressed'), 'true');
+    await page.unroute(pattern);
+    await page.click('#skin');
+    await ready();
+    await page.click('#labels');
+    const before = await stroke();
+    const rect = await volume.boundingBox();
+    const tap = async () => {
+      await volume.tap({position:{x:rect.width * .5, y:rect.height * .70}});
+      await ready();
+    };
+    await tap();
+    assert.equal(await page.locator('#fma').textContent(), 'SKCA');
+    assert.ok(await page.locator('#marker').isHidden());
+    assert.ok(await stroke() > before + 70, 'A real tap should outline the calf with text labels disabled');
+    await page.click('#peel');
+    assert.ok(await stroke() <= before + 5, 'Hidden skin must not leave a floating outline');
+    await tap();
+    assert.match(await page.locator('#fma').textContent(), /^UM/);
+    await page.click('#peel');
+    await tap();
+    assert.equal(await page.locator('#fma').textContent(), 'SKCA');
+    await page.click('#solo');
+    assert.ok(await stroke() > before + 70);
+    await page.click('#solo');
+    await page.click('#skin');
+    await ready();
+    await page.click('#skin');
+    await ready();
+    assert.equal(files.length, 2, 'successful skin download is cached after retry');
+    await page.click('#lite');
+    await ready();
+    assert.equal(await page.locator('#parts [data-id^="SK"]').count(), 0);
+    assert.ok(await page.locator('#skin').isHidden());
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('骨科解剖：足骨入口按需取包，右腿教学层失败可回原模型并重试', async () => {
   const {page, context, errors} = await pageFor(390, {isMobile:true, hasTouch:true});
   try {
@@ -5024,7 +5098,7 @@ test('骨科解剖：足骨入口按需取包，右腿教学层失败可回原�
     await page.unroute(pattern);
     await page.click('#fine');
     await ready();
-    assert.equal(await page.locator('#parts button').count(), 256);
+    assert.equal(await page.locator('#parts button').count(), 260);
     await page.goto(base+'/anatomy?atlas=leg&structure=NRDD');
     await ready();
     assert.equal(await page.locator('#angle').inputValue(), 'dorsal');

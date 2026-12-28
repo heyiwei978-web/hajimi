@@ -301,8 +301,37 @@ test('右足背和踝部按图版分层，检查实际网格的分叉、附着�
   }
 });
 
-test('右腿的四个传输包逐字节还原到标准 GLB，总和不超过 5 MB', () => {
-  const files = [context.model, manifest('context/leg').model, ...Object.values(limb.models)];
+test('体表四区共用接缝，只来自教学右下肢，保留开口和待审标记', () => {
+  const skin = manifest('context/skin');
+  const meshes = open('context', skin.model, skin.notice);
+  assert.equal(skin.license, limb.license);
+  assert.equal(skin.review, 'pending');
+  assert.equal(skin.side, 'right');
+  assert.ok(skin.notice.includes(limb.notice));
+  assert.match(skin.notice, /not measured skin/);
+  for (const m of [context.model, manifest('context/leg').model, ...Object.values(limb.models)]) {
+    assert.equal(skin.inputs[m.file], m.glbSha256);
+  }
+  assert.equal(skin.audit.outside, 0);
+  assert.ok(skin.audit.vertexAndFaceCentres > 900000);
+  assert.ok(skin.audit.proximalBoundaryEdges > 0);
+  assert.deepEqual([...meshes.keys()], ['SKTH', 'SKKN', 'SKCA', 'SKFT']);
+  let lower;
+  for (const p of skin.parts) {
+    const m = meshes.get(p.id);
+    assert.equal(p.layer, 'skin');
+    assert.equal(p.review, 'pending');
+    assert.equal(p.triangles, m.triangles);
+    const points = Array.from({length: m.count}, (_,i) => m.vertex(i));
+    const ring = y => new Set(points.filter(v => Math.abs(v[1]-y) < .0001).map(v => v.join()));
+    if (lower) assert.deepEqual(ring(p.boundsMm[1][1]), lower);
+    lower = ring(p.boundsMm[0][1]);
+    if (p.id !== 'SKFT') assert.ok(lower.size > 40);
+  }
+});
+
+test('右腿含按需皮肤的五个传输包逐字节还原到标准 GLB，总和不超过 5 MB', () => {
+  const files = [context.model, manifest('context/leg').model, ...Object.values(limb.models), manifest('context/skin').model];
   let bytes = 0;
   for (const file of files) {
     const glb = gunzipSync(read('context/'+file.file));

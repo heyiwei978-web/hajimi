@@ -2,15 +2,15 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const {parts, models, detailed, viewer, specimen, context, leg, plates} = JSON.parse($('anatomyData').content.textContent);
-  const originalLeg = {...leg, support: null, routes: null};
+  const originalLeg = {...leg, support: null, routes: null, skin: null};
   const byId = new Map(parts.map(p => [p.id, p]));
   const views = {leg: '右下肢', context: '右膝长段', spl: '左膝', body: '全身骨架', right: '右膝', left: '左膝'};
   const layers = {bone: '骨骼', cartilage: '关节软骨', meniscus: '半月板', ligament: '韧带', pad: '脂肪体',
     tendon: '肌腱与髂胫束', retinaculum: '支持带', sheath: '腱鞘', muscle: '肌肉', membrane: '纤维膜', synovium: '滑膜',
-    bursa: '滑囊与隐窝', vessel: '血管', nerve: '神经', fascia: '筋膜', landmark: '表面标志'};
+    bursa: '滑囊与隐窝', vessel: '血管', nerve: '神经', skin: '皮肤', fascia: '筋膜', landmark: '表面标志'};
   const palette = {bone: 0xf4e3c4, muscle: 0xb64438, fascia: 0x7ca8d6, tendon: 0x7fa6cd,
     cartilage: 0x62d6cc, meniscus: 0x157a79, ligament: 0x9981d5, pad: 0xe59821,
-    vessel: 0xeb343f, vein: 0x3367d6, nerve: 0xffe04e, retinaculum: 0x71a982, sheath: 0x2cc7d3,
+    skin: 0xd59b78, vessel: 0xeb343f, vein: 0x3367d6, nerve: 0xffe04e, retinaculum: 0x71a982, sheath: 0x2cc7d3,
     membrane: 0xcb908b, synovium: 0xd76091, bursa: 0x42afd7, landmark: 0xf67229};
   const kinds = {region: '方位区', lamina: '薄层示意', boundary: '轮廓示意', course: '典型路径', variant: '变异路径'};
   const guides = parts.filter(p => p.guideType);
@@ -150,13 +150,15 @@
   let original = params.get('source') === 'um';
   const teachingLeg = () => legView() && !original;
   const retracted = p => teachingLeg() && leg.retracted.includes(p.id);
-  const limbSources = {component:'原网格拆分', template:'异源模板配准', tendon:'肌腱教学重建', course:'典型走行示意',
+  const limbSources = {envelope:'体表教学重建', component:'原网格拆分', template:'异源模板配准', tendon:'肌腱教学重建', course:'典型走行示意',
     ligament:'韧带教学重建', retinaculum:'支持带教学重建', sheath:'腱鞘开窗示意', bursa:'滑囊位置示意'};
-  const limbDetail = p => p.limb === 'template'
+  const limbDetail = p => p.layer === 'skin'
+    ? '用右腿教学模型的组织外形估算，非实测皮肤或厚度。分区只用于剥离。点「剥开」露出皮下结构，点「覆回」恢复。也可把本区不透明度调至 30% 或更低，直接点选深层。'
+    : p.limb === 'template'
     ? '另一主体的 BodyParts3D 右足模板，按跖骨位置缩放和转向。关节间隙仅供教学。'
     : p.limb === 'component' ? '从 UM41 合并标签按连通性拆出，沿用原坐标。'
       : p.note + ' 教学重建，非原始分割。位置、粗细和走行待医学审核。';
-  const focusLeg = p => deepLeg.has(p?.id) || Boolean(p?.limb);
+  const focusLeg = (p, covered = state.layers.has('skin')) => p?.layer !== 'skin' && (deepLeg.has(p?.id) || Boolean(p?.limb) || covered);
   const longView = () => legView() || state.view === 'context';
   // Orthographic windows in the original UM (L, S, -P) frame in metres.
   // Moving between them keeps a single limb and the visible layers.
@@ -189,6 +191,7 @@
   }
   const contextLayers = [...new Set(parts.filter(p => p.context && !p.limb).map(p => p.layer))];
   const legLayers = [...contextLayers, 'retinaculum', 'sheath', 'bursa', 'vessel', 'nerve'];
+  const withSkin = [...legLayers, 'skin'];
   function setAnkleOpacity() {
     for (const p of parts) {
       if (p.limb === 'bursa') state.opacity.set(p.id, 78);
@@ -233,7 +236,7 @@
     const right = legView() || x < w * .42;
     const start = right ? w - width - 12 : 12;
     const end = right ? start : start + width;
-    const bottom = h - (right ? 164 : 85);
+    const bottom = h - (right ? ($('peel').hidden ? 164 : 205) : 85);
     const cy = Math.min(bottom, Math.max(78, y + (y < h / 2 ? -42 : 42)));
     const dot = mark.querySelector('circle');
     dot.setAttribute('cx', x);
@@ -244,6 +247,7 @@
     mark.querySelector('text').textContent = name;
     mark.hidden = false;
   }
+  let lastListed;
   function directory() {
     const query = filter.value.trim().toLowerCase();
     const row = plates.find(entry => entry.n === Number(plate.value));
@@ -283,7 +287,18 @@
       }
     }
     if (!matches.length) $('parts').textContent = '未收录该结构，试试“髌骨”或“tibia”。';
-    $('parts').scrollTop = query ? 0 : scroll;
+    const list = $('parts');
+    list.scrollTop = query ? 0 : scroll;
+    // Follow a new pick inside the list without moving the canvas or
+    // stealing focus from the user's controls.
+    if (state.highlight === state.selected && lastListed !== state.selected) {
+      const row = list.querySelector('[aria-current=true]')?.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if (row && (row.top < box.top || row.bottom > box.bottom)) {
+        list.scrollTop += row.top - box.top - (box.height - row.height) / 2;
+      }
+    }
+    lastListed = state.selected;
   }
 
   function render() {
@@ -319,7 +334,10 @@
     if (!isTeaching) plate.value = '';
     $('sliceControl').hidden = !active || state.slice == null;
     $('modelInfo').hidden = !spl && !long;
-    if (legView()) $('modelInfo').textContent = state.failedLimb
+    if (legView()) $('modelInfo').textContent = state.failedSkin ? '皮肤层加载失败，已恢复皮下结构。可再点「皮肤」重试。'
+      : state.layers.has('skin') && teachingLeg()
+        ? (active ? '体表教学重建 · 点选皮肤可分区剥开' : '皮肤仅在三维中显示 · 教学重建')
+      : state.failedLimb
       ? '教学层未能载入，已恢复原模型。点「图谱」重试。'
       : teachingLeg() ? '右下肢 · 含异源趾骨及教学重建' : '右下肢 · UM 原模型 67 项';
     else if (long) $('modelInfo').textContent = '马来亚大学 · 独立右下肢 · 向外缩放可看长段，未与左膝配准';
@@ -370,7 +388,7 @@
     $('lite').setAttribute('aria-pressed', String(!high));
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(state.view === tab.dataset.view && (!spl || teaching)));
     for (const layer of groups) {
-      $(layer).hidden = long ? !(teachingLeg() ? legLayers : contextLayers).includes(layer) : spl ? layer === 'sheath' || layer === 'fascia' || (!isTeaching && !allLayers.includes(layer)) : !['bone', 'muscle', 'fascia'].includes(layer);
+      $(layer).hidden = long ? !(teachingLeg() ? withSkin : contextLayers).includes(layer) : spl ? layer === 'skin' || layer === 'sheath' || layer === 'fascia' || (!isTeaching && !allLayers.includes(layer)) : !['bone', 'muscle', 'fascia'].includes(layer);
       $(layer).setAttribute('aria-pressed', String(active && state.layers.has(layer)));
       $(layer).disabled = !active || body;
     }
@@ -390,7 +408,14 @@
     $('dataset').textContent = high ? 'BodyParts3D 3.0 ↗' : 'BodyParts3D 4.0 ↗';
     $('dataset').href = high ? 'https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html'
       : 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html';
-    if (p.limb) {
+    if (p.layer === 'skin') {
+      $('modelField').textContent = '建模依据';
+      $('representation').textContent = '右腿体表估算 · 非分割';
+      $('sourceField').textContent = '覆盖范围';
+      $('elements').textContent = '大腿上段至趾端';
+      $('dataset').textContent = '皮肤建模记录 ↗';
+      $('dataset').href = $('skinManifest').href;
+    } else if (p.limb) {
       $('modelField').textContent = '建模依据';
       $('representation').textContent = p.fma ? 'BP3D · ' + p.fma : p.limb === 'component' ? 'UM41' : '教学建模 · 非分割';
       $('sourceField').textContent = p.references && p.vein ? '相邻结构参照' : '奈特图谱';
@@ -427,6 +452,11 @@
     $('limits').textContent = isTeaching
       ? (illustrated ? '示意图层仅供定位。珊瑚红为常见血管路径，橙色为变异路径或部位标识。骨端是扫描边界。' : '补建和示意图层均非 MRI 分割。上下缘是扫描边界。教学版整理接缝和局部毛边，原分割保留原始轮廓。')
       : '仅展示 MRI 标签。支持带、股四头肌腱和滑囊等可在左膝教学版对照。';
+    const peeled = state.layers.has('skin') && parts.some(item => item.layer === 'skin' && state.hidden.has(item.id));
+    const open = p.layer === 'skin' && visible(p);
+    $('peel').hidden = !active || !teachingLeg() || state.solo || (!peeled && !open);
+    $('peel').textContent = open ? '剥开' : '覆回';
+    $('peel').title = open ? '剥开' + p.zh : '覆回已剥开的皮肤';
     $('hidePart').textContent = visible(p) ? '隐藏' : '显示';
     $('solo').textContent = state.solo ? '退出单显' : '单独显示';
     $('solo').setAttribute('aria-pressed', String(state.solo));
@@ -538,6 +568,10 @@
         if (controller.signal.aborted) return;
         scene = makeViewer(canvas, id => {
           if (!state.solo) choose(id);
+          else {
+            state.highlight = state.selected;
+            render();
+          }
         }, lost, anchor, freeView, colorFor, byId);
       }
       state.rawFallback = await scene.show(model, [...state.layers], controller.signal, state.slice != null, augmented());
@@ -548,7 +582,21 @@
       else scene.resize();
       render();
     } catch (error) {
-      if (!controller.signal.aborted) failed('三维加载失败，可用目录或重试三维。', reset, error.optionalLimb);
+      if (controller.signal.aborted) return;
+      if (error.optionalSkin && teachingLeg()) {
+        state.layers.delete('skin');
+        state.failedSkin = true;
+        state.limbPreset = 'custom';
+        state.reveal = state.solo = false;
+        if (!state.layers.size) state.layers = new Set(legLayers);
+        if (byId.get(state.selected).layer === 'skin') {
+          const next = parts.find(p => inView(p) && state.layers.has(p.layer) && !state.hidden.has(p.id));
+          if (!next) return changeView('leg');
+          state.selected = next.id;
+        }
+        return load(reset);
+      }
+      failed('三维加载失败，可用目录或重试三维。', reset, error.optionalLimb);
     } finally {
       clearTimeout(timer);
     }
@@ -556,11 +604,13 @@
 
   function applyPreset(name, part) {
     const [direction, enabled, removed, selected] = presets[name];
+    state.reveal = false;
     state.slice = name === 'section' ? 51 : null;
     $('slice').value = '51';
     state.noSection = false;
     state.preset = name;
     state.pierce = state.solo = false;
+    state.highlight = part?.id;
     state.selected = part?.id || selected;
     state.layers = new Set(enabled);
     if (name === 'whole' && teaching) state.layers.add('retinaculum');
@@ -657,11 +707,13 @@
   function changeView(view, part, failedLimb = false, pose = null) {
     if (part?.limb) original = false;
     if (part?.id === 'UM41') original = true;
+    state.failedSkin = false;
+    state.highlight = part?.id;
     state.failedLimb = failedLimb;
     state.limbPreset = part ? 'custom' : 'whole';
     state.view = view;
     state.zone = 'whole';
-    state.reveal = view === 'leg' && focusLeg(part);
+    state.reveal = view === 'leg' && focusLeg(part, false);
     state.extension = null;
     state.slice = null;
     state.angle = 'front';
@@ -679,7 +731,7 @@
     $('parts').scrollTop = 0;
     if (longView()) {
       state.preset = 'custom';
-      state.layers = new Set(teachingLeg() ? legLayers : contextLayers);
+      state.layers = new Set(teachingLeg() ? (p.layer === 'skin' ? withSkin : legLayers) : contextLayers);
       if (teachingLeg()) setAnkleOpacity();
       const layer = openingLayer;
       openingLayer = null;
@@ -712,6 +764,8 @@
   // Reading views change camera, opacity and layer visibility in place.
   // The underlying limb and its registration never move independently.
   const studies = {
+    skin: ['whole', 'front', 'SKTH', withSkin],
+    superficial: ['whole', 'medial', 'VEGS', ['bone', 'skin', 'vessel', 'nerve']],
     bones: ['foot', 'dorsal', 'PH11', ['bone']],
     ankleLateral: ['ankle', 'lateral', 'LGATF', ['bone','ligament']],
     ankleMedial: ['ankle', 'medial', 'LGTTN', ['bone','ligament']],
@@ -743,6 +797,7 @@
   // Keep the opposite surface out of each dissection, especially when
   // studying the digital branches against translucent phalanges.
   const studyParts = {
+    superficial: 'SKTH SKKN SKCA SKFT VEGS VESS VEDA VEDG VELM VEMM NRSN NRSF NRSU NRDC NRDL NRLD NRMC NRLA',
     ankleLateral: 'LGATF LGCF LGPTF LGAIT LGPIT LGIO LGTR LGTCL LGTCI',
     ankleMedial: 'LGTTN LGTTC LGTTA LGTTP LGTCM LGTCP LGSP LGTN',
     syndesmosis: 'LGPIT LGIO LGTR LGAIT LGPTF LGTCP LGTTP LGCF',
@@ -775,6 +830,8 @@
     if (!teachingLeg()) return;
     if (name === 'whole') return changeView('leg');
     const [zone, angle, selected, enabled] = studies[name];
+    state.failedSkin = false;
+    state.highlight = null;
     state.limbPreset = name;
     state.zone = zone;
     state.selected = selected;
@@ -788,6 +845,8 @@
     for (const p of parts.filter(inView)) {
       if (include && enabled.includes(p.layer) && p.layer !== 'bone' && !include.includes(p.id)) state.hidden.add(p.id);
       if (p.layer === 'vessel' && ((name === 'arteries' && p.vein) || (name === 'veins' && !p.vein))) state.hidden.add(p.id);
+      if (name === 'skin') continue;
+      if (name === 'superficial' && p.layer === 'skin') state.opacity.set(p.id, 20);
       if (p.layer === 'bone' && name !== 'bones') {
         const routes = enabled.includes('vessel') || enabled.includes('nerve');
         state.opacity.set(p.id, routes ? (zone === 'foot' ? 48 : 25) : 88);
@@ -816,6 +875,8 @@
   function choose(id, fromList = false) {
     const p = byId.get(id);
     if (!p) return;
+    state.highlight = id;
+    if (p.layer === 'skin') state.failedSkin = false;
     if (p.teaching && (!augmented() || fromList || p.parent || (p.guideType && !visible(p)))) {
       teaching = true;
       if (!specimenView()) return changeView('spl', p);
@@ -823,13 +884,20 @@
     }
     if (fromList && !legView() && p.context && ['UM15', 'UM16'].includes(p.id)) return changeView('context', p);
     if (!inView(p)) return changeView(viewOf(p), p);
-    if (p.id === 'SPL34' && !state.hidden.has('EDMD') && augmented()) return applyPreset('medial');
-    if (p.id === 'SPL34' && !state.hidden.has('EDMC') && augmented()) return applyPreset('medial');
+    if (p.id === 'SPL34' && augmented() && (!state.hidden.has('EDMD') || !state.hidden.has('EDMC'))) {
+      return applyPreset('medial', p);
+    }
     if (p.spl && state.preset === 'landmark') return applyPreset(studyView(p), p);
-    if (p.spl && fromList && (filter.value || plate.value)) return applyPreset(studyView(p), p);
+    // Open the same unobstructed study view for a directory row and a
+    // filtered result. A raw catalogue click can select a buried ligament.
+    if (p.spl && fromList) return applyPreset(studyView(p), p);
     if (!visible(p)) state.preset = 'custom';
     if (state.solo && mode === '3d') orient();
     if (p.layer !== 'bone') state.pierce = false;
+    if (fromList && !legView() && !p.spl && state.view !== 'body') {
+      state.pierce = p.layer === 'bone' && (state.layers.size > 1 || !state.layers.has('bone'));
+      state.reveal = p.layer !== 'bone' && (state.layers.size > 1 || !state.layers.has(p.layer));
+    } else if (!legView()) state.reveal = false;
     if (legView() && fromList) {
       state.reveal = focusLeg(p);
       state.limbPreset = 'custom';
@@ -890,7 +958,7 @@
       if (mode !== '3d' || !inView(p)) return;
     }
     state.pierce = false;
-    state.selected = p.id;
+    state.selected = state.highlight = p.id;
     state.hidden.delete(p.id);
     state.solo = true;
     state.angle = p.key;
@@ -964,7 +1032,7 @@
   };
   $('pierce').onclick = () => {
     if (state.reveal) {
-      state.reveal = false;
+      state.reveal = state.pierce = false;
       return render();
     }
     state.pierce = !state.pierce;
@@ -992,6 +1060,11 @@
       state.layers.add(layer);
       for (const p of parts) if (p.layer === layer && !p.guideType && !['EDMC', 'EDMD', 'EDPO'].includes(p.id)) state.hidden.delete(p.id);
       if (layer === 'ligament') for (const id of ['EDMC', 'EDMD', 'EDPO']) state.hidden.add(id);
+      if (layer === 'skin') {
+        state.failedSkin = false;
+        state.selected = ({knee: 'SKKN', calf: 'SKCA', ankle: 'SKFT', foot: 'SKFT'})[state.zone] || 'SKTH';
+        for (const p of parts) if (p.layer === 'skin') state.opacity.delete(p.id);
+      }
       if (layer === 'fascia') state.selected = parts.find(p => inView(p) && p.layer === layer).id;
     }
     if (!state.layers.has(byId.get(state.selected).layer)) {
@@ -999,6 +1072,13 @@
     }
     state.hidden.delete(state.selected);
     load();
+  };
+  $('peel').onclick = () => {
+    const p = byId.get(state.selected);
+    if (p.layer === 'skin' && visible(p)) return $('hidePart').click();
+    for (const item of parts) if (item.layer === 'skin') state.hidden.delete(item.id);
+    state.reveal = state.pierce = false;
+    render();
   };
   $('hidePart').onclick = () => {
     const p = byId.get(state.selected);
@@ -1016,6 +1096,7 @@
     state.hidden.delete(p.id);
     state.pierce = false;
     state.reveal = false;
+    state.highlight = state.selected;
     state.solo = !state.solo;
     if (state.solo) {
       if (state.slice != null) {
@@ -1036,7 +1117,7 @@
   function step(amount) {
     const entries = parts.filter(inView);
     const index = entries.findIndex(p => p.id === state.selected);
-    choose(entries[(index + amount + entries.length) % entries.length].id, legView());
+    choose(entries[(index + amount + entries.length) % entries.length].id, true);
   }
   $('previousPart').onclick = () => step(-1);
   $('nextPart').onclick = () => step(1);
