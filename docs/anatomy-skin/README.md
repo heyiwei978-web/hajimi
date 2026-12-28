@@ -50,4 +50,4 @@
 
 左膝教学场景也在两个视窗逐项从未过滤的目录定位，再用可见像素点击模型，各 138/138 个 ID 一致。其中 105 个可绘制部件观察到描边，另 33 项为骨面局部定位点，按圆环位置复点。这里统计的是界面条目，与图 493–499 的 120 项去重核对口径不同。
 
-本地使用仓库锁定的 Node 依赖运行 `npm run build:local`，按站点重写访问 `/anatomy`。如需重新构建网格，在仓库根目录使用安装了 `scripts/anatomy/requirements.txt` 的 Python 执行 `python scripts/anatomy/skin.py`，只读取仓库内四个既有模型。用 `node --test test/anatomy-teaching.test.js` 检查许可和传输回环，用 `node --test --test-name-pattern="骨科解剖" e2e/site.test.cjs` 检查交互。
+本地使用仓库锁定的 Node 依赖运行 `npm run build:local`，按站点重写访问 `/anatomy`。如需重新构建网格，在仓库根目录使用安装了 `scripts/anatomy/requirements.txt` 的 Python 执行 `python scripts/anatomy/skin.py`，只读取仓库内四个既有模型。用 `node --test test/anatomy-teaching.test.js` 检查许可和传输回环，用 `node --test e2e/anatomy.test.cjs` 检查交互。
