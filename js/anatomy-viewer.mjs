@@ -446,6 +446,12 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     region = frameBox;
     const offset = camera.position.clone().sub(controls.target);
     controls.target.fromArray((region || model).center);
+    if (region?.ankle && (direction === 'lateral' || direction === 'medial') && canvas.clientWidth < 500) {
+      // Shift the ankle target 17 mm posteriorly in the malleolar frame.
+      // This keeps the heel and both bursae clear of the side controls.
+      controls.target.x += .017 * .6;
+      controls.target.z -= .017 * .8;
+    }
     if (extension) controls.target.y = extension === 'proximal' ? .023 : -.031;
     camera.position.copy(controls.target);
     if (direction === 'free') camera.position.add(offset);
@@ -516,10 +522,12 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     const hit = ray.intersectObjects(visible, false)
       .find(item => !renderer.clippingPlanes.length || section.distanceToPoint(item.point) >= 0);
     let name = cutaway?.pick(ray, hit) || pointName(hit) || hit?.object.name;
-    if (!name && model?.support) {
-      // A pixel at the fork of a digital branch may be covered by MSAA
-      // while the ray through its centre misses both sides. Never override
-      // a direct hit. Require agreement of at least two visible neighbours.
+    // A hairline branch may cover part of the touch pixel, leaving its
+    // centre on the translucent skeleton. Only in a foot dissection let
+    // a closer, unambiguous branch take precedence over that backdrop.
+    const backdrop = event.pointerType === 'touch' && region?.foot &&
+      hit?.object.userData.layer === 'bone' && hit.object.material.opacity < .5;
+    if ((!name || backdrop) && model?.support) {
       const nearby = [];
       // Cover subpixel twigs as well as the surrounding CSS pixels.
       // Sample a second, inner ring without widening the hit area.
@@ -528,7 +536,8 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       for (const [dx,dy] of offsets) {
         ray.setFromCamera(new Vector2(p.x+dx*2/rect.width, p.y+dy*2/rect.height), camera);
         const first = ray.intersectObjects(visible, false)[0];
-        if (first) nearby.push(first.object.name);
+        if (!first || (backdrop && (first.object.userData.layer === 'bone' || first.distance >= hit.distance))) continue;
+        nearby.push(first.object.name);
       }
       if (nearby.length > 1 && new Set(nearby).size === 1 && byId.get(nearby[0])?.limb === 'course') name = nearby[0];
     }
@@ -618,7 +627,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       for (const mesh of sourceMeshes) displaySurface(mesh, null);
     }
     // Select one representation per ID before binding muscle attachments.
-    // The source cache retains the four original plantar muscles for UM mode.
+    // The source cache retains all five original foot muscles for UM mode.
     const active = sets.flatMap((set, i) => next.support && required[i] === 'extra'
       ? set.filter(m => m.name !== 'UM41' && !next.retracted.includes(m.name)) : set);
     if (useEdges || next.context) bindJunctions(active);

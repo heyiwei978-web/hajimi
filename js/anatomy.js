@@ -166,7 +166,7 @@
     knee: {center: context.center, width: .22, height: context.height},
     calf: {center: [-.056, -.52, -.048], width: .24, height: .485},
     ankle: {center: [-.060, -.719, -.047], width: .155, height: .152, ankle: true},
-    foot: {center: [-.06, -.782, -.016], width: .27, height: .266}
+    foot: {center: [-.06, -.782, -.016], width: .27, height: .266, foot: true}
   };
   // These labels are buried or visible only through narrow gaps in a full
   // limb. Directory selection fades the surroundings until the user restores
