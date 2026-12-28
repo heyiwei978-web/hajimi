@@ -17,7 +17,8 @@ test('tracked context inventory and dependency allowlist pass', () => {
 
 test('context guard rejects undocumented instructions, stale inventory and oversized always-on text', () => {
   assert.deepEqual(problems(), []);
-  for (const file of ['nested/AGENTS.md', '.cursor/rules/new.mdc', 'skills/x/SKILL.md', '.cursorrules']) {
+  for (const file of ['nested/AGENTS.md', '.cursor/rules/new.mdc', 'skills/x/SKILL.md', '.cursorrules',
+    '.agents/skills/example/agents/openai.yaml', 'content/fracture-atlas/example/README.md']) {
     assert.equal(isAgentText(file), true);
     assert.ok(problems([...files, file]).includes('Unclassified text: ' + file));
   }

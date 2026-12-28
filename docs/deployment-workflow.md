@@ -22,6 +22,18 @@
 
 以下各节保留为**手动发布或特殊情况**（例如不经 `main` 的暂存部署、提升指定旧构建、回滚）的核验要求。
 
+## 图谱图片外置到 Cloudflare R2
+
+骨折图谱图片（约 720 MB）不再随每次部署复制进产物，改由 Cloudflare R2 桶 `hajimi-atlas` 提供，避免 Vercel Deployment Storage 被单次约 720 MB 的部署产物迅速占满。
+
+- **开关**：构建读取环境变量 `ATLAS_ASSET_BASE_URL`。为空 = 本地模式（图片复制进 `dist/assets/`，与外置前一致）；设置为 https 绝对地址（如 `https://assets.wdyxzl.icu/atlas`，DNS 迁移前可用 R2 临时公开地址加 `/atlas`）= 外部模式，构建只校验源图片完整性，索引 JSON 与 `data-src` 指向该地址，`dist/` 不再包含图谱 JPG。索引 JSON 本身仍在 `dist/` 同源加载。
+- **Vercel 设置**：Production 与 Preview 两个环境都要设置 `ATLAS_ASSET_BASE_URL`，否则 PR 预览部署仍会复制全部图片。改完环境变量后重新部署才生效。
+- **自动同步**：图谱源文件照旧放 `content/fracture-atlas/`。`content/fracture-atlas/**` 变更合并到 `main` 后，`.github/workflows/atlas-r2-sync.yml` 运行 `scripts/sync-atlas-to-r2.mjs`，把缺失对象上传到 R2（只增不删，旧对象保留作回滚保险）。需要仓库 Secrets `CLOUDFLARE_API_TOKEN`（Workers R2 Storage: Edit）与 `CLOUDFLARE_ACCOUNT_ID`；也可手动触发该工作流补传。
+- **命名**：对象键为 `atlas/<内容哈希文件名>`，与本地模式 `dist/assets/` 里的文件名一致，唯一来源是 `scripts/atlas-assets.mjs`，不要手动改名或手动传图。
+- **CSP**：`vercel.json` 的 `img-src` 已放行 `https://assets.wdyxzl.icu` 与 R2 临时公开域名；正式域名生效后可移除临时域名。
+- **回退**：清空 Vercel 的 `ATLAS_ASSET_BASE_URL` 并重新部署，即恢复本地模式（部署产物变大但功能完整）；R2 对象保留不动。
+- **上线顺序**：先确认 R2 图片已同步、GitHub Secrets 已配置，再在 Vercel 设置环境变量，最后合并代码 PR 并核对生产与预览的图谱图片加载和部署体积。
+
 ## 历史说明：Git 连接与自动部署
 
 2026-10-30 以前，`main` 的自动部署被禁用，代码审阅、Git 合并、创建暂存部署和正式入口切换按独立步骤分别授权。该限制已按上节取消；其他非 `main` 分支的部署行为仍需单独核对。

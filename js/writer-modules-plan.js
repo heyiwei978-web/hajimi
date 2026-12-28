@@ -4,8 +4,8 @@
 (() => {
   'use strict';
   const Modules = globalThis.HajimiWriterModules;
-  // 首次病程的诊疗计划、主治医师首次查房的诊疗意见。
-  const PLAN_SLOTS = Object.freeze([{doc: 'first', slot: 'plan'}, {doc: 'attending', slot: 'plan'}]);
+  // 首次病程的诊疗计划、主治医师首次查房记录。
+  const PLAN_SLOTS = Object.freeze([{doc: 'first', slot: 'plan'}, {doc: 'attending', slot: 'record'}]);
   const source = {author: 'Claude（初稿）', review: '待负责人审核'};
   const preopTests = '完善术前检查：血常规、尿常规、凝血功能、肝肾功能、电解质、血糖、输血前感染筛查、血型，心电图、胸部影像';
 

@@ -13,8 +13,6 @@
 .writer-card h2{margin:0;font-size:1.125rem;color:var(--ds-ink)}
 .writer-case-head,.writer-doc-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 .writer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
-.writer-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px;margin:0;padding:0;border:0}
-.writer-times legend{margin-bottom:6px;padding:0;font-size:.9375rem;font-weight:650;color:var(--ds-text)}
 .writer-field{display:block;margin:0 0 12px;font-size:.9375rem;font-weight:650;color:var(--ds-text)}
 .writer-field[hidden]{display:none}
 .writer-field em{margin-left:4px;font-style:normal;font-size:.75rem;font-weight:600;color:var(--ds-blue-strong)}
@@ -24,6 +22,11 @@
 .writer-tip{margin:0 0 12px;font-size:.875rem;line-height:1.6;color:var(--ds-muted)}
 .writer-tip[hidden]{display:none}
 .writer-span{grid-column:1/-1}
+/* 输入框右侧带「保存」按钮（主要诊断、术式）。 */
+.writer-inline{display:flex;align-items:stretch;gap:8px;margin-top:6px}
+.writer-inline input{flex:1 1 auto;min-width:0;margin-top:0}
+.writer-inline .writer-small{flex:none}
+@media (min-width:720px){.writer-wide{grid-column:span 2}}
 .writer-add-doc{margin:0}
 
 .writer-button{min-height:44px;padding:8px 14px;border:1px solid transparent;border-radius:10px;background:var(--ds-blue);color:#fff;font:inherit;font-size:.9375rem;font-weight:650;cursor:pointer;transition:background-color .15s ease}
@@ -43,14 +46,9 @@
 .writer-todo-item{display:grid;gap:2px;width:100%;padding:10px 12px;border:1px solid var(--ds-line);border-radius:12px;background:var(--ds-surface);text-align:left;font:inherit;color:var(--ds-text);cursor:pointer}
 .writer-todo-item[aria-current="true"]{border-color:var(--ds-blue);background:var(--ds-blue-50);box-shadow:inset 3px 0 0 var(--ds-blue)}
 .writer-todo-item strong{font-size:.9375rem;color:var(--ds-ink)}
-.writer-progress,.writer-due,.writer-next{font-size:.8125rem;line-height:1.5;color:var(--ds-muted)}
-.writer-next{margin:0 0 12px}
+.writer-progress{font-size:.8125rem;line-height:1.5;color:var(--ds-muted)}
 .writer-todo-actions{display:grid;gap:8px}
-.writer-due-overdue{color:#b42318;font-weight:650}
-.writer-due-soon{color:#8a5a00;font-weight:650}
-.writer-due-done{color:var(--ds-blue-strong)}
 
-.writer-deadline{margin:4px 0 0;font-size:.875rem;color:var(--ds-muted)}
 .writer-done{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.9375rem;font-weight:600;color:var(--ds-text)}
 .writer-done input,.writer-check input{width:20px;height:20px;margin:0;accent-color:var(--ds-blue)}
 .writer-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.9375rem;color:var(--ds-text)}

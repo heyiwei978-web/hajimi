@@ -4,7 +4,9 @@
 
 所有助手权限相同，按负责人当前任务分工；GPT/Codex 优先复杂开发、规划、安全及审核，DeepSeek Harness 优先日常维护，均可互补。网站 AI 病历生成继续使用 DeepSeek API；未经独立评估与授权不得更改模型、接口、提示词或输出协议。
 
-从最新 main 建分支，先上传并开 PR，禁止直接推 main 或自行合并。医学内容与代码改动分别列明、拆分 PR。CI、Vercel 预览和技术审核必须通过；尽量由独立审核者复核，不能把自审说成独立审核。涉及医学内容必须由负责人另行审核，不能以测试或 AI 判断代替。只有负责人明确授权合并该 PR 才可合并（合并即生产上线）。
+从最新 main 建分支，先上传并开 PR，禁止直接推 main 或自行合并。医学内容与代码改动分别列明、拆分 PR。CI、Vercel 预览和技术审核必须通过；尽量由独立审核者复核，不能把自审说成独立审核。涉及医学内容必须由负责人另行审核，不能以测试或 AI 判断代替。只有负责人明确授权合并该 PR 才可合并。合入 main 后 Vercel 自动发布到生产。
+
+只读核查无需建分支。开始修改前查看未提交工作和开放 PR 的文件范围，先看重叠部分的差异。并行任务各用独立 worktree 和分支，保留他人改动，不因 PR 暂无更新就接管。
 
 ## 1. 项目与资料入口
 
@@ -15,6 +17,7 @@
 | 构建、导航、公开资源 | package.json、config/site-modules.mjs、scripts/public-assets.mjs、scripts/navigation-build.mjs |
 | 代码与样式 | scripts/code-style.mjs、scripts/css-guard.mjs、config/*-budget.json、docs/interface-design.md |
 | 书写台 | js/writer-core.js、js/writer-modules.js、js/writer-packs.js、docs/writer-module-authoring.md、docs/writer-pack-authoring.md |
+| 骨折图谱 | .agents/skills/hajimi-fracture-atlas/SKILL.md、scripts/atlas-assets.mjs、docs/deployment-workflow.md |
 | 医学源数据 | content/clinical-library/source/、docs/clinical-identity-ledger-update-plan.md、docs/new-disease-workflow.md |
 | API、安全、私有资料 | FIREWALL.md、docs/error-monitoring.md、docs/private-gallery.md |
 | 发布、备份 | docs/deployment-workflow.md、docs/backup.md |
@@ -33,9 +36,17 @@
 npm ci → npm run lint → npm test → npm run audit:quality:check → npm run test:browser（先安装 Playwright Chromium）。
 浏览器检查用构建后的 dist/ 与 vercel.json rewrites，不能用打开源 HTML 替代。已有 Chromium 可设置 CHROMIUM_EXECUTABLE_PATH。另按范围运行 audit:clinical、audit:operative、audit:conditional。依赖或环境受限时如实记录，不修改测试来掩盖失败。CI 以 .github/workflows/security-smoke.yml 为准。
 
+修复缺陷先保留失败测试或复现证据，修复后用同一测试或操作复验。未复现时写明限制。浏览器回归会执行 `npm run build:local` 并包含病历模板，涉及公开范围时另验 `npm run build` 的默认产物。
+
 ## 5. 注册与构建
 
 导航、科室、栏目归属以 config/site-modules.mjs 为准；路由同步 vercel.json，运行 npm run sync:nav。公开文件通过 scripts/public-assets.mjs；docs/、config/、scripts/、content/ 和 Markdown 不得发布。手机底部固定组件须考虑 --site-tabbar-height 与安全区。
+
+**骨折图谱与 Cloudflare R2**
+
+- 源图和缩略图保留在 `content/fracture-atlas/`，在对应 `catalog.json` 登记 `sha` 和 `thumbSha`。髌骨图另登记到 `scripts/public-assets.mjs` 的 `PATELLA_CARDS`。对象名只由 `scripts/atlas-assets.mjs` 生成。不要手动传图、改名或复制到 `dist/`。
+- 站点资源默认同源。外置图谱图片仅可使用 CSP 的 `img-src` 已放行的 R2 域名。预览和生产构建分别读取 `ATLAS_ASSET_BASE_URL`，有值时外置图片，未设置时由构建复制到 `dist/assets/`。
+- `content/fracture-atlas/**` 变更合入 main 后，`.github/workflows/atlas-r2-sync.yml` 自动向 `hajimi-atlas` 补传缺失图片，不删除旧图。预览时核对清单、摘要和构建路径，上线后核验同步结果和图片加载。新增部位要同步扩展清单推导、构建发布逻辑和测试。
 
 ## 6. 医学内容（最高风险）
 
@@ -59,7 +70,9 @@ baseline.json、records.jsonl、retiredChain 等历史账本不改写；永久 I
 
 ## 7. 安全、隐私与生产
 
-不提交密码、哈希、Token、会话密钥、Cookie、.env、环境变量值、真实患者信息或未脱敏图片。敏感值只在 Vercel 环境变量；报告只写变量名。不得擅自修改安全响应头、CSP、路由拦截、认证、限流、存储隔离或发布配置。新接口默认导出使用 withMonitoring；上报不含页面正文、输入、查询参数或患者信息。写入同源/管理标识、体积上限、图像签名、未发布内容及私人图库边界见 FIREWALL.md；公开错误上报的既有例外不得扩展。浏览器收藏/字号只存标识，值班草稿仅 sessionStorage。
+不提交密码、密码哈希、Token、会话密钥、Cookie、.env、环境变量值、真实患者信息或未脱敏图片。站点运行时敏感配置存于 Vercel 环境变量。已批准的备份和 R2 同步仅由对应工作流读取 GitHub Actions Secrets。只记录变量名，不读取或输出实际值。
+
+不得擅自修改安全响应头、CSP、路由拦截、认证、限流、存储隔离或发布配置。新接口默认导出使用 withMonitoring；上报不含页面正文、输入、查询参数或患者信息。写入同源/管理标识、体积上限、图像签名、未发布内容及私人图库边界见 FIREWALL.md；公开错误上报的既有例外不得扩展。浏览器收藏/字号只存标识，值班草稿仅 sessionStorage。
 
 不在测试/脚本登录生产、写 Blob 或访问生产私有数据；使用虚构凭据、随机密钥和内存存储。备份仅限已授权的 GitHub Actions 加密流程，不在会话运行真实备份/恢复；恢复由负责人执行。
 
@@ -69,7 +82,9 @@ baseline.json、records.jsonl、retiredChain 等历史账本不改写；永久 I
 
 ## 9. Git 与发布
 
-分支使用 feat/、fix/、perf/、refactor/、security/、content/、clinical/、docs/、chore/；提交简短前缀。PR 记录工具/模型、类型、医学审核状态、范围、原因、影响页面、实际检查结果、截图（界面改动）、风险。合并条件见第 0 节。合并后核对对应生产提交 READY 及正式域名；异常如实报告，不自行回滚。不手动创建生产部署、提升、修改别名/域名或回滚，除非具体授权；保留历史禁用分支配置。详见 docs/deployment-workflow.md。
+分支使用 feat/、fix/、perf/、refactor/、security/、content/、clinical/、docs/、chore/；提交简短前缀。PR 记录工具/模型、类型、医学审核状态、范围、原因、影响页面、实际检查结果、脱敏前后截图（界面改动）、风险。合并条件见第 0 节。合并后核对对应生产提交 READY 及正式域名；异常如实报告，不自行回滚。不手动创建生产部署、提升、修改别名/域名或回滚，除非具体授权；保留历史禁用分支配置。详见 docs/deployment-workflow.md。
+
+按当前 PR 最新提交核对 CI、预览及未解决的评审意见，更新分支后重跑受影响的检查，旧提交的结果单列。存在未验证项目时逐项写明。合并、上线和医学审核沿用第 0、6 节。
 
 ## 10. 完成报告与停止条件
 

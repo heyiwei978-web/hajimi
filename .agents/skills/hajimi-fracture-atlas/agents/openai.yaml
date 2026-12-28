@@ -1,0 +1,4 @@
+interface:
+  display_name: "哈基米骨折图谱制作与发布"
+  short_description: "按髌骨范例核对证据、制作骨折分型图卡、标注手术指征并跟进审核上线"
+  default_prompt: "用 $hajimi-fracture-atlas 按髌骨图谱标准核对指定部位的分型和手术指征，先做一张样图给我审核。"

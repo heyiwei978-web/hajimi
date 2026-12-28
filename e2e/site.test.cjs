@@ -25,14 +25,15 @@ async function serveSite(publicRoot) {
     const direct=pathname==='/'?'/index.html':pathname;
     // Match Vercel's filesystem precedence so the homepage cannot silently
     // fall back to the much heavier clinical entry point after deployment.
-    const directFile=/^\/(?:assets\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json)$/.test(direct)&&fs.existsSync(path.join(publicRoot,direct.slice(1)));
+    const publicFile=/^\/(?:assets\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg)$/;
+    const directFile=publicFile.test(direct)&&fs.existsSync(path.join(publicRoot,direct.slice(1)));
     const target = directFile?direct:rewrite?.destination || pathname;
-    if (!/^\/(?:assets\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json)$/.test(target)) {res.writeHead(404);res.end();return;}
+    if (!publicFile.test(target)) {res.writeHead(404);res.end();return;}
     const file = path.join(publicRoot, target.slice(1));
     if (!fs.existsSync(file)) {res.writeHead(404);res.end();return;}
     for (const header of config.headers.find(rule=>rule.source==='/(.*)')?.headers || []) res.setHeader(header.key,header.value);
     const type = target.endsWith('.css') ? 'text/css' : target.endsWith('.js') ? 'application/javascript' : target.endsWith('.json')?'application/json':'text/html';
-    res.setHeader('Content-Type', type+'; charset=utf-8');
+    res.setHeader('Content-Type', target.endsWith('.jpg')?'image/jpeg':type+'; charset=utf-8');
     fs.createReadStream(file).pipe(res);
   });
   await new Promise(resolve=>site.listen(0,'127.0.0.1',resolve));
@@ -1536,7 +1537,8 @@ test('classification is a separate department-first hub with 17 orthopedic dossi
     assert.equal(await page.locator('.class-type').count(),4);
     assert.match(await page.locator('#class-images').innerText(),/Figure 1a/);
     assert.match(await page.locator('#class-sources').innerText(),/AAOS/);
-    assert.equal(await page.locator('img').count(),0,'unlicensed clinical radiographs must not be embedded');
+    assert.equal(await page.locator('#class-images img').count(),0,'unlicensed clinical radiographs must not be embedded');
+    assert.equal(await page.locator('.class-type-detailed .ll-examples img').count(),4);
     await page.goto(base+'/classification/shennei',{waitUntil:'networkidle'});
     assert.match(await page.locator('.class-error').innerText(),/待建设/);
     assert.deepEqual(errors,[]);
@@ -1583,12 +1585,229 @@ test('every original orthopedic disease now explains fracture-line morphology an
    assert.equal(await page.locator('.class-treatment-sources').count(),1,'missing treatment scope '+id);
    assert((await page.locator('.class-differentials li').count())>=2,'missing adjacent-type comparisons for '+id);
    assert((await page.locator('.class-classification-refs a').count())>=1,'missing authoritative classification reference for '+id);
-   assert.equal(await page.locator('img').count(),0,'do not embed candidate x-rays without image permission');
+   assert.equal(await cards.locator('.ll-examples').count(),n,'a teaching example for each subtype '+id);
+   assert.equal(await page.locator('#class-images img').count(),0,'do not embed candidate x-rays without image permission');
+   assert.ok(await page.locator('img').evaluateAll(ims=>ims.every(im=>
+    im.closest('.ll-examples')&&im.loading==='lazy'&&/^\/assets\/(leg|arm)-thumb-[PLU][0-9-]+-[a-f0-9]{12}\.jpg$/.test(im.getAttribute('src')))),id);
    const spill=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(spill,false,'mobile horizontal overflow at '+id);
   }
   assert.deepEqual(errors,[]);
  }finally{await context.close();}
+});
+
+test('inline fracture examples stay next to their subtype and return to the same entry',async()=>{
+ for(const width of [390,1440]){
+  const {page,context,errors}=await pageFor(width);
+  try{
+   await page.goto(base+'/classification/guke/femoral-neck#type-3');
+   const type=page.locator('#type-3');
+   await type.waitFor();
+   const tile=type.locator('.ll-examples button');
+   assert.equal(await tile.count(),1);
+   assert.match(await tile.locator('img').getAttribute('src'),/leg-thumb-L108-03-/);
+   assert.equal(await tile.locator('.ll-state').innerText(),'待医学审核');
+   await tile.click();
+   const dialog=page.locator('.ll-dialog[open]');
+   await dialog.locator('img').evaluate(img=>img.decode());
+   assert.equal(await dialog.locator('.ll-top strong').innerText(),'L108-03');
+   assert.ok(await dialog.getByRole('button',{name:'下一张'}).isDisabled());
+   await page.keyboard.press('Escape');
+   await dialog.waitFor({state:'hidden'});
+   assert.equal(new URL(page.url()).hash,'#type-3');
+   assert.ok(await tile.evaluate(b=>document.activeElement===b));
+   await page.locator('.class-comparison summary').click();
+   assert.equal(await page.locator('.class-comparison tbody tr .ll-examples img').count(),4);
+   await page.goto(base+'/classification/guke/upper-limb?q=Garnavos');
+   const match=page.locator('.ll-tile').filter({has:page.locator('[data-card="U061-02"]')});
+   await match.waitFor();
+   assert.match(await match.innerText(),/Garnavos/);
+   await match.locator('.ll-card').click();
+   assert.match(await dialog.locator('.ll-current').innerText(),/Garnavos · M · 中段/);
+   await page.keyboard.press('Escape');
+   await dialog.waitFor({state:'hidden'});
+   await page.locator('.ll-switch button').last().click();
+   const row=page.locator('.ll-comparison').filter({hasText:'M · 中段'});
+   const images=row.locator('.ll-examples img');
+   assert.equal(await images.count(),2);
+   assert.match(await images.nth(1).getAttribute('src'),/arm-thumb-U061-05-/);
+   await images.nth(1).click();
+   await dialog.locator('img').evaluate(img=>img.decode());
+   assert.equal(await dialog.locator('.ll-top strong').innerText(),'U061-05');
+   assert.match(await dialog.locator('.ll-side').innerText(),/Garnavos/);
+   await page.keyboard.press('Escape');
+   await dialog.waitFor({state:'hidden'});
+   assert.equal(await page.locator('.ll-tools input').inputValue(),'Garnavos');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await page.locator('.ll-tools input').fill('10-B5');
+   const empty=page.locator('.ll-comparison').filter({hasText:'Tossy'});
+   assert.match(await empty.innerText(),/暂无对应配图/);
+   assert.equal(await empty.locator('img').count(),0);
+   await page.locator('.ll-tools input').fill('U063-01');
+   assert.equal(await page.locator('.ll-card').getAttribute('data-card'),'U063-01');
+   await page.locator('.ll-switch button').first().click();
+   await page.locator('.ll-tools input').fill('Herbert B2');
+   assert.equal(await page.locator('.ll-card[data-card="U033-04"]').count(),1);
+   assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+ }
+});
+
+test('patella atlas shows 25 cards without a pending review label and preserves subtype links',async()=>{
+  for(const width of [390,1440]){
+    const {page,context,errors}=await pageFor(width);
+    try{
+      const requests=[];
+      page.on('request',r=>{if(r.url().includes('/assets/patella-'))requests.push(r.url());});
+      const path=base+'/classification/guke/patella';
+      await page.goto(path+'#type-7');
+      const panel=page.locator('#patella-atlas');
+      await panel.locator('summary').waitFor();
+      assert.equal(await page.locator('.class-type-detailed').count(),7);
+      assert.equal(await panel.locator('img').count(),0);
+      assert.equal(requests.length,0);
+      assert.equal(await panel.locator('.patella-heading').textContent(),'髌骨骨折教学图谱');
+      assert.doesNotMatch(await panel.textContent(),/待医学审核/);
+      await panel.locator('summary').click();
+      const pic=panel.locator('img');
+      assert.equal(await panel.locator('optgroup').count(),6);
+      assert.equal(await panel.locator('option').count(),25);
+      await pic.waitFor();
+      assert.ok(await panel.getByRole('button',{name:'上一张'}).isDisabled());
+      for(let i=0;i<25;i++){
+        const id=String(i+1).padStart(2,'0');
+        if(i)await panel.locator('select').selectOption({index:i});
+        await pic.evaluate(el=>el.decode());
+        assert.equal(await pic.evaluate(el=>el.naturalWidth),i<15?1050:1400);
+        assert.equal(await page.locator('#class-images img').count(),0);
+        assert.ok((await pic.getAttribute('src')).startsWith('/assets/patella-'+id+'-'));
+        assert.equal(await panel.locator('option:checked').getAttribute('data-card'),id);
+        assert.equal(await pic.getAttribute('src'),await panel.locator('a').getAttribute('href'));
+      }
+      assert.ok(await panel.getByRole('button',{name:'下一张'}).isDisabled());
+      await panel.getByRole('button',{name:'上一张'}).click();
+      assert.equal(new URL(page.url()).hash,'#patella-24');
+      await page.reload();
+      await pic.waitFor();
+      assert.equal(await panel.locator('select').evaluate(el=>el.selectedIndex),23);
+      for(const id of ['01','16','21','15']){
+        await page.goto(path+'#patella-'+id);
+        await page.waitForFunction(card=>document.querySelector('#patella-atlas option:checked')?.dataset.card===card,id);
+        await pic.evaluate(el=>el.decode());
+        assert.ok((await pic.getAttribute('src')).startsWith('/assets/patella-'+id+'-'));
+      }
+      await panel.getByRole('button',{name:'下一张'}).click();
+      assert.equal(new URL(page.url()).hash,'#patella-16');
+      await pic.evaluate(el=>el.decode());
+      assert.ok((await pic.getAttribute('src')).startsWith('/assets/patella-16-'));
+      assert.doesNotMatch(await panel.innerText(),/待医学审核/);
+      assert.match(await panel.locator('.patella-notice').innerText(),/AI 教学示意/);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.goto(base+'/classification/guke/femoral-neck');
+      await page.locator('.class-detail-intro').waitFor();
+      assert.equal(await panel.count(),0);
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+});
+
+test('upper atlas isolates image requests, keeps its review labels outside the cards and links from disease pages',async()=>{
+  for(const width of [390,1440]){
+    const {page,context,errors}=await pageFor(width);
+    try{
+      const seen=[];
+      page.on('request',r=>{if(/\/assets\/(upper-atlas|lower-atlas|arm-|leg-)/.test(r.url()))seen.push(r.url());});
+      await page.goto(base+'/classification/guke');
+      const entry=page.locator('a.upper-entry');
+      await entry.waitFor();
+      assert.equal(seen.length,0);
+      await entry.click();
+      await page.locator('.ll-card').first().waitFor();
+      assert.equal(await page.locator('.ll-card').count(),24);
+      assert.equal(await page.locator('.ll-pending').count(),24);
+      assert.equal(seen.filter(url=>url.includes('/assets/arm-U')).length,0);
+      assert.match(await page.locator('.ll-intro h1').textContent(),/上肢/);
+      await page.locator('.ll-tools input').fill('U063-01');
+      await page.locator('.ll-card').click();
+      const dialog=page.locator('.ll-dialog[open]');
+      await dialog.locator('img').evaluate(img=>img.decode());
+      assert.match(await dialog.locator('.ll-side').innerText(),/手术指征/);
+      assert.equal(await dialog.locator('.ll-top .ll-state').innerText(),'待医学审核');
+      assert.equal(new URL(page.url()).hash,'#upper-U063-01');
+      await page.reload();
+      assert.equal(await dialog.locator('.ll-top strong').innerText(),'U063-01');
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'hidden'});
+      await page.locator('.ll-tools input').fill('Worland');
+      await page.locator('.ll-switch button').last().click();
+      await page.locator('.ll-examples button').first().click();
+      await dialog.locator('img').evaluate(img=>img.decode());
+      assert.match(await dialog.locator('img').getAttribute('src'),/^\/assets\/arm-U022-/);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const exampleId=await dialog.locator('.ll-top strong').innerText();
+      await page.keyboard.press('Escape');
+      await page.locator('.ll-tools input').fill(exampleId);
+      assert.ok(await page.locator('.ll-examples button').filter({hasText:exampleId}).count()>0);
+      await page.locator('.ll-tools input').fill('Garnavos');
+      const pair=page.locator('.ll-comparison').filter({hasText:'M · 中段'}).locator('.ll-examples button');
+      const ids=(await pair.allTextContents()).map(value=>value.split(' · ')[0]);
+      assert.equal(ids.length,2);
+      await pair.first().click();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await dialog.locator('.ll-top strong').innerText(),ids[1]);
+      await dialog.getByRole('button',{name:'上一张'}).click();
+      assert.equal(await dialog.locator('.ll-top strong').innerText(),ids[0]);
+      await page.keyboard.press('Escape');
+      await page.goto(base+'/classification/guke/scaphoid#type-1');
+      assert.equal(await entry.getAttribute('href'),'/classification/guke/upper-limb?item=33');
+      await entry.click();
+      await page.locator('.ll-card').first().waitFor();
+      assert.ok(await page.locator('.ll-card').evaluateAll(cards=>cards.every(c=>c.dataset.card.startsWith('U033-'))));
+      assert.equal(seen.filter(url=>/\/assets\/(lower-atlas|leg-)/.test(url)).length,0);
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+});
+
+test('lower atlas keeps review labels outside images and respects crosswalk and deep links',async()=>{
+  for(const width of [390,1440]){
+    const {page,context,errors}=await pageFor(width);
+    try{
+      const path=base+'/classification/guke/lower-limb';
+      await page.goto(base+'/classification/guke');
+      await page.locator('a.lower-entry').click();
+      const first=page.locator('.ll-card').first();
+      await first.waitFor();
+      assert.equal(await page.locator('.ll-card').count(),24);
+      assert.equal(await first.locator('.ll-state').textContent(),'待医学审核');
+      await first.click();
+      const dialog=page.locator('dialog.ll-dialog[open]');
+      await dialog.locator('img').evaluate(el=>el.decode());
+      assert.match(await dialog.locator('.ll-side').innerText(),/手术指征/);
+      assert.equal(await dialog.locator('.ll-top .ll-state').innerText(),'待医学审核');
+      assert.match(new URL(page.url()).hash,/^#lower-L/);
+      await page.keyboard.press('ArrowRight');
+      const id=await dialog.locator('.ll-top strong').innerText();
+      await page.reload();
+      assert.equal(await dialog.locator('.ll-top strong').innerText(),id);
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'hidden'});
+      await page.locator('.ll-tools input').fill('Garden');
+      assert.match(await first.innerText(),/Garden/);
+      await page.locator('.ll-switch button').last().click();
+      await page.locator('.ll-comparison').first().waitFor();
+      await page.locator('.ll-examples button').first().click();
+      await dialog.locator('img').evaluate(el=>el.decode());
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.goto(path+'?review=approved#lower-P25');
+      await dialog.locator('img').evaluate(el=>el.decode());
+      assert.match(await dialog.locator('img').getAttribute('src'),/^\/assets\/patella-25-/);
+      assert.doesNotMatch(await dialog.innerText(),/待医学审核/);
+      await page.goto(base+'/classification/guke/femoral-neck');
+      assert.equal(await page.locator('a.lower-entry').getAttribute('href'),'/classification/guke/lower-limb?item=108');
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
 });
 
 test('classification subtype search, comparison table and deep anchors work on phones and desktop',async()=>{
@@ -3582,29 +3801,36 @@ for (const width of [390, 1280]) test('writer fills, checks and copies a documen
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
     await page.locator('#writerCase [name=label]').fill('虚构甲床');
     await page.locator('#writerCase [name=diagnosis]').fill('虚构诊断甲');
-    await page.locator('#writerCase [name=admitAt]').fill('2026-12-06T08:00');
+    // 时间由院内系统记录：书写台不填时间、病情等级，也不提示时限。
+    assert.equal(await page.locator('#writerApp input[type=datetime-local], #writerCase [name=severity]').count(), 0);
+    assert.doesNotMatch(await page.locator('#writerApp').innerText(), /实际时间|病情等级|待补.{0,8}时间|小时内|下一份日常病程/);
     await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
-    assert.match(await page.locator('#writerDeadline').innerText(), /入院后 8 小时内（12月6日 16:00 前）/);
+    assert.equal(await page.getByRole('button',{name:/保存为我的默认/}).count(), 0, '没用病种包时没有保存按钮');
     const card = label => page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:new RegExp('^'+label+'$')})});
-    await card('病例特点').locator('.writer-input').fill('虚构特点');
+    // 首次病程记录按院内格子排列；体征数值在院内直接填，不在这里。
+    assert.deepEqual(await page.locator('#writerFields .writer-slot-title').allInnerTexts(), ['主诉', '现病史', '病种', '专科检查', '辅助检查', '中医初步诊断',
+      '西医初步诊断', '中医诊断依据', '西医诊断依据', '中医鉴别诊断', '西医鉴别诊断', '诊疗计划']);
+    await card('主诉').locator('.writer-input').fill('虚构主诉');
     await page.locator('#writerCheckCopy').click();
-    await writerStatus(page, /还有待补的栏：拟诊讨论（诊断依据）、鉴别诊断、诊疗计划/);
-    await card('拟诊讨论（诊断依据）').locator('.writer-input').fill('虚构依据');
-    await card('鉴别诊断').locator('.writer-input').fill('虚构鉴别');
-    await card('初步诊断').getByRole('button',{name:'带入主要诊断'}).click();
+    await writerStatus(page, /还有待补的栏：现病史、病种、专科检查、中医初步诊断、西医初步诊断、中医诊断依据、西医诊断依据、中医鉴别诊断、西医鉴别诊断、诊疗计划/);
+    for (const label of ['现病史', '专科检查', '中医初步诊断', '中医诊断依据', '西医诊断依据', '中医鉴别诊断', '西医鉴别诊断']) await card(label).locator('.writer-input').fill('虚构' + label);
+    await card('病种').getByRole('button',{name:'带入主要诊断'}).click();
+    await card('西医初步诊断').getByRole('button',{name:'带入主要诊断'}).click();
     await card('诊疗计划').locator('.writer-input').fill('虚构计划第一行\n虚构计划第二行');
     await page.locator('#writerCheckCopy').click();
     await writerStatus(page, /已复制整份/);
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),
-      '病例特点：\n虚构特点\n\n拟诊讨论（诊断依据）：\n虚构依据\n\n鉴别诊断：\n虚构鉴别\n\n初步诊断：\n虚构诊断甲\n\n诊疗计划：\n虚构计划第一行\n虚构计划第二行');
+      '主诉：虚构主诉\n\n现病史：\n虚构现病史\n\n病种：虚构诊断甲\n\n专科检查：\n虚构专科检查\n\n中医初步诊断：虚构中医初步诊断\n\n西医初步诊断：虚构诊断甲\n\n'
+      + '中医诊断依据：\n虚构中医诊断依据\n\n西医诊断依据：\n虚构西医诊断依据\n\n中医鉴别诊断：\n虚构中医鉴别诊断\n\n西医鉴别诊断：\n虚构西医鉴别诊断\n\n诊疗计划：\n虚构计划第一行\n虚构计划第二行',
+      '留空的辅助检查不复制');
     assert.equal(await card('诊疗计划').getAttribute('data-status'), 'checked');
-    assert.match(await page.locator('#writerTodo [aria-current=true]').innerText(), /已核对 5\/5 · 已复制/);
-    // 改入院诊断后，带入诊断的栏回到待核对，其余保持。
+    assert.match(await page.locator('#writerTodo [aria-current=true]').innerText(), /已核对 11\/11 · 已复制/);
+    // 改主要诊断后，带入诊断的栏回到待核对，其余保持。
     await page.locator('#writerCase [name=diagnosis]').fill('虚构诊断乙');
-    assert.equal(await card('初步诊断').getAttribute('data-status'), 'pending');
-    assert.equal(await card('病例特点').getAttribute('data-status'), 'checked');
+    assert.equal(await card('西医初步诊断').getAttribute('data-status'), 'pending');
+    assert.equal(await card('现病史').getAttribute('data-status'), 'checked');
     await page.locator('#writerCopyDoc').click();
-    await writerStatus(page, /还有未核对的栏：初步诊断（待核对）/);
+    await writerStatus(page, /还有未核对的栏：病种（待核对）、西医初步诊断（待核对）/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll after filling');
     // 病例内容不进入浏览器存储，也不发给接口。
     const stored = await page.evaluate(()=>JSON.stringify({local:{...localStorage},session:{...sessionStorage}}));
@@ -3618,7 +3844,7 @@ test('writer keeps hospital field layout across reloads but never the case', asy
   const {page, context, errors} = await writerPage(1280);
   try {
     await page.locator('#writerCase [name=side]').selectOption('左侧');
-    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科情况$/})});
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科检查$/})});
     await specialty.locator('.writer-input').fill('虚构专科所见');
     await specialty.getByRole('button',{name:'标为已核对'}).click();
     await page.locator('#writerCase [name=side]').selectOption('右侧');
@@ -3638,7 +3864,7 @@ test('writer keeps hospital field layout across reloads but never the case', asy
     assert.equal(await page.locator('#writerCase [name=side]').inputValue(), '');
     assert.equal(await page.locator('.writer-slot-title',{hasText:'主诉（院内）'}).count(), 1);
     const labels = await page.locator('.writer-slot-title').allInnerTexts();
-    assert.deepEqual(labels.slice(-2), ['附加栏甲', '初步诊断']);
+    assert.deepEqual(labels.slice(-2), ['附加栏甲', '诊疗计划']);
     assert.equal(await page.locator('.writer-field-card .writer-input').evaluateAll(inputs=>inputs.every(input=>!input.value)), true);
     assert.deepEqual(errors, []);
   } finally {await context.close();}
@@ -3647,10 +3873,9 @@ test('writer keeps hospital field layout across reloads but never the case', asy
 test('writer lists post-operative days and hides surgery documents for non-surgical treatment', async()=>{
   const {page, context, errors} = await writerPage(390);
   try {
-    await page.locator('#writerCase [name=surgeryEndAt]').fill('2026-12-07T00:20');
     await page.locator('#writerAddPostop').click();
     const todo = page.locator('#writerTodo');
-    assert.match(await todo.innerText(), /术后第 1 天病程[\s\S]*12月8日 23:59[\s\S]*术后第 3 天病程[\s\S]*12月10日 23:59/);
+    assert.match(await todo.innerText(), /术后第 1 天病程[\s\S]*术后第 2 天病程[\s\S]*术后第 3 天病程/);
     await page.locator('#writerCase [name=treatmentKind]').selectOption('medical');
     assert.doesNotMatch(await todo.innerText(), /手术记录|术后第/);
     assert.equal(await page.locator('#writerAddPostop').isVisible(), false);
@@ -3660,25 +3885,23 @@ test('writer lists post-operative days and hides surgery documents for non-surgi
   } finally {await context.close();}
 });
 
-for (const width of [390, 1280]) test('writer adds a second operation in the same stay with its own fields and deadlines at '+width+'px', async()=>{
+for (const width of [390, 1280]) test('writer adds a second operation in the same stay with its own fields at '+width+'px', async()=>{
   const {page, context, errors} = await writerPage(width);
   try {
     const todo = page.locator('#writerTodo');
-    const secondEnd = page.locator('#writerCase [name=secondEndAt]');
+    const secondEnd = page.locator('#writerCase [name=secondTreatmentName]');
     assert.equal(await secondEnd.isVisible(), false, '没有第二次手术时不显示');
     assert.equal(await page.locator('#writerAddSecondPostop').isVisible(), false);
     await page.locator('#writerAddSecond').click();
-    await writerStatus(page, /已添加第二次手术的3份文书/);
-    assert.equal(await page.locator('#writerDocTitle').innerText(), '术前小结（第二次手术）');
-    assert.match(await todo.innerText(), /术后首次病程记录[\s\S]*术前小结（第二次手术）[\s\S]*待补第二次手术开始或拟手术时间[\s\S]*手术记录（第二次手术）[\s\S]*术后首次病程记录（第二次手术）[\s\S]*出院记录/);
+    await writerStatus(page, /已添加第二次手术的4份文书/);
+    assert.equal(await page.locator('#writerDocTitle').innerText(), '术前讨论记录（第二次手术）');
+    assert.match(await todo.innerText(), /术后首次病程记录[\s\S]*术前讨论记录（第二次手术）[\s\S]*术前小结（第二次手术）[\s\S]*手术记录（第二次手术）[\s\S]*术后首次病程记录（第二次手术）[\s\S]*出院记录/);
     assert.equal(await secondEnd.isVisible(), true);
-    assert.equal(await page.locator('#writerCase [name=secondTreatmentName]').isVisible(), true);
-    await secondEnd.fill('2026-12-17T12:00');
     await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^手术记录（第二次手术）$/})}).click();
-    assert.match(await page.locator('#writerDeadline').innerText(), /术后 24 小时内（12月18日 12:00 前）/);
+    assert.equal(await page.locator('#writerDocTitle').innerText(), '手术记录（第二次手术）');
     await page.locator('#writerAddSecondPostop').click();
     await writerStatus(page, /已添加 3 份第二次手术后病程/);
-    assert.match(await todo.innerText(), /第二次手术后第 1 天病程[\s\S]*12月18日 23:59[\s\S]*第二次手术后第 3 天病程[\s\S]*12月20日 23:59[\s\S]*出院记录/);
+    assert.match(await todo.innerText(), /第二次手术后第 1 天病程[\s\S]*第二次手术后第 3 天病程[\s\S]*出院记录/);
     await page.locator('#writerAddSecond').click();
     await writerStatus(page, /已经在清单里/);
     await page.locator('#writerCase [name=treatmentKind]').selectOption('medical');
@@ -3705,18 +3928,23 @@ test('writer adds and removes documents and segments around the case core', asyn
     await page.locator('#writerAddDoc').click();
     assert.match(await todo.innerText(), /主治医师首次查房记录/);
     assert.equal(await page.locator('#writerDocTitle').innerText(), '主治医师首次查房记录');
-    // 一个槽装两段，逐段核对后整栏才算已核对。
-    const plan = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^诊疗意见$/})});
-    await plan.locator('.writer-input').first().fill('虚构意见甲');
-    await plan.getByRole('button',{name:'诊疗意见 加一段'}).click();
-    await plan.getByRole('textbox',{name:'诊疗意见 第 2 段'}).fill('虚构意见乙');
-    await plan.getByRole('button',{name:'标为已核对 诊疗意见 第 1 段'}).click();
-    assert.equal(await plan.getAttribute('data-status'), 'pending');
-    await plan.getByRole('button',{name:'标为已核对 诊疗意见 第 2 段'}).click();
-    assert.equal(await plan.getAttribute('data-status'), 'checked');
-    await plan.getByRole('button',{name:'上移诊疗意见 第 2 段'}).click();
-    assert.equal(await plan.getByRole('textbox',{name:'诊疗意见 第 1 段'}).inputValue(), '虚构意见乙');
-    await plan.getByRole('button',{name:'复制本栏'}).click();
+    // 查房记录在院内是一个框：一个槽装两段，逐段核对后整栏才算已核对。
+    assert.deepEqual(await page.locator('.writer-field-card .writer-slot-title').allInnerTexts(), ['查房记录']);
+    const record = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^查房记录$/})});
+    await record.locator('.writer-input').first().fill('虚构意见甲');
+    await record.getByRole('button',{name:'查房记录 加一段'}).click();
+    await record.getByRole('textbox',{name:'查房记录 第 2 段'}).fill('虚构意见乙');
+    await record.getByRole('button',{name:'标为已核对 查房记录 第 1 段'}).click();
+    assert.equal(await record.getAttribute('data-status'), 'pending');
+    await record.getByRole('button',{name:'标为已核对 查房记录 第 2 段'}).click();
+    assert.equal(await record.getAttribute('data-status'), 'checked');
+    await record.getByRole('button',{name:'上移查房记录 第 2 段'}).click();
+    assert.equal(await record.getByRole('textbox',{name:'查房记录 第 1 段'}).inputValue(), '虚构意见乙');
+    await record.getByRole('button',{name:'复制本栏'}).click();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()), '虚构意见乙\n虚构意见甲');
+    // 只有一个框，整份复制不带栏名。
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份主治医师首次查房记录/);
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()), '虚构意见乙\n虚构意见甲');
     // 有内容的文书移除前确认；取消则保留。
     page.once('dialog', dialog => dialog.dismiss());
@@ -3730,13 +3958,13 @@ test('writer adds and removes documents and segments around the case core', asyn
 test('writer installs an orthopaedic exam module into a slot and keeps it tied to the case side', async()=>{
   const {page, context, errors} = await writerPage(390);
   try {
-    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科情况$/})});
-    await specialty.getByRole('button',{name:'专科情况 装配件'}).click();
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科检查$/})});
+    await specialty.getByRole('button',{name:'专科检查 装配件'}).click();
     // 未填侧别时分侧配件不能装。
     assert.equal(await page.locator('dialog .writer-module-pick',{hasText:'膝关节查体'}).isDisabled(), true);
     await page.locator('dialog').getByRole('button',{name:'关闭'}).click();
     await page.locator('#writerCase [name=side]').selectOption('左侧');
-    await specialty.getByRole('button',{name:'专科情况 装配件'}).click();
+    await specialty.getByRole('button',{name:'专科检查 装配件'}).click();
     assert.equal(await page.locator('dialog .writer-module-pick',{hasText:'肩关节查体'}).isDisabled(), false, '审核通过的部位可以装');
     await page.locator('dialog .writer-module-pick',{hasText:'膝关节查体'}).click();
     const dialog = page.locator('dialog');
@@ -3772,16 +4000,16 @@ test('writer installs an orthopaedic exam module into a slot and keeps it tied t
 test('writer simple mode hides advanced controls and remembers the choice', async()=>{
   const {page, context, errors} = await writerPage(390, true, false);
   try {
-    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科情况$/})});
+    const specialty = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^专科检查$/})});
     assert.equal(await page.locator('#writerAdvanced').isChecked(), false);
-    assert.equal(await specialty.getByRole('button',{name:'专科情况 加一段'}).isVisible(), false);
+    assert.equal(await specialty.getByRole('button',{name:'专科检查 加一段'}).isVisible(), false);
     assert.equal(await specialty.getByRole('button',{name:/^标为已核对/}).isVisible(), false);
     assert.equal(await page.locator('#writerLayout').isVisible(), false);
     assert.equal(await page.locator('#writerCopyDoc').isVisible(), false);
     assert.equal(await specialty.getByRole('button',{name:'复制本栏'}).isVisible(), true);
     assert.equal(await page.locator('#writerCheckCopy').innerText(), '确认并复制整份');
     await page.locator('#writerAdvanced').check();
-    assert.equal(await specialty.getByRole('button',{name:'专科情况 加一段'}).isVisible(), true);
+    assert.equal(await specialty.getByRole('button',{name:'专科检查 加一段'}).isVisible(), true);
     await page.reload({waitUntil:'networkidle'});
     assert.equal(await page.locator('#writerAdvanced').isChecked(), true, '界面偏好保留');
     assert.deepEqual(errors, []);
@@ -3798,10 +4026,11 @@ test('writer saves my default choices for a disease pack and applies them next t
     await writerStatus(page, /已生成/);
     await page.locator('select.writer-chip[data-choice="病程"]').first().selectOption('8年');
     await page.locator('#writerMineSave').click();
-    await writerStatus(page, /存为「.+」的我的默认/);
+    await writerStatus(page, /已保存「.+」的我的默认：自己写的 0 栏、改过的选项 1 处/);
     const stored = await page.evaluate(()=>localStorage.getItem('hajimi-writer-mine-v1'));
-    assert.deepEqual(JSON.parse(stored), {'pack-guke-tka': {'#病程': '8年'}}, '只记选项文字');
+    assert.deepEqual(JSON.parse(stored), {'pack-guke-tka': {'#病程': '8年'}}, '只改选项时只记选项文字');
     assert.doesNotMatch(stored, /膝骨关节炎|右/, '不含病例内容');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('hajimi-writer-mine-text-v1')), '{}', '没有自己写的栏');
 
     await page.reload({waitUntil:'networkidle'});
     await page.locator('#writerPack').selectOption('pack-guke-tka');
@@ -3817,6 +4046,48 @@ test('writer saves my default choices for a disease pack and applies them next t
     await page.locator('#writerMineClear').click();
     await writerStatus(page, /已清除/);
     assert.equal(await page.evaluate(()=>localStorage.getItem('hajimi-writer-mine-v1')), '{}');
+    assert.deepEqual(errors, []);
+  } finally {await context.close();}
+});
+
+for (const width of [390, 1280]) test('writer saves a field I rewrote and the diagnosis, and uses them for the other side next time at '+width+'px', async()=>{
+  const {page, context, errors} = await writerPage(width, true, false);
+  try {
+    const card = label => page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:new RegExp('^'+label+'$')})});
+    assert.equal(await page.locator('[data-mine="diagnosis"]').isVisible(), false, '生成前没有保存按钮');
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('左侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /已生成/);
+    assert.equal(await card('现病史').getByRole('button',{name:'把现病史保存为我的默认'}).isVisible(), true, '每栏都有保存');
+    assert.equal(await page.locator('#writerFields').getByRole('button',{name:/^把.+保存为我的默认$/}).count(), await page.locator('#writerFields .writer-field-card').count());
+    await card('现病史').getByRole('button',{name:'现病史 改成自由编辑'}).click();
+    await card('现病史').locator('textarea.writer-input').fill('虚构：患者左膝疼痛10年，右膝无不适');
+    await card('现病史').getByRole('button',{name:'把现病史保存为我的默认'}).click();
+    await writerStatus(page, /已保存「现病史」：以后选「.+」生成时，这一栏直接用你写的/);
+    await page.locator('#writerCase [name=diagnosis]').fill('左膝关节骨性关节炎');
+    await page.locator('[data-mine="diagnosis"]').click();
+    await writerStatus(page, /已保存主要诊断/);
+    const stored = JSON.parse(await page.evaluate(()=>localStorage.getItem('hajimi-writer-mine-text-v1')));
+    assert.deepEqual(stored, {'pack-guke-tka': {'first.hpi': '虚构：患者{side}膝疼痛10年，{otherSide}膝无不适', 'case.diagnosis': '{side}膝关节骨性关节炎'}});
+    assert.match(await page.locator('#writerMineNote').innerText(), /我的默认」2 处/);
+
+    // 下一个病例是右侧：自己写的现病史和诊断换成右侧，其余栏仍是病种包原文。
+    page.once('dialog', dialog => dialog.accept());
+    await page.reload({waitUntil:'networkidle'});
+    await page.locator('#writerPack').selectOption('pack-guke-tka');
+    await page.locator('#writerCase [name=side]').selectOption('右侧');
+    await page.locator('#writerApplyPack').click();
+    await writerStatus(page, /套用我的默认 2 处/);
+    assert.equal(await page.locator('#writerCase [name=diagnosis]').inputValue(), '右膝关节骨性关节炎');
+    assert.equal(await card('现病史').locator('.writer-pack-text').innerText(), '虚构：患者右膝疼痛10年，左膝无不适');
+    assert.match(await card('主诉').innerText(), /右膝/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
+
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#writerMineClear').click();
+    await writerStatus(page, /已清除/);
+    assert.equal(await page.evaluate(()=>localStorage.getItem('hajimi-writer-mine-text-v1')), '{}');
     assert.deepEqual(errors, []);
   } finally {await context.close();}
 });
@@ -3848,13 +4119,14 @@ test('writer copy format follows the saved settings for slot and whole-document 
     assert.match(copied, /^1、骨科护理常规/);
     assert.doesNotMatch(copied, /^\d\. /m, '序号已改');
 
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^出院记录$/})}).click();
     page.once('dialog', dialog => dialog.accept());
     await page.locator('#writerCheckCopy').click();
-    await writerStatus(page, /已复制整份首次病程记录/);
+    await writerStatus(page, /已复制整份出院记录/);
     const whole = await page.evaluate(()=>navigator.clipboard.readText());
-    assert.match(whole, /^病例特点：患者因/, '紧接栏名');
+    assert.match(whole, /^诊疗经过：入院后/, '紧接栏名');
     assert.doesNotMatch(whole, /\n\n/, '栏与栏之间只换行');
-    assert.match(whole, /\n诊疗计划：1、/);
+    assert.match(whole, /\n出院医嘱：1、/);
     assert.deepEqual(errors, []);
   } finally {await context.close();}
 });
@@ -3876,8 +4148,8 @@ test('writer turns pasted lab results into a sentence and appends it without sto
     await page.locator('#writerLabInsert').click();
     await writerStatus(page, /已追加到「辅助检查」/);
     assert.equal(await page.locator('#writerLabInput').inputValue(), '', '追加后清空原文');
-    const aux = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^辅助检查$/})});
-    assert.equal(await aux.locator('textarea.writer-input').last().inputValue(), '血常规示血红蛋白98g/L↓，余所列项目在参考范围内。');
+    const labs = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^辅助检查$/})});
+    assert.equal(await labs.locator('textarea.writer-input').last().inputValue(), '血常规示血红蛋白98g/L↓，余所列项目在参考范围内。');
     const stored = await page.evaluate(()=>JSON.stringify({local:{...localStorage}, session:{...sessionStorage}}));
     assert.doesNotMatch(stored, /血红蛋白|98|二聚体/, '化验内容不进浏览器存储');
     assert.deepEqual(errors, []);
@@ -3903,33 +4175,49 @@ test('writer generates an arthroplasty case from the disease pack with only the 
     assert.equal(await page.locator('#writerCase [name=treatmentName]').inputValue(), '右全膝关节置换术');
     assert.match(await page.locator('#writerTodo').innerText(), /术后第 1 天病程[\s\S]*术后第 3 天病程/);
     assert.equal(await page.locator('.writer-blank').count(), 0, '没有要填写的空');
-    // 病种包只写与主诊断有关的内容：入院记录不再列出留空的既往史、个人史、婚育史、家族史和系统查体。
-    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^入院记录$/})}).click();
-    const titles = await page.locator('#writerFields .writer-slot-title').allInnerTexts();
-    assert.deepEqual(titles.filter(title=>/既往史|个人史|婚育史|家族史|系统查体/.test(title)), [], '病种包病例不显示与主诊断无关的五栏');
-    assert.ok(['主诉','现病史','专科情况'].every(title=>titles.includes(title)), '主线栏照常显示：'+titles.join('、'));
-    // 改有名称的选项，其他文书同步。
+    // 入院记录由院内按首次病程记录生成，书写台不再单列；术前讨论记录跟着手术文书装上。
+    assert.doesNotMatch(await page.locator('#writerTodo').innerText(), /入院记录/);
+    assert.match(await page.locator('#writerTodo').innerText(), /首次病程记录[\s\S]*术前讨论记录[\s\S]*术前小结/);
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
+    // 改有名称的选项，其他栏同步。
     const hpi = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^现病史$/})});
     const course = hpi.locator('.writer-chip').first();
     assert.match(await course.getAttribute('class'), /is-default/);
     await course.selectOption('10年');
     assert.doesNotMatch(await course.getAttribute('class'), /is-default/);
-    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
+    // 嵌在院内固定文字里的格子单独复制：主诉写进「以“…”为主诉」，病种写进「以…收入我科」。
+    const slotCopy = async label => {
+      await page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:new RegExp('^'+label+'$')})}).getByRole('button',{name:'复制本栏'}).click();
+      await writerStatus(page, new RegExp('已复制「'+label+'」'));
+      return page.evaluate(()=>navigator.clipboard.readText());
+    };
+    assert.equal(await slotCopy('主诉'), '右膝关节疼痛伴活动受限10年');
+    assert.equal(await slotCopy('病种'), '“右膝骨关节炎”');
+    assert.match(await slotCopy('诊疗计划'), /于入院后第2天行右全膝关节置换术[\s\S]*\n7\. 中医治疗措施：以“补益肝肾、强筋健骨、通络止痛”为治疗原则/);
+    // 中医各格由病种包写好，首次病程记录可整份核对复制。
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#writerCheckCopy').click();
+    await writerStatus(page, /已复制整份首次病程记录/);
+    const firstNote = await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(firstNote, /\n\n中医初步诊断：膝痹病（肝肾亏虚证）\n\n西医初步诊断：右膝骨关节炎\n\n中医诊断依据：\n患者年老，肝肾亏虚/);
+    assert.match(firstNote, /\n\n现病史：\n患者10年前[^\n]*症状改善不明显\n\n病种：/, '现病史结尾接院内的「，今为求进一步诊治」');
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^出院记录$/})}).click();
     let asked='';
     page.once('dialog', dialog => {asked=dialog.message();dialog.accept();});
     await page.locator('#writerCheckCopy').click();
-    await writerStatus(page, /已复制整份首次病程记录/);
+    await writerStatus(page, /已复制整份出院记录/);
     assert.match(asked, /处默认选项/);
     const copied = await page.evaluate(()=>navigator.clipboard.readText());
-    assert.match(copied, /^病例特点：\n患者因“右膝关节疼痛伴活动受限10年”入院/);
-    assert.match(copied, /于入院后第2天行右全膝关节置换术/);
+    assert.match(copied, /^诊疗经过：\n入院后完善围手术期评估[\s\S]*行右全膝关节置换术/);
+    assert.doesNotMatch(copied, /入院情况|入院诊断|出院诊断/, '院内自动带入的格子不复制');
     assert.doesNotMatch(copied, /【待填写/);
+    await page.locator('#writerTodo button').filter({has:page.locator('strong',{hasText:/^首次病程记录$/})}).click();
     // 改侧别后文字跟着改，需要重新确认。
     await page.locator('#writerCase [name=side]').selectOption('左侧');
     assert.equal(await page.locator('#writerCase [name=diagnosis]').inputValue(), '左膝骨关节炎');
-    const features = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^病例特点$/})});
-    assert.match(await features.locator('.writer-pack-text').innerText(), /左膝关节疼痛/);
-    assert.equal(await features.getAttribute('data-status'), 'pending');
+    const complaint = page.locator('.writer-field-card').filter({has:page.locator('.writer-slot-title',{hasText:/^主诉$/})});
+    assert.match(await complaint.locator('.writer-pack-text').innerText(), /左膝关节疼痛/);
+    assert.equal(await complaint.getAttribute('data-status'), 'pending');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth), true, 'no horizontal scroll');
     assert.deepEqual(errors, []);
   } finally {await context.close();}

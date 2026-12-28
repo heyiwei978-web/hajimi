@@ -1,14 +1,16 @@
 import {readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync} from 'node:fs';
+import {publishLimbAtlas} from './lower-atlas.mjs';
+import {atlasImageUrl,normalizeAtlasAssetBaseUrl,patellaImageName} from './atlas-assets.mjs';
 import {writeErrorReporter} from './error-reporter.mjs';
 import {fileURLToPath} from 'node:url';
 import {compileClinicalSite} from './clinical-compiler.mjs';
 import {compileEcg} from './ecg-compiler.mjs';
-import {PUBLIC_FILES, sourcePath} from './public-assets.mjs';
+import {PUBLIC_FILES, PATELLA_CARDS, sourcePath} from './public-assets.mjs';
 import {assertPublicResources} from './public-resources.mjs';
 import {MODULES, SITE_BRAND} from '../config/site-modules.mjs';
 import {renderWorkspaceNav, writeBuiltNavigation} from './navigation-build.mjs';
 import {writeBuiltDepartmentPages} from './department-build.mjs';
-import {writeAssetVersions} from './asset-versions.mjs';
+import {assetDigest, writeAssetVersions} from './asset-versions.mjs';
 import {writeSiteSearch} from './site-search-build.mjs';
 import {copyPdfjsAssets, writePinyinRuntime} from './pdfjs-build.mjs';
 import {RECORD_TEMPLATES_ENABLED} from '../config/record-templates.mjs';
@@ -100,7 +102,28 @@ const recordFiles = new Set([
   'library-ui.js','comorbidity-modules.js','special-exams.js','search-core.js','cms-core.js'
 ]);
 
-export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_ENABLED} = {}) {
+export function publishPatellaCards(directory,{assetBaseUrl=null}={}) {
+  const source = new URL('../content/fracture-atlas/patella/', import.meta.url);
+  const page = new URL('classification.html', directory);
+  let html = readFileSync(page, 'utf8');
+  mkdirSync(new URL('assets/', directory), {recursive:true});
+  for (const file of PATELLA_CARDS) {
+    const number = file.slice(0, 2);
+    const marker = 'data-card="' + number + '"';
+    if (html.split(marker).length !== 2) throw new Error('Expected one patella card slot for ' + number);
+    const name = patellaImageName(number, assetDigest(source, file));
+    if (!assetBaseUrl) copyFileSync(new URL(file, source), new URL('assets/' + name, directory));
+    html = html.replace(marker, marker + ' data-src="' + atlasImageUrl(assetBaseUrl, name) + '"');
+  }
+  writeFileSync(page, html);
+}
+
+export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_ENABLED,
+  atlasAssetBaseUrl = process.env.ATLAS_ASSET_BASE_URL} = {}) {
+  // Empty ATLAS_ASSET_BASE_URL keeps images in dist/assets/ (local mode).
+  // Set it (Vercel Production and Preview) to serve atlas images from R2
+  // instead, e.g. https://assets.wdyxzl.icu/atlas . See docs/deployment-workflow.md.
+  const assetBaseUrl = normalizeAtlasAssetBaseUrl(atlasAssetBaseUrl);
   // Vercel gives index.html precedence. The library rewrite has its own target.
   rmSync(directory,{recursive:true,force:true});
   mkdirSync(directory,{recursive:true});
@@ -115,6 +138,9 @@ export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_
   const manifest = clinical?.manifest;
   if (clinical) writeNoteCases(directory, manifest, clinical.publication);
   const ecg=compileEcg(directory);
+  publishPatellaCards(directory,{assetBaseUrl});
+  publishLimbAtlas(directory,'lower',{assetBaseUrl});
+  publishLimbAtlas(directory,'upper',{assetBaseUrl});
   // Written before asset versioning so /search and /materials/library pick up content-hashed URLs.
   const search=writeSiteSearch(directory,manifest,clinical?.publication.published);
   writePinyinRuntime(directory);

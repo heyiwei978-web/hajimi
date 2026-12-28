@@ -8,6 +8,7 @@ const Packs = globalThis.HajimiWriterPacks;
 
 test('generated authoring reference lists precisely the runtime copyable slots and identifiers', () => {
   const schema = authoringSchema();
+  assert.deepEqual(schema.documents.map(doc => doc.type), Core.DOCS.map(doc => doc.type));
   for (const doc of schema.documents) {
     const definition = Core.docDef(doc.type);
     assert.deepEqual(doc.slots.map(slot => slot.id), definition.fields.filter(Core.copyable).map(field => field.id));
@@ -24,6 +25,19 @@ test('generated authoring reference lists precisely the runtime copyable slots a
   }
   assert.deepEqual(schema.pack.builtins, Packs.BUILTIN);
   assert.deepEqual(schema.module.parameterTypes, Modules.PARAM_TYPES);
-  assert.ok(!schema.documents.find(doc => doc.type === 'admission').slots.some(slot => slot.id === 'identity'));
-  assert.equal(schema.documents.find(doc => doc.type === 'admission').slots.find(slot => slot.id === 'past').packOmit, true);
+  assert.deepEqual(schema.module.categories, Modules.CATEGORIES);
+});
+
+test('authoring reference follows hospital forms and excludes locked or selected fields', () => {
+  const {documents, pack} = authoringSchema();
+  const slots = type => documents.find(doc => doc.type === type).slots;
+  assert.ok(!documents.some(doc => doc.type === 'admission'));
+  assert.ok(slots('first').some(slot => slot.id === 'complaint' && slot.required));
+  assert.ok(slots('first').some(slot => slot.id === 'aux' && !slot.required));
+  assert.ok(!slots('first').some(slot => ['identity', 'vitals', 'signature'].includes(slot.id)));
+  assert.deepEqual(slots('attending').map(slot => slot.id), ['record']);
+  assert.deepEqual(slots('postop').map(slot => slot.id), ['surgery', 'care']);
+  assert.ok(!slots('discharge').some(slot => slot.id === 'admission'));
+  assert.ok(documents.every(doc => doc.slots.every(slot => !Object.hasOwn(slot, 'packOmit'))));
+  assert.deepEqual(pack.secondSurgeryDocuments, ['discussion2', 'preop2', 'operation2', 'postop2']);
 });

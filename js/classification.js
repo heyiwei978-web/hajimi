@@ -15,7 +15,11 @@ const parts=location.pathname.replace(/\/+$/,'').split('/').filter(Boolean);
 const department=parts[1],slug=parts[2];
 const lazyUrls=Object.fromEntries([...document.querySelectorAll('meta[name="hajimi-lazy-script"]')].map(meta=>{const url=meta.getAttribute('content')||'';return [url.split('?')[0].slice(1),url];}));
 const detailFile=id=>Object.keys(DETAIL_FILES).find(file=>DETAIL_FILES[file].includes(id));
-const needed=department!=='guke'?[]:!slug?Object.keys(DETAIL_FILES):detailFile(slug)?[detailFile(slug),TREATMENT_FILE]:[];
+const isAtlas=department==='guke'&&(slug==='upper-limb'||slug==='lower-limb');
+const isDossier=department==='guke'&&!!detailFile(slug);
+const needed=isAtlas?['classification-lower-atlas.js']:department!=='guke'?[]:!slug?Object.keys(DETAIL_FILES):isDossier?[detailFile(slug),TREATMENT_FILE,'classification-lower-atlas.js']:[];
+const figureIndex=isDossier&&document.querySelector('meta[name="subtypes-'+slug+'"]')?.content;
+const figuresReady=figureIndex?fetch(figureIndex,{credentials:'same-origin'}).then(response=>response.ok?response.json():null).catch(()=>null):null;
 // 按顺序执行（async=false）；加载失败时照常显示已有内容，与原先 defer 脚本失败时的表现一致。
 const loadScript=file=>new Promise(resolve=>{const script=document.createElement('script');script.src=lazyUrls[file]||'/'+file;script.async=false;script.onload=script.onerror=()=>resolve();document.head.appendChild(script);});
 const loads=needed.map(loadScript);
@@ -25,8 +29,8 @@ const domReady=new Promise(resolve=>{
  if(window.HAJIMI_CLASSIFICATION_DATA||document.readyState==='complete'){resolve();return;}
  document.addEventListener('DOMContentLoaded',resolve,{once:true});window.addEventListener('load',resolve,{once:true});
 });
-Promise.all([domReady,...loads]).then(main);
-function main(){
+Promise.all([figuresReady,domReady,...loads]).then(([illustrations])=>main(illustrations));
+function main(illustrations){
 const data=window.HAJIMI_CLASSIFICATION_DATA;
 const app=document.getElementById('classificationApp');
 if(!data||!Array.isArray(data.entries)||!app){if(app)app.textContent='分型资料暂时无法加载。';return;}
@@ -53,17 +57,73 @@ function groupNav(){
  return '<nav class="class-side" aria-label="骨科疾病目录"><div class="class-side-head"><small>ORTHOPAEDICS / 17 DOSSIERS</small><strong>骨科分型目录</strong></div><a class="class-all-link" href="/classification/guke">← 全部骨科疾病</a>'+
  areas.map(a=>'<section><h3>'+esc(a)+'</h3>'+data.entries.filter(d=>d.area===a).map(d=>'<a class="'+(slug===d.id?'selected':'')+'" href="/classification/guke/'+esc(d.id)+'" '+(slug===d.id?'aria-current="page"':'')+'>'+esc(d.name)+'</a>').join('')+'</section>').join('')+'</nav>';
 }
+const atlasItems={'pelvic-ring':103,acetabulum:105,'femoral-neck':108,intertrochanteric:109,'distal-femur':112,patella:113,'tibial-plateau':115,'tibial-shaft':117,pilon:119,ankle:120,talus:125,calcaneus:132};
+const upperItems={'proximal-humerus':63,'distal-humerus':59,clavicle:64,'distal-radius':45,scaphoid:33};
+function linkAtlas(item,upper=false){
+ const link=document.createElement('a');
+ link.className=upper?'upper-entry':'lower-entry';
+ link.href='/classification/guke/'+(upper?'upper':'lower')+'-limb'+(item?'?item='+item:'');
+ link.textContent=item?'本病种教学图卡与分型对照 →':(upper?'上肢':'下肢')+'骨折图谱 · 分型、手术指征与新旧编码对照 →';
+ const anchor=app.querySelector(item?'.class-detail-links':'.class-dept-title');
+ if(anchor)anchor.after(link);
+}
 function cards(){
  setCrumbs('<span>›</span><span>骨科</span>');
  app.innerHTML='<div class="class-dept-title"><div><span>ORTHOPAEDICS</span><h2>骨科 · 分型与手术指征</h2><p>按解剖部位排列的17个首批骨折分型档案。已收录真实术前影像文献入口，未完成的亚型继续保留核实标记。</p></div><a href="/classification">切换科室 ↑</a></div>'+
  '<div class="class-layout">'+groupNav()+'<section class="class-main"><label class="class-search-label" for="diseaseFilter">搜索骨科疾病或分型</label><input id="diseaseFilter" class="class-filter" type="search" placeholder="例如：股骨颈 / Schatzker / AO/OTA / Pilon" autocomplete="off">'+
  '<div id="diseaseList">'+areas.map(a=>'<section class="class-area"><div class="class-area-heading"><h3>'+esc(a)+'</h3><span>'+data.entries.filter(d=>d.area===a).length+' 个病种</span></div><div class="class-disease-grid">'+data.entries.filter(d=>d.area===a).map(d=>'<a class="class-disease-card" href="/classification/guke/'+esc(d.id)+'"><small>'+esc(d.system)+'</small><h4>'+esc(d.name)+' <span>↗</span></h4><p>'+groupSize(d)+' 条分型／亚型 · '+d.figures.length+' 组文献图源</p><b>查看分型及指征 →</b></a>').join('')+'</div></section>').join('')+'</div><p id="filterEmpty" hidden>未找到匹配病种，请更换关键词。</p></section></div>';
+ linkAtlas();
+ linkAtlas(undefined,true);
  const field=document.getElementById('diseaseFilter');const sections=[...document.querySelectorAll('.class-area')];
  const searchIndex=data.entries.map(d=>normalize([d.name,d.system,d.area,...(extended[d.id]?.types||[]).flat()].join(' ')));
  const cardIndex=new Map([...document.querySelectorAll('.class-disease-card')].map(el=>[el,data.entries.findIndex(d=>el.getAttribute('href')==='/classification/guke/'+d.id)]));
  const run=()=>{let shown=0;const q=normalize(field.value.trim());for(const section of sections){let n=0;for(const el of section.querySelectorAll('.class-disease-card')){const visible=!q||searchIndex[cardIndex.get(el)].includes(q);el.hidden=!visible;n+=Number(visible);}section.hidden=n===0;shown+=n;}document.getElementById('filterEmpty').hidden=shown>0;};
  field.addEventListener('input',run);
  const q=new URLSearchParams(location.search).get('q');if(q){field.value=q;run();}
+}
+function mountPatellaAtlas(){
+ const template=document.getElementById('patellaAtlas');
+ if(!template)return;
+ const fragment=template.content.cloneNode(true);
+ const panel=fragment.querySelector('details');
+ const picker=panel.querySelector('select');
+ const [previous,next]=panel.querySelectorAll('button');
+ const view=panel.querySelector('a');
+ const picture=new Image(1400,2610);
+ picture.decoding='async';
+ const error=panel.querySelector('[role="status"]');
+ const options=Array.from(picker.options);
+ function show(index,updateUrl){
+  const option=options[index];
+  if(!option)return;
+  picker.selectedIndex=index;
+  previous.disabled=index===0;
+  next.disabled=index===options.length-1;
+  if(updateUrl)history.replaceState(history.state,'','#patella-'+option.dataset.card);
+  if(picture.getAttribute('src')===option.dataset.src)return;
+  error.hidden=true;
+  picture.alt=option.parentElement.label+'，图 '+option.textContent+'，骨折形态与手术指征';
+  view.href=option.dataset.src;
+  picture.src=option.dataset.src;
+  if(!picture.parentNode)view.append(picture);
+ }
+ picture.addEventListener('error',()=>{error.hidden=false;});
+ picker.addEventListener('change',()=>show(picker.selectedIndex,true));
+ previous.addEventListener('click',()=>show(picker.selectedIndex-1,true));
+ next.addEventListener('click',()=>show(picker.selectedIndex+1,true));
+ panel.addEventListener('toggle',()=>{
+  if(panel.open)show(picker.selectedIndex,false);
+ });
+ function followCardLink(){
+  const index=options.findIndex(o=>location.hash==='#patella-'+o.dataset.card);
+  if(index<0&&location.hash!=='#patella-atlas')return;
+  panel.open=true;
+  show(index<0?0:index,false);
+  panel.scrollIntoView({block:'start'});
+ }
+ app.querySelector('.class-detail-intro').after(fragment);
+ window.addEventListener('hashchange',followCardLink);
+ followCardLink();
 }
 function details(d){
  setCrumbs('<span>›</span><a href="/classification/guke">骨科</a><span>›</span><span>'+esc(d.name)+'</span>');
@@ -93,6 +153,17 @@ function details(d){
  '<section id="class-indications" class="class-content-section"><div class="class-section-label">03 / TREATMENT DECISIONS</div><h3>保守治疗与手术指征</h3><div class="class-decision"><span>本病种总体判断（逐型要点见各分型卡片）</span><p>'+esc(d.decision)+'</p></div><p class="class-asterisk">分型标签只是治疗决策的一部分。必须结合影像的实际移位/稳定性、患者年龄、合并伤、软组织条件、功能需要和麻醉风险。</p>'+treatmentSources+'</section>'+
  '<section id="class-sources" class="class-content-section"><div class="class-section-label">04 / EVIDENCE</div><h3>手术指征对应依据</h3>'+refs+'</section>'+
  '<div class="class-more">'+recordLink+'<a href="/classification/guke">骨科所有病种 →</a></div></article></div>';
+ if(d.id==='patella')mountPatellaAtlas();
+ if(atlasItems[d.id])linkAtlas(atlasItems[d.id]);
+ if(upperItems[d.id])linkAtlas(upperItems[d.id],true);
+ if(illustrations&&window.mountSubtypeFigures){
+  window.mountSubtypeFigures(app,illustrations,d.name);
+ }else if(isDossier){
+  const note=document.createElement('p');
+  note.className='class-section-sub';
+  note.textContent='配图暂时无法加载，可继续阅读分型，或从页首进入图谱。';
+  app.querySelector('.class-type-grid').before(note);
+ }
  const jump=hash=>{
   if(!/^#type-\d+$/.test(hash))return;
   const target=document.getElementById(hash.slice(1));
@@ -105,7 +176,13 @@ function details(d){
 function render(){
  extended=window.HAJIMI_CLASSIFICATION_DETAILS||{};
  treatments=window.HAJIMI_CLASSIFICATION_TREATMENTS||{};
-if(!department)departments();
+if(isAtlas){
+ const upper=slug==='upper-limb';
+ setCrumbs('<span>›</span><a href="/classification/guke">骨科</a><span>›</span><span>'+(upper?'上肢':'下肢')+'骨折图谱</span>');
+ if(window.mountLimbAtlas)window.mountLimbAtlas(app,upper?'upper':'lower');
+ else app.textContent='图谱脚本暂未加载，请刷新重试。';
+}
+else if(!department)departments();
 else if(department==='guke'){if(!slug)cards();else if(disease)details(disease);else{setCrumbs('<span>›</span><a href="/classification/guke">骨科</a>');app.innerHTML='<section class="class-error"><h2>未找到对应的疾病分型</h2><p>请回到骨科目录选择现有病种。</p><a href="/classification/guke">返回骨科</a></section>';}}
 else{const dept=data.departments.find(x=>x.id===department);setCrumbs('<span>›</span><span>'+esc(dept?.name||'其他科室')+'</span>');app.innerHTML='<section class="class-error"><h2>'+esc(dept?.name||'该科室')+'分型资料待建设</h2><p>科室分区已预留，当前暂无经过整理和审核的资料，不显示骨科内容。</p><a href="/classification">返回科室目录 →</a></section>';}
 }

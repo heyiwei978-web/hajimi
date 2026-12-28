@@ -15,7 +15,7 @@ export function authoringSchema() {
     surgery: Boolean(doc.surgery),
     repeat: Boolean(doc.repeat),
     slots: doc.fields.filter(Core.copyable).map(field => ({
-      id: field.id, name: field.name, kind: field.kind, required: field.required, packOmit: Boolean(field.packOmit)
+      id: field.id, name: field.name, kind: field.kind, required: field.required
     }))
   }));
   return {

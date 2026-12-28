@@ -28,7 +28,7 @@
 生产平台：Vercel  
 生产域名：`wdyxzl.icu`
 
-此仓库为站点唯一源码。PR 合并到 main 即自动上线；医学审核、CI、预览及负责人授权见 [AGENTS.md](AGENTS.md) 第 0、6、9 节及[发布流程](docs/deployment-workflow.md)。敏感配置只保存在 Vercel Environment Variables。
+此仓库为站点唯一源码。PR 合并到 main 即自动上线。医学审核、CI、预览、敏感配置和负责人授权见 [AGENTS.md](AGENTS.md) 第 0、6、7、9 节及[发布流程](docs/deployment-workflow.md)。
 
 ## 开发与检查
 

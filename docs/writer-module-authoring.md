@@ -60,7 +60,9 @@
 
 ## 四、可用槽位
 
-运行 `node scripts/writer-authoring-schema.mjs`，直接读取 `writer-core.js` 中所有可填写文书和槽位（JSON 的 `documents[].type`、`slots[].id`），同时输出配件分类、参数类型和病种包主体变量。实际允许范围以 `HajimiWriterModules.problems()` 为准，`test/writer-authoring-schema.test.js` 检查生成的每个槽位可被实际校验器接受。不复制静态槽位表。
+运行 `node scripts/writer-authoring-schema.mjs`，直接读取 `writer-core.js` 中所有可填写文书和槽位（JSON 的 `documents[].type`、`slots[].id`），同时输出配件分类、参数类型和病种包主体变量。实际允许范围以 `HajimiWriterModules.problems()` 为准，`test/writer-authoring-schema.test.js` 检查生成的每个槽位可被实际校验器接受。
+
+栏目按院内真实空白文书排列（[record-writer-hospital-real-20261214.md](record-writer-hospital-real-20261214.md)）；入院记录由院内按首次病程记录生成，书写台不再单列。院内自动带入的格子（术前小结病历摘要、出院记录入院情况及入院、出院诊断）和院内直接填写的数值、人员、时间不是槽位。
 
 ## 五、骨科查体：配件编写入口
 
