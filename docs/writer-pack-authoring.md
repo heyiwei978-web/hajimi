@@ -21,11 +21,7 @@
 | `{{\|甲}}` | 第一个选项为空，表示默认不写，需要时点选「甲」 | `{{\|伴髌骨置换。}}` |
 | `{{#名称:甲\|乙}}` | 有名称的选项。同名选项在入院至出院的各份文书里同步（术后第 N 天病程除外），例如病程、麻醉方式、假体类型只需选一次。同名选项的可选值应一致 | `{{#麻醉方式:腰硬联合麻醉\|全身麻醉}}` |
 | `{{?标签}}` | 必须按本例填写的空（数值、型号、时间等）。没填时显示【待填写：标签】，不能核对和复制 | `主动活动度约{{?主动活动度}}` |
-| `{side}` | 病例主体侧别：左 / 右 / 双 | `{side}膝` |
-| `{otherSide}` | 另一侧：左侧病例为右，右侧病例为左；双侧病例没有对侧，显示【待填写】 | `{otherSide}膝无异常` |
-| `{diagnosis}` | 病例主体主要诊断 | `初步诊断：{diagnosis}` |
-| `{treatment}` | 病例主体术式 | `拟行{treatment}` |
-| `{secondTreatment}` | 同一次住院第二次手术的术式（见第三节「第二次手术」） | `行{secondTreatment}` |
+| `{主体变量}` | 变量名及中文含义见 `node scripts/writer-authoring-schema.mjs` 输出的 `pack.builtins`。双侧病例没有对侧，`{otherSide}` 显示【待填写】 | `{side}膝`、`{otherSide}膝`、`行{treatment}` |
 
 **同名的空只填一次**：首次病程、查房、术前讨论、术前小结、手术记录、术后首程、出院记录里标签相同的 `{{?标签}}` 共用一个值，在任何一处填写，其他各处同步。术后第 N 天病程里的空每天分开填。所以同一件事请用同一个标签（例如都写 `{{?出血量}}`），每天不同的事放在 `postday-N` 里。
 
@@ -33,18 +29,7 @@
 
 ## 三、能写哪些文书和栏目
 
-文书键用下表；术后第 N 天病程写成 `postday-1`、`postday-2`、`postday-3` 等，生成时会自动装上对应的术后病程。栏目 id 与配件相同，见 [writer-module-authoring.md](writer-module-authoring.md) 第四节。
-
-| 文书键 | 常用栏目 |
-| --- | --- |
-| `first` | `complaint` 主诉、`hpi` 现病史、`disease` 病种、`specialty` 专科检查、`aux` 辅助检查、`tcmDiagnosis` 中医初步诊断、`diagnosis` 西医初步诊断、`tcmBasis` 中医诊断依据、`basis` 西医诊断依据、`tcmDifferential` 中医鉴别诊断、`differential` 西医鉴别诊断、`plan` 诊疗计划 |
-| `attending` | `record` 查房记录（一个框） |
-| `discussion` | `opinion` 讨论内容（院内格子提示为讨论意见）、`name` 手术名称 |
-| `preop` | `preDiagnosis` 术前诊断、`indication` 手术指征、`contraindication` 手术禁忌、`operation` 手术方式、`anesthesia` 拟施麻醉方式、`prep` 注意事项 |
-| `operation` | `preDiagnosis`、`intraDiagnosis`、`name`、`anesthesia`、`process` 手术经过 |
-| `postop` | `surgery`、`care` |
-| `postday-N` | `record` 住院病程（一个框） |
-| `discharge` | `course` 诊疗经过、`status` 出院情况、`orders` 出院医嘱 |
+运行 `node scripts/writer-authoring-schema.mjs` 查看文书键和可填写栏目（`documents[].type`、`slots[].id`）。术后第 N 天病程用 `postday-N`，不要直接用 `daily`。第二次手术文书键见 `pack.secondSurgeryDocuments`，术后病程键示例见 `pack.dailyKeyExamples`。实际校验由 `HajimiWriterPacks.problems()` 执行。
 
 栏目按院内真实空白文书一格一栏（负责人 2026-12-14，[record-writer-hospital-real-20261214.md](record-writer-hospital-real-20261214.md)）：入院记录由院内按首次病程记录生成，书写台不再单列；术前小结的病历摘要、出院记录的入院情况和入院、出院诊断由院内自动带入，病种包不写。嵌在院内固定文字里的格子要能直接接上前后文：
 - `first.complaint` 写在院内「以“…”为主诉」的引号里，一句话，不带引号和句末标点；
@@ -62,28 +47,7 @@
 
 ## 四、样例
 
-```js
-/* 书写台病种包：<病种> · <术式>。医学内容，需负责人审核。 */
-(() => {
-  'use strict';
-  const errors = globalThis.HajimiWriterPacks.register([{
-    id: 'pack-guke-example',
-    title: '某病 · 某术式',
-    diagnosis: '{side}某病',
-    treatment: {kind: 'surgery', name: '{side}某术式'},
-    docs: {
-      first: {
-        specialty: '{side}某部位{{轻度|中度|重度}}肿胀，压痛{{阳性|阴性}}，主动活动度约{{?主动活动度}}。',
-        plan: '1. 完善术前检查。\n2. 拟行{treatment}。'
-      },
-      'postday-1': {record: '切口敷料{{干燥|少量渗血}}，患肢末梢血运{{良好|欠佳}}。'}
-    },
-    ready: false,
-    source: {author: '起草人；参考来源', review: '待负责人医学审核'}
-  }]);
-  if (errors.length) console.error('病种包格式有误：', errors);
-})();
-```
+直接参考 `js/writer-packs-guke-tka.js` 的基础包及 `test/writer-packs.test.js` 的虚构 fixture；格式以 `HajimiWriterPacks.problems()` 为准。新包必须保持 `ready: false`，`source` 记录起草人、来源及待审核状态。
 
 ## 五、负责人对内容的要求（2026-12-06）
 
@@ -118,23 +82,7 @@
 
 ## 六、关联病种包（基础包＋伴并发症）
 
-创伤病种包按「一个基础包＋若干伴并发症的关联包」组织，例如「胫骨平台骨折」与「胫骨平台骨折伴腓总神经损伤」。两者是独立的病种包，各自生成完整的整套文书；关联包只写和基础包不同的栏：
-
-```js
-globalThis.HajimiWriterPacks.register([{
-  id: 'pack-guke-tibial-plateau-peroneal',
-  extends: 'pack-guke-tibial-plateau',      // 基础包，须先登记（文件放在基础包之后加载）
-  title: '胫骨平台骨折伴腓总神经损伤',
-  diagnosis: '{side}胫骨平台骨折伴{side}腓总神经损伤',
-  docs: {
-    first: {specialty: '……足背伸及伸趾{{无力|不能}}，小腿外侧及足背感觉{{减退|消失}}……', differential: null},  // 写 null 表示去掉基础包的这一栏
-    discharge: {orders: '……神经功能随访……'}
-  },
-  ready: false, source: {author: '…', review: '待负责人医学审核'}
-}]);
-```
-
-未写的字段（术式、其余各栏）沿用基础包。书写台的病种包列表里，关联包排在基础包下面；选中任一个时，下方会列出与它关联的病种包，点一下即可切换。
+创伤病种包按「基础包＋伴并发症关联包」组织。关联包用 `extends` 指向已登记的基础包，按栏覆盖差异；`null` 删除继承栏，未写字段沿用基础包。两者独立生成完整文书。直接参考 `js/writer-packs-guke-tibial-plateau.js` 和 `test/writer-packs.test.js` 中的关联包 fixture。书写台的病种包列表里，关联包排在基础包下面；选中任一个时，下方会列出与它关联的病种包，点一下即可切换。
 
 关联包和基础包大段相同、只改个别说法时，用 `HajimiWriterPacks.variant(docs, 替换清单, problems)` 生成关联包的 `docs`：它在基础包文书的副本上按顺序替换文字，只返回改动过的栏。替换清单每项为 `[文书, 栏, 原文, 新文]`，文书写 `'*'` 时在全部栏里替换；没有命中的一项记入 `problems`，登记时一并报错。要在别的文书上替换（例如由基础包改写第二次手术的文书），用 `HajimiWriterPacks.replaceText(文书, 替换清单, problems)`。不要在病种包文件里复制这两个函数，测试会检查。
 
