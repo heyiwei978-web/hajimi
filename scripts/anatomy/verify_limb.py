@@ -46,6 +46,107 @@ def shared_faces(u, v):
     return int(((s.max(1) >= t.min(1)) & (t.max(1) >= s.min(1))).all(axis=1).sum())
 
 
+def ankle_clearance(meshes, um, parts):
+    """Test the distal corridors on the decoded, displayed surfaces.
+
+    A triangle is included if any corner lies below scene Y = -665 mm.
+    This is a regression window, not an anatomical cut plane. Same-network
+    bifurcations, labelled roots and intended tendon unions may touch.
+    """
+    labels = ('TNTA TNTP TNPL TNPB TNFT TNED TNEH TNHB TNEB TNFD TNFH '
+              'ARAT ARPT ARFI ARMA ARDP ARLT ARMT ARAC ARDM ARDB ARMC ARLC ARFP ARMP ARLP '
+              'VETA VETP VEFI VEMP VELP VEGS VESS VEDG VEDA VELM VEMM '
+              'NRTI NRMP NRLP NRDF NRSF NRSU NRSN NRLD NRDC NRDL NRDD NRLA NRMC '
+              'UM64 UM30 UM31 UM32 UM58 UM59 UM60 UM61 UM67').split()
+    labels += [k for k in parts if k.startswith(('LG','SH','RT','BU','ARX','VEX','NRX'))
+               or k in ('VEDP','NRCW','NRMB','ARPC','ARPD','ARPN','TNTC')]
+    # Check new and rerouted foot structures against the sole as well.
+    sole = ['UM62','UM63','UM65','UM66'] + [k for k,p in parts.items() if p['layer'] != 'bone'
+            and k not in labels and meshes[k].bounds[0,1] < -665]
+    models = {**{'UM'+str(i): m for i,m in um.items()}, **meshes}
+    bones = ['UM'+str(i) for i in (2,3,34,35,36,37,38,39,40)]
+    bones += [k for k in parts if k.startswith(('PH','MT','SE'))]
+
+    def clipped(k):
+        m = models[k]
+        faces = m.faces[m.triangles[:,:,1].min(1) < -665]
+        check(len(faces) > 0, k+' outside ankle/foot window')
+        return soup(transformed(m.vertices, faces))
+
+    local = {k: clipped(k) for k in labels + bones + sole}
+    attached = [set(pair) for pair in [('TNED','TNEB'),('TNTC','TNTP'),('LGBN','LGBC'),('NRMB','UM64')]]
+    attached += [{k,r['muscle']} for k in labels if k.startswith('TN')
+                 for r in parts[k]['runs'] if r.get('muscle')]
+    pairs = bone_pairs = 0
+    for i,k in enumerate(labels):
+        if not k.startswith('UM'):
+            for b in bones:
+                check(not shared_faces(local[k],local[b]), k+' intersects '+b)
+                bone_pairs += 1
+        for other in labels[i+1:]:
+            if k[:2] == other[:2] and k[:2] in ('AR','VE','NR','UM'):
+                continue
+            if {k,other} in attached:
+                continue
+            check(not shared_faces(local[k],local[other]), k+' intersects '+other)
+            pairs += 1
+    paired = 0
+    for k in labels:
+        if not (k.startswith(('LG','RT','SH','BU','AR','VE','NR')) or
+                k in ('UM64','TNED','TNTA','TNEB','TNFT','TNTC')):
+            continue
+        for other in sole:
+            if k[:2] == other[:2] and k[:2] in ('AR','VE','NR'):
+                continue
+            check(not shared_faces(local[k],local[other]), k+' intersects '+other)
+            paired += 1
+    print(paired, 'additional pairs against sole clear')
+    print(len(labels), 'ankle/foot groups,', pairs, 'soft pairs and', bone_pairs, 'bone pairs clear')
+
+
+def ankle_joins(meshes, parts, bones, lines):
+    gaps, rims = [], []
+    for k,part in parts.items():
+        offset = 0
+        for i,run in enumerate(part.get('runs',[])):
+            if run.get('host'):
+                # Open crescent, ten outer and ten inner samples per station.
+                lo, hi = run['rings']
+                centres = lines(run['host'])[0][lo:hi+1]
+                wall = meshes[k].vertices.reshape(-1,20,3)
+                check(len(wall) == len(centres) == run['stations'], k+' host span')
+                delta = np.linalg.norm(wall[:,:10] - wall[:,19:9:-1],axis=2)
+                check(np.max(abs(delta-run['wallMm'])) < .001, k+' wall thickness')
+                check(np.linalg.norm(centres[[0,-1]]-run['controlsMm'],axis=1).max() < .001, k+' host')
+                continue
+            for join in run.get('joins',[]):
+                parent = lines(join['parent'])[join['run']][join['ring']]
+                gap = np.linalg.norm(lines(k)[i][join['at']]-parent)
+                check(gap < .001, k+' detached from '+join['parent']+' by '+str(gap))
+                gaps.append(gap)
+            if 'attachments' in run:
+                end = offset + run['stations']*12
+                rings = meshes[k].vertices[offset:end].reshape(-1,12,3)
+                for j,b in enumerate(run['attachments']):
+                    if b:
+                        rim = rings[0 if j == 0 else -1]
+                        gap = trimesh.proximity.closest_point_naive(bones[b],rim)[1].min()
+                        check(abs(gap-run['rimGapMm'][j]) < .001 and gap < .40, k+' attachment at '+b)
+                        rims.append(gap)
+                offset = end
+    muscle = meshes['UM64']
+    target = lines('NRMB')[0][-1]
+    check(np.linalg.norm(target-surface(muscle,target)) < .001, 'EDB motor target')
+    for prefix in ('ARX','VEX','NRX'):
+        for n in range(1,6):
+            k = prefix+str(n)
+            medial,lateral = lines(k)
+            tip = 0 if prefix == 'VEX' else -1
+            check(ft(medial[tip])[0] > ft(lateral[tip])[0], k+' medial/lateral order')
+    print(len(gaps), 'ankle and dorsal junctions, peak (mm)', round(float(max(gaps)),6))
+    print(len(rims), 'named attachment rims, largest nearest gap (mm)', round(float(max(rims)),4))
+
+
 def main():
     um, _ = source()
     record = json.loads((OUT/'limb.json').read_text(encoding='utf8'))
@@ -112,8 +213,12 @@ def main():
     def centreline(label):
         return lines(label)[0]
 
+    ankle_joins(meshes, parts, bones, lines)
+    ankle_clearance(meshes, um, parts)
     gaps = []
     for k in paths:
+        if not k.startswith('TN'):
+            continue
         for line, run in zip(lines(k), parts[k]['runs']):
             if 'muscle' not in run:
                 continue
@@ -219,7 +324,7 @@ def main():
     # corresponding intramuscular targets are deliberately not negatives.
     targets = {'TNAM':'UM62', 'TNAH':'UM63', 'TNFB':'UM65'}
     targets.update({k:p['target'] for k,p in parts.items() if p.get('target')})
-    soups = {k:soup(meshes[k]) for k in plantar + list(displayed)}
+    soups = {k:soup(meshes[k]) for k in plantar + [k for k in displayed if k != 'UM64']}
     tested = 0
     for a in soups:
         for b in soups:

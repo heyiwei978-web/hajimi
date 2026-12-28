@@ -222,7 +222,7 @@ def retract(um):
     # The local axes point medial, distal and dorsal. Deep to the first
     # layer, the lateral bundle passes superficial to quadratus plantae.
     result = {}
-    for i in (62, 63, 65, 66):
+    for i in (62, 63, 65, 66, 64):
         m = um[i]
         points = ft(m.vertices)
         x,y,z = points.T
@@ -238,6 +238,12 @@ def retract(um):
             z -= 5.0*ramp(-51,-33,y)*ramp(-6,-22,y)*ramp(-59,-12,z)
             x += .10*ramp(4,30,y)*ramp(56,35,y)*(x-26)
             y -= 6.5*ramp(34,62,y)
+        if i == 64:
+            # Elevate the short extensor off the dorsal tarsal ligaments.
+            # Preserve the calcaneal origin. Its tendon pins follow the belly.
+            free = ramp(-52,-29,y)*ramp(18,1,y)
+            x -= 3.4*free*ramp(5,-20,x)
+            z += (3.6+.8*ramp(-8,-19,x))*free
         if i == 65:
             heel = 2.1*ramp(-46,-36,y)*ramp(-23,-31,y)*ramp(-59,-25,z)
             arch = 5.4*ramp(-45,-29,y)*ramp(12,-9,y)+1.4*ramp(-18,1,y)*ramp(29,15,y)
@@ -436,14 +442,6 @@ def space_sole(g):
         paths += network + digits
 
 
-def space_dorsum(g):
-    paths = 'TNEH TNED TNEB TNHB TNTA TNFT'.split()
-    for network in ('ARDP ARAC ARDM', 'NRDD NRDC NRLD NRDL', 'VELM VEDA VEDG'):
-        for key in network.split():
-            separate(g, key, paths)
-        paths += network.split()
-
-
 def digital_skin(g):
     # Append only after spacing the parent. Place one illustrative skin
     # twig on each proper digital nerve, branching from an actual ring
@@ -510,6 +508,7 @@ def motor_branches(g):
 
 def build(folder):
     from limb_paths import tendons, circulation
+    from limb_ankle import ankle
     um, credit = source()
     items, model, pins = [], {}, []
     forefoot(um, folder, items, model, pins)
@@ -521,7 +520,7 @@ def build(folder):
         ratio = m.volume/ref.volume
         check(m.is_volume and ratio > .83 and delta.max() < 12 and
               ((m.face_normals*ref.face_normals).sum(axis=1) > 0).all(), 'Invalid teaching displacement')
-        changes.append(dict(id='UM'+str(i), plates=[520,521,522,523], review='pending',
+        changes.append(dict(id='UM'+str(i), plates=[516,517,518] if i==64 else [520,521,522,523], review='pending',
                             peakMm=round(float(delta.max()), 3), volumeRatio=round(float(ratio), 4),
                             triangles=len(m.faces)))
     gen = Builder({**um, **opened}, model, items, pins)
@@ -530,7 +529,7 @@ def build(folder):
     space_sole(gen)
     motor_branches(gen)
     digital_skin(gen)
-    space_dorsum(gen)
+    ankle(gen)
     notice = NOTICE + credit
     output = {}
     for key in ['support', 'routes']:
@@ -578,7 +577,9 @@ def build(folder):
                              'Fit BP right phalanges by ray using uniform scale and rotation. Keep principal component. '
                              'Fit paired sesamoids below MT1. Sweep teaching paths with clearance at bone surfaces. '
                              'Use connected muscle anchors with a flared two-ring inset. In teaching mode '
-                             'only, gently retract four UM plantar muscles in their local frame. '
+                             'only, retract four plantar muscles and extensor digitorum brevis. '
+                             'Fit ligament fans to bone, route tendons under retinacula and show opened '
+                             'sheath walls. Join distal paths at parent rings. '
                              'Alternative displays retain vertex order and face indices. '
                              'Illustrative dissection, not measured displacement or proof of clearance.',
                   models=output, retractions=changes, parts=items)
