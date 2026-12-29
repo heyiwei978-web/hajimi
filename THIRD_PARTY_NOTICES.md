@@ -151,7 +151,7 @@ skull, teeth, orbits, external nasal cartilage, throat, neck, named vessels
 and nerves, and separate cardiac, airway, digestive and urinary structures.
 The in-browser views, review bundles and screenshots include bilingual indexing,
 coordinate and unit conversion, vertex merging, exclusion of flagged fragments,
-lossless GLB transport, separate muscle-interface derivatives,
-shape-based illustrative fibre directions and surface styling. The two muscle
-versions share the same FMA identifiers. This release does not imply endorsement
+lossless GLB transport, separate muscle-interface derivatives, bounded local
+adjustments to selected venous surfaces, shape-based illustrative fibre directions
+and surface styling. Source and display versions share the same FMA identifiers. This release does not imply endorsement
 or clinical validation by the authors or the database.

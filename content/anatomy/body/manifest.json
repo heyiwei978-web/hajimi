@@ -13,7 +13,7 @@
     "isa_BP3D_4.0_obj_99.zip": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793"
   },
   "transform": "OBJ mm (x,y,z) -> glTF metres (x,z,-y)/1000",
-  "modifications": "Selection, merged vertices, region grouping, bilingual labels, optional muscle interface fitting, estimated principal-axis shading. No change to protected source files. Review only.",
+  "modifications": "Selection, merged vertices, region grouping, bilingual labels, optional muscle and local venous surface fitting, estimated principal-axis shading. No change to protected source files. Review only.",
   "parts": [
     {
       "id": "FMA16587",
@@ -24010,6 +24010,8 @@
       "triangles": 4266,
       "stage": "trunk",
       "vein": true,
+      "routeShiftMm": 0.090002,
+      "displayTriangles": 4266,
       "bounds": [
         [
           -0.0158024,
@@ -40128,6 +40130,8 @@
       "triangles": 3486,
       "stage": "upper",
       "vein": true,
+      "routeShiftMm": 1.079997,
+      "displayTriangles": 3486,
       "bounds": [
         [
           0.218412,
@@ -40219,6 +40223,8 @@
       "triangles": 3522,
       "stage": "upper",
       "vein": true,
+      "routeShiftMm": 1.080015,
+      "displayTriangles": 3522,
       "bounds": [
         [
           -0.29592,
@@ -40569,6 +40575,8 @@
       "triangles": 1428,
       "stage": "upper",
       "vein": true,
+      "routeShiftMm": 0.229997,
+      "displayTriangles": 1428,
       "bounds": [
         [
           0.23785,
@@ -40639,6 +40647,8 @@
       "triangles": 1424,
       "stage": "upper",
       "vein": true,
+      "routeShiftMm": 0.230007,
+      "displayTriangles": 1424,
       "bounds": [
         [
           -0.258078,
@@ -65580,6 +65590,27 @@
       "key": "anatomy/v1/7b1247df582fb7f7a072dd14ec4c5b177b53e6b4d6c59e5f8d76d54c626ec0cd.glb.pack.gz"
     },
     {
+      "id": "hand-left-vessel-all-display-FMA85101",
+      "region": "hand",
+      "side": "left",
+      "layer": "vessel",
+      "depth": "all",
+      "version": "display",
+      "parts": [
+        "FMA85101",
+        "FMA85103"
+      ],
+      "maxVertices": 1755,
+      "triangles": 4914,
+      "glbBytes": 60480,
+      "glbSha256": "9de0e7879ae690473e2ba820b80c90e0f28816057ccf4e5adf6f6761f4137c69",
+      "packed": true,
+      "locality": true,
+      "bytes": 28634,
+      "sha256": "e58822c112d909a608e77bb670e8af5d41a28279b897fb26d2b27774d7e55cbe",
+      "key": "anatomy/v1/e58822c112d909a608e77bb670e8af5d41a28279b897fb26d2b27774d7e55cbe.glb.pack.gz"
+    },
+    {
       "id": "hand-left-vessel-all-shared-FMA22773",
       "region": "hand",
       "side": "left",
@@ -65603,8 +65634,6 @@
         "FMA62507",
         "FMA85097",
         "FMA85099",
-        "FMA85101",
-        "FMA85103",
         "FMA85116",
         "FMA85118",
         "FMA85120",
@@ -65612,14 +65641,35 @@
         "FMA85124"
       ],
       "maxVertices": 2154,
-      "triangles": 35114,
-      "glbBytes": 433892,
-      "glbSha256": "b87c1f4c15781347d4c0b291d11c1a95ae05d5f0871b9c75771131aa96b5a814",
+      "triangles": 30200,
+      "glbBytes": 373748,
+      "glbSha256": "5651491d062987c65de7b4d5b5f02bccd56de3d24e1356771a45e33a9453c528",
       "packed": true,
       "locality": true,
-      "bytes": 206157,
-      "sha256": "a5f5bca0a1f75408e67ade4d8b287587f87e3aae2d67b8472c0cff65cead9c57",
-      "key": "anatomy/v1/a5f5bca0a1f75408e67ade4d8b287587f87e3aae2d67b8472c0cff65cead9c57.glb.pack.gz"
+      "bytes": 178040,
+      "sha256": "3c0d9805e780ea72a38332bee0d359f5e6ffec787f6650f5baf324b8af7773ca",
+      "key": "anatomy/v1/3c0d9805e780ea72a38332bee0d359f5e6ffec787f6650f5baf324b8af7773ca.glb.pack.gz"
+    },
+    {
+      "id": "hand-left-vessel-all-source-FMA85101",
+      "region": "hand",
+      "side": "left",
+      "layer": "vessel",
+      "depth": "all",
+      "version": "source",
+      "parts": [
+        "FMA85101",
+        "FMA85103"
+      ],
+      "maxVertices": 1755,
+      "triangles": 4914,
+      "glbBytes": 60480,
+      "glbSha256": "59431f0578867fba0b7a920998a1ea78051b8983cbba2a7701cca910f9bbef8a",
+      "packed": true,
+      "locality": true,
+      "bytes": 28633,
+      "sha256": "e6434d47a4d6dad76270d19bb57a39ff291e6d00f7b2be4345105e3270c021b2",
+      "key": "anatomy/v1/e6434d47a4d6dad76270d19bb57a39ff291e6d00f7b2be4345105e3270c021b2.glb.pack.gz"
     },
     {
       "id": "hand-right-bone-all-shared-FMA23725",
@@ -65786,6 +65836,27 @@
       "key": "anatomy/v1/3a13d3d3b200950ab95d62fd0ad75ceed008ecfa69f583af2835f4332fcaaf42.glb.pack.gz"
     },
     {
+      "id": "hand-right-vessel-all-display-FMA85100",
+      "region": "hand",
+      "side": "right",
+      "layer": "vessel",
+      "depth": "all",
+      "version": "display",
+      "parts": [
+        "FMA85100",
+        "FMA85102"
+      ],
+      "maxVertices": 1773,
+      "triangles": 4946,
+      "glbBytes": 60864,
+      "glbSha256": "af18c786ccde6f8830e48cd42826b3f4695bd067d7833e7ddbba2860a1357753",
+      "packed": true,
+      "locality": true,
+      "bytes": 28987,
+      "sha256": "b26c06a24757952a9a8f8100ec758dff528f839251a806db5f3b8b8eade8ea6c",
+      "key": "anatomy/v1/b26c06a24757952a9a8f8100ec758dff528f839251a806db5f3b8b8eade8ea6c.glb.pack.gz"
+    },
+    {
       "id": "hand-right-vessel-all-shared-FMA22772",
       "region": "hand",
       "side": "right",
@@ -65811,8 +65882,6 @@
         "FMA62506",
         "FMA85096",
         "FMA85098",
-        "FMA85100",
-        "FMA85102",
         "FMA85112",
         "FMA85115",
         "FMA85119",
@@ -65820,14 +65889,35 @@
         "FMA85123"
       ],
       "maxVertices": 2167,
-      "triangles": 36766,
-      "glbBytes": 454796,
-      "glbSha256": "0896faa32d7b4d97ff4c86e093fb9fb084711eb56c1c0d9ab9a642bb63d63ec4",
+      "triangles": 31820,
+      "glbBytes": 394264,
+      "glbSha256": "ac1da0cfedaef385d70c05d425c91d9f9434d462e54470db5853dc41e92be7cc",
       "packed": true,
       "locality": true,
-      "bytes": 216422,
-      "sha256": "15bb8c17684e47a0354a569d8ce143b623772d790bcb774f4e27148d82f64516",
-      "key": "anatomy/v1/15bb8c17684e47a0354a569d8ce143b623772d790bcb774f4e27148d82f64516.glb.pack.gz"
+      "bytes": 187969,
+      "sha256": "c43b45e9509c722aff5193f7897ec721c1eb1ba21dc0ffdcb0535bd6a798ecda",
+      "key": "anatomy/v1/c43b45e9509c722aff5193f7897ec721c1eb1ba21dc0ffdcb0535bd6a798ecda.glb.pack.gz"
+    },
+    {
+      "id": "hand-right-vessel-all-source-FMA85100",
+      "region": "hand",
+      "side": "right",
+      "layer": "vessel",
+      "depth": "all",
+      "version": "source",
+      "parts": [
+        "FMA85100",
+        "FMA85102"
+      ],
+      "maxVertices": 1773,
+      "triangles": 4946,
+      "glbBytes": 60864,
+      "glbSha256": "97ada22515409569c712905d227ac5b2e982f9b144217efdf8e9c203b41ebbb8",
+      "packed": true,
+      "locality": true,
+      "bytes": 28975,
+      "sha256": "df554c40e49fe1457b4c4c2753d50995ff5f3e669ec8ceb3fbfcec60cc2c4945",
+      "key": "anatomy/v1/df554c40e49fe1457b4c4c2753d50995ff5f3e669ec8ceb3fbfcec60cc2c4945.glb.pack.gz"
     },
     {
       "id": "heart-left-organ-all-shared-FMA7247",
@@ -68460,6 +68550,26 @@
       "key": "anatomy/v1/b2ffac25d885dc7413e9bcbc74d7c5272681316e35032b92fc29699d0e098c36.glb.pack.gz"
     },
     {
+      "id": "thorax-midline-vessel-all-display-FMA4944",
+      "region": "thorax",
+      "side": "midline",
+      "layer": "vessel",
+      "depth": "all",
+      "version": "display",
+      "parts": [
+        "FMA4944"
+      ],
+      "maxVertices": 2135,
+      "triangles": 4266,
+      "glbBytes": 52060,
+      "glbSha256": "b51d750b85e4880f7fe195c1abf333207c7fab4aa95099a1930776150035084f",
+      "packed": true,
+      "locality": true,
+      "bytes": 26299,
+      "sha256": "b8307ba930b4d6e5b48fbe9f999e8a868f1735e526a100a56bd46e2a59180ea0",
+      "key": "anatomy/v1/b8307ba930b4d6e5b48fbe9f999e8a868f1735e526a100a56bd46e2a59180ea0.glb.pack.gz"
+    },
+    {
       "id": "thorax-midline-vessel-all-shared-FMA3736",
       "region": "thorax",
       "side": "midline",
@@ -68472,19 +68582,38 @@
         "FMA3932",
         "FMA4720",
         "FMA4838",
-        "FMA4944",
         "FMA5011",
         "FMA87217"
       ],
       "maxVertices": 9132,
-      "triangles": 31274,
-      "glbBytes": 379752,
-      "glbSha256": "034085a8a299a45490efc896592537bd8a551995e66a45aab0896cd1487bb626",
+      "triangles": 27008,
+      "glbBytes": 328036,
+      "glbSha256": "2530270591d6037e0bfb1be9ca2445aea6281ca93379104856b85485903eb19a",
       "packed": true,
       "locality": true,
-      "bytes": 194810,
-      "sha256": "a284293b4d5e3c07f2cdb23c1208cef6744bdbb5aa9cbbed6eb8709acc8e7c4a",
-      "key": "anatomy/v1/a284293b4d5e3c07f2cdb23c1208cef6744bdbb5aa9cbbed6eb8709acc8e7c4a.glb.pack.gz"
+      "bytes": 168551,
+      "sha256": "83e33106326f9321888a6d8998526d3d8a375c24b633dc575cbec75fe30d197d",
+      "key": "anatomy/v1/83e33106326f9321888a6d8998526d3d8a375c24b633dc575cbec75fe30d197d.glb.pack.gz"
+    },
+    {
+      "id": "thorax-midline-vessel-all-source-FMA4944",
+      "region": "thorax",
+      "side": "midline",
+      "layer": "vessel",
+      "depth": "all",
+      "version": "source",
+      "parts": [
+        "FMA4944"
+      ],
+      "maxVertices": 2135,
+      "triangles": 4266,
+      "glbBytes": 52060,
+      "glbSha256": "c2200fe46013d900cd79141e2be487066b9f2ab569b1d0d951e373d0ef803707",
+      "packed": true,
+      "locality": true,
+      "bytes": 26295,
+      "sha256": "769dd08b9492b6833dadc82623b3bac783df6532d403710cd300a7f1e485bdca",
+      "key": "anatomy/v1/769dd08b9492b6833dadc82623b3bac783df6532d403710cd300a7f1e485bdca.glb.pack.gz"
     },
     {
       "id": "thorax-right-bone-all-shared-FMA7857",

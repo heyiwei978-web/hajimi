@@ -72,7 +72,7 @@ FMA3768,trunk,主动脉弓,arch of aorta,0.0,待医学审核
 FMA3736,trunk,升主动脉,ascending aorta,0.0,待医学审核
 FMA4838,trunk,奇静脉,azygos vein,0.0,待医学审核
 FMA3932,trunk,头臂干,brachiocephalic artery,0.0,待医学审核
-FMA4944,trunk,半奇静脉,hemiazygos vein,0.0,待医学审核
+FMA4944,trunk,半奇静脉,hemiazygos vein,0.09,待医学审核
 FMA10951,trunk,下腔静脉,inferior vena cava,0.0,待医学审核
 FMA4720,trunk,上腔静脉,superior vena cava,0.0,待医学审核
 FMA4088,trunk,左最上肋间动脉,left superior intercostal artery,0.0,待医学审核
@@ -214,14 +214,14 @@ FMA85120,upper,左第2指掌侧总动脉,left second common palmar digital arter
 FMA85119,upper,右第2指掌侧总动脉,right second common palmar digital artery,0.0,待医学审核
 FMA85122,upper,左第3指掌侧总动脉,left third common palmar digital artery,0.0,待医学审核
 FMA85121,upper,右第3指掌侧总动脉,right third common palmar digital artery,0.0,待医学审核
-FMA85103,upper,左小指掌侧固有静脉,proper palmar digital vein of left little finger,0.0,待医学审核
-FMA85102,upper,右小指掌侧固有静脉,proper palmar digital vein of right little finger,0.0,待医学审核
+FMA85103,upper,左小指掌侧固有静脉,proper palmar digital vein of left little finger,1.08,待医学审核
+FMA85102,upper,右小指掌侧固有静脉,proper palmar digital vein of right little finger,1.08002,待医学审核
 FMA85097,upper,左示指掌侧固有静脉,proper palmar digital vein of left index finger,0.0,待医学审核
 FMA85096,upper,右示指掌侧固有静脉,proper palmar digital vein of right index finger,0.0,待医学审核
 FMA85099,upper,左中指掌侧固有静脉,proper palmar digital vein of left middle finger,0.0,待医学审核
 FMA85098,upper,右中指掌侧固有静脉,proper palmar digital vein of right middle finger,0.0,待医学审核
-FMA85101,upper,左环指掌侧固有静脉,proper palmar digital vein of left ring finger,0.0,待医学审核
-FMA85100,upper,右环指掌侧固有静脉,proper palmar digital vein of right ring finger,0.0,待医学审核
+FMA85101,upper,左环指掌侧固有静脉,proper palmar digital vein of left ring finger,0.23,待医学审核
+FMA85100,upper,右环指掌侧固有静脉,proper palmar digital vein of right ring finger,0.23001,待医学审核
 FMA23051,upper,左示指内侧指掌侧固有动脉,medial proper palmar digital artery of left index finger,0.0,待医学审核
 FMA23050,upper,右示指内侧指掌侧固有动脉,medial proper palmar digital artery of right index finger,0.0,待医学审核
 FMA22860,upper,左中指外侧指掌侧固有动脉,lateral proper palmar digital artery of left middle finger,0.0,待医学审核

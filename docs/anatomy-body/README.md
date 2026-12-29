@@ -145,3 +145,9 @@
 - [表面检查](organ-surfaces.csv)列出六个未闭合网格。32 项记录有自交，27 项仅为独立分量间交叉，5 项有分量内自交。后者是心室壁、源号 III 和 IV 的肝块、左右主支气管。[两两检查](organ-contacts.csv)在 2,926 对里有 154 对表面相交，包含心腔铸型和组织面接触，均保留原始表面。[16 组指定衔接](organ-adjacencies.csv)最近距离均为 0，不代表管腔连通。
 - 4.0 分区仅含气道，肺叶缺失。4 个支气管树原名未给左右，按源坐标分组待核。肝脏的两对源分块存在明显重合，不强行解释为完整肝段。盲肠及乙状结肠无独立标记。详见[逐项限制](../../content/anatomy/body/gaps.tsv)。五个心脏标签中的「右」限定心腔或瓣名，逐个绑定原 FMA 与 FJ 编号，未将位置映射到人体右半侧。
 - 名称及邻域依据见[支气管](https://www.kenhub.com/en/library/anatomy/bronchi)、[心瓣膜](https://pmc.ncbi.nlm.nih.gov/articles/PMC4209403/)、[肝脏解剖](https://pmc.ncbi.nlm.nih.gov/articles/PMC6448666/)、[小肠](https://www.kenhub.cn/library/jie-pou-xue/xiao-chang)、[肾与输尿管](https://www.kenhub.cn/library/jie-pou-xue/shen-shu-niao-guan-he-shen-shang-xian)、[鼻腔](https://www.kenhub.cn/library/jie-pou-xue/bi-qiang)。仅用于比对，几何与具体结构均待医学审核。
+
+## 持续优化记录
+
+以下时间为 2026 年 12 月 30 日北京时间。每条记录描述当时提交的结果。链接指向当前明细，可在对应提交回看历史文件。
+
+02:15　**第 1 轮 · 管道相交**。对 111 对动静脉交会逐一筛查并[记录](vein-trials.csv)，冻结同其他管道交会的顶点，保持分支、拓扑和神经动脉位置。仅让 5 条静脉的展示面局部让位，最大位移 1.080015 mm。额外核查双向包埋、边长、法向、自交、体积和相邻三角面，无新增管道接触。管道对数 591→586（同类血管 422、动静脉 106、神经间 52、神经与血管 6），交叉面数对 73,831→73,465。其余三类仍为 123/169/30。分支或伴行不能自动判为正常。总量 197 包 51,373,265 字节，净增 84,994 字节。GLB 复算、41 项解剖单测和三档窗口通过。查看[右小指静脉展示面](righthand-routes/1440-vein-display.jpg)及[源面](righthand-routes/1440-vein-source.jpg)。两侧小指源编号各带一片跨掌区的网格，已在页面和清单单独警示。
