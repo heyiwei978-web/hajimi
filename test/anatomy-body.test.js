@@ -5,7 +5,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {createAnatomyModelHandler} from '../api/anatomy-model.js';
 import {reorder} from '../js/anatomy-transport.mjs';
 import {checkedBytes, openBundle} from '../js/anatomy-body.mjs';
-import {regionalIndex, regionalJoints, publishRegional, regionalCatalog, companionIndex} from '../scripts/anatomy-body.mjs';
+import {regionalIndex, regionalJoints, publishRegional, regionalCatalog, companionIndex, checkCrossings} from '../scripts/anatomy-body.mjs';
 
 const payload = Buffer.from('regional anatomy transport fixture');
 const sha256 = createHash('sha256').update(payload).digest('hex');
@@ -91,7 +91,8 @@ test('the optional BP3D expansion publishes labels and a controller, never the r
     assert.deepEqual(emitted,[]);
     return;
   }
-  assert.deepEqual(emitted,['body-catalog.json','body-study.js']);
+  assert.deepEqual(emitted,['body-catalog.json','body-study.js',
+    ...(existsSync(new URL('crossings.json',file)) ? ['body-crossings.json'] : [])]);
   const manifest = JSON.parse(readFileSync(file));
   const {parts,packs} = regionalIndex(manifest,reference);
   assert.ok(parts.length >= 257);
@@ -287,5 +288,54 @@ test('one-sided regional entries retain their source caveats in the browser cata
     if (!part && !all.has('FMA46442')) continue;
     assert.ok(part?.reviewNote?.trim(),id);
     assert.ok(['left','right'].includes(part.side));
+  }
+});
+
+test('contact navigation is tied to its object inventory and cannot cross subjects or exceed bounds', async () => {
+  const {crossingFrame,crossingGroup} = await import('../js/anatomy-body.mjs');
+  const bounds = [[0,0,0],[.4,.4,.4]];
+  const a = {id:'FMA1',stage:'upper',layer:'vessel',vein:true,bounds};
+  const b = {id:'FMA2',stage:'upper',layer:'vessel',bounds};
+  const index = {parts:[a,b],packs:[{sha256}]};
+  const box = [5,120,130,140,150,160,170];
+  const row = [a.id,b.id,3,8,5,[box]];
+  const data = {version:1,index:createHash('sha256').update(JSON.stringify([sha256])).digest('hex'),pairs:[row]};
+  const byId = new Map(index.parts.map(p => [p.id,p]));
+  assert.equal(checkCrossings(data,index),data);
+  assert.equal(crossingGroup(row,byId),'4.0 动脉与静脉');
+  assert.deepEqual(crossingFrame(box),{center:[.0135,.0145,.0155],width:.024,height:.024});
+  for (const [i,v] of [[0,'unknown'],[1,a.id],[2,0],[3,-1],[4,6],[5,[]],[5,[[5,0,0,0,1,5,9999]]],
+    [5,[[5,0,4,0,1,3,0]]],[5,[[5,1,1,1,1,.1,1]]]]) {
+    assert.throws(() => checkCrossings({...data,pairs:[row.with(i,v)]},index));
+  }
+  assert.throws(() => checkCrossings({...data,index:'0'.repeat(64)},index));
+  assert.throws(() => checkCrossings({...data,pairs:[row,row]},index));
+  b.stage = 'comparison';
+  assert.throws(() => checkCrossings(data,index));
+  assert.throws(() => crossingGroup(row,byId));
+});
+
+test('each exported crossing retains its original row and complete triangle-pair counts', () => {
+  const path = new URL('crossings.json',file);
+  if (!existsSync(path)) return;
+  const data = JSON.parse(readFileSync(path));
+  const {index} = regionalCatalog(reference);
+  checkCrossings(data,index);
+  const records = new Map(data.pairs.map(([a,b,k,n,m]) => [a+'~'+b,[k,n,m]]));
+  for (const [prefix,folder] of [['',''],['BP3-','comparison/']]) {
+    const path = new URL('../docs/anatomy-body/'+folder+'interfaces.csv',import.meta.url);
+    if (!existsSync(path)) continue;
+    const lines = readFileSync(path,'utf8').trimEnd().split(/\r?\n/).slice(1);
+    const kinds = ['肌肉-肌肉','肌肉-骨骼','肌肉-血管神经','管-管'];
+    let total = 0;
+    for (const s of lines) {
+      const [label,a,,b,,old,hits] = s.split(',');
+      const row = records.get(a+'~'+b);
+      if (Number(hits)) {
+        total++;
+        assert.deepEqual(row,[kinds.indexOf(label),Number(old),Number(hits)]);
+      } else assert.equal(row,undefined);
+    }
+    assert.equal(data.pairs.filter(([a,,k]) => k<4 && a.startsWith(prefix || 'FMA')).length,total);
   }
 });

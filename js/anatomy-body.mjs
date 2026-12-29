@@ -324,6 +324,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     $('representation').textContent = [p.representation,...(p.otherRepresentations || [])].join(' / ');
     $('elements').textContent = p.elements.join(' · ');
     const notes = p.reviewNote ? [p.reviewNote] : [];
+    if (contact) notes.push('仅显示两项，点「互换」可切换半透明的一侧。交会位置与性质待医学审核。');
     if (p.layer === 'skin') notes.push('整体体表示意，半透明显示。没有分区切割，不代表与各深层结构精确贴合。');
     if (p.stage === 'neuro' && p.layer === 'organ') {
       if (area.value === 'core') notes.push('本视图默认将两侧大脑白质设为半透明，可逐项调节。');
@@ -480,7 +481,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
         const group = grouping.get(area.value);
         const focus = area.value === 'hips' ? 'pelvis' :
           ['lefthand','righthand','hands'].includes(area.value) ? 'hand' : null;
-        box = group ? groupFrame(group,byId) : frame(focus ? regional.filter(p => p.region === focus) : regional);
+        box = contact ? siteFrame() : group ? groupFrame(group,byId) : frame(focus ? regional.filter(p => p.region === focus) : regional);
       }
       const model = {...box, fine:true, regional:true, packs:required, ids};
       await scene.show(model,[...layers],signal,false,false);
@@ -528,7 +529,134 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     state.highlight = null;
   }
 
+  let contact, contactVersion = 0, contactList, primary = 0;
+  const contactGroup = $('contactGroup'), contactPair = $('contactPair'), contactSite = $('contactSite');
+  const contactBar = $('contactBar'), contactError = $('contactError');
+  const keyFor = row => row[0] + '~' + row[1];
+  const caption = row => byId.get(row[0]).zh + ' × ' + byId.get(row[1]).zh;
+
+  function siteFrame() {
+    const site = contact?.[5][Number(contactSite.value)-1];
+    return site ? crossingFrame(site) : frame(regional);
+  }
+
+  function annotateContact() {
+    if (!contact) return;
+    const [a,b,,before,after,sites] = contact;
+    const number = Number(contactSite.value);
+    const where = number ? '局部 ' + number + ' 含 ' + sites[number-1][0] + ' 对。' : '';
+    $('contactText').textContent = caption(contact) + ' · ' + (comparison() ? '基准面 ' : '源面 ') +
+      before + '、展示面 ' + after + ' 对三角面交会。' + where + '按展示面取景，非穿入深度。';
+    const link = new URLSearchParams({atlas:'whole',contact:a+'~'+b,patch:String(number)});
+    if (mode === 'source') link.set('source','bp');
+    $('contactLink').href = '/anatomy?' + link;
+  }
+
+  function closeContacts() {
+    contactVersion++;
+    contact = null;
+    contactBar.hidden = contactError.hidden = contactGroup.hidden = true;
+    depth.hidden = false;
+  }
+
+  function emphasize(which) {
+    primary = which;
+    const front = regional[primary], other = regional[1-primary];
+    state.selected = state.highlight = front.id;
+    state.opacity.set(front.id,100);
+    state.opacity.set(other.id,other.layer === 'skin' ? 35 : 45);
+    state.solo = state.pierce = state.reveal = false;
+    state.hidden.clear();
+  }
+
+  function setContact(row,patch=1) {
+    contact = row;
+    area.value = 'contacts';
+    contactBar.hidden = contactGroup.hidden = false;
+    contactError.hidden = depth.hidden = true;
+    regional = row.slice(0,2).map(k => byId.get(k));
+    setDepth('combined');
+    layers = new Set(regional.map(p => p.layer));
+    depthLimit = null;
+    depth.value = 'custom';
+    emphasize(row[2] === 7 ? 1 : 0);
+    filter.value = '';
+    $('parts').scrollTop = 0;
+    contactPair.value = keyFor(row);
+    contactSite.replaceChildren(new Option('两项全貌','0'),...row[5].map(([count],i) =>
+      new Option('局部 ' + (i+1) + '/' + row[5].length + ' · ' + count + ' 对三角面',String(i+1))));
+    contactSite.value = Number.isInteger(patch) && patch >= 0 && patch <= row[5].length ? String(patch) : '1';
+    annotateContact();
+    requestedAngle = 'quarter';
+    return load(true);
+  }
+
+  function listContacts(key,patch) {
+    const rows = contactList.get(contactGroup.value);
+    contactPair.replaceChildren(...rows.map((r,i) => new Option((i+1) + '/' + rows.length + ' ' + caption(r),keyFor(r))));
+    const row = (key && rows.find(r => keyFor(r) === key)) || rows[0];
+    $('contactPrev').disabled = $('contactNext').disabled = rows.length < 2;
+    return setContact(row,patch);
+  }
+
+  async function openContacts(key,patch) {
+    const version = ++contactVersion;
+    contactError.hidden = true;
+    if (!contactList) {
+      try {
+        const response = await fetch(config.crossings,{credentials:'omit',redirect:'error'});
+        if (!response.ok) throw new Error('No crossing catalogue');
+        const data = await response.json();
+        if (version !== contactVersion) return;
+        const groups = new Map();
+        for (const row of data.pairs) {
+          const group = crossingGroup(row,byId);
+          if (!groups.has(group)) groups.set(group,[]);
+          groups.get(group).push(row);
+        }
+        if (!groups.size) throw new Error('No crossing cases');
+        contactGroup.replaceChildren(...[...groups].map(([name]) =>
+          new Option(name,name)));
+        contactList = groups;
+      } catch {
+        if (version !== contactVersion) return;
+      }
+    }
+    const entry = key && contactList && [...contactList].find(([,rows]) => rows.some(r => keyFor(r) === key));
+    if (!contactList || (key && !entry)) {
+      configure(regions[0][0]);
+      contactError.textContent = contactList ? '本版未列出这对交会，已返回骨盆。' : '交会索引读取失败，已返回骨盆。可重新选择交会复核。';
+      contactError.hidden = false;
+      return load(true);
+    }
+    if (entry) contactGroup.value = entry[0];
+    return listContacts(key,patch);
+  }
+
+  if (config.crossings) {
+    area.add(new Option('交会复核','contacts'),1);
+    $('contactSwap').onclick = () => {
+      const missing = regional.some(p => !active.includes(p));
+      layers = new Set(regional.map(p => p.layer));
+      emphasize(1-primary);
+      if (missing || running) return load();
+      draw();
+    };
+    contactGroup.onchange = () => listContacts();
+    contactPair.onchange = () => setContact(contactList.get(contactGroup.value)[contactPair.selectedIndex]);
+    contactSite.onchange = () => {
+      box = siteFrame();
+      annotateContact();
+      if (visible && !running) resetAngle('quarter');
+    };
+    for (const [id,step] of [['contactPrev',-1],['contactNext',1]]) $(id).onclick = () => {
+      const rows = contactList.get(contactGroup.value);
+      setContact(rows[(contactPair.selectedIndex + rows.length + step) % rows.length]);
+    };
+  }
+
   function configure(region, name, part) {
+    closeContacts();
     const entry = regions.find(([id]) => id === region) || regions[0];
     area.value = entry[0];
     regional = parts.filter(entry[2]);
@@ -589,7 +717,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     state.hidden.delete(p.id);
     state.selected = state.highlight = p.id;
     state.solo = state.pierce = false;
-    state.reveal = fromList && p.layer !== 'skin' && layers.size > 1;
+    state.reveal = !contact && fromList && p.layer !== 'skin' && layers.size > 1;
     if (running || change || !active.includes(p)) await load(change);
     else {
       if (wasSolo) resetAngle(requestedAngle);
@@ -604,6 +732,10 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
 
   function selectRegion() {
     filter.value = '';
+    if (area.value === 'contacts') {
+      if (contact) return setContact(contact,Number(contactSite.value));
+      return openContacts();
+    }
     configure(area.value);
     requestedAngle = area.value === 'dorsal3' ? 'back' : 'front';
     load(true);
@@ -680,6 +812,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   for (const [id, variant] of [['fine','display'],['lite','source']]) $(id).onclick = () => {
     if (variant === mode) return;
     mode = variant;
+    annotateContact();
     load();
   };
   $('openBundle').onclick = $('previousPart').onclick = () => $('bodyBundle').click();
@@ -695,10 +828,34 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       info.textContent = '文件不匹配。请使用与本版目录配套的 .a3d 文件。此前的选择已保留。';
     }
   };
+  if (config.crossings && params.has('contact')) {
+    return openContacts(params.get('contact'),params.has('patch') ? Number(params.get('patch')) : 1);
+  }
   const requested = params.get('region');
   const id = initial && !regions.find(([id,,test]) => id === requested && test(initial)) ? where(initial) : requested;
   configure(id,params.get('layers'),initial);
   const angle = params.get('angle') || (area.value === 'dorsal3' ? 'back' : 'front');
   if (['front','back','lateral','medial','quarter','top','bottom'].includes(angle)) requestedAngle = angle;
   await load(true);
+}
+
+// Bounds are tenths of a millimeter in the unmodified source coordinate frame.
+// They frame nearby geometry. No inferred entry point or vessel centerline.
+export function crossingFrame(site) {
+  const span = [1,2,3].map(i => (site[i+3]-site[i])/10000);
+  const center = [1,2,3].map(i => (site[i+3]+site[i])/20000);
+  const diameter = Math.max(.024,Math.hypot(...span)*1.65);
+  return {center,width:diameter,height:diameter};
+}
+
+export function crossingGroup(row,byId) {
+  const [a,b,kind] = row;
+  const x = byId.get(a), y = byId.get(b);
+  if (!x || !y || (x.stage === 'comparison') !== (y.stage === 'comparison')) throw new Error('Wrong comparison');
+  const label = ['肌肉与肌肉','肌肉与骨','肌肉与管道','管道之间','管道与骨','体表交会','盆底补充','器官与腔隙'];
+  if (kind === 3) {
+    if (x.layer === 'nerve' || y.layer === 'nerve') label[3] = x.layer === y.layer ? '神经之间' : '神经与血管';
+    else label[3] = Boolean(x.vein) === Boolean(y.vein) ? (x.vein ? '静脉之间' : '动脉之间') : '动脉与静脉';
+  }
+  return (x.stage === 'comparison' ? '3.0 ' : '4.0 ') + label[kind];
 }

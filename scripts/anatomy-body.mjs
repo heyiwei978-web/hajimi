@@ -142,6 +142,46 @@ export function regionalCatalog(reference) {
   return {index,models};
 }
 
+// This is navigation metadata only. Bind it to both complete pack inventories
+// so a stale location can never silently focus a different surface revision.
+export function checkCrossings(data, index) {
+  if (data.version !== 1 || data.index !== sha(JSON.stringify(index.packs.map(p => p.sha256))) ||
+      !Array.isArray(data.pairs) || !data.pairs.length) throw new Error('Wrong crossing catalogue');
+  const known = new Map(index.parts.map(p => [p.id,p]));
+  const seen = new Set();
+  const tube = layer => layer === 'vessel' || layer === 'nerve';
+  for (const row of data.pairs) {
+    const [a,b,kind,before,after,sites] = row;
+    const x = known.get(a), y = known.get(b), id = [a,b].sort().join('~');
+    if (!Array.isArray(row) || row.length !== 6 || !x || !y || a === b || seen.has(id) ||
+        (x.stage === 'comparison') !== (y.stage === 'comparison') ||
+        !Number.isInteger(kind) || kind < 0 || kind > 7 ||
+        !Number.isSafeInteger(before) || before < 0 || !Number.isSafeInteger(after) || after < 1 ||
+        !Array.isArray(sites) || !sites.length) throw new Error('Invalid crossing pair ' + id);
+    const [p,q] = [x.layer,y.layer];
+    const family = [
+      p === 'muscle' && q === 'muscle',p === 'muscle' && q === 'bone',
+      p === 'muscle' && tube(q),tube(p) && tube(q),tube(p) && q === 'bone',
+      q === 'skin',x.stage === 'pelvic' || y.stage === 'pelvic',p === 'organ' && q === 'organ'
+    ];
+    if (!family[kind]) throw new Error('Crossing tissues disagree ' + id);
+    seen.add(id);
+    let total = 0;
+    for (const box of sites) {
+      if (!Array.isArray(box) || box.length !== 7 || !box.every(Number.isSafeInteger) || box[0] < 1 ||
+          box[0] > after) throw new Error('Invalid triangle count ' + id);
+      total += box[0];
+      for (let i=0;i<3;i++) {
+        const lo = box[i+1], hi = box[i+4];
+        if (lo > hi || [x,y].some(part => lo < part.bounds[0][i]*10000 - 25 ||
+            hi > part.bounds[1][i]*10000 + 25)) throw new Error('Crossing outside objects ' + id);
+      }
+    }
+    if (total !== after) throw new Error('Incomplete crossing index ' + id);
+  }
+  return data;
+}
+
 export function publishRegional(emit, reference) {
   if (!existsSync(new URL('manifest.json', root))) return null;
   const {index} = regionalCatalog(reference);
@@ -225,5 +265,10 @@ export function publishRegional(emit, reference) {
   const verification = new URL('r2-verification.json', root);
   const ready = existsSync(verification) &&
     JSON.parse(read('r2-verification.json')).index === sha(JSON.stringify(index.packs.map(p => p.sha256)));
-  return {url, module, ready};
+  let crossings;
+  if (existsSync(new URL('crossings.json', root))) {
+    const data = checkCrossings(JSON.parse(read('crossings.json')),index);
+    crossings = emit('body-crossings.json', JSON.stringify(data));
+  }
+  return {url, module, ready, crossings};
 }

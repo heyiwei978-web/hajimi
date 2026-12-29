@@ -858,6 +858,8 @@ test('分区模型无网络时保留双语目录，不影响右腿教学或全�
     await page.goto(base + '/anatomy?atlas=leg');
     await page.locator('#parts button').first().waitFor();
     assert.equal(hashes.size,0);
+    assert.ok(await page.locator('#contactBar').isHidden());
+    assert.ok(await page.locator('#bodyBar').isHidden());
     const file = path.join(root,'content/anatomy/body/manifest.json');
     if (!fs.existsSync(file)) {
       assert.ok(await page.locator('#wholeAtlas').isHidden());
@@ -896,6 +898,20 @@ test('分区模型无网络时保留双语目录，不影响右腿教学或全�
       assert.match(await page.textContent('#scope'),/重合面/);
       await page.click('[data-id="FMA49048"]');
       assert.equal(await tag('FMA54159'),'未显示');
+    }
+    if (fs.existsSync(path.join(root,'content/anatomy/body/crossings.json'))) {
+      await page.selectOption('#bodyRegion','contacts');
+      await page.locator('#contactBar').waitFor({state:'visible'});
+      const pair = await page.inputValue('#contactPair');
+      assert.match(pair,/^FMA\d+~FMA\d+$/);
+      assert.equal(await page.locator('#parts button').count(),2);
+      assert.ok((await page.textContent('#contactText')).includes('三角面'));
+      assert.equal(new URL(await page.getAttribute('#contactLink','href'),base).searchParams.get('contact'),pair);
+      await page.click('#contactNext');
+      assert.notEqual(await page.inputValue('#contactPair'),pair);
+      await page.selectOption('#bodyRegion','pelvis');
+      assert.ok(await page.locator('#contactBar').isHidden());
+      assert.ok(await page.locator('#bodyDepth').isVisible());
     }
     await page.click('[data-view="body"]');
     await page.locator('[data-view="body"][aria-pressed="true"]').waitFor();
