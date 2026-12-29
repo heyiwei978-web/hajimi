@@ -1,0 +1,133 @@
+镜次,对象 A,对象 B,组合类别,接触分类,规则序号（从零起）,首次检出秒,末次检出秒,检出次数,峰值三角面对数,峰值秒,原因
+1,carpus,metacarpals,bone-bone,baseline,0,0.0,5.799999,147,32,0.0,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+1,digits,metacarpals,bone-bone,baseline,1,0.0,5.799999,147,36,0.0,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+2,carpus,metacarpals,bone-bone,baseline,0,5.8,8.959999,78,32,5.8,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+2,digits,metacarpals,bone-bone,baseline,1,5.8,8.959999,78,36,5.8,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+3,carpus,metacarpals,bone-bone,baseline,0,8.96,12.089999,78,32,8.96,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+3,digits,metacarpals,bone-bone,baseline,1,8.96,12.089999,78,36,8.96,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+4,carpus,metacarpals,bone-bone,baseline,0,12.09,15.189999,77,32,12.09,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+4,digits,metacarpals,bone-bone,baseline,1,12.09,15.189999,77,36,12.09,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+5,carpus,metacarpals,bone-bone,baseline,0,15.19,18.669999,88,32,15.19,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+5,digits,metacarpals,bone-bone,baseline,1,15.19,18.669999,88,36,15.19,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+6,carpus,metacarpals,bone-bone,baseline,0,18.67,22.369999,93,32,18.67,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+6,digits,metacarpals,bone-bone,baseline,1,18.67,22.369999,93,36,18.67,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+7,carpus,metacarpals,bone-bone,baseline,0,22.37,25.999999,96,32,22.37,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+7,digits,metacarpals,bone-bone,baseline,1,22.37,25.999999,96,36,22.37,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+8,carpus,metacarpals,bone-bone,baseline,0,26.0,29.849999,102,32,26.0,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+8,digits,metacarpals,bone-bone,baseline,1,26.0,29.849999,102,36,26.0,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+9,carpus,metacarpals,bone-bone,baseline,0,29.85,32.949999,77,32,29.85,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+9,digits,metacarpals,bone-bone,baseline,1,29.85,32.949999,77,36,29.85,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+10,carpus,metacarpals,bone-bone,baseline,0,32.95,36.469999,90,32,32.95,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+10,digits,metacarpals,bone-bone,baseline,1,32.95,36.469999,90,36,32.95,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+11,carpus,metacarpals,bone-bone,baseline,0,36.47,40.139999,109,32,36.47,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+11,digits,metacarpals,bone-bone,baseline,1,36.47,40.139999,109,36,36.47,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+12,carpus,metacarpals,bone-bone,baseline,0,40.14,43.749999,107,32,40.14,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+12,digits,metacarpals,bone-bone,baseline,1,40.14,43.749999,107,36,40.14,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+13,carpus,metacarpals,bone-bone,baseline,0,43.75,47.519999,111,32,43.75,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+13,digits,metacarpals,bone-bone,baseline,1,43.75,47.519999,111,36,43.75,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+14,carpus,metacarpals,bone-bone,baseline,0,47.52,51.139999,107,32,47.52,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+14,digits,metacarpals,bone-bone,baseline,1,47.52,51.139999,107,36,47.52,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+15,carpus,metacarpals,bone-bone,baseline,0,51.14,54.839999,109,32,51.14,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+15,digits,metacarpals,bone-bone,baseline,1,51.14,54.839999,109,36,51.14,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+16,carpus,metacarpals,bone-bone,baseline,0,54.84,58.679999,116,32,54.84,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+16,digits,metacarpals,bone-bone,baseline,1,54.84,58.679999,116,36,54.84,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+17,carpus,metacarpals,bone-bone,baseline,0,58.68,61.899999,86,32,58.68,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+17,digits,metacarpals,bone-bone,baseline,1,58.68,61.899999,86,36,58.68,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+18,carpus,metacarpals,bone-bone,baseline,0,61.9,64.729999,70,32,61.9,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+18,digits,metacarpals,bone-bone,baseline,1,61.9,64.729999,70,36,61.9,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+19,carpus,metacarpals,bone-bone,baseline,0,64.73,67.559999,70,32,64.73,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+19,digits,metacarpals,bone-bone,baseline,1,64.73,67.559999,70,36,64.73,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+20,carpus,metacarpals,bone-bone,baseline,0,67.56,70.249999,67,32,67.56,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+20,digits,metacarpals,bone-bone,baseline,1,67.56,70.249999,67,36,67.56,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+21,carpus,metacarpals,bone-bone,baseline,0,70.25,73.99,92,32,70.25,BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。
+21,digits,metacarpals,bone-bone,baseline,1,70.25,73.99,92,36,70.25,BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。
+8,distal,temporary-wire,fragment-instrument,expected,84,26.875,29.849999,78,110,28.125,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+8,radius,temporary-wire,fragment-instrument,expected,85,28.041666667,29.849999,48,58,28.125,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+9,distal,temporary-wire,fragment-instrument,expected,84,29.85,32.949999,77,108,29.85,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+9,radius,temporary-wire,fragment-instrument,expected,85,29.85,32.949999,77,56,29.85,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+10,distal,temporary-wire,fragment-instrument,expected,84,32.95,36.469999,90,108,32.95,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+10,radius,temporary-wire,fragment-instrument,expected,85,32.95,36.469999,90,56,32.95,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+10,plate-temp,radius,fragment-instrument,expected,101,35.491666667,36.469999,26,50,35.658333333,掌侧钢板第6孔定位针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+11,distal,temporary-wire,fragment-instrument,expected,84,36.47,40.139999,109,108,36.47,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+11,plate-temp,radius,fragment-instrument,expected,101,36.47,40.139999,109,50,36.47,掌侧钢板第6孔定位针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+11,radius,temporary-wire,fragment-instrument,expected,85,36.47,40.139999,109,56,36.47,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+11,distal,plate-wire-1,fragment-instrument,expected,86,36.72,39.886666667,94,48,36.72,掌侧钢板第1孔导针，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+11,distal,plate-drill-1,fragment-instrument,expected,87,37.428333333,37.845,13,134,37.428333333,掌侧钢板第1孔空心钻工作段，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+11,distal,plate-screw-1,implant-bone,expected,88,39.095,40.139999,31,108,39.261666667,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+12,distal,plate-screw-1,implant-bone,expected,88,40.14,43.749999,107,104,40.14,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+12,distal,temporary-wire,fragment-instrument,expected,84,40.14,43.749999,107,108,40.14,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+12,plate-temp,radius,fragment-instrument,expected,101,40.14,43.749999,107,50,40.14,掌侧钢板第6孔定位针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+12,radius,temporary-wire,fragment-instrument,expected,85,40.14,43.749999,107,56,40.14,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+12,distal,plate-wire-2,fragment-instrument,expected,89,40.39,43.515,93,48,40.39,掌侧钢板第2孔导针，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+12,distal,plate-drill-2,fragment-instrument,expected,90,41.056666667,41.473333333,13,134,41.098333333,掌侧钢板第2孔空心钻工作段，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+12,distal,plate-screw-2,implant-bone,expected,91,42.723333333,43.749999,30,106,42.765,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+13,distal,plate-screw-1,implant-bone,expected,88,43.75,47.519999,111,104,43.75,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+13,distal,plate-screw-2,implant-bone,expected,91,43.75,47.519999,111,106,43.75,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+13,distal,temporary-wire,fragment-instrument,expected,84,43.75,47.519999,111,108,43.75,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+13,plate-temp,radius,fragment-instrument,expected,101,43.75,47.519999,111,50,43.75,掌侧钢板第6孔定位针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+13,radius,temporary-wire,fragment-instrument,expected,85,43.75,47.519999,111,56,43.75,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+13,distal,plate-wire-3,fragment-instrument,expected,92,44.0,47.291666667,97,56,47.291666667,掌侧钢板第3孔导针，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+13,distal,plate-drill-3,fragment-instrument,expected,93,44.708333333,45.166666667,14,154,44.75,掌侧钢板第3孔空心钻工作段，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+13,distal,plate-screw-3,implant-bone,expected,94,46.458333333,47.519999,31,144,46.791666667,掌侧钢板第3孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+14,distal,plate-screw-1,implant-bone,expected,88,47.52,51.139999,107,104,47.52,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+14,distal,plate-screw-2,implant-bone,expected,91,47.52,51.139999,107,106,47.52,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+14,distal,plate-screw-3,implant-bone,expected,94,47.52,51.139999,107,140,47.52,掌侧钢板第3孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+14,distal,temporary-wire,fragment-instrument,expected,84,47.52,51.139999,107,108,47.52,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+14,plate-temp,radius,fragment-instrument,expected,101,47.52,51.139999,107,50,47.52,掌侧钢板第6孔定位针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+14,radius,temporary-wire,fragment-instrument,expected,85,47.52,51.139999,107,56,47.52,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+14,plate-wire-4,radius,fragment-instrument,expected,95,47.77,50.895,93,54,47.811666667,掌侧钢板第4孔导针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+14,plate-drill-4,radius,fragment-instrument,expected,96,48.478333333,48.853333333,12,136,48.478333333,掌侧钢板第4孔空心钻工作段，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+14,plate-screw-4,radius,implant-bone,expected,97,50.145,51.139999,29,108,50.311666667,掌侧钢板第4孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+15,distal,plate-screw-1,implant-bone,expected,88,51.14,54.839999,109,104,51.14,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+15,distal,plate-screw-2,implant-bone,expected,91,51.14,54.839999,109,106,51.14,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+15,distal,plate-screw-3,implant-bone,expected,94,51.14,54.839999,109,140,51.14,掌侧钢板第3孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+15,distal,temporary-wire,fragment-instrument,expected,84,51.14,54.839999,109,108,51.14,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+15,plate-screw-4,radius,implant-bone,expected,97,51.14,54.839999,109,106,51.14,掌侧钢板第4孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+15,plate-temp,radius,fragment-instrument,expected,101,51.14,54.839999,109,50,51.14,掌侧钢板第6孔定位针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+15,radius,temporary-wire,fragment-instrument,expected,85,51.14,54.839999,109,56,51.14,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+15,plate-wire-5,radius,fragment-instrument,expected,98,51.39,54.598333333,95,50,51.431666667,掌侧钢板第5孔导针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+15,plate-drill-5,radius,fragment-instrument,expected,99,52.098333333,52.515,13,136,52.14,掌侧钢板第5孔空心钻工作段，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+15,plate-screw-5,radius,implant-bone,expected,100,53.848333333,54.839999,29,108,54.181666667,掌侧钢板第5孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+16,distal,plate-screw-1,implant-bone,expected,88,54.84,58.679999,116,104,54.84,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+16,distal,plate-screw-2,implant-bone,expected,91,54.84,58.679999,116,106,54.84,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+16,distal,plate-screw-3,implant-bone,expected,94,54.84,58.679999,116,140,54.84,掌侧钢板第3孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+16,distal,temporary-wire,fragment-instrument,expected,84,54.84,58.679999,116,108,54.84,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+16,plate-screw-4,radius,implant-bone,expected,97,54.84,58.679999,116,106,54.84,掌侧钢板第4孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+16,plate-screw-5,radius,implant-bone,expected,100,54.84,58.679999,116,106,54.84,掌侧钢板第5孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+16,plate-temp,radius,fragment-instrument,expected,101,54.84,54.883008,3,50,54.84,掌侧钢板第6孔定位针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+16,radius,temporary-wire,fragment-instrument,expected,85,54.84,58.679999,116,56,54.84,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+16,plate-wire-6,radius,fragment-instrument,expected,102,55.423333333,58.423333333,90,50,55.423333333,掌侧钢板第6孔导针，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+16,plate-drill-6,radius,fragment-instrument,expected,103,56.09,56.465,12,136,56.09,掌侧钢板第6孔空心钻工作段，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+16,plate-screw-6,radius,implant-bone,expected,104,57.715,58.679999,29,108,57.798333333,掌侧钢板第6孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+17,distal,plate-screw-1,implant-bone,expected,88,58.68,61.899999,86,104,58.68,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+17,distal,plate-screw-2,implant-bone,expected,91,58.68,61.899999,86,106,58.68,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+17,distal,plate-screw-3,implant-bone,expected,94,58.68,61.899999,86,140,58.68,掌侧钢板第3孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+17,distal,temporary-wire,fragment-instrument,expected,84,58.68,61.055,63,110,60.055,临时克氏针仅允许针体和尖端沿桡骨远段入口和断面的局部通道进出或留置。 教学接触示意，待医学审核。
+17,plate-screw-4,radius,implant-bone,expected,97,58.68,61.899999,86,106,58.68,掌侧钢板第4孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+17,plate-screw-5,radius,implant-bone,expected,100,58.68,61.899999,86,106,58.68,掌侧钢板第5孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+17,plate-screw-6,radius,implant-bone,expected,104,58.68,61.899999,86,108,58.68,掌侧钢板第6孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+17,radius,temporary-wire,fragment-instrument,expected,85,58.68,60.096666667,38,58,60.055,临时克氏针仅允许针体和尖端沿桡骨近段断面的局部通道进出或留置。 教学接触示意，待医学审核。
+18,distal,plate-screw-1,implant-bone,expected,88,61.9,64.729999,70,104,61.9,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+18,distal,plate-screw-2,implant-bone,expected,91,61.9,64.729999,70,106,61.9,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+18,distal,plate-screw-3,implant-bone,expected,94,61.9,64.729999,70,140,61.9,掌侧钢板第3孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+18,plate-screw-4,radius,implant-bone,expected,97,61.9,64.729999,70,106,61.9,掌侧钢板第4孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+18,plate-screw-5,radius,implant-bone,expected,100,61.9,64.729999,70,106,61.9,掌侧钢板第5孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+18,plate-screw-6,radius,implant-bone,expected,104,61.9,64.729999,70,108,61.9,掌侧钢板第6孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+19,distal,plate-screw-1,implant-bone,expected,88,64.73,67.559999,70,104,64.73,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+19,distal,plate-screw-2,implant-bone,expected,91,64.73,67.559999,70,106,64.73,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+19,distal,plate-screw-3,implant-bone,expected,94,64.73,67.559999,70,140,64.73,掌侧钢板第3孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+19,plate-screw-4,radius,implant-bone,expected,97,64.73,67.559999,70,106,64.73,掌侧钢板第4孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+19,plate-screw-5,radius,implant-bone,expected,100,64.73,67.559999,70,106,64.73,掌侧钢板第5孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+19,plate-screw-6,radius,implant-bone,expected,104,64.73,67.559999,70,108,64.73,掌侧钢板第6孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+20,distal,plate-screw-1,implant-bone,expected,88,67.56,70.249999,67,104,67.56,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+20,distal,plate-screw-2,implant-bone,expected,91,67.56,70.249999,67,106,67.56,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+20,distal,plate-screw-3,implant-bone,expected,94,67.56,70.249999,67,140,67.56,掌侧钢板第3孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+20,plate-screw-4,radius,implant-bone,expected,97,67.56,70.249999,67,106,67.56,掌侧钢板第4孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+20,plate-screw-5,radius,implant-bone,expected,100,67.56,70.249999,67,106,67.56,掌侧钢板第5孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+20,plate-screw-6,radius,implant-bone,expected,104,67.56,70.249999,67,108,67.56,掌侧钢板第6孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+21,distal,plate-screw-1,implant-bone,expected,88,70.25,73.99,92,104,70.25,掌侧钢板第1孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+21,distal,plate-screw-2,implant-bone,expected,91,70.25,73.99,92,106,70.25,掌侧钢板第2孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+21,distal,plate-screw-3,implant-bone,expected,94,70.25,73.99,92,140,70.25,掌侧钢板第3孔锁定螺钉钉杆，仅限桡骨远段入口皮质。 教学接触示意，待医学审核。
+21,plate-screw-4,radius,implant-bone,expected,97,70.25,73.99,92,106,70.25,掌侧钢板第4孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+21,plate-screw-5,radius,implant-bone,expected,100,70.25,73.99,92,106,70.25,掌侧钢板第5孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。
+21,plate-screw-6,radius,implant-bone,expected,104,70.25,73.99,92,108,70.25,掌侧钢板第6孔锁定螺钉钉杆，仅限桡骨近段入口皮质。 教学接触示意，待医学审核。

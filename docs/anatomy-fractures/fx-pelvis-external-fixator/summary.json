@@ -1,0 +1,70 @@
+{
+  "id": "fx-pelvis-external-fixator",
+  "mode": "all",
+  "startedAt": "2026-12-29T21:45:34.975Z",
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11"
+  ],
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "board": {
+        "title": "骨盆骨折 · 外固定支架固定",
+        "shots": 22,
+        "duration": 74.55,
+        "url": "/assets/anatomy-procedure-fx-pelvis-external-fixator-1974d9bbb2cedc88.json",
+        "bytes": 18487,
+        "sha256": "1974d9bbb2cedc88acfd8f1550fe0ffc526266ff3279418f29ba519663f6030e"
+      },
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflowPx": 0,
+      "screenshots": 120,
+      "fps": 59.984,
+      "effectiveFps": 59.988,
+      "frames": 4473,
+      "maxGapMs": 46.3,
+      "over800ms": 0,
+      "metTarget": false,
+      "modelBytes": 837568,
+      "transferBytes": 2680074,
+      "errors": [],
+      "warnings": [
+        "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'.",
+        "Measured update rate below target 60"
+      ]
+    },
+    {
+      "view": "mobile",
+      "ok": true,
+      "board": {
+        "title": "骨盆骨折 · 外固定支架固定",
+        "shots": 22,
+        "duration": 74.55,
+        "url": "/assets/anatomy-procedure-fx-pelvis-external-fixator-1974d9bbb2cedc88.json",
+        "bytes": 18487,
+        "sha256": "1974d9bbb2cedc88acfd8f1550fe0ffc526266ff3279418f29ba519663f6030e"
+      },
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflowPx": 0,
+      "screenshots": 120,
+      "fps": 59.973,
+      "effectiveFps": 59.975,
+      "frames": 4472,
+      "maxGapMs": 49.1,
+      "over800ms": 0,
+      "metTarget": true,
+      "modelBytes": 837568,
+      "transferBytes": 2680074,
+      "errors": [],
+      "warnings": [
+        "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'."
+      ]
+    }
+  ],
+  "method": "Visible 1x playback. FPS = (post-render data-frame batches - 1) over first-to-last interval, not physical display FPS. Effective FPS includes startup. Per-shot bins use storyboard seconds. Per-second bins use wall time. Device scale factor 1, touch viewport is simulated. Resource Timing transfer includes response overhead. Zero may indicate cache or missing timing permission. Screenshots run separately.",
+  "chrome": "159.0.8154.113",
+  "ok": true,
+  "endedAt": "2026-12-29T21:48:30.344Z"
+}

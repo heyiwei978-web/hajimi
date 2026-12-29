@@ -1,0 +1,66 @@
+{
+  "id": "fx-pelvis-external-fixator",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "骨盆骨折 · 外固定支架固定",
+    "url": "/assets/anatomy-procedure-fx-pelvis-external-fixator-1974d9bbb2cedc88.json",
+    "sha256": "1974d9bbb2cedc88acfd8f1550fe0ffc526266ff3279418f29ba519663f6030e",
+    "shots": 22,
+    "duration": 74.55
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T21:48:31.443Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2279,
+          "seconds": 75.967,
+          "bytes": 27532978,
+          "sha256": "2bf05069f9ff0c7caf52279d9c9bb01acd9dfecc70923c32c746bfaa0ac55c3f"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2279,
+          "seconds": 75.967,
+          "bytes": 24989203,
+          "sha256": "d537b822eda06d6db78916f93f662c5eefc549dacce1650b39f5204d11c0a3ea"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 22,
+      "elapsedMs": 74571.8
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T21:50:03.599Z"
+}

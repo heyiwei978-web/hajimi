@@ -1,0 +1,655 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "p2",
+      "time": 0.01,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "右膝 · 股骨与胫骨",
+      "sha256": "2bdd8f4cd57e9a412d22e378d5fceb71713d6c5d1a3dc7b13c1f3cc72f4122c4",
+      "file": "desktop/01-000.01-p2.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "p29",
+      "time": 0.15,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "右膝 · 股骨与胫骨",
+      "sha256": "34f0d3d8a6d13dfa42eac20a0fa36972ae75f707a0b29f3ae4c098777c4f9be0",
+      "file": "desktop/01-000.15-p29.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "overview",
+      "time": 0.22,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "右膝 · 股骨与胫骨",
+      "sha256": "8ed495c5f8715d3b169a3c0a9a2819148eb0b41026ec9b681672ccef7f438371",
+      "file": "desktop/01-000.22-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "p57",
+      "time": 0.29,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "右膝 · 股骨与胫骨",
+      "sha256": "0155ce6ed6ef7c501d9a11c2463f236fc6e5f162b2efcb4c5a18c1535a0b33ba",
+      "file": "desktop/01-000.29-p57.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "p107",
+      "time": 0.54,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "右膝 · 股骨与胫骨",
+      "sha256": "57ca392db88712c557c0f7b6bc87d04bd9dd81eacdd408c421fd6f32a6e461ee",
+      "file": "desktop/01-000.54-p107.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "chain",
+      "time": 0.94,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "股四头肌腱 · 髌骨 · 髌韧带",
+      "sha256": "51e6737a1c27a8a9d1509d3a28f76e76ac1b325fa6c620a9354480447d3f26d8",
+      "file": "desktop/01-000.94-chain.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "trace",
+      "time": 1.63,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "股四头肌腱 · 髌骨 · 髌韧带",
+      "sha256": "9f9fd11505a47b22f1605095a46b00ab5f1fa35473319edf3c4a53a190cf50c6",
+      "file": "desktop/01-001.63-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "trace",
+      "time": 2.03,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "股四头肌腱 · 髌骨 · 髌韧带",
+      "sha256": "1082b2d3c584a2f1ea08e24fbf8f84eb0473d0660c245a3775480fae23303ce5",
+      "file": "desktop/01-002.03-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "mid",
+      "time": 2.5,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "5ce0335ae971a7c292963ca085871dab1c508664359945a7760af729069bfd01",
+      "file": "desktop/01-002.50-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "split",
+      "time": 3.25,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "fe99f9efc08e61f6d6713c940a9b7030a3fd6fe921c24eeb7c191541ea363713",
+      "file": "desktop/01-003.25-split.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "key",
+      "time": 3.4,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "ce9a4c7304cfefb99477200929e2daf576938270f7dc232a88665f3117dd7344",
+      "file": "desktop/01-003.40-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "p887",
+      "time": 4.44,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "高亮点随两段分离",
+      "sha256": "e1af3665c7c9077fb6d681d111a40775a7c37630eecdb53a98db3e6d26f6bcb2",
+      "file": "desktop/01-004.44-p887.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "gap",
+      "time": 4.5,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "高亮点随两段分离",
+      "sha256": "352d8cfc33e39f41e15986be1b3bced9a13e325158cfe7cb061e12075764017e",
+      "file": "desktop/01-004.50-gap.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "p942",
+      "time": 4.71,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "高亮点随两段分离",
+      "sha256": "ccb5916263d3e9aaaf4858d311f9a01e3b71cc49241de7bd05c43201ebcf9530",
+      "file": "desktop/01-004.71-p942.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "p974",
+      "time": 4.87,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "高亮点随两段分离",
+      "sha256": "25c293389ae1e8e3b4930882e823f62b1b85239b84179c4513c606be7fa3ae7b",
+      "file": "desktop/01-004.87-p974.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "p998",
+      "time": 4.99,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "高亮点随两段分离",
+      "sha256": "829a5d13bf4fc52193c5f44b5632c437f4664606f89e032c07d6d82e410ac4b0",
+      "file": "desktop/01-004.99-p998.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "p2",
+      "time": 5.01,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "420606ecdd74ee5baa7b6d9feaa6b323d303b29263cdffffe4f55e057e8355ca",
+      "file": "desktop/02-005.01-p2.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "p29",
+      "time": 5.09,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "e8dae30ff67de32e5705b4cb0f9885eb239ecf05aa1e019e5b5e3da5b4796d46",
+      "file": "desktop/02-005.09-p29.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "before",
+      "time": 5.11,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "403ad78b602152c39725259a568bde791acf7c16b30d9a89eb46d7e5c838ccb9",
+      "file": "desktop/02-005.11-before.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "p57",
+      "time": 5.17,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "8839c8b94ce8ad0c8a21323dbab23d3a88d6743ffab3c3124be804f096dafb8f",
+      "file": "desktop/02-005.17-p57.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "p107",
+      "time": 5.32,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "a1c1dc2fb756e5419e8ad28aedb4b723d477b7f06edc2024d603219e225ab0e2",
+      "file": "desktop/02-005.32-p107.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "mid",
+      "time": 6.5,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "c6b0f42f0b67a9fc699e6221b5bcfb53d710d9acd8d1f23841db4f82d8fc31f6",
+      "file": "desktop/02-006.50-mid.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "p887",
+      "time": 7.66,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "d71485a034306f108979f55e755c549a4d6a4ad9eeb857bdd1e6c6069d7e05bc",
+      "file": "desktop/02-007.66-p887.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "p942",
+      "time": 7.83,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "eb66b1746a2deb4b2f1e214f11a9ff55946323a115f845748a75656fabc579a6",
+      "file": "desktop/02-007.83-p942.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "after",
+      "time": 7.9,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "f7ddb5c4d6b5cb8753fca521a7934ff0bc00f1338ac635912aa11e57159940c0",
+      "file": "desktop/02-007.90-after.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "p974",
+      "time": 7.92,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "58e2b2de16d358817767da25dbd394a36440693f06d37464a42f8bdb76201aa5",
+      "file": "desktop/02-007.92-p974.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "p998",
+      "time": 7.99,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "3be19af1ce915c791042435b85fa90e779759dba28d218f4f23e0fba0c4a7824",
+      "file": "desktop/02-007.99-p998.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74905.4,
+    "writes": 4493,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 7.9,
+        "time": 0,
+        "title": "横行骨折与伸膝链"
+      },
+      {
+        "shot": 2,
+        "ms": 5006.9,
+        "time": 5,
+        "title": "膝前正中定位"
+      },
+      {
+        "shot": 3,
+        "ms": 8013.1,
+        "time": 8,
+        "title": "正中皮肤切开"
+      },
+      {
+        "shot": 4,
+        "ms": 11107.6,
+        "time": 11.1,
+        "title": "皮下脂肪分离"
+      },
+      {
+        "shot": 5,
+        "ms": 14124.5,
+        "time": 14.12,
+        "title": "提起筋膜"
+      },
+      {
+        "shot": 6,
+        "ms": 17243.3,
+        "time": 17.24,
+        "title": "髌前纤维层牵开"
+      },
+      {
+        "shot": 7,
+        "ms": 20357.2,
+        "time": 20.35,
+        "title": "髌旁囊显露"
+      },
+      {
+        "shot": 8,
+        "ms": 23558.5,
+        "time": 23.55,
+        "title": "清理血肿与间隙探查"
+      },
+      {
+        "shot": 9,
+        "ms": 27223.1,
+        "time": 27.22,
+        "title": "两极夹持与复位"
+      },
+      {
+        "shot": 10,
+        "ms": 31139.5,
+        "time": 31.14,
+        "title": "髌后关节面对合"
+      },
+      {
+        "shot": 11,
+        "ms": 34241,
+        "time": 34.24,
+        "title": "第一针纵行置入"
+      },
+      {
+        "shot": 12,
+        "ms": 37506.8,
+        "time": 37.5,
+        "title": "第二针平行置入"
+      },
+      {
+        "shot": 13,
+        "ms": 40993.4,
+        "time": 40.99,
+        "title": "钢丝绕过下极"
+      },
+      {
+        "shot": 14,
+        "ms": 44408.9,
+        "time": 44.4,
+        "title": "交叉回绕上极"
+      },
+      {
+        "shot": 15,
+        "ms": 47860.1,
+        "time": 47.85,
+        "title": "双股拧紧与加压"
+      },
+      {
+        "shot": 16,
+        "ms": 51540.2,
+        "time": 51.54,
+        "title": "第一针剪短回弯"
+      },
+      {
+        "shot": 17,
+        "ms": 54856.6,
+        "time": 54.85,
+        "title": "第二针剪短回弯"
+      },
+      {
+        "shot": 18,
+        "ms": 58156.8,
+        "time": 58.15,
+        "title": "正侧位与屈膝复核"
+      },
+      {
+        "shot": 19,
+        "ms": 61125.2,
+        "time": 61.12,
+        "title": "髌旁修复示意"
+      },
+      {
+        "shot": 20,
+        "ms": 64390.7,
+        "time": 64.39,
+        "title": "筋膜与皮下关闭"
+      },
+      {
+        "shot": 21,
+        "ms": 67640.6,
+        "time": 67.64,
+        "title": "皮缘逐针关闭"
+      },
+      {
+        "shot": 22,
+        "ms": 71073.8,
+        "time": 71.07,
+        "title": "屈伸与完成态"
+      }
+    ],
+    "controlEnd": 74.9,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4492,
+    "fps": 59.962,
+    "target": 60,
+    "metTarget": false,
+    "effectiveFps": 59.969,
+    "firstFrameMs": 7.9,
+    "maxGapMs": 57.5,
+    "p95GapMs": 18.2,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5,
+        "seconds": 5,
+        "title": "横行骨折与伸膝链",
+        "frames": 300,
+        "fps": 60,
+        "maxGapMs": 19.1
+      },
+      {
+        "number": 2,
+        "start": 5,
+        "end": 8,
+        "seconds": 3,
+        "title": "膝前正中定位",
+        "frames": 178,
+        "fps": 59.333,
+        "maxGapMs": 57.5
+      },
+      {
+        "number": 3,
+        "start": 8,
+        "end": 11.09,
+        "seconds": 3.09,
+        "title": "正中皮肤切开",
+        "frames": 186,
+        "fps": 60.194,
+        "maxGapMs": 18.7
+      },
+      {
+        "number": 4,
+        "start": 11.09,
+        "end": 14.11,
+        "seconds": 3.02,
+        "title": "皮下脂肪分离",
+        "frames": 181,
+        "fps": 59.934,
+        "maxGapMs": 20
+      },
+      {
+        "number": 5,
+        "start": 14.11,
+        "end": 17.22,
+        "seconds": 3.11,
+        "title": "提起筋膜",
+        "frames": 187,
+        "fps": 60.129,
+        "maxGapMs": 20.2
+      },
+      {
+        "number": 6,
+        "start": 17.22,
+        "end": 20.35,
+        "seconds": 3.13,
+        "title": "髌前纤维层牵开",
+        "frames": 187,
+        "fps": 59.744,
+        "maxGapMs": 20.4
+      },
+      {
+        "number": 7,
+        "start": 20.35,
+        "end": 23.55,
+        "seconds": 3.2,
+        "title": "髌旁囊显露",
+        "frames": 192,
+        "fps": 60,
+        "maxGapMs": 20.8
+      },
+      {
+        "number": 8,
+        "start": 23.55,
+        "end": 27.21,
+        "seconds": 3.66,
+        "title": "清理血肿与间隙探查",
+        "frames": 220,
+        "fps": 60.109,
+        "maxGapMs": 20.2
+      },
+      {
+        "number": 9,
+        "start": 27.21,
+        "end": 31.13,
+        "seconds": 3.92,
+        "title": "两极夹持与复位",
+        "frames": 235,
+        "fps": 59.949,
+        "maxGapMs": 20.8
+      },
+      {
+        "number": 10,
+        "start": 31.13,
+        "end": 34.23,
+        "seconds": 3.1,
+        "title": "髌后关节面对合",
+        "frames": 185,
+        "fps": 59.677,
+        "maxGapMs": 50
+      },
+      {
+        "number": 11,
+        "start": 34.23,
+        "end": 37.5,
+        "seconds": 3.27,
+        "title": "第一针纵行置入",
+        "frames": 196,
+        "fps": 59.939,
+        "maxGapMs": 21.3
+      },
+      {
+        "number": 12,
+        "start": 37.5,
+        "end": 40.97,
+        "seconds": 3.47,
+        "title": "第二针平行置入",
+        "frames": 209,
+        "fps": 60.231,
+        "maxGapMs": 19.5
+      },
+      {
+        "number": 13,
+        "start": 40.97,
+        "end": 44.4,
+        "seconds": 3.43,
+        "title": "钢丝绕过下极",
+        "frames": 205,
+        "fps": 59.767,
+        "maxGapMs": 22.9
+      },
+      {
+        "number": 14,
+        "start": 44.4,
+        "end": 47.85,
+        "seconds": 3.45,
+        "title": "交叉回绕上极",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 21.7
+      },
+      {
+        "number": 15,
+        "start": 47.85,
+        "end": 51.53,
+        "seconds": 3.68,
+        "title": "双股拧紧与加压",
+        "frames": 221,
+        "fps": 60.054,
+        "maxGapMs": 20.9
+      },
+      {
+        "number": 16,
+        "start": 51.53,
+        "end": 54.84,
+        "seconds": 3.31,
+        "title": "第一针剪短回弯",
+        "frames": 199,
+        "fps": 60.121,
+        "maxGapMs": 22.2
+      },
+      {
+        "number": 17,
+        "start": 54.84,
+        "end": 58.15,
+        "seconds": 3.31,
+        "title": "第二针剪短回弯",
+        "frames": 198,
+        "fps": 59.819,
+        "maxGapMs": 18.8
+      },
+      {
+        "number": 18,
+        "start": 58.15,
+        "end": 61.11,
+        "seconds": 2.96,
+        "title": "正侧位与屈膝复核",
+        "frames": 178,
+        "fps": 60.135,
+        "maxGapMs": 19.9
+      },
+      {
+        "number": 19,
+        "start": 61.11,
+        "end": 64.38,
+        "seconds": 3.27,
+        "title": "髌旁修复示意",
+        "frames": 196,
+        "fps": 59.939,
+        "maxGapMs": 20.9
+      },
+      {
+        "number": 20,
+        "start": 64.38,
+        "end": 67.62,
+        "seconds": 3.24,
+        "title": "筋膜与皮下关闭",
+        "frames": 195,
+        "fps": 60.185,
+        "maxGapMs": 21.4
+      },
+      {
+        "number": 21,
+        "start": 67.62,
+        "end": 71.06,
+        "seconds": 3.44,
+        "title": "皮缘逐针关闭",
+        "frames": 206,
+        "fps": 59.884,
+        "maxGapMs": 20.9
+      },
+      {
+        "number": 22,
+        "start": 71.06,
+        "end": 74.9,
+        "seconds": 3.84,
+        "title": "屈伸与完成态",
+        "frames": 231,
+        "fps": 60.156,
+        "maxGapMs": 19.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "reference": "90d9b9f3",
+  "samplesPerShot": 61,
+  "sceneSamples": 15860,
+  "cameraHz": 120,
+  "cameraSteps": 107397,
+  "methods": [
+    "按登记顺序逐部从实际录屏抽查，先看动作和交接，再按每镜前段、中点和尾段复核。第二轮追加修订第 4 例第 8–11 镜，其相机及可见姿态摘要以最终版本为准。非医学审核。",
+    "每镜 61 个等分时点，比较可见带角色标识的网格名称、世界矩阵及 labels、tools 和相机参数的序列摘要。首尾或相邻镜有意改变可见时段的病例另做高频复核。",
+    "同坐标系相邻镜核对前镜终点和后镜起点。每秒至少取 120 个相机间隔，取中心三轴差向量的模及视野两项差值绝对值的最大值，按当前视野高度的百分比计。二阶差分超过 0.7 计入人工复查，此为画面筛查参数。",
+    "峰值字段依次记录镜号、动作、镜内进度和占视野高度百分比。局部放大窗切换单独看画面，不将异坐标直接相减。连续性数值不代表投照或植入位置正确。"
+  ],
+  "cases": [
+    {
+      "queue": 1,
+      "id": "fx-femoral-neck-cannulated-screw",
+      "shots": 22,
+      "note": "13 空心钻换道和 20、21 缝合换口跟拍突跳，已修订并双端重录。",
+      "changedCameraShots": [
+        13,
+        20,
+        21
+      ],
+      "changedVisibleSceneShots": [],
+      "samples": 8964,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        2,
+        "position",
+        0.1417,
+        3.532
+      ],
+      "peakSecondDifference": [
+        5,
+        "fascia",
+        0.3389,
+        0.28
+      ]
+    },
+    {
+      "queue": 2,
+      "id": "fx-intertrochanteric-pfna",
+      "shots": 22,
+      "note": "复查 22 镜及 8,970 个镜头插值点，未见同一坐标系硬切。重点查看刀片、远端锁定和尾帽。保留原版。",
+      "changedCameraShots": [],
+      "changedVisibleSceneShots": [],
+      "samples": 8970,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        2,
+        "position",
+        0.1548,
+        3.201
+      ],
+      "peakSecondDifference": [
+        2,
+        "position",
+        0.006,
+        0.125
+      ]
+    },
+    {
+      "queue": 3,
+      "id": "fx-femoral-shaft-imn",
+      "shots": 22,
+      "note": "第 13–15 镜在瞄准、换钻和退架之间平滑释放跟拍。首尾两镜保留邻近膝部结构，末 0.4 秒不再淡出。姿态复核见 endpoint-review。",
+      "changedCameraShots": [
+        13,
+        14,
+        15
+      ],
+      "changedVisibleSceneShots": [
+        1,
+        22
+      ],
+      "endpointCheck": {
+        "q": 3,
+        "points": 2320,
+        "changes": {
+          "UM2": {
+            "first": 46,
+            "boundary": 0,
+            "last": 48
+          },
+          "UM3": {
+            "first": 46,
+            "boundary": 0,
+            "last": 48
+          },
+          "UM4": {
+            "first": 46,
+            "boundary": 0,
+            "last": 48
+          }
+        },
+        "otherPoseDifferences": 0
+      },
+      "samples": 8970,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        18,
+        "cap",
+        0.1317,
+        5.949
+      ],
+      "peakSecondDifference": [
+        12,
+        "nail",
+        0.2754,
+        0.277
+      ]
+    },
+    {
+      "queue": 4,
+      "id": "fx-tibial-plateau-plate",
+      "shots": 22,
+      "note": "第 1、22 镜休止时保留股骨、髌骨和半月板。第 8–11 镜连续显示半月板，抬升、植骨、临时固定、复位之间不再反复隐现。",
+      "changedCameraShots": [],
+      "changedVisibleSceneShots": [
+        1,
+        8,
+        9,
+        10,
+        11,
+        22
+      ],
+      "endpointCheck": {
+        "q": 4,
+        "points": 3831,
+        "changes": {
+          "UM1": {
+            "first": 46,
+            "boundary": 0,
+            "last": 48
+          },
+          "UM4": {
+            "first": 46,
+            "boundary": 0,
+            "last": 48
+          },
+          "UM8": {
+            "first": 46,
+            "boundary": 284,
+            "last": 48
+          }
+        },
+        "otherPoseDifferences": 0
+      },
+      "samples": 8998,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        10,
+        "pin",
+        0.1342,
+        1.691
+      ],
+      "peakSecondDifference": [
+        10,
+        "pin",
+        0.2582,
+        0.068
+      ]
+    },
+    {
+      "queue": 5,
+      "id": "fx-ankle-orif",
+      "shots": 22,
+      "note": "复查双侧切口及过渡、外踝板和内踝双钉，8,970 个相机样本无同坐标系硬切，保留原版。",
+      "changedCameraShots": [],
+      "changedVisibleSceneShots": [],
+      "samples": 8970,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        1,
+        "break",
+        0.1571,
+        1.703
+      ],
+      "peakSecondDifference": [
+        1,
+        "break",
+        0.0698,
+        0.059
+      ]
+    },
+    {
+      "queue": 6,
+      "id": "fx-distal-radius-plate",
+      "shots": 21,
+      "note": "复查腕掌同动、掌侧板近端与远端钻入及投影，8,886 个相机样本无同坐标系硬切。缺同源掌侧软组织，保留骨骼版。",
+      "changedCameraShots": [],
+      "changedVisibleSceneShots": [],
+      "samples": 8886,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        1,
+        "break",
+        0.1394,
+        2.809
+      ],
+      "peakSecondDifference": [
+        1,
+        "break",
+        0.1825,
+        0.172
+      ]
+    },
+    {
+      "queue": 7,
+      "id": "fx-proximal-humerus-plate",
+      "shots": 22,
+      "note": "第 11–14、16–18 镜测深时保持板孔居中，换钻、读尺与置钉之间逐渐恢复跟拍，末孔留出撤定位针的时间。",
+      "changedCameraShots": [
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18
+      ],
+      "changedVisibleSceneShots": [],
+      "samples": 9003,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        1,
+        "break",
+        0.1364,
+        2.404
+      ],
+      "peakSecondDifference": [
+        1,
+        "break",
+        0.1814,
+        0.146
+      ]
+    },
+    {
+      "queue": 8,
+      "id": "fx-clavicle-plate",
+      "shots": 20,
+      "note": "回看双钳夹持、楔形骨块和上方板六个通道。8,822 个镜头样本无同坐标系硬切，缺深面组织，未作安全区演示。",
+      "changedCameraShots": [],
+      "changedVisibleSceneShots": [],
+      "samples": 8822,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        8,
+        "hold",
+        0.1378,
+        2.636
+      ],
+      "peakSecondDifference": [
+        8,
+        "hold",
+        0.2556,
+        0.111
+      ]
+    },
+    {
+      "queue": 9,
+      "id": "fx-forearm-both-bone-plate",
+      "shots": 21,
+      "note": "复查两板加压孔、尺侧补钉和桡骨弓投影。8,892 个镜头样本无同坐标系硬切。保留骨骼版。",
+      "changedCameraShots": [],
+      "changedVisibleSceneShots": [],
+      "samples": 8892,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        19,
+        "confirm",
+        0.17,
+        2.447
+      ],
+      "peakSecondDifference": [
+        19,
+        "confirm",
+        0.0067,
+        0.095
+      ]
+    },
+    {
+      "queue": 10,
+      "id": "fx-patella-tension-band",
+      "shots": 22,
+      "note": "第 1、2 镜将股四头肌腱和髌韧带作为连续显露时段，从首帧至膝前定位持续显示，进入切口前再退出。姿态复核见 endpoint-review。",
+      "changedCameraShots": [],
+      "changedVisibleSceneShots": [
+        1,
+        2
+      ],
+      "endpointCheck": {
+        "q": 10,
+        "points": 2182,
+        "changes": {
+          "UM13": {
+            "first": 46,
+            "boundary": 94
+          },
+          "UM14": {
+            "first": 46,
+            "boundary": 94
+          }
+        },
+        "otherPoseDifferences": 0
+      },
+      "samples": 8997,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        9,
+        "reduce",
+        0.1125,
+        1.646
+      ],
+      "peakSecondDifference": [
+        9,
+        "reduce",
+        0.2166,
+        0.066
+      ]
+    },
+    {
+      "queue": 11,
+      "id": "fx-calcaneus-plate",
+      "shots": 22,
+      "note": "复看两针牵开、L 形皮瓣、后关节面与外侧板，保留原有全足开场和终态。8,972 个镜头样本无同坐标系硬切。",
+      "changedCameraShots": [],
+      "changedVisibleSceneShots": [],
+      "samples": 8972,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        10,
+        "tug",
+        0.1133,
+        1.416
+      ],
+      "peakSecondDifference": [
+        10,
+        "tug",
+        0.0044,
+        0.055
+      ]
+    },
+    {
+      "queue": 12,
+      "id": "fx-pelvis-external-fixator",
+      "shots": 22,
+      "note": "复看骨盆带、针杆夹锁紧过程和三向投影，8,953 个镜头样本无同坐标系硬切。下腹安全间隙仍无法验证。",
+      "changedCameraShots": [],
+      "changedVisibleSceneShots": [],
+      "samples": 8953,
+      "discontinuousBoundaries": [],
+      "abruptSamples": 0,
+      "peak": [
+        18,
+        "confirm",
+        0.1801,
+        3.931
+      ],
+      "peakSecondDifference": [
+        12,
+        "pelvicBar",
+        0.1977,
+        0.187
+      ]
+    }
+  ],
+  "contentCommit": "271e12327ab146ba97b9f325e682bbc2d2f11bb4",
+  "decode": {
+    "method": "完整解码所有本机静音 MP4，30 fps。操作区裁剪 850 × 514，左上角坐标 96、144。用 FFmpeg 检查 -57 dB 下至少 0.8 秒的静止段，另对 300 × 182 灰度图逐帧统计连续相同帧。此项不判断解剖关系或器械动作。",
+    "rows": [
+      {
+        "case": 1,
+        "file": "01-股骨颈骨折/01-股骨颈空心钉-复核版.mp4",
+        "frames": 2241,
+        "identicalFramesInARow": 2,
+        "freezeEvents": []
+      },
+      {
+        "case": 1,
+        "file": "01-股骨颈骨折/01-股骨颈空心钉-教学预览.mp4",
+        "frames": 2241,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 2,
+        "file": "02-股骨粗隆间骨折/02-PFNA-教学预览.mp4",
+        "frames": 2243,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 3,
+        "file": "03-股骨干骨折/03-顺行髓内钉-复核版.mp4",
+        "frames": 2243,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 3,
+        "file": "03-股骨干骨折/03-顺行髓内钉-教学预览.mp4",
+        "frames": 2243,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 4,
+        "file": "04-胫骨平台骨折/04-胫骨平台钢板-教学预览.mp4",
+        "frames": 2249,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 4,
+        "file": "04-胫骨平台骨折/04-胫骨平台钢板-连续复核版.mp4",
+        "frames": 2249,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 5,
+        "file": "05-双踝骨折/05-双踝钢板与空心钉-教学预览.mp4",
+        "frames": 2243,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 6,
+        "file": "06-桡骨远端骨折/06-掌侧锁定板-教学预览.mp4",
+        "frames": 2220,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 7,
+        "file": "07-肱骨近端骨折/07-肱骨近端锁定板-复核版.mp4",
+        "frames": 2248,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 7,
+        "file": "07-肱骨近端骨折/07-肱骨近端锁定板-教学预览.mp4",
+        "frames": 2248,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 8,
+        "file": "08-锁骨骨折/08-锁骨上方钢板-教学预览.mp4",
+        "frames": 2204,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 9,
+        "file": "09-尺桡骨双骨折/09-尺桡骨双板加压-教学预览.mp4",
+        "frames": 2223,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 10,
+        "file": "10-髌骨骨折/10-髌骨张力带-复核版.mp4",
+        "frames": 2247,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 10,
+        "file": "10-髌骨骨折/10-髌骨张力带-教学预览.mp4",
+        "frames": 2247,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 11,
+        "file": "11-跟骨骨折/11-跟骨外侧钢板-教学预览.mp4",
+        "frames": 2242,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      },
+      {
+        "case": 12,
+        "file": "12-骨盆环骨折/12-骨盆外固定架-教学预览.mp4",
+        "frames": 2237,
+        "identicalFramesInARow": 1,
+        "freezeEvents": []
+      }
+    ]
+  },
+  "checks": {
+    "desktopWidth": 1366,
+    "phoneWidth": 390,
+    "linkedShotsPerWidth": 452,
+    "stillLinksPerWidth": 2930,
+    "standaloneArchive": "dfc35da76396719cda219417ea4fb664127cf606bde6b4810edea31fdbc50156",
+    "animatedAssets": 69,
+    "modelBytesAdded": 0
+  }
+}

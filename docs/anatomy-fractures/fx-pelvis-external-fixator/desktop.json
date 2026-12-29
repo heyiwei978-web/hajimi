@@ -1,0 +1,1585 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "前后环损伤",
+      "why": "overview",
+      "time": 0.25,
+      "caption": "右耻骨上下支断裂伴骶髂区移位示意",
+      "tools": "仰卧位 · 骨盆环",
+      "sha256": "cb65cf103a9611f10333faf4423643d1966bdf6530cd43b53ad30d2b76b13b92",
+      "file": "desktop/01-000.25-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前后环损伤",
+      "why": "overview",
+      "time": 0.44,
+      "caption": "右耻骨上下支断裂伴骶髂区移位示意",
+      "tools": "仰卧位 · 骨盆环",
+      "sha256": "e42ca7e0bbfbe0c6234123461b6f9560cb30f98aa9c66470ff4d689770daaebf",
+      "file": "desktop/01-000.44-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前后环损伤",
+      "why": "trace",
+      "time": 1.69,
+      "caption": "右耻骨上下支断裂伴骶髂区移位示意",
+      "tools": "急诊处置示意",
+      "sha256": "2b00d103dd74ddb3ec24c9bd0e245369ed32be87f783bb7670000e3d644586a2",
+      "file": "desktop/01-001.69-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前后环损伤",
+      "why": "trace",
+      "time": 1.77,
+      "caption": "右耻骨上下支断裂伴骶髂区移位示意",
+      "tools": "急诊处置示意",
+      "sha256": "8dfb5c2b94a1eed4ca85e8b775d2f62c7f783cae9ff029056338bc28bace2f1a",
+      "file": "desktop/01-001.77-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前后环损伤",
+      "why": "mid",
+      "time": 2.73,
+      "caption": "右耻骨上下支断裂伴骶髂区移位示意",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "798f1d88d6d2dc55f914d1dcb976ed4f4cc195304c32a410253654c8994c53be",
+      "file": "desktop/01-002.73-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前后环损伤",
+      "why": "open",
+      "time": 2.89,
+      "caption": "右耻骨上下支断裂伴骶髂区移位示意",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "82b22c31a49de91c4a93b50d8ed578f454f95b195624f56a3c4d5acea27cda39",
+      "file": "desktop/01-002.89-open.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前后环损伤",
+      "why": "key",
+      "time": 3.71,
+      "caption": "右耻骨上下支断裂伴骶髂区移位示意",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "66da1ef046a270da2f168efb6918a165ba687a22aa6a9151953ce61d1c529c3d",
+      "file": "desktop/01-003.71-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前后环损伤",
+      "why": "displacement",
+      "time": 4.91,
+      "caption": "右耻骨上下支断裂伴骶髂区移位示意",
+      "tools": "前环断裂 · 后环损伤示意",
+      "sha256": "36e5aaf584e31683b6db8a0d2e9e8438336ed37b946d73e9e64e962a0a7d3572",
+      "file": "desktop/01-004.91-displacement.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前后环损伤",
+      "why": "ring",
+      "time": 5.01,
+      "caption": "右耻骨上下支断裂伴骶髂区移位示意",
+      "tools": "前环断裂 · 后环损伤示意",
+      "sha256": "e8fca846b73ee22cdccc3cc64f75728363cabe6b288d9bae87708ee846c7bef6",
+      "file": "desktop/01-005.01-ring.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "耻骨两处断面",
+      "why": "rami",
+      "time": 6.4,
+      "caption": "沿闭孔两侧看上下支断缘和松质芯",
+      "tools": "右侧前环 · 少量血肿示意",
+      "sha256": "ba5fa76368c7ad855dab09fea20eb75951c70515e60a8fa05c481daaa065d8be",
+      "file": "desktop/02-006.40-rami.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "耻骨两处断面",
+      "why": "mid",
+      "time": 6.98,
+      "caption": "沿闭孔两侧看上下支断缘和松质芯",
+      "tools": "右侧前环 · 少量血肿示意",
+      "sha256": "8386b8e3920a593f580cb1b86ee692fbd4ff6f22fde994c5f8177411465c2141",
+      "file": "desktop/02-006.98-mid.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "耻骨两处断面",
+      "why": "key",
+      "time": 7.53,
+      "caption": "沿闭孔两侧看上下支断缘和松质芯",
+      "tools": "右侧前环 · 少量血肿示意",
+      "sha256": "1fa892797c39bfaf43f1e668313812c6704521a7e9edae382ce278373cb1a116",
+      "file": "desktop/02-007.53-key.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "耻骨两处断面",
+      "why": "core",
+      "time": 8.14,
+      "caption": "沿闭孔两侧看上下支断缘和松质芯",
+      "tools": "右侧前环 · 少量血肿示意",
+      "sha256": "df4783a10484304a27f62b9a6c135878976c111d53590aa897b8d11adaca20f2",
+      "file": "desktop/02-008.14-core.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "骶髂复合体",
+      "why": "si",
+      "time": 9.73,
+      "caption": "骨面相对分开，韧带损伤范围待核",
+      "tools": "急诊处置示意 · 未显示韧带",
+      "sha256": "755a1a48b8691bbe0f75bd2c771497792ae2e5080c801b715d433e48cd97ae60",
+      "file": "desktop/03-009.73-si.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "骶髂复合体",
+      "why": "mid",
+      "time": 10.07,
+      "caption": "骨面相对分开，韧带损伤范围待核",
+      "tools": "急诊处置示意 · 未显示韧带",
+      "sha256": "1ad12c3d80b2b7c03df1a40e8852cb862a6206c91180c93644268c63efac8c6f",
+      "file": "desktop/03-010.07-mid.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "骶髂复合体",
+      "why": "key",
+      "time": 10.63,
+      "caption": "骨面相对分开，韧带损伤范围待核",
+      "tools": "急诊处置示意 · 未显示韧带",
+      "sha256": "2a608f28a368936941849f5da9a0be34aa0b1c697961a4ea6bf774c809381ac9",
+      "file": "desktop/03-010.63-key.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "骶髂复合体",
+      "why": "gap",
+      "time": 11.16,
+      "caption": "骨面相对分开，韧带损伤范围待核",
+      "tools": "急诊处置示意 · 未显示韧带",
+      "sha256": "ad870a359e5bf10a1cce8c4290394247f934ae2c4d50ec1493c1c41219d80025",
+      "file": "desktop/03-011.16-gap.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "两侧髂嵴定位",
+      "why": "before",
+      "time": 11.74,
+      "caption": "股外侧皮神经路径缺失，切口及保护待补",
+      "tools": "仅定位骨面 · 不显示神经安全边界",
+      "sha256": "a2542c4e7e462cd64ac532273715c17b43e3964d1bb1d233d5199c2e5f3552eb",
+      "file": "desktop/04-011.74-before.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "两侧髂嵴定位",
+      "why": "mid",
+      "time": 13.18,
+      "caption": "股外侧皮神经路径缺失，切口及保护待补",
+      "tools": "仅定位骨面 · 不显示神经安全边界",
+      "sha256": "5163fa27f939ceb6d4fa6c2a39c54630f8666c4b48aec5dcd3191cf6309c0b34",
+      "file": "desktop/04-013.18-mid.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "两侧髂嵴定位",
+      "why": "after",
+      "time": 14.62,
+      "caption": "股外侧皮神经路径缺失，切口及保护待补",
+      "tools": "仅定位骨面 · 不显示神经安全边界",
+      "sha256": "0e68e8607e72dfa3ebc91ad405612817168afd1d714eaead13ba56ed04999594",
+      "file": "desktop/04-014.62-after.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "骨盆带与手法牵引",
+      "why": "start",
+      "time": 15.47,
+      "caption": "大转子水平骨盆带与手法牵引示意",
+      "tools": "骨盆带 · 未模拟体表受压",
+      "sha256": "f0b4dcc85c4200bee03a4718c4331ee66bda354e3fbec1fa315b01f40fa9868f",
+      "file": "desktop/05-015.47-start.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "骨盆带与手法牵引",
+      "why": "wrap",
+      "time": 16.34,
+      "caption": "大转子水平骨盆带与手法牵引示意",
+      "tools": "骨盆带 · 未模拟体表受压",
+      "sha256": "a27952340f01b6b611da3961c1d174737ba411d2db9bffe65d333452d56a2b45",
+      "file": "desktop/05-016.34-wrap.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "骨盆带与手法牵引",
+      "why": "mid",
+      "time": 16.41,
+      "caption": "大转子水平骨盆带与手法牵引示意",
+      "tools": "骨盆带 · 未模拟体表受压",
+      "sha256": "f10d6ccd78458236e3a826ea7e187aff469ee4d481c4c10c723546b600c893b8",
+      "file": "desktop/05-016.41-mid.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "骨盆带与手法牵引",
+      "why": "key",
+      "time": 17.01,
+      "caption": "大转子水平骨盆带与手法牵引示意",
+      "tools": "骨盆带 · 牵引方向示意",
+      "sha256": "b3fc4ad242bb10d8ff12bbf93c20c453c25ca6939cc4672661e6f2f8c11dac48",
+      "file": "desktop/05-017.01-key.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "骨盆带与手法牵引",
+      "why": "draw",
+      "time": 17.28,
+      "caption": "大转子水平骨盆带与手法牵引示意",
+      "tools": "骨盆带 · 牵引方向示意",
+      "sha256": "0e9bb939f47d8d4e51924483e3d2263c9401b31650e9cc43e90f76b9423d215c",
+      "file": "desktop/05-017.28-draw.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "骨盆带与手法牵引",
+      "why": "held",
+      "time": 17.79,
+      "caption": "大转子水平骨盆带与手法牵引示意",
+      "tools": "骨盆带 · 牵引方向示意",
+      "sha256": "f471e566b474be7d4f772d8e00642f8e1747c94f579e8454f2f793b32e64ddbc",
+      "file": "desktop/05-017.79-held.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "纠正旋转与合拢",
+      "why": "before",
+      "time": 18.71,
+      "caption": "实线随骨环内收，虚线为原标本轮廓",
+      "tools": "骨盆带 · 容积减小示意，无读数",
+      "sha256": "6853cdfb28bb51c767917a18adee7d56b8584177814b57e396c8185a736bdd6d",
+      "file": "desktop/06-018.71-before.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "纠正旋转与合拢",
+      "why": "rotation",
+      "time": 19.78,
+      "caption": "实线随骨环内收，虚线为原标本轮廓",
+      "tools": "骨盆带 · 容积减小示意，无读数",
+      "sha256": "3f5dceb106d4ce2b52f47d8c2df41e2a67c0943d7eaa274da4cada77249bb946",
+      "file": "desktop/06-019.78-rotation.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "纠正旋转与合拢",
+      "why": "mid",
+      "time": 19.82,
+      "caption": "实线随骨环内收，虚线为原标本轮廓",
+      "tools": "骨盆带 · 容积减小示意，无读数",
+      "sha256": "71bd7a16f459e60a00989178f7f86fb811024503e98a989fc4750307e98b1236",
+      "file": "desktop/06-019.82-mid.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "纠正旋转与合拢",
+      "why": "key",
+      "time": 20.44,
+      "caption": "实线随骨环内收，虚线为原标本轮廓",
+      "tools": "骨盆带 · 容积减小示意，无读数",
+      "sha256": "1366b67d0fb2171c98c53a456ac74734e9bd699755c2607735e5ab6adfc9d312",
+      "file": "desktop/06-020.44-key.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "纠正旋转与合拢",
+      "why": "narrow",
+      "time": 21.06,
+      "caption": "实线随骨环内收，虚线为原标本轮廓",
+      "tools": "骨盆带 · 容积减小示意，无读数",
+      "sha256": "29ace4d195e6829693986476a6975926ae366e7c562526fe10986b1a25d96690",
+      "file": "desktop/06-021.06-narrow.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "前环对位",
+      "why": "apart",
+      "time": 22.06,
+      "caption": "手法维持对位，带体隐去仅为看清断面",
+      "tools": "骨盆带 · 维持手法合拢",
+      "sha256": "afebcacb415a3096c4b3efacb5942535e211cff9ed73386816683a8eb5ed1740",
+      "file": "desktop/07-022.06-apart.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "前环对位",
+      "why": "mid",
+      "time": 23.16,
+      "caption": "手法维持对位，带体隐去仅为看清断面",
+      "tools": "带体退场仅为展示骨面",
+      "sha256": "80f034f7e0d28a8ee6e1538fd77bc413f21cedc089ceb386ec12b52b1c412ef3",
+      "file": "desktop/07-023.16-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "前环对位",
+      "why": "close",
+      "time": 23.22,
+      "caption": "手法维持对位，带体隐去仅为看清断面",
+      "tools": "带体退场仅为展示骨面",
+      "sha256": "f7d16ae0d92b6e3c9768a3def658f3d42ef2437d50520f8a4b9da25cad03c741",
+      "file": "desktop/07-023.22-close.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "前环对位",
+      "why": "key",
+      "time": 23.74,
+      "caption": "手法维持对位，带体隐去仅为看清断面",
+      "tools": "带体退场仅为展示骨面",
+      "sha256": "d14784de3a9decfa0a46502ebe44fb487ec9427a0e20b27898603ef82cbcb8fe",
+      "file": "desktop/07-023.74-key.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "前环对位",
+      "why": "aligned",
+      "time": 24.03,
+      "caption": "手法维持对位，带体隐去仅为看清断面",
+      "tools": "带体退场仅为展示骨面",
+      "sha256": "7902d83a991344b0f6fb40cdda74376757198e642d1c0182c35c063b6f363cd3",
+      "file": "desktop/07-024.03-aligned.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "前环对位",
+      "why": "release",
+      "time": 24.72,
+      "caption": "手法维持对位，带体隐去仅为看清断面",
+      "tools": "对位与稳定性待核",
+      "sha256": "f944a413b9d7ed9e03e182a6b5d181243a07f0e643b84d25e3f55cab83754d60",
+      "file": "desktop/07-024.72-release.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "右侧第一枚外固定针",
+      "why": "approach",
+      "time": 25.47,
+      "caption": "右髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "右侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "e3fc0dd751a7bb082adf6aebb9fa9396ea8ffe622c91ab61d9650abe3b85823a",
+      "file": "desktop/08-025.47-approach.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "右侧第一枚外固定针",
+      "why": "entry",
+      "time": 26.08,
+      "caption": "右髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "右侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "fa5a9afd2994c578461c128b20fc139eff081c6b611493e9b654a70d4dd3e8eb",
+      "file": "desktop/08-026.08-entry.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "右侧第一枚外固定针",
+      "why": "mid",
+      "time": 26.61,
+      "caption": "右髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "右侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "fedb637a499497f7c14d3805c148be44d5fb01d2506a77c5709b634795f0b771",
+      "file": "desktop/08-026.61-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "右侧第一枚外固定针",
+      "why": "turn",
+      "time": 26.96,
+      "caption": "右髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "右侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "c0017410dddd54192f98f356d7d1c16489c88f9e0add6a5db28a54fac1342f03",
+      "file": "desktop/08-026.96-turn.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "右侧第一枚外固定针",
+      "why": "key",
+      "time": 27.26,
+      "caption": "右髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "右侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "889e9ecb73972c48b1ae8125e2bac10a3577706f2fc7f0f787c5f4918e4ec4c7",
+      "file": "desktop/08-027.26-key.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "右侧第一枚外固定针",
+      "why": "seat",
+      "time": 27.76,
+      "caption": "右髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "右侧第1枚外固定针 · 松开夹头并退出",
+      "sha256": "5c28ef17c81906b7e57c4038f64c34bf99a88fe33c4d52b39b0c0041920272f2",
+      "file": "desktop/08-027.76-seat.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "右侧第一枚外固定针",
+      "why": "leave",
+      "time": 28.3,
+      "caption": "右髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "右侧第1枚外固定针 · 松开夹头并退出",
+      "sha256": "347c139bbb88ad9b26b7f638d22269221e8c87882fa3ba65e64c63b0d2ce9447",
+      "file": "desktop/08-028.30-leave.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "右侧第二枚外固定针",
+      "why": "approach",
+      "time": 29.12,
+      "caption": "右髂嵴第二通道示意，方向及深度待核",
+      "tools": "右侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "d483d571aa8e2e1b6c5fb4f0af4fe71200a75af5c056d0ee62a7d7732c206cde",
+      "file": "desktop/09-029.12-approach.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "右侧第二枚外固定针",
+      "why": "entry",
+      "time": 29.73,
+      "caption": "右髂嵴第二通道示意，方向及深度待核",
+      "tools": "右侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "b87444dafd99f8dd2e5bfe843fe4b638fc87048752d36d7e038e636d2847e4c1",
+      "file": "desktop/09-029.73-entry.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "右侧第二枚外固定针",
+      "why": "mid",
+      "time": 30.26,
+      "caption": "右髂嵴第二通道示意，方向及深度待核",
+      "tools": "右侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "793b33f800fc3b094372c69a2675673c5c5a21390802e02f8d191ec928b7ae83",
+      "file": "desktop/09-030.26-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "右侧第二枚外固定针",
+      "why": "turn",
+      "time": 30.61,
+      "caption": "右髂嵴第二通道示意，方向及深度待核",
+      "tools": "右侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "2ab9fc8a8e1474b101493c03e83a862451e21162877250d3c7e0ad32f6686bbb",
+      "file": "desktop/09-030.61-turn.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "右侧第二枚外固定针",
+      "why": "key",
+      "time": 30.91,
+      "caption": "右髂嵴第二通道示意，方向及深度待核",
+      "tools": "右侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "a398f31700b2f9ebe3b9daca32cb7d37f949a69385d8500c842592a2a8a20af7",
+      "file": "desktop/09-030.91-key.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "右侧第二枚外固定针",
+      "why": "seat",
+      "time": 31.41,
+      "caption": "右髂嵴第二通道示意，方向及深度待核",
+      "tools": "右侧第2枚外固定针 · 松开夹头并退出",
+      "sha256": "f8e2ab578474983020227a95a833d652bdb8c5e1ab25cdd13d392a3ccd3a8929",
+      "file": "desktop/09-031.41-seat.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "右侧第二枚外固定针",
+      "why": "leave",
+      "time": 31.95,
+      "caption": "右髂嵴第二通道示意，方向及深度待核",
+      "tools": "右侧第2枚外固定针 · 松开夹头并退出",
+      "sha256": "168e321093856a8d50106442fdec8fb600c6c12a78bcdd30425aa0bee7c1f04a",
+      "file": "desktop/09-031.95-leave.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "左侧第一枚外固定针",
+      "why": "approach",
+      "time": 32.77,
+      "caption": "左髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "左侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "c499653f80934aab6c1b5fddb67aa24927c775596f1139182d67a109ec20ff96",
+      "file": "desktop/10-032.77-approach.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "左侧第一枚外固定针",
+      "why": "entry",
+      "time": 33.38,
+      "caption": "左髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "左侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "a8e5b5ea5fc35efa1ac3ae097ae97e7e3e011c53074e3372c3a5420ef5a3908f",
+      "file": "desktop/10-033.38-entry.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "左侧第一枚外固定针",
+      "why": "mid",
+      "time": 33.91,
+      "caption": "左髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "左侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "28a6b7fdcc6a805e68d2bad90039a59533817ad3c133e514ae149ee34121f034",
+      "file": "desktop/10-033.91-mid.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "左侧第一枚外固定针",
+      "why": "turn",
+      "time": 34.26,
+      "caption": "左髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "左侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "363dc67307a60715230e63c9339880d981023a2101826e1f20bad17a4a0793af",
+      "file": "desktop/10-034.26-turn.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "左侧第一枚外固定针",
+      "why": "key",
+      "time": 34.56,
+      "caption": "左髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "左侧第1枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "7fb0146ea9d0e70b4adc3e3ac6f1f8f06477af0901e71cd5d5a65c80e84ecee4",
+      "file": "desktop/10-034.56-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "左侧第一枚外固定针",
+      "why": "seat",
+      "time": 35.06,
+      "caption": "左髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "左侧第1枚外固定针 · 松开夹头并退出",
+      "sha256": "8d0b4c831958e00d980545b50a0e739026249da5e2dac2f3908af6a8493acabc",
+      "file": "desktop/10-035.06-seat.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "左侧第一枚外固定针",
+      "why": "leave",
+      "time": 35.6,
+      "caption": "左髂嵴入点与旋进示意，方向及深度待核",
+      "tools": "左侧第1枚外固定针 · 松开夹头并退出",
+      "sha256": "82080842425b3d36e87e57bd8adfbebec3e53c1c90a0d40faa310276b0a7dbf2",
+      "file": "desktop/10-035.60-leave.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "左侧第二枚外固定针",
+      "why": "approach",
+      "time": 36.42,
+      "caption": "左髂嵴第二通道示意，方向及深度待核",
+      "tools": "左侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "fd3cfd4838f8d1a3757cf3ce965475e73ecc2caf896254d0ef337dd73fae7e95",
+      "file": "desktop/11-036.42-approach.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "左侧第二枚外固定针",
+      "why": "entry",
+      "time": 37.03,
+      "caption": "左髂嵴第二通道示意，方向及深度待核",
+      "tools": "左侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "8b3838d5fee13d6610b11ee929a6b6038425fd12a31650c8bd7c8a3e0269ed42",
+      "file": "desktop/11-037.03-entry.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "左侧第二枚外固定针",
+      "why": "mid",
+      "time": 37.56,
+      "caption": "左髂嵴第二通道示意，方向及深度待核",
+      "tools": "左侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "0e2c8b8a00b27a83002d07bd428692906dcc2b35aac9c5df22c91f86b8395af1",
+      "file": "desktop/11-037.56-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "左侧第二枚外固定针",
+      "why": "turn",
+      "time": 37.91,
+      "caption": "左髂嵴第二通道示意，方向及深度待核",
+      "tools": "左侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "08b0ca35483c6a3cf93b8e24d7b864d4ed290a7279c9c5bcb9eef250e086524c",
+      "file": "desktop/11-037.91-turn.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "左侧第二枚外固定针",
+      "why": "key",
+      "time": 38.21,
+      "caption": "左髂嵴第二通道示意，方向及深度待核",
+      "tools": "左侧第2枚外固定针 · 沿髂翼旋进示意",
+      "sha256": "e4c9539ee829bae2cb82b76511f5b28de3838e9c522e576b865548f6641a2e18",
+      "file": "desktop/11-038.21-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "左侧第二枚外固定针",
+      "why": "seat",
+      "time": 38.71,
+      "caption": "左髂嵴第二通道示意，方向及深度待核",
+      "tools": "左侧第2枚外固定针 · 松开夹头并退出",
+      "sha256": "2972e82702dc2cf4e427f1b95b96f89956c58153252c5a6e63a76783d176dcc3",
+      "file": "desktop/11-038.71-seat.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "左侧第二枚外固定针",
+      "why": "leave",
+      "time": 39.25,
+      "caption": "左髂嵴第二通道示意，方向及深度待核",
+      "tools": "左侧第2枚外固定针 · 松开夹头并退出",
+      "sha256": "c547d7940dc6ca8f22d73daccc3200cb0463ab4870176da73f4c18f0c80479f1",
+      "file": "desktop/11-039.25-leave.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "逐侧安装针杆夹",
+      "why": "right",
+      "time": 40.28,
+      "caption": "开口鞍座沿外露针体滑入，预留杆槽",
+      "tools": "针杆夹 · 开口鞍座",
+      "sha256": "231b8ace0f467a37aa3b2d2b095df95b1cbeb6b246b16c57bf230af3b2826d98",
+      "file": "desktop/12-040.28-right.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "逐侧安装针杆夹",
+      "why": "far",
+      "time": 41.41,
+      "caption": "开口鞍座沿外露针体滑入，预留杆槽",
+      "tools": "针杆夹 · 开口鞍座",
+      "sha256": "41093ad9600e40b4bb614ad91ad27473e2319fd5047ae57e466dd071a8b4d005",
+      "file": "desktop/12-041.41-far.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "逐侧安装针杆夹",
+      "why": "mid",
+      "time": 41.53,
+      "caption": "开口鞍座沿外露针体滑入，预留杆槽",
+      "tools": "针杆夹 · 开口鞍座",
+      "sha256": "6ec71d3528042669b4c8f2902e9978968c61f1b4a383f1d881c29fb58a668f87",
+      "file": "desktop/12-041.53-mid.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "逐侧安装针杆夹",
+      "why": "key",
+      "time": 42.3,
+      "caption": "开口鞍座沿外露针体滑入，预留杆槽",
+      "tools": "针杆夹 · 开口鞍座",
+      "sha256": "768e00c2bbcabf41986b7815724562623b7df22ba9fb4f93c595ef88207102f1",
+      "file": "desktop/12-042.30-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "逐侧安装针杆夹",
+      "why": "left",
+      "time": 42.61,
+      "caption": "开口鞍座沿外露针体滑入，预留杆槽",
+      "tools": "针杆夹 · 开口鞍座",
+      "sha256": "fcb455cdb28daef922da2b98922c2ecbffbdfaa58b7d2f7c2b5c2970d6ca9135",
+      "file": "desktop/12-042.61-left.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "逐侧安装针杆夹",
+      "why": "four",
+      "time": 43.34,
+      "caption": "开口鞍座沿外露针体滑入，预留杆槽",
+      "tools": "针杆夹 · 开口鞍座",
+      "sha256": "95a4cde7a06f28ef36985f957622b9fee9b6cc5e7d1fa51adc8a887619556c13",
+      "file": "desktop/12-043.34-four.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "前方连接杆",
+      "why": "bar",
+      "time": 44.46,
+      "caption": "横杆跨过下腹前方，落入鞍座后合夹",
+      "tools": "连接杆 · 铰接夹盖",
+      "sha256": "0fce0b27e38ccfa0947b4111d458449c8ef099c2d068d568b45421a5be4c20b1",
+      "file": "desktop/13-044.46-bar.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "前方连接杆",
+      "why": "mid",
+      "time": 45.38,
+      "caption": "横杆跨过下腹前方，落入鞍座后合夹",
+      "tools": "连接杆 · 铰接夹盖",
+      "sha256": "a909526e7d06e8ed805404e53fb9a825a1461c4c9fcebe833730e19e327c053f",
+      "file": "desktop/13-045.38-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "前方连接杆",
+      "why": "fit",
+      "time": 45.51,
+      "caption": "横杆跨过下腹前方，落入鞍座后合夹",
+      "tools": "连接杆 · 铰接夹盖",
+      "sha256": "fe4901c1b7a55830d8de645ee5635d6c7bea21c275541a6278ab3dcbf7d42191",
+      "file": "desktop/13-045.51-fit.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "前方连接杆",
+      "why": "key",
+      "time": 45.99,
+      "caption": "横杆跨过下腹前方，落入鞍座后合夹",
+      "tools": "连接杆 · 铰接夹盖",
+      "sha256": "0c00e738ad66916ddc2a49babba0a4d90ea361c677e4ee940f973d432f6d71ed",
+      "file": "desktop/13-045.99-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "前方连接杆",
+      "why": "close",
+      "time": 46.44,
+      "caption": "横杆跨过下腹前方，落入鞍座后合夹",
+      "tools": "连接杆 · 铰接夹盖",
+      "sha256": "3ceb26f97cba62c137997338371361def2ec73c7a2ea17da6dd50ba07b93ddb7",
+      "file": "desktop/13-046.44-close.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "前方连接杆",
+      "why": "seat",
+      "time": 46.99,
+      "caption": "横杆跨过下腹前方，落入鞍座后合夹",
+      "tools": "连接杆 · 铰接夹盖",
+      "sha256": "1e69a921044c95973adef1df456a1984221e9a6e79c979ea19888ecde4ef756e",
+      "file": "desktop/13-046.99-seat.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "右侧第一夹锁紧",
+      "why": "keyin",
+      "time": 47.82,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "1c63e9466153c5e338bead6b6620f763d72ce8d96750ee089435c4ce800f9865",
+      "file": "desktop/14-047.82-keyin.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "右侧第一夹锁紧",
+      "why": "mid",
+      "time": 48.63,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "8fd0bbccf5ec08c92c36455006c0aeb1a939b4f1e5aa4ac049eaecc4e6e0d4a1",
+      "file": "desktop/14-048.63-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "右侧第一夹锁紧",
+      "why": "turn",
+      "time": 48.69,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "937bd987c0223387e4b20bcac5db26ec13e305ab4c95729cb1360dbad74a672e",
+      "file": "desktop/14-048.69-turn.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "右侧第一夹锁紧",
+      "why": "key",
+      "time": 49.18,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "68e191b4cac8fe350d18693523e00d8a7ea840e1e4607bf7ca333bac16f08a87",
+      "file": "desktop/14-049.18-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "右侧第一夹锁紧",
+      "why": "lock",
+      "time": 49.5,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "0f0af27989599accc7ff53856aecd5cf10cbb1a904330bcdcdc5e89c55cebb23",
+      "file": "desktop/14-049.50-lock.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "右侧第一夹锁紧",
+      "why": "out",
+      "time": 50.04,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "9809cb579f0d56fed270bdaaec6903fef73f0e4539ed8e78da6c2f378ee67076",
+      "file": "desktop/14-050.04-out.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "右侧第二夹锁紧",
+      "why": "keyin",
+      "time": 50.93,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "68ee044ab2904931e4e9a81da77dbed8ba6f36832a4d77f60a2e827e0f57024f",
+      "file": "desktop/15-050.93-keyin.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "右侧第二夹锁紧",
+      "why": "mid",
+      "time": 51.74,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "ab851088ef9584809ea0815e61088400b8153f6f7d3be2b3ec646f92c4feb32d",
+      "file": "desktop/15-051.74-mid.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "右侧第二夹锁紧",
+      "why": "turn",
+      "time": 51.8,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "5fbad46a22e3c0a1191b029a37e559b0fd4907d705911272893d898505489d66",
+      "file": "desktop/15-051.80-turn.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "右侧第二夹锁紧",
+      "why": "key",
+      "time": 52.29,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "d0c1c825fb1c910c26d88b7f495268acd04256a671f910be49198b2c2fb31b88",
+      "file": "desktop/15-052.29-key.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "右侧第二夹锁紧",
+      "why": "lock",
+      "time": 52.61,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "5dc6d36695c8798da3864f8d07e552343ce35eb2d795f40d9bbdc01269f7b5d1",
+      "file": "desktop/15-052.61-lock.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "右侧第二夹锁紧",
+      "why": "out",
+      "time": 53.15,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "f279366fe3cc5c30c806f7f0a67f76960f612e67041fbb2bbd1b69e03108d4c1",
+      "file": "desktop/15-053.15-out.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "左侧第一夹锁紧",
+      "why": "keyin",
+      "time": 54.04,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "9c61b91293ed2577d58c3b18cf4f3aa65675afa873f5c56ec6dddf6b8fe34c24",
+      "file": "desktop/16-054.04-keyin.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "左侧第一夹锁紧",
+      "why": "mid",
+      "time": 54.85,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "93fee6f656105fd28f610cca8ab7566d8a2a555912edb21f8ae1a0f9614225b5",
+      "file": "desktop/16-054.85-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "左侧第一夹锁紧",
+      "why": "turn",
+      "time": 54.91,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "7298f8cfcc3016d79f8db6a4c679a916c2758a82f1ba57f0914cc75f42388b2b",
+      "file": "desktop/16-054.91-turn.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "左侧第一夹锁紧",
+      "why": "key",
+      "time": 55.4,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "86727a912306d647f41fb976d8402fcbd61a58ed2db1f4712d5a1b5348eab84d",
+      "file": "desktop/16-055.40-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "左侧第一夹锁紧",
+      "why": "lock",
+      "time": 55.72,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "1c8fdb7e679bfff89d06bedadeb01014cb001e6cd78718b89946708279716654",
+      "file": "desktop/16-055.72-lock.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "左侧第一夹锁紧",
+      "why": "out",
+      "time": 56.26,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "2f39337fa29082ad19e225266aea5f3f0fbc9d190e66291e4424214e0c4d16d4",
+      "file": "desktop/16-056.26-out.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "左侧第二夹锁紧",
+      "why": "keyin",
+      "time": 57.15,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "2965cbba92273c50a4e426e83de4a8ef36be9da6de0058ca365fee83d3782abc",
+      "file": "desktop/17-057.15-keyin.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "左侧第二夹锁紧",
+      "why": "mid",
+      "time": 57.96,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "f482574d80caa5a9960cf54ac9a41ca704cba7c4af7bcb1b62bc999b5d4a77b3",
+      "file": "desktop/17-057.96-mid.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "左侧第二夹锁紧",
+      "why": "turn",
+      "time": 58.02,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "362abdec740511c570bcf79a2950e02275e5ced07fa9072bee3a5f348fbf46e6",
+      "file": "desktop/17-058.02-turn.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "左侧第二夹锁紧",
+      "why": "key",
+      "time": 58.51,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "20cecbc850c229847333e1f83cb5a40e5f7060b0560d6d52b22c719aa9b6601f",
+      "file": "desktop/17-058.51-key.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "左侧第二夹锁紧",
+      "why": "lock",
+      "time": 58.83,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "7193f194471b3345d10365495a317abea3b320deda21e66c02fb45b9721d7087",
+      "file": "desktop/17-058.83-lock.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "左侧第二夹锁紧",
+      "why": "out",
+      "time": 59.37,
+      "caption": "内六角扳手带动螺栓旋紧，夹持关系示意",
+      "tools": "内六角扳手 · 锁紧螺栓",
+      "sha256": "3945df4b036c57636aa2764a1e46087ca5dc8b4cbeab0803356afcd9f748980a",
+      "file": "desktop/17-059.37-out.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨盆正位",
+      "why": "view",
+      "time": 60.37,
+      "caption": "对照两侧髂翼、前环与针位，判读待核",
+      "tools": "",
+      "sha256": "2cebbc28ceb0ddd77919c8a593a7bc2707d88dc52cec673315e63963c8e85fd6",
+      "file": "desktop/18-060.37-view.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨盆正位",
+      "why": "mid",
+      "time": 60.85,
+      "caption": "对照两侧髂翼、前环与针位，判读待核",
+      "tools": "",
+      "sha256": "5c1c2d0955a940978ab1a2787e598c3da1da39f9df9120d27cdfeaa1ecca4b2f",
+      "file": "desktop/18-060.85-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨盆正位",
+      "why": "key",
+      "time": 61.33,
+      "caption": "对照两侧髂翼、前环与针位，判读待核",
+      "tools": "",
+      "sha256": "09021e67a36a22a371afd8ad36ef4096de7695e0c5383ad9644b87509e2c9b11",
+      "file": "desktop/18-061.33-key.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨盆正位",
+      "why": "check",
+      "time": 61.68,
+      "caption": "对照两侧髂翼、前环与针位，判读待核",
+      "tools": "",
+      "sha256": "f6d5e2fad12d015abb9dddfd4cb6f2f75fd7528593b1086dbedb26c8bc0c56a2",
+      "file": "desktop/18-061.68-check.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "骨盆入口位",
+      "why": "view",
+      "time": 63.05,
+      "caption": "从入口方向对照骨盆环轮廓与旋转",
+      "tools": "",
+      "sha256": "fdad5c891e41028f41fd597035f55f0fb1d6510e9a5db35388c9e054b322d691",
+      "file": "desktop/19-063.05-view.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "骨盆入口位",
+      "why": "mid",
+      "time": 63.53,
+      "caption": "从入口方向对照骨盆环轮廓与旋转",
+      "tools": "",
+      "sha256": "ca7985ca2bc144ee2a69b0863ae815f5e47eeb8bed67afcd1d03a284c73dc51c",
+      "file": "desktop/19-063.53-mid.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "骨盆入口位",
+      "why": "key",
+      "time": 64.01,
+      "caption": "从入口方向对照骨盆环轮廓与旋转",
+      "tools": "",
+      "sha256": "349510b092babca2e168bfe841bb4d1e6d85d9757e9661b3b0f9db8122f08625",
+      "file": "desktop/19-064.01-key.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "骨盆入口位",
+      "why": "check",
+      "time": 64.36,
+      "caption": "从入口方向对照骨盆环轮廓与旋转",
+      "tools": "",
+      "sha256": "149b51e86a3c2e56910d874194190e5b50465afadfe3a6dfb71014bf1d65a955",
+      "file": "desktop/19-064.36-check.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "骨盆出口位",
+      "why": "view",
+      "time": 65.72,
+      "caption": "对照后环和左右高度，稳定性待核",
+      "tools": "",
+      "sha256": "4459911cf88cb4b4d736eec4cd7f97e3355c5f25d1df3187374d0ebaf463c642",
+      "file": "desktop/20-065.72-view.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "骨盆出口位",
+      "why": "mid",
+      "time": 66.2,
+      "caption": "对照后环和左右高度，稳定性待核",
+      "tools": "",
+      "sha256": "5c3eb62dc9623eb2fd9d0e0fad6fc705bc8084f3e2bf2cdca80d89a4590a04b9",
+      "file": "desktop/20-066.20-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "骨盆出口位",
+      "why": "key",
+      "time": 66.67,
+      "caption": "对照后环和左右高度，稳定性待核",
+      "tools": "",
+      "sha256": "63bd196c832cb087d13c93df392ba5ddcce696c8971e6ed3e9a49ac93b8d8fd9",
+      "file": "desktop/20-066.67-key.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "骨盆出口位",
+      "why": "check",
+      "time": 67.02,
+      "caption": "对照后环和左右高度，稳定性待核",
+      "tools": "",
+      "sha256": "47d8be635cc2258d72e01a693cf3c194748f3bb5e43ae4e3f6229d364440d750",
+      "file": "desktop/20-067.02-check.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "针道保护待补",
+      "why": "mid",
+      "time": 69.04,
+      "caption": "未显示针道皮肤的贴合、松解和包扎",
+      "tools": "针道周围软组织缺失 · 包扎待补",
+      "sha256": "a459e7e67a17fc75e2305f98407dfcf1e737188a9a35719e51995979a008869c",
+      "file": "desktop/21-069.04-mid.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "针道保护待补",
+      "why": "key",
+      "time": 69.59,
+      "caption": "未显示针道皮肤的贴合、松解和包扎",
+      "tools": "针道周围软组织缺失 · 包扎待补",
+      "sha256": "791991fd1c69772d07fe4cf4fb17f0c5932935b17db48591fc15a1ddca1561bb",
+      "file": "desktop/21-069.59-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "临时外固定全景",
+      "why": "frame",
+      "time": 71.56,
+      "caption": "临时固定示意，后续确定性治疗待医学审核",
+      "tools": "框架下维持对位 · 后环稳定性待核",
+      "sha256": "01782b4d91669aab5e462d88e9d2a38b333a61d2d14b86ba0b6b415131ed8065",
+      "file": "desktop/22-071.56-frame.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "临时外固定全景",
+      "why": "mid",
+      "time": 72.56,
+      "caption": "临时固定示意，后续确定性治疗待医学审核",
+      "tools": "框架下维持对位 · 后环稳定性待核",
+      "sha256": "ef5d86d74a4b3af032eaccd02d6e7e175e366d60f82163196b40cce113bc6b67",
+      "file": "desktop/22-072.56-mid.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "临时外固定全景",
+      "why": "key",
+      "time": 73.27,
+      "caption": "临时固定示意，后续确定性治疗待医学审核",
+      "tools": "框架下维持对位 · 后环稳定性待核",
+      "sha256": "c6a983ae27625043378cc594b4932c5808676bd1984a0715f9bd59baf080ba93",
+      "file": "desktop/22-073.27-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "临时外固定全景",
+      "why": "hold",
+      "time": 73.75,
+      "caption": "临时固定示意，后续确定性治疗待医学审核",
+      "tools": "框架下维持对位 · 后环稳定性待核",
+      "sha256": "f6b83aaaf63163452666e6c37cae43c48d867b011386a5aaee0d1d30cfaf2679",
+      "file": "desktop/22-073.75-hold.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "临时外固定全景",
+      "why": "final",
+      "time": 74.54,
+      "caption": "临时固定示意，后续确定性治疗待医学审核",
+      "tools": "框架下维持对位 · 后环稳定性待核",
+      "sha256": "ac34c716397fc2e29f30dd4e75e6cf023cb611860f4a6612a1d6ea0a99756e13",
+      "file": "desktop/22-074.54-final.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74564.5,
+    "writes": 4474,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 10.6,
+        "time": 0.01,
+        "title": "前后环损伤"
+      },
+      {
+        "shot": 2,
+        "ms": 5462.2,
+        "time": 5.46,
+        "title": "耻骨两处断面"
+      },
+      {
+        "shot": 3,
+        "ms": 8529,
+        "time": 8.52,
+        "title": "骶髂复合体"
+      },
+      {
+        "shot": 4,
+        "ms": 11644.3,
+        "time": 11.64,
+        "title": "两侧髂嵴定位"
+      },
+      {
+        "shot": 5,
+        "ms": 14745.6,
+        "time": 14.74,
+        "title": "骨盆带与手法牵引"
+      },
+      {
+        "shot": 6,
+        "ms": 18095.3,
+        "time": 18.09,
+        "title": "纠正旋转与合拢"
+      },
+      {
+        "shot": 7,
+        "ms": 21544.4,
+        "time": 21.54,
+        "title": "前环对位"
+      },
+      {
+        "shot": 8,
+        "ms": 24793.9,
+        "time": 24.79,
+        "title": "右侧第一枚外固定针"
+      },
+      {
+        "shot": 9,
+        "ms": 28444.6,
+        "time": 28.44,
+        "title": "右侧第二枚外固定针"
+      },
+      {
+        "shot": 10,
+        "ms": 32094,
+        "time": 32.09,
+        "title": "左侧第一枚外固定针"
+      },
+      {
+        "shot": 11,
+        "ms": 35743.7,
+        "time": 35.74,
+        "title": "左侧第二枚外固定针"
+      },
+      {
+        "shot": 12,
+        "ms": 39396,
+        "time": 39.39,
+        "title": "逐侧安装针杆夹"
+      },
+      {
+        "shot": 13,
+        "ms": 43695.6,
+        "time": 43.69,
+        "title": "前方连接杆"
+      },
+      {
+        "shot": 14,
+        "ms": 47079.2,
+        "time": 47.07,
+        "title": "右侧第一夹锁紧"
+      },
+      {
+        "shot": 15,
+        "ms": 50194.1,
+        "time": 50.19,
+        "title": "右侧第二夹锁紧"
+      },
+      {
+        "shot": 16,
+        "ms": 53294.4,
+        "time": 53.29,
+        "title": "左侧第一夹锁紧"
+      },
+      {
+        "shot": 17,
+        "ms": 56410.2,
+        "time": 56.41,
+        "title": "左侧第二夹锁紧"
+      },
+      {
+        "shot": 18,
+        "ms": 59528.4,
+        "time": 59.52,
+        "title": "骨盆正位"
+      },
+      {
+        "shot": 19,
+        "ms": 62194.9,
+        "time": 62.19,
+        "title": "骨盆入口位"
+      },
+      {
+        "shot": 20,
+        "ms": 64879,
+        "time": 64.87,
+        "title": "骨盆出口位"
+      },
+      {
+        "shot": 21,
+        "ms": 67529.9,
+        "time": 67.52,
+        "title": "针道保护待补"
+      },
+      {
+        "shot": 22,
+        "ms": 70579.1,
+        "time": 70.57,
+        "title": "临时外固定全景"
+      }
+    ],
+    "controlEnd": 74.55,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4473,
+    "fps": 59.984,
+    "target": 60,
+    "metTarget": false,
+    "effectiveFps": 59.988,
+    "firstFrameMs": 10.6,
+    "maxGapMs": 46.3,
+    "p95GapMs": 17.4,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.45,
+        "seconds": 5.45,
+        "title": "前后环损伤",
+        "frames": 327,
+        "fps": 60,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 2,
+        "start": 5.45,
+        "end": 8.51,
+        "seconds": 3.06,
+        "title": "耻骨两处断面",
+        "frames": 183,
+        "fps": 59.804,
+        "maxGapMs": 46.3
+      },
+      {
+        "number": 3,
+        "start": 8.51,
+        "end": 11.63,
+        "seconds": 3.12,
+        "title": "骶髂复合体",
+        "frames": 187,
+        "fps": 59.936,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 4,
+        "start": 11.63,
+        "end": 14.73,
+        "seconds": 3.1,
+        "title": "两侧髂嵴定位",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 17.5
+      },
+      {
+        "number": 5,
+        "start": 14.73,
+        "end": 18.09,
+        "seconds": 3.36,
+        "title": "骨盆带与手法牵引",
+        "frames": 201,
+        "fps": 59.821,
+        "maxGapMs": 21.3
+      },
+      {
+        "number": 6,
+        "start": 18.09,
+        "end": 21.54,
+        "seconds": 3.45,
+        "title": "纠正旋转与合拢",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 7,
+        "start": 21.54,
+        "end": 24.78,
+        "seconds": 3.24,
+        "title": "前环对位",
+        "frames": 195,
+        "fps": 60.185,
+        "maxGapMs": 19.1
+      },
+      {
+        "number": 8,
+        "start": 24.78,
+        "end": 28.43,
+        "seconds": 3.65,
+        "title": "右侧第一枚外固定针",
+        "frames": 219,
+        "fps": 60,
+        "maxGapMs": 37.3
+      },
+      {
+        "number": 9,
+        "start": 28.43,
+        "end": 32.08,
+        "seconds": 3.65,
+        "title": "右侧第二枚外固定针",
+        "frames": 219,
+        "fps": 60,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 10,
+        "start": 32.08,
+        "end": 35.73,
+        "seconds": 3.65,
+        "title": "左侧第一枚外固定针",
+        "frames": 219,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 11,
+        "start": 35.73,
+        "end": 39.38,
+        "seconds": 3.65,
+        "title": "左侧第二枚外固定针",
+        "frames": 219,
+        "fps": 60,
+        "maxGapMs": 17.5
+      },
+      {
+        "number": 12,
+        "start": 39.38,
+        "end": 43.68,
+        "seconds": 4.3,
+        "title": "逐侧安装针杆夹",
+        "frames": 258,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 13,
+        "start": 43.68,
+        "end": 47.07,
+        "seconds": 3.39,
+        "title": "前方连接杆",
+        "frames": 203,
+        "fps": 59.882,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 14,
+        "start": 47.07,
+        "end": 50.18,
+        "seconds": 3.11,
+        "title": "右侧第一夹锁紧",
+        "frames": 187,
+        "fps": 60.129,
+        "maxGapMs": 18
+      },
+      {
+        "number": 15,
+        "start": 50.18,
+        "end": 53.29,
+        "seconds": 3.11,
+        "title": "右侧第二夹锁紧",
+        "frames": 186,
+        "fps": 59.807,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 16,
+        "start": 53.29,
+        "end": 56.4,
+        "seconds": 3.11,
+        "title": "左侧第一夹锁紧",
+        "frames": 187,
+        "fps": 60.129,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 17,
+        "start": 56.4,
+        "end": 59.51,
+        "seconds": 3.11,
+        "title": "左侧第二夹锁紧",
+        "frames": 187,
+        "fps": 60.129,
+        "maxGapMs": 18.8
+      },
+      {
+        "number": 18,
+        "start": 59.51,
+        "end": 62.19,
+        "seconds": 2.68,
+        "title": "骨盆正位",
+        "frames": 160,
+        "fps": 59.701,
+        "maxGapMs": 18.5
+      },
+      {
+        "number": 19,
+        "start": 62.19,
+        "end": 64.87,
+        "seconds": 2.68,
+        "title": "骨盆入口位",
+        "frames": 161,
+        "fps": 60.075,
+        "maxGapMs": 18
+      },
+      {
+        "number": 20,
+        "start": 64.87,
+        "end": 67.52,
+        "seconds": 2.65,
+        "title": "骨盆出口位",
+        "frames": 159,
+        "fps": 60,
+        "maxGapMs": 21.4
+      },
+      {
+        "number": 21,
+        "start": 67.52,
+        "end": 70.56,
+        "seconds": 3.04,
+        "title": "针道保护待补",
+        "frames": 183,
+        "fps": 60.197,
+        "maxGapMs": 19.1
+      },
+      {
+        "number": 22,
+        "start": 70.56,
+        "end": 74.55,
+        "seconds": 3.99,
+        "title": "临时外固定全景",
+        "frames": 240,
+        "fps": 60.15,
+        "maxGapMs": 21.1
+      }
+    ]
+  }
+}

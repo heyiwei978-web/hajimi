@@ -1,0 +1,605 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p2",
+      "time": 0.01,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "膝与踝 · 右胫骨",
+      "sha256": "fb8ea90b5d01df5bda47289aaeb89aaae89faa2ede81e2952905d55b81dce757",
+      "file": "mobile/01-000.01-p2.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p40",
+      "time": 0.22,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "膝与踝 · 右胫骨",
+      "sha256": "d31c90a55b2b640f2108e8330c168547dd2df6f9071f65b2aef6ce8a0788299f",
+      "file": "mobile/01-000.22-p40.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "overview",
+      "time": 0.25,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "膝与踝 · 右胫骨",
+      "sha256": "735048dc8e703d3ab3f26953d17d8f19c56de0985eb634a3bdb54eceff7a4c04",
+      "file": "mobile/01-000.25-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p93",
+      "time": 0.51,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "膝与踝 · 右胫骨",
+      "sha256": "6f6034912371793e6cbb60c299573827cf635a8001b9077804ca5bc6341a3e9e",
+      "file": "mobile/01-000.51-p93.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "trace",
+      "time": 1.79,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "外侧平台骨折线",
+      "sha256": "f92770f65cfc393bb6af1dfb10ecacc8b0dc7a5467f00be4f6a74aac66407151",
+      "file": "mobile/01-001.79-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "mid",
+      "time": 2.76,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "劈裂示意",
+      "sha256": "eb30e821a73f9d15ba1ef254a32ace24a633fa57f54803de666640758993b322",
+      "file": "mobile/01-002.76-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "split",
+      "time": 3.37,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "劈裂示意",
+      "sha256": "fa39097569570cc304d195b1ae4aa2c9a880c77bf0bd219ead847957a2a53a00",
+      "file": "mobile/01-003.37-split.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "key",
+      "time": 3.75,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "de172a386aef5a86d8b05d30b1f219880ed5cffcfc0899c9bc538ed883b3618e",
+      "file": "mobile/01-003.75-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "depression",
+      "time": 4.69,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "c22d566ba7209df39dcca9592f4c7c842861a13ae428b1e8b6bf2fd6841d77ce",
+      "file": "mobile/01-004.69-depression.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p867",
+      "time": 4.79,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "a454d08eefb5a256b8047a6b5cb0e56d05a58fb24ebcd0c67e0b9cba0db37f09",
+      "file": "mobile/01-004.79-p867.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "displacement",
+      "time": 4.97,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "6d0e9a0fb241e2dcca2e2bb636734b97bb80155579fc81420214b8f9a5a4cc6c",
+      "file": "mobile/01-004.97-displacement.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p915",
+      "time": 5.05,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "1155e0f20fa311c9a3fc9a8a6778935a35274cbe144b40505f70e1456fea96b8",
+      "file": "mobile/01-005.05-p915.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p980",
+      "time": 5.41,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "a076c54e32420990fb55bec2f844fb5cf37dde8f0eac8dd2e5527aa66a130938",
+      "file": "mobile/01-005.41-p980.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p2",
+      "time": 71.71,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "4f9e4b5ed315b51e237a66a306abbaec0c5dfed0368a1afb2890aac31baf74bd",
+      "file": "mobile/22-071.71-p2.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p40",
+      "time": 71.83,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "57e9df779546c156f032aed5fb442168978a2f7d2729c45fedadb8edebd69a4d",
+      "file": "mobile/22-071.83-p40.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p93",
+      "time": 72,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "a54e775fb7b485b155721099032e5f917298e2dbbc707654d820396ea080d247",
+      "file": "mobile/22-072.00-p93.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "mid",
+      "time": 73.33,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "76f29bc26a97dd9115adaf46a9aa1488206370469f61b2299285a23b58388de2",
+      "file": "mobile/22-073.33-mid.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "key",
+      "time": 73.91,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "e98cebfc66dbafde0140bb3a0835d553e35bfc7b0e9a417532733eeefb03123e",
+      "file": "mobile/22-073.91-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p867",
+      "time": 74.52,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "c889d0817583606e5e290bbd4ad09688717f1f28454ca1373c85918f8a562799",
+      "file": "mobile/22-074.52-p867.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p915",
+      "time": 74.67,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "cd25ab39e113ba1eaecea1113232dec7716702a3c0c3803b651e0c04382c8f99",
+      "file": "mobile/22-074.67-p915.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p980",
+      "time": 74.89,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "fea36bbfe9eb0cb10fc00d99666c4fe80726228d550d5f28272c5ef2cbe16a75",
+      "file": "mobile/22-074.89-p980.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "final",
+      "time": 74.94,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "296895249759148d360ded0b78f3409395a259eeb66c51f83ec09e56ce6d15c4",
+      "file": "mobile/22-074.94-final.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74967.3,
+    "writes": 4499,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 14,
+        "time": 0.01,
+        "title": "外侧劈裂与塌陷"
+      },
+      {
+        "shot": 2,
+        "ms": 5532,
+        "time": 5.53,
+        "title": "膝外侧定位"
+      },
+      {
+        "shot": 3,
+        "ms": 8053.5,
+        "time": 8.04,
+        "title": "皮肤切开"
+      },
+      {
+        "shot": 4,
+        "ms": 11113.7,
+        "time": 11.11,
+        "title": "皮下分离"
+      },
+      {
+        "shot": 5,
+        "ms": 14148.4,
+        "time": 14.14,
+        "title": "筋膜显露"
+      },
+      {
+        "shot": 6,
+        "ms": 17230.9,
+        "time": 17.23,
+        "title": "钝性分离与牵开"
+      },
+      {
+        "shot": 7,
+        "ms": 20348.3,
+        "time": 20.34,
+        "title": "关节囊切开"
+      },
+      {
+        "shot": 8,
+        "ms": 23798.9,
+        "time": 23.79,
+        "title": "顶棒抬升关节面"
+      },
+      {
+        "shot": 9,
+        "ms": 28080.6,
+        "time": 28.08,
+        "title": "骨缺损填充"
+      },
+      {
+        "shot": 10,
+        "ms": 31531.5,
+        "time": 31.53,
+        "title": "克氏针临时固定"
+      },
+      {
+        "shot": 11,
+        "ms": 34814.4,
+        "time": 34.81,
+        "title": "劈裂块加压对合"
+      },
+      {
+        "shot": 12,
+        "ms": 38763.8,
+        "time": 38.76,
+        "title": "外侧板与暂固定"
+      },
+      {
+        "shot": 13,
+        "ms": 42166.4,
+        "time": 42.16,
+        "title": "近端排钉 · 后孔"
+      },
+      {
+        "shot": 14,
+        "ms": 45615,
+        "time": 45.61,
+        "title": "近端排钉 · 中孔"
+      },
+      {
+        "shot": 15,
+        "ms": 49064.6,
+        "time": 49.06,
+        "title": "近端排钉 · 前孔"
+      },
+      {
+        "shot": 16,
+        "ms": 52514.2,
+        "time": 52.51,
+        "title": "干段锁定 · 近孔"
+      },
+      {
+        "shot": 17,
+        "ms": 55964.1,
+        "time": 55.96,
+        "title": "干段锁定 · 远孔"
+      },
+      {
+        "shot": 18,
+        "ms": 59414.4,
+        "time": 59.41,
+        "title": "关节面双向复核"
+      },
+      {
+        "shot": 19,
+        "ms": 62214.6,
+        "time": 62.21,
+        "title": "关节囊缝合"
+      },
+      {
+        "shot": 20,
+        "ms": 65414.9,
+        "time": 65.41,
+        "title": "筋膜与皮下关闭"
+      },
+      {
+        "shot": 21,
+        "ms": 68564.1,
+        "time": 68.56,
+        "title": "皮缘逐针关闭"
+      },
+      {
+        "shot": 22,
+        "ms": 71714.6,
+        "time": 71.71,
+        "title": "右膝完成态"
+      }
+    ],
+    "controlEnd": 74.95,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4498,
+    "fps": 59.997,
+    "target": 30,
+    "metTarget": true,
+    "effectiveFps": 59.999,
+    "firstFrameMs": 14,
+    "maxGapMs": 33.2,
+    "p95GapMs": 17.6,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.52,
+        "seconds": 5.52,
+        "title": "外侧劈裂与塌陷",
+        "frames": 331,
+        "fps": 59.964,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 2,
+        "start": 5.52,
+        "end": 8.04,
+        "seconds": 2.52,
+        "title": "膝外侧定位",
+        "frames": 151,
+        "fps": 59.921,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 3,
+        "start": 8.04,
+        "end": 11.11,
+        "seconds": 3.07,
+        "title": "皮肤切开",
+        "frames": 184,
+        "fps": 59.935,
+        "maxGapMs": 19.6
+      },
+      {
+        "number": 4,
+        "start": 11.11,
+        "end": 14.13,
+        "seconds": 3.02,
+        "title": "皮下分离",
+        "frames": 182,
+        "fps": 60.265,
+        "maxGapMs": 19.1
+      },
+      {
+        "number": 5,
+        "start": 14.13,
+        "end": 17.22,
+        "seconds": 3.09,
+        "title": "筋膜显露",
+        "frames": 185,
+        "fps": 59.871,
+        "maxGapMs": 20.2
+      },
+      {
+        "number": 6,
+        "start": 17.22,
+        "end": 20.34,
+        "seconds": 3.12,
+        "title": "钝性分离与牵开",
+        "frames": 187,
+        "fps": 59.936,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 7,
+        "start": 20.34,
+        "end": 23.79,
+        "seconds": 3.45,
+        "title": "关节囊切开",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 21.5
+      },
+      {
+        "number": 8,
+        "start": 23.79,
+        "end": 28.07,
+        "seconds": 4.28,
+        "title": "顶棒抬升关节面",
+        "frames": 257,
+        "fps": 60.047,
+        "maxGapMs": 22.8
+      },
+      {
+        "number": 9,
+        "start": 28.07,
+        "end": 31.52,
+        "seconds": 3.45,
+        "title": "骨缺损填充",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 10,
+        "start": 31.52,
+        "end": 34.81,
+        "seconds": 3.29,
+        "title": "克氏针临时固定",
+        "frames": 197,
+        "fps": 59.878,
+        "maxGapMs": 17.5
+      },
+      {
+        "number": 11,
+        "start": 34.81,
+        "end": 38.75,
+        "seconds": 3.94,
+        "title": "劈裂块加压对合",
+        "frames": 237,
+        "fps": 60.152,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 12,
+        "start": 38.75,
+        "end": 42.15,
+        "seconds": 3.4,
+        "title": "外侧板与暂固定",
+        "frames": 204,
+        "fps": 60,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 13,
+        "start": 42.15,
+        "end": 45.6,
+        "seconds": 3.45,
+        "title": "近端排钉 · 后孔",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 33.2
+      },
+      {
+        "number": 14,
+        "start": 45.6,
+        "end": 49.05,
+        "seconds": 3.45,
+        "title": "近端排钉 · 中孔",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 15,
+        "start": 49.05,
+        "end": 52.5,
+        "seconds": 3.45,
+        "title": "近端排钉 · 前孔",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 19.2
+      },
+      {
+        "number": 16,
+        "start": 52.5,
+        "end": 55.95,
+        "seconds": 3.45,
+        "title": "干段锁定 · 近孔",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 18.8
+      },
+      {
+        "number": 17,
+        "start": 55.95,
+        "end": 59.4,
+        "seconds": 3.45,
+        "title": "干段锁定 · 远孔",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 21.3
+      },
+      {
+        "number": 18,
+        "start": 59.4,
+        "end": 62.2,
+        "seconds": 2.8,
+        "title": "关节面双向复核",
+        "frames": 168,
+        "fps": 60,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 19,
+        "start": 62.2,
+        "end": 65.4,
+        "seconds": 3.2,
+        "title": "关节囊缝合",
+        "frames": 192,
+        "fps": 60,
+        "maxGapMs": 19.3
+      },
+      {
+        "number": 20,
+        "start": 65.4,
+        "end": 68.55,
+        "seconds": 3.15,
+        "title": "筋膜与皮下关闭",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 18.9
+      },
+      {
+        "number": 21,
+        "start": 68.55,
+        "end": 71.7,
+        "seconds": 3.15,
+        "title": "皮缘逐针关闭",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 19.9
+      },
+      {
+        "number": 22,
+        "start": 71.7,
+        "end": 74.95,
+        "seconds": 3.25,
+        "title": "右膝完成态",
+        "frames": 196,
+        "fps": 60.308,
+        "maxGapMs": 24.2
+      }
+    ]
+  }
+}

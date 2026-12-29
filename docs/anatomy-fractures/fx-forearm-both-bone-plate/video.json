@@ -1,0 +1,66 @@
+{
+  "id": "fx-forearm-both-bone-plate",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "尺桡骨双骨折 · 切开复位钢板内固定",
+    "url": "/assets/anatomy-procedure-fx-forearm-both-bone-plate-c9c9bee27a0b5912.json",
+    "sha256": "c9c9bee27a0b5912a21fa8f500aed20eeda0416a098f0787bd5c174e7550f13a",
+    "shots": 21,
+    "duration": 74.1
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T20:28:16.454Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2265,
+          "seconds": 75.5,
+          "bytes": 25197517,
+          "sha256": "b829edd942d61dfe06dc2cba91127bd2d07650c4c60f81aa124cb5912f221ccc"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2265,
+          "seconds": 75.5,
+          "bytes": 17829848,
+          "sha256": "466af347251041c2453a1315026ec0d655621efe5e92ff21393524c4412f1f37"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 21,
+      "elapsedMs": 74113.6
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T20:29:48.546Z"
+}

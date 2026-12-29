@@ -1,0 +1,1839 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "前臂双骨折",
+      "why": "overview",
+      "time": 0.24,
+      "caption": "尺桡骨中段成角与旋转移位示意，分型待核",
+      "tools": "右前臂 · 肘与腕",
+      "sha256": "d59542e89dbd1af6fe97ca5584b700a6f736467215e9cbe0861b9136211866b0",
+      "file": "mobile/01-000.24-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前臂双骨折",
+      "why": "forearm",
+      "time": 0.88,
+      "caption": "尺桡骨中段成角与旋转移位示意，分型待核",
+      "tools": "右前臂 · 肘与腕",
+      "sha256": "94bcf490d077cdcd2912a9da4feca80b9ecd19750ea9175bd2d2c7d5bc2d1630",
+      "file": "mobile/01-000.88-forearm.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前臂双骨折",
+      "why": "trace",
+      "time": 1.74,
+      "caption": "尺桡骨中段成角与旋转移位示意，分型待核",
+      "tools": "尺桡骨干 · 两处骨折线",
+      "sha256": "757f8d0faca7952a332e8330c0dc5cb30ed392ee3115149cc3370a415059ea30",
+      "file": "mobile/01-001.74-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前臂双骨折",
+      "why": "trace",
+      "time": 1.89,
+      "caption": "尺桡骨中段成角与旋转移位示意，分型待核",
+      "tools": "尺桡骨干 · 两处骨折线",
+      "sha256": "faffe695df3b964780cc257bdea7cc83f3d0885065fc22e7691faad7598edf55",
+      "file": "mobile/01-001.89-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前臂双骨折",
+      "why": "mid",
+      "time": 2.68,
+      "caption": "尺桡骨中段成角与旋转移位示意，分型待核",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "cb3d83d71f362b579845353d76568f6b7d94c99b94411b55563d3513e79648a4",
+      "file": "mobile/01-002.68-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前臂双骨折",
+      "why": "separate",
+      "time": 3.05,
+      "caption": "尺桡骨中段成角与旋转移位示意，分型待核",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "28e2ac92fb0b79328435d8915acc6d8a11313bcfb0d365c15174200bd26e54a4",
+      "file": "mobile/01-003.05-separate.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前臂双骨折",
+      "why": "key",
+      "time": 3.64,
+      "caption": "尺桡骨中段成角与旋转移位示意，分型待核",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "5e3f6d7e518f6f5810e07d589042ccb1c64542e623d557c935b49970f237c7bd",
+      "file": "mobile/01-003.64-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前臂双骨折",
+      "why": "turn",
+      "time": 4.79,
+      "caption": "尺桡骨中段成角与旋转移位示意，分型待核",
+      "tools": "成角与旋转方向示意",
+      "sha256": "71c542b082261b7f7c257675cf2347a280ba3ef1d008d250c1125b672e8ae336",
+      "file": "mobile/01-004.79-turn.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "前臂双骨折",
+      "why": "displacement",
+      "time": 4.81,
+      "caption": "尺桡骨中段成角与旋转移位示意，分型待核",
+      "tools": "成角与旋转方向示意",
+      "sha256": "e8380b6f4854bca146e6c5ab90e67a4e82fe42130981f41e46c666fbe1aca843",
+      "file": "mobile/01-004.81-displacement.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "两骨间隙",
+      "why": "gap",
+      "time": 6.28,
+      "caption": "骨间膜缺失，仅观察两骨相对位置与旋转关系",
+      "tools": "骨间距示意 · 旋转受限待评估",
+      "sha256": "7253db54fab549407787a8acb5291d4dcefe6e32f32447d10b44cb7342282c99",
+      "file": "mobile/02-006.28-gap.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "两骨间隙",
+      "why": "mid",
+      "time": 6.85,
+      "caption": "骨间膜缺失，仅观察两骨相对位置与旋转关系",
+      "tools": "骨间距示意 · 旋转受限待评估",
+      "sha256": "65b9f3e0999775d5a235dfea6b7182313997e4b53011da5484b2bd68423bda29",
+      "file": "mobile/02-006.85-mid.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "两骨间隙",
+      "why": "key",
+      "time": 7.39,
+      "caption": "骨间膜缺失，仅观察两骨相对位置与旋转关系",
+      "tools": "骨间距示意 · 旋转受限待评估",
+      "sha256": "2cae5cc89eaaa7a4b0aec0b4673f40341c2a8ec97fa46f37eca00fda4e4cb851",
+      "file": "mobile/02-007.39-key.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "两骨间隙",
+      "why": "compare",
+      "time": 7.75,
+      "caption": "骨间膜缺失，仅观察两骨相对位置与旋转关系",
+      "tools": "骨间距示意 · 旋转受限待评估",
+      "sha256": "74e39527a91db18f2e24cf8d69fc04d0148ef8dc4bc5a467564bd696dfa4ca61",
+      "file": "mobile/02-007.75-compare.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "尺骨背侧定位",
+      "why": "before",
+      "time": 8.46,
+      "caption": "仰卧位示意，尺侧切口与肌间隙待补",
+      "tools": "两处入路分开示意 · 保护结构待补",
+      "sha256": "87d0fb6df2ead84f0bf994734529606d5433ebcca7f7d53ab0c233df595ff297",
+      "file": "mobile/03-008.46-before.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "尺骨背侧定位",
+      "why": "mid",
+      "time": 9.85,
+      "caption": "仰卧位示意，尺侧切口与肌间隙待补",
+      "tools": "两处入路分开示意 · 保护结构待补",
+      "sha256": "dcc1e3c7257b642294a01fdcb7d845ae2a657c7b57f6de6dd427fe26bb0b6ecb",
+      "file": "mobile/03-009.85-mid.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "尺骨背侧定位",
+      "why": "after",
+      "time": 11.25,
+      "caption": "仰卧位示意，尺侧切口与肌间隙待补",
+      "tools": "两处入路分开示意 · 保护结构待补",
+      "sha256": "d9a5c3fe047c1f5168d69091b901f9e341a6ed0eba64ff2f73894005bf8c9866",
+      "file": "mobile/03-011.25-after.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "尺侧夹持与牵引",
+      "why": "approach",
+      "time": 12.04,
+      "caption": "先处理尺侧，复位顺序和钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "63186299a8a9783f2526c18193c5b8296cbf1dcd78f377f5f1234831294b079f",
+      "file": "mobile/04-012.04-approach.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "尺侧夹持与牵引",
+      "why": "open",
+      "time": 12.61,
+      "caption": "先处理尺侧，复位顺序和钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "9ea3b512f2a727c8ec933b817cec71de622d121e1044b818d8999cecd9a9beaa",
+      "file": "mobile/04-012.61-open.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "尺侧夹持与牵引",
+      "why": "mid",
+      "time": 12.93,
+      "caption": "先处理尺侧，复位顺序和钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "1c6168f5483b696fb904e1e5c43208de1dd2dc4cc1e7ae703e6d013c48cbc605",
+      "file": "mobile/04-012.93-mid.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "尺侧夹持与牵引",
+      "why": "grasp",
+      "time": 13.21,
+      "caption": "先处理尺侧，复位顺序和钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "063886505ccc31e1c5e78bbb577c44345543025f13f2e89991eb37a0ec52d12a",
+      "file": "mobile/04-013.21-grasp.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "尺侧夹持与牵引",
+      "why": "key",
+      "time": 13.49,
+      "caption": "先处理尺侧，复位顺序和钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "9923faf567ef6a48180ec0c9945a5363f37a2b8a8d0cd3d69c7f4d19132db740",
+      "file": "mobile/04-013.49-key.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "尺侧夹持与牵引",
+      "why": "pressure",
+      "time": 13.62,
+      "caption": "先处理尺侧，复位顺序和钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "b38bec81e838b63839d374a0c009d3aac58fd91e74954b767915b09a13ef857e",
+      "file": "mobile/04-013.62-pressure.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "尺侧夹持与牵引",
+      "why": "draw",
+      "time": 14.25,
+      "caption": "先处理尺侧，复位顺序和钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "995c0e236de2b33f983e483c6f35ca0278c09e7bb1683f31f87ede84a06ae888",
+      "file": "mobile/04-014.25-draw.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "尺骨断端对合",
+      "why": "pull",
+      "time": 14.81,
+      "caption": "纠正成角和旋转，保留加压前间隙",
+      "tools": "尺侧钳持续夹持 · 旋转纠正示意",
+      "sha256": "df74d505f62f5ea246ef72bf772d1c4dc5b4dd908840d2c53af2c443b7f10286",
+      "file": "mobile/05-014.81-pull.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "尺骨断端对合",
+      "why": "rotate",
+      "time": 15.86,
+      "caption": "纠正成角和旋转，保留加压前间隙",
+      "tools": "尺侧钳持续夹持 · 旋转纠正示意",
+      "sha256": "ff449c8d31b5d440cc0612a79dd979e2df4a0c41ccda705cddf96dbf6ff097fb",
+      "file": "mobile/05-015.86-rotate.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "尺骨断端对合",
+      "why": "mid",
+      "time": 16.18,
+      "caption": "纠正成角和旋转，保留加压前间隙",
+      "tools": "尺侧钳持续夹持 · 旋转纠正示意",
+      "sha256": "789fc4e79b574c7b4f526db14aa91d96b354385750575d86ffb4d8f92f7b2743",
+      "file": "mobile/05-016.18-mid.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "尺骨断端对合",
+      "why": "key",
+      "time": 16.78,
+      "caption": "纠正成角和旋转，保留加压前间隙",
+      "tools": "尺侧钳持续夹持 · 旋转纠正示意",
+      "sha256": "8eda952d54b58404a1d3abbf69e3216f6f0b19826aaa699333d22205d1bc8c04",
+      "file": "mobile/05-016.78-key.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "尺骨断端对合",
+      "why": "align",
+      "time": 16.85,
+      "caption": "纠正成角和旋转，保留加压前间隙",
+      "tools": "尺侧钳持续夹持 · 旋转纠正示意",
+      "sha256": "e055eb578576d54332c60cd2a72e5d43065260721779d4a47e8ac8d1ea7245b5",
+      "file": "mobile/05-016.85-align.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "尺骨断端对合",
+      "why": "gap",
+      "time": 17.57,
+      "caption": "纠正成角和旋转，保留加压前间隙",
+      "tools": "尺侧钳持续夹持 · 旋转纠正示意",
+      "sha256": "44369e7da328bcc6f77b65aab5047347530af8d77592eb3a2f6eea5c971dbb67",
+      "file": "mobile/05-017.57-gap.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "尺侧直板与临时针",
+      "why": "carry",
+      "time": 18.4,
+      "caption": "先临时固定直板，再松开复位钳",
+      "tools": "尺骨直型加压钢板 · 贴合",
+      "sha256": "65f584e872c77204047780fa2baaa7ab955a668cd4e62996c478598fcd79a98c",
+      "file": "mobile/06-018.40-carry.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "尺侧直板与临时针",
+      "why": "fit",
+      "time": 18.67,
+      "caption": "先临时固定直板，再松开复位钳",
+      "tools": "尺骨直型加压钢板 · 贴合",
+      "sha256": "a43036362b4eef6cdb17950c2376e7bc375d2567c1479a0f098759bd6a09b1e7",
+      "file": "mobile/06-018.67-fit.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "尺侧直板与临时针",
+      "why": "fix",
+      "time": 19.59,
+      "caption": "先临时固定直板，再松开复位钳",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "e3ba07ae2e3866c5d829a51504470cad34e733710804e5a76e89743766f6ea1e",
+      "file": "mobile/06-019.59-fix.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "尺侧直板与临时针",
+      "why": "mid",
+      "time": 19.63,
+      "caption": "先临时固定直板，再松开复位钳",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "88ca309f6bad0facbc2e71e9df757365eee89b60b324295c8ae0257a28cff972",
+      "file": "mobile/06-019.63-mid.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "尺侧直板与临时针",
+      "why": "wire",
+      "time": 20.14,
+      "caption": "先临时固定直板，再松开复位钳",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "ab1d588a524de3b0ae4d9a9c2fb4643e26d101c1d63adcde9f5deeb46fbbabc9",
+      "file": "mobile/06-020.14-wire.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "尺侧直板与临时针",
+      "why": "key",
+      "time": 20.26,
+      "caption": "先临时固定直板，再松开复位钳",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "cf736196101d0a6c4b3d5a0e273e0c6742c85acc73ce0fc9d5dfdc280768c9ae",
+      "file": "mobile/06-020.26-key.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "尺侧直板与临时针",
+      "why": "loosen",
+      "time": 20.51,
+      "caption": "先临时固定直板，再松开复位钳",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "d76cf2201a735e01c3e80d82ffae93dd6b0ba9739cfc05629c137394a9709308",
+      "file": "mobile/06-020.51-loosen.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "尺侧直板与临时针",
+      "why": "out",
+      "time": 21.08,
+      "caption": "先临时固定直板，再松开复位钳",
+      "tools": "复位钳撤出 · 保持临时固定",
+      "sha256": "00cf88b003e383d0ef1326cc6c0750c8be419f7f466b2393b08f382e868ada34",
+      "file": "mobile/06-021.08-out.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "尺侧 · 近段置钉",
+      "why": "guide",
+      "time": 21.75,
+      "caption": "普通孔导向、钻进、测深及旋入示意",
+      "tools": "尺骨近端固定 · 第1孔 · 旋转进针",
+      "sha256": "81a87d1dcb56f6cdd64bf5b0db1e8a3d87755c9767965e74b1edd00759d8d7c7",
+      "file": "mobile/07-021.75-guide.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "尺侧 · 近段置钉",
+      "why": "bore",
+      "time": 22.4,
+      "caption": "普通孔导向、钻进、测深及旋入示意",
+      "tools": "第1孔 · 空心钻沿针钻入",
+      "sha256": "92faaf9137e7d0922485ef4ee1061992d59de94605144c8a756ab18339405a1f",
+      "file": "mobile/07-022.40-bore.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "尺侧 · 近段置钉",
+      "why": "mid",
+      "time": 23.05,
+      "caption": "普通孔导向、钻进、测深及旋入示意",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "3dbe23a40bb067aaaf25bef56ac1e19cd8b3d185e7a641680f9339c7022c4558",
+      "file": "mobile/07-023.05-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "尺侧 · 近段置钉",
+      "why": "gauge",
+      "time": 23.08,
+      "caption": "普通孔导向、钻进、测深及旋入示意",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "7729a7f7053b67be91f7334a074ddc839f70d65ffa40183dc274a510913a9e1a",
+      "file": "mobile/07-023.08-gauge.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "尺侧 · 近段置钉",
+      "why": "driver",
+      "time": 23.61,
+      "caption": "普通孔导向、钻进、测深及旋入示意",
+      "tools": "第1孔 · 旋入皮质骨螺钉",
+      "sha256": "a72f9ddba75f1880e44c02ac298adc107d97c0d88095d8caa79d55ad735f1096",
+      "file": "mobile/07-023.61-driver.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "尺侧 · 近段置钉",
+      "why": "key",
+      "time": 23.64,
+      "caption": "普通孔导向、钻进、测深及旋入示意",
+      "tools": "第1孔 · 旋入皮质骨螺钉",
+      "sha256": "439bd5230d45d7b30c54dac2d739c798e7a9ca0b8b9cbdb0f66dd200be7a5208",
+      "file": "mobile/07-023.64-key.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "尺侧 · 近段置钉",
+      "why": "turn",
+      "time": 24.01,
+      "caption": "普通孔导向、钻进、测深及旋入示意",
+      "tools": "第1孔 · 旋入皮质骨螺钉",
+      "sha256": "c40c73a86bb4e4b90d47cba3f770e5cfb079ffa6e620868fc8382b62c3543900",
+      "file": "mobile/07-024.01-turn.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "尺侧 · 近段置钉",
+      "why": "head",
+      "time": 24.41,
+      "caption": "普通孔导向、钻进、测深及旋入示意",
+      "tools": "第1孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "ed1dbcee3e7b90e248cf5d0fe928cef60a92b30086446b4ffedf61d594a86070",
+      "file": "mobile/07-024.41-head.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "guide",
+      "time": 25.23,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "尺骨远端固定 · 第2孔 · 偏心位 · 旋转进针",
+      "sha256": "ba257adea1fd5566db4f8abde8b91140ca72dca90398928b515c496a4a693afe",
+      "file": "mobile/08-025.23-guide.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "bore",
+      "time": 26.22,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "第2孔 · 偏心位 · 空心钻沿针钻入",
+      "sha256": "62053866201b53778055c3d59d259300f8e85e8fac70e24b1be99f15ea6cf116",
+      "file": "mobile/08-026.22-bore.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "mid",
+      "time": 27.2,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "第2孔 · 偏心位 · 测深尺对照导针尾端",
+      "sha256": "0f6f9d7e12fe554676e57afbfe57964988c4ee151b72e8ecd204c1429f41c471",
+      "file": "mobile/08-027.20-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "gauge",
+      "time": 27.25,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "第2孔 · 偏心位 · 测深尺对照导针尾端",
+      "sha256": "e51e5fc8c80a13381e4f7bbfeccd28f9776160f29b01592853bdb96169ce1457",
+      "file": "mobile/08-027.25-gauge.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "driver",
+      "time": 28.05,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "44d547f3fbc275b5b54b155ab735244be11c6cf2b36e8d2623d035f5e9958bc8",
+      "file": "mobile/08-028.05-driver.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "key",
+      "time": 28.1,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "7b9302755745e5d1ac6fb56eb8f0ea2536872efca7214ac996758b78aa7b6b46",
+      "file": "mobile/08-028.10-key.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "slot",
+      "time": 28.26,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "9cdcc7a83c77ac1cf0087b526d45fbb142eb35f49901c6731b454ac3e1b80d95",
+      "file": "mobile/08-028.26-slot.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "turn",
+      "time": 28.66,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "c14e82c65d481da26d0363e428c013a7eb48f674b468d0a95cb1bedb23ed67f2",
+      "file": "mobile/08-028.66-turn.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "press",
+      "time": 28.92,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "33c0edd23de1f7046d3c948cf396a7c44dc172638884b89ee6d10ea634c08e0d",
+      "file": "mobile/08-028.92-press.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "seated",
+      "time": 29.13,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "513d6fb4aff8799d622091e819b0b61856839779a99a0f49ae7136c3961b9b48",
+      "file": "mobile/08-029.13-seated.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "尺侧 · 偏心加压",
+      "why": "head",
+      "time": 29.26,
+      "caption": "偏心孔内钉头滑移，尺骨远段靠拢示意",
+      "tools": "第2孔 · 偏心位 · 钉尾齐平 · 拔出导针",
+      "sha256": "80dc280c3879ef86ebfed14e6779fac8c40464e08084fc0c1039a9694bf00189",
+      "file": "mobile/08-029.26-head.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "桡侧 Henry 定位",
+      "why": "before",
+      "time": 29.81,
+      "caption": "桡侧另行定位，骨间神经走行和显露待补",
+      "tools": "两侧分别显露 · 骨间神经保护待审核",
+      "sha256": "83862603ef5f45ba766ce87fa9815833bf74e90884225a06553bb96de1589160",
+      "file": "mobile/09-029.81-before.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "桡侧 Henry 定位",
+      "why": "mid",
+      "time": 31.2,
+      "caption": "桡侧另行定位，骨间神经走行和显露待补",
+      "tools": "两侧分别显露 · 骨间神经保护待审核",
+      "sha256": "2bd2b6e5f09a24197b598693fd7722c05febb97374489429ae770bad71560c30",
+      "file": "mobile/09-031.20-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "桡侧 Henry 定位",
+      "why": "after",
+      "time": 32.6,
+      "caption": "桡侧另行定位，骨间神经走行和显露待补",
+      "tools": "两侧分别显露 · 骨间神经保护待审核",
+      "sha256": "a009ff56985e6fa4aa377301e89eba756c7e44ec015b2e4add5f653f574b6380",
+      "file": "mobile/09-032.60-after.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "桡侧夹持与牵引",
+      "why": "approach",
+      "time": 33.39,
+      "caption": "尺侧保持初固定，桡侧远段接受牵引",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "21a76209d3a6a2d642866e9732c85ff88e07eb4666bb01218af6ae979c45dda4",
+      "file": "mobile/10-033.39-approach.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "桡侧夹持与牵引",
+      "why": "open",
+      "time": 33.96,
+      "caption": "尺侧保持初固定，桡侧远段接受牵引",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "b67c80f251ca8a65f9257019b2e938cecb4f6d3cd169ae962ed52c3f62102b61",
+      "file": "mobile/10-033.96-open.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "桡侧夹持与牵引",
+      "why": "mid",
+      "time": 34.28,
+      "caption": "尺侧保持初固定，桡侧远段接受牵引",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "2513902b7be69f7ab2b88e1cecc921498c2930aa1787f50953104336ac9b4c9f",
+      "file": "mobile/10-034.28-mid.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "桡侧夹持与牵引",
+      "why": "grasp",
+      "time": 34.56,
+      "caption": "尺侧保持初固定，桡侧远段接受牵引",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "3bdad678b3afdf87b3e5d3c88326ea99f9ecaf969d99b15d37fca17ae0847326",
+      "file": "mobile/10-034.56-grasp.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "桡侧夹持与牵引",
+      "why": "key",
+      "time": 34.84,
+      "caption": "尺侧保持初固定，桡侧远段接受牵引",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "390a52ec8e6e7a67435578e0a9fefd3432dd684988015215b5405adf118d7d3b",
+      "file": "mobile/10-034.84-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "桡侧夹持与牵引",
+      "why": "pressure",
+      "time": 34.97,
+      "caption": "尺侧保持初固定，桡侧远段接受牵引",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "e51a9a6818b2b072dd045e64e0596bb9ad8d3edbb717184dfcbdb5f2c25d41fe",
+      "file": "mobile/10-034.97-pressure.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "桡侧夹持与牵引",
+      "why": "draw",
+      "time": 35.6,
+      "caption": "尺侧保持初固定，桡侧远段接受牵引",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "4fc6b4dc37bf0834b27ae6ff1561d3347a76762cb82891e953c881c07335e4e4",
+      "file": "mobile/10-035.60-draw.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "桡骨弓轮廓",
+      "why": "draw",
+      "time": 36.35,
+      "caption": "沿两段骨面追踪弧度，旋转及弓形恢复待核",
+      "tools": "桡侧钳保持 · 轮廓随两段骨面移动",
+      "sha256": "ff5a697a6ad1ada94a39c53dcbed3f8b12e76e20dcab43bd9ee8663dec770b4a",
+      "file": "mobile/11-036.35-draw.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "桡骨弓轮廓",
+      "why": "rotate",
+      "time": 37.31,
+      "caption": "沿两段骨面追踪弧度，旋转及弓形恢复待核",
+      "tools": "桡侧钳保持 · 轮廓随两段骨面移动",
+      "sha256": "deaf3010775f01cf565a648540c64840a3f17d4202b255842a3389f36e477212",
+      "file": "mobile/11-037.31-rotate.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "桡骨弓轮廓",
+      "why": "mid",
+      "time": 37.53,
+      "caption": "沿两段骨面追踪弧度，旋转及弓形恢复待核",
+      "tools": "桡侧钳保持 · 轮廓随两段骨面移动",
+      "sha256": "b3fe7ebc1f7ee98351b99607e7f704645147802d87502babccd644c9d15d26d5",
+      "file": "mobile/11-037.53-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "桡骨弓轮廓",
+      "why": "key",
+      "time": 38.13,
+      "caption": "沿两段骨面追踪弧度，旋转及弓形恢复待核",
+      "tools": "桡侧钳保持 · 轮廓随两段骨面移动",
+      "sha256": "19b9c657f03eaaa9e6856c1b676f5e67fbd5fa82d7f21b585482bc73d711853d",
+      "file": "mobile/11-038.13-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "桡骨弓轮廓",
+      "why": "align",
+      "time": 38.22,
+      "caption": "沿两段骨面追踪弧度，旋转及弓形恢复待核",
+      "tools": "桡侧钳保持 · 轮廓随两段骨面移动",
+      "sha256": "a02a39346fb036059a7917158274f2413fd56c8f301c884ff72239da176c514c",
+      "file": "mobile/11-038.22-align.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "桡骨弓轮廓",
+      "why": "bow",
+      "time": 39.07,
+      "caption": "沿两段骨面追踪弧度，旋转及弓形恢复待核",
+      "tools": "桡侧钳保持 · 轮廓随两段骨面移动",
+      "sha256": "24d11ada619c8923cac38c6b1faca22ceed150cc04661fea62cbaa56bef7a65d",
+      "file": "mobile/11-039.07-bow.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "桡侧直板与临时针",
+      "why": "carry",
+      "time": 39.75,
+      "caption": "贴合掌侧骨面，临时针留置后撤钳",
+      "tools": "桡骨直型加压钢板 · 贴合",
+      "sha256": "be1548494289236db137834acd878f86256473a667acac8b12de2aebfeca0a4a",
+      "file": "mobile/12-039.75-carry.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "桡侧直板与临时针",
+      "why": "fit",
+      "time": 40.02,
+      "caption": "贴合掌侧骨面，临时针留置后撤钳",
+      "tools": "桡骨直型加压钢板 · 贴合",
+      "sha256": "e2012297016ee0ffb7a38d57177e3e770abd74414821425128ebc6a46e0d3840",
+      "file": "mobile/12-040.02-fit.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "桡侧直板与临时针",
+      "why": "fix",
+      "time": 40.94,
+      "caption": "贴合掌侧骨面，临时针留置后撤钳",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "ed215eea8b32e9662f15169b56228610202e67368066db40a8f8dc221bd6bb4c",
+      "file": "mobile/12-040.94-fix.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "桡侧直板与临时针",
+      "why": "mid",
+      "time": 40.98,
+      "caption": "贴合掌侧骨面，临时针留置后撤钳",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "b6a1db094c8c899f5f883826d6fcfd6eceb3cb1a9ac97900559d216eafcf7c19",
+      "file": "mobile/12-040.98-mid.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "桡侧直板与临时针",
+      "why": "wire",
+      "time": 41.49,
+      "caption": "贴合掌侧骨面，临时针留置后撤钳",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "8365885c3edd63656ee1d0d9197d89875ae8b9c598df0aa698ed4ab4041491e2",
+      "file": "mobile/12-041.49-wire.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "桡侧直板与临时针",
+      "why": "key",
+      "time": 41.61,
+      "caption": "贴合掌侧骨面，临时针留置后撤钳",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "84fe50d0f1a4eb8059a0a73d1ea04c6069b0208c945e1930e4ac2404361b92c8",
+      "file": "mobile/12-041.61-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "桡侧直板与临时针",
+      "why": "loosen",
+      "time": 41.86,
+      "caption": "贴合掌侧骨面，临时针留置后撤钳",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "e967fe217935aa26daa2cccfc8724511c1d862c19c5ffb374df62dcb4eeb87ed",
+      "file": "mobile/12-041.86-loosen.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "桡侧直板与临时针",
+      "why": "out",
+      "time": 42.43,
+      "caption": "贴合掌侧骨面，临时针留置后撤钳",
+      "tools": "复位钳撤出 · 保持临时固定",
+      "sha256": "a2234062149a52af829f9365bda043562643f6407a14ed5225b6ea6c5b03cfa1",
+      "file": "mobile/12-042.43-out.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "桡侧 · 近段置钉",
+      "why": "guide",
+      "time": 43.1,
+      "caption": "掌侧直板首孔导向、测深与置钉示意",
+      "tools": "桡骨近端固定 · 第1孔 · 旋转进针",
+      "sha256": "2ead8a87b20d3f3231bc3e55841603791d74c015c8aef6d3c0ae4b447a667162",
+      "file": "mobile/13-043.10-guide.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "桡侧 · 近段置钉",
+      "why": "bore",
+      "time": 43.75,
+      "caption": "掌侧直板首孔导向、测深与置钉示意",
+      "tools": "第1孔 · 空心钻沿针钻入",
+      "sha256": "3b9b672f397b2360a74479ef9880af40a21ce73a75ed4ca18956348e907ded24",
+      "file": "mobile/13-043.75-bore.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "桡侧 · 近段置钉",
+      "why": "mid",
+      "time": 44.4,
+      "caption": "掌侧直板首孔导向、测深与置钉示意",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "6d38bd37b199f983ffc0e2be882bc7561be80f8478d9651a9e4cf901455fc809",
+      "file": "mobile/13-044.40-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "桡侧 · 近段置钉",
+      "why": "gauge",
+      "time": 44.43,
+      "caption": "掌侧直板首孔导向、测深与置钉示意",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "24af8ed588fbc12572b3644a1bd93aaf48ce5d30431d7e404ed34dbb7ad52647",
+      "file": "mobile/13-044.43-gauge.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "桡侧 · 近段置钉",
+      "why": "driver",
+      "time": 44.96,
+      "caption": "掌侧直板首孔导向、测深与置钉示意",
+      "tools": "第1孔 · 旋入皮质骨螺钉",
+      "sha256": "8506bbf7246c8fe4fda932b4f7b2146afbc0dff9cc6014a9b52f071ce8a07dcd",
+      "file": "mobile/13-044.96-driver.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "桡侧 · 近段置钉",
+      "why": "key",
+      "time": 44.99,
+      "caption": "掌侧直板首孔导向、测深与置钉示意",
+      "tools": "第1孔 · 旋入皮质骨螺钉",
+      "sha256": "937ca734756152eb19cc14d594d999e5059312b79c6c5e127d636286b0efa6b7",
+      "file": "mobile/13-044.99-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "桡侧 · 近段置钉",
+      "why": "turn",
+      "time": 45.36,
+      "caption": "掌侧直板首孔导向、测深与置钉示意",
+      "tools": "第1孔 · 旋入皮质骨螺钉",
+      "sha256": "a71cd9369eb7b6d053623e11d8cc2d6668dc2dab97044b109e3e7a845197f574",
+      "file": "mobile/13-045.36-turn.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "桡侧 · 近段置钉",
+      "why": "head",
+      "time": 45.76,
+      "caption": "掌侧直板首孔导向、测深与置钉示意",
+      "tools": "第1孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "063d160eae5010f90d57eb10f760f162d0fa0acf460dda05f7f789d0e692b5ca",
+      "file": "mobile/13-045.76-head.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "guide",
+      "time": 46.58,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "桡骨远端固定 · 第2孔 · 偏心位 · 旋转进针",
+      "sha256": "1aa00e29c2f264a25c55a332a930086220f4340d0b7c16c25dc9c673ced81b95",
+      "file": "mobile/14-046.58-guide.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "bore",
+      "time": 47.57,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "第2孔 · 偏心位 · 空心钻沿针钻入",
+      "sha256": "6e3f9e8eb5fe5038a957b6aa0db4c9479d3d536d6c631e5a371337b5bcfe8fdd",
+      "file": "mobile/14-047.57-bore.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "mid",
+      "time": 48.55,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "第2孔 · 偏心位 · 测深尺对照导针尾端",
+      "sha256": "b8b47e98d117ca02a4b5ce42a0573974ad4672a99d9d5f2ebfd185342c4f290b",
+      "file": "mobile/14-048.55-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "gauge",
+      "time": 48.6,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "第2孔 · 偏心位 · 测深尺对照导针尾端",
+      "sha256": "70c44c4f897fcee46d38df1ce1f15222f28a36432020fd0f97f30f158b7bd98d",
+      "file": "mobile/14-048.60-gauge.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "driver",
+      "time": 49.4,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "b804892f17c70e65c62635284ab593d6d23f82247a197e115fc7230abcef09da",
+      "file": "mobile/14-049.40-driver.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "key",
+      "time": 49.45,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "2dc1b097b48103dda7c135654140500f81fb3bc4f0d1560d1ea8759bc7cdd69d",
+      "file": "mobile/14-049.45-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "slot",
+      "time": 49.61,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "cd03514ad7b8d3d14fdb26bebc7fe360226c880897c26a1405de90dbc6c0d5a4",
+      "file": "mobile/14-049.61-slot.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "turn",
+      "time": 50.01,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "f2e3c86820481c3b08aaa860dae754aa11ae7f453e9fe37c098ce3fb7323e62b",
+      "file": "mobile/14-050.01-turn.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "press",
+      "time": 50.27,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "a1b3be8fda84fd9686689573d041fa848b28f7db1c1a1976869408db31d4db93",
+      "file": "mobile/14-050.27-press.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "seated",
+      "time": 50.47,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "偏心孔 · 钉头沿斜面滑移加压示意",
+      "sha256": "0a729528ea2d0fb94c384603b2a82fb61ad55883973dc00fc1191f685fbb4f20",
+      "file": "mobile/14-050.47-seated.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "桡侧 · 偏心加压",
+      "why": "head",
+      "time": 50.61,
+      "caption": "桡侧偏心钻孔与滑移加压，方式待核",
+      "tools": "第2孔 · 偏心位 · 钉尾齐平 · 拔出导针",
+      "sha256": "c0e9997d6ec05ab48b4557572accbaa7581f241690e44b1b9996685cc17c395f",
+      "file": "mobile/14-050.61-head.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "桡侧 · 远孔补钉",
+      "why": "guide",
+      "time": 51.4,
+      "caption": "远段逐孔钻进，钉长与方向待医学审核",
+      "tools": "桡骨远端固定 · 第3孔 · 旋转进针",
+      "sha256": "d51a3a9a85c15420ae6b8177bd7dfc880b3cd386b1b82187ac596c0185990a4f",
+      "file": "mobile/15-051.40-guide.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "桡侧 · 远孔补钉",
+      "why": "bore",
+      "time": 52.05,
+      "caption": "远段逐孔钻进，钉长与方向待医学审核",
+      "tools": "第3孔 · 空心钻沿针钻入",
+      "sha256": "1d9fb9d8f18e4c9cc69f5f31003d336ee0f7707c008525d99521f8bdba01c73e",
+      "file": "mobile/15-052.05-bore.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "桡侧 · 远孔补钉",
+      "why": "mid",
+      "time": 52.7,
+      "caption": "远段逐孔钻进，钉长与方向待医学审核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "fc730e24d3103daca4d0d71298a070006f04d6c3fd50aa16621046912b786862",
+      "file": "mobile/15-052.70-mid.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "桡侧 · 远孔补钉",
+      "why": "gauge",
+      "time": 52.73,
+      "caption": "远段逐孔钻进，钉长与方向待医学审核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "fde0877df50c6ac0b0141f5d32ef33f3e0d356154c6660ce0ab0d3c3e5f4a477",
+      "file": "mobile/15-052.73-gauge.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "桡侧 · 远孔补钉",
+      "why": "driver",
+      "time": 53.26,
+      "caption": "远段逐孔钻进，钉长与方向待医学审核",
+      "tools": "第3孔 · 旋入皮质骨螺钉",
+      "sha256": "668c719ee8a06651934196ccc00b74f154a96d0440b2f3e9d3dbf0ecf166b766",
+      "file": "mobile/15-053.26-driver.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "桡侧 · 远孔补钉",
+      "why": "key",
+      "time": 53.29,
+      "caption": "远段逐孔钻进，钉长与方向待医学审核",
+      "tools": "第3孔 · 旋入皮质骨螺钉",
+      "sha256": "29f5ab26f1bda9233bcd2381e2eb6123fbd825daa8d682be5295acde402f3822",
+      "file": "mobile/15-053.29-key.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "桡侧 · 远孔补钉",
+      "why": "turn",
+      "time": 53.66,
+      "caption": "远段逐孔钻进，钉长与方向待医学审核",
+      "tools": "第3孔 · 旋入皮质骨螺钉",
+      "sha256": "030d8bbe35f3fdf8ce3e5cf115227abde7f1446b18611027c07f85f4f42b7bd3",
+      "file": "mobile/15-053.66-turn.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "桡侧 · 远孔补钉",
+      "why": "head",
+      "time": 54.06,
+      "caption": "远段逐孔钻进，钉长与方向待医学审核",
+      "tools": "第3孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "1e5aa5c3db61e849752884b3d0f5cec3df0ada818f69968b6c40932250e95053",
+      "file": "mobile/15-054.06-head.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "桡侧 · 末孔换针",
+      "why": "retrieve",
+      "time": 54.54,
+      "caption": "退出桡侧临时针，末孔旋入皮质骨螺钉",
+      "tools": "拔除临时克氏针 · 更换导针",
+      "sha256": "90543d1b23584beb1b0d566f127a7c17c5cbfbab493e779c9dddf11a9536019c",
+      "file": "mobile/16-054.54-retrieve.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "桡侧 · 末孔换针",
+      "why": "guide",
+      "time": 54.98,
+      "caption": "退出桡侧临时针，末孔旋入皮质骨螺钉",
+      "tools": "桡骨近端固定 · 第4孔 · 旋转进针",
+      "sha256": "e49ee05039f7851f8e5d13097a1b6d372fd5a64b1a374fc66af19d433e4455ad",
+      "file": "mobile/16-054.98-guide.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "桡侧 · 末孔换针",
+      "why": "bore",
+      "time": 55.63,
+      "caption": "退出桡侧临时针，末孔旋入皮质骨螺钉",
+      "tools": "第4孔 · 空心钻沿针钻入",
+      "sha256": "7feffda33f7a2a179d01b8c6b6627252917f711d6c309d86377abff3d703a6f2",
+      "file": "mobile/16-055.63-bore.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "桡侧 · 末孔换针",
+      "why": "mid",
+      "time": 56.13,
+      "caption": "退出桡侧临时针，末孔旋入皮质骨螺钉",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "a281ea69aabb308747031761ed9c63a77582366dd89b6721c7b54f7b2df0a8d8",
+      "file": "mobile/16-056.13-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "桡侧 · 末孔换针",
+      "why": "gauge",
+      "time": 56.3,
+      "caption": "退出桡侧临时针，末孔旋入皮质骨螺钉",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "58c32fdafc697aefd1197f0bf34d4ff0fe913511aef7aad763646074b341bf02",
+      "file": "mobile/16-056.30-gauge.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "桡侧 · 末孔换针",
+      "why": "key",
+      "time": 56.76,
+      "caption": "退出桡侧临时针，末孔旋入皮质骨螺钉",
+      "tools": "第4孔 · 旋入皮质骨螺钉",
+      "sha256": "1f97d3bb3794f16fe49cdd8321cbe7f2d4c6b623e4a240fb1a472dc9949da462",
+      "file": "mobile/16-056.76-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "桡侧 · 末孔换针",
+      "why": "driver",
+      "time": 56.82,
+      "caption": "退出桡侧临时针，末孔旋入皮质骨螺钉",
+      "tools": "第4孔 · 旋入皮质骨螺钉",
+      "sha256": "b5f56fbf6a5d8b52d877ec58ad2417a7b550b746f4ff164377bd89e839dcca03",
+      "file": "mobile/16-056.82-driver.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "桡侧 · 末孔换针",
+      "why": "turn",
+      "time": 57.22,
+      "caption": "退出桡侧临时针，末孔旋入皮质骨螺钉",
+      "tools": "第4孔 · 旋入皮质骨螺钉",
+      "sha256": "8648085c5b0a73ba7eb78662ea3570d9388a4c5dfa1b067c14d309e77027cd9c",
+      "file": "mobile/16-057.22-turn.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "桡侧 · 末孔换针",
+      "why": "head",
+      "time": 57.61,
+      "caption": "退出桡侧临时针，末孔旋入皮质骨螺钉",
+      "tools": "第4孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "beb45947295e60b94736d475013162e6adbde819b41f914487fa3db5fe4241f1",
+      "file": "mobile/16-057.61-head.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "尺侧 · 远孔补钉",
+      "why": "guide",
+      "time": 58.25,
+      "caption": "回到尺侧逐孔补钉，双板次序待核",
+      "tools": "尺骨远端固定 · 第3孔 · 旋转进针",
+      "sha256": "44bec2a590625bc6118e4d7f427d7350c447927677ba8c6d062f2e55c52dfc50",
+      "file": "mobile/17-058.25-guide.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "尺侧 · 远孔补钉",
+      "why": "bore",
+      "time": 58.9,
+      "caption": "回到尺侧逐孔补钉，双板次序待核",
+      "tools": "第3孔 · 空心钻沿针钻入",
+      "sha256": "3b581385aa2b418894467164463166f76b5190a29c1f3c8637ca5c93eb091659",
+      "file": "mobile/17-058.90-bore.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "尺侧 · 远孔补钉",
+      "why": "mid",
+      "time": 59.55,
+      "caption": "回到尺侧逐孔补钉，双板次序待核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "39198247d45ec84641667340ccf0c3d2ef5a9b6cbc02449ff4b08cf8641792b5",
+      "file": "mobile/17-059.55-mid.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "尺侧 · 远孔补钉",
+      "why": "gauge",
+      "time": 59.58,
+      "caption": "回到尺侧逐孔补钉，双板次序待核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "9d597af25ff162545ad348800118fc6a8e7a7240edaaedee168d04b67361239a",
+      "file": "mobile/17-059.58-gauge.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "尺侧 · 远孔补钉",
+      "why": "driver",
+      "time": 60.11,
+      "caption": "回到尺侧逐孔补钉，双板次序待核",
+      "tools": "第3孔 · 旋入皮质骨螺钉",
+      "sha256": "37a640c699b559a162b7587fe46b0eab0d17a3b444365b2e67c8cc56b17882f1",
+      "file": "mobile/17-060.11-driver.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "尺侧 · 远孔补钉",
+      "why": "key",
+      "time": 60.14,
+      "caption": "回到尺侧逐孔补钉，双板次序待核",
+      "tools": "第3孔 · 旋入皮质骨螺钉",
+      "sha256": "db42afa75da12f3e6b21483e8c313ac3bd4b23c101fe3228a78a60fce5f6b8b3",
+      "file": "mobile/17-060.14-key.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "尺侧 · 远孔补钉",
+      "why": "turn",
+      "time": 60.51,
+      "caption": "回到尺侧逐孔补钉，双板次序待核",
+      "tools": "第3孔 · 旋入皮质骨螺钉",
+      "sha256": "9e202dc492338d03259a1356d06b377a72e3a3822f54cb706936f3e2d071ca0e",
+      "file": "mobile/17-060.51-turn.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "尺侧 · 远孔补钉",
+      "why": "head",
+      "time": 60.91,
+      "caption": "回到尺侧逐孔补钉，双板次序待核",
+      "tools": "第3孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "ee173f16f50e1edb6435906035890e3035cb9a221e1494a8004ad50e6d1bcb46",
+      "file": "mobile/17-060.91-head.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "尺侧 · 末孔换针",
+      "why": "retrieve",
+      "time": 61.39,
+      "caption": "退出临时针，完成尺侧末孔置钉示意",
+      "tools": "拔除临时克氏针 · 更换导针",
+      "sha256": "674bf457c0e5606381a490e375e82f3c56d56c50c27ef533346c93c545d03531",
+      "file": "mobile/18-061.39-retrieve.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "尺侧 · 末孔换针",
+      "why": "guide",
+      "time": 61.83,
+      "caption": "退出临时针，完成尺侧末孔置钉示意",
+      "tools": "尺骨近端固定 · 第4孔 · 旋转进针",
+      "sha256": "09a19771e146c9ebda8ec249700cf64c4c8829c51783da1fc6d2f9e65e60e7ac",
+      "file": "mobile/18-061.83-guide.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "尺侧 · 末孔换针",
+      "why": "bore",
+      "time": 62.48,
+      "caption": "退出临时针，完成尺侧末孔置钉示意",
+      "tools": "第4孔 · 空心钻沿针钻入",
+      "sha256": "45d53c894b01d9a3bbe58d275e4c8ed0fce8892bc0e36036b108739a72af5fd6",
+      "file": "mobile/18-062.48-bore.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "尺侧 · 末孔换针",
+      "why": "mid",
+      "time": 62.98,
+      "caption": "退出临时针，完成尺侧末孔置钉示意",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "0d5a7314930904ba23aa15e8a6ba356c9f2c48519565e90d01b324f2338c62e2",
+      "file": "mobile/18-062.98-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "尺侧 · 末孔换针",
+      "why": "gauge",
+      "time": 63.15,
+      "caption": "退出临时针，完成尺侧末孔置钉示意",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "fc628095cd4868729830c2612d3f25aa8e49ff4bc23156dc68b6e04eeaede631",
+      "file": "mobile/18-063.15-gauge.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "尺侧 · 末孔换针",
+      "why": "key",
+      "time": 63.61,
+      "caption": "退出临时针，完成尺侧末孔置钉示意",
+      "tools": "第4孔 · 旋入皮质骨螺钉",
+      "sha256": "6c891bc7f97f1cbd876a3b44d4ffc216588b16e97669e91d0bd9ff61d6ab4ec8",
+      "file": "mobile/18-063.61-key.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "尺侧 · 末孔换针",
+      "why": "driver",
+      "time": 63.67,
+      "caption": "退出临时针，完成尺侧末孔置钉示意",
+      "tools": "第4孔 · 旋入皮质骨螺钉",
+      "sha256": "08a859ce4c9db7339ee7f21b1f953567edc18e0c0eac3e23cd0adce2fd4cefcc",
+      "file": "mobile/18-063.67-driver.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "尺侧 · 末孔换针",
+      "why": "turn",
+      "time": 64.07,
+      "caption": "退出临时针，完成尺侧末孔置钉示意",
+      "tools": "第4孔 · 旋入皮质骨螺钉",
+      "sha256": "4f21ae494ccee67d9ddb73d16b8a51052fa40d608a3feb67cd35f1a4a5707a2f",
+      "file": "mobile/18-064.07-turn.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "尺侧 · 末孔换针",
+      "why": "head",
+      "time": 64.46,
+      "caption": "退出临时针，完成尺侧末孔置钉示意",
+      "tools": "第4孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "3da5c283026681bf6a743911d1866ba8cadf18e13ef6ffe55d30bd7bc466afce",
+      "file": "mobile/18-064.46-head.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "正位看肘腕两端",
+      "why": "mid",
+      "time": 66,
+      "caption": "同一前臂正位投照，肘腕与力线判读待核",
+      "tools": "正位 · 肘腕两端同时入镜",
+      "sha256": "47ea81088579b602ca36fdcc5cd09d37c7daf0251cece8d114a163abea793a9b",
+      "file": "mobile/19-066.00-mid.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "正位看肘腕两端",
+      "why": "key",
+      "time": 66.45,
+      "caption": "同一前臂正位投照，肘腕与力线判读待核",
+      "tools": "正位 · 肘腕两端同时入镜",
+      "sha256": "bd1de783723cb5f86a1e9b68e5a4477ef94515a3aa8267f96ef8e2983acf9283",
+      "file": "mobile/19-066.45-key.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "正位看肘腕两端",
+      "why": "alignment",
+      "time": 66.55,
+      "caption": "同一前臂正位投照，肘腕与力线判读待核",
+      "tools": "正位 · 肘腕两端同时入镜",
+      "sha256": "27fcb42b1bdcf31f4a600803686b9cc8363ab07000e6c18b4c1c7091c74b7f1a",
+      "file": "mobile/19-066.55-alignment.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "双板正侧位",
+      "why": "mid",
+      "time": 68.68,
+      "caption": "两窗与主视图同步，钉长及关节关系待核",
+      "tools": "双板与肘腕 · 同一组骨面和螺钉",
+      "sha256": "826873494700aa1fb1cc02cc9cd6ceadb6c1cbe68ba8b6bd85ca3c3a0a321f83",
+      "file": "mobile/20-068.68-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "双板正侧位",
+      "why": "key",
+      "time": 69.19,
+      "caption": "两窗与主视图同步，钉长及关节关系待核",
+      "tools": "双板与肘腕 · 同一组骨面和螺钉",
+      "sha256": "3595145b895230dd20119345215af6fba1a4a7c1ca77b9b963b8511af644bb75",
+      "file": "mobile/20-069.19-key.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "双板正侧位",
+      "why": "paired",
+      "time": 69.26,
+      "caption": "两窗与主视图同步，钉长及关节关系待核",
+      "tools": "双板与肘腕 · 同一组骨面和螺钉",
+      "sha256": "875a15ae3beeaed204feeaa1a7998a19407223dd4e74c8b0726d8f111bc1a414",
+      "file": "mobile/20-069.26-paired.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "旋前旋后示意",
+      "why": "initial",
+      "time": 70.68,
+      "caption": "两处关闭待补，旋转轴和活动范围待核",
+      "tools": "尺骨保持 · 桡骨与腕骨联动",
+      "sha256": "c252fbedb9446abd15385d76037283a3f708ac48a5868a61df9a6b72e688ffb3",
+      "file": "mobile/21-070.68-initial.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "旋前旋后示意",
+      "why": "pronate",
+      "time": 71.72,
+      "caption": "两处关闭待补，旋转轴和活动范围待核",
+      "tools": "旋前方向示意",
+      "sha256": "c24b2c2139354e28b13ab83733637ca229a0e3b9edfbfc4df11b099c6538edcc",
+      "file": "mobile/21-071.72-pronate.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "旋前旋后示意",
+      "why": "mid",
+      "time": 72.1,
+      "caption": "两处关闭待补，旋转轴和活动范围待核",
+      "tools": "旋后方向示意",
+      "sha256": "6fc47e8212d29b3746bb14c2518409cf01707ac5b11144142ceb827e4af3551b",
+      "file": "mobile/21-072.10-mid.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "旋前旋后示意",
+      "why": "key",
+      "time": 72.82,
+      "caption": "两处关闭待补，旋转轴和活动范围待核",
+      "tools": "旋后方向示意",
+      "sha256": "da93451a923473a06e83c2795795dc7ec60c2477d5f4f14e317d4e550ad998c3",
+      "file": "mobile/21-072.82-key.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "旋前旋后示意",
+      "why": "return",
+      "time": 72.96,
+      "caption": "两处关闭待补，旋转轴和活动范围待核",
+      "tools": "旋后方向示意",
+      "sha256": "7fb9588e9c7f6c4bb1ba643991619fd74940ce29556dae6b200495bd3d1ba36a",
+      "file": "mobile/21-072.96-return.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "旋前旋后示意",
+      "why": "supinate",
+      "time": 73.4,
+      "caption": "两处关闭待补，旋转轴和活动范围待核",
+      "tools": "旋后方向示意",
+      "sha256": "07cd7555fbf055220d786418c176dbd8ad16053c5bee30b9f37c6a21980967e4",
+      "file": "mobile/21-073.40-supinate.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "旋前旋后示意",
+      "why": "neutral",
+      "time": 74.06,
+      "caption": "两处关闭待补，旋转轴和活动范围待核",
+      "tools": "骨性终态 · 关闭待补",
+      "sha256": "badae2f93bc6512478217aed8b7e59017c1d48ce68cb4118cb80e4fec2b91118",
+      "file": "mobile/21-074.06-neutral.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "旋前旋后示意",
+      "why": "final",
+      "time": 74.09,
+      "caption": "两处关闭待补，旋转轴和活动范围待核",
+      "tools": "骨性终态 · 关闭待补",
+      "sha256": "2544c168b88f6640840e011e08667b6f1c25c4d89f0c09a160148cb4c5548a58",
+      "file": "mobile/21-074.09-final.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74109.2,
+    "writes": 4448,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 8.6,
+        "time": 0.01,
+        "title": "前臂双骨折"
+      },
+      {
+        "shot": 2,
+        "ms": 5359.2,
+        "time": 5.36,
+        "title": "两骨间隙"
+      },
+      {
+        "shot": 3,
+        "ms": 8358.7,
+        "time": 8.36,
+        "title": "尺骨背侧定位"
+      },
+      {
+        "shot": 4,
+        "ms": 11358.6,
+        "time": 11.36,
+        "title": "尺侧夹持与牵引"
+      },
+      {
+        "shot": 5,
+        "ms": 14508.7,
+        "time": 14.51,
+        "title": "尺骨断端对合"
+      },
+      {
+        "shot": 6,
+        "ms": 17859,
+        "time": 17.86,
+        "title": "尺侧直板与临时针"
+      },
+      {
+        "shot": 7,
+        "ms": 21409.9,
+        "time": 21.41,
+        "title": "尺侧 · 近段置钉"
+      },
+      {
+        "shot": 8,
+        "ms": 24709.5,
+        "time": 24.71,
+        "title": "尺侧 · 偏心加压"
+      },
+      {
+        "shot": 9,
+        "ms": 29708.9,
+        "time": 29.71,
+        "title": "桡侧 Henry 定位"
+      },
+      {
+        "shot": 10,
+        "ms": 32708.1,
+        "time": 32.71,
+        "title": "桡侧夹持与牵引"
+      },
+      {
+        "shot": 11,
+        "ms": 35858.5,
+        "time": 35.86,
+        "title": "桡骨弓轮廓"
+      },
+      {
+        "shot": 12,
+        "ms": 39208.5,
+        "time": 39.21,
+        "title": "桡侧直板与临时针"
+      },
+      {
+        "shot": 13,
+        "ms": 42758,
+        "time": 42.76,
+        "title": "桡侧 · 近段置钉"
+      },
+      {
+        "shot": 14,
+        "ms": 46058.2,
+        "time": 46.06,
+        "title": "桡侧 · 偏心加压"
+      },
+      {
+        "shot": 15,
+        "ms": 51058.1,
+        "time": 51.06,
+        "title": "桡侧 · 远孔补钉"
+      },
+      {
+        "shot": 16,
+        "ms": 54359.2,
+        "time": 54.36,
+        "title": "桡侧 · 末孔换针"
+      },
+      {
+        "shot": 17,
+        "ms": 57908,
+        "time": 57.91,
+        "title": "尺侧 · 远孔补钉"
+      },
+      {
+        "shot": 18,
+        "ms": 61207.9,
+        "time": 61.21,
+        "title": "尺侧 · 末孔换针"
+      },
+      {
+        "shot": 19,
+        "ms": 64758.4,
+        "time": 64.76,
+        "title": "正位看肘腕两端"
+      },
+      {
+        "shot": 20,
+        "ms": 67258.4,
+        "time": 67.26,
+        "title": "双板正侧位"
+      },
+      {
+        "shot": 21,
+        "ms": 70108.4,
+        "time": 70.11,
+        "title": "旋前旋后示意"
+      }
+    ],
+    "controlEnd": 74.1,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4447,
+    "fps": 60,
+    "target": 30,
+    "metTarget": true,
+    "effectiveFps": 60.006,
+    "firstFrameMs": 8.6,
+    "maxGapMs": 23.2,
+    "p95GapMs": 17.2,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.35,
+        "seconds": 5.35,
+        "title": "前臂双骨折",
+        "frames": 321,
+        "fps": 60,
+        "maxGapMs": 21.3
+      },
+      {
+        "number": 2,
+        "start": 5.35,
+        "end": 8.35,
+        "seconds": 3,
+        "title": "两骨间隙",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 3,
+        "start": 8.35,
+        "end": 11.35,
+        "seconds": 3,
+        "title": "尺骨背侧定位",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 20.3
+      },
+      {
+        "number": 4,
+        "start": 11.35,
+        "end": 14.5,
+        "seconds": 3.15,
+        "title": "尺侧夹持与牵引",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 5,
+        "start": 14.5,
+        "end": 17.85,
+        "seconds": 3.35,
+        "title": "尺骨断端对合",
+        "frames": 201,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 6,
+        "start": 17.85,
+        "end": 21.4,
+        "seconds": 3.55,
+        "title": "尺侧直板与临时针",
+        "frames": 213,
+        "fps": 60,
+        "maxGapMs": 18.8
+      },
+      {
+        "number": 7,
+        "start": 21.4,
+        "end": 24.7,
+        "seconds": 3.3,
+        "title": "尺侧 · 近段置钉",
+        "frames": 198,
+        "fps": 60,
+        "maxGapMs": 23.2
+      },
+      {
+        "number": 8,
+        "start": 24.7,
+        "end": 29.7,
+        "seconds": 5,
+        "title": "尺侧 · 偏心加压",
+        "frames": 300,
+        "fps": 60,
+        "maxGapMs": 18.9
+      },
+      {
+        "number": 9,
+        "start": 29.7,
+        "end": 32.7,
+        "seconds": 3,
+        "title": "桡侧 Henry 定位",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 10,
+        "start": 32.7,
+        "end": 35.85,
+        "seconds": 3.15,
+        "title": "桡侧夹持与牵引",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 11,
+        "start": 35.85,
+        "end": 39.2,
+        "seconds": 3.35,
+        "title": "桡骨弓轮廓",
+        "frames": 201,
+        "fps": 60,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 12,
+        "start": 39.2,
+        "end": 42.75,
+        "seconds": 3.55,
+        "title": "桡侧直板与临时针",
+        "frames": 213,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 13,
+        "start": 42.75,
+        "end": 46.05,
+        "seconds": 3.3,
+        "title": "桡侧 · 近段置钉",
+        "frames": 198,
+        "fps": 60,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 14,
+        "start": 46.05,
+        "end": 51.05,
+        "seconds": 5,
+        "title": "桡侧 · 偏心加压",
+        "frames": 300,
+        "fps": 60,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 15,
+        "start": 51.05,
+        "end": 54.35,
+        "seconds": 3.3,
+        "title": "桡侧 · 远孔补钉",
+        "frames": 198,
+        "fps": 60,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 16,
+        "start": 54.35,
+        "end": 57.9,
+        "seconds": 3.55,
+        "title": "桡侧 · 末孔换针",
+        "frames": 213,
+        "fps": 60,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 17,
+        "start": 57.9,
+        "end": 61.2,
+        "seconds": 3.3,
+        "title": "尺侧 · 远孔补钉",
+        "frames": 198,
+        "fps": 60,
+        "maxGapMs": 17.5
+      },
+      {
+        "number": 18,
+        "start": 61.2,
+        "end": 64.75,
+        "seconds": 3.55,
+        "title": "尺侧 · 末孔换针",
+        "frames": 213,
+        "fps": 60,
+        "maxGapMs": 18.5
+      },
+      {
+        "number": 19,
+        "start": 64.75,
+        "end": 67.25,
+        "seconds": 2.5,
+        "title": "正位看肘腕两端",
+        "frames": 150,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 20,
+        "start": 67.25,
+        "end": 70.1,
+        "seconds": 2.85,
+        "title": "双板正侧位",
+        "frames": 171,
+        "fps": 60,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 21,
+        "start": 70.1,
+        "end": 74.1,
+        "seconds": 4,
+        "title": "旋前旋后示意",
+        "frames": 241,
+        "fps": 60.25,
+        "maxGapMs": 17.7
+      }
+    ]
+  }
+}

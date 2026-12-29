@@ -1,0 +1,1655 @@
+{
+  "manifest": [
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p78",
+      "time": 35.29,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "肱骨头多方向锁定 · 第1孔 · 旋转进针",
+      "sha256": "22cc7677c0a4080e934a048aa5a21a1e4095ad8fb161ddb86706b29b39f15ff1",
+      "file": "desktop/11-035.29-p78.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p85",
+      "time": 35.32,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "肱骨头多方向锁定 · 第1孔 · 旋转进针",
+      "sha256": "6c7c1feb6a009494992a69bf4d4e5a288c3bc9889215de7a9d4235b442709ac3",
+      "file": "desktop/11-035.32-p85.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "wire",
+      "time": 35.41,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "肱骨头多方向锁定 · 第1孔 · 旋转进针",
+      "sha256": "662c52bb2a11d386b1243451a8db13d759e6d1b6b991a61f07aec3540d131f92",
+      "file": "desktop/11-035.41-wire.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "drill",
+      "time": 36.08,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 空心钻沿针钻入",
+      "sha256": "070db2c576ccebe601252bee6038cd2b1d7e9b8cbaebd8918d85f8d9a29eaef5",
+      "file": "desktop/11-036.08-drill.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p405",
+      "time": 36.4,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 空心钻反转退出示意",
+      "sha256": "112b575b43bb0a1e80a6d0322a7e14cbb94aff3e79556467cdb54c544c166fb9",
+      "file": "desktop/11-036.40-p405.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p431",
+      "time": 36.49,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "a31cc15ba85cf86aebac84d39e3000d750eeccf312052c4f90d1c4e06b6deedf",
+      "file": "desktop/11-036.49-p431.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p455",
+      "time": 36.57,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "67301172f2500c5d2547d9c3f051f6401a89f29007b75fbfe73ae2c345a7f3dd",
+      "file": "desktop/11-036.57-p455.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p477",
+      "time": 36.65,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "c8341931efd080e21467545419268b2383d2c234ea4572b0befc248d826f8ca1",
+      "file": "desktop/11-036.65-p477.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "measure",
+      "time": 36.7,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "38d4ed8332a9b9673a5283511e05f028622766cd9a71871590c5c38c37e545b8",
+      "file": "desktop/11-036.70-measure.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "mid",
+      "time": 36.73,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "eb2d66bf961dfd8f47d417d131949efb21fbbe443253f3dc95f6a57a712e97e3",
+      "file": "desktop/11-036.73-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p579",
+      "time": 36.99,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "8d8a94ad05924b8c4f14e3286837d08ccf259abd53d49f43d37882fc2d2621d0",
+      "file": "desktop/11-036.99-p579.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p615",
+      "time": 37.11,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "cea31ba0eeeb4de96d62eed69a09da44b3438782a32d1f7a38f8dd0882b4d25b",
+      "file": "desktop/11-037.11-p615.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p635",
+      "time": 37.18,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "21e30524059a203d033a3233cc7ebabd2591163e697817b41ede4d274fb145b8",
+      "file": "desktop/11-037.18-p635.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p645",
+      "time": 37.22,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "2638b65100402e860d6c767c85eecd4909d199bb295a8e123e94bc8567e2c887",
+      "file": "desktop/11-037.22-p645.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "p661",
+      "time": 37.27,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "ea38b93e5ab51ebc97c68e69df28e57af9193447e5d21c71c9ec05ad5e0cfacd",
+      "file": "desktop/11-037.27-p661.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "key",
+      "time": 37.34,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "ad1c6de99040d7fe2748cd13bd54b22c50b4fc4c58169b64e5b5f318b4be1458",
+      "file": "desktop/11-037.34-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "turn",
+      "time": 37.59,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "649b2922fd9348f515ffbbaa2cdd5a816db2a7d6d11362fd67f098f202877cea",
+      "file": "desktop/11-037.59-turn.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "seat",
+      "time": 38.14,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "b5717b20aea3a0d1c12c891fc389c1bc2cc4217829396447c63440f6d6d5ecd4",
+      "file": "desktop/11-038.14-seat.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p78",
+      "time": 38.68,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "肱骨头多方向锁定 · 第2孔 · 旋转进针",
+      "sha256": "b2d03fcc28a57dc3b8bbfa9a95c28d312bb9e866bf42c8a360281597f7f67536",
+      "file": "desktop/12-038.68-p78.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p85",
+      "time": 38.7,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "肱骨头多方向锁定 · 第2孔 · 旋转进针",
+      "sha256": "912ebb7015467d60786c21e505be7eacb695f654ce8d8d64bf173ffc093520ee",
+      "file": "desktop/12-038.70-p85.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "wire",
+      "time": 38.8,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "肱骨头多方向锁定 · 第2孔 · 旋转进针",
+      "sha256": "273fefdfe016ad6b6b0b3ba907d55ca42fbcff7723433a2c493b9a40d9a97a39",
+      "file": "desktop/12-038.80-wire.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "drill",
+      "time": 39.45,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 空心钻沿针钻入",
+      "sha256": "70fdbcd570d5496680c262c89169d8f8563a98e3857988c7a400943080f3da49",
+      "file": "desktop/12-039.45-drill.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p405",
+      "time": 39.76,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 空心钻反转退出示意",
+      "sha256": "08e6d92ffffc253f25304ca2c27a344af67bf1b1ff1eedcabc8a4d974abbf696",
+      "file": "desktop/12-039.76-p405.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p431",
+      "time": 39.85,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "25babe337d9836795c2968b49db5dfc307c7a43e5faad20a7a384f5904e6bc6b",
+      "file": "desktop/12-039.85-p431.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p455",
+      "time": 39.93,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "7e6a8c2968e2a439b2256adc2e535b2426fedd120601209d9f57117c91be3466",
+      "file": "desktop/12-039.93-p455.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p477",
+      "time": 40,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "86d57577314d2ac1029e2833510f91405047bfaeceaf167d106cc29a9241326a",
+      "file": "desktop/12-040.00-p477.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "measure",
+      "time": 40.06,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "14216e28195143c53c19675efefc5e45261120635e396f70ba2c177fc6f09c5a",
+      "file": "desktop/12-040.06-measure.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "mid",
+      "time": 40.08,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "3d6118c77367f3fdd79544a828d5109e5ada52299d3998dfd01d857cb6c3698b",
+      "file": "desktop/12-040.08-mid.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p579",
+      "time": 40.34,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "b99839dcf293d697fb3308c8a67f82e4cfa14465d5c3f3b982d87d17399ac8e1",
+      "file": "desktop/12-040.34-p579.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p615",
+      "time": 40.46,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "ebc647796f359ac463528ff2de5c679f6e15e7888d50e9483668fcc270f4551b",
+      "file": "desktop/12-040.46-p615.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p635",
+      "time": 40.53,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "4e308d9a1e02684fd54f40c3dd520f3fe4279eee0307c6a703f4fe897153d454",
+      "file": "desktop/12-040.53-p635.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p645",
+      "time": 40.56,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "2a9c67e26d8413d69114c711f80d5a95b3c8c6522e9cdc06153f5b90780d72e9",
+      "file": "desktop/12-040.56-p645.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "p661",
+      "time": 40.61,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "da1aa738b05fb4ca51c4a1171697ac8e33e27e535c6d19f9423f59492a88f8e5",
+      "file": "desktop/12-040.61-p661.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "key",
+      "time": 40.68,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "7c779df10ccc40b00d86d7e88e5f2e3c58f0efbbba1840a53a3a8a614c704557",
+      "file": "desktop/12-040.68-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "turn",
+      "time": 40.93,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "219aa25ec98f412eff4241c8730a8f938e2fc9e5c5c9ad76812e475a9d9a4a3c",
+      "file": "desktop/12-040.93-turn.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "seat",
+      "time": 41.47,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "ea7ef87752a9ac6989b63709a62448ad91eb8fac85817bd3b4927725b87c17dc",
+      "file": "desktop/12-041.47-seat.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p78",
+      "time": 42,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "肱骨头多方向锁定 · 第3孔 · 旋转进针",
+      "sha256": "214768732e91a7ddbf7b27ff31aac3568e03a09fff69c96291b4b1394f872ab3",
+      "file": "desktop/13-042.00-p78.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p85",
+      "time": 42.03,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "肱骨头多方向锁定 · 第3孔 · 旋转进针",
+      "sha256": "2a0c223b6e04053b69a454a6ee7792ec42b3cab29cab9bb752b084d8fc12af6f",
+      "file": "desktop/13-042.03-p85.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "wire",
+      "time": 42.12,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "肱骨头多方向锁定 · 第3孔 · 旋转进针",
+      "sha256": "0f87aee2c3c961474214ce5864b058f1842d232185b007a068c6ca7191240c4a",
+      "file": "desktop/13-042.12-wire.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "drill",
+      "time": 42.78,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 空心钻沿针钻入",
+      "sha256": "c19ef11ccf4e0a1884446727cb463e8baadd6708545c93e66086e006f53e22f3",
+      "file": "desktop/13-042.78-drill.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p405",
+      "time": 43.1,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 空心钻反转退出示意",
+      "sha256": "98a436e33c577f9efd7931d34431461c406bf3752822fbfd7b5a14580077264a",
+      "file": "desktop/13-043.10-p405.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p431",
+      "time": 43.19,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "110fb7ce91e4aa19293976f51d31a69cc6264ee9f4bfec41099712352ff8eb8e",
+      "file": "desktop/13-043.19-p431.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p455",
+      "time": 43.27,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "9a0350aa9ac07c0d5077fb760bdfad50fc3295b6f0ee73a71b8f305b861081d3",
+      "file": "desktop/13-043.27-p455.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p477",
+      "time": 43.35,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "a83ef5ab1cf1b3d0b09d051d75afd5c078cdf5d89654c0f8738ac93edc98c7b1",
+      "file": "desktop/13-043.35-p477.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "measure",
+      "time": 43.4,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "03ae38b2359fc17013534ac3f542dbfd329f9ea3a2132fe43c9670d0fad788ea",
+      "file": "desktop/13-043.40-measure.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "mid",
+      "time": 43.43,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "17cd40d4d6014ffc6f4b0c844eac7596df0b63d24d8e92365173aa0063be1604",
+      "file": "desktop/13-043.43-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p579",
+      "time": 43.69,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "565c12534dd55b50d5eac30db88180429754df751c5326a91793ad647ebd299c",
+      "file": "desktop/13-043.69-p579.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p615",
+      "time": 43.81,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "8e9aaf09406758efad16fd02d2e4f374e1488c41aabe9ecabf985db504accf0b",
+      "file": "desktop/13-043.81-p615.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p635",
+      "time": 43.88,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "cc9cbe78d79599b643e672a16e7c0bfcf291360b6f696537dd7fda99769e4789",
+      "file": "desktop/13-043.88-p635.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p645",
+      "time": 43.91,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "2dedb69ebc279d0b96fb1b43ee2a720c0d64a9b9c10e460fb8de7d669a3d704f",
+      "file": "desktop/13-043.91-p645.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "p661",
+      "time": 43.97,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "fa5f757d4bce9c5d7139836d0c92c2fd6acd9ca32759990bec20df4ea054a836",
+      "file": "desktop/13-043.97-p661.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "key",
+      "time": 44.03,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "2004e956f27019dd8a1ab8d48bfac48917bcd328975d04ac90fe38082b2bb189",
+      "file": "desktop/13-044.03-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "turn",
+      "time": 44.29,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "c15dbe98ab81df3e75eda1c277508cdbc38364b13f2304c9158b32039c4f15c3",
+      "file": "desktop/13-044.29-turn.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "seat",
+      "time": 44.83,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "e5d546baaba1b5735938a74f3b4f952c1b8c305cc2fdcb54485b16a50d951945",
+      "file": "desktop/13-044.83-seat.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p78",
+      "time": 45.37,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "肱骨头多方向锁定 · 第4孔 · 旋转进针",
+      "sha256": "b73390b680ed52ed00f313bf29440c6ede9752d08e9783b15243c3ca70846157",
+      "file": "desktop/14-045.37-p78.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p85",
+      "time": 45.4,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "肱骨头多方向锁定 · 第4孔 · 旋转进针",
+      "sha256": "303ac0547871171721d355d82aed7edf99625cb0d8598018904441b9a48bbf94",
+      "file": "desktop/14-045.40-p85.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "wire",
+      "time": 45.49,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "肱骨头多方向锁定 · 第4孔 · 旋转进针",
+      "sha256": "772cc43752694b8e54a854424684794de688a0cb48b352994e0d665852ac4a16",
+      "file": "desktop/14-045.49-wire.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "drill",
+      "time": 46.16,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 空心钻沿针钻入",
+      "sha256": "631192473c5cf053b0af4790a264dd36b27d359bbd455032d3d4be9fa2644e89",
+      "file": "desktop/14-046.16-drill.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p405",
+      "time": 46.48,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 空心钻反转退出示意",
+      "sha256": "e6d50d6cdc690cdcf5f250a1b6e17f70d9a5c43d17b376a2daa87027907da8fb",
+      "file": "desktop/14-046.48-p405.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p431",
+      "time": 46.57,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "662d15b66c7e56b61bf9838951962355b460533bb2e4fb9cf41171443182290c",
+      "file": "desktop/14-046.57-p431.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p455",
+      "time": 46.65,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "5a04c4da58535cf69c814a022a7229ac36ed06b3947f613d2360e25fc6360472",
+      "file": "desktop/14-046.65-p455.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p477",
+      "time": 46.73,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "116708ecdaf591590d224b862e6dd4f92ec93d65c4fa2a3a0a120374c804932d",
+      "file": "desktop/14-046.73-p477.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "measure",
+      "time": 46.78,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "0f3d1dec2b231ce4f80d8b136ea7e4bce46083b6d97682a725c87485260380cb",
+      "file": "desktop/14-046.78-measure.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "mid",
+      "time": 46.81,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "91846c92590bc8673abdc145e1a9f6dbf3b90fd6509e5bad863623e6488d97ba",
+      "file": "desktop/14-046.81-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p579",
+      "time": 47.07,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "0d1781c0ab7f6c91f6e56524de70b57733bbb34a6043778729c22a1508ec4467",
+      "file": "desktop/14-047.07-p579.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p615",
+      "time": 47.19,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "fcbe1b50a0f1ddf01db28f625f8f2c7a85a7f804a4978a4210156861990bbdb5",
+      "file": "desktop/14-047.19-p615.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p635",
+      "time": 47.26,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "8843c72a7de80cebdad68232bd5ff683580177bdd18c29991bca1b3371e7739f",
+      "file": "desktop/14-047.26-p635.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p645",
+      "time": 47.3,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "acb92d60c7879660638022b369ff56a40aa1c38e72ce4930e442ef4afac5a4c3",
+      "file": "desktop/14-047.30-p645.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "p661",
+      "time": 47.35,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "e0fef3d341528d6b9aef16f6ac7dea62640df01b39074a54c49b23ac65254f02",
+      "file": "desktop/14-047.35-p661.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "key",
+      "time": 47.42,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "d1114f9379dbd1dc3479968942a411273f8c1594cc006f7360083ebc36ab50ae",
+      "file": "desktop/14-047.42-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "turn",
+      "time": 47.67,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "28cb39624d5e453232ef5fdf71bb78fe2c7c8d4bc11fd00c8094c92aa1dc6774",
+      "file": "desktop/14-047.67-turn.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "seat",
+      "time": 48.22,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "2f739fdf007d85b77ca76e89ecc5e31148e8f4d77d6eb80a0f30755e196357e3",
+      "file": "desktop/14-048.22-seat.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p78",
+      "time": 52.62,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "骨干锁定 · 第5孔 · 旋转进针",
+      "sha256": "42fbd4632ea05361ad0843384dc5041b40d1b4133977aa3b3dc582837751d190",
+      "file": "desktop/16-052.62-p78.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p85",
+      "time": 52.64,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "骨干锁定 · 第5孔 · 旋转进针",
+      "sha256": "4395cd08e972af5082fd1dd1ac4eb4e0354819c463160aedb15fd642f08ac7a3",
+      "file": "desktop/16-052.64-p85.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "wire",
+      "time": 52.74,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "骨干锁定 · 第5孔 · 旋转进针",
+      "sha256": "ec49e7f18f06ae13d3e568fcd8f2d2a38808c14bde6a71d54bfb2710dc7eecc9",
+      "file": "desktop/16-052.74-wire.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "drill",
+      "time": 53.39,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 空心钻沿针钻入",
+      "sha256": "c5a484f0585d23d32f2df481192b1933178ad782c9957baa650ea527c07a3f44",
+      "file": "desktop/16-053.39-drill.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p405",
+      "time": 53.71,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 空心钻反转退出示意",
+      "sha256": "18f4208e42396df46afa7b53620316eaf661065b569a766390617ebe91fe5ca4",
+      "file": "desktop/16-053.71-p405.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p431",
+      "time": 53.8,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "5d2aa81d57e0cee3ddc0ef6674472289f2dd2179d75bb418bea2fd531aebfb94",
+      "file": "desktop/16-053.80-p431.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p455",
+      "time": 53.88,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "1c9e9b15eb1ef987ea44d7410832c5ee9f27921924ce191f7058d098ff4b0c87",
+      "file": "desktop/16-053.88-p455.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p477",
+      "time": 53.95,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "65a9d6c683579ed444cdd1569882c26ca425d90c6f43a6a2a4f7371a8a92cd61",
+      "file": "desktop/16-053.95-p477.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "measure",
+      "time": 54.01,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "13968f7253fa00646680ba305d7a0b95ca9cfc112727632c4a5ddb621f00c9fa",
+      "file": "desktop/16-054.01-measure.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "mid",
+      "time": 54.03,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "e76e5b5b4f6a12872d69aac0038da1c00e54069680fbd96bc0f1f762ede1a347",
+      "file": "desktop/16-054.03-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p579",
+      "time": 54.29,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "0da16ae7550c13775e25229c0e1b85efb38d08629a5568d7cacf06f87e5834f6",
+      "file": "desktop/16-054.29-p579.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p615",
+      "time": 54.41,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "2df99b4cea26af3c51eac0350daa085210cd1d9b2ccc49c7c583e7f0daa1e09e",
+      "file": "desktop/16-054.41-p615.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p635",
+      "time": 54.48,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "adf4fdff091b2b12816e5eb3bb8a2ed79770294266caf1d604fa1fc68f4d9d7b",
+      "file": "desktop/16-054.48-p635.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p645",
+      "time": 54.51,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "ccb1e6941ed0e49f7fd5c4706a5462394efbe4e4364d4f6623b103b4e386a8e2",
+      "file": "desktop/16-054.51-p645.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "p661",
+      "time": 54.57,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "7d11e836ca0c1a028d9b273a1cd3ca4f493d7377f71bb8e1035d0815f8c4e53f",
+      "file": "desktop/16-054.57-p661.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "key",
+      "time": 54.63,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "6741afab3a22680cdba178971aee8505d8ddcc260c47f4c8e6b718b92246415e",
+      "file": "desktop/16-054.63-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "turn",
+      "time": 54.89,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "364982e10cc5bc6c6bd3c2500504fc6511531d93281a1d715fe28671b71a3d02",
+      "file": "desktop/16-054.89-turn.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "seat",
+      "time": 55.43,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "242d2e03ef4085fcf8eece9a17123e8c1e679bf6bc537bee475f1f4e01a6e3a8",
+      "file": "desktop/16-055.43-seat.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p78",
+      "time": 55.96,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "骨干锁定 · 第6孔 · 旋转进针",
+      "sha256": "a9580594e191f2bbd1624cd2a9686d37b1429d9147721dc39922ab57824882c3",
+      "file": "desktop/17-055.96-p78.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p85",
+      "time": 55.99,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "骨干锁定 · 第6孔 · 旋转进针",
+      "sha256": "37fec73507226391074218496f1f6af0458f0863988471bb92cff961f743b8f2",
+      "file": "desktop/17-055.99-p85.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "wire",
+      "time": 56.08,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "骨干锁定 · 第6孔 · 旋转进针",
+      "sha256": "54b22f5229413ed2214aa041ec6a3db07559658c37f5a3b42bb0a1d0748ef7f2",
+      "file": "desktop/17-056.08-wire.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "drill",
+      "time": 56.74,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 空心钻沿针钻入",
+      "sha256": "194203ce03dd5bec3b0ee35dd3ad67de4fe5a7ac7a180a60a515fc9cec8b2882",
+      "file": "desktop/17-056.74-drill.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p405",
+      "time": 57.06,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 空心钻反转退出示意",
+      "sha256": "97cc9ba2a71d3a15bb49acd1e821bc8641dc9eb0bda5b51712950c9951fec164",
+      "file": "desktop/17-057.06-p405.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p431",
+      "time": 57.15,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "e38d4fea1f15c6a5801b27b7658ef004501befd77b698679ea2221054545a193",
+      "file": "desktop/17-057.15-p431.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p455",
+      "time": 57.23,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "ee9037698fe1a21b61f12dceb0153ff3d3caa6c3cf4123701c1ec241f9d3869f",
+      "file": "desktop/17-057.23-p455.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p477",
+      "time": 57.3,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "c5e98cdbe9bb57476038ea44896ff888194381759f469af76ac6ba8ec0632b05",
+      "file": "desktop/17-057.30-p477.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "measure",
+      "time": 57.36,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "fa1963710361ca7255ccd3a06c2160cacb18ce7f7843a7c8a7aaa196ab86ca93",
+      "file": "desktop/17-057.36-measure.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "mid",
+      "time": 57.38,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "546b02b9a905bf95e9fbaadfc1c91983ae4e2e0b12f38e5af6a6a2dbc263b2b7",
+      "file": "desktop/17-057.38-mid.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p579",
+      "time": 57.65,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "a3e305104639a54f16481497807b3569cb9cace7372573f4b6b1614ffda46e14",
+      "file": "desktop/17-057.65-p579.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p615",
+      "time": 57.77,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "bf9df442732cddc19304e998f0fdb25db5cfb84f6e1cb009c8359fae4c03013d",
+      "file": "desktop/17-057.77-p615.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p635",
+      "time": 57.83,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "ab2fd8aa04cc49fdb8e49ec488c7c310afa0538b02739cdc8ba8ac17c18ed8fa",
+      "file": "desktop/17-057.83-p635.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p645",
+      "time": 57.87,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "4ca40b8a7e4cebc6627c2e02baa1fea8768c56221434358495bec80da6ae13ea",
+      "file": "desktop/17-057.87-p645.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "p661",
+      "time": 57.92,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "af2aed008b46474981fa90279dde3315c60f15fa54843e0ef6c5fab7d21fd9b0",
+      "file": "desktop/17-057.92-p661.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "key",
+      "time": 57.98,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "38e52e046df58d162eaaa8b5f160e692a052d3c64c97a3316050ee4349341fcd",
+      "file": "desktop/17-057.98-key.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "turn",
+      "time": 58.24,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "f57dd1a42c84a0dc2f3190710414762413819a9a97c3b4820ed1a70b30a43962",
+      "file": "desktop/17-058.24-turn.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "seat",
+      "time": 58.78,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "f1c53e9c04a75240ce33aeadc906e945a8b6c850dde65ff353d23d7ae394129f",
+      "file": "desktop/17-058.78-seat.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "remove",
+      "time": 59.18,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "拔除临时克氏针 · 更换导针",
+      "sha256": "be789d34e2469e41e9767ade2f2c880624f0977d628aaf9ccd6247e37fc9ed4c",
+      "file": "desktop/18-059.18-remove.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p78",
+      "time": 59.34,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "拔除临时克氏针 · 更换导针",
+      "sha256": "306be57f83275426bc7a57e0e512fbe28fa477cc4998a739f684212153c2c449",
+      "file": "desktop/18-059.34-p78.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p85",
+      "time": 59.36,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "骨干锁定 · 第7孔 · 旋转进针",
+      "sha256": "a0b662c86a131d1024b1d0a3cfafb29bf4a9052ec47e43815c9fb056712f39b2",
+      "file": "desktop/18-059.36-p85.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "wire",
+      "time": 59.72,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "骨干锁定 · 第7孔 · 旋转进针",
+      "sha256": "988896a3865563eea8be8e19b71f2d309fa84c2af5c85f93c376e97f3e282b6b",
+      "file": "desktop/18-059.72-wire.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "drill",
+      "time": 60.36,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 空心钻沿针钻入",
+      "sha256": "8f19ae4cd6462484ca1b8a14551da571a7e6f675109d604e9910365d16255efe",
+      "file": "desktop/18-060.36-drill.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p405",
+      "time": 60.5,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 空心钻反转退出示意",
+      "sha256": "c3466ff1f764b663f609348483a92aa2ee8f7a07274a935f1f03e99d62d4f808",
+      "file": "desktop/18-060.50-p405.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p431",
+      "time": 60.59,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 空心钻反转退出示意",
+      "sha256": "47b0d44825dc640e8bf20bfdafd6dc48e9385ad975f8ceb31af2afbabe192b42",
+      "file": "desktop/18-060.59-p431.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p455",
+      "time": 60.68,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 空心钻反转退出示意",
+      "sha256": "c6e03f117e5912ed8af6be22dde9b7272fc609cc6ae570abc9fffea27e12cb94",
+      "file": "desktop/18-060.68-p455.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p477",
+      "time": 60.76,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 测深尺对照导针尾端",
+      "sha256": "b3ee5579176ac99da4058b785c8905d9b5e3b9aa9524f91ea7dee5ea300f59ca",
+      "file": "desktop/18-060.76-p477.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "mid",
+      "time": 60.84,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 测深尺对照导针尾端",
+      "sha256": "a05bcb9270ff1ccd3e2c84f424addfdf8d4b8663252263f98863e4f04bf51469",
+      "file": "desktop/18-060.84-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "measure",
+      "time": 60.96,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 测深尺对照导针尾端",
+      "sha256": "10b70c27aa6fd2557b254af9d0a8e63b884b6c9680ebdbd6b0dff473b9bd85f9",
+      "file": "desktop/18-060.96-measure.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p579",
+      "time": 61.12,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 测深尺对照导针尾端",
+      "sha256": "8b427efd024d94ffde0e1a595228a1d539a0073568b55114d91e63574cd8b42a",
+      "file": "desktop/18-061.12-p579.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p615",
+      "time": 61.25,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 测深尺对照导针尾端",
+      "sha256": "7038b960af29b3f9f66d005b122d4fd6fca580e8d1400953e205cc8f1dbc7714",
+      "file": "desktop/18-061.25-p615.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p635",
+      "time": 61.32,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 测深尺对照导针尾端",
+      "sha256": "76e3fe250d786947692d9b0051b540c9c38f01f299bc22e204f1060eff67e4d9",
+      "file": "desktop/18-061.32-p635.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p645",
+      "time": 61.36,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 六角驱动旋入锁定钉",
+      "sha256": "0436c0de02d178d5efbf6224dfe8b5b8f1cdad042d3854e75853aeb3f48664c2",
+      "file": "desktop/18-061.36-p645.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "p661",
+      "time": 61.41,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 六角驱动旋入锁定钉",
+      "sha256": "7fb06aa8b68840a7250b0aa7bbd0377382f217afef2df9dc2a129f3d2b0844d3",
+      "file": "desktop/18-061.41-p661.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "key",
+      "time": 61.48,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 六角驱动旋入锁定钉",
+      "sha256": "b1ff5d41d8cb824f3876701e667504b4e40e2b2d6c8a9cf8d8b2614e2faa2276",
+      "file": "desktop/18-061.48-key.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "turn",
+      "time": 61.82,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 六角驱动旋入锁定钉",
+      "sha256": "dcb5d12e93e256e679942548a08bc75641a38ef487dccdfdc974b39a83bd747d",
+      "file": "desktop/18-061.82-turn.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "seat",
+      "time": 62.35,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "0d096954f4895d4b84defb5b9682993240d752fc123c3ed0ca2c643ace7e4f7d",
+      "file": "desktop/18-062.35-seat.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74948.3,
+    "writes": 4495,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 14,
+        "time": 0.01,
+        "title": "外科颈与大结节"
+      },
+      {
+        "shot": 2,
+        "ms": 5383,
+        "time": 5.38,
+        "title": "近端危险区"
+      },
+      {
+        "shot": 3,
+        "ms": 8465.1,
+        "time": 8.46,
+        "title": "三角肌胸大肌间隙"
+      },
+      {
+        "shot": 4,
+        "ms": 11565.6,
+        "time": 11.56,
+        "title": "轴向牵引"
+      },
+      {
+        "shot": 5,
+        "ms": 14716.6,
+        "time": 14.71,
+        "title": "撬拨头颈块"
+      },
+      {
+        "shot": 6,
+        "ms": 18532.4,
+        "time": 18.53,
+        "title": "头颈与骨干对位"
+      },
+      {
+        "shot": 7,
+        "ms": 21683.3,
+        "time": 21.68,
+        "title": "结节经骨穿线"
+      },
+      {
+        "shot": 8,
+        "ms": 25150,
+        "time": 25.15,
+        "title": "缝线牵引复位"
+      },
+      {
+        "shot": 9,
+        "ms": 28299.7,
+        "time": 28.3,
+        "title": "克氏针临时固定"
+      },
+      {
+        "shot": 10,
+        "ms": 31831.6,
+        "time": 31.83,
+        "title": "外侧钢板贴合"
+      },
+      {
+        "shot": 11,
+        "ms": 35048.5,
+        "time": 35.05,
+        "title": "头内锁定 · 第一孔"
+      },
+      {
+        "shot": 12,
+        "ms": 38431.6,
+        "time": 38.43,
+        "title": "头内锁定 · 第二孔"
+      },
+      {
+        "shot": 13,
+        "ms": 41747.9,
+        "time": 41.75,
+        "title": "头内锁定 · 第三孔"
+      },
+      {
+        "shot": 14,
+        "ms": 45114.6,
+        "time": 45.11,
+        "title": "头内锁定 · 第四孔"
+      },
+      {
+        "shot": 15,
+        "ms": 48516.8,
+        "time": 48.51,
+        "title": "结节缝线回穿"
+      },
+      {
+        "shot": 16,
+        "ms": 52365.6,
+        "time": 52.36,
+        "title": "骨干锁定 · 第一孔"
+      },
+      {
+        "shot": 17,
+        "ms": 55714.5,
+        "time": 55.71,
+        "title": "骨干锁定 · 第二孔"
+      },
+      {
+        "shot": 18,
+        "ms": 59064.8,
+        "time": 59.06,
+        "title": "骨干锁定 · 第三孔"
+      },
+      {
+        "shot": 19,
+        "ms": 62631.7,
+        "time": 62.63,
+        "title": "撤出临时针"
+      },
+      {
+        "shot": 20,
+        "ms": 65768,
+        "time": 65.76,
+        "title": "头内钉与关节面"
+      },
+      {
+        "shot": 21,
+        "ms": 68448.3,
+        "time": 68.45,
+        "title": "正位与轴位"
+      },
+      {
+        "shot": 22,
+        "ms": 71282.2,
+        "time": 71.28,
+        "title": "右肩骨性终态"
+      }
+    ],
+    "controlEnd": 74.93,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4494,
+    "fps": 59.959,
+    "target": 60,
+    "metTarget": false,
+    "effectiveFps": 59.961,
+    "firstFrameMs": 14,
+    "maxGapMs": 51.7,
+    "p95GapMs": 17.4,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.37,
+        "seconds": 5.37,
+        "title": "外科颈与大结节",
+        "frames": 322,
+        "fps": 59.963,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 2,
+        "start": 5.37,
+        "end": 8.46,
+        "seconds": 3.09,
+        "title": "近端危险区",
+        "frames": 184,
+        "fps": 59.547,
+        "maxGapMs": 35.6
+      },
+      {
+        "number": 3,
+        "start": 8.46,
+        "end": 11.55,
+        "seconds": 3.09,
+        "title": "三角肌胸大肌间隙",
+        "frames": 186,
+        "fps": 60.194,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 4,
+        "start": 11.55,
+        "end": 14.71,
+        "seconds": 3.16,
+        "title": "轴向牵引",
+        "frames": 189,
+        "fps": 59.81,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 5,
+        "start": 14.71,
+        "end": 18.52,
+        "seconds": 3.81,
+        "title": "撬拨头颈块",
+        "frames": 229,
+        "fps": 60.105,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 6,
+        "start": 18.52,
+        "end": 21.67,
+        "seconds": 3.15,
+        "title": "头颈与骨干对位",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 36.4
+      },
+      {
+        "number": 7,
+        "start": 21.67,
+        "end": 25.13,
+        "seconds": 3.46,
+        "title": "结节经骨穿线",
+        "frames": 208,
+        "fps": 60.116,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 8,
+        "start": 25.13,
+        "end": 28.29,
+        "seconds": 3.16,
+        "title": "缝线牵引复位",
+        "frames": 189,
+        "fps": 59.81,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 9,
+        "start": 28.29,
+        "end": 31.82,
+        "seconds": 3.53,
+        "title": "克氏针临时固定",
+        "frames": 212,
+        "fps": 60.057,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 10,
+        "start": 31.82,
+        "end": 35.03,
+        "seconds": 3.21,
+        "title": "外侧钢板贴合",
+        "frames": 193,
+        "fps": 60.125,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 11,
+        "start": 35.03,
+        "end": 38.42,
+        "seconds": 3.39,
+        "title": "头内锁定 · 第一孔",
+        "frames": 203,
+        "fps": 59.882,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 12,
+        "start": 38.42,
+        "end": 41.74,
+        "seconds": 3.32,
+        "title": "头内锁定 · 第二孔",
+        "frames": 199,
+        "fps": 59.94,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 13,
+        "start": 41.74,
+        "end": 45.11,
+        "seconds": 3.37,
+        "title": "头内锁定 · 第三孔",
+        "frames": 202,
+        "fps": 59.941,
+        "maxGapMs": 18
+      },
+      {
+        "number": 14,
+        "start": 45.11,
+        "end": 48.5,
+        "seconds": 3.39,
+        "title": "头内锁定 · 第四孔",
+        "frames": 204,
+        "fps": 60.177,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 15,
+        "start": 48.5,
+        "end": 52.36,
+        "seconds": 3.86,
+        "title": "结节缝线回穿",
+        "frames": 231,
+        "fps": 59.845,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 16,
+        "start": 52.36,
+        "end": 55.7,
+        "seconds": 3.34,
+        "title": "骨干锁定 · 第一孔",
+        "frames": 201,
+        "fps": 60.18,
+        "maxGapMs": 17.4
+      },
+      {
+        "number": 17,
+        "start": 55.7,
+        "end": 59.06,
+        "seconds": 3.36,
+        "title": "骨干锁定 · 第二孔",
+        "frames": 201,
+        "fps": 59.821,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 18,
+        "start": 59.06,
+        "end": 62.62,
+        "seconds": 3.56,
+        "title": "骨干锁定 · 第三孔",
+        "frames": 214,
+        "fps": 60.112,
+        "maxGapMs": 18.6
+      },
+      {
+        "number": 19,
+        "start": 62.62,
+        "end": 65.76,
+        "seconds": 3.14,
+        "title": "撤出临时针",
+        "frames": 187,
+        "fps": 59.554,
+        "maxGapMs": 45.5
+      },
+      {
+        "number": 20,
+        "start": 65.76,
+        "end": 68.43,
+        "seconds": 2.67,
+        "title": "头内钉与关节面",
+        "frames": 160,
+        "fps": 59.925,
+        "maxGapMs": 51.7
+      },
+      {
+        "number": 21,
+        "start": 68.43,
+        "end": 71.27,
+        "seconds": 2.84,
+        "title": "正位与轴位",
+        "frames": 170,
+        "fps": 59.859,
+        "maxGapMs": 18.6
+      },
+      {
+        "number": 22,
+        "start": 71.27,
+        "end": 74.93,
+        "seconds": 3.66,
+        "title": "右肩骨性终态",
+        "frames": 221,
+        "fps": 60.383,
+        "maxGapMs": 18
+      }
+    ]
+  }
+}

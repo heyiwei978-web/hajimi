@@ -1,0 +1,66 @@
+{
+  "id": "fx-calcaneus-plate",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "跟骨骨折 · 切开复位钢板内固定",
+    "url": "/assets/anatomy-procedure-fx-calcaneus-plate-22e9a0b712eaa177.json",
+    "sha256": "22e9a0b712eaa17722c981dd9ae4f441cb43475bdfb6f3f79d65d691733e3adf",
+    "shots": 22,
+    "duration": 74.73
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T21:25:53.212Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2284,
+          "seconds": 76.133,
+          "bytes": 28152579,
+          "sha256": "3f680a79bd4582dcbbf922fb68c67d2419716b58c28f8548adab3d237df9e383"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2284,
+          "seconds": 76.133,
+          "bytes": 21268292,
+          "sha256": "d959cf4f0c777d295aca48c86f9974e326e688a18bb944e412ad51eabf56f38c"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 22,
+      "elapsedMs": 74736
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T21:27:27.687Z"
+}
