@@ -78,3 +78,28 @@
 - [解剖范围依据](../../content/anatomy/body/target-references.json)与[关联表](../../content/anatomy/body/targets.tsv)用于[整块表面距离](target-distances.csv)。腹壁、背部、胸壁 150 组中，源面 16 组、展示面 17 组大于 2 mm，新增 1 组为左肩胛提肌与枢椎，1.9282→2.518072 mm。仅为相邻范围筛查，交叉记 0，不等于逐束止点合格。肋间整组没有逐间隙标识，不把 12 组大间距解释为 12 束肌腱悬空。
 - 明确椎骨、胸壁、腹壁的参考范围见[脊柱](https://www.ncbi.nlm.nih.gov/books/NBK525969/)、[胸廓](https://www.kenhub.cn/library/jie-pou-xue/xiong-kuo)与各行来源。数据未经过医学审核。
 - Chrome 在 1440、390、320 像素视窗分区加载，浅深组可切换，1440 与 390 像素留四视图。此阶段解剖单测 39/39。
+
+## 3　双上肢
+
+**双上肢**　[正面](upper/1440-front.jpg) · [侧面](upper/1440-lateral.jpg) · [背面](upper/1440-back.jpg) · [斜 45°](upper/1440-quarter.jpg) · [手机](upper/390-page.jpg)
+
+**左臂**　[正面](leftarm/1440-front.jpg) · [侧面](leftarm/1440-lateral.jpg) · [背面](leftarm/1440-back.jpg) · [斜 45°](leftarm/1440-quarter.jpg) · [手机](leftarm/390-page.jpg)
+
+**右臂**　[正面](rightarm/1440-front.jpg) · [侧面](rightarm/1440-lateral.jpg) · [背面](rightarm/1440-back.jpg) · [斜 45°](rightarm/1440-quarter.jpg) · [手机](rightarm/390-page.jpg)
+
+**左手**　[正面](lefthand/1440-front.jpg) · [侧面](lefthand/1440-lateral.jpg) · [背面](lefthand/1440-back.jpg) · [斜 45°](lefthand/1440-quarter.jpg) · [手机](lefthand/390-page.jpg)
+
+**右手**　[正面](righthand/1440-front.jpg) · [侧面](righthand/1440-lateral.jpg) · [背面](righthand/1440-back.jpg) · [斜 45°](righthand/1440-quarter.jpg) · [手机](righthand/390-page.jpg)
+
+**右手血管**　[正面](righthand-routes/1440-front.jpg) · [侧面](righthand-routes/1440-lateral.jpg) · [背面](righthand-routes/1440-back.jpg) · [斜 45°](righthand-routes/1440-quarter.jpg) · [手机](righthand-routes/390-page.jpg)
+
+**上肢血管**　[正面](upper-routes/1440-front.jpg) · [侧面](upper-routes/1440-lateral.jpg) · [背面](upper-routes/1440-back.jpg) · [斜 45°](upper-routes/1440-quarter.jpg) · [手机](upper-routes/390-page.jpg)
+
+独立查看[双手成组血管所在视图](hands/1440-front.jpg)、[左肩](shoulder-left/1440-quarter.jpg)、[右肘](elbow-right/1440-lateral.jpg)、[左腕](wrist-left/1440-front.jpg)和[右髋](hip-right/1440-quarter.jpg)。窗口可缩小至完整骨长。可用 `/anatomy?atlas=whole&region=elbow-right` 查看右肘。
+
+01:29　**部分完成**。[双上肢表](../../content/anatomy/body/upper.tsv)新增 291 个结构，60 骨、96 个肌肉记录、131 条血管、2 条支持带、2 个骨间膜。累计 762/762 双语命名，含 240 条血管。按原有编号给足部拇趾肌名称增加「（足）」区分 10 组与手部同名项。没有改动原右腿包。上肢 31 包 6,279,540 字节，躯干交界净增 71,836 字节，累计 109 包共 38,238,893 字节。两手单独查看时分别带入同侧远达腕手的前臂结构，手部共用编号的三组双侧血管只在合并视图查看。
+
+- 上肢和交界四类为 288→37、329→27、434→7、297→297。累计 931→81、1,344→142、701→14、477→477。全部 GLB 重读通过。上肢仍有左三角肌肩胛冈部、双侧指伸肌与冈下肌 5 项因自交或连通性保护未采纳修整。10 个上肢网格体积估计小于原面 90%。管道均未移位。
+- [动脉衔接](connections.csv)从双侧锁骨下、腋、肱至桡、尺及主要掌弓共 12 处，均有交叉，每段为单一网格分量，不能证明管腔畅通。依据见[上肢脉管与神经](https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb)及[臂丛分支](https://www.ncbi.nlm.nih.gov/books/NBK526056/)。未收录臂丛主要分支，另见[缺项与冲突片段](../../content/anatomy/body/gaps.tsv)。
+- [整面距离](target-distances.csv)新增 256 组，含胸肩跨区。11 项原始间距已大于 2 mm，展示面仍大于 2 mm。包括两侧肱二头肌短头、尺侧腕屈肌尺头的共腱区域，不为单个肌头强加独立肌腱。累计 406 项中 27→28 高于阈值。手部肌腱未独立分割，参考[指屈肌与鞘](https://www.ncbi.nlm.nih.gov/books/NBK546607/)、[上肢骨骼中文名](https://www.kenhub.cn/videos/shang-zhi-de-zhu-yao-gu-ge)、[掌心动脉](https://www.imaios.cn/cn/e-anatomy/anatomical-structures/arteriae-metacarpeae-palmares-116839052)。
+- [关节分组](../../content/anatomy/body/joints.json)预留双侧髋、肩、肘、腕共 8 个独立键。近、远及邻近骨用于检索和取景，旋转轴和中心保持空值。核对稳定 ID、左右、类型、分组完整性与链接。40 项解剖单测、3 组数值回归和 1440、390、320 像素分区显示通过。

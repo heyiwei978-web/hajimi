@@ -1,0 +1,13 @@
+范围,近侧ID,近侧名称,远侧ID,远侧名称,原面间距 mm,展示面间距 mm,原交叉面数对,展示交叉面数对,近侧分量数,远侧分量数,结论,范围依据
+上肢动脉主干与掌弓邻域,FMA4694,左锁骨下动脉,FMA22656,左腋动脉,0.0,0.0,136,136,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22656,左腋动脉,FMA22692,左肱动脉,0.0,0.0,161,161,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22692,左肱动脉,FMA22734,左桡动脉,0.0,0.0,140,140,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22692,左肱动脉,FMA22798,左尺动脉,0.0,0.0,139,139,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22734,左桡动脉,FMA22840,左掌深弓,0.0,0.0,106,106,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22798,左尺动脉,FMA22837,左掌浅弓,0.0,0.0,134,134,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA3953,右锁骨下动脉,FMA22655,右腋动脉,0.0,0.0,96,96,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22655,右腋动脉,FMA22691,右肱动脉,0.0,0.0,169,169,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22691,右肱动脉,FMA22733,右桡动脉,0.0,0.0,142,142,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22691,右肱动脉,FMA22797,右尺动脉,0.0,0.0,127,127,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22733,右桡动脉,FMA22839,右掌深弓,0.0,0.0,105,105,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+上肢动脉主干与掌弓邻域,FMA22797,右尺动脉,FMA22835,右掌浅弓,0.0,0.0,143,143,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb

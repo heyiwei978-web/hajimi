@@ -9,32 +9,32 @@
   "method": "AABB + libigl/CGAL triangle intersections on float32 GLB coordinates",
   "pairs": {
     "肌肉-肌肉": {
-      "tested": 19110,
-      "before": 643,
-      "after": 44,
-      "trianglesBefore": 278391,
-      "trianglesAfter": 66840
+      "tested": 42486,
+      "before": 931,
+      "after": 81,
+      "trianglesBefore": 323202,
+      "trianglesAfter": 73446
     },
     "肌肉-骨骼": {
-      "tested": 23520,
-      "before": 1015,
-      "after": 115,
-      "trianglesBefore": 253739,
-      "trianglesAfter": 106530
+      "tested": 52560,
+      "before": 1344,
+      "after": 142,
+      "trianglesBefore": 283197,
+      "trianglesAfter": 109549
     },
     "肌肉-血管神经": {
-      "tested": 21364,
-      "before": 267,
-      "after": 7,
-      "trianglesBefore": 141952,
-      "trianglesAfter": 90846
+      "tested": 70080,
+      "before": 701,
+      "after": 14,
+      "trianglesBefore": 198358,
+      "trianglesAfter": 92722
     },
     "管-管": {
-      "tested": 5886,
-      "before": 180,
-      "after": 180,
-      "trianglesBefore": 30303,
-      "trianglesAfter": 30303
+      "tested": 28680,
+      "before": 477,
+      "after": 477,
+      "trianglesBefore": 66767,
+      "trianglesAfter": 66767
     }
   },
   "byIntroduction": {
@@ -73,6 +73,24 @@
         "before": 83,
         "after": 83
       }
+    },
+    "upper": {
+      "肌肉-肌肉": {
+        "before": 288,
+        "after": 37
+      },
+      "肌肉-骨骼": {
+        "before": 329,
+        "after": 27
+      },
+      "肌肉-血管神经": {
+        "before": 434,
+        "after": 7
+      },
+      "管-管": {
+        "before": 297,
+        "after": 297
+      }
     }
   },
   "attachments": {
@@ -80,20 +98,25 @@
     "over2mm": 0,
     "unknown": 0
   },
-  "names": 471,
-  "vesselsAndNerves": 109,
+  "names": 762,
+  "vesselsAndNerves": 240,
   "over10mm": [],
   "rejected": {
+    "FMA9757": "体积变化过大",
+    "FMA9758": "体积变化过大",
     "FMA22742": "自交增加",
+    "FMA32547": "主要连通分量受损",
+    "FMA32548": "主要连通分量受损",
     "FMA23083": "体积变化过大",
+    "FMA77179": "体积变化过大",
+    "FMA34685": "自交增加",
+    "FMA38501": "主要连通分量受损",
+    "FMA38502": "主要连通分量受损",
+    "FMA81752": "体积变化过大",
+    "FMA81753": "体积变化过大",
     "FMA23089": "体积变化过大",
     "FMA71307": "体积变化过大",
     "FMA71442": "主要连通分量受损",
-    "FMA71443": "主要连通分量受损",
-    "FMA77179": "体积变化过大",
-    "FMA81752": "体积变化过大",
-    "FMA81753": "体积变化过大",
-    "FMA9757": "体积变化过大",
-    "FMA9758": "体积变化过大"
+    "FMA71443": "主要连通分量受损"
   }
 }
