@@ -234,14 +234,24 @@ function pattern() {
       return a[i % n] + (a[(i + 1) % n] - a[i % n]) * t*t*(3-2*t);
     };
   }
-  const wide = field(43), fine = field(161), hair = field(345);
-  const bend = field(5), glint = field(17);
+  // Cross-fade independent bands along their length. Adjacent fibres
+  // enter and leave phase at different distances, with no sine comb.
+  function strands(n, rows) {
+    const bands = Array.from({length: rows}, () => field(n));
+    return (x, y) => {
+      const r = y / size * rows, i = Math.floor(r), t = r - i;
+      const a = bands[i](x), b = bands[(i + 1) % rows](x);
+      return a + (b - a) * t*t*(3-2*t);
+    };
+  }
+  const wide = strands(53, 4), fine = strands(187, 7), hair = strands(356, 13);
+  const bend = field(5), glint = field(17), drift = strands(15, 3);
   for (let y = 0; y < size; ++y) {
-    const offset = (bend(y) - .5) * 3;
+    const offset = (bend(y) - .5) * 1.2;
     for (let x = 0; x < size; ++x) {
-      const p = x + offset, i = (y * size + x) * 4;
-      bytes[i] = 255 * (.75 * fine(p) + .25 * hair(p + glint(y)));
-      bytes[i + 1] = 255 * wide(p);
+      const p = x + offset + 2.3 * (drift(x,y) - .5), i = (y * size + x) * 4;
+      bytes[i] = 255 * (.68 * fine(p,y) + .32 * hair(p + glint(y),y));
+      bytes[i + 1] = 255 * wide(p,y);
       bytes[i + 2] = 256 * random();
       bytes[i + 3] = 256 * random();
     }
@@ -266,7 +276,9 @@ export function appearance(mesh, layer) {
   if (!geometry.boundingBox) geometry.computeBoundingBox();
   const center = geometry.boundingBox.getCenter(new Vector3()).multiplyScalar(1000);
   const span = Math.max(27, geometry.boundingBox.getSize(new Vector3()).y * 500);
+  const seed = [...id].reduce((s, c) => (31 * s + c.charCodeAt(0)) % 997, 0);
   return {
+    warmth: {value: ((seed * 137) % 29) / 14 - 1},
     finish: {value: 0},
     atlasKind: {value: id.startsWith('TN') ? 9 : /^(LG|RT)/.test(id) ? 10 : !direction && [2,3,4].includes(kind) ? 6 : kind},
     midPoint: {value: new Vector4(center.x, center.y, center.z, span)},
@@ -284,7 +296,7 @@ export function setFinish(uniforms, enabled, lite) {
 
 export const declarations = `
   uniform sampler2D surfaceTile;
-  uniform float finish, atlasKind;
+  uniform float finish, atlasKind, warmth;
   varying vec2 strand;
   varying float localJoin;
   uniform vec4 course, midPoint, arc;
@@ -307,10 +319,10 @@ export const surface = `
     if (atlasKind == 1.) {
       vec2 fleck = stipple(p / 178., n);
       vec2 mottling = stipple(p / 1910., n);
-      diffuseColor.rgb *= vec3(1.,.997,.99) + .12*fleck.r + vec3(.11,.15,.21)*mottling.g;
+      diffuseColor.rgb *= vec3(1.,.987,.956) + .14*fleck.r + vec3(.135,.20,.26)*mottling.g;
       diffuseColor.rgb *= 1. + .11*stipple(p / 580., n).g;
       relief = .027*fleck.g + .052*mottling.r;
-      roughnessFactor = .51 + .13*mottling.g;
+      roughnessFactor = .62 + .28*mottling.g + .11*fleck.r;
     } else if (atlasKind >= 5.) {
       // Soft specular lobe on cartilage, grazing film on thin sheets,
       // low frequency breakup on fat. Keep fine vessels free of patterns.
@@ -349,6 +361,12 @@ export const surface = `
         diffuseColor.rgb = silk * (1. + .13*fibre + .075*band);
         roughnessFactor = mix(.415, .48, root) - .035*fibre;
         relief = .018*fibre + .015*band;
+      } else if (atlasKind == 8.) {
+        // A narrow, broken glint on the vessel wall and softer nerve sheath.
+        vec2 grain = texture2D(surfaceTile, vec2(p.x + .46*p.z, p.y - .32*p.z) / 890.).ba - .5;
+        roughnessFactor = (diffuseColor.g > .46 ? .46 : .345) + .12*grain.g;
+        diffuseColor.rgb *= 1. + .085*grain.r;
+        relief = .024*grain.r;
       } else if (atlasKind == 5.) {
         roughnessFactor = .355;
         diffuseColor.rgb *= 1. + .065 * stipple(p/2100.,n).r;
@@ -374,11 +392,12 @@ export const surface = `
       float along = dot(local, axis);
       vec2 pos = crossSection * (1. + course.w * clamp(along/midPoint.w, -1., 1.));
       pos += midPoint.xz;
-      pos += .32 * sin(crossSection*.23 + along*.14) + .87 * sin(along*.066 - crossSection*.082);
-      pos += .13 * sin(crossSection*.46 - along*.21) + .046 * sin(along*.77 + crossSection*.21);
+      pos += vec2(12.3,7.7) * warmth;
+      pos += .36 * sin(along*.039 + crossSection*.037 + warmth);
+      pos += .32 * (texture2D(surfaceTile, vec2(pos.x+pos.y,along) / vec2(5600.,12300.)).ba - .5);
       float weight = smoothstep(.23, .77, dot(n,a)*dot(n,a));
-      vec2 uv = vec2(pos.x/62., along/102.);
-      vec2 vw = vec2(pos.y/62., along/102.);
+      vec2 uv = vec2(pos.x/72., along/146.);
+      vec2 vw = vec2(pos.y/69., along/167.);
       vec2 streak = mix(texture2D(surfaceTile, uv).rg, texture2D(surfaceTile, vw).rg, weight);
       // Reduce contrast at projection transitions and near end-on
       // surfaces. A second fine band is reserved for wider displays.
@@ -401,12 +420,13 @@ export const surface = `
         float plume = smoothstep(.10, .94, localJoin + strand * localJoin * (1. - localJoin) * 2.45);
         float tips = smoothstep(.12, .41, strand) * smoothstep(.04, .68, localJoin);
         float silk = clamp(.79*plume + .28*tips + .22*glow, 0., .97);
-        vec3 belly = diffuseColor.rgb * vec3(1.065,1.12,1.10) * max(.22, 1. + 1.22*ridge + .65*group + .68*grain*fade + .24*sheen.r);
+        vec3 tint = vec3(1.06,1.12,1.08) + warmth * vec3(.077,.135,.088);
+        vec3 belly = diffuseColor.rgb * tint * max(.33, 1. + 1.03*ridge + .38*group + .56*grain*fade + .24*sheen.r);
         vec3 pearl = mix(vec3(.80,.58,.45), vec3(.57,.60,.66), plume);
         pearl *= 1. + .54*ridge + .24*group + .12*gloss + .10*sheen.g;
         diffuseColor.rgb = mix(belly, pearl, silk);
         roughnessFactor = .62 - .11*gloss - .10*ridge - .10*plume;
-        relief = (.093*ridge + .125*group + .03*grain*fade) * (1. - .45*plume);
+        relief = (.119*ridge + .094*group + .045*grain*fade) * (1. - .45*plume);
       } else if (atlasKind == 3.) {
         float warmth = smoothstep(.08, .82, localJoin + (.28*group + .14*ridge) * localJoin);
         diffuseColor.rgb = mix(diffuseColor.rgb * vec3(1.17,1.06,1.), vec3(.54,.58,.65), .91*warmth);

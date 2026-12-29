@@ -17,7 +17,7 @@
   const guideColors = {GDPF: 0xff8067, GDRF: 0x9fcff7, GDBL: 0xffa758, GDBS: 0xffcd87, GDOF: 0xf1b16f, GDJC: 0xffb35d,
     GDAS: 0xffb35d, GDPT: 0xfc7d6d, GDAT: 0xfc7d6d, GDFA: 0xfc7d6d, GDAR: 0xfc7d6d,
     GDDG: 0xfc7d6d, GDPN: 0xfc7d6d, GDPR: 0xffa339, GDCF: 0xffa339};
-  const atlasPalette = {...palette, bone: 0xf5e5d3, muscle: 0xb85140, tendon: 0x9ab8d4,
+  const atlasPalette = {...palette, bone: 0xeed9b9, muscle: 0xb85140, tendon: 0x9ab8d4,
     cartilage: 0x83d1e3, ligament: 0x9882bc, retinaculum: 0x74a491, pad: 0xe5a33b};
   let colors = palette;
   const colorFor = (layer, id) => guideColors[id] || colors[byId.get(id)?.vein || ['SPL72', 'SPL77', 'SPL78'].includes(id) ? 'vein'
@@ -339,7 +339,7 @@
         ? (active ? '体表教学重建 · 点选皮肤可分区剥开' : '皮肤仅在三维中显示 · 教学重建')
       : state.failedLimb
       ? '教学层未能载入，已恢复原模型。点「图谱」重试。'
-      : teachingLeg() ? '右下肢 · 含异源趾骨及教学重建' : '右下肢 · UM 原模型 67 项';
+      : teachingLeg() ? '右下肢 · 含异源趾骨及教学重建' + (active ? ' · 表面贴合示意' : '') : '右下肢 · UM 原模型 67 项';
     else if (long) $('modelInfo').textContent = '马来亚大学 · 独立右下肢 · 向外缩放可看长段，未与左膝配准';
     if (spl) {
       const extra = isTeaching && parts.some(p => p.teaching && state.layers.has(p.layer));
