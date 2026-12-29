@@ -1,0 +1,247 @@
+[
+  {
+    "source": "body-bone.glb",
+    "name": "anatomy-body-bone-0200c9c1231233af.glb",
+    "bytes": 837568,
+    "sha256": "0200c9c1231233afdf40c488b5dd0708978e2770445b5bd5b1b2e233d750719e"
+  },
+  {
+    "source": "context/contact.bin.gz",
+    "name": "anatomy-um-contact-22125bc97796eab9.bin.gz",
+    "bytes": 412177,
+    "sha256": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03"
+  },
+  {
+    "source": "context/context.glb.gz",
+    "name": "anatomy-um-context-e2c9e7f56835f02d.glb.pack.gz",
+    "bytes": 2004614,
+    "sha256": "e2c9e7f56835f02dd1589d70a56c1635b016f509b1bda13592623d12c485a7f5",
+    "sourceSha256": "64aa2b17682d6c102c0922aa9ee29f6e93d14ddc6a16ebe766a1f87fbe0673fa"
+  },
+  {
+    "source": "context/leg.glb.gz",
+    "name": "anatomy-um-leg-45dda947304580c4.glb.pack.gz",
+    "bytes": 1449151,
+    "sha256": "45dda947304580c46aa7698c0307f46cbb4ff1603c83440722b9b93fe4000a89",
+    "sourceSha256": "a13df15008d3e8181dfe96bdb3307804d6e481257d7f38ff4a27eafe98bd9bcf"
+  },
+  {
+    "source": "context/routes.glb.gz",
+    "name": "anatomy-um-routes-a8a7df278b348f96.glb.pack.gz",
+    "bytes": 478189,
+    "sha256": "a8a7df278b348f969cd81f5fdcdae6f16e1de372c8491d638cec619f73264f92",
+    "sourceSha256": "935370a6305a1aee5d8a87f00c61b6594407b80c146d2ec2022e7ba4f0519ece"
+  },
+  {
+    "source": "context/skin.glb.gz",
+    "name": "anatomy-um-skin-fa646dcb58465396.glb.pack.gz",
+    "bytes": 150257,
+    "sha256": "fa646dcb58465396b83c1fbaa51f83c850bc263a39c9632532b5975bfb5c1f77",
+    "sourceSha256": "7573a3bc20f28c86a8d6918ead35fc741b8fcd66b4109dbd2734a0a201e3a67c"
+  },
+  {
+    "source": "context/support.glb.gz",
+    "name": "anatomy-um-support-ecdd03552f2ebc1b.glb.pack.gz",
+    "bytes": 497428,
+    "sha256": "ecdd03552f2ebc1bea1de85718cfe47f6ebbd2896db1309bf1518e1825892f75",
+    "sourceSha256": "6f646e89524b29b1c971fec5d2469cb675fc4f854cc1d4dea8540fa4e542b7d5"
+  },
+  {
+    "source": "detail/left-bone.glb",
+    "name": "anatomy-detail-left-bone-632987557c74aa62.glb",
+    "bytes": 365700,
+    "sha256": "632987557c74aa62020d9e2f5eca68bcda4f1943536daa34252283e5ac3b7290"
+  },
+  {
+    "source": "detail/left-fascia.glb.gz",
+    "name": "anatomy-detail-left-fascia-0558f79e57511459.glb.gz",
+    "bytes": 571809,
+    "sha256": "0558f79e575114599319288cf3dace79363901f60c0a1f49420fc399e95090c0"
+  },
+  {
+    "source": "detail/left-muscle.glb.gz",
+    "name": "anatomy-detail-left-muscle-7755fae497125387.glb.gz",
+    "bytes": 1650180,
+    "sha256": "7755fae497125387583d420dbbca1bb0c3f0a067e625d494f53b20af688fc6f1"
+  },
+  {
+    "source": "detail/right-bone.glb",
+    "name": "anatomy-detail-right-bone-0931e589c0278032.glb",
+    "bytes": 364164,
+    "sha256": "0931e589c0278032ccf39829f953ccbe2dc01811b2bfcc2f459e5c01d76b0158"
+  },
+  {
+    "source": "detail/right-fascia.glb.gz",
+    "name": "anatomy-detail-right-fascia-0f540d8c65d79a10.glb.gz",
+    "bytes": 569106,
+    "sha256": "0f540d8c65d79a1077e265b93df167b13dab5078fc18778ae7a9f38e2c844596"
+  },
+  {
+    "source": "detail/right-muscle.glb.gz",
+    "name": "anatomy-detail-right-muscle-d2f58f8f5566c62e.glb.gz",
+    "bytes": 1685101,
+    "sha256": "d2f58f8f5566c62e12f345ab35b2728bbb363d02355a478546e3016e16734a3f"
+  },
+  {
+    "source": "left-bone.glb",
+    "name": "anatomy-left-bone-4c91478140afc639.glb",
+    "bytes": 78300,
+    "sha256": "4c91478140afc639670382c25203a63f875f68d3806584c362136da81763c30f"
+  },
+  {
+    "source": "left-fascia.glb",
+    "name": "anatomy-left-fascia-af96899bdfeba72a.glb",
+    "bytes": 206868,
+    "sha256": "af96899bdfeba72a4f69efbd149dda096c3883d7f61fd79e00ec812f9d74716d"
+  },
+  {
+    "source": "left-muscle.glb",
+    "name": "anatomy-left-muscle-09d65d973f54f197.glb",
+    "bytes": 565296,
+    "sha256": "09d65d973f54f197cdd78c05aa4d1a45fc562f93a32b5e0565698b814bef5cb9"
+  },
+  {
+    "source": "right-bone.glb",
+    "name": "anatomy-right-bone-bebf5fd13b57f85c.glb",
+    "bytes": 76908,
+    "sha256": "bebf5fd13b57f85c45b566553dfb3ca5c17fe7552d5af1c9300cd66c2d192834"
+  },
+  {
+    "source": "right-fascia.glb",
+    "name": "anatomy-right-fascia-d074205a75d63c3b.glb",
+    "bytes": 206872,
+    "sha256": "d074205a75d63c3b59fac73a6a49714bf41c3a7d4f9e002465e03d1a22874529"
+  },
+  {
+    "source": "right-muscle.glb",
+    "name": "anatomy-right-muscle-5ff26293569f6dc8.glb",
+    "bytes": 565312,
+    "sha256": "5ff26293569f6dc8777c8a11d51e663af67f565fa08812c8fde4cfb19473342f"
+  },
+  {
+    "source": "spl/edges-mobile.bin.gz",
+    "name": "anatomy-spl-edges-mobile-65169e2b7020a7f8.bin.gz",
+    "bytes": 70737,
+    "sha256": "65169e2b7020a7f87b435893b088e460044fbfc3bb06eb16035ce9ead2f45a45"
+  },
+  {
+    "source": "spl/edges-native.bin.gz",
+    "name": "anatomy-spl-edges-native-69b8e6363c49ab2d.bin.gz",
+    "bytes": 152848,
+    "sha256": "69b8e6363c49ab2da616392a41806e6d663e8788b9087e0ec5653e95d2db10a6"
+  },
+  {
+    "source": "spl/mobile-bone.glb.gz",
+    "name": "anatomy-spl-mobile-bone-0fe5c9046d8a145f.glb.gz",
+    "bytes": 802039,
+    "sha256": "0fe5c9046d8a145f509612712121c74a1a5e41d3784a22a5903efdbd5aa70bc3"
+  },
+  {
+    "source": "spl/mobile-cartilage.glb.gz",
+    "name": "anatomy-spl-mobile-cartilage-94cea53d31c4245a.glb.gz",
+    "bytes": 558011,
+    "sha256": "94cea53d31c4245aec2e26420a90592fb8a9af2561f59e3c906e84a06117cdf7"
+  },
+  {
+    "source": "spl/mobile-ligament.glb.gz",
+    "name": "anatomy-spl-mobile-ligament-d20b6b407fd4ee28.glb.gz",
+    "bytes": 248669,
+    "sha256": "d20b6b407fd4ee281bc50c5a92332f2ab6ccab9a36fba564af5a5798f8c858d0"
+  },
+  {
+    "source": "spl/mobile-meniscus.glb.gz",
+    "name": "anatomy-spl-mobile-meniscus-db4c5bf7ff7311aa.glb.gz",
+    "bytes": 104351,
+    "sha256": "db4c5bf7ff7311aac61225636d81f658745cb1b59827cb4781b16c2872f85053"
+  },
+  {
+    "source": "spl/mobile-muscle.glb.gz",
+    "name": "anatomy-spl-mobile-muscle-a904495ad458832a.glb.gz",
+    "bytes": 1093447,
+    "sha256": "a904495ad458832af6dd06f657e315e2c53357b66cf0efdb571e0137b44ba0d7"
+  },
+  {
+    "source": "spl/mobile-nerve.glb.gz",
+    "name": "anatomy-spl-mobile-nerve-d3dd07b8ce8e3653.glb.gz",
+    "bytes": 104953,
+    "sha256": "d3dd07b8ce8e3653b0826417ee83b3e9aec77745371b0644a57f9ec83f33a727"
+  },
+  {
+    "source": "spl/mobile-pad.glb.gz",
+    "name": "anatomy-spl-mobile-pad-3ea7819b81054625.glb.gz",
+    "bytes": 228656,
+    "sha256": "3ea7819b810546253a38aea6fd92d7cb9c448b5d6312cfc44f6b6c823e67c4af"
+  },
+  {
+    "source": "spl/mobile-tendon.glb.gz",
+    "name": "anatomy-spl-mobile-tendon-6875e86f27fecbb0.glb.gz",
+    "bytes": 291204,
+    "sha256": "6875e86f27fecbb076b38dc775bf22850e37a84ff2c1f104f780fe91b1fa25e5"
+  },
+  {
+    "source": "spl/mobile-vessel.glb.gz",
+    "name": "anatomy-spl-mobile-vessel-d033db6638359db9.glb.gz",
+    "bytes": 228624,
+    "sha256": "d033db6638359db9bd157b66f6f4dd174799f5b28e12ce643c4710c970f386fc"
+  },
+  {
+    "source": "spl/native-bone.glb.gz",
+    "name": "anatomy-spl-native-bone-7513665469bb26a7.glb.gz",
+    "bytes": 4823277,
+    "sha256": "7513665469bb26a7a3e05d1f89e145eaea1cea9dd2568561f2d3ec73e5d5394c"
+  },
+  {
+    "source": "spl/native-cartilage.glb.gz",
+    "name": "anatomy-spl-native-cartilage-891a2a5033bb182b.glb.gz",
+    "bytes": 3304268,
+    "sha256": "891a2a5033bb182bff9d8b24b7351c160b5c40c552f9ab6bd3e9620273de0343"
+  },
+  {
+    "source": "spl/native-ligament.glb.gz",
+    "name": "anatomy-spl-native-ligament-d2f70ec522bd3d66.glb.gz",
+    "bytes": 1550797,
+    "sha256": "d2f70ec522bd3d66c277cf9081883b8bfd8d6eb58cec3752c88308995555c72b"
+  },
+  {
+    "source": "spl/native-meniscus.glb.gz",
+    "name": "anatomy-spl-native-meniscus-f032a99499cc813f.glb.gz",
+    "bytes": 621805,
+    "sha256": "f032a99499cc813f66c5f26b1af8a6c48cb9ebc8dab3dc18b239deec8cc27cd6"
+  },
+  {
+    "source": "spl/native-muscle.glb.gz",
+    "name": "anatomy-spl-native-muscle-8286b401faaae118.glb.gz",
+    "bytes": 6833251,
+    "sha256": "8286b401faaae118e2bd5f8d9c5af422bb81e8c91aaccf9c902de4810e205ada"
+  },
+  {
+    "source": "spl/native-nerve.glb.gz",
+    "name": "anatomy-spl-native-nerve-23b13e82461e76b0.glb.gz",
+    "bytes": 527310,
+    "sha256": "23b13e82461e76b09c3947631d2fb039a348efeafc6c706e9e6340d50df2cf45"
+  },
+  {
+    "source": "spl/native-pad.glb.gz",
+    "name": "anatomy-spl-native-pad-940e771a88594617.glb.gz",
+    "bytes": 1348386,
+    "sha256": "940e771a885946174ebf78578d46f5b687504c21fb81d1ac1f9795ba07535a61"
+  },
+  {
+    "source": "spl/native-tendon.glb.gz",
+    "name": "anatomy-spl-native-tendon-a7e35aa4bf4a3b7b.glb.gz",
+    "bytes": 1638846,
+    "sha256": "a7e35aa4bf4a3b7b1f3dc59dd09bc10fec5aa211ea122e91cfcf3e7ced195df7"
+  },
+  {
+    "source": "spl/native-vessel.glb.gz",
+    "name": "anatomy-spl-native-vessel-660431796ae0118e.glb.gz",
+    "bytes": 1290081,
+    "sha256": "660431796ae0118e2bfc4602c55da898e40766110df3549752a5a4ae74588183"
+  },
+  {
+    "source": "spl/teaching.glb.gz",
+    "name": "anatomy-spl-teaching-3f4acb771fab2c9c.glb.gz",
+    "bytes": 1107190,
+    "sha256": "3f4acb771fab2c9c33ab277d6d6f6c3bff8b2bbe62474d26700fa4243d48029a"
+  }
+]
