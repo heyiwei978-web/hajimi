@@ -95,6 +95,13 @@ function switchSite(a,b) {
 // Follow a working tip, never an instantaneous switch of tools. The
 // envelope uses the absolute shot clock so a seek has the same framing.
 function trackingWeight(shots,current,t) {
+  if (current.stage==='plateHole') {
+    // The gauge is held off the plate along the screw axis. Ease back
+    // to the authored view before each change of the tracked point.
+    // The last hole starts with a temporary wire for .08 of the shot.
+    // Hold the central framing through measurement for either timing.
+    return ramp(t,.08,.2)*(1-ramp(t,.27,.42)+ramp(t,.65,.8));
+  }
   // The proximal guide changes to a drill, while the distal view
   // changes from a sightline to a moving wire. Avoid following the
   // new instrument until it is on the same side of the guide.

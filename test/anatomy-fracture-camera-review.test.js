@@ -83,3 +83,8 @@ test('shaft nailing keeps the adjacent knee in the paused reference and final fr
 test('plateau fixation retains the femur, patella and meniscus at both ends',()=>{
   checkEndpoints('fx-tibial-plateau-plate',['UM1','UM4','UM8']);
 });
+
+test('shoulder plate drilling, depth reading and seating share a continuous camera path',()=>{
+  checkCase('fx-proximal-humerus-plate',[11,12,13,14,16,17,18].map(n=>
+    [n,'plateHole',1.35,.06,n===18?[.08,.08+.43*.92,.08+.61*.92,.65]:[.43,.61]]));
+});
