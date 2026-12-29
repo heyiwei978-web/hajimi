@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "unit": "仅记录 WebGL 显示参数，局部坐标与行程均非临床尺度。待医学审核。",
+  "columns": [
+    "roughness",
+    "metalness",
+    "opacity",
+    "clearcoat",
+    "sheen"
+  ],
+  "measured": {
+    "skin": [
+      0.55,
+      0,
+      1,
+      0,
+      0.12
+    ],
+    "fat": [
+      0.7,
+      0,
+      1,
+      0,
+      0
+    ],
+    "fascia": [
+      0.45,
+      0,
+      0.91,
+      0,
+      0
+    ],
+    "muscle": [
+      0.5,
+      0,
+      1,
+      0,
+      0
+    ],
+    "membrane": [
+      0.45,
+      0,
+      0.91,
+      0,
+      0
+    ],
+    "bone": [
+      0.65,
+      0,
+      1,
+      0,
+      0
+    ],
+    "core": [
+      0.85,
+      0,
+      1,
+      0,
+      0
+    ],
+    "cartilage": [
+      0.25,
+      0,
+      1,
+      0.4,
+      0
+    ],
+    "hematoma": [
+      0.35,
+      0,
+      0.67,
+      0,
+      0
+    ],
+    "vessel": [
+      0.4,
+      0,
+      1,
+      0,
+      0
+    ],
+    "steel": [
+      0.28,
+      0.9,
+      1,
+      0,
+      0
+    ],
+    "titanium": [
+      0.38,
+      0.85,
+      1,
+      0,
+      0
+    ],
+    "drill": [
+      0.22,
+      0.95,
+      1,
+      0,
+      0
+    ],
+    "wire": [
+      0.22,
+      0.95,
+      1,
+      0,
+      0
+    ]
+  },
+  "notes": [
+    "对象初始值。屏蔽、轮廓、分离、透视和完成态以每镜透明度为准，支持关闭阴影和降低像素比。",
+    "沿用全髋三点照明及程序化反射。骨面使用已有遮蔽数据与材质细节，切口按深部和边缘遮蔽着色。无外部 HDR、字体、纹理或植入物模型。",
+    "镜内黄铜色深度指示和暗色握持区用于分辨活动部位。局部层次以切口放大重建，不代表实际组织厚度。"
+  ],
+  "instruments": [
+    {
+      "id": "scalpel",
+      "name": "手术刀",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "切开与延长",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "forceps",
+      "name": "镊子",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "提起筋膜",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "separator",
+      "name": "钝性分离器",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "皮下分离",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "hook",
+      "name": "双拉钩",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "牵开肌层",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "needle-holder",
+      "name": "持针器、弧形针及缝线",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "分层缝合与简化结扣",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "traction",
+      "name": "牵引架示意",
+      "module": "js/anatomy-fracture-rig.mjs",
+      "action": "体位示意",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "k-wire",
+      "name": "克氏针兼临时导针",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "先行导引",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "guide",
+      "name": "导针",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "沿轴进入与拔除",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "drill",
+      "name": "空心钻",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "钻刃旋转与反转退钻，刻线着色",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "gauge",
+      "name": "测深尺与游标",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "贴近外侧骨面读数示意",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "driver",
+      "name": "空心六角驱动头",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "与内六角同相位旋入",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "cannulated",
+      "name": "空心钉",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "带中空腔的真实螺旋面",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "projection",
+      "name": "C 臂投影示意",
+      "module": "js/anatomy-fracture-film.mjs",
+      "action": "同场景正侧方向投照与机身线标",
+      "first": "fx-femoral-neck-cannulated-screw"
+    }
+  ]
+}
