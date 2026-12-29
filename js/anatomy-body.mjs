@@ -142,12 +142,20 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   if (!response.ok) throw new Error('No catalogue');
   const {parts, packs, joints = []} = await response.json();
   const byId = new Map(parts.map(p => [p.id, p]));
+  // Long forearm muscles and vessels reach the hand. Include their original
+  // surfaces with a small wrist margin and frame the hand, not the full arm.
+  const wristLimit = Math.max(...parts.filter(p => p.region === 'hand' && p.layer === 'bone')
+    .map(p => p.bounds[1][1])) + .02;
   const regions = presets.filter(([id,,test]) => {
     if (['trunk','spine','thorax','upper','leftarm','rightarm','head','organs'].includes(id)) {
       const stage = ({spine:'trunk', thorax:'trunk', leftarm:'upper', rightarm:'upper'})[id] || id;
       if (!parts.some(p => p.stage === stage)) return false;
     }
     return parts.some(test);
+  }).map(([id,name,test]) => {
+    if (!['lefthand','righthand','hands'].includes(id)) return [id,name,test];
+    return [id,name,p => test(p) || (p.region === 'arm' && p.bounds[0][1] <= wristLimit &&
+      (id === 'hands' || p.side + 'hand' === id))];
   });
   const grouping = new Map();
   for (const group of joints) {
@@ -254,8 +262,11 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     if (p.stage === 'upper' && p.layer === 'bone') notes.push('臂丛主要分支未收录，手部肌腱不作独立止点标注。');
     if (p.region === 'pelvis' && p.aliases) notes.push('髂骨、坐骨、耻骨与髋臼位于同一髋骨网格，不能单独剥离。');
     if (p.layer === 'muscle') {
+      if (p.region === 'arm' && ['lefthand','righthand','hands'].includes(area.value)) {
+        notes.push('前臂延伸到腕手的结构保留全长，缩小可查看近端。');
+      }
       if (mode === 'display') {
-        notes.push('局部修整肌肉交界以减少穿插，可选「源面」对照。');
+        notes.push('展示面尝试修整肌肉交界，可选「源面」对照。');
         if (p.volumeRatio != null && p.volumeRatio < .9) notes.push('网格体积估计约保留 ' + (100*p.volumeRatio).toFixed(1) + '%。');
         if (p.shapeFlags?.length) notes.push(p.shapeFlags.join('、') + '。');
       }
@@ -361,7 +372,9 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       }
       if (reset || !box) {
         const group = grouping.get(area.value);
-        box = group ? groupFrame(group,byId) : frame(area.value === 'hips' ? regional.filter(p => p.region === 'pelvis') : regional);
+        const focus = area.value === 'hips' ? 'pelvis' :
+          ['lefthand','righthand','hands'].includes(area.value) ? 'hand' : null;
+        box = group ? groupFrame(group,byId) : frame(focus ? regional.filter(p => p.region === focus) : regional);
       }
       const model = {...box, fine:true, regional:true, packs:required, ids};
       await scene.show(model,[...layers],signal,false,false);
