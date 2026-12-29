@@ -44,7 +44,11 @@ function spans(source,lookup,expanded) {
     }
     for (let i=1;i<letters.length;i++) {
       const end=indices[i];
-      mark(letters[i-1]+letters[i],indices[i-1],end+(folded.codePointAt(end)>0xffff ? 2 : 1));
+      const token=letters[i-1]+letters[i];
+      const alias=token==='应证' && lookup.has('指征');
+      if (alias && letters[i-2]!=='适') continue;
+      const start=alias ? i-2 : i-1;
+      mark(token,indices[start],end+(folded.codePointAt(end)>0xffff ? 2 : 1));
     }
   }
   const ranges=[];
@@ -58,7 +62,8 @@ function spans(source,lookup,expanded) {
 
 export function markResults(rows,words) {
   const lookup=new Map(words.map(w=>[w.term,w.term]));
-  for (const {term,keys} of words) {
+  for (const {term,keys,aliases} of words) {
+    for (const key of aliases) lookup.set(key,key);
     for (const key of keys) if (!lookup.has(key)) lookup.set(key,term);
   }
   return rows.map(row=>{

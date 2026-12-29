@@ -27,15 +27,22 @@ export function checkCatalog(catalog) {
 }
 
 function queryPlan(raw) {
-  const q = normalize(raw).replace(/请问|如何选择|怎么选|如何|哪些|什么|要求|有没有|应该|怎样|是否|有何|怎么|请介绍|有哪些/g,' ');
+  // 保留用户分开的词组边界，不把书名末字和正文首字拼成查询词。
+  const q = normalize(raw.replace(/(?<=\p{Script=Han}{2})\s+(?=\p{Script=Han}{2})/gu,'，'))
+    .replace(/请问|如何选择|怎么选|如何|哪些|什么|要求|有没有|应该|怎样|是否|有何|怎么|请介绍|有哪些/g,' ');
   const focus = q.split(/手术|适应证|禁忌证|分型|治疗|方案|时机|指征|分类|诊断|老年|儿童|[，。？：、\s]+/).filter(Boolean);
   const important = new Set(focus.flatMap(t => [...terms(t)]));
-  const all = [...terms(q)].filter(t => !/^(有哪|有什|的手|的治|的适|的禁|有要|么要|有何)$/.test(t)).slice(0,24);
+  // 旧索引里“手术指征”已归一成“手术适应证”，单独的“指征”仍按字面存储。
+  const query=q.replace(/适应证|指征/g,'，指征，');
+  const all = [...terms(query)].filter(t => !/^(有哪|有什|的手|的治|的适|的禁|有要|么要|有何)$/.test(t)).slice(0,24);
   return {
-    words:all.map(term => ({term,keys:variants(term),important:important.has(term),exact:/^[a-z]/.test(term)})),
+    words:all.map(term => {
+      const aliases=term==='指征' ? ['应证'] : [];
+      return {term,aliases,keys:[...variants(term),...aliases],important:important.has(term),exact:/^[a-z]/.test(term)};
+    }),
     phrases:focus.filter(word => word.length>=3 && /\p{Script=Han}/u.test(word)).flatMap(variants),
     type:q.match(/\b[a-z]+ (?:[ivx]+|\d+)\b/)?.[0],
-    intent:q.match(/适应证|禁忌证|时机|指征/g) || []
+    intent:query.match(/禁忌证|时机|指征/g) || []
   };
 }
 
@@ -51,7 +58,7 @@ function candidates(catalog, plan, dictionaries, selected, chapterKeys) {
         frequency+=postings.length;
         if (!selected.has(id)) continue;
         if (!hits.has(id)) hits.set(id,[]);
-        hits.get(id).push({postings,variant:key!==word.term});
+        hits.get(id).push({postings,variant:key!==word.term && !word.aliases.includes(key)});
       }
     }
     const weight = Math.min(6,1+Math.log((total+1)/(Math.min(total,frequency)+1))) * (word.important ? 1.35 : 1);
@@ -76,26 +83,34 @@ function candidates(catalog, plan, dictionaries, selected, chapterKeys) {
     }
     if (allowed && !allowed.size) continue;
     const ranks = new Map();
+    const titleHits=lists.filter(item=>item.keys.some(key=>titles.has(key)));
+    const base={
+      score:titleHits.reduce((s,item)=>s+item.weight*fieldWeight.title,0),
+      count:titleHits.length,core:titleHits.filter(w=>w.important).length,exact:titleHits.filter(w=>w.exact).length
+    };
     for (const item of lists) {
-      const titleBoost=item.keys.some(key=>titles.has(key)) ? fieldWeight.title : 0;
+      const inTitle=titleHits.includes(item);
       for (const {postings,variant} of item.hits.get(id) || []) {
         for (const code of postings) {
           const index=Math.floor(code/4);
           if (allowed && !allowed.has(index)) continue;
-          const rank=ranks.get(index) || {id,index,score:0,count:0,core:0,exact:0};
+          const rank=ranks.get(index) || {id,index,...base};
           // 同一词先处理精确命中，再处理形近字，重复命中不叠加。
           if (rank.last===item.term) continue;
           rank.last=item.term;
-          rank.count++;
-          if (item.important) rank.core++;
-          if (item.exact) rank.exact++;
-          const fields=titleBoost+((code&2) ? fieldWeight.section : 0)+((code&1) ? fieldWeight.text : 0);
+          if (!inTitle) {
+            rank.count++;
+            if (item.important) rank.core++;
+            if (item.exact) rank.exact++;
+          }
+          const fields=((code&2) ? fieldWeight.section : 0)+((code&1) ? fieldWeight.text : 0);
           rank.score += item.weight * (variant ? 0.84 : 1) * fields;
           ranks.set(index,rank);
         }
       }
     }
-    const rows = [...ranks.values()].filter(r => r.exact===exact &&
+    // 书名只补充覆盖率，必须有章节或正文命中，组合查询还须命中书名外的词。
+    const rows = [...ranks.values()].filter(r => r.exact===exact && (base.count===lists.length || r.count>base.count) &&
       r.count >= Math.max(1,Math.ceil(lists.length*0.42)) && r.core>=(main<=3 ? main : Math.ceil(main*0.65)));
     for (const r of rows) r.score *= 1+r.count/lists.length;
     rows.sort((a,b) => b.score-a.score || a.index-b.index);
@@ -111,7 +126,10 @@ function select(rows,plan) {
     const heading = normalize(chunk.section.join(' '));
     const phrase = plan.phrases.some(p => body.includes(p) || heading.includes(p));
     const matchType = plan.type && (body.includes(plan.type) || heading.includes(plan.type));
-    const intent = plan.intent.some(key => body.includes(key) || heading.includes(key) ||
+    // “应证”只是召回用的二字索引，需核对完整词，以免“相应证据”等误命中。
+    const indication = plan.intent.includes('指征') && (/适应证|指征/.test(body) || /适应证|指征/.test(heading) || /适应证|指征/.test(normalize(book.title)));
+    if (plan.intent.includes('指征') && !indication) continue;
+    const intent = indication || plan.intent.some(key => body.includes(key) || heading.includes(key) ||
       (key==='时机' && /早期手术|尽早手术|延迟手术|手术时间|手术延迟|小时内/.test(body)));
     const score = rank.score * (matchType ? 1.6 : 1) * (intent ? 1.6 : 1) * (phrase ? 1.45 : 1) * (chunk.kind==='reference' ? 0.32 :
       chunk.kind==='heading' ? 0.26 : chunk.text.length<55 ? 0.64 : 1);
@@ -121,7 +139,8 @@ function select(rows,plan) {
   const books = new Map(), chapters = new Map(), more = [];
   for (const {score,...row} of pool) {
     if (score<pool[0].score*0.32) break;
-    const chapter = JSON.stringify([row.bookId,...row.section.slice(0,2)]);
+    const level=row.section.findIndex(s=>/^(?:第\s*[0-9０-９一二三四五六七八九十百千零〇两]+\s*章|chapter\s*(?:[0-9]+|[ivxlcdm]+)\b)/iu.test(s.trim()));
+    const chapter = JSON.stringify([row.bookId,...row.section.slice(0,level<0 ? 2 : level+1)]);
     const count=chapters.get(chapter) || 0;
     if (count>=2) continue;
     chapters.set(chapter,count+1);
@@ -200,26 +219,27 @@ export function createBookSearch(read,{now=Date.now,ttl=60000,cacheLimit=36*1024
     await Promise.all([...keys].map(async n => dicts.set(n,await load(cat.shards[n],true))));
     const groups = candidates(cat,plan,dicts,selected,chapterKeys);
     const best = Math.max(0,...groups.map(rows => rows[0].score));
-    // 指定章节时先核对路径，再截断结果，避免排名靠后的目标章节被丢弃。
-    const pending = filter ? groups.flat() : groups.filter(rows => rows[0].score>=best*0.3)
-      .flatMap(rows => rows.slice(0,selected.size===1 ? 32 : 8));
-    const parts=new Map();
-    for (const rank of pending) {
-      const hash=selected.get(rank.id).parts[Math.floor(rank.index/PACK)];
-      if (!parts.has(hash)) parts.set(hash,[]);
-      parts.get(hash).push(rank);
-    }
-    const rows=[];
-    await Promise.all([...parts].map(async ([hash,ranks])=>{
-      const part=await load(hash,false);
-      for (const rank of ranks) {
-        const book=selected.get(rank.id);
-        const chunk=part[rank.index%PACK];
-        check(chunk && chunk.id.startsWith(book.id+'-') && chunk.text.length<=1500);
-        if (!filter || path(chunk.section.join(' › ')).includes(filter)) rows.push({book,chunk,rank});
+    // 逐卷按排名分批核对路径。窄筛选可继续查至末页，宽筛选命中足量后停止读取。
+    const limit=filter || selected.size===1 ? 32 : 8;
+    const matches=await Promise.all(groups.map(async group=>{
+      if (!filter && group[0].score<best*0.3) return [];
+      const book=selected.get(group[0].id);
+      const rows=[];
+      for (let i=0;i<group.length && rows.length<limit;i+=limit) {
+        const batch=group.slice(i,i+limit);
+        const chunks=await Promise.all(batch.map(async rank=>{
+          const part=await load(book.parts[Math.floor(rank.index/PACK)],false);
+          const chunk=part[rank.index%PACK];
+          check(chunk && chunk.id.startsWith(book.id+'-') && chunk.text.length<=1500);
+          return chunk;
+        }));
+        chunks.forEach((chunk,j)=>{
+          if (!filter || path(chunk.section.join(' › ')).includes(filter)) rows.push({book,chunk,rank:batch[j]});
+        });
       }
+      return rows;
     }));
-    return select(rows,plan);
+    return select(matches.flat(),plan);
   }
   async function list() {
     return (await catalog()).books.map(({id,title,volume,count,pages}) => ({id,title,volume,count,pages}));
