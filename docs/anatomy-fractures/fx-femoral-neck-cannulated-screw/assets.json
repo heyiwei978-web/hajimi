@@ -1,0 +1,47 @@
+{
+  "baseBytes": 42239633,
+  "candidateBytes": 42350258,
+  "difference": 110625,
+  "sharedModules": [
+    {
+      "file": "anatomy-fracture-bone-21dab7678e9ac0af.js",
+      "bytes": 10375
+    },
+    {
+      "file": "anatomy-fracture-film-caf860af503e2fe3.js",
+      "bytes": 5837
+    },
+    {
+      "file": "anatomy-fracture-labels-311b2ef94ec8aaaa.js",
+      "bytes": 6640
+    },
+    {
+      "file": "anatomy-fracture-library-13705e18dc837873.css",
+      "bytes": 1959
+    },
+    {
+      "file": "anatomy-fracture-rig-a2da63656f0e9336.js",
+      "bytes": 10806
+    },
+    {
+      "file": "anatomy-fracture-screws-11ae95981333be0d.js",
+      "bytes": 20525
+    },
+    {
+      "file": "anatomy-fracture-stage-f1b6290df1769c21.js",
+      "bytes": 9256
+    },
+    {
+      "file": "anatomy-fracture-window-356d57411678a02c.js",
+      "bytes": 29986
+    }
+  ],
+  "sharedBytes": 95384,
+  "procedure": {
+    "file": "anatomy-procedure-fx-femoral-neck-cannulated-screw-94c20cc98e33bb82.json",
+    "bytes": 13887
+  },
+  "procedureAllBytes": 13887,
+  "existingModuleDelta": 1354,
+  "additionalModelBytes": 0
+}

@@ -1,0 +1,976 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "右髋定位",
+      "why": "key",
+      "time": 2.21,
+      "caption": "股骨头坏死，全髋关节置换",
+      "tools": "",
+      "sha256": "2465b292e56a4603402597d4be8a26df37e78b461081d85e86e966c54612f845",
+      "file": "desktop/01-002.21-key.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "股骨头塌陷",
+      "why": "key",
+      "time": 5.63,
+      "caption": "供血受损引起股骨头坏死、塌陷",
+      "tools": "",
+      "sha256": "8312a25da30e9d385f3f284e9e5ddee5ec803de1345cd3709cf7c75e7230085a",
+      "file": "desktop/02-005.63-key.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "股骨头剖面",
+      "why": "key",
+      "time": 8.96,
+      "caption": "切面上方黄白色区域是坏死骨",
+      "tools": "",
+      "sha256": "cb073f546b42d3b438fc4a9850f5b4bf1f99cfb1156467d213099126ea0eb426",
+      "file": "desktop/03-008.96-key.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "关节受损",
+      "why": "key",
+      "time": 12.38,
+      "caption": "关节严重受损时，可考虑全髋置换",
+      "tools": "",
+      "sha256": "e8ec7a08451a300f1d2b1e1fdeac5e10d8755f0f13abbb47920b99370753a94d",
+      "file": "desktop/04-012.38-key.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "股三角与血管神经",
+      "why": "before",
+      "time": 13.62,
+      "caption": "股三角内，神经、动脉、静脉从外向内排列",
+      "tools": "",
+      "sha256": "6282f9a9de14147f7cb34a0d45fd56ac7790b691910e764b0ad17c94477dc091",
+      "file": "desktop/05-013.62-before.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "股三角与血管神经",
+      "why": "mid",
+      "time": 15.25,
+      "caption": "股三角内，神经、动脉、静脉从外向内排列",
+      "tools": "",
+      "sha256": "d9c3384b82367d1b802d26fa11111392bb8e979863b346bdc99436940a770f73"
+    },
+    {
+      "shot": 5,
+      "title": "股三角与血管神经",
+      "why": "after",
+      "time": 16.88,
+      "caption": "股三角内，神经、动脉、静脉从外向内排列",
+      "tools": "",
+      "sha256": "93ae5ec1cc92f5eb0651933649a2510447c34e01900d6a962f016044d174b5a5"
+    },
+    {
+      "shot": 6,
+      "title": "辨认肌间隙",
+      "why": "before",
+      "time": 17.12,
+      "caption": "前方入路从肌间隙进入，不切断肌肉",
+      "tools": "",
+      "sha256": "fde99972b4c80e0221ff123d7f9e4650bdc6d590e6762e3df65a572fbfd9338f",
+      "file": "desktop/06-017.12-before.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "辨认肌间隙",
+      "why": "mid",
+      "time": 18.75,
+      "caption": "前方入路从肌间隙进入，不切断肌肉",
+      "tools": "",
+      "sha256": "bf7d0f0680b62ac67191ee22f890f5921e162f6841ef69688e612f67c067c154"
+    },
+    {
+      "shot": 6,
+      "title": "辨认肌间隙",
+      "why": "after",
+      "time": 20.38,
+      "caption": "前方入路从肌间隙进入，不切断肌肉",
+      "tools": "",
+      "sha256": "48df7832ac190380c5cd01a515c553dc1ddda1352e0755eebb9ab740a9de8be6"
+    },
+    {
+      "shot": 7,
+      "title": "显露切口",
+      "why": "a-before",
+      "time": 20.64,
+      "caption": "沿髋前外侧做切口",
+      "tools": "手术刀（示意）",
+      "sha256": "dc4746b31b8c439ecdab585e25253a96bf68c41f2c883430db05910b90c9ad8e",
+      "file": "desktop/07-020.64-a-before.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "显露切口",
+      "why": "v3",
+      "time": 20.98,
+      "caption": "沿髋前外侧做切口",
+      "tools": "手术刀（示意）",
+      "sha256": "cbc0388017cbbd69075aca23599ec42562dcd98a2aa56839df61245369f07cbb",
+      "file": "desktop/07-020.98-v3.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "显露切口",
+      "why": "v3",
+      "time": 22.21,
+      "caption": "沿髋前外侧做切口",
+      "tools": "手术刀（示意）",
+      "sha256": "0c14f973d35902045ba40ed99717708731cd83ebd5349f747c8ad4a1904c80dc",
+      "file": "desktop/07-022.21-v3.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "显露切口",
+      "why": "a-mid",
+      "time": 22.5,
+      "caption": "沿髋前外侧做切口",
+      "tools": "手术刀（示意）",
+      "sha256": "cc68ba3a8f55d03cd284778e7bf5030df0401fe0ea8fecea7791a01fba82d8df",
+      "file": "desktop/07-022.50-a-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "显露切口",
+      "why": "a-after",
+      "time": 24.36,
+      "caption": "沿髋前外侧做切口",
+      "tools": "皮缘牵引缝线",
+      "sha256": "7fe1ba6bb99d9314be7eb6c8b58a07e856c7bb4566ce83ff1fc85051cb17445c",
+      "file": "desktop/07-024.36-a-after.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "脂肪与深筋膜",
+      "why": "v3",
+      "time": 24.54,
+      "caption": "分开皮下脂肪，提起并切开深筋膜",
+      "tools": "钝性分离",
+      "sha256": "bb9af58901587d48bce75176078a07e2de2f5b3bb652e84e68f0db97058a0111",
+      "file": "desktop/07-024.54-v3.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "脂肪与深筋膜",
+      "why": "b-before",
+      "time": 24.61,
+      "caption": "分开皮下脂肪，提起并切开深筋膜",
+      "tools": "钝性分离",
+      "sha256": "b11b311b772d4e46bb28f0e6b03a3e84b7c59a09ceac3d9734895d20bdfc5c3c",
+      "file": "desktop/07-024.61-b-before.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "脂肪与深筋膜",
+      "why": "v3",
+      "time": 25.22,
+      "caption": "分开皮下脂肪，提起并切开深筋膜",
+      "tools": "钝性分离",
+      "sha256": "37be4d94d87b5919d1c78f3cf68caccc56f699ebace67410006fdc2dc4949d84",
+      "file": "desktop/07-025.22-v3.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "脂肪与深筋膜",
+      "why": "b-mid",
+      "time": 26,
+      "caption": "分开皮下脂肪，提起并切开深筋膜",
+      "tools": "镊子 · 手术刀",
+      "sha256": "6fbef5185fd6c6fac58d6ccd85f143a1f0e5c359187290409e7f0602f0c1ec29",
+      "file": "desktop/07-026.00-b-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "脂肪与深筋膜",
+      "why": "v3",
+      "time": 26.09,
+      "caption": "分开皮下脂肪，提起并切开深筋膜",
+      "tools": "镊子 · 手术刀",
+      "sha256": "e2c90876b7656057336f2c2ebde759141f523161bd522df42f169c6b332c335e",
+      "file": "desktop/07-026.09-v3.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "脂肪与深筋膜",
+      "why": "v3",
+      "time": 26.29,
+      "caption": "分开皮下脂肪，提起并切开深筋膜",
+      "tools": "镊子 · 手术刀",
+      "sha256": "98c021665533a604bd1b939ad437c9b954707e0b7068f8d45a2881b3e66059f0",
+      "file": "desktop/07-026.29-v3.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "脂肪与深筋膜",
+      "why": "v3",
+      "time": 27.37,
+      "caption": "分开皮下脂肪，提起并切开深筋膜",
+      "tools": "筋膜回缩",
+      "sha256": "c32e0d5f42051a1b520794f66c4df162e5ba5e4df774a2e0cf74b4b851f788ff",
+      "file": "desktop/07-027.37-v3.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "脂肪与深筋膜",
+      "why": "b-after",
+      "time": 27.4,
+      "caption": "分开皮下脂肪，提起并切开深筋膜",
+      "tools": "筋膜回缩",
+      "sha256": "e6eb5bb0e03eb2cfce41b52e8a376e892cf5237d27815a4b4ec2590606ff2c77",
+      "file": "desktop/07-027.40-b-after.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "牵开与显露",
+      "why": "before",
+      "time": 27.64,
+      "caption": "拉钩牵开肌肉，露出包绕关节的关节囊",
+      "tools": "拉钩×2",
+      "sha256": "2e284bc8e494cc0248ecc4c650310ad7201b23dba4cb50da523df86fd14cdcd5",
+      "file": "desktop/08-027.64-before.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "牵开与显露",
+      "why": "v3",
+      "time": 27.89,
+      "caption": "拉钩牵开肌肉，露出包绕关节的关节囊",
+      "tools": "拉钩×2",
+      "sha256": "31a9864c63e7a1f9e99893f3c9582bacf7e0fccf80ed3376f5642f20366c89cb",
+      "file": "desktop/08-027.89-v3.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "牵开与显露",
+      "why": "v3",
+      "time": 29.48,
+      "caption": "拉钩牵开肌肉，露出包绕关节的关节囊",
+      "tools": "拉钩×2",
+      "sha256": "eea4f3b363280d4806b2e618f2f638a6392593065deb11dec43914c1931928e2",
+      "file": "desktop/08-029.48-v3.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "牵开与显露",
+      "why": "mid",
+      "time": 29.5,
+      "caption": "拉钩牵开肌肉，露出包绕关节的关节囊",
+      "tools": "拉钩×2",
+      "sha256": "1b06cf554ee5c336d58b44e8ac3a6bf6062ec1d3e8f49e22513a837cd79c74eb",
+      "file": "desktop/08-029.50-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "牵开与显露",
+      "why": "v3",
+      "time": 31.17,
+      "caption": "拉钩牵开肌肉，露出包绕关节的关节囊",
+      "tools": "拉钩×2",
+      "sha256": "8cb8146b5c9bfcea98645f66b4d837067d5fddb0f87d0d1a756ab3bd4dc05496",
+      "file": "desktop/08-031.17-v3.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "牵开与显露",
+      "why": "after",
+      "time": 31.36,
+      "caption": "拉钩牵开肌肉，露出包绕关节的关节囊",
+      "tools": "拉钩×2",
+      "sha256": "03df0c7b18980c3b02d68046bbfc0ded53ffbd850339fc77a541e26b6f2d4ea8",
+      "file": "desktop/08-031.36-after.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "切开关节囊",
+      "why": "before",
+      "time": 31.64,
+      "caption": "切开关节囊，显露股骨颈",
+      "tools": "手术刀（示意）",
+      "sha256": "ac07e317fe19d9cab11de3bcee4b69e2f3c47a8a8d263e983084a833cd0cb2e1",
+      "file": "desktop/09-031.64-before.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "切开关节囊",
+      "why": "v3",
+      "time": 31.69,
+      "caption": "切开关节囊，显露股骨颈",
+      "tools": "手术刀（示意）",
+      "sha256": "97bf9016b051fa52a5b0b3d13b232b7ae7a69920177e9a3488c86d23195179d5",
+      "file": "desktop/09-031.69-v3.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "切开关节囊",
+      "why": "v3",
+      "time": 33.12,
+      "caption": "切开关节囊，显露股骨颈",
+      "tools": "手术刀（示意）",
+      "sha256": "e95e2238ec57f3bab22da24338e7c0418c5b516312eae7448a714885a1c063a9",
+      "file": "desktop/09-033.12-v3.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "切开关节囊",
+      "why": "mid",
+      "time": 33.5,
+      "caption": "切开关节囊，显露股骨颈",
+      "tools": "手术刀（示意）",
+      "sha256": "2ffb52f1c302de236cf0caaaffde29d5caba5e344bc90ba204bafe55ef426602",
+      "file": "desktop/09-033.50-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "切开关节囊",
+      "why": "v3",
+      "time": 35.28,
+      "caption": "切开关节囊，显露股骨颈",
+      "tools": "囊壁牵引缝线",
+      "sha256": "0abd250493f9657c8dda58de32dead924900a8ac870c601e33963ba0f9ffe694",
+      "file": "desktop/09-035.28-v3.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "切开关节囊",
+      "why": "after",
+      "time": 35.36,
+      "caption": "切开关节囊，显露股骨颈",
+      "tools": "囊壁牵引缝线",
+      "sha256": "6a0cc50cc91cd54f25aef4ac45706a0616c2b073b71b784fea85d6a2879c4774",
+      "file": "desktop/09-035.36-after.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "确定截骨线",
+      "why": "key",
+      "time": 37.71,
+      "caption": "按术前计划确定截骨位置",
+      "tools": "",
+      "sha256": "ca9644a8afecb5483a21e24f6c88a53858a36de90b87c42ce0d095a8bd96dd4f",
+      "file": "desktop/10-037.71-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "股骨颈截骨",
+      "why": "key",
+      "time": 41.47,
+      "caption": "截骨，使股骨头与股骨干分离",
+      "tools": "摆锯",
+      "sha256": "69e71cb10f843125a40f17b2be3f360f2370ac371a90ce38334cdc6383aa3c42",
+      "file": "desktop/11-041.47-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "取出股骨头",
+      "why": "key",
+      "time": 45.47,
+      "caption": "取出股骨头，可见骨盆一侧的凹窝，就是髋臼",
+      "tools": "取头器",
+      "sha256": "9ee67a860c889b751b3408de9b095d8383cb7b1e11874cf40b90322d19840bbe",
+      "file": "desktop/12-045.47-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "磨锉髋臼",
+      "why": "mid",
+      "time": 48.75,
+      "caption": "磨锉髋臼，修整骨床",
+      "tools": "髋臼锉",
+      "sha256": "b715eeda8165fd51fc36d6f1d6aae484719c39125d8e27bf51e41d4777670d72",
+      "file": "desktop/13-048.75-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "磨锉髋臼",
+      "why": "key",
+      "time": 49.47,
+      "caption": "磨锉髋臼，修整骨床",
+      "tools": "髋臼锉",
+      "sha256": "1993149a1512121b804b572839b46b0ebbdfe75df48c32533a2543f853518cc6"
+    },
+    {
+      "shot": 14,
+      "title": "植入金属臼杯",
+      "why": "mid",
+      "time": 52.75,
+      "caption": "金属臼杯放入修整后的骨床",
+      "tools": "打入器 · 击锤",
+      "sha256": "36ef0d26e2c6c0ac40bb5c8dbac00c54db31e629456e0684351707b9fa0f1a73",
+      "file": "desktop/14-052.75-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "植入金属臼杯",
+      "why": "key",
+      "time": 53.47,
+      "caption": "金属臼杯放入修整后的骨床",
+      "tools": "打入器 · 击锤",
+      "sha256": "ca281f1ca4d1dff60027f11821bac2c366d9f83597acc44798b496e16eb49bc6"
+    },
+    {
+      "shot": 15,
+      "title": "装入内衬",
+      "why": "key",
+      "time": 57.3,
+      "caption": "装入内衬，与人工股骨头配合活动",
+      "tools": "打入器",
+      "sha256": "13992496c784857cfb40bd2317da6c1e5fa5120466c7880670c0b22af21966e5",
+      "file": "desktop/15-057.30-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "托起股骨近端",
+      "why": "mid",
+      "time": 60.5,
+      "caption": "接下来处理股骨一侧",
+      "tools": "股骨拉钩",
+      "sha256": "63721f0598c5422029efab9ee0e2e7c71935a300a02c372fa534e01eda49c962",
+      "file": "desktop/16-060.50-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "托起股骨近端",
+      "why": "key",
+      "time": 61.22,
+      "caption": "接下来处理股骨一侧",
+      "tools": "股骨拉钩",
+      "sha256": "08d9602575e480397a66ca961ac47ab577eae9511ef7116648ef7a84c4dd407a"
+    },
+    {
+      "shot": 17,
+      "title": "逐级扩髓",
+      "why": "key",
+      "time": 65.22,
+      "caption": "器械从股骨近端进入髓腔，逐级扩髓",
+      "tools": "髓腔锉 · 大",
+      "sha256": "f16e2c34cf9e8ffc9c380997fb5c08d792e42984ddbea391cd5427cdd3245fed",
+      "file": "desktop/17-065.22-key.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "植入股骨柄",
+      "why": "mid",
+      "time": 68.5,
+      "caption": "股骨柄进入髓腔，近端连接部留在骨面上方",
+      "tools": "股骨柄打入器 · 击锤",
+      "sha256": "3c50cac34f34255d37e3d48a468b049b10d02ef824bc99e97cc8e9b9b4ea897e",
+      "file": "desktop/18-068.50-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "植入股骨柄",
+      "why": "key",
+      "time": 69.22,
+      "caption": "股骨柄进入髓腔，近端连接部留在骨面上方",
+      "tools": "股骨柄打入器 · 击锤",
+      "sha256": "650a849ead3c2afd2f4815a2a048f0d80cb23dc9ef6d39438ea64198ba7246b4"
+    },
+    {
+      "shot": 19,
+      "title": "装配人工股骨头",
+      "why": "key",
+      "time": 73.05,
+      "caption": "选定合适的股骨头，装到锥形连接处",
+      "tools": "打头器",
+      "sha256": "394fb6fef5f729b9b839d973a4185e40d71e43f716c641efdeb1b9ffc0107e5c",
+      "file": "desktop/19-073.05-key.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "复位",
+      "why": "mid",
+      "time": 76.25,
+      "caption": "复位，人工关节恢复同心",
+      "tools": "",
+      "sha256": "ff8b757a2887550aef14e0fa19ef1729f8e797beadf319370f94facfee221556",
+      "file": "desktop/20-076.25-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "复位",
+      "why": "key",
+      "time": 76.97,
+      "caption": "复位，人工关节恢复同心",
+      "tools": "",
+      "sha256": "bc0a93f036cacf450d0faf2e0b97d8055915243a586cdd29476d29950cfc8a34"
+    },
+    {
+      "shot": 21,
+      "title": "活动与稳定性",
+      "why": "key",
+      "time": 80.8,
+      "caption": "检查活动度与稳定性",
+      "tools": "",
+      "sha256": "5b984df13699552dc951e2c268e73ed810dfa25c8afc981662f91a10218c55b5",
+      "file": "desktop/21-080.80-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "透视复核",
+      "why": "key",
+      "time": 84.21,
+      "caption": "透视复核假体位置",
+      "tools": "",
+      "sha256": "6da341a6394fd7011acede1398ac76c0cc50eb91a5e848cd17a18e7a8a21af71",
+      "file": "desktop/22-084.21-key.jpg"
+    },
+    {
+      "shot": 23,
+      "title": "分层关闭切口",
+      "why": "before",
+      "time": 85.38,
+      "caption": "修复软组织，分层关闭切口",
+      "tools": "",
+      "sha256": "aa565350fac8630fd8eac9d5f0073e8a65516104a2bece4cf010c3498beb5db0",
+      "file": "desktop/23-085.38-before.jpg"
+    },
+    {
+      "shot": 23,
+      "title": "分层关闭切口",
+      "why": "mid",
+      "time": 87.13,
+      "caption": "修复软组织，分层关闭切口",
+      "tools": "",
+      "sha256": "0538f2ccd43a3b9eb7c19f5afc2f354a3b4314911efbe2efa8186a4782bc7570"
+    },
+    {
+      "shot": 23,
+      "title": "分层关闭切口",
+      "why": "after",
+      "time": 88.87,
+      "caption": "修复软组织，分层关闭切口",
+      "tools": "",
+      "sha256": "7719aecef4fb2466d9648c397523fd65d4a976b399327e75de3c4b2b1c9a4db0"
+    },
+    {
+      "shot": 24,
+      "title": "置换完成",
+      "why": "key",
+      "time": 91.55,
+      "caption": "全髋关节置换完成",
+      "tools": "",
+      "sha256": "86f65f27dff5197e74c08b110fec0af95e4aa996d19ef85c0e8efcee4aad360f",
+      "file": "desktop/24-091.55-key.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 92754,
+    "writes": 5351,
+    "visibility": [
+      {
+        "ms": 0.1,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 2.6,
+        "time": 0,
+        "title": "右髋定位"
+      },
+      {
+        "shot": 2,
+        "ms": 3255,
+        "time": 3.25,
+        "title": "股骨头塌陷"
+      },
+      {
+        "shot": 3,
+        "ms": 6755.7,
+        "time": 6.75,
+        "title": "股骨头剖面"
+      },
+      {
+        "shot": 4,
+        "ms": 10004.5,
+        "time": 10,
+        "title": "关节受损"
+      },
+      {
+        "shot": 5,
+        "ms": 13505.1,
+        "time": 13.5,
+        "title": "股三角与血管神经"
+      },
+      {
+        "shot": 6,
+        "ms": 17005.1,
+        "time": 17,
+        "title": "辨认肌间隙"
+      },
+      {
+        "shot": 7,
+        "ms": 20744.4,
+        "time": 20.5,
+        "title": "显露切口"
+      },
+      {
+        "shot": 8,
+        "ms": 27511.8,
+        "time": 27.5,
+        "title": "牵开与显露"
+      },
+      {
+        "shot": 9,
+        "ms": 31509.2,
+        "time": 31.5,
+        "title": "切开关节囊"
+      },
+      {
+        "shot": 10,
+        "ms": 35505.2,
+        "time": 35.5,
+        "title": "确定截骨线"
+      },
+      {
+        "shot": 11,
+        "ms": 38755.8,
+        "time": 38.75,
+        "title": "股骨颈截骨"
+      },
+      {
+        "shot": 12,
+        "ms": 42753.7,
+        "time": 42.75,
+        "title": "取出股骨头"
+      },
+      {
+        "shot": 13,
+        "ms": 46754,
+        "time": 46.75,
+        "title": "磨锉髋臼"
+      },
+      {
+        "shot": 14,
+        "ms": 50754.7,
+        "time": 50.75,
+        "title": "植入金属臼杯"
+      },
+      {
+        "shot": 15,
+        "ms": 54754.8,
+        "time": 54.75,
+        "title": "装入内衬"
+      },
+      {
+        "shot": 16,
+        "ms": 58507.8,
+        "time": 58.5,
+        "title": "托起股骨近端"
+      },
+      {
+        "shot": 17,
+        "ms": 62504.3,
+        "time": 62.5,
+        "title": "逐级扩髓"
+      },
+      {
+        "shot": 18,
+        "ms": 66504.2,
+        "time": 66.5,
+        "title": "植入股骨柄"
+      },
+      {
+        "shot": 19,
+        "ms": 70504.3,
+        "time": 70.5,
+        "title": "装配人工股骨头"
+      },
+      {
+        "shot": 20,
+        "ms": 74254.2,
+        "time": 74.25,
+        "title": "复位"
+      },
+      {
+        "shot": 21,
+        "ms": 78255,
+        "time": 78.25,
+        "title": "活动与稳定性"
+      },
+      {
+        "shot": 22,
+        "ms": 82005.9,
+        "time": 82,
+        "title": "透视复核"
+      },
+      {
+        "shot": 23,
+        "ms": 85255.2,
+        "time": 85.25,
+        "title": "分层关闭切口"
+      },
+      {
+        "shot": 24,
+        "ms": 89006.3,
+        "time": 89,
+        "title": "置换完成"
+      }
+    ],
+    "controlEnd": 92.75,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 5350,
+    "fps": 57.67,
+    "target": 60,
+    "metTarget": false,
+    "effectiveFps": 57.679,
+    "firstFrameMs": 2.6,
+    "maxGapMs": 323,
+    "p95GapMs": 19.4,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 3.25,
+        "seconds": 3.25,
+        "title": "右髋定位",
+        "frames": 195,
+        "fps": 60,
+        "maxGapMs": 51.9
+      },
+      {
+        "number": 2,
+        "start": 3.25,
+        "end": 6.75,
+        "seconds": 3.5,
+        "title": "股骨头塌陷",
+        "frames": 188,
+        "fps": 53.714,
+        "maxGapMs": 183.1
+      },
+      {
+        "number": 3,
+        "start": 6.75,
+        "end": 10,
+        "seconds": 3.25,
+        "title": "股骨头剖面",
+        "frames": 194,
+        "fps": 59.692,
+        "maxGapMs": 40.2
+      },
+      {
+        "number": 4,
+        "start": 10,
+        "end": 13.5,
+        "seconds": 3.5,
+        "title": "关节受损",
+        "frames": 210,
+        "fps": 60,
+        "maxGapMs": 38.3
+      },
+      {
+        "number": 5,
+        "start": 13.5,
+        "end": 17,
+        "seconds": 3.5,
+        "title": "股三角与血管神经",
+        "frames": 208,
+        "fps": 59.429,
+        "maxGapMs": 42.9
+      },
+      {
+        "number": 6,
+        "start": 17,
+        "end": 20.5,
+        "seconds": 3.5,
+        "title": "辨认肌间隙",
+        "frames": 209,
+        "fps": 59.714,
+        "maxGapMs": 32.4
+      },
+      {
+        "number": 7,
+        "start": 20.5,
+        "end": 27.5,
+        "seconds": 7,
+        "title": "显露切口",
+        "frames": 383,
+        "fps": 54.714,
+        "maxGapMs": 93.4
+      },
+      {
+        "number": 8,
+        "start": 27.5,
+        "end": 31.5,
+        "seconds": 4,
+        "title": "牵开与显露",
+        "frames": 234,
+        "fps": 58.5,
+        "maxGapMs": 70.7
+      },
+      {
+        "number": 9,
+        "start": 31.5,
+        "end": 35.5,
+        "seconds": 4,
+        "title": "切开关节囊",
+        "frames": 232,
+        "fps": 58,
+        "maxGapMs": 125.6
+      },
+      {
+        "number": 10,
+        "start": 35.5,
+        "end": 38.75,
+        "seconds": 3.25,
+        "title": "确定截骨线",
+        "frames": 192,
+        "fps": 59.077,
+        "maxGapMs": 40
+      },
+      {
+        "number": 11,
+        "start": 38.75,
+        "end": 42.75,
+        "seconds": 4,
+        "title": "股骨颈截骨",
+        "frames": 239,
+        "fps": 59.75,
+        "maxGapMs": 45.4
+      },
+      {
+        "number": 12,
+        "start": 42.75,
+        "end": 46.75,
+        "seconds": 4,
+        "title": "取出股骨头",
+        "frames": 237,
+        "fps": 59.25,
+        "maxGapMs": 51.7
+      },
+      {
+        "number": 13,
+        "start": 46.75,
+        "end": 50.75,
+        "seconds": 4,
+        "title": "磨锉髋臼",
+        "frames": 238,
+        "fps": 59.5,
+        "maxGapMs": 38.7
+      },
+      {
+        "number": 14,
+        "start": 50.75,
+        "end": 54.75,
+        "seconds": 4,
+        "title": "植入金属臼杯",
+        "frames": 234,
+        "fps": 58.5,
+        "maxGapMs": 87.1
+      },
+      {
+        "number": 15,
+        "start": 54.75,
+        "end": 58.5,
+        "seconds": 3.75,
+        "title": "装入内衬",
+        "frames": 217,
+        "fps": 57.867,
+        "maxGapMs": 66.7
+      },
+      {
+        "number": 16,
+        "start": 58.5,
+        "end": 62.5,
+        "seconds": 4,
+        "title": "托起股骨近端",
+        "frames": 229,
+        "fps": 57.25,
+        "maxGapMs": 116
+      },
+      {
+        "number": 17,
+        "start": 62.5,
+        "end": 66.5,
+        "seconds": 4,
+        "title": "逐级扩髓",
+        "frames": 222,
+        "fps": 55.5,
+        "maxGapMs": 189.7
+      },
+      {
+        "number": 18,
+        "start": 66.5,
+        "end": 70.5,
+        "seconds": 4,
+        "title": "植入股骨柄",
+        "frames": 239,
+        "fps": 59.75,
+        "maxGapMs": 33.1
+      },
+      {
+        "number": 19,
+        "start": 70.5,
+        "end": 74.25,
+        "seconds": 3.75,
+        "title": "装配人工股骨头",
+        "frames": 217,
+        "fps": 57.867,
+        "maxGapMs": 79.1
+      },
+      {
+        "number": 20,
+        "start": 74.25,
+        "end": 78.25,
+        "seconds": 4,
+        "title": "复位",
+        "frames": 240,
+        "fps": 60,
+        "maxGapMs": 26
+      },
+      {
+        "number": 21,
+        "start": 78.25,
+        "end": 82,
+        "seconds": 3.75,
+        "title": "活动与稳定性",
+        "frames": 187,
+        "fps": 49.867,
+        "maxGapMs": 323
+      },
+      {
+        "number": 22,
+        "start": 82,
+        "end": 85.25,
+        "seconds": 3.25,
+        "title": "透视复核",
+        "frames": 189,
+        "fps": 58.154,
+        "maxGapMs": 58.5
+      },
+      {
+        "number": 23,
+        "start": 85.25,
+        "end": 89,
+        "seconds": 3.75,
+        "title": "分层关闭切口",
+        "frames": 203,
+        "fps": 54.133,
+        "maxGapMs": 213.1
+      },
+      {
+        "number": 24,
+        "start": 89,
+        "end": 92.75,
+        "seconds": 3.75,
+        "title": "置换完成",
+        "frames": 214,
+        "fps": 57.067,
+        "maxGapMs": 92.7
+      }
+    ]
+  }
+}
