@@ -579,9 +579,9 @@
       "region": "膝部",
       "side": "右",
       "disease": "胫骨平台骨折",
-      "status": "未开始",
-      "shotCount": 0,
-      "duration": 0,
+      "status": "待医学审核",
+      "shotCount": 22,
+      "duration": 74.95,
       "pr": null,
       "dependency": "结构齐全",
       "dataset": "UM",
@@ -600,46 +600,177 @@
       "reviewItems": [
         {
           "subject": "Schatzker 名称及劈裂塌陷形态",
-          "shots": []
+          "shots": [
+            1
+          ],
+          "detail": "01　Schatzker 名称与外侧劈裂塌陷形态、骨块边界及移位。"
         },
         {
           "subject": "入路和半月板关系",
-          "shots": []
+          "shots": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            19,
+            20,
+            21
+          ],
+          "detail": "02–07、19–21　体位、前外侧切口、髂胫束与肌束关系、关节囊及半月板保护、关闭顺序。"
         },
         {
           "subject": "抬升与对位",
-          "shots": []
+          "shots": [
+            8,
+            11
+          ],
+          "detail": "08、11　抬升通道、顶棒角度、关节面恢复与劈裂块钳夹方向及压力。"
         },
         {
           "subject": "植骨与否",
-          "shots": []
+          "shots": [
+            8,
+            9
+          ],
+          "detail": "08–09　骨缺损范围、是否植骨、材料与颗粒填充时机。"
         },
         {
           "subject": "临时固定",
-          "shots": []
+          "shots": [
+            10,
+            11,
+            12,
+            13,
+            17
+          ],
+          "detail": "10–13、17　临时克氏针、复位钳、钢板暂固定及撤除先后与深度。"
         },
         {
           "subject": "钢板弧度与位置",
-          "shots": []
+          "shots": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "detail": "12–17　外侧钢板弧度、高度与骨面贴合关系。"
         },
         {
           "subject": "排钉数量、方向与深度",
-          "shots": []
+          "shots": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "detail": "13–17　近端排钉与远侧固定数量、导针与测深次序、方向、长度和对侧皮质关系。"
         },
         {
           "subject": "关节面及透视判定",
-          "shots": []
+          "shots": [
+            8,
+            10,
+            11,
+            18,
+            22
+          ],
+          "detail": "08、10–11、18、22　关节面高度与平整度、正侧透视钉位及终态判定。"
         }
       ],
       "checks": {
-        "ci": "未触发",
-        "geometry": null,
-        "desktopFps": null,
-        "mobileFps": null,
-        "bytes": null,
-        "evidence": null
+        "ci": "等待草稿检查",
+        "geometry": {
+          "sampleCount": 2096,
+          "pairSamples": 169709,
+          "hz": 24,
+          "extraActionTimes": 222,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 10393,
+          "baseline": 0,
+          "requiredObserved": 62,
+          "forbiddenRules": 62,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.977,
+        "mobileFps": 59.999,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          53.9,
+          22.6
+        ],
+        "screenshots": [
+          93,
+          93
+        ],
+        "bytes": 14743,
+        "sharedBytes": 54623,
+        "netChange": 69366,
+        "newModelBytes": 0,
+        "modelTransfer": 4494388,
+        "transfer": 6180959,
+        "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.95 秒。MP4 原始录屏含首尾就绪画面，76.367 秒、2291 帧，整段解码通过。",
+        "tha": {
+          "fps": [
+            59.353,
+            59.482
+          ],
+          "gap": [
+            171.2,
+            162.8
+          ],
+          "pixels": [
+            1,
+            2
+          ],
+          "identical": [
+            33,
+            40
+          ],
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/tha-regression/"
+        },
+        "videoCheck": "桌面教学预览 2,249 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
       },
-      "blockers": []
+      "blockers": [
+        "8 项待医学审核。植骨与否、关节面位置和排钉方向需人工核对。",
+        "现有 Windows 测试差异和主干专属 CI 未闭合。"
+      ],
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "scalpel",
+        "forceps",
+        "separator",
+        "hook",
+        "needle-holder",
+        "projection",
+        "elevator",
+        "graft-tube",
+        "locking-plate",
+        "locking-screw",
+        "plate-chuck",
+        "plate-temp",
+        "k-wire",
+        "pointed-clamp",
+        "guide",
+        "drill",
+        "gauge",
+        "driver"
+      ],
+      "approved": false,
+      "preview": "/anatomy?procedure=fx-tibial-plateau-plate",
+      "renderNotes": [
+        "保留原关节面外轮廓，外侧劈裂块和塌陷块独立。局部窗压缩深度，UM8 为半月板位置示意，UM7 仅用于最后双向投影。",
+        "第 8–13 镜另测 120 Hz 共 2,682 姿态。颗粒作为合并网格，未检查粒间自交。钢板按单一骨面塑形，未模拟永久钻道或骨刀另开窗。"
+      ]
     },
     {
       "queue": 5,
