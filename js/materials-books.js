@@ -169,7 +169,9 @@
     const controller = new AbortController();
     if (action==='book-search') searching=controller;
     const generation = epoch;
-    const timer = setTimeout(()=>controller.abort(),action==='book-answer' ? 62000 : 25000);
+    const limits={'book-part':120000,'book-check':75000,'book-catalog':90000,'book-answer':62000};
+    const timer = setTimeout(()=>controller.abort(),limits[action] || 25000);
+    let status=0;
     actions.add(controller);
     try {
       const binary = body instanceof File;
@@ -180,7 +182,8 @@
         body:body ? (binary ? body : JSON.stringify(body)) : undefined
       });
       if (generation!==epoch) throw new Error();
-      if (response.status===401) lock('请登录管理员账户后访问私人藏书。',true);
+      status=response.status;
+      if (status===401) lock('请登录管理员账户后访问私人藏书。',true);
       if (onItem && response.ok && response.headers.get('content-type')?.includes('application/x-ndjson')) {
         return await readAnswer(response,onItem,generation);
       }
@@ -189,9 +192,13 @@
       if (!response.ok) throw new Error(result.error || '服务暂不可用，请重试');
       return result;
     } catch (error) {
-      if (controller.signal.aborted) throw new Error('请求超时，请重试');
-      if (error instanceof TypeError || error instanceof SyntaxError) throw new Error('连接失败，请检查网络后重试');
-      throw error;
+      const failure=controller.signal.aborted ? new Error('请求超时，请重试') :
+        error instanceof TypeError || error instanceof SyntaxError ? new Error('连接失败，请检查网络后重试') : error;
+      if (generation===epoch && (status===0 || status===408 || status>=500 ||
+          (status<300 && (controller.signal.aborted || error instanceof SyntaxError || error instanceof TypeError)))) {
+        failure.retryable=true;
+      }
+      throw failure;
     } finally {
       if (searching===controller) searching=null;
       clearTimeout(timer);
@@ -423,54 +430,137 @@
     }
   }
 
+  async function transferParts(pending,files,generation,progress) {
+    const receipts={},missing=[];
+    let checked=0,reused=0,sent=0,failed;
+    function active() {
+      if (generation!==epoch || failed) throw failed || new Error('会话已变更');
+    }
+    async function pause(attempt,label) {
+      active();
+      progress.textContent=label+'，稍后重新核验（第 '+(attempt+1)+' 次）';
+      await new Promise(resolve=>setTimeout(resolve,1500*(attempt+1)));
+      active();
+    }
+    // 核验失败不代表分片缺失。每个散列必须恰好对应一份有效回执或明确的缺失结果。
+    async function check(hashes) {
+      for (let attempt=0;;attempt++) {
+        active();
+        try {
+          const result=await request('book-check',{hashes});
+          active();
+          const {receipts:existing,missing:absent}=result;
+          const returned=[...Object.keys(existing),...absent];
+          if (returned.length!==hashes.length || !hashes.every(h=>returned.includes(h)) ||
+              Object.values(existing).some(value=>!validReceipt(value))) throw new Error('核验结果不完整，请重试');
+          Object.assign(receipts,existing);
+          reused+=Object.keys(existing).length;
+          return absent;
+        } catch (error) {
+          if (!error.retryable || attempt>=2) throw error;
+          await pause(attempt,'核验连接中断');
+        }
+      }
+    }
+    function validReceipt(value) {
+      return typeof value==='string' && /^[a-zA-Z0-9_-]{43}$/.test(value);
+    }
+    async function send(hash) {
+      const file=files.get(hash+'.gz');
+      const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+      const hex=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+      if (hash!==hex) throw new Error('本地分片校验失败，请重新构建');
+      for (let attempt=0;;attempt++) {
+        active();
+        try {
+          const result=await request('book-part',file);
+          active();
+          if (hash!==result.hash || !validReceipt(result.signature)) throw new Error('上传回执校验失败');
+          receipts[hash]=result.signature;
+          sent++;
+          break;
+        } catch (error) {
+          if (!error.retryable) throw error;
+          // 超时可能仅丢失了响应。先找回回执，仅在服务端明确缺失时重传。
+          await pause(attempt,'上传响应中断');
+          if (!(await check([hash])).length) break;
+          if (attempt>=2) throw error;
+        }
+      }
+      progress.textContent='分片就绪 '+(sent+reused)+' / '+pending.length+'，核验找回 '+reused+'，上传确认 '+sent;
+    }
+    // 等当前批次收尾再解除按钮锁，任一分片失败后不再派发新任务。
+    async function worker() {
+      try {
+        while (missing.length && !failed) await send(missing.pop());
+      } catch (error) {
+        failed ||= error;
+      }
+    }
+    for (let i=0;i<pending.length;i+=8) {
+      progress.textContent='核验分片 '+checked+' / '+pending.length+'，已复用 '+reused;
+      const batch=pending.slice(i,i+8);
+      missing.push(...await check(batch));
+      checked+=batch.length;
+    }
+    await Promise.all([worker(),worker()]);
+    active();
+    if (Object.keys(receipts).length!==pending.length) throw new Error('分片未齐，请重试');
+    return {receipts,sent,reused};
+  }
+
   async function upload() {
-    const generation = epoch;
-    const progress = el('Progress');
-    const files = new Map([...el('Files').files].filter(f=>f.webkitRelativePath.split('/').length===2).map(f=>[f.name,f]));
+    const generation=epoch;
+    const progress=el('Progress');
+    const files=new Map([...el('Files').files].filter(f=>f.webkitRelativePath.split('/').length===2).map(f=>[f.name,f]));
     if (!files.has('catalog.json')) {
       progress.textContent='请选择包含 catalog.json 的 index 文件夹。';
       return;
     }
     busy(true);
-    progress.textContent='';
+    let committing=false;
     try {
-      const manifest = JSON.parse(await files.get('catalog.json').text());
-      const hashes = new Set([...manifest.shards,...manifest.books.flatMap(b=>b.parts)]);
-      const pending = [...hashes].filter(hash=>!catalog.objects.includes(hash));
-      if (pending.some(hash=>!/^[0-9a-f]{64}$/.test(hash) || !files.has(hash+'.gz') || files.get(hash+'.gz').size>2097152)) {
+      const manifest=JSON.parse(await files.get('catalog.json').text());
+      if (generation!==epoch) return;
+      if (manifest.schema!==1 || !manifest.books?.length || manifest.books.length>100 ||
+          !Array.isArray(manifest.shards) || manifest.shards.length!==128) throw new Error('索引目录格式不正确');
+      const hashes=new Set([...manifest.shards,...manifest.books.flatMap(b=>b.parts)]);
+      const present=new Set(catalog.objects);
+      const pending=[...hashes].filter(hash=>!present.has(hash));
+      if (pending.some(hash=>typeof hash!=='string' || !/^[0-9a-f]{64}$/.test(hash) ||
+          !files.has(hash+'.gz') || files.get(hash+'.gz').size>2097152)) {
         throw new Error('索引分片缺失或超过 2 MB，请重新构建');
       }
-      const bytes = pending.reduce((n,h)=>n+files.get(h+'.gz').size,0);
-      if (!window.confirm('将当前 '+catalog.books.length+' 份书目切换为 '+manifest.books.length+' 份，上传 '+pending.length+
-        ' 个分片（约 '+(bytes/1e6).toFixed(2)+' MB）至私有 Blob。请确认容量与计费额度。继续？')) return;
-      let done=0, stopped=false;
-      const receipts = {};
-      async function worker() {
-        try {
-          while (pending.length && !stopped) {
-            const hash = pending.pop();
-            const result = await request('book-part',files.get(hash+'.gz'));
-            if (hash!==result.hash) throw new Error('索引校验失败，请重新构建');
-            receipts[hash]=result.signature;
-            progress.textContent='已上传 '+(++done)+' 个分片';
-          }
-        } catch (error) {
-          stopped=true;
-          throw error;
-        }
-      }
-      const status = await Promise.allSettled(Array.from({length:4},worker));
-      if (stopped) throw status.find(item=>item.status==='rejected').reason;
+      const bytes=pending.reduce((n,h)=>n+files.get(h+'.gz').size,0);
+      if (!window.confirm('将当前 '+catalog.books.length+' 份书目切换为 '+manifest.books.length+' 份。待核验 '+pending.length+
+        ' 个分片，合计 '+(bytes/1e6).toFixed(2)+' MB。只向私有 Blob 补传缺失分片，重试可能增加流量。请确认容量与计费额度。继续？')) return;
+      const {receipts,reused,sent}=await transferParts(pending,files,generation,progress);
+      if (generation!==epoch) return;
+      committing=true;
+      progress.textContent='分片全部就绪，正在切换书目…';
       await request('book-catalog',{catalog:manifest,revision:catalog.revision,receipts});
+      if (generation!==epoch) return;
       clearResults();
       el('Files').value='';
       await connect();
-      if (generation===epoch) progress.textContent='导入成功，共 '+catalog.books.length+' 份书卷。';
+      if (generation!==epoch) return;
+      if (catalog.books.length!==manifest.books.length || catalog.objects.length!==hashes.size ||
+          catalog.objects.some(h=>!hashes.has(h)) || catalog.books.some((b,i)=>b.id!==manifest.books[i].id)) {
+        progress.textContent='书目已发生变化，请刷新核对。';
+        return;
+      }
+      progress.textContent='导入成功，共 '+catalog.books.length+' 份书卷。核验找回 '+reused+' 个分片，上传确认 '+sent+' 个。';
     } catch (error) {
-      if (generation===epoch) progress.textContent=error instanceof SyntaxError || error instanceof TypeError ?
+      if (generation!==epoch) return;
+      const message=error instanceof SyntaxError || error instanceof TypeError ?
         '目录格式不正确，请重新选择 index 文件夹。' : error.message;
+      progress.textContent=committing ? '请刷新核对书目，避免重复提交。'+message :
+        '导入未完成。'+message+' 可选择同一文件夹重新核对并续传。';
     } finally {
-      if (generation===epoch) busy(false);
+      if (generation===epoch) {
+        busy(false);
+        if (!catalog?.books.length) el('Submit').disabled=true;
+      }
     }
   }
 
