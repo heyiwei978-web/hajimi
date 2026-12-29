@@ -23,6 +23,12 @@ const presets = [
   ['neck', '颈部与咽喉', p => ['neck','throat'].includes(p.region) || p.joint === 'cervical' || neckRoot.has(p.id)],
   ['cranial', '头颈血管与神经', p => p.stage === 'head' && ['nerve','vessel'].includes(p.layer)],
   ['organs', '胸腹内脏', p => p.layer === 'organ' || p.region === 'thorax' && p.layer === 'bone'],
+  ['heart', '心脏', p => p.region === 'heart'],
+  ['valves', '心瓣膜', p => p.region === 'heart' && p.joint === 'valve'],
+  ['airway', '气管与支气管树', p => p.region === 'airway'],
+  ['liver', '肝与胆囊', p => p.region === 'liver'],
+  ['gut', '消化道与胰脾', p => p.region === 'gut'],
+  ['renal', '泌尿系统与肾上腺', p => p.region === 'renal'],
   ['all', '全身组合', () => true]
 ];
 const tissue = {
@@ -290,6 +296,11 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     if (grouping.has(area.value)) notes.push('骨组含邻近参照骨，未设置运动轴。可缩小查看整块骨。');
     if (p.held) notes.push('重复、位置异常或待核实的源片段已隔离。');
     if (p.otherRepresentations?.length) notes.push('索引与源文件的 BP 编号不同，二者均列出。');
+    if (p.region === 'heart') notes.push('左右按心腔或源瓣名区分。心腔显示为空间铸型，重合处可用单显或单独隐藏。');
+    if (p.region === 'airway') notes.push('仅示气道，未含肺实质。部分支气管源名未标侧，侧别按源坐标待核。');
+    if (p.region === 'liver') notes.push('源肝分块存在重合与编号疑点，请勿据此判断肝段。');
+    if (p.region === 'gut') notes.push('胃肠道有缺段，肠管仅按源标记合组。');
+    if (p.region === 'renal') notes.push('源分辨率有限，管腔衔接和末端未经确认。');
     if (p.stage === 'head' && p.layer === 'vessel') notes.push('颈部血管有缺段，迷走神经未收录。');
     if (p.layer === 'dental') notes.push('按来源保留 28 颗恒牙，未收录第三磨牙。');
     if (p.region === 'hand' && p.side === 'both') notes.push('双侧血管共用一个源编号，合并显示。');
@@ -354,6 +365,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   function adjustSelection() {
     if (!active.some(p => p.id === state.selected)) {
       const first = ({head:'FMA52734',skull:'FMA52734',neck:'FMA13408',orbit:'FMA50875',
+        organs:'FMA13884',heart:'FMA13884',airway:'FMA7394',renal:'FMA7204',gut:'FMA7148',
         cranial:'FMA3941',trunk:'FMA7486',thorax:'FMA7486',upper:'FMA23130'})[area.value] || 'FMA16586';
       state.selected = (active.find(p => p.id === first) || active[0]).id;
       state.highlight = null;
@@ -459,7 +471,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     regional = parts.filter(entry[2]);
     for (const option of depth.options) {
       const test = matches[option.value];
-      option.hidden = test ? !regional.some(test) : false;
+      option.hidden = test ? !regional.some(test) : option.value === 'combined' && !regional.some(tissue.combined);
     }
     $('cartilage').textContent = regional.some(p => p.layer === 'cartilage' && p.region === 'spine') ? '软骨与椎间盘' : '软骨';
     depth.querySelector('[value="bone"]').textContent = regional.some(p => p.layer === 'dental') ? '骨与恒牙' : '骨性结构';
@@ -479,6 +491,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
 
   function where(p) {
     if (p.layer === 'skin') return 'all';
+    if (p.layer === 'organ') return p.region;
     if (p.region === 'hand') return p.side === 'both' ? 'hands' : p.side + 'hand';
     if (p.stage === 'upper' && ['left','right'].includes(p.side)) return p.side + 'arm';
     if (p.region === 'orbit') return 'orbit';

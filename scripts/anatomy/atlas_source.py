@@ -126,8 +126,15 @@ def load(source, archive, regions):
                         obj.update_faces(n == 0)
                         obj.remove_unreferenced_vertices()
                     x = obj.bounds[:, 0]
+                    # Right ventricular and right cusp labels are relative to
+                    # the heart, which crosses the body midline. Pin these five
+                    # source pairs explicitly. Keep the body guard elsewhere.
+                    cardiac = {"FJ2419":"FMA7260", "FJ2430":"FMA7261", "FJ2437":"FMA7262",
+                               "FJ2431":"FMA7252", "FJ2434":"FMA7249"}
                     if (record["side"] == "right" and x[0] > 0) or (record["side"] == "left" and x[1] < 0):
-                        raise ValueError("Contralateral element: " + fj)
+                        if (record["layer"] != "organ" or record["region"] != "heart"
+                                or record["side"] != "right" or cardiac.get(fj) != k):
+                            raise ValueError("Contralateral element: " + fj)
                     pieces.append(obj)
                 if not pieces or not any(s["concept"] == k and s["headerVersion"] == "4.0" for s in sources):
                     raise ValueError("No verified elements in " + k)

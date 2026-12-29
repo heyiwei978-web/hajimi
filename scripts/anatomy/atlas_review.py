@@ -149,6 +149,9 @@ if __name__ == "__main__":
         recheck(*content)
     if (ROOT / "targets.tsv").exists() and any(p["stage"] == "trunk" for p in content[0].values()):
         near_areas(*content)
+    if (ROOT / "organ-adjacencies.tsv").exists():
+        from atlas_organs import check_organs
+        check_organs(*content, DEST, distance)
     if (ROOT / "connections.tsv").exists():
         from atlas_routes import connections
         connections(*content, DEST, distance)
