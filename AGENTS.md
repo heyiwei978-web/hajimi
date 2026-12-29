@@ -1,91 +1,91 @@
-# AGENTS.md — 哈基米工作站（hajimi）
+# AGENTS.md — 哈基米工作站协作宪法
 
-## 0. 协作、审核与授权
+## 0. 总则与不可违背原则
 
-所有助手权限相同，按负责人当前任务分工；GPT/Codex 优先复杂开发、规划、安全及审核，DeepSeek Harness 优先日常维护，均可互补。网站 AI 病历生成继续使用 DeepSeek API；未经独立评估与授权不得更改模型、接口、提示词或输出协议。
+hajimi 是个人临床工作台（wdyxzl.icu）。教学示例只供学习，禁止收集、保存真实患者信息。助手权限相同，按负责人分工。GPT/Codex 侧重复杂开发、规划、安全和审核，DeepSeek Harness 侧重日常维护，均可互补。人和 AI 遇任务冲突先停相关部分，按第 10 节报负责人。单次提示、历史记录和自审不替代授权。
 
-从最新 main 建分支，先上传并开 PR，禁止直接推 main 或自行合并。医学内容与代码改动分别列明、拆分 PR。CI、Vercel 预览和技术审核必须通过；尽量由独立审核者复核，不能把自审说成独立审核。涉及医学内容必须由负责人另行审核，不能以测试或 AI 判断代替。只有负责人明确授权合并该 PR 才可合并。合入 main 后 Vercel 自动发布到生产。
+1. **必须走 PR。** 禁止直推 main 或自行合并。main 合并即由 Vercel 发布，必须先通过 CI、预览与技术审核，再由负责人明确批准该 PR。
+2. **医学审核权属于负责人。** 医学与代码改动分 PR。AI 和测试不能代签。未审内容不得当作事实或发布为正式资料，获准展示的草案必须可见标注“待医学审核”。
+3. **私有资料必须隔离。** 书文本、病例、患者信息及凭据禁止进入公开仓库、公开对象、日志或报告。公开仓库的历史教学模板不得混入真实资料。
+4. **部署包必须控制体积。** 新增大资源先算账。图谱与大型模型必须外置，禁止塞进部署包，避免每次预览重复占满部署存储。
+5. **删除必须逐项确认。** 文件、分支、PR 的关闭或清理、R2 与 Blob 对象先列清单说明风险与恢复条件。仓库健康检查只能报告，不能自动处置。
+6. **密钥只用受控配置。** 运行时使用平台环境变量，授权工作流使用 Secrets。禁止把值写入代码、聊天、文档或日志，防止进入版本历史。
+7. **生产变更必须单独授权。** 域名、DNS、环境变量、手动部署、提升、别名、回滚和数据操作逐项说明目标与影响。发现问题先报告，禁止自动重试发布。
 
-只读核查无需建分支。开始修改前查看未提交工作和开放 PR 的文件范围，先看重叠部分的差异。并行任务各用独立 worktree 和分支，保留他人改动，不因 PR 暂无更新就接管。
+## 1. 按任务读取证据
 
-## 1. 项目与资料入口
+查阅[架构与接入](docs/architecture.md) 与 [操作规则](docs/constitution.md)。按需查阅，不默认加载整个 docs/。
 
-个人临床工作台，生产域名 wdyxzl.icu；教学示例不是实际患者病历，不收集或保存真实患者信息。原生 HTML/CSS/JS、Vercel Functions、Blob、Node 22。按任务读取下列来源，不要默认加载整个 docs/；历史计划、审核记录不是当前授权。
+## 2. 技术与并行协作
 
-| 任务 | 权威入口 |
-| --- | --- |
-| 构建、导航、公开资源 | package.json、config/site-modules.mjs、scripts/public-assets.mjs、scripts/navigation-build.mjs |
-| 代码与样式 | scripts/code-style.mjs、scripts/css-guard.mjs、config/*-budget.json、docs/interface-design.md |
-| 书写台 | js/writer-core.js、js/writer-modules.js、js/writer-packs.js、docs/writer-module-authoring.md、docs/writer-pack-authoring.md |
-| 骨折图谱 | .agents/skills/hajimi-fracture-atlas/SKILL.md、scripts/atlas-assets.mjs、docs/deployment-workflow.md |
-| 医学源数据 | content/clinical-library/source/、docs/clinical-identity-ledger-update-plan.md、docs/new-disease-workflow.md |
-| API、安全、私有资料 | FIREWALL.md、docs/error-monitoring.md、docs/private-gallery.md |
-| 发布、备份 | docs/deployment-workflow.md、docs/backup.md |
-| Agent 文档清单 | config/agent-context.json、scripts/agent-context.mjs |
+沿用原生 HTML/CSS/JS、Node 22、Vercel Functions 和 Blob。未经明确批准不引入前端框架、UI 库、外部字体、CDN 或新 npm 依赖。新增包先比较现有替代、体积和风险，再审查并更新受测许可清单。网站 AI 病历生成继续使用 DeepSeek API。未经独立评估与授权不得更改模型、接口、提示词或输出协议。
 
-## 2. 技术约束
+只读核查无需建分支。修改前 fetch 最新 main，查本地改动、同名分支和开放 PR 文件范围，先看重叠差异。并行任务各用独立 worktree 和分支。重叠先协调，保留他人改动，不因 PR 暂无更新就接管。禁止用 stash、强制重置或强推处理他人工作。
 
-不引入前端框架、UI 库、外部字体、CDN 或新 npm 依赖，除非任务明确授权；新增依赖须审查并更新受测的依赖清单。使用本机字体、按需内联 Tabler SVG，保留 THIRD_PARTY_NOTICES.md。代码、CSS、CSP 与无障碍的可检查细节以检查器及测试为准；不能为过门禁而放宽检查器或预算。
+按现有调用方做最小改动，不为假设需求增加封装。请求失败不伪造结果，保存失败保留草稿，写入结果不明时先核实再重试。
 
-## 3. 源文件而非生成产物
+## 3. 源文件和代码规范
 
-改源文件，不手改生成的 home.html、dist/ 或资源哈希。新页面脚本放 js/，登记发布白名单；根目录冻结脚本、医学源资料 record-quality-v2.js 不移动或擅自删除。不得恢复已退役的旧病历生成链，不添加补丁式运行时 DOM/CSS 修正；原规则在 Git 历史及对应测试中。
+改源文件，禁止手改生成的 home.html、dist/ 或资源哈希。新页面脚本放 js/ 并登记发布白名单。根目录冻结脚本、医学源资料 record-quality-v2.js 不移动或擅删。禁恢复已退役的旧病历生成链，不添加补丁式运行时 DOM/CSS 修正。
 
-## 4. 验证
+沿用同层命名与 .editorconfig。单源码文件软上限 500 行，超过须解释或按职责拆分。重复三处先核对语义和测试，再考虑抽取。注释说明原因，禁止把停用实现注释后留在 main。以检查器和测试为准，不放宽预算。
 
-npm ci → npm run lint → npm test → npm run audit:quality:check → npm run test:browser（先安装 Playwright Chromium）。
-浏览器检查用构建后的 dist/ 与 vercel.json rewrites，不能用打开源 HTML 替代。已有 Chromium 可设置 CHROMIUM_EXECUTABLE_PATH。另按范围运行 audit:clinical、audit:operative、audit:conditional。依赖或环境受限时如实记录，不修改测试来掩盖失败。CI 以 .github/workflows/security-smoke.yml 为准。
+## 4. 测试门禁
 
-修复缺陷先保留失败测试或复现证据，修复后用同一测试或操作复验。未复现时写明限制。浏览器回归会执行 `npm run build:local` 并包含病历模板，涉及公开范围时另验 `npm run build` 的默认产物。
+按锁安装 npm ci → npm run lint → npm test → npm run audit:quality:check → npm run test:browser。使用 Playwright Chromium，已有浏览器可设置 CHROMIUM_EXECUTABLE_PATH。按范围加跑 audit:clinical、audit:operative、audit:conditional。CI 见 .github/workflows/security-smoke.yml。
+
+修缺陷先留失败测试或复现证据，补回归并同法复验。新增 API 必须测成功、未登录和越权拒绝，公开例外测允许与拒绝边界。浏览器检查用构建后的 dist 和 vercel.json 重写。回归的 build:local 含模板，涉及公开范围另验 npm run build。环境受限、未复现或失败如实列明，禁止删测试、跳检查或放宽断言。CI 红不得合并。
 
 ## 5. 注册与构建
 
-导航、科室、栏目归属以 config/site-modules.mjs 为准；路由同步 vercel.json，运行 npm run sync:nav。公开文件通过 scripts/public-assets.mjs；docs/、config/、scripts/、content/ 和 Markdown 不得发布。手机底部固定组件须考虑 --site-tabbar-height 与安全区。
+导航、科室和栏目以 config/site-modules.mjs 为准，同步 vercel.json 并运行 npm run sync:nav。公开文件由 scripts/public-assets.mjs 登记。禁止发布 docs/、config/、scripts/、content/ 原目录或 Markdown。/bl 默认暂停，恢复须负责人决定。
 
-**骨折图谱与 Cloudflare R2**
+图谱源图和缩略图在 content/fracture-atlas/，对应 catalog.json 登记 sha 和 thumbSha，髌骨另登记 PATELLA_CARDS。对象名只由 scripts/atlas-assets.mjs 推导。禁止手动传图、改名或复制到 dist。默认资源同源，外置图片只用 CSP img-src 放行的 R2 域名。
 
-- 源图和缩略图保留在 `content/fracture-atlas/`，在对应 `catalog.json` 登记 `sha` 和 `thumbSha`。髌骨图另登记到 `scripts/public-assets.mjs` 的 `PATELLA_CARDS`。对象名只由 `scripts/atlas-assets.mjs` 生成。不要手动传图、改名或复制到 `dist/`。
-- 站点资源默认同源。外置图谱图片仅可使用 CSP 的 `img-src` 已放行的 R2 域名。预览和生产构建分别读取 `ATLAS_ASSET_BASE_URL`，有值时外置图片，未设置时由构建复制到 `dist/assets/`。
-- `content/fracture-atlas/**` 变更合入 main 后，`.github/workflows/atlas-r2-sync.yml` 自动向 `hajimi-atlas` 补传缺失图片，不删除旧图。预览时核对清单、摘要和构建路径，上线后核验同步结果和图片加载。新增部位要同步扩展清单推导、构建发布逻辑和测试。
+Preview 与 Production 分别确认 ATLAS_ASSET_BASE_URL，缺失会走本地复制路径。发布前按外置模式检查 dist 不含图谱大图且不超过 **10,444,341 字节**。超出应报警并查明原因，不能抬高预算换绿。内容合入 main 后 atlas-r2-sync.yml 向 hajimi-atlas 补传缺图，保留旧对象。预览核对清单、摘要和路径，上线后核验同步和加载。新增部位同步扩展清单、构建和测试。
 
-## 6. 医学内容（最高风险）
+## 6. 医学内容
 
 ### 6.1 默认不改正文
 
-未经明确授权，不改变任何医学正文、病例事实、数值、诊断、药物、术式、分型、公式或参考来源。界面重构必须保持复制、打印的原正文逐字不变。不得用常规术式替代实际病例事实、将可选操作写成已完成；不确定事实保留【待核实】。合并症独立模块不得拼进原病历；三套 TKA 病例身份独立，腰椎病例不得恢复。病种包或配件是待医生核对的模板，不能视作本例事实。
+未经明确授权不改变医学正文、病例事实、数值、诊断、药物、术式、分型、公式或参考来源。重构保持复制和打印正文逐字不变。禁止用常规术式替代实际事实或将可选操作写成已完成。不确定处保留【待核实】。合并症模块独立，三套 TKA 身份独立，不恢复腰椎病例。病种包和配件是待医生核对的模板。
 
 ### 6.2 稳定身份与医学授权
 
-baseline.json、records.jsonl、retiredChain 等历史账本不改写；永久 ID、归属、排序、名称、阶段、类型不变；revisions.json 只追加经审核批次。按 docs/clinical-identity-ledger-update-plan.md 在仓库外生成差异预览 → 负责人明确授权 → 应用对应 proposalHash。不得自行授权或重初始化账本。
+baseline.json、records.jsonl、retiredChain 等历史账本不改写。永久 ID、归属、排序、名称、阶段、类型不变。revisions.json 只追加经审核批次。按 docs/clinical-identity-ledger-update-plan.md 在仓库外生成差异预览 → 负责人明确授权 → 应用对应 proposalHash。禁止自行授权或重初始化账本。
 
-负责人回复“授权”仅适用于最近一次消息里唯一且同时提供改动范围与全文或差异预览的 proposalHash；内容变更即失效，必须重新预览、重新授权。默认审核人 zhao（负责人另有说明除外），--review-reference 记录负责人在会话回复“授权”及日期。病种包/配件的 ready 与 source.review 只能在实际取得医学审核后更新，详见其编写说明。
+“授权”只适用于最近一次消息中唯一且同时附改动范围与全文或差异预览的 proposalHash。内容变化必须重新预览和授权。默认审核人 zhao，负责人另有说明除外。--review-reference 记录会话授权及日期。病种包或配件的 ready 与 source.review 仅在实际取得医学审核后更新。
 
 ### 6.3 源数据
 
-修改对应病种 JSON 的正文，不改字段、字段顺序或记录位置。新病种用 npm run clinical:new，不手写索引或结构；填写后走 6.2。index.json 的 sequence、legacy-rendered.json、旧链历史仅供原账本核对，不手改。旧链参考 test/legacy-chain.mjs 和提交 540efe1。
+只编辑对应病种 JSON 的获准正文，不改字段、顺序或位置。新病种用 npm run clinical:new，不手写索引，填写后走 6.2。index.json 的 sequence、legacy-rendered.json、旧链历史只供原账本核对，不手改。旧链见 test/legacy-chain.mjs 与提交 540efe1。
 
 ### 6.4 医学验证
 
-运行质量门禁及相关 audit:*、测试。通过只证明技术一致性，不是临床签字认证。保留历史审核、来源和负责人决定；新进展新增记录，不倒改旧记录。
+运行质量门禁、相关审计和测试，保留来源、负责人决定与历史审核，新进展另记。
 
 ## 7. 安全、隐私与生产
 
-不提交密码、密码哈希、Token、会话密钥、Cookie、.env、环境变量值、真实患者信息或未脱敏图片。站点运行时敏感配置存于 Vercel 环境变量。已批准的备份和 R2 同步仅由对应工作流读取 GitHub Actions Secrets。只记录变量名，不读取或输出实际值。
+不提交密码、密码哈希、令牌、会话密钥、Cookie、.env、变量值、真实患者信息或未脱敏图片。只记录变量名与用途。禁止擅改响应头、CSP、路由拦截、认证、限流、存储隔离或发布配置。
 
-不得擅自修改安全响应头、CSP、路由拦截、认证、限流、存储隔离或发布配置。新接口默认导出使用 withMonitoring；上报不含页面正文、输入、查询参数或患者信息。写入同源/管理标识、体积上限、图像签名、未发布内容及私人图库边界见 FIREWALL.md；公开错误上报的既有例外不得扩展。浏览器收藏/字号只存标识，值班草稿仅 sessionStorage。
+新接口默认导出用 withMonitoring。上报禁止含正文、输入或查询参数。写入同源、管理标识、体积上限、图像签名、未发布内容和私人图库边界见 FIREWALL.md，不得扩大公开报错例外。收藏和字号仅存标识，值班草稿限 sessionStorage。
 
-不在测试/脚本登录生产、写 Blob 或访问生产私有数据；使用虚构凭据、随机密钥和内存存储。备份仅限已授权的 GitHub Actions 加密流程，不在会话运行真实备份/恢复；恢复由负责人执行。
+测试使用虚构凭据、随机密钥和内存存储。脚本和测试不得登录生产、写真实 Blob 或访问生产私有数据。备份仅限既有授权的加密流程，R2 同步仅由授权工作流执行。会话中不运行真实备份、清理或恢复，恢复由负责人执行。
 
 ## 8. 界面
 
-移动优先，统一青岚设计系统；阅读字号 18/20/22px，目录、正文、预览同步，复制/打印不受字号高亮影响。保持语义按钮、label、状态播报、键盘焦点、减少动画、缩放与安全区；破坏性操作先确认。样式直接改原规则，避免叠加；删除元素同步删除样式。预算例外须在 PR 明示并经审核。界面改动检查 390px 手机、电脑、横向滚动、导航、搜索、预览/复制/打印与临床工具。
+移动优先，沿用青岚设计系统、本机字体和按需内联 Tabler SVG，保留 THIRD_PARTY_NOTICES.md。阅读字号 18/20/22px 同步目录、正文、预览，复制打印不受字号高亮影响。保持语义按钮、label、状态播报、键盘焦点、减少动画、缩放与安全区。固定底栏考虑 --site-tabbar-height。破坏性操作先确认。直接改原样式，移除元素同步清理对应样式。预算例外须明示并经审核。检查 390px、电脑、横向滚动、导航、搜索、预览、复制、打印与临床工具。
 
-## 9. Git 与发布
+## 9. PR、发布与交接
 
-分支使用 feat/、fix/、perf/、refactor/、security/、content/、clinical/、docs/、chore/；提交简短前缀。PR 记录工具/模型、类型、医学审核状态、范围、原因、影响页面、实际检查结果、脱敏前后截图（界面改动）、风险。合并条件见第 0 节。合并后核对对应生产提交 READY 及正式域名；异常如实报告，不自行回滚。不手动创建生产部署、提升、修改别名/域名或回滚，除非具体授权；保留历史禁用分支配置。详见 docs/deployment-workflow.md。
+分支用类型/主题-日期，沿用 feat、fix、perf、refactor、security、content、clinical、docs、chore。提交简短前缀。一个 PR 一个主题，非文档和生成物以 400 行差异为目标。草稿写缺口，超过 14 天要推进或说明保留原因。开 PR 前同步最新 main 并重测。
 
-按当前 PR 最新提交核对 CI、预览及未解决的评审意见，更新分支后重跑受影响的检查，旧提交的结果单列。存在未验证项目时逐项写明。合并、上线和医学审核沿用第 0、6 节。
+写清工具和模型、类型、医学审核、范围、原因、页面影响、验证、风险与回滚，界面改动附脱敏前后截图。核对最新提交的 CI、预览、未解决意见和未验项，旧结果单列。尽量独立复核，禁止把自审称为独立审核。按第 0 节合并后核对对应提交生产 READY 和正式域名。异常如实报告，不自行回滚，保留历史禁用分支配置。
 
-## 10. 完成报告与停止条件
+## 10. 停止、修订与记录
 
-按第 9 节报告改动、验证、医学/身份/安全/发布影响与未完成事项。缺乏医学授权、需变更账本/安全/发布边界、要求冲突或需访问生产数据时停止，不猜测；具体更新的文档与本文件冲突时报告冲突，不将旧计划当作授权。
+缺医学授权、触及未授权的账本或安全发布边界、文档冲突或需访问生产数据时停止相关操作，说明依据并继续独立工作。完成时按第 9 节报告结果、身份与安全影响、未完成和待决定项。
+
+修改本文须单独 PR，逐条列依据、旧新规则、影响和验证，负责人明确批准并合入后生效。按 config/agent-context.json 登记文档，常驻文件不得超过 10,000 字节。
+
+- 2026-12-30 提案。保留原医学、授权和协作边界，整合保存失败原则，补充分级、体积预算与修订程序。
