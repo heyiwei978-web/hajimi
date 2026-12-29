@@ -3,7 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const {pathToFileURL} = require('node:url');
-const {randomBytes} = require('node:crypto');
+const {createHash, randomBytes} = require('node:crypto');
+const {gunzipSync, gzipSync} = require('node:zlib');
 const {test, before, after} = require('node:test');
 const {chromium} = require('playwright');
 
@@ -95,6 +96,7 @@ before(async () => {
       const request=JSON.parse(options.body);
       assert.equal(request.stream,true);
       const {sources}=JSON.parse(request.messages[1].content);
+      assert.doesNotMatch(options.body,/蓝色圆片|"figures"|"webp"/,'keep private figure metadata out of the AI request');
       const items=sources.map(s=>({id:s.id,n:0,topic:'其他要点'}));
       const frame=(content,finish_reason=null)=>Buffer.from('data: '+JSON.stringify({choices:[{delta:{content},finish_reason}]})+'\n\n');
       return new Response(new ReadableStream({start(controller){
@@ -279,7 +281,73 @@ test('personal materials library: auth gate, PDF upload/preview/flip, pinyin sea
   }
 });
 
-test('private book library: import, desktop and mobile search, citations, filter and logout',async ()=>{
+// Only one volume has an illustration. The other two keep the text-only schema.
+async function addSyntheticFigure(page,tmp) {
+  const webp=await page.evaluate(()=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=640;
+    canvas.height=360;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#f5f9ff';
+    ctx.fillRect(0,0,640,360);
+    ctx.fillStyle='#2178bd';
+    ctx.beginPath();
+    ctx.arc(320,180,144,0,2*Math.PI);
+    ctx.fill();
+    return canvas.toDataURL('image/webp').split(',')[1];
+  });
+  const original=path.join(tmp,'index');
+  const dir=path.join(tmp,'illustrated','index');
+  fs.mkdirSync(dir,{recursive:true});
+  const catalog=JSON.parse(fs.readFileSync(path.join(original,'catalog.json')));
+  const book=catalog.books.find(b=>b.volume==='上卷');
+  for (const name of fs.readdirSync(original)) {
+    if (!name.endsWith('.gz') || name===book.parts[0]+'.gz') continue;
+    fs.writeFileSync(path.join(dir,name),fs.readFileSync(path.join(original,name)));
+  }
+  function pack(data) {
+    const bytes=gzipSync(JSON.stringify(data));
+    const hash=createHash('sha256').update(bytes).digest('hex');
+    fs.writeFileSync(path.join(dir,hash+'.gz'),bytes);
+    return hash;
+  }
+  const part=pack({bookId:book.id,images:[{page:7,webp}]});
+  book.figures=[part];
+  const rows=JSON.parse(gunzipSync(fs.readFileSync(path.join(original,book.parts[0]+'.gz'))));
+  const paragraph=rows.find(row=>row.kind==='text' && row.start===7);
+  paragraph.figures=[{page:7,part,slot:0,caption:'图 7 蓝色圆片',match:'page'}];
+  book.parts[0]=pack(rows);
+  fs.writeFileSync(path.join(dir,'catalog.json'),JSON.stringify(catalog));
+  return {dir,figureUrl:base+'/api/materials?action=book-figure&bookId='+book.id+'&part='+part+'&slot=0&page=7'};
+}
+
+async function checkFigureViewer(page) {
+  const button=page.locator('#bsList button.bs-figure');
+  await button.scrollIntoViewIfNeeded({timeout:5000});
+  assert.equal(await page.locator('#bsList details[open]').count(),0);
+  assert.match(await button.textContent(),/同页插图.*7.*蓝色圆片/);
+  const thumbnail=button.locator('img');
+  await thumbnail.waitFor({state:'visible',timeout:5000});
+  await thumbnail.evaluate(img=>img.decode());
+  assert.equal(await thumbnail.evaluate(img=>img.naturalWidth),640);
+  const viewer=page.locator('dialog#bsViewer');
+  await button.click();
+  const image=viewer.locator('.bs-view-img');
+  await image.waitFor({state:'visible',timeout:5000});
+  await image.evaluate(img=>img.decode());
+  assert.match(await viewer.textContent(),/蓝色圆片/);
+  const before=await image.boundingBox();
+  await page.locator('#bsZoomIn').click();
+  await page.waitForFunction(width=>document.querySelector('.bs-view-img').getBoundingClientRect().width>width,before.width,{timeout:3000});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'only the viewer may scroll when zoomed');
+  await page.keyboard.press('Escape');
+  await viewer.waitFor({state:'hidden'});
+  await button.click();
+  await page.locator('#bsViewerClose').click();
+  await viewer.waitFor({state:'hidden'});
+}
+
+test('private book library: import, desktop and mobile search, figures, citations, filter and logout',async ()=>{
   const {build}=await import('../scripts/build-book-index.mjs');
   const tmp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'synthetic-books-'));
   const context=await browser.newContext({viewport:{width:1280,height:870}});
@@ -292,9 +360,11 @@ test('private book library: import, desktop and mobile search, citations, filter
       const dir=path.join(tmp,'新增书籍',name+volume);
       fs.mkdirSync(dir,{recursive:true});
       fs.writeFileSync(path.join(dir,'book.json'),JSON.stringify({title:name,volume}));
-      fs.writeFileSync(path.join(dir,'merged.md'),'<!-- page: 7 -->\n# 模型展示\n## 折纸星球\n'+name+volume+'用蓝色纸张做星球。');
+      const markers=Array.from({length:7},(_,i)=>'<!-- page: '+(i+1)+' -->\n').join('');
+      fs.writeFileSync(path.join(dir,'merged.md'),markers+'# 模型展示\n## 折纸星球\n'+name+volume+'用蓝色纸张做星球。');
     }
     build(tmp);
+    const {dir,figureUrl}=await addSyntheticFigure(page,tmp);
     await page.goto(base+'/materials/books');
     await page.locator('#bsLogin').waitFor({state:'visible'});
     assert.equal(await page.locator('#bsDesk').isVisible(),false);
@@ -312,7 +382,7 @@ test('private book library: import, desktop and mobile search, citations, filter
       if (lost && hashes.includes(lost)) checkedLoss=true;
     });
     await page.route(base+'/api/materials?action=book-part',async route=>{
-      const hash=require('node:crypto').createHash('sha256').update(route.request().postDataBuffer()).digest('hex');
+      const hash=createHash('sha256').update(route.request().postDataBuffer()).digest('hex');
       sent.push(hash);
       // Reject only after a confirmed write, independent of concurrent worker order.
       if (!resuming && wrote && !rejected) {
@@ -329,7 +399,7 @@ test('private book library: import, desktop and mobile search, citations, filter
       }
       return route.fulfill({response});
     });
-    await page.locator('#bsFiles').setInputFiles(path.join(tmp,'index'));
+    await page.locator('#bsFiles').setInputFiles(dir);
     await page.locator('#bsImport').click();
     await page.locator('#bsProgress').filter({hasText:'未完成'}).waitFor({timeout:10000});
     await page.locator('#bsImport:enabled').waitFor({timeout:5000});
@@ -342,7 +412,7 @@ test('private book library: import, desktop and mobile search, citations, filter
     await page.locator('#bsProgress').filter({hasText:'导入成功'}).waitFor({timeout:30000});
     assert.ok(lost && checkedLoss,'recover a lost receipt by checking the written part');
     assert.ok(checks.every(batch=>batch.length>0 && batch.length<=8));
-    const expected=fs.readdirSync(path.join(tmp,'index')).filter(name=>name.endsWith('.gz')).map(name=>name.slice(0,-3));
+    const expected=fs.readdirSync(dir).filter(name=>name.endsWith('.gz')).map(name=>name.slice(0,-3));
     assert.deepEqual(sent.sort(),[...expected,rejected].sort(),'only the rejected part may be uploaded twice');
     await page.locator('#bsManage summary').click();
     for (const width of [1280,390]) {
@@ -353,6 +423,7 @@ test('private book library: import, desktop and mobile search, citations, filter
       assert.equal(await page.locator('#bsList summary').count(),3);
       assert.equal(await page.locator('.bs-group').count(),2);
       assert.ok(await page.locator('.bs-excerpt mark').count()>=3);
+      await checkFigureViewer(page);
       await page.locator('#bsAI').click();
       try {
         await page.locator('.bs-cite').first().waitFor({state:'visible',timeout:5000});
@@ -405,9 +476,44 @@ test('private book library: import, desktop and mobile search, citations, filter
       await page.locator('#bsDesk').waitFor({state:'visible'});
       assert.equal(await page.locator('#bsRecent button').count(),0);
     }
+    // Opening while the thumbnail is loading must reuse its pending image.
+    const {promise:pending,resolve:release}=Promise.withResolvers();
+    const isFigure=url=>url.searchParams.get('action')==='book-figure';
+    let requests=0, responseReady;
+    await page.route(isFigure,async route=>{requests++; await pending; await route.continue();});
+    try {
+      await page.locator('#bsReset').click();
+      const card=page.locator('#bsList button.bs-figure');
+      await Promise.all([
+        page.waitForRequest(req=>isFigure(new URL(req.url())),{timeout:5000}),
+        page.locator('#bsQuestion').fill('折纸星球').then(()=>card.scrollIntoViewIfNeeded({timeout:5000}))
+      ]);
+      await card.click();
+      await page.locator('#bsViewer').waitFor({state:'visible'});
+      responseReady=page.waitForResponse(r=>isFigure(new URL(r.url())));
+    } finally { release(); }
+    const picture=await responseReady;
+    assert.equal(picture.status(),200);
+    assert.match(picture.headers()['cache-control'],/no-store/);
+    assert.match(picture.headers()['content-type'],/^image\/webp/);
+    const full=page.locator('#bsViewer .bs-view-img');
+    await full.waitFor({state:'visible',timeout:5000});
+    await full.evaluate(img=>img.decode());
+    assert.equal(requests,1,'the viewer and thumbnail must share a single request');
+    const temporary=await full.getAttribute('src');
+    assert.match(temporary,/^blob:/);
     await context.clearCookies();
     await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
     await page.locator('#bsGate').waitFor({state:'visible'});
+    assert.equal(await page.locator('#bsViewer').isVisible(),false);
+    assert.equal(await page.locator('#bsList img, #bsViewer img[src^="blob:"]').count(),0);
+    assert.doesNotMatch(await page.locator('#bsViewer').textContent(),/蓝色圆片/);
+    assert.equal(await page.evaluate(async url=>{
+      const image=new Image();
+      image.src=url;
+      return image.decode().then(()=>true,()=>false);
+    },temporary),false,'the local image URL must be revoked on logout');
+    assert.equal((await context.request.get(figureUrl)).status(),401,'a previously viewed image still requires a session');
     assert.equal(await page.locator('#bsBook option').count(),0);
     assert.equal(await page.locator('#bsVolume option').count(),0);
     assert.equal(await page.locator('#bsChapter').inputValue(),'');
