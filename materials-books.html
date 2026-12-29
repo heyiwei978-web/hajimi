@@ -87,12 +87,29 @@
     </section>
     <details class="ml-panel" id="bsManage">
       <summary>管理私有索引</summary>
-      <p>选择构建生成的 index 文件夹。中断后可重新选择同一目录续传。系统会复用当前书目的分片，逐批核验其余分片，只补传缺失部分，全部就绪后才切换书目。核验和上传均占用私有 Blob 额度，旧分片仍占用容量。</p>
+      <p>选择构建生成的 index 文件夹。图文索引会同时导入插图，纯文字索引不含插图。中断后可重新选择同一目录续传。系统只补传缺失分片，全部就绪后才切换书目。核验和上传均占用私有 Blob 额度，旧分片仍占用容量。</p>
       <label class="ml-field"><span>选择文件夹</span><input id="bsFiles" type="file" webkitdirectory multiple></label>
       <button id="bsImport" type="button" class="ml-btn ml-btn-ghost">核对并导入</button>
       <p id="bsProgress" role="status"></p>
     </details>
   </div>
+  <dialog id="bsViewer" class="bs-viewer" aria-labelledby="bsViewTitle" aria-describedby="bsViewCaption">
+    <div class="bs-view-head">
+      <strong id="bsViewTitle"></strong>
+      <button class="ml-btn ml-btn-ghost" type="button" id="bsViewerClose" autofocus>关闭</button>
+    </div>
+    <div class="bs-view-stage" id="bsViewStage" tabindex="0" aria-label="放大后可滚动查看细节">
+      <img class="bs-view-img" id="bsViewImage" alt="">
+    </div>
+    <div class="bs-view-tools">
+      <button class="ml-btn ml-btn-ghost" type="button" id="bsPrev">上一张</button>
+      <button class="ml-btn ml-btn-ghost" type="button" aria-label="缩小" id="bsZoomOut">−</button>
+      <button class="bs-link" type="button" id="bsZoomFit" aria-label="恢复适合窗口大小">100%</button>
+      <button class="ml-btn ml-btn-ghost" type="button" aria-label="放大" id="bsZoomIn">＋</button>
+      <button class="ml-btn ml-btn-ghost" type="button" id="bsNext">下一张</button>
+    </div>
+    <div id="bsViewCaption" class="bs-view-caption" aria-live="polite"></div>
+  </dialog>
 </main>
 <script defer src="/pinyin-initials.js?v=20261128-ml1"></script>
 <script defer src="/ecg-search.js?v=20261128-ml1"></script>
