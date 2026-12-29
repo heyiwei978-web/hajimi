@@ -16,5 +16,11 @@
   "ankle-fracture",
   "distal-radius-fracture",
   "proximal-humerus-fracture",
-  "clavicle-fracture"
+  "clavicle-fracture",
+  "forearm-fracture",
+  "patella-fracture",
+  "calcaneal-fracture",
+  "pelvic-fracture",
+  "shoulder-dislocation",
+  "achilles-tendon-rupture"
 ]
