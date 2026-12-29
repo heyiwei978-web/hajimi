@@ -1,5 +1,8 @@
 """Interface operations for temporary teaching meshes, in millimetres."""
 from collections import defaultdict
+from hashlib import sha256
+from importlib.metadata import version
+from pathlib import Path
 
 import manifold3d as md
 import numpy as np
@@ -57,7 +60,7 @@ class Sheet:
         return np.flatnonzero(mask) if ids is None else ids[mask]
 
 
-def scan(parts, models, *, include_tubes=True):
+def scan(parts, models, *, include_tubes=True, previous=None, changed=None):
     """Equivalent narrow phase to atlas_geometry.audit, retaining face indices."""
     cache = {}
     checks = []
@@ -68,6 +71,11 @@ def scan(parts, models, *, include_tubes=True):
             break
         for a, b in pairs:
             count += 1
+            if previous is not None and not ({a, b} & changed):
+                old = previous[len(checks)][1].get((a, b))
+                if old is not None:
+                    current[a, b] = old
+                continue
             for k in [a, b]:
                 if k not in cache:
                     cache[k] = Sheet(models[k])
@@ -123,11 +131,19 @@ def unified(m):
 
 def prepare(m):
     candidate = unified(m.copy())
-    if not candidate.is_watertight or candidate.volume <= 0:
+    if candidate.volume <= 0:
         return None
     obj = solid(candidate)
     if not obj.num_tri():
         return None
+    if not candidate.is_watertight:
+        # A CGAL union can leave several sheets meeting along one edge.
+        # Manifold splits coincident vertices. Accept only the verified closed
+        # result and require the split itself to preserve the signed volume.
+        separated = to_mesh(obj)
+        if not separated.is_watertight or not separated.is_winding_consistent or not np.isclose(
+                candidate.volume, separated.volume, rtol=.0005, atol=.001):
+            return None
     return obj.simplify(.007)
 
 
@@ -193,53 +209,124 @@ def guard(raw, out, initial_self):
     old, main = metrics(raw)
     new, remaining = metrics(out)
     if old and new > old and remaining < main - .005:
-        return "主要连通分量受损"
+        # A group of 11 intercostals need not have the same largest muscle
+        # after correction. Check the mass of ALL original component slots.
+        pieces = sorted((p.volume() for p in solid(out).decompose()), reverse=True)
+        if sum(pieces[:old]) < .995 * out.volume:
+            return "主要连通分量受损"
     return ""
 
 
-def solve(parts, original, before):
-    """Display only. A rejected operation always restores the pinned surface."""
+def initial_cache(cache, original, todo):
+    if cache is None:
+        return {}
+    cache.mkdir(parents=True, exist_ok=True)
+    # First pass only: all operands still come exclusively from the pinned
+    # source meshes. New adjacent anatomy invalidates that target's entry.
+    fingerprint = sha256(Path(__file__).read_bytes())
+    for lib in ("trimesh", "manifold3d", "libigl", "numpy"):
+        fingerprint.update(version(lib).encode())
+    digest = {}
+    for k, m in original.items():
+        h = sha256(np.asarray(m.vertices, dtype="<f8").tobytes())
+        h.update(np.asarray(m.faces, dtype="<i8").tobytes())
+        digest[k] = h.digest()
+    files = {}
+    for k, neighbors in todo.items():
+        h = fingerprint.copy()
+        for name in [k, *(b for b, _ in neighbors)]:
+            h.update(name.encode() + digest[name])
+        files[k] = cache / (k + "-" + h.hexdigest() + ".npz")
+    return files
+
+
+def difference(source, tools, tolerance):
+    if not tools or not source.num_tri():
+        return None
+    result = md.Manifold.batch_boolean([source, *tools], md.OpType.Subtract)
+    if not result.num_tri():
+        return None
+    candidate = to_mesh(result.simplify(tolerance))
+    if not len(candidate.faces):
+        return None
+    return clean(candidate)
+
+
+def solve(parts, original, before, cache=None):
+    """Display only. Every unsuccessful operation keeps the last valid mesh."""
     models = dict(original)
     initial = {k: self_count(m) for k, m in original.items() if parts[k]["layer"] == "muscle"}
     todo = assign(parts, original, before)
-    active = set(todo) | {b for pairs in todo.values() for b, _ in pairs}
+    files = initial_cache(cache, original, todo)
     prepared, cutters, rejected = {}, {}, {}
-    for k in sorted(active):
+    cached = set()
+    for k, file in files.items():
+        if not file.exists():
+            continue
+        with np.load(file, allow_pickle=False) as data:
+            if str(data["reason"]):
+                rejected[k] = str(data["reason"])
+            else:
+                m = mesh(data["v"], data["f"])
+                if guard(original[k], m, initial[k]):
+                    raise ValueError("Invalid cached fit " + k)
+                models[k] = m
+            cached.add(k)
+    targets = set(todo) - cached
+    needed = {b for k in targets for b, _ in todo[k]}
+    for k in sorted(targets | needed):
         src = prepare(original[k])
         if src is not None:
-            prepared[k] = src
-            cutters[k] = clearance(src, .065)
-    print("Prepared", len(prepared), "/", len(active), flush=True)
-    for step in range(6):
-        for k, neighbors in sorted(todo.items()):
-            if k not in prepared:
-                rejected[k] = "源网格无法构造可靠闭合体"
-                continue
-            if step == 0:
-                src = prepared[k]
-                tools = [cutters[b] for b, _ in neighbors if b in cutters]
-            else:
-                src = solid(models[k])
-                tools = []
-                for target, indices in neighbors:
-                    if len(np.unique(indices)) <= 500:
-                        tools += prisms(models[target], indices, .033 + .005*step)
-            if not tools:
-                continue
-            result = md.Manifold.batch_boolean([src, *tools], md.OpType.Subtract)
-            if not result.num_tri():
-                rejected[k] = "空结果或无效拓扑"
-                continue
-            q = clean(to_mesh(result.simplify(.006 if not step else .002)))
-            reason = guard(original[k], q, initial[k])
+            if k in targets:
+                prepared[k] = src
+            if k in needed:
+                cutters[k] = clearance(src, .065)
+    print("Prepared", len(prepared), "/", len(targets), "cached", len(cached), flush=True)
+    for k in sorted(targets):
+        if k not in prepared:
+            rejected[k] = "源网格无法构造可靠闭合体"
+        else:
+            tools = [cutters[b] for b, _ in todo[k] if b in cutters]
+            q = difference(prepared[k], tools, .006)
+            reason = guard(original[k], q, initial[k]) if q is not None else "空结果或无效拓扑"
             if reason:
                 rejected[k] = reason
             else:
                 models[k] = q
-                rejected.pop(k, None)
-        current = scan(parts, models, include_tubes=False)
-        print("Display", step + 1, sizes(current), "deferred", rejected, flush=True)
+        if k in files:
+            m = models[k]
+            np.savez(files[k], v=m.vertices, f=m.faces, reason=rejected.get(k, ""))
+    prepared.clear()
+    cutters.clear()
+    current = scan(parts, models, include_tubes=False)
+    print("Display 1", sizes(current), "deferred", rejected, flush=True)
+    for step in range(1, 6):
         todo = assign(parts, original, current)
-        if not todo or all(k in rejected for k in todo):
+        changed = set()
+        for k, neighbors in sorted(todo.items()):
+            # Narrow finishing passes may clean small residual triangles.
+            # Never retry a rejected large correction by perforating a source.
+            if k in rejected or models[k] is original[k]:
+                continue
+            tools = []
+            for target, indices in neighbors:
+                if len(np.unique(indices)) <= 500:
+                    tools += prisms(models[target], indices, .033 + .005*step)
+            if not tools:
+                continue
+            q = difference(solid(models[k]), tools, .002)
+            reason = guard(original[k], q, initial[k]) if q is not None else "空结果或无效拓扑"
+            if reason:
+                rejected[k] = reason
+            else:
+                models[k] = q
+                changed.add(k)
+        if not changed:
+            break
+        previous = current
+        current = scan(parts, models, include_tubes=False, previous=previous, changed=changed)
+        print("Display", step+1, sizes(current), flush=True)
+        if sizes(current) == sizes(previous) and all(
+                set(a) == set(b) for (_, a), (_, b) in zip(previous, current)):
             break
     return models, rejected

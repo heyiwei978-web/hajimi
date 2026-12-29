@@ -9,15 +9,18 @@ const sha = buf => createHash('sha256').update(buf).digest('hex');
 const dir = resolve(process.argv[2]);
 const out = join(dir, 'objects');
 mkdirSync(out, {recursive: true});
-const entries = JSON.parse(readFileSync(join(dir, 'plan.json'), 'utf8'));
+const tag = process.argv.includes('--comparison') ? '-comparison' : '';
+const entries = JSON.parse(readFileSync(join(dir, 'plan' + tag + '.json'), 'utf8'));
 const index = new Map();
+const objects = new Map();
 for (const entry of entries) {
   const source = readFileSync(join(dir, entry.id + '.glb'));
   if (sha(source) !== entry.glbSha256) throw new Error('Input digest mismatch');
   const locality = entry.maxVertices <= 32752;
-  const packed = entry.maxVertices < 65535;
-  const encoded = packed ? reorder(source, false, locality) : source;
-  const bytes = gzipSync(encoded, {level: 9});
+  const encoded = gzipSync(reorder(source, false, locality), {level: 9});
+  const direct = entry.maxVertices < 65535 ? null : gzipSync(source, {level: 9});
+  const packed = !direct || encoded.length < direct.length;
+  const bytes = packed ? encoded : direct;
   const decoded = gunzipSync(bytes);
   if (sha(packed ? reorder(decoded, true, locality) : decoded) !== entry.glbSha256 ||
       bytes.length > 3800000) throw new Error('Transport or size check failed for ' + entry.id);
@@ -29,9 +32,20 @@ for (const entry of entries) {
     if (sha(readFileSync(path)) !== sha256) throw new Error('Conflicting local object');
   } else writeFileSync(path, bytes, {flag: 'wx'});
   Object.assign(entry, {packed, locality, bytes: bytes.length, sha256, key});
+  const first = objects.get(sha256);
+  if (first) {
+    if (first.glbSha256 !== entry.glbSha256 || first.parts.join() !== entry.parts.join() ||
+        first.version !== 'display' || entry.version !== 'source') throw new Error('Unexpected shared object');
+    // All corrections in this pack were declined. Both views use exactly
+    // the same source geometry and must transfer it only once.
+    first.version = 'shared';
+    first.sameSurfaces = true;
+    continue;
+  }
+  objects.set(sha256,entry);
   index.set(sha256, bytes);
 }
-writeFileSync(join(dir, 'packed.json'), JSON.stringify(entries, null, 2) + '\n');
+writeFileSync(join(dir, 'packed' + tag + '.json'), JSON.stringify([...objects.values()], null, 2) + '\n');
 
 // A reviewer can load the very same object bytes offline. Files are sliced
 // on demand by hash. Labels, HTML, code and target URLs never come from it.

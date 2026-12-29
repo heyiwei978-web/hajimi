@@ -63,6 +63,12 @@
             <g><rect height="28" rx="7"/><text y="19" x="10"></text></g>
           </svg>
         </div>
+        <div id="contactDot" hidden aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="13" cy="13" r="8"/>
+            <path d="M13 1v7m0 10v7M1 13h7m10 0h7"/>
+          </svg>
+        </div>
         <span id="orientation"></span>
         <div class="ana-toolbar">
           <select id="angle" aria-label="观察方向和关节面" hidden>
@@ -122,9 +128,22 @@
             <option value="organ">内脏</option>
             <option value="custom" disabled>自定义分层</option>
           </select>
+          <select id="contactGroup" aria-label="交会类型与数据版本" hidden></select>
           <button id="openBundle" title="在本机打开 .a3d 分包，不上传文件">本地包</button>
           <input id="bodyBundle" type="file" accept=".a3d" hidden>
         </div>
+        <div id="contactBar" hidden>
+          <button id="contactPrev" aria-label="上一对交会">上对</button>
+          <select id="contactPair" aria-label="交会结构对"></select>
+          <button id="contactNext" aria-label="下一对交会">下对</button>
+          <select id="contactSite" aria-label="交会附近取景"></select>
+          <span id="contactText" role="status"></span>
+          <div>
+            <button id="contactSwap" title="互换两项的透明度与选中项">互换</button>
+            <a id="contactLink">定位链接</a>
+          </div>
+        </div>
+        <p id="contactError" role="status" hidden></p>
         <p id="modelInfo" role="status" hidden></p>
         <select id="limbPreset" aria-label="右下肢图谱分层" hidden>
           <option value="whole">整腿 · 皮下各层</option>

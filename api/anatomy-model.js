@@ -6,7 +6,11 @@ import {withMonitoring} from './_monitoring.js';
 import {guardRequest} from './_security.js';
 
 const manifest = new URL('../content/anatomy/body/manifest.json', import.meta.url);
+const comparison = new URL('../content/anatomy/body/comparison/manifest.json', import.meta.url);
 const models = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')).models : [];
+if (models.length && existsSync(comparison)) {
+  models.push(...JSON.parse(readFileSync(comparison, 'utf8')).models);
+}
 const maximum = 3800000;
 
 async function content(response, size, hash) {

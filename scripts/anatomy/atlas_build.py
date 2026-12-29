@@ -9,10 +9,21 @@ import numpy as np
 
 from atlas_geometry import BASE, KINDS, TUBES, gap, mesh, report, write_json, write_rows
 from atlas_relax import counts, metrics, scan, self_count, sizes, solve
-from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load
+from atlas_tubes import fit_veins
+from atlas_refine import refine_fixed
+from atlas_restore import recover
+from atlas_thorax import fit_ribs
+from atlas_floor import fit_floor, other_contacts
+from atlas_fine import fit_edges
+from atlas_shoulder import fit_shoulders
+from atlas_scapular import fit_scapular
+from atlas_margin import fit_margins, fit_rib_margin
+from atlas_proximity import restore_proximity
+from atlas_mutual import refine_mutual
+from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
 
-STAGES = ("lower", "trunk", "upper", "head", "organs")
+STAGES = ("lower", "trunk", "upper", "head", "organs", "surface", "neuro", "pelvic")
 EVIDENCE = BASE / "docs/anatomy-body"
 
 
@@ -97,7 +108,7 @@ def attachment_review(parts, raw, models, dest):
                 unknown=sum(not row[4] for row in rows[1:]))
 
 
-def audit_body(parts, raw, models, before, rejected, dest):
+def audit_body(parts, raw, models, before, rejected, dest, origin=REFERENCE):
     after = scan(parts, models)
     print("Final surface contacts", sizes(after), flush=True)
 
@@ -134,6 +145,8 @@ def audit_body(parts, raw, models, before, rejected, dest):
                       "待医学审核"])
         if p["layer"] in TUBES:
             move = np.linalg.norm(models[k].vertices - raw[k].vertices, axis=1).max()
+            if round(float(move),6) != p.get("routeShiftMm",0) or (move and not p.get("vein")):
+                raise ValueError("Unexpected route change " + k)
             if not np.array_equal(raw[k].faces, models[k].faces):
                 raise ValueError("Route topology changed " + k)
             paths.append([k, p["stage"], p["zh"], p["en"], round(float(move), 5),
@@ -143,7 +156,7 @@ def audit_body(parts, raw, models, before, rejected, dest):
     write_rows(dest / "names.csv", names)
     write_rows(dest / "paths.csv", paths)
     write_json(dest / "checks.json", dict(
-        review="pending", source=REFERENCE["inputs"], units="mm",
+        review="pending", source=origin["inputs"], units="mm",
         method="AABB + libigl/CGAL triangle intersections on float32 GLB coordinates",
         pairs=pair_metrics, byIntroduction=by_stage, attachments=pins, names=len(parts),
         vesselsAndNerves=len(paths)-1, over10mm=[r[0] for r in paths[1:] if r[4] > 10],
@@ -155,7 +168,7 @@ def split(parts, raw, models):
     for k, p in parts.items():
         p["bounds"] = frame(raw[k])
         pair = (p["region"], p["side"], p["layer"], p.get("depth", "all"))
-        if p["layer"] == "muscle":
+        if p["layer"] == "muscle" or p.get("routeShiftMm"):
             for version in ("source", "display"):
                 packs[pair + (version,)].append(k)
         else:
@@ -174,12 +187,17 @@ def split(parts, raw, models):
             yield label, group, meshset
 
 
-def produce(parts, raw, models, output):
+def produce(parts, raw, models, output, root=ROOT, origin=REFERENCE, *, candidate=None):
     output.mkdir(exist_ok=True, parents=True)
     plan = []
-    credit = REFERENCE["credit"] + ". Adapted for teaching. Display interfaces and source surfaces."
+    comparison = root != ROOT
+    if any(comparison != (p["stage"] == "comparison") for p in parts.values()):
+        raise ValueError("Unexpected release")
+    tag = "-comparison" if comparison else ""
+    credit = origin["credit"] + (". Adapted for teaching. Independent 3.0 web reference and display." if comparison
+                                 else ". Adapted for teaching. Display interfaces and source surfaces.")
     for label, ids, data in split(parts, raw, models):
-        name = "-".join(label) + "-" + ids[0]
+        name = "-".join(label) + "-" + ids[0].removeprefix("BP3-")
         path = output / (name + ".glb")
         meshes = {k: mesh(data[k].vertices/1000, data[k].faces) for k in ids}
         glb = encode_glb(meshes, credit=credit)
@@ -189,28 +207,70 @@ def produce(parts, raw, models, output):
                          maxVertices=max(len(m.vertices) for m in meshes.values()),
                          triangles=sum(len(m.faces) for m in meshes.values()),
                          glbBytes=len(glb), glbSha256=digest(glb)))
-    write_json(output / "plan.json", plan)
-    subprocess.run(["node", str(Path(__file__).with_name("atlas_pack.mjs")), str(output)], check=True)
-    entries = json.loads((output / "packed.json").read_text(encoding="utf-8"))
-    manifest = {k: REFERENCE[k] for k in ("version", "dataset", "tree", "credit", "source",
+    write_json(output / ("plan"+tag+".json"), plan)
+    args = ["node", str(Path(__file__).with_name("atlas_pack.mjs")), str(output)]
+    if comparison:
+        args.append("--comparison")
+    subprocess.run(args, check=True)
+    entries = json.loads((output / ("packed"+tag+".json")).read_text(encoding="utf-8"))
+    manifest = {k: origin[k] for k in ("version", "dataset", "tree", "credit", "source",
                                          "license", "notice", "review", "inputs")}
     manifest.update(transform="OBJ mm (x,y,z) -> glTF metres (x,z,-y)/1000",
                     modifications="Selection, merged vertices, region grouping, bilingual labels, "
-                    "optional muscle interface fitting, estimated principal-axis shading. "
+                    "optional muscle and local venous surface fitting, estimated principal-axis shading. "
                     "No change to protected source files. Review only.",
                     parts=list(parts.values()), models=entries)
-    write_json(ROOT / "manifest.json", manifest)
+    if comparison:
+        manifest["modifications"] = ("Independent release, selected OBJ surfaces, merged vertices, checked "
+                                     "web simplification, bilingual labels, optional display-only muscle "
+                                     "interface adjustments and illustrative principal-axis shading.")
+    write_json((candidate or root) / "manifest.json", manifest)
     print("Archive", len(parts), len(entries), sum(e["bytes"] for e in entries), flush=True)
 
 
 def build(source, archive, stages, output):
     if output.resolve().is_relative_to(BASE.resolve()):
         raise ValueError("Keep model bytes outside the site checkout")
+    titles = defaultdict(list)
+    for stage in stages:
+        for p in table(stage):
+            titles[p["zh"]].append(p["id"])
+    duplicates = {zh: ids for zh, ids in titles.items() if not zh or len(ids) != 1}
+    if duplicates:
+        raise ValueError(f"Missing or duplicate regional names: {duplicates}")
     parts, raw = load(source, archive, stages)
     print("Pinned sources", len(parts), sum(len(m.faces) for m in raw.values()), flush=True)
+    # Reproduce the staged release. The opt-in shell was added after the
+    # original vessel and muscle fits. It has a separate intersection report
+    # and cannot retroactively select a different course for a finger vein.
+    later = {k: p for k, p in parts.items() if p["stage"] in ("surface", "neuro", "pelvic")}
+    floor = {k for k, p in later.items() if p["stage"] == "pelvic"}
+    if any(p["layer"] not in ("skin", "organ", "soft") for k, p in later.items() if k not in floor):
+        raise ValueError("Review the new tissue before changing the baseline")
+    extra = {k: raw.pop(k) for k in later}
+    for k in later:
+        parts.pop(k)
     before = scan(parts, raw)
     print("Source surface contacts", sizes(before), flush=True)
-    models, rejected = solve(parts, raw, before)
+    models, rejected = solve(parts, raw, before, output / "cache")
+    fit_veins(parts, raw, models, before, EVIDENCE)
+    refine_fixed(parts, raw, models, rejected, EVIDENCE)
+    recover(parts, raw, models, EVIDENCE)
+    refine_mutual(parts, raw, models, rejected, EVIDENCE)
+    fit_ribs(parts, raw, models, rejected, EVIDENCE)
+    parts.update(later)
+    raw.update(extra)
+    models.update(extra)
+    if floor:
+        fit_floor(parts, raw, models, EVIDENCE)
+        fit_edges(parts, raw, models, EVIDENCE)
+        fit_shoulders(parts, raw, models, EVIDENCE)
+        fit_margins(parts, raw, models, EVIDENCE)
+        fit_rib_margin(parts, raw, models, EVIDENCE)
+        restore_proximity(parts, raw, models, EVIDENCE)
+        fit_scapular(parts, raw, models, EVIDENCE)
+        other_contacts(parts, raw, models, EVIDENCE)
+        before = scan(parts, raw, previous=before, changed=set(floor))
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
     produce(parts, raw, models, output)
 
