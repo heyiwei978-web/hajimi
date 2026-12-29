@@ -1,0 +1,66 @@
+{
+  "id": "fx-ankle-orif",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "踝关节骨折 · 切开复位内固定",
+    "url": "/assets/anatomy-procedure-fx-ankle-orif-60eb1abe16727978.json",
+    "sha256": "60eb1abe16727978a8d254bc2cfee9f7f60b7875f58eb2acb5b3190fbe9c9ddf",
+    "shots": 22,
+    "duration": 74.75
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T19:08:04.647Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2285,
+          "seconds": 76.167,
+          "bytes": 28112186,
+          "sha256": "230c743317c84c4f22ce81875ecfa02ea1466bef6aeb2d9e25b9681a42b2d174"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2285,
+          "seconds": 76.167,
+          "bytes": 24109641,
+          "sha256": "2c758f26c0336db844412a5daf361d0c1d31b9e77a5081979f32692b801daad0"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 22,
+      "elapsedMs": 74768.5
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T19:09:35.132Z"
+}
