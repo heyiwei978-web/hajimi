@@ -57473,6 +57473,6609 @@
           0.0729001
         ]
       ]
+    },
+    {
+      "id": "FMA59506",
+      "representation": "BP8231",
+      "en": "left major alar cartilage",
+      "zh": "左大翼软骨",
+      "side": "left",
+      "layer": "cartilage",
+      "region": "face",
+      "joint": "nose",
+      "sources": [
+        {
+          "element": "FJ2555",
+          "file": "isa_BP3D_4.0_obj_99/FJ2555.obj",
+          "sha256": "4b44436b22dfde16d4014f3f3fd14e1646423a649720fc955778a0cbaded47a4",
+          "headerVersion": "4.0",
+          "concept": "FMA59506",
+          "representation": "BP8231",
+          "triangles": 414,
+          "bounds": [
+            [
+              0.123852,
+              -207.827,
+              1475.94
+            ],
+            [
+              14.0126,
+              -172.655,
+              1490.75
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 414,
+      "stage": "head",
+      "bounds": [
+        [
+          0.0001239,
+          1.47594,
+          0.172655
+        ],
+        [
+          0.0140126,
+          1.49075,
+          0.207827
+        ]
+      ]
+    },
+    {
+      "id": "FMA59505",
+      "representation": "BP8269",
+      "en": "right major alar cartilage",
+      "zh": "右大翼软骨",
+      "side": "right",
+      "layer": "cartilage",
+      "region": "face",
+      "joint": "nose",
+      "sources": [
+        {
+          "element": "FJ2554",
+          "file": "isa_BP3D_4.0_obj_99/FJ2554.obj",
+          "sha256": "a36b7d59c3f6b09b70b678f888482a07d33e56a6e484725359021560a25266ca",
+          "headerVersion": "4.0",
+          "concept": "FMA59505",
+          "representation": "BP8269",
+          "triangles": 366,
+          "bounds": [
+            [
+              -15.0315,
+              -207.825,
+              1475.86
+            ],
+            [
+              -1.09711,
+              -172.656,
+              1490.64
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 366,
+      "stage": "head",
+      "bounds": [
+        [
+          -0.0150315,
+          1.47586,
+          0.172656
+        ],
+        [
+          -0.0010971,
+          1.49064,
+          0.207825
+        ]
+      ]
+    },
+    {
+      "id": "FMA59513",
+      "representation": "BP8535",
+      "en": "left lateral nasal cartilage",
+      "zh": "左鼻外侧软骨",
+      "side": "left",
+      "layer": "cartilage",
+      "region": "face",
+      "joint": "nose",
+      "sources": [
+        {
+          "element": "FJ2556",
+          "file": "isa_BP3D_4.0_obj_99/FJ2556.obj",
+          "sha256": "eeadc95faf78d646dfb669f9c5a43f2b4750d2d480bd5e21899db2c2ceada1de",
+          "headerVersion": "4.0",
+          "concept": "FMA59513",
+          "representation": "BP8535",
+          "triangles": 424,
+          "bounds": [
+            [
+              -0.345748,
+              -208.453,
+              1482.33
+            ],
+            [
+              13.6251,
+              -170.817,
+              1510.83
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 424,
+      "stage": "head",
+      "bounds": [
+        [
+          -0.0003457,
+          1.48233,
+          0.170817
+        ],
+        [
+          0.0136251,
+          1.51083,
+          0.208453
+        ]
+      ]
+    },
+    {
+      "id": "FMA59512",
+      "representation": "BP8196",
+      "en": "right lateral nasal cartilage",
+      "zh": "右鼻外侧软骨",
+      "side": "right",
+      "layer": "cartilage",
+      "region": "face",
+      "joint": "nose",
+      "sources": [
+        {
+          "element": "FJ2558",
+          "file": "isa_BP3D_4.0_obj_99/FJ2558.obj",
+          "sha256": "9fce876c14d28dcc9712bd36a71ae3aea3b97afaa021daa09ff425182994d1d2",
+          "headerVersion": "4.0",
+          "concept": "FMA59512",
+          "representation": "BP8196",
+          "triangles": 476,
+          "bounds": [
+            [
+              -14.6005,
+              -208.456,
+              1482.63
+            ],
+            [
+              -0.818862,
+              -170.91,
+              1510.8
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 476,
+      "stage": "head",
+      "bounds": [
+        [
+          -0.0146005,
+          1.48263,
+          0.17091
+        ],
+        [
+          -0.0008189,
+          1.5108,
+          0.208456
+        ]
+      ]
+    },
+    {
+      "id": "FMA59503",
+      "representation": "BP8657",
+      "en": "septal nasal cartilage",
+      "zh": "鼻中隔软骨",
+      "side": "midline",
+      "layer": "cartilage",
+      "region": "face",
+      "joint": "nose",
+      "sources": [
+        {
+          "element": "FJ2557",
+          "file": "isa_BP3D_4.0_obj_99/FJ2557.obj",
+          "sha256": "2dfecf9c96fed6eeb49014d04c0d6584beb9b9f2476fe44e3d0bfa12071cdf0e",
+          "headerVersion": "4.0",
+          "concept": "FMA59503",
+          "representation": "BP8657",
+          "triangles": 414,
+          "bounds": [
+            [
+              -2.94678,
+              -208.368,
+              1479.12
+            ],
+            [
+              1.71475,
+              -165.03,
+              1512.86
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 414,
+      "stage": "head",
+      "bounds": [
+        [
+          -0.0029468,
+          1.47912,
+          0.16503
+        ],
+        [
+          0.0017147,
+          1.5128599,
+          0.208368
+        ]
+      ]
+    },
+    {
+      "id": "FMA13884",
+      "representation": "BP7815",
+      "en": "wall of ventricle",
+      "zh": "心室壁（整体）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2428",
+          "file": "isa_BP3D_4.0_obj_99/FJ2428.obj",
+          "sha256": "de42774b8112d1db78e060b9a21aecc2494ce8322fc408f0b7d1051afdfa0d8c",
+          "headerVersion": "4.0",
+          "concept": "FMA13884",
+          "representation": "BP7815",
+          "triangles": 37442,
+          "bounds": [
+            [
+              -23.0179,
+              -176.605,
+              1174.19
+            ],
+            [
+              79.1396,
+              -83.1177,
+              1265.92
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 37435,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0230179,
+          1.17419,
+          0.0831177
+        ],
+        [
+          0.0791396,
+          1.26592,
+          0.176605
+        ]
+      ]
+    },
+    {
+      "id": "FMA9531",
+      "representation": "BP9267",
+      "en": "wall of left atrium",
+      "zh": "左心房壁",
+      "side": "left",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2438",
+          "file": "isa_BP3D_4.0_obj_99/FJ2438.obj",
+          "sha256": "412edc35ac46e500d5898788d280adab89ddad38e4e7319ba13a499f5b7e4517",
+          "headerVersion": "4.0",
+          "concept": "FMA9531",
+          "representation": "BP9267",
+          "triangles": 7544,
+          "bounds": [
+            [
+              -22.8801,
+              -151.151,
+              1199.43
+            ],
+            [
+              63.2392,
+              -70.1704,
+              1272.4
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 7544,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0228801,
+          1.19943,
+          0.0701704
+        ],
+        [
+          0.0632392,
+          1.2724,
+          0.151151
+        ]
+      ]
+    },
+    {
+      "id": "FMA9457",
+      "representation": "BP8712",
+      "en": "wall of right atrium",
+      "zh": "右心房壁",
+      "side": "right",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2439",
+          "file": "isa_BP3D_4.0_obj_99/FJ2439.obj",
+          "sha256": "ca8b1a04bb610c357477a3b9fe18074d575e8de1ceb1748016c1957a7152f6f3",
+          "headerVersion": "4.0",
+          "concept": "FMA9457",
+          "representation": "BP8712",
+          "triangles": 17784,
+          "bounds": [
+            [
+              -36.3037,
+              -162.645,
+              1183.08
+            ],
+            [
+              6.77791,
+              -96.345,
+              1279.5
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 17784,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0363037,
+          1.18308,
+          0.096345
+        ],
+        [
+          0.0067779,
+          1.2795,
+          0.162645
+        ]
+      ]
+    },
+    {
+      "id": "FMA9466",
+      "representation": "BP8928",
+      "en": "cavity of left ventricle",
+      "zh": "左心室腔",
+      "side": "left",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2422",
+          "file": "isa_BP3D_4.0_obj_99/FJ2422.obj",
+          "sha256": "6f7432f1dd79dd7813809a09431e43cd3cff70daaccb5b43b69b0b25d5e1b79e",
+          "headerVersion": "4.0",
+          "concept": "FMA9466",
+          "representation": "BP8928",
+          "triangles": 1722,
+          "bounds": [
+            [
+              6.46745,
+              -158.522,
+              1184.07
+            ],
+            [
+              70.2463,
+              -86.4016,
+              1251.55
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1722,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0064674,
+          1.18407,
+          0.0864016
+        ],
+        [
+          0.0702463,
+          1.25155,
+          0.158522
+        ]
+      ]
+    },
+    {
+      "id": "FMA9291",
+      "representation": "BP9227",
+      "en": "cavity of right ventricle",
+      "zh": "右心室腔",
+      "side": "right",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2423",
+          "file": "isa_BP3D_4.0_obj_99/FJ2423.obj",
+          "sha256": "81f0e311de537120f4d1fbefac24ebc8bc3d23e3beb9787e1391188ab83903c5",
+          "headerVersion": "4.0",
+          "concept": "FMA9291",
+          "representation": "BP9227",
+          "triangles": 1918,
+          "bounds": [
+            [
+              -18.8458,
+              -173.418,
+              1179.48
+            ],
+            [
+              52.6634,
+              -115.195,
+              1260.03
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1918,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0188458,
+          1.17948,
+          0.115195
+        ],
+        [
+          0.0526634,
+          1.26003,
+          0.173418
+        ]
+      ]
+    },
+    {
+      "id": "FMA9465",
+      "representation": "BP8719",
+      "en": "cavity of left atrium",
+      "zh": "左心房腔",
+      "side": "left",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2425",
+          "file": "isa_BP3D_4.0_obj_99/FJ2425.obj",
+          "sha256": "86fc541f004e8d8e69e7d6d290be6173db9f1007d3f799b9cfe7101c915c2b38",
+          "headerVersion": "4.0",
+          "concept": "FMA9465",
+          "representation": "BP8719",
+          "triangles": 1064,
+          "bounds": [
+            [
+              -20.3846,
+              -126.761,
+              1206.45
+            ],
+            [
+              48.3237,
+              -70.9905,
+              1268.29
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1064,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0203846,
+          1.20645,
+          0.0709905
+        ],
+        [
+          0.0483237,
+          1.26829,
+          0.126761
+        ]
+      ]
+    },
+    {
+      "id": "FMA11359",
+      "representation": "BP8677",
+      "en": "cavity of right atrium",
+      "zh": "右心房腔",
+      "side": "right",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2424",
+          "file": "isa_BP3D_4.0_obj_99/FJ2424.obj",
+          "sha256": "6db7d44e93d47543316e9cdda0366d2e30fd56228a4ff506c3e6804d7ac2dd3f",
+          "headerVersion": "4.0",
+          "concept": "FMA11359",
+          "representation": "BP8677",
+          "triangles": 2244,
+          "bounds": [
+            [
+              -34.203,
+              -153.569,
+              1185.26
+            ],
+            [
+              3.18705,
+              -92.4415,
+              1277.52
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2244,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.034203,
+          1.1852601,
+          0.0924415
+        ],
+        [
+          0.0031871,
+          1.2775199,
+          0.153569
+        ]
+      ]
+    },
+    {
+      "id": "FMA7242",
+      "representation": "BP8614",
+      "en": "anterior leaflet of mitral valve",
+      "zh": "二尖瓣前叶",
+      "side": "midline",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2420",
+          "file": "isa_BP3D_4.0_obj_99/FJ2420.obj",
+          "sha256": "635345cc64cd4d22cd275fa016cac6ecf26ffb1afd7bc9e26763669e805687e4",
+          "headerVersion": "4.0",
+          "concept": "FMA7242",
+          "representation": "BP8614",
+          "triangles": 7558,
+          "bounds": [
+            [
+              11.7217,
+              -141.625,
+              1204.46
+            ],
+            [
+              45.8879,
+              -93.1022,
+              1235.92
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 7558,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0117217,
+          1.20446,
+          0.0931022
+        ],
+        [
+          0.0458879,
+          1.23592,
+          0.141625
+        ]
+      ]
+    },
+    {
+      "id": "FMA7243",
+      "representation": "BP8834",
+      "en": "posterior leaflet of mitral valve",
+      "zh": "二尖瓣后叶",
+      "side": "midline",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2432",
+          "file": "isa_BP3D_4.0_obj_99/FJ2432.obj",
+          "sha256": "0cb2a3b17a31612ee83bd14a3e04eb09703dbaa3f69f0a8442c7265799563bc5",
+          "headerVersion": "4.0",
+          "concept": "FMA7243",
+          "representation": "BP8834",
+          "triangles": 3820,
+          "bounds": [
+            [
+              13.5745,
+              -123.267,
+              1199.6
+            ],
+            [
+              62.8543,
+              -85.4446,
+              1231.65
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3820,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0135745,
+          1.1996,
+          0.0854446
+        ],
+        [
+          0.0628543,
+          1.23165,
+          0.123267
+        ]
+      ]
+    },
+    {
+      "id": "FMA7238",
+      "representation": "BP8711",
+      "en": "anterior leaflet of tricuspid valve",
+      "zh": "三尖瓣前叶",
+      "side": "midline",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2421",
+          "file": "isa_BP3D_4.0_obj_99/FJ2421.obj",
+          "sha256": "a18bcd0b4de7e87dc33df2a81bee7ea5b482b50fb5314ec13cf3579882dda852",
+          "headerVersion": "4.0",
+          "concept": "FMA7238",
+          "representation": "BP8711",
+          "triangles": 8160,
+          "bounds": [
+            [
+              -21.0772,
+              -156.313,
+              1198.11
+            ],
+            [
+              23.2047,
+              -129.198,
+              1236.21
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 8160,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0210772,
+          1.19811,
+          0.129198
+        ],
+        [
+          0.0232047,
+          1.23621,
+          0.156313
+        ]
+      ]
+    },
+    {
+      "id": "FMA7239",
+      "representation": "BP8544",
+      "en": "posterior leaflet of tricuspid valve",
+      "zh": "三尖瓣后叶",
+      "side": "midline",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2433",
+          "file": "isa_BP3D_4.0_obj_99/FJ2433.obj",
+          "sha256": "48de11cf308352a487b50b406317815659bfb666c62365632ab8ec57dd3310cc",
+          "headerVersion": "4.0",
+          "concept": "FMA7239",
+          "representation": "BP8544",
+          "triangles": 4926,
+          "bounds": [
+            [
+              -18.9578,
+              -145.256,
+              1188.64
+            ],
+            [
+              16.4701,
+              -113.717,
+              1216.2
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4926,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0189578,
+          1.18864,
+          0.113717
+        ],
+        [
+          0.0164701,
+          1.2162,
+          0.145256
+        ]
+      ]
+    },
+    {
+      "id": "FMA7240",
+      "representation": "BP8648",
+      "en": "septal leaflet of tricuspid valve",
+      "zh": "三尖瓣隔叶",
+      "side": "midline",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2436",
+          "file": "isa_BP3D_4.0_obj_99/FJ2436.obj",
+          "sha256": "655298ebe28c05673fbfee11ff8f64f19e0fbc73245cc1d4e1515ff38d2d57b5",
+          "headerVersion": "4.0",
+          "concept": "FMA7240",
+          "representation": "BP8648",
+          "triangles": 4526,
+          "bounds": [
+            [
+              -6.484,
+              -137.745,
+              1213.14
+            ],
+            [
+              29.5014,
+              -113.573,
+              1236.48
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4526,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.006484,
+          1.21314,
+          0.113573
+        ],
+        [
+          0.0295014,
+          1.23648,
+          0.137745
+        ]
+      ]
+    },
+    {
+      "id": "FMA7250",
+      "representation": "BP8601",
+      "en": "posterior cusp of pulmonary valve",
+      "zh": "肺动脉瓣后瓣（源名）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2427",
+          "file": "isa_BP3D_4.0_obj_99/FJ2427.obj",
+          "sha256": "e3dda4c4c45b9018c35da645d23d56d940aebb6ba2d943857b8cd6cb2268c6fd",
+          "headerVersion": "4.0",
+          "concept": "FMA7250",
+          "representation": "BP8601",
+          "triangles": 996,
+          "bounds": [
+            [
+              23.5494,
+              -142.209,
+              1245.19
+            ],
+            [
+              40.5959,
+              -127.603,
+              1261.62
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 996,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0235494,
+          1.24519,
+          0.127603
+        ],
+        [
+          0.0405959,
+          1.26162,
+          0.142209
+        ]
+      ]
+    },
+    {
+      "id": "FMA7253",
+      "representation": "BP8415",
+      "en": "anterior cusp of aortic valve",
+      "zh": "主动脉瓣前瓣（源名）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2435",
+          "file": "isa_BP3D_4.0_obj_99/FJ2435.obj",
+          "sha256": "ec9fa526f075bc8600f422c84218df49f3d0f9af4701f834e93d24e2ce4abda1",
+          "headerVersion": "4.0",
+          "concept": "FMA7253",
+          "representation": "BP8415",
+          "triangles": 920,
+          "bounds": [
+            [
+              6.99224,
+              -132.441,
+              1234.7
+            ],
+            [
+              26.6562,
+              -118.971,
+              1252.73
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 920,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0069922,
+          1.2347,
+          0.118971
+        ],
+        [
+          0.0266562,
+          1.25273,
+          0.132441
+        ]
+      ]
+    },
+    {
+      "id": "FMA7247",
+      "representation": "BP9071",
+      "en": "left anterior cusp of pulmonary valve",
+      "zh": "左前瓣（肺动脉瓣源名）",
+      "side": "left",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2417",
+          "file": "isa_BP3D_4.0_obj_99/FJ2417.obj",
+          "sha256": "aa800a5383803ad81e10a8674de8c22d3d39ec4c9c8ace9c8fb72d4c065cbedb",
+          "headerVersion": "4.0",
+          "concept": "FMA7247",
+          "representation": "BP9071",
+          "triangles": 1272,
+          "bounds": [
+            [
+              23.1402,
+              -159.581,
+              1244.9
+            ],
+            [
+              40.9215,
+              -139.537,
+              1261.45
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1272,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0231402,
+          1.2449,
+          0.139537
+        ],
+        [
+          0.0409215,
+          1.2614501,
+          0.159581
+        ]
+      ]
+    },
+    {
+      "id": "FMA7249",
+      "representation": "BP9033",
+      "en": "right anterior cusp of pulmonary valve",
+      "zh": "右前瓣（肺动脉瓣源名）",
+      "side": "right",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2434",
+          "file": "isa_BP3D_4.0_obj_99/FJ2434.obj",
+          "sha256": "f4b9fe61f797f729c853d0a426d848c7e90fcd46636eda21e54d3dcf2bf38b3d",
+          "headerVersion": "4.0",
+          "concept": "FMA7249",
+          "representation": "BP9033",
+          "triangles": 1370,
+          "bounds": [
+            [
+              8.76793,
+              -156.869,
+              1248.07
+            ],
+            [
+              27.5245,
+              -132.88,
+              1265.27
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1369,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0087679,
+          1.24807,
+          0.13288
+        ],
+        [
+          0.0275245,
+          1.26527,
+          0.156869
+        ]
+      ]
+    },
+    {
+      "id": "FMA7254",
+      "representation": "BP8827",
+      "en": "left posterior cusp of aortic valve",
+      "zh": "左后瓣（主动脉瓣源名）",
+      "side": "left",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2426",
+          "file": "isa_BP3D_4.0_obj_99/FJ2426.obj",
+          "sha256": "4f52a840595c216ae18be0c9f60fd971f8ba37a39baba9f81e34c6e41715aa8f",
+          "headerVersion": "4.0",
+          "concept": "FMA7254",
+          "representation": "BP8827",
+          "triangles": 914,
+          "bounds": [
+            [
+              16.5969,
+              -126.656,
+              1240.7
+            ],
+            [
+              32.3882,
+              -106.41,
+              1255.08
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 914,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0165969,
+          1.2407,
+          0.10641
+        ],
+        [
+          0.0323882,
+          1.25508,
+          0.126656
+        ]
+      ]
+    },
+    {
+      "id": "FMA7252",
+      "representation": "BP7905",
+      "en": "right posterior cusp of aortic valve",
+      "zh": "右后瓣（主动脉瓣源名）",
+      "side": "right",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "valve",
+      "sources": [
+        {
+          "element": "FJ2431",
+          "file": "isa_BP3D_4.0_obj_99/FJ2431.obj",
+          "sha256": "0cd2c1be290d51fc0586d380874e5333e6b68f337313c95bdda1e89cdd528e17",
+          "headerVersion": "4.0",
+          "concept": "FMA7252",
+          "representation": "BP7905",
+          "triangles": 316,
+          "bounds": [
+            [
+              5.66774,
+              -123.847,
+              1233.41
+            ],
+            [
+              23.2396,
+              -104.826,
+              1250.52
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 316,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0056677,
+          1.23341,
+          0.104826
+        ],
+        [
+          0.0232396,
+          1.25052,
+          0.123847
+        ]
+      ]
+    },
+    {
+      "id": "FMA7260",
+      "representation": "BP9283",
+      "en": "anterior papillary muscle of right ventricle",
+      "zh": "右心室前乳头肌",
+      "side": "right",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2419",
+          "file": "isa_BP3D_4.0_obj_99/FJ2419.obj",
+          "sha256": "720e71b1f6a0d34932ffbc1ea58d5ab0cf05a1e8383a3da554cc6340a068f44d",
+          "headerVersion": "4.0",
+          "concept": "FMA7260",
+          "representation": "BP9283",
+          "triangles": 882,
+          "bounds": [
+            [
+              12.0583,
+              -172.71,
+              1179.8
+            ],
+            [
+              47.1424,
+              -151.131,
+              1209.05
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 882,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0120583,
+          1.1798,
+          0.151131
+        ],
+        [
+          0.0471424,
+          1.2090501,
+          0.17271
+        ]
+      ]
+    },
+    {
+      "id": "FMA7261",
+      "representation": "BP8146",
+      "en": "posterior papillary muscle of right ventricle",
+      "zh": "右心室后乳头肌",
+      "side": "right",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2430",
+          "file": "isa_BP3D_4.0_obj_99/FJ2430.obj",
+          "sha256": "f3a77b682f477604341610e91e8ae2eb396870515c754270f3291b4636ccf6fd",
+          "headerVersion": "4.0",
+          "concept": "FMA7261",
+          "representation": "BP8146",
+          "triangles": 692,
+          "bounds": [
+            [
+              7.16454,
+              -160.418,
+              1178.44
+            ],
+            [
+              36.7766,
+              -131.886,
+              1192.79
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 692,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0071645,
+          1.17844,
+          0.131886
+        ],
+        [
+          0.0367766,
+          1.19279,
+          0.160418
+        ]
+      ]
+    },
+    {
+      "id": "FMA7262",
+      "representation": "BP8088",
+      "en": "septal papillary muscle of right ventricle",
+      "zh": "右心室隔侧乳头肌",
+      "side": "right",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2437",
+          "file": "isa_BP3D_4.0_obj_99/FJ2437.obj",
+          "sha256": "59bea170ee7c634f55aa3d53649aa9be472fbb1c4d5db5556b50a15d1aa95fdc",
+          "headerVersion": "4.0",
+          "concept": "FMA7262",
+          "representation": "BP8088",
+          "triangles": 844,
+          "bounds": [
+            [
+              12.8912,
+              -143.599,
+              1213.46
+            ],
+            [
+              32.1741,
+              -128.195,
+              1240.17
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 844,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0128912,
+          1.21346,
+          0.128195
+        ],
+        [
+          0.0321741,
+          1.24017,
+          0.143599
+        ]
+      ]
+    },
+    {
+      "id": "FMA7264",
+      "representation": "BP8949",
+      "en": "lateral papillary muscle of left ventricle",
+      "zh": "左心室外侧乳头肌（源名）",
+      "side": "left",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2429",
+          "file": "isa_BP3D_4.0_obj_99/FJ2429.obj",
+          "sha256": "4cbc5e3e36f87d52e214eaf6934f01323b1ff31b7203d778d14471e827e82f69",
+          "headerVersion": "4.0",
+          "concept": "FMA7264",
+          "representation": "BP8949",
+          "triangles": 780,
+          "bounds": [
+            [
+              46.4648,
+              -146.92,
+              1188.44
+            ],
+            [
+              74.5404,
+              -104.767,
+              1218.26
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 780,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0464648,
+          1.18844,
+          0.104767
+        ],
+        [
+          0.0745404,
+          1.21826,
+          0.14692
+        ]
+      ]
+    },
+    {
+      "id": "FMA7265",
+      "representation": "BP8573",
+      "en": "anterolateral head of lateral papillary muscle of left ventricle",
+      "zh": "左心室外侧乳头肌前外侧头（源名）",
+      "side": "left",
+      "layer": "organ",
+      "region": "heart",
+      "joint": "chamber",
+      "sources": [
+        {
+          "element": "FJ2418",
+          "file": "isa_BP3D_4.0_obj_99/FJ2418.obj",
+          "sha256": "84ef63acefe030984b9db0e8fdaeadc7647f4d988633ce620854f32b81f9400f",
+          "headerVersion": "4.0",
+          "concept": "FMA7265",
+          "representation": "BP8573",
+          "triangles": 816,
+          "bounds": [
+            [
+              31.5447,
+              -160.032,
+              1191.81
+            ],
+            [
+              56.5892,
+              -124.512,
+              1224.65
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 816,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0315447,
+          1.19181,
+          0.124512
+        ],
+        [
+          0.0565892,
+          1.22465,
+          0.160032
+        ]
+      ]
+    },
+    {
+      "id": "FMA7394",
+      "representation": "BP7849",
+      "en": "trachea",
+      "zh": "气管",
+      "side": "midline",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "trachea",
+      "sources": [
+        {
+          "element": "FJ2541",
+          "file": "isa_BP3D_4.0_obj_99/FJ2541.obj",
+          "sha256": "ba829087bd74dc374b196d97e6f5d08a3b0974fea18aa00faca91c2c8607fffe",
+          "headerVersion": "4.0",
+          "concept": "FMA7394",
+          "representation": "BP7849",
+          "triangles": 4996,
+          "bounds": [
+            [
+              -13.1241,
+              -110.131,
+              1285.09
+            ],
+            [
+              12.8145,
+              -77.366,
+              1395.44
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4996,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0131241,
+          1.28509,
+          0.077366
+        ],
+        [
+          0.0128145,
+          1.39544,
+          0.110131
+        ]
+      ]
+    },
+    {
+      "id": "FMA7396",
+      "representation": "BP8386",
+      "en": "left main bronchus",
+      "zh": "左主支气管",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "trachea",
+      "sources": [
+        {
+          "element": "FJ2450",
+          "file": "isa_BP3D_4.0_obj_99/FJ2450.obj",
+          "sha256": "94c5e94d1627eeda1e0a2a3fbd3ca61767c368a5446411306508117fe80df7a9",
+          "headerVersion": "4.0",
+          "concept": "FMA7396",
+          "representation": "BP8386",
+          "triangles": 4136,
+          "bounds": [
+            [
+              0.421196,
+              -93.3835,
+              1220.82
+            ],
+            [
+              72.3474,
+              -61.0014,
+              1296.71
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4133,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0004212,
+          1.22082,
+          0.0610014
+        ],
+        [
+          0.0723474,
+          1.29671,
+          0.0933835
+        ]
+      ]
+    },
+    {
+      "id": "FMA68418",
+      "representation": "BP8732",
+      "en": "right main bronchus proper",
+      "zh": "右主支气管（固有段）",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "trachea",
+      "sources": [
+        {
+          "element": "FJ2539",
+          "file": "isa_BP3D_4.0_obj_99/FJ2539.obj",
+          "sha256": "cf031ef731163fcfc96bf8144208ffb82513019545c73801a7710eafe247b299",
+          "headerVersion": "4.0",
+          "concept": "FMA68418",
+          "representation": "BP8732",
+          "triangles": 4468,
+          "bounds": [
+            [
+              -50.4191,
+              -98.4928,
+              1204.03
+            ],
+            [
+              -0.377242,
+              -61.3287,
+              1298.0
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4466,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0504191,
+          1.20403,
+          0.0613287
+        ],
+        [
+          -0.0003772,
+          1.298,
+          0.0984928
+        ]
+      ]
+    },
+    {
+      "id": "FMA68223",
+      "representation": "BP8229",
+      "en": "left apical segmental bronchial tree",
+      "zh": "左尖段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2444",
+          "file": "isa_BP3D_4.0_obj_99/FJ2444.obj",
+          "sha256": "a1f20e0ff09a6d43c7209c2afb8b480cef35c87b16b2a869ae2f49a9b0c08d37",
+          "headerVersion": "4.0",
+          "concept": "FMA68223",
+          "representation": "BP8229",
+          "triangles": 572,
+          "bounds": [
+            [
+              26.1942,
+              -97.9901,
+              1271.82
+            ],
+            [
+              69.0193,
+              -82.0356,
+              1353.14
+            ]
+          ]
+        },
+        {
+          "element": "FJ2460",
+          "file": "isa_BP3D_4.0_obj_99/FJ2460.obj",
+          "sha256": "323539acfa206a970feaf91003e8134e3d6ad3eb00aa48e8c74cd25b8b93869d",
+          "headerVersion": "4.0",
+          "concept": "FMA68223",
+          "representation": "BP8229",
+          "triangles": 214,
+          "bounds": [
+            [
+              46.9955,
+              -93.8022,
+              1305.26
+            ],
+            [
+              65.3766,
+              -66.9192,
+              1343.23
+            ]
+          ]
+        },
+        {
+          "element": "FJ2461",
+          "file": "isa_BP3D_4.0_obj_99/FJ2461.obj",
+          "sha256": "989d82dc88f849dac522c30c89091f2c24778aa99d0b8dde5c14d1dbfb3b1c72",
+          "headerVersion": "4.0",
+          "concept": "FMA68223",
+          "representation": "BP8229",
+          "triangles": 136,
+          "bounds": [
+            [
+              23.1878,
+              -94.2481,
+              1326.02
+            ],
+            [
+              52.573,
+              -79.8216,
+              1344.44
+            ]
+          ]
+        },
+        {
+          "element": "FJ2462",
+          "file": "isa_BP3D_4.0_obj_99/FJ2462.obj",
+          "sha256": "07288628616edb7e6b46189e63e169dc9d703a39b6cdd33aab9c77e5d2480f7a",
+          "headerVersion": "4.0",
+          "concept": "FMA68223",
+          "representation": "BP8229",
+          "triangles": 126,
+          "bounds": [
+            [
+              57.8501,
+              -86.2335,
+              1323.83
+            ],
+            [
+              64.8315,
+              -74.2211,
+              1336.13
+            ]
+          ]
+        },
+        {
+          "element": "FJ2463",
+          "file": "isa_BP3D_4.0_obj_99/FJ2463.obj",
+          "sha256": "6c7afbe0db32315407376d805c1640178bd75bdfcd82a5be9b874aa3688942ab",
+          "headerVersion": "4.0",
+          "concept": "FMA68223",
+          "representation": "BP8229",
+          "triangles": 114,
+          "bounds": [
+            [
+              36.603,
+              -94.0326,
+              1342.68
+            ],
+            [
+              40.1253,
+              -82.886,
+              1350.59
+            ]
+          ]
+        },
+        {
+          "element": "FJ2464",
+          "file": "isa_BP3D_4.0_obj_99/FJ2464.obj",
+          "sha256": "fbd26a2f882049581a1ae8a31475f718441d78afa10a2adfd492f327927842ca",
+          "headerVersion": "4.0",
+          "concept": "FMA68223",
+          "representation": "BP8229",
+          "triangles": 64,
+          "bounds": [
+            [
+              51.1216,
+              -74.3475,
+              1337.51
+            ],
+            [
+              54.5731,
+              -66.3597,
+              1341.54
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1226,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0231878,
+          1.2718199,
+          0.0663597
+        ],
+        [
+          0.0690193,
+          1.35314,
+          0.0979901
+        ]
+      ]
+    },
+    {
+      "id": "FMA68211",
+      "representation": "BP8086",
+      "en": "right apical segmental bronchial tree",
+      "zh": "右尖段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2454",
+          "file": "isa_BP3D_4.0_obj_99/FJ2454.obj",
+          "sha256": "69f298e903d132b7e68001830d999fe6d12e16cabc7dfcdddf6bac56ba178de6",
+          "headerVersion": "4.0",
+          "concept": "FMA68211",
+          "representation": "BP8086",
+          "triangles": 388,
+          "bounds": [
+            [
+              -47.6551,
+              -102.562,
+              1280.88
+            ],
+            [
+              -27.1369,
+              -77.2724,
+              1338.37
+            ]
+          ]
+        },
+        {
+          "element": "FJ2520",
+          "file": "isa_BP3D_4.0_obj_99/FJ2520.obj",
+          "sha256": "bf21c293033b46993c4c7060f65b3dfdc4e53ab5960796f104b0cf969ce4703a",
+          "headerVersion": "4.0",
+          "concept": "FMA68211",
+          "representation": "BP8086",
+          "triangles": 1794,
+          "bounds": [
+            [
+              -38.8512,
+              -84.6956,
+              1299.93
+            ],
+            [
+              -25.2082,
+              -60.3698,
+              1338.95
+            ]
+          ]
+        },
+        {
+          "element": "FJ2521",
+          "file": "isa_BP3D_4.0_obj_99/FJ2521.obj",
+          "sha256": "38f851ae71e0f8f003d642a61c7e811e561f2d9bc5746ffb4db0902070e4cb67",
+          "headerVersion": "4.0",
+          "concept": "FMA68211",
+          "representation": "BP8086",
+          "triangles": 600,
+          "bounds": [
+            [
+              -40.87,
+              -79.9635,
+              1322.17
+            ],
+            [
+              -32.9113,
+              -73.1703,
+              1346.2
+            ]
+          ]
+        },
+        {
+          "element": "FJ2522",
+          "file": "isa_BP3D_4.0_obj_99/FJ2522.obj",
+          "sha256": "28a154698ddd00f0ad7d8a5069a0a6b32d372eb9d94bafd9d7553bef3051309d",
+          "headerVersion": "4.0",
+          "concept": "FMA68211",
+          "representation": "BP8086",
+          "triangles": 882,
+          "bounds": [
+            [
+              -42.7477,
+              -117.639,
+              1316.15
+            ],
+            [
+              -38.1751,
+              -88.4076,
+              1323.41
+            ]
+          ]
+        },
+        {
+          "element": "FJ2523",
+          "file": "isa_BP3D_4.0_obj_99/FJ2523.obj",
+          "sha256": "f161c105ca570b7efa1ab50d1cde13fa9d5fa2e0d9ec5c46a23c71cfd4657801",
+          "headerVersion": "4.0",
+          "concept": "FMA68211",
+          "representation": "BP8086",
+          "triangles": 208,
+          "bounds": [
+            [
+              -47.6674,
+              -109.71,
+              1320.44
+            ],
+            [
+              -39.492,
+              -105.597,
+              1328.29
+            ]
+          ]
+        },
+        {
+          "element": "FJ2524",
+          "file": "isa_BP3D_4.0_obj_99/FJ2524.obj",
+          "sha256": "222f2e5bbeb0cea68164d94b1206bde39cd736b42c22e15dfc0e9d0bc667e89b",
+          "headerVersion": "4.0",
+          "concept": "FMA68211",
+          "representation": "BP8086",
+          "triangles": 286,
+          "bounds": [
+            [
+              -45.7791,
+              -97.043,
+              1331.73
+            ],
+            [
+              -41.4669,
+              -87.2695,
+              1342.39
+            ]
+          ]
+        },
+        {
+          "element": "FJ2525",
+          "file": "isa_BP3D_4.0_obj_99/FJ2525.obj",
+          "sha256": "2dd7d7529a04bcfb3a632f12d12fed7b1df2c4b62bcf798d69215a4a10f6b373",
+          "headerVersion": "4.0",
+          "concept": "FMA68211",
+          "representation": "BP8086",
+          "triangles": 176,
+          "bounds": [
+            [
+              -33.0152,
+              -71.8421,
+              1334.98
+            ],
+            [
+              -29.6596,
+              -67.1312,
+              1343.75
+            ]
+          ]
+        },
+        {
+          "element": "FJ2526",
+          "file": "isa_BP3D_4.0_obj_99/FJ2526.obj",
+          "sha256": "fc5c86bf35800879fd24b89a812bbd8c2d8e77395cefe1166ea730ee13cee2e4",
+          "headerVersion": "4.0",
+          "concept": "FMA68211",
+          "representation": "BP8086",
+          "triangles": 170,
+          "bounds": [
+            [
+              -36.7857,
+              -81.9613,
+              1338.76
+            ],
+            [
+              -32.0889,
+              -75.8425,
+              1347.85
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4504,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0476674,
+          1.28088,
+          0.0603698
+        ],
+        [
+          -0.0252082,
+          1.34785,
+          0.117639
+        ]
+      ]
+    },
+    {
+      "id": "FMA68222",
+      "representation": "BP7924",
+      "en": "left anterior segmental bronchial tree",
+      "zh": "左前段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2443",
+          "file": "isa_BP3D_4.0_obj_99/FJ2443.obj",
+          "sha256": "2d1f20475dc9119ade7ab511b1a0766293f3747a34db6dfebd4a085c5b81849e",
+          "headerVersion": "4.0",
+          "concept": "FMA68222",
+          "representation": "BP7924",
+          "triangles": 440,
+          "bounds": [
+            [
+              31.516,
+              -132.621,
+              1270.65
+            ],
+            [
+              70.2768,
+              -84.4788,
+              1294.65
+            ]
+          ]
+        },
+        {
+          "element": "FJ2467",
+          "file": "isa_BP3D_4.0_obj_99/FJ2467.obj",
+          "sha256": "9fd454f96810bdaad699600fa5d8b610e231009f41a2019e3636b107f237aab8",
+          "headerVersion": "4.0",
+          "concept": "FMA68222",
+          "representation": "BP7924",
+          "triangles": 418,
+          "bounds": [
+            [
+              55.7257,
+              -160.37,
+              1245.92
+            ],
+            [
+              69.427,
+              -90.8905,
+              1278.96
+            ]
+          ]
+        },
+        {
+          "element": "FJ2468",
+          "file": "isa_BP3D_4.0_obj_99/FJ2468.obj",
+          "sha256": "41727dd1a18da5d7c5fb9f43bdf6c9e1675deb10d62db191aba5448223d1c712",
+          "headerVersion": "4.0",
+          "concept": "FMA68222",
+          "representation": "BP7924",
+          "triangles": 208,
+          "bounds": [
+            [
+              62.7172,
+              -120.623,
+              1273.08
+            ],
+            [
+              87.7291,
+              -90.8886,
+              1286.86
+            ]
+          ]
+        },
+        {
+          "element": "FJ2469",
+          "file": "isa_BP3D_4.0_obj_99/FJ2469.obj",
+          "sha256": "c94b636e15082bec051deea731f3c22e8bd08e5dbc5f967ff227028f71ebdab9",
+          "headerVersion": "4.0",
+          "concept": "FMA68222",
+          "representation": "BP7924",
+          "triangles": 84,
+          "bounds": [
+            [
+              76.5907,
+              -124.808,
+              1262.05
+            ],
+            [
+              92.2604,
+              -110.821,
+              1278.94
+            ]
+          ]
+        },
+        {
+          "element": "FJ2471",
+          "file": "isa_BP3D_4.0_obj_99/FJ2471.obj",
+          "sha256": "e0645d4e4880da0da921e0ce8a50bda85d11f71e9bf78c324590e644d42cac47",
+          "headerVersion": "4.0",
+          "concept": "FMA68222",
+          "representation": "BP7924",
+          "triangles": 108,
+          "bounds": [
+            [
+              80.1588,
+              -127.303,
+              1279.13
+            ],
+            [
+              85.3453,
+              -116.573,
+              1282.59
+            ]
+          ]
+        },
+        {
+          "element": "FJ2472",
+          "file": "isa_BP3D_4.0_obj_99/FJ2472.obj",
+          "sha256": "0040cad0f58ffac94381347c13f74616d30fa3b7f7864cd90695ed88865a806e",
+          "headerVersion": "4.0",
+          "concept": "FMA68222",
+          "representation": "BP7924",
+          "triangles": 116,
+          "bounds": [
+            [
+              49.4116,
+              -131.355,
+              1283.89
+            ],
+            [
+              55.3321,
+              -119.853,
+              1291.93
+            ]
+          ]
+        },
+        {
+          "element": "FJ2473",
+          "file": "isa_BP3D_4.0_obj_99/FJ2473.obj",
+          "sha256": "8e9a587c45cc36c67534aa15c9a0522cf36dcace396efcf2ff445a5ff554a183",
+          "headerVersion": "4.0",
+          "concept": "FMA68222",
+          "representation": "BP7924",
+          "triangles": 116,
+          "bounds": [
+            [
+              42.8514,
+              -144.103,
+              1264.89
+            ],
+            [
+              61.1323,
+              -128.486,
+              1279.25
+            ]
+          ]
+        },
+        {
+          "element": "FJ2474",
+          "file": "isa_BP3D_4.0_obj_99/FJ2474.obj",
+          "sha256": "ba155150f2655175173c889d4e27d60cfe435f60a7450d1c9247fbac1357396f",
+          "headerVersion": "4.0",
+          "concept": "FMA68222",
+          "representation": "BP7924",
+          "triangles": 136,
+          "bounds": [
+            [
+              58.6281,
+              -134.781,
+              1278.6
+            ],
+            [
+              71.4509,
+              -109.764,
+              1287.47
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1626,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.031516,
+          1.2459199,
+          0.0844788
+        ],
+        [
+          0.0922604,
+          1.29465,
+          0.16037
+        ]
+      ]
+    },
+    {
+      "id": "FMA68212",
+      "representation": "BP7982",
+      "en": "right anterior segmental bronchial tree",
+      "zh": "右前段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2453",
+          "file": "isa_BP3D_4.0_obj_99/FJ2453.obj",
+          "sha256": "75dda1fca4eb1190b109a7396b3448d59d55ca3d6edec8526a583df05c511f73",
+          "headerVersion": "4.0",
+          "concept": "FMA68212",
+          "representation": "BP7982",
+          "triangles": 390,
+          "bounds": [
+            [
+              -91.4663,
+              -100.605,
+              1274.34
+            ],
+            [
+              -29.1163,
+              -81.5367,
+              1295.98
+            ]
+          ]
+        },
+        {
+          "element": "FJ2509",
+          "file": "isa_BP3D_4.0_obj_99/FJ2509.obj",
+          "sha256": "9c2d6e74c9e0e77952439220786cad187b326d5e51889996d2e854fa0ccd84f7",
+          "headerVersion": "4.0",
+          "concept": "FMA68212",
+          "representation": "BP7982",
+          "triangles": 2350,
+          "bounds": [
+            [
+              -50.9715,
+              -148.257,
+              1258.17
+            ],
+            [
+              -29.2809,
+              -96.0334,
+              1280.97
+            ]
+          ]
+        },
+        {
+          "element": "FJ2510",
+          "file": "isa_BP3D_4.0_obj_99/FJ2510.obj",
+          "sha256": "84b8100f3795dbdea7ac1cc4d4e982943696b0fe2db8ecdf2672d2bb7b9e23c1",
+          "headerVersion": "4.0",
+          "concept": "FMA68212",
+          "representation": "BP7982",
+          "triangles": 836,
+          "bounds": [
+            [
+              -91.0078,
+              -101.621,
+              1272.34
+            ],
+            [
+              -66.6964,
+              -94.991,
+              1284.14
+            ]
+          ]
+        },
+        {
+          "element": "FJ2511",
+          "file": "isa_BP3D_4.0_obj_99/FJ2511.obj",
+          "sha256": "01e5adaf60cc0b0ccd1b736540d147c5f9faf5442cef8ec1f01b7f354fa48767",
+          "headerVersion": "4.0",
+          "concept": "FMA68212",
+          "representation": "BP7982",
+          "triangles": 286,
+          "bounds": [
+            [
+              -82.2082,
+              -106.126,
+              1271.14
+            ],
+            [
+              -75.9374,
+              -98.4369,
+              1280.62
+            ]
+          ]
+        },
+        {
+          "element": "FJ2512",
+          "file": "isa_BP3D_4.0_obj_99/FJ2512.obj",
+          "sha256": "eb8cb87d65c04812f4597fe897301de1108bbb5c5491a41ba6e98c20a9d0a600",
+          "headerVersion": "4.0",
+          "concept": "FMA68212",
+          "representation": "BP7982",
+          "triangles": 340,
+          "bounds": [
+            [
+              -35.2411,
+              -140.852,
+              1264.43
+            ],
+            [
+              -20.2847,
+              -138.37,
+              1267.96
+            ]
+          ]
+        },
+        {
+          "element": "FJ2513",
+          "file": "isa_BP3D_4.0_obj_99/FJ2513.obj",
+          "sha256": "d2450706387ad7d64db5149592852e1ed56e0a6cd13f43f74a750a56ddef9a16",
+          "headerVersion": "4.0",
+          "concept": "FMA68212",
+          "representation": "BP7982",
+          "triangles": 770,
+          "bounds": [
+            [
+              -56.1647,
+              -145.158,
+              1261.55
+            ],
+            [
+              -39.0314,
+              -125.75,
+              1274.37
+            ]
+          ]
+        },
+        {
+          "element": "FJ2514",
+          "file": "isa_BP3D_4.0_obj_99/FJ2514.obj",
+          "sha256": "cf6bd183255cb88b7e2c60f8d79bfbe2a2e94e313d4bf5624d237c49492a790f",
+          "headerVersion": "4.0",
+          "concept": "FMA68212",
+          "representation": "BP7982",
+          "triangles": 636,
+          "bounds": [
+            [
+              -49.367,
+              -140.813,
+              1271.75
+            ],
+            [
+              -40.6702,
+              -122.861,
+              1286.08
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 5608,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0914663,
+          1.25817,
+          0.0815367
+        ],
+        [
+          -0.0202847,
+          1.29598,
+          0.148257
+        ]
+      ]
+    },
+    {
+      "id": "FMA68225",
+      "representation": "BP8694",
+      "en": "left posterior segmental bronchial tree",
+      "zh": "左后段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2447",
+          "file": "isa_BP3D_4.0_obj_99/FJ2447.obj",
+          "sha256": "4114532483ea2ea7643c13711eda8a88bad8e04e01796cb78b3631f69fafa2f3",
+          "headerVersion": "4.0",
+          "concept": "FMA68225",
+          "representation": "BP8694",
+          "triangles": 284,
+          "bounds": [
+            [
+              62.134,
+              -92.2738,
+              1286.93
+            ],
+            [
+              78.7526,
+              -54.3488,
+              1322.05
+            ]
+          ]
+        },
+        {
+          "element": "FJ2465",
+          "file": "isa_BP3D_4.0_obj_99/FJ2465.obj",
+          "sha256": "16bf670e8d6fb24092d32479c7f573a8372c21298781b830f9bc996394c2b221",
+          "headerVersion": "4.0",
+          "concept": "FMA68225",
+          "representation": "BP8694",
+          "triangles": 92,
+          "bounds": [
+            [
+              70.3822,
+              -82.3916,
+              1290.31
+            ],
+            [
+              84.0565,
+              -63.3542,
+              1301.9
+            ]
+          ]
+        },
+        {
+          "element": "FJ2466",
+          "file": "isa_BP3D_4.0_obj_99/FJ2466.obj",
+          "sha256": "fa07bd68a4a88e98bca36bb36c676d1cc3e24fb10dfcb0f5c2cc34530727a81a",
+          "headerVersion": "4.0",
+          "concept": "FMA68225",
+          "representation": "BP8694",
+          "triangles": 64,
+          "bounds": [
+            [
+              74.4668,
+              -72.5454,
+              1305.47
+            ],
+            [
+              83.3233,
+              -56.0032,
+              1310.7
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 440,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.062134,
+          1.28693,
+          0.0543488
+        ],
+        [
+          0.0840565,
+          1.32205,
+          0.0922738
+        ]
+      ]
+    },
+    {
+      "id": "FMA68213",
+      "representation": "BP8644",
+      "en": "right posterior segmental bronchial tree",
+      "zh": "右后段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2458",
+          "file": "isa_BP3D_4.0_obj_99/FJ2458.obj",
+          "sha256": "3dd589111d9fcaa2c2e2e1caf0e116374598002791fc8384e30030854af991ab",
+          "headerVersion": "4.0",
+          "concept": "FMA68213",
+          "representation": "BP8644",
+          "triangles": 510,
+          "bounds": [
+            [
+              -72.0022,
+              -87.1675,
+              1275.0
+            ],
+            [
+              -28.763,
+              -45.2912,
+              1323.49
+            ]
+          ]
+        },
+        {
+          "element": "FJ2515",
+          "file": "isa_BP3D_4.0_obj_99/FJ2515.obj",
+          "sha256": "3a5a6ec57bcfe292efbf97248be5eec67a43fe118ba25eb1ead9308dddfb12e5",
+          "headerVersion": "4.0",
+          "concept": "FMA68213",
+          "representation": "BP8644",
+          "triangles": 2204,
+          "bounds": [
+            [
+              -87.6946,
+              -75.755,
+              1279.19
+            ],
+            [
+              -43.4652,
+              -44.1346,
+              1289.33
+            ]
+          ]
+        },
+        {
+          "element": "FJ2516",
+          "file": "isa_BP3D_4.0_obj_99/FJ2516.obj",
+          "sha256": "a8434b6f69483b586ef6d388020fbe253cb5b4ced81b86c75935e4dad3779a90",
+          "headerVersion": "4.0",
+          "concept": "FMA68213",
+          "representation": "BP8644",
+          "triangles": 882,
+          "bounds": [
+            [
+              -99.6154,
+              -70.4938,
+              1281.41
+            ],
+            [
+              -76.6406,
+              -51.9987,
+              1286.29
+            ]
+          ]
+        },
+        {
+          "element": "FJ2517",
+          "file": "isa_BP3D_4.0_obj_99/FJ2517.obj",
+          "sha256": "10791547db0656b5a443852b26131ef86b6161a84623bfbb36959f1672eeba4b",
+          "headerVersion": "4.0",
+          "concept": "FMA68213",
+          "representation": "BP8644",
+          "triangles": 302,
+          "bounds": [
+            [
+              -79.0554,
+              -49.6457,
+              1310.59
+            ],
+            [
+              -67.7699,
+              -46.6518,
+              1318.78
+            ]
+          ]
+        },
+        {
+          "element": "FJ2518",
+          "file": "isa_BP3D_4.0_obj_99/FJ2518.obj",
+          "sha256": "edf3e278a3c70bccc05f50e31d5cb9c7957a926fdf0b1eba23d290dfc2f144df",
+          "headerVersion": "4.0",
+          "concept": "FMA68213",
+          "representation": "BP8644",
+          "triangles": 210,
+          "bounds": [
+            [
+              -68.9122,
+              -48.4236,
+              1302.32
+            ],
+            [
+              -63.889,
+              -39.6431,
+              1309.08
+            ]
+          ]
+        },
+        {
+          "element": "FJ2519",
+          "file": "isa_BP3D_4.0_obj_99/FJ2519.obj",
+          "sha256": "522491f368c00de1ea2b5114e30ea03bcc3f5244b9b6ab9c9bbef48bf2ff2b74",
+          "headerVersion": "4.0",
+          "concept": "FMA68213",
+          "representation": "BP8644",
+          "triangles": 228,
+          "bounds": [
+            [
+              -81.0032,
+              -53.4183,
+              1283.23
+            ],
+            [
+              -76.9031,
+              -41.4426,
+              1285.92
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4336,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0996154,
+          1.275,
+          0.0396431
+        ],
+        [
+          -0.028763,
+          1.32349,
+          0.0871675
+        ]
+      ]
+    },
+    {
+      "id": "FMA68228",
+      "representation": "BP8416",
+      "en": "left superior segmental bronchial tree",
+      "zh": "左上段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2448",
+          "file": "isa_BP3D_4.0_obj_99/FJ2448.obj",
+          "sha256": "201d4ee0da2f81dac62b087300300449a262c48d9d6972113cb83e23e4f39317",
+          "headerVersion": "4.0",
+          "concept": "FMA68228",
+          "representation": "BP8416",
+          "triangles": 444,
+          "bounds": [
+            [
+              35.9723,
+              -71.3321,
+              1242.57
+            ],
+            [
+              56.4458,
+              -34.5878,
+              1294.14
+            ]
+          ]
+        },
+        {
+          "element": "FJ2479",
+          "file": "isa_BP3D_4.0_obj_99/FJ2479.obj",
+          "sha256": "77f726d4956c9155cae75f5352049c1fdf4ac4bd9b1e7a92f44e4970ec56ccb5",
+          "headerVersion": "4.0",
+          "concept": "FMA68228",
+          "representation": "BP8416",
+          "triangles": 208,
+          "bounds": [
+            [
+              52.0146,
+              -57.7476,
+              1247.24
+            ],
+            [
+              80.9107,
+              -33.6608,
+              1265.12
+            ]
+          ]
+        },
+        {
+          "element": "FJ2480",
+          "file": "isa_BP3D_4.0_obj_99/FJ2480.obj",
+          "sha256": "4ddf97e132ab8c325cca39a95479187bad1d1dbc1f7c26e99b3e94cf18d654ea",
+          "headerVersion": "4.0",
+          "concept": "FMA68228",
+          "representation": "BP8416",
+          "triangles": 108,
+          "bounds": [
+            [
+              50.426,
+              -41.6283,
+              1267.52
+            ],
+            [
+              71.429,
+              -37.219,
+              1283.1
+            ]
+          ]
+        },
+        {
+          "element": "FJ2482",
+          "file": "isa_BP3D_4.0_obj_99/FJ2482.obj",
+          "sha256": "4e1eb82c6cf9088fc8562557f15765a6f97e1ea0f12aa170f76610bffe5d58f1",
+          "headerVersion": "4.0",
+          "concept": "FMA68228",
+          "representation": "BP8416",
+          "triangles": 104,
+          "bounds": [
+            [
+              68.9962,
+              -49.4554,
+              1240.93
+            ],
+            [
+              90.9075,
+              -36.2637,
+              1254.74
+            ]
+          ]
+        },
+        {
+          "element": "FJ2483",
+          "file": "isa_BP3D_4.0_obj_99/FJ2483.obj",
+          "sha256": "39804d6f47d0ef901d6560c1e5b626071635c81bcbb1f9504a0747a196f54de8",
+          "headerVersion": "4.0",
+          "concept": "FMA68228",
+          "representation": "BP8416",
+          "triangles": 92,
+          "bounds": [
+            [
+              51.0,
+              -54.0426,
+              1229.57
+            ],
+            [
+              65.6731,
+              -49.8066,
+              1243.25
+            ]
+          ]
+        },
+        {
+          "element": "FJ2484",
+          "file": "isa_BP3D_4.0_obj_99/FJ2484.obj",
+          "sha256": "2b30334b530f5e40e9606c00140cdeec93d55ae63c7bf96fb2d873bb838b2ce2",
+          "headerVersion": "4.0",
+          "concept": "FMA68228",
+          "representation": "BP8416",
+          "triangles": 128,
+          "bounds": [
+            [
+              48.2408,
+              -59.3183,
+              1227.59
+            ],
+            [
+              55.2609,
+              -45.5821,
+              1250.88
+            ]
+          ]
+        },
+        {
+          "element": "FJ2485",
+          "file": "isa_BP3D_4.0_obj_99/FJ2485.obj",
+          "sha256": "e8dcc572894d6e21e4d296596ffb28c5ec9db9681b9f77708e42c8fcda1b03a1",
+          "headerVersion": "4.0",
+          "concept": "FMA68228",
+          "representation": "BP8416",
+          "triangles": 60,
+          "bounds": [
+            [
+              47.7366,
+              -38.5209,
+              1278.36
+            ],
+            [
+              55.052,
+              -35.4604,
+              1291.2
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1144,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0359723,
+          1.22759,
+          0.0336608
+        ],
+        [
+          0.0909075,
+          1.29414,
+          0.0713321
+        ]
+      ]
+    },
+    {
+      "id": "FMA68216",
+      "representation": "BP7994",
+      "en": "right superior segmental bronchial tree",
+      "zh": "右上段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2459",
+          "file": "isa_BP3D_4.0_obj_99/FJ2459.obj",
+          "sha256": "ea4bd920db6b91d8c7f9881afa18582b4ec21c694846caf4b1132d6a1f3312c6",
+          "headerVersion": "4.0",
+          "concept": "FMA68216",
+          "representation": "BP7994",
+          "triangles": 516,
+          "bounds": [
+            [
+              -87.7648,
+              -81.4858,
+              1238.38
+            ],
+            [
+              -21.2625,
+              -24.1718,
+              1260.03
+            ]
+          ]
+        },
+        {
+          "element": "FJ2495",
+          "file": "isa_BP3D_4.0_obj_99/FJ2495.obj",
+          "sha256": "c387dc5b76d6f839e9c0047bd9349f928b5b4384a76fce6d4ef05a8d7145430d",
+          "headerVersion": "4.0",
+          "concept": "FMA68216",
+          "representation": "BP7994",
+          "triangles": 866,
+          "bounds": [
+            [
+              -45.6431,
+              -45.4711,
+              1261.84
+            ],
+            [
+              -30.8756,
+              -39.5697,
+              1281.77
+            ]
+          ]
+        },
+        {
+          "element": "FJ2496",
+          "file": "isa_BP3D_4.0_obj_99/FJ2496.obj",
+          "sha256": "fdfcbdd60c6982d4bfee828dc1bcc92b08bde73863f42c88101c50ec6c843f01",
+          "headerVersion": "4.0",
+          "concept": "FMA68216",
+          "representation": "BP7994",
+          "triangles": 2752,
+          "bounds": [
+            [
+              -61.4088,
+              -62.679,
+              1247.96
+            ],
+            [
+              -38.5486,
+              -32.8064,
+              1293.17
+            ]
+          ]
+        },
+        {
+          "element": "FJ2497",
+          "file": "isa_BP3D_4.0_obj_99/FJ2497.obj",
+          "sha256": "e71af6137117d7eb359119c339329c350bda17db85403886ad21cf16a9a8d5c8",
+          "headerVersion": "4.0",
+          "concept": "FMA68216",
+          "representation": "BP7994",
+          "triangles": 294,
+          "bounds": [
+            [
+              -63.433,
+              -38.5823,
+              1280.61
+            ],
+            [
+              -52.9278,
+              -34.0081,
+              1284.34
+            ]
+          ]
+        },
+        {
+          "element": "FJ2498",
+          "file": "isa_BP3D_4.0_obj_99/FJ2498.obj",
+          "sha256": "b2648a9b1be45ee9261bb320fee838d7b95769658fcdfb1464e5ca43d6c7d257",
+          "headerVersion": "4.0",
+          "concept": "FMA68216",
+          "representation": "BP7994",
+          "triangles": 660,
+          "bounds": [
+            [
+              -79.2566,
+              -44.3101,
+              1244.38
+            ],
+            [
+              -65.8255,
+              -36.1816,
+              1261.74
+            ]
+          ]
+        },
+        {
+          "element": "FJ2499",
+          "file": "isa_BP3D_4.0_obj_99/FJ2499.obj",
+          "sha256": "cb73a6b897622d020dcef8bea896d8fdbee786d91a8b3f55ea40b6adc6ea0b9d",
+          "headerVersion": "4.0",
+          "concept": "FMA68216",
+          "representation": "BP7994",
+          "triangles": 1456,
+          "bounds": [
+            [
+              -45.5781,
+              -47.9002,
+              1221.54
+            ],
+            [
+              -33.1221,
+              -33.6656,
+              1260.3
+            ]
+          ]
+        },
+        {
+          "element": "FJ2500",
+          "file": "isa_BP3D_4.0_obj_99/FJ2500.obj",
+          "sha256": "88c760b9acbd0258a8f2efab30b1815d37fd4100131ef89a8c2f74d93bce73f0",
+          "headerVersion": "4.0",
+          "concept": "FMA68216",
+          "representation": "BP7994",
+          "triangles": 266,
+          "bounds": [
+            [
+              -84.2691,
+              -41.1188,
+              1251.22
+            ],
+            [
+              -74.1819,
+              -37.1329,
+              1255.04
+            ]
+          ]
+        },
+        {
+          "element": "FJ2501",
+          "file": "isa_BP3D_4.0_obj_99/FJ2501.obj",
+          "sha256": "228b499713d8546651a7be3336ea7593619422f02291ec44bc70225aba26bc88",
+          "headerVersion": "4.0",
+          "concept": "FMA68216",
+          "representation": "BP7994",
+          "triangles": 554,
+          "bounds": [
+            [
+              -58.236,
+              -37.0298,
+              1229.4
+            ],
+            [
+              -39.997,
+              -28.296,
+              1241.65
+            ]
+          ]
+        },
+        {
+          "element": "FJ2502",
+          "file": "isa_BP3D_4.0_obj_99/FJ2502.obj",
+          "sha256": "40ba06950caf687cb557cb57d818770c9e320338b9b7f64c4327d18470305bc2",
+          "headerVersion": "4.0",
+          "concept": "FMA68216",
+          "representation": "BP7994",
+          "triangles": 352,
+          "bounds": [
+            [
+              -43.4871,
+              -39.7351,
+              1243.98
+            ],
+            [
+              -30.7606,
+              -31.7686,
+              1249.61
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 7716,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0877648,
+          1.22154,
+          0.0241718
+        ],
+        [
+          -0.0212625,
+          1.29317,
+          0.0814858
+        ]
+      ]
+    },
+    {
+      "id": "FMA68230",
+      "representation": "BP8759",
+      "en": "left medial basal segmental bronchial tree",
+      "zh": "左内侧底段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2442",
+          "file": "isa_BP3D_4.0_obj_99/FJ2442.obj",
+          "sha256": "bc51d812ad2ea24f2402eefea2c6eb9d0e32aa79b138e186387aaa1c3f1c6733",
+          "headerVersion": "4.0",
+          "concept": "FMA68230",
+          "representation": "BP8759",
+          "triangles": 730,
+          "bounds": [
+            [
+              62.6008,
+              -130.53,
+              1145.87
+            ],
+            [
+              121.243,
+              -63.472,
+              1231.13
+            ]
+          ]
+        },
+        {
+          "element": "FJ2537",
+          "file": "isa_BP3D_4.0_obj_99/FJ2537.obj",
+          "sha256": "8e03243a100fbc698957424c4706860caf7bd526408cf443f821fbd5dc7a1e79",
+          "headerVersion": "4.0",
+          "concept": "FMA68230",
+          "representation": "BP8759",
+          "triangles": 92,
+          "bounds": [
+            [
+              107.191,
+              -118.612,
+              1159.56
+            ],
+            [
+              122.877,
+              -100.795,
+              1171.05
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 822,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0626008,
+          1.14587,
+          0.063472
+        ],
+        [
+          0.122877,
+          1.23113,
+          0.13053
+        ]
+      ]
+    },
+    {
+      "id": "FMA68218",
+      "representation": "BP7932",
+      "en": "right medial basal segmental bronchial tree",
+      "zh": "右内侧底段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2456",
+          "file": "isa_BP3D_4.0_obj_99/FJ2456.obj",
+          "sha256": "11bc77220aa255d6c9113961c1b9fd5863db69ae2777b29cddd52c2d98857395",
+          "headerVersion": "4.0",
+          "concept": "FMA68218",
+          "representation": "BP7932",
+          "triangles": 170,
+          "bounds": [
+            [
+              -38.078,
+              -97.8208,
+              1212.44
+            ],
+            [
+              -8.74452,
+              -72.8107,
+              1245.67
+            ]
+          ]
+        },
+        {
+          "element": "FJ2488",
+          "file": "isa_BP3D_4.0_obj_99/FJ2488.obj",
+          "sha256": "eebcabdd63209da3353897f8f9748b6048ca28cabdd3ec1b4d04aca7ce0ce502",
+          "headerVersion": "4.0",
+          "concept": "FMA68218",
+          "representation": "BP7932",
+          "triangles": 732,
+          "bounds": [
+            [
+              -24.0682,
+              -98.9125,
+              1198.17
+            ],
+            [
+              -10.9956,
+              -86.4079,
+              1228.16
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 902,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.038078,
+          1.1981699,
+          0.0728107
+        ],
+        [
+          -0.0087445,
+          1.24567,
+          0.0989125
+        ]
+      ]
+    },
+    {
+      "id": "FMA68231",
+      "representation": "BP8011",
+      "en": "left anterior basal segmental bronchial tree",
+      "zh": "左前底段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2535",
+          "file": "isa_BP3D_4.0_obj_99/FJ2535.obj",
+          "sha256": "6c089609b2d36d55db6e0ac7cd590214ac6ead4429da1775000a629fa97ffafe",
+          "headerVersion": "4.0",
+          "concept": "FMA68231",
+          "representation": "BP8011",
+          "triangles": 296,
+          "bounds": [
+            [
+              75.1797,
+              -104.831,
+              1196.77
+            ],
+            [
+              118.576,
+              -75.5809,
+              1215.23
+            ]
+          ]
+        },
+        {
+          "element": "FJ2536",
+          "file": "isa_BP3D_4.0_obj_99/FJ2536.obj",
+          "sha256": "c565c8063ed012f814b91202787659500e4a3f035e68127293ec3bd9432f42d2",
+          "headerVersion": "4.0",
+          "concept": "FMA68231",
+          "representation": "BP8011",
+          "triangles": 298,
+          "bounds": [
+            [
+              94.4959,
+              -141.727,
+              1162.08
+            ],
+            [
+              111.326,
+              -90.3111,
+              1202.55
+            ]
+          ]
+        },
+        {
+          "element": "FJ2538",
+          "file": "isa_BP3D_4.0_obj_99/FJ2538.obj",
+          "sha256": "d71f39d2fb6bcfabb520c2fff4d248699c0cdd459801b6972078b7d0fc5cfff7",
+          "headerVersion": "4.0",
+          "concept": "FMA68231",
+          "representation": "BP8011",
+          "triangles": 138,
+          "bounds": [
+            [
+              102.782,
+              -102.623,
+              1134.99
+            ],
+            [
+              120.672,
+              -96.6493,
+              1176.15
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 732,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0751797,
+          1.13499,
+          0.0755809
+        ],
+        [
+          0.120672,
+          1.21523,
+          0.141727
+        ]
+      ]
+    },
+    {
+      "id": "FMA68321",
+      "representation": "BP8250",
+      "en": "right anterior basal segmental bronchial tree",
+      "zh": "右前底段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2452",
+          "file": "isa_BP3D_4.0_obj_99/FJ2452.obj",
+          "sha256": "51234a7126a0c868e48b1ec19d9c93334e4a086c3c9d007b7e69063e756ab68d",
+          "headerVersion": "4.0",
+          "concept": "FMA68321",
+          "representation": "BP8250",
+          "triangles": 528,
+          "bounds": [
+            [
+              -105.754,
+              -81.1298,
+              1199.99
+            ],
+            [
+              -35.0881,
+              -54.1487,
+              1237.57
+            ]
+          ]
+        },
+        {
+          "element": "FJ2493",
+          "file": "isa_BP3D_4.0_obj_99/FJ2493.obj",
+          "sha256": "813a6c73e92d60ed208d80f796b50846b94f6fd70cb6a946529ad403664ed6e0",
+          "headerVersion": "4.0",
+          "concept": "FMA68321",
+          "representation": "BP8250",
+          "triangles": 1428,
+          "bounds": [
+            [
+              -116.54,
+              -89.0571,
+              1187.16
+            ],
+            [
+              -78.8735,
+              -71.0884,
+              1206.4
+            ]
+          ]
+        },
+        {
+          "element": "FJ2494",
+          "file": "isa_BP3D_4.0_obj_99/FJ2494.obj",
+          "sha256": "c9e48627d2f0ad7165889c63a87597776dd5b23f8be4d7c06625504e416d90d0",
+          "headerVersion": "4.0",
+          "concept": "FMA68321",
+          "representation": "BP8250",
+          "triangles": 304,
+          "bounds": [
+            [
+              -110.116,
+              -94.9009,
+              1180.45
+            ],
+            [
+              -104.916,
+              -82.2665,
+              1192.35
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2260,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.11654,
+          1.18045,
+          0.0541487
+        ],
+        [
+          -0.0350881,
+          1.23757,
+          0.0949009
+        ]
+      ]
+    },
+    {
+      "id": "FMA68232",
+      "representation": "BP9045",
+      "en": "left lateral basal segmental bronchial tree",
+      "zh": "左外侧底段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2445",
+          "file": "isa_BP3D_4.0_obj_99/FJ2445.obj",
+          "sha256": "e71aa37f1e3d4a069774210afa8b17b2fa3499951299cd593c52e71658fc18b1",
+          "headerVersion": "4.0",
+          "concept": "FMA68232",
+          "representation": "BP9045",
+          "triangles": 626,
+          "bounds": [
+            [
+              66.7749,
+              -92.7563,
+              1134.11
+            ],
+            [
+              121.353,
+              -58.7962,
+              1219.21
+            ]
+          ]
+        },
+        {
+          "element": "FJ2532",
+          "file": "isa_BP3D_4.0_obj_99/FJ2532.obj",
+          "sha256": "92862eaa815405b9f6ed17f8c127f7acc53e888133fdd74262f15a59b122b62f",
+          "headerVersion": "4.0",
+          "concept": "FMA68232",
+          "representation": "BP9045",
+          "triangles": 278,
+          "bounds": [
+            [
+              89.0665,
+              -66.0168,
+              1128.09
+            ],
+            [
+              107.04,
+              -50.2637,
+              1185.76
+            ]
+          ]
+        },
+        {
+          "element": "FJ2533",
+          "file": "isa_BP3D_4.0_obj_99/FJ2533.obj",
+          "sha256": "c403c6f469adf1843623dfe644cfffe43a31308286628a3f6ecd31b694648d8a",
+          "headerVersion": "4.0",
+          "concept": "FMA68232",
+          "representation": "BP9045",
+          "triangles": 154,
+          "bounds": [
+            [
+              106.474,
+              -77.4133,
+              1124.85
+            ],
+            [
+              115.587,
+              -64.6351,
+              1158.89
+            ]
+          ]
+        },
+        {
+          "element": "FJ2534",
+          "file": "isa_BP3D_4.0_obj_99/FJ2534.obj",
+          "sha256": "bd6730802541962a496902ad7e18b954b4126462c2d236bae7fdf7b3f4993b91",
+          "headerVersion": "4.0",
+          "concept": "FMA68232",
+          "representation": "BP9045",
+          "triangles": 68,
+          "bounds": [
+            [
+              99.3383,
+              -59.2374,
+              1141.34
+            ],
+            [
+              104.32,
+              -41.169,
+              1156.77
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1126,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0667749,
+          1.12485,
+          0.041169
+        ],
+        [
+          0.121353,
+          1.21921,
+          0.0927563
+        ]
+      ]
+    },
+    {
+      "id": "FMA68220",
+      "representation": "BP8090",
+      "en": "right lateral basal segmental bronchial tree",
+      "zh": "右外侧底段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2455",
+          "file": "isa_BP3D_4.0_obj_99/FJ2455.obj",
+          "sha256": "7899aef53d9ccc0e13e93eeb80349e95c06cc36a349ab300ab98099842fda313",
+          "headerVersion": "4.0",
+          "concept": "FMA68220",
+          "representation": "BP8090",
+          "triangles": 650,
+          "bounds": [
+            [
+              -113.667,
+              -77.3136,
+              1144.68
+            ],
+            [
+              -38.3642,
+              -61.6403,
+              1229.7
+            ]
+          ]
+        },
+        {
+          "element": "FJ2490",
+          "file": "isa_BP3D_4.0_obj_99/FJ2490.obj",
+          "sha256": "d39b1725cb8defc8210d2645c94aa7f7f3ffff3863c6cde05c97d04747c63372",
+          "headerVersion": "4.0",
+          "concept": "FMA68220",
+          "representation": "BP8090",
+          "triangles": 566,
+          "bounds": [
+            [
+              -102.07,
+              -72.595,
+              1141.87
+            ],
+            [
+              -95.8706,
+              -61.5119,
+              1159.79
+            ]
+          ]
+        },
+        {
+          "element": "FJ2491",
+          "file": "isa_BP3D_4.0_obj_99/FJ2491.obj",
+          "sha256": "5c22483db26f56d4b097d012ed12bc61a00502d41baa17c1bb26c2dab97ac279",
+          "headerVersion": "4.0",
+          "concept": "FMA68220",
+          "representation": "BP8090",
+          "triangles": 1440,
+          "bounds": [
+            [
+              -102.379,
+              -67.9031,
+              1183.39
+            ],
+            [
+              -65.8334,
+              -59.7242,
+              1193.22
+            ]
+          ]
+        },
+        {
+          "element": "FJ2492",
+          "file": "isa_BP3D_4.0_obj_99/FJ2492.obj",
+          "sha256": "b2783046aca8f1b500d9bc768841f651d1f7b1fcbcdf11877addd59fd74ed62d",
+          "headerVersion": "4.0",
+          "concept": "FMA68220",
+          "representation": "BP8090",
+          "triangles": 272,
+          "bounds": [
+            [
+              -98.2257,
+              -71.6008,
+              1179.46
+            ],
+            [
+              -87.4266,
+              -63.3622,
+              1186.58
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2928,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.113667,
+          1.14187,
+          0.0597242
+        ],
+        [
+          -0.0383642,
+          1.2297,
+          0.0773136
+        ]
+      ]
+    },
+    {
+      "id": "FMA68233",
+      "representation": "BP8584",
+      "en": "left posterior basal segmental bronchial tree",
+      "zh": "左后底段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2446",
+          "file": "isa_BP3D_4.0_obj_99/FJ2446.obj",
+          "sha256": "8dc60e920e7e8381dd82535a5333def62fb66222a408884763f9d2e7098558e8",
+          "headerVersion": "4.0",
+          "concept": "FMA68233",
+          "representation": "BP8584",
+          "triangles": 722,
+          "bounds": [
+            [
+              61.2774,
+              -71.0844,
+              1129.68
+            ],
+            [
+              78.6843,
+              -30.206,
+              1231.34
+            ]
+          ]
+        },
+        {
+          "element": "FJ2527",
+          "file": "isa_BP3D_4.0_obj_99/FJ2527.obj",
+          "sha256": "29ca67503ae10344e8943abe4d111d9eb5c9e450baffd6de3aee5d83afc52898",
+          "headerVersion": "4.0",
+          "concept": "FMA68233",
+          "representation": "BP8584",
+          "triangles": 210,
+          "bounds": [
+            [
+              36.5772,
+              -52.6672,
+              1146.29
+            ],
+            [
+              78.4471,
+              -35.3738,
+              1183.84
+            ]
+          ]
+        },
+        {
+          "element": "FJ2528",
+          "file": "isa_BP3D_4.0_obj_99/FJ2528.obj",
+          "sha256": "a295ca412e7dba684334d200486b88c20ff7bbd4d8763f9cb80d3239ff618962",
+          "headerVersion": "4.0",
+          "concept": "FMA68233",
+          "representation": "BP8584",
+          "triangles": 256,
+          "bounds": [
+            [
+              64.0595,
+              -63.3898,
+              1185.83
+            ],
+            [
+              75.3753,
+              -20.3139,
+              1212.26
+            ]
+          ]
+        },
+        {
+          "element": "FJ2529",
+          "file": "isa_BP3D_4.0_obj_99/FJ2529.obj",
+          "sha256": "0e6ab42b97026f864fd018b3a3f509fa517dd0661eaeedc2215b1c5b8da1ca10",
+          "headerVersion": "4.0",
+          "concept": "FMA68233",
+          "representation": "BP8584",
+          "triangles": 106,
+          "bounds": [
+            [
+              70.028,
+              -40.2476,
+              1135.48
+            ],
+            [
+              83.4517,
+              -28.8156,
+              1151.69
+            ]
+          ]
+        },
+        {
+          "element": "FJ2530",
+          "file": "isa_BP3D_4.0_obj_99/FJ2530.obj",
+          "sha256": "a4856584443eec3b22fad547a5a0d8c9bfd711d2ffcd738ffdc08ebfa23774ed",
+          "headerVersion": "4.0",
+          "concept": "FMA68233",
+          "representation": "BP8584",
+          "triangles": 108,
+          "bounds": [
+            [
+              57.9141,
+              -42.8948,
+              1159.49
+            ],
+            [
+              68.0928,
+              -29.0834,
+              1191.33
+            ]
+          ]
+        },
+        {
+          "element": "FJ2531",
+          "file": "isa_BP3D_4.0_obj_99/FJ2531.obj",
+          "sha256": "f67551f4ca2f07d82dd7993a0c749301cbac7d2c7fcfab51062f3db8d7fca4e5",
+          "headerVersion": "4.0",
+          "concept": "FMA68233",
+          "representation": "BP8584",
+          "triangles": 58,
+          "bounds": [
+            [
+              47.6707,
+              -40.3867,
+              1143.9
+            ],
+            [
+              52.2586,
+              -32.018,
+              1155.76
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1460,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0365772,
+          1.12968,
+          0.0203139
+        ],
+        [
+          0.0834517,
+          1.2313401,
+          0.0710844
+        ]
+      ]
+    },
+    {
+      "id": "FMA68221",
+      "representation": "BP7919",
+      "en": "right posterior basal segmental bronchial tree",
+      "zh": "右后底段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2457",
+          "file": "isa_BP3D_4.0_obj_99/FJ2457.obj",
+          "sha256": "9f7a23828b505afd7d539f01174c62b7bca61157685514966681bd4f2d16fa75",
+          "headerVersion": "4.0",
+          "concept": "FMA68221",
+          "representation": "BP7919",
+          "triangles": 654,
+          "bounds": [
+            [
+              -57.3567,
+              -74.9853,
+              1137.46
+            ],
+            [
+              -37.0189,
+              -40.6226,
+              1229.39
+            ]
+          ]
+        },
+        {
+          "element": "FJ2470",
+          "file": "isa_BP3D_4.0_obj_99/FJ2470.obj",
+          "sha256": "e0fb16cc3bec279ecc12753f252b2c467bae6b64013ede3f50692dbe64869741",
+          "headerVersion": "4.0",
+          "concept": "FMA68221",
+          "representation": "BP7919",
+          "triangles": 846,
+          "bounds": [
+            [
+              -50.0789,
+              -61.2271,
+              1171.02
+            ],
+            [
+              -34.1872,
+              -41.1106,
+              1196.59
+            ]
+          ]
+        },
+        {
+          "element": "FJ2481",
+          "file": "isa_BP3D_4.0_obj_99/FJ2481.obj",
+          "sha256": "88777bfc63852001c87dc76140a9fd21cca2c442ab1c75665834b2e30dca8d5e",
+          "headerVersion": "4.0",
+          "concept": "FMA68221",
+          "representation": "BP7919",
+          "triangles": 344,
+          "bounds": [
+            [
+              -51.1637,
+              -45.2308,
+              1135.71
+            ],
+            [
+              -43.7751,
+              -33.8716,
+              1145.58
+            ]
+          ]
+        },
+        {
+          "element": "FJ2486",
+          "file": "isa_BP3D_4.0_obj_99/FJ2486.obj",
+          "sha256": "f9b4a48c1fd863e2c4ade29f84720b33919254fb3e7be785745e5bf8b4ec82c3",
+          "headerVersion": "4.0",
+          "concept": "FMA68221",
+          "representation": "BP7919",
+          "triangles": 248,
+          "bounds": [
+            [
+              -43.5387,
+              -50.664,
+              1169.31
+            ],
+            [
+              -41.4173,
+              -37.1814,
+              1180.24
+            ]
+          ]
+        },
+        {
+          "element": "FJ2487",
+          "file": "isa_BP3D_4.0_obj_99/FJ2487.obj",
+          "sha256": "626662647263385c1deab88886e727fca24eed23fde030828bb8b277232f38df",
+          "headerVersion": "4.0",
+          "concept": "FMA68221",
+          "representation": "BP7919",
+          "triangles": 1448,
+          "bounds": [
+            [
+              -83.2905,
+              -54.5187,
+              1150.74
+            ],
+            [
+              -52.3029,
+              -24.457,
+              1174.65
+            ]
+          ]
+        },
+        {
+          "element": "FJ2489",
+          "file": "isa_BP3D_4.0_obj_99/FJ2489.obj",
+          "sha256": "51be3665b8d2885b05c01c86282e35a6be2ff462cd3c3403f562d6c5f40f6f1e",
+          "headerVersion": "4.0",
+          "concept": "FMA68221",
+          "representation": "BP7919",
+          "triangles": 618,
+          "bounds": [
+            [
+              -72.363,
+              -44.2966,
+              1145.1
+            ],
+            [
+              -59.9378,
+              -27.169,
+              1163.05
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4158,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0832905,
+          1.13571,
+          0.024457
+        ],
+        [
+          -0.0341872,
+          1.22939,
+          0.0749853
+        ]
+      ]
+    },
+    {
+      "id": "FMA68215",
+      "representation": "BP7978",
+      "en": "lateral segmental bronchial tree",
+      "zh": "右外侧段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2449",
+          "file": "isa_BP3D_4.0_obj_99/FJ2449.obj",
+          "sha256": "c09ed9a31756af86e1b5a2b51e61583730ed9e8b933c5e2113a3169d55075c9f",
+          "headerVersion": "4.0",
+          "concept": "FMA68215",
+          "representation": "BP7978",
+          "triangles": 858,
+          "bounds": [
+            [
+              -111.962,
+              -132.721,
+              1189.71
+            ],
+            [
+              -25.8977,
+              -77.0711,
+              1253.57
+            ]
+          ]
+        },
+        {
+          "element": "FJ2503",
+          "file": "isa_BP3D_4.0_obj_99/FJ2503.obj",
+          "sha256": "5d66003b125e4560a49b825a1fa877e48628f9ef5f9d1291e05b8c64f819ade8",
+          "headerVersion": "4.0",
+          "concept": "FMA68215",
+          "representation": "BP7978",
+          "triangles": 734,
+          "bounds": [
+            [
+              -95.2712,
+              -144.783,
+              1189.08
+            ],
+            [
+              -86.1457,
+              -125.07,
+              1203.74
+            ]
+          ]
+        },
+        {
+          "element": "FJ2504",
+          "file": "isa_BP3D_4.0_obj_99/FJ2504.obj",
+          "sha256": "77c70373a4a732c9afcef939a6ae345cb55a96904637713f23dcab7cd9064fa2",
+          "headerVersion": "4.0",
+          "concept": "FMA68215",
+          "representation": "BP7978",
+          "triangles": 2456,
+          "bounds": [
+            [
+              -113.986,
+              -115.201,
+              1214.81
+            ],
+            [
+              -59.35,
+              -100.426,
+              1231.48
+            ]
+          ]
+        },
+        {
+          "element": "FJ2505",
+          "file": "isa_BP3D_4.0_obj_99/FJ2505.obj",
+          "sha256": "904372af9f33acdc31c0829941f0532015c08e581083b92881f1a3569e6c914b",
+          "headerVersion": "4.0",
+          "concept": "FMA68215",
+          "representation": "BP7978",
+          "triangles": 472,
+          "bounds": [
+            [
+              -106.596,
+              -106.129,
+              1226.33
+            ],
+            [
+              -95.1555,
+              -96.0838,
+              1235.76
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4520,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.113986,
+          1.18908,
+          0.0770711
+        ],
+        [
+          -0.0258977,
+          1.25357,
+          0.144783
+        ]
+      ]
+    },
+    {
+      "id": "FMA68214",
+      "representation": "BP8364",
+      "en": "medial segmental bronchial tree",
+      "zh": "右内侧段支气管树",
+      "side": "right",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2451",
+          "file": "isa_BP3D_4.0_obj_99/FJ2451.obj",
+          "sha256": "50114ca61549ce9bd6859f9f316c732361601e7a2d5746177af0c03da660afe9",
+          "headerVersion": "4.0",
+          "concept": "FMA68214",
+          "representation": "BP8364",
+          "triangles": 514,
+          "bounds": [
+            [
+              -54.8792,
+              -157.252,
+              1180.26
+            ],
+            [
+              -34.5695,
+              -97.0311,
+              1235.5
+            ]
+          ]
+        },
+        {
+          "element": "FJ2506",
+          "file": "isa_BP3D_4.0_obj_99/FJ2506.obj",
+          "sha256": "b9a0ad049ec79d3f142b3bbcc555d3230a83ea3068191db88054dafe978813ec",
+          "headerVersion": "4.0",
+          "concept": "FMA68214",
+          "representation": "BP8364",
+          "triangles": 2482,
+          "bounds": [
+            [
+              -78.6789,
+              -165.508,
+              1203.65
+            ],
+            [
+              -48.2657,
+              -121.644,
+              1218.39
+            ]
+          ]
+        },
+        {
+          "element": "FJ2507",
+          "file": "isa_BP3D_4.0_obj_99/FJ2507.obj",
+          "sha256": "fc94150aa12b6aaec61c00a31c117e219d9ce2dc0e9613d7ada15240b2255538",
+          "headerVersion": "4.0",
+          "concept": "FMA68214",
+          "representation": "BP8364",
+          "triangles": 1516,
+          "bounds": [
+            [
+              -54.3328,
+              -166.831,
+              1203.82
+            ],
+            [
+              -39.2373,
+              -132.044,
+              1219.36
+            ]
+          ]
+        },
+        {
+          "element": "FJ2508",
+          "file": "isa_BP3D_4.0_obj_99/FJ2508.obj",
+          "sha256": "de7dde0194b7c13164dfaffc5433cbaba1f0bb6ac26a2bc8880c57e3fa5410f8",
+          "headerVersion": "4.0",
+          "concept": "FMA68214",
+          "representation": "BP8364",
+          "triangles": 834,
+          "bounds": [
+            [
+              -63.4136,
+              -173.81,
+              1196.58
+            ],
+            [
+              -53.076,
+              -150.734,
+              1207.88
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 5346,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0786789,
+          1.1802599,
+          0.0970311
+        ],
+        [
+          -0.0345695,
+          1.2355,
+          0.17381
+        ]
+      ]
+    },
+    {
+      "id": "FMA68226",
+      "representation": "BP8806",
+      "en": "superior lingular bronchial tree",
+      "zh": "左上舌段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2476",
+          "file": "isa_BP3D_4.0_obj_99/FJ2476.obj",
+          "sha256": "21f977c5fd65f70e57a3d8b576933323a238036507a623db9e75c4ddfa2b221a",
+          "headerVersion": "4.0",
+          "concept": "FMA68226",
+          "representation": "BP8806",
+          "triangles": 136,
+          "bounds": [
+            [
+              85.9633,
+              -99.3353,
+              1244.33
+            ],
+            [
+              108.945,
+              -79.9226,
+              1257.03
+            ]
+          ]
+        },
+        {
+          "element": "FJ2477",
+          "file": "isa_BP3D_4.0_obj_99/FJ2477.obj",
+          "sha256": "90b4398366d678393619c9a55c736b6c5e03dc9e0da36b07fe91891ffadee9f7",
+          "headerVersion": "4.0",
+          "concept": "FMA68226",
+          "representation": "BP8806",
+          "triangles": 74,
+          "bounds": [
+            [
+              103.303,
+              -117.1,
+              1227.12
+            ],
+            [
+              113.366,
+              -109.811,
+              1232.77
+            ]
+          ]
+        },
+        {
+          "element": "FJ2478",
+          "file": "isa_BP3D_4.0_obj_99/FJ2478.obj",
+          "sha256": "b24fd9d274ab3f1ea4e96dc9befad0e2386ede346f0fe41573c82c519da31c76",
+          "headerVersion": "4.0",
+          "concept": "FMA68226",
+          "representation": "BP8806",
+          "triangles": 88,
+          "bounds": [
+            [
+              102.152,
+              -88.316,
+              1245.32
+            ],
+            [
+              111.562,
+              -80.7618,
+              1252.2
+            ]
+          ]
+        },
+        {
+          "element": "FJ2540",
+          "file": "isa_BP3D_4.0_obj_99/FJ2540.obj",
+          "sha256": "ae0398ac0c26ef5e08c63fa38ff34589672b6d66a168c91282b520f5720f115f",
+          "headerVersion": "4.0",
+          "concept": "FMA68226",
+          "representation": "BP8806",
+          "triangles": 366,
+          "bounds": [
+            [
+              73.2577,
+              -131.062,
+              1221.88
+            ],
+            [
+              108.281,
+              -88.2066,
+              1255.4
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 664,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0732577,
+          1.22188,
+          0.0799226
+        ],
+        [
+          0.113366,
+          1.25703,
+          0.131062
+        ]
+      ]
+    },
+    {
+      "id": "FMA68227",
+      "representation": "BP9109",
+      "en": "inferior lingular bronchial tree",
+      "zh": "左下舌段支气管树",
+      "side": "left",
+      "layer": "organ",
+      "region": "airway",
+      "joint": "segment",
+      "sources": [
+        {
+          "element": "FJ2441",
+          "file": "isa_BP3D_4.0_obj_99/FJ2441.obj",
+          "sha256": "78f24a885a88a4383f9c378d7d583fb8f9026b206b87620006f6befaca859f99",
+          "headerVersion": "4.0",
+          "concept": "FMA68227",
+          "representation": "BP9109",
+          "triangles": 1134,
+          "bounds": [
+            [
+              52.3373,
+              -177.871,
+              1170.73
+            ],
+            [
+              90.6222,
+              -73.7573,
+              1267.04
+            ]
+          ]
+        },
+        {
+          "element": "FJ2475",
+          "file": "isa_BP3D_4.0_obj_99/FJ2475.obj",
+          "sha256": "9f0665066bf8f5175e21c836b3860533cc9928bff056ed662fb7f160765984a1",
+          "headerVersion": "4.0",
+          "concept": "FMA68227",
+          "representation": "BP9109",
+          "triangles": 214,
+          "bounds": [
+            [
+              81.4221,
+              -153.47,
+              1189.98
+            ],
+            [
+              104.394,
+              -118.927,
+              1212.83
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1348,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0523373,
+          1.17073,
+          0.0737573
+        ],
+        [
+          0.104394,
+          1.26704,
+          0.177871
+        ]
+      ]
+    },
+    {
+      "id": "FMA13365",
+      "representation": "BP8727",
+      "en": "caudate lobe of liver",
+      "zh": "肝尾状叶",
+      "side": "midline",
+      "layer": "organ",
+      "region": "liver",
+      "joint": "hepatic",
+      "sources": [
+        {
+          "element": "FJ2816",
+          "file": "isa_BP3D_4.0_obj_99/FJ2816.obj",
+          "sha256": "4e7215a434bab54d6c61a633fbda72a0fb64fd97304aecde649bca5f8f6f76f6",
+          "headerVersion": "4.0",
+          "concept": "FMA13365",
+          "representation": "BP8727",
+          "triangles": 5020,
+          "bounds": [
+            [
+              -33.827,
+              -140.356,
+              1093.74
+            ],
+            [
+              11.2576,
+              -104.528,
+              1168.55
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 5020,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.033827,
+          1.09374,
+          0.104528
+        ],
+        [
+          0.0112576,
+          1.16855,
+          0.140356
+        ]
+      ]
+    },
+    {
+      "id": "FMA7202",
+      "representation": "BP9029",
+      "en": "gallbladder",
+      "zh": "胆囊",
+      "side": "midline",
+      "layer": "organ",
+      "region": "liver",
+      "joint": "biliary",
+      "sources": [
+        {
+          "element": "FJ2817",
+          "file": "isa_BP3D_4.0_obj_99/FJ2817.obj",
+          "sha256": "022a9ac8031f4a803cac14d57676149dcbde5ace5a9d58bee7da08224fdec337",
+          "headerVersion": "4.0",
+          "concept": "FMA7202",
+          "representation": "BP9029",
+          "triangles": 2396,
+          "bounds": [
+            [
+              -63.2817,
+              -178.56,
+              1051.07
+            ],
+            [
+              -26.8404,
+              -130.151,
+              1091.48
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2396,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0632817,
+          1.05107,
+          0.130151
+        ],
+        [
+          -0.0268404,
+          1.09148,
+          0.17856
+        ]
+      ]
+    },
+    {
+      "id": "FMA15739",
+      "representation": "BP8890",
+      "en": "hepatovenous segment ii",
+      "zh": "肝分块（源号 II）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "liver",
+      "joint": "hepatic",
+      "sources": [
+        {
+          "element": "FJ2818",
+          "file": "isa_BP3D_4.0_obj_99/FJ2818.obj",
+          "sha256": "fcd8e7dacadf1ad273233fae8d8a780c2b3a26e36404cb734be40e90b7ff07d5",
+          "headerVersion": "4.0",
+          "concept": "FMA15739",
+          "representation": "BP8890",
+          "triangles": 14326,
+          "bounds": [
+            [
+              2.52503,
+              -200.039,
+              1119.62
+            ],
+            [
+              94.3668,
+              -91.5573,
+              1173.09
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 14326,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.002525,
+          1.11962,
+          0.0915573
+        ],
+        [
+          0.0943668,
+          1.17309,
+          0.200039
+        ]
+      ]
+    },
+    {
+      "id": "FMA15741",
+      "representation": "BP8982",
+      "en": "hepatovenous segment iii",
+      "zh": "肝分块（源号 III）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "liver",
+      "joint": "hepatic",
+      "sources": [
+        {
+          "element": "FJ2819",
+          "file": "isa_BP3D_4.0_obj_99/FJ2819.obj",
+          "sha256": "130b648d0ffa0f054bb684bea1ecfbe74e980b709cb9628dea7268dbe0429c25",
+          "headerVersion": "4.0",
+          "concept": "FMA15741",
+          "representation": "BP8982",
+          "triangles": 10326,
+          "bounds": [
+            [
+              -1.59219,
+              -202.413,
+              1086.57
+            ],
+            [
+              73.4476,
+              -119.538,
+              1153.18
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 10326,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0015922,
+          1.08657,
+          0.119538
+        ],
+        [
+          0.0734476,
+          1.15318,
+          0.202413
+        ]
+      ]
+    },
+    {
+      "id": "FMA15742",
+      "representation": "BP8871",
+      "en": "hepatovenous segment iv",
+      "zh": "肝分块（源号 IV）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "liver",
+      "joint": "hepatic",
+      "sources": [
+        {
+          "element": "FJ2820",
+          "file": "isa_BP3D_4.0_obj_99/FJ2820.obj",
+          "sha256": "d713d97020a95885016feedf51a5e4e302624a6aaa5ca69f481c1f9f72088397",
+          "headerVersion": "4.0",
+          "concept": "FMA15742",
+          "representation": "BP8871",
+          "triangles": 17942,
+          "bounds": [
+            [
+              -46.3087,
+              -200.539,
+              1060.81
+            ],
+            [
+              11.4549,
+              -120.754,
+              1179.37
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 17934,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0463087,
+          1.06081,
+          0.120754
+        ],
+        [
+          0.0114549,
+          1.17937,
+          0.200539
+        ]
+      ]
+    },
+    {
+      "id": "FMA15743",
+      "representation": "BP8976",
+      "en": "hepatovenous segment v",
+      "zh": "肝分块（源号 V）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "liver",
+      "joint": "hepatic",
+      "sources": [
+        {
+          "element": "FJ2821",
+          "file": "isa_BP3D_4.0_obj_99/FJ2821.obj",
+          "sha256": "100a3376f84771f90ea7a4d52cffdd5024c4df9aece2b224b0272437e74e980f",
+          "headerVersion": "4.0",
+          "concept": "FMA15743",
+          "representation": "BP8976",
+          "triangles": 11442,
+          "bounds": [
+            [
+              -104.585,
+              -198.69,
+              1046.42
+            ],
+            [
+              -26.3054,
+              -107.889,
+              1116.09
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 11440,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.104585,
+          1.04642,
+          0.107889
+        ],
+        [
+          -0.0263054,
+          1.1160901,
+          0.19869
+        ]
+      ]
+    },
+    {
+      "id": "FMA15744",
+      "representation": "BP9210",
+      "en": "hepatovenous segment vi",
+      "zh": "肝分块（源号 VI）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "liver",
+      "joint": "hepatic",
+      "sources": [
+        {
+          "element": "FJ2822",
+          "file": "isa_BP3D_4.0_obj_99/FJ2822.obj",
+          "sha256": "105de465decc41081da62f360c2b9aec0a27148b7a01dd31c5bbfec3ea337e95",
+          "headerVersion": "4.0",
+          "concept": "FMA15744",
+          "representation": "BP9210",
+          "triangles": 19450,
+          "bounds": [
+            [
+              -114.575,
+              -164.947,
+              1027.96
+            ],
+            [
+              -21.4193,
+              -44.5192,
+              1110.48
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 19450,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.114575,
+          1.0279599,
+          0.0445192
+        ],
+        [
+          -0.0214193,
+          1.11048,
+          0.164947
+        ]
+      ]
+    },
+    {
+      "id": "FMA15746",
+      "representation": "BP8866",
+      "en": "hepatovenous segment viii",
+      "zh": "肝分块（源号 VIII，含两片）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "liver",
+      "joint": "hepatic",
+      "sources": [
+        {
+          "element": "FJ2823",
+          "file": "isa_BP3D_4.0_obj_99/FJ2823.obj",
+          "sha256": "2ef5b915f9181369596c247224e1f4382a71ad8bb94ea17c6a9d96c8a9257eb1",
+          "headerVersion": "4.0",
+          "concept": "FMA15746",
+          "representation": "BP8866",
+          "triangles": 19156,
+          "bounds": [
+            [
+              -115.064,
+              -151.812,
+              1090.15
+            ],
+            [
+              -20.192,
+              -43.3287,
+              1174.84
+            ]
+          ]
+        },
+        {
+          "element": "FJ2824",
+          "file": "isa_BP3D_4.0_obj_99/FJ2824.obj",
+          "sha256": "1aeae975b3da57d2f929c4ee67df88db7bc1850e3e9fca523b16ef0f1e55ca6d",
+          "headerVersion": "4.0",
+          "concept": "FMA15746",
+          "representation": "BP8866",
+          "triangles": 21592,
+          "bounds": [
+            [
+              -109.329,
+              -198.73,
+              1108.18
+            ],
+            [
+              -17.5186,
+              -70.8945,
+              1183.14
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 40748,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.115064,
+          1.09015,
+          0.0433287
+        ],
+        [
+          -0.0175186,
+          1.18314,
+          0.19873
+        ]
+      ]
+    },
+    {
+      "id": "FMA7196",
+      "representation": "BP8804",
+      "en": "spleen",
+      "zh": "脾",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "visceral",
+      "sources": [
+        {
+          "element": "FJ2561",
+          "file": "isa_BP3D_4.0_obj_99/FJ2561.obj",
+          "sha256": "2ab0e4e28b69eac95dc371c899b27d6eacdddbd711331977d35b269699a092bd",
+          "headerVersion": "4.0",
+          "concept": "FMA7196",
+          "representation": "BP8804",
+          "triangles": 1330,
+          "bounds": [
+            [
+              55.6341,
+              -141.262,
+              1051.61
+            ],
+            [
+              113.868,
+              -46.1961,
+              1121.84
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1330,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0556341,
+          1.05161,
+          0.0461961
+        ],
+        [
+          0.113868,
+          1.12184,
+          0.141262
+        ]
+      ]
+    },
+    {
+      "id": "FMA7131",
+      "representation": "BP9222",
+      "en": "esophagus",
+      "zh": "食管",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "visceral",
+      "sources": [
+        {
+          "element": "FJ2563",
+          "file": "isa_BP3D_4.0_obj_99/FJ2563.obj",
+          "sha256": "9e2a808f47ae8372b4766c5a8db4e916b298544f29dcc8b375a906176f73e826",
+          "headerVersion": "4.0",
+          "concept": "FMA7131",
+          "representation": "BP9222",
+          "triangles": 578,
+          "bounds": [
+            [
+              -8.81063,
+              -124.264,
+              1115.99
+            ],
+            [
+              23.6032,
+              -66.3873,
+              1390.39
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 578,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0088106,
+          1.11599,
+          0.0663873
+        ],
+        [
+          0.0236032,
+          1.39039,
+          0.124264
+        ]
+      ]
+    },
+    {
+      "id": "FMA7148",
+      "representation": "BP7926",
+      "en": "stomach",
+      "zh": "胃",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "visceral",
+      "sources": [
+        {
+          "element": "FJ2564",
+          "file": "isa_BP3D_4.0_obj_99/FJ2564.obj",
+          "sha256": "f1641c4ede37006da5bb2adf93ced3e77f8a5b5ebf226c83dbeceae3bf38eef5",
+          "headerVersion": "4.0",
+          "concept": "FMA7148",
+          "representation": "BP7926",
+          "triangles": 1810,
+          "bounds": [
+            [
+              -28.9516,
+              -194.37,
+              1039.88
+            ],
+            [
+              105.524,
+              -81.4799,
+              1156.89
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1810,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0289516,
+          1.03988,
+          0.0814799
+        ],
+        [
+          0.105524,
+          1.15689,
+          0.19437
+        ]
+      ]
+    },
+    {
+      "id": "FMA14542",
+      "representation": "BP8994",
+      "en": "appendix",
+      "zh": "阑尾",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2565",
+          "file": "isa_BP3D_4.0_obj_99/FJ2565.obj",
+          "sha256": "4e5c34c51f2b8253e13d83f5844c1ae6e7b1fa89b8bd3c2cb5786663b0930a5b",
+          "headerVersion": "4.0",
+          "concept": "FMA14542",
+          "representation": "BP8994",
+          "triangles": 442,
+          "bounds": [
+            [
+              -88.4236,
+              -120.79,
+              865.587
+            ],
+            [
+              -18.8631,
+              -81.7847,
+              883.656
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 442,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0884236,
+          0.865587,
+          0.0817847
+        ],
+        [
+          -0.0188631,
+          0.883656,
+          0.12079
+        ]
+      ]
+    },
+    {
+      "id": "FMA14545",
+      "representation": "BP9195",
+      "en": "ascending colon",
+      "zh": "升结肠",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2566",
+          "file": "isa_BP3D_4.0_obj_99/FJ2566.obj",
+          "sha256": "cfc97062a53d6a95d5700cae2297180085f767cca66c98ea9fa0f6a5bbfd22b9",
+          "headerVersion": "4.0",
+          "concept": "FMA14545",
+          "representation": "BP9195",
+          "triangles": 3310,
+          "bounds": [
+            [
+              -126.783,
+              -145.57,
+              868.352
+            ],
+            [
+              -63.8983,
+              -90.7304,
+              1054.01
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3310,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.126783,
+          0.868352,
+          0.0907304
+        ],
+        [
+          -0.0638983,
+          1.05401,
+          0.14557
+        ]
+      ]
+    },
+    {
+      "id": "FMA14547",
+      "representation": "BP8743",
+      "en": "descending colon",
+      "zh": "降结肠",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2567",
+          "file": "isa_BP3D_4.0_obj_99/FJ2567.obj",
+          "sha256": "efe18f37da1b0a134350fb4605a096c7d74aabedc55b0ef04d963b3125e7d85c",
+          "headerVersion": "4.0",
+          "concept": "FMA14547",
+          "representation": "BP8743",
+          "triangles": 5588,
+          "bounds": [
+            [
+              -17.9165,
+              -141.825,
+              822.321
+            ],
+            [
+              117.482,
+              -50.2812,
+              1061.31
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 5588,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0179165,
+          0.822321,
+          0.0502812
+        ],
+        [
+          0.117482,
+          1.0613101,
+          0.141825
+        ]
+      ]
+    },
+    {
+      "id": "FMA14544",
+      "representation": "BP9212",
+      "en": "rectum",
+      "zh": "直肠",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2571",
+          "file": "isa_BP3D_4.0_obj_99/FJ2571.obj",
+          "sha256": "3a98b12b29ac097419974b2207ed3cc5de3227283e4780aa78c999a1ad3b0198",
+          "headerVersion": "4.0",
+          "concept": "FMA14544",
+          "representation": "BP9212",
+          "triangles": 2118,
+          "bounds": [
+            [
+              -26.2148,
+              -73.5788,
+              757.327
+            ],
+            [
+              35.4317,
+              -11.2808,
+              873.917
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2118,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0262148,
+          0.757327,
+          0.0112808
+        ],
+        [
+          0.0354317,
+          0.873917,
+          0.0735788
+        ]
+      ]
+    },
+    {
+      "id": "FMA14546",
+      "representation": "BP8403",
+      "en": "transverse colon",
+      "zh": "横结肠",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2572",
+          "file": "isa_BP3D_4.0_obj_99/FJ2572.obj",
+          "sha256": "870b8c0339ba9b5aaf931c87854500d03a15a9c135b497c4bbe5ef85b2f66670",
+          "headerVersion": "4.0",
+          "concept": "FMA14546",
+          "representation": "BP8403",
+          "triangles": 3472,
+          "bounds": [
+            [
+              -88.7506,
+              -196.931,
+              993.442
+            ],
+            [
+              96.6096,
+              -106.834,
+              1064.73
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3472,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0887506,
+          0.993442,
+          0.106834
+        ],
+        [
+          0.0966096,
+          1.06473,
+          0.196931
+        ]
+      ]
+    },
+    {
+      "id": "FMA7206",
+      "representation": "BP8646",
+      "en": "duodenum",
+      "zh": "十二指肠",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2573",
+          "file": "isa_BP3D_4.0_obj_99/FJ2573.obj",
+          "sha256": "d2a30e3a15baefd5fd4225c6b9d3b8f95c61704675dfee2415b360c40a492f1a",
+          "headerVersion": "4.0",
+          "concept": "FMA7206",
+          "representation": "BP8646",
+          "triangles": 1860,
+          "bounds": [
+            [
+              -65.6243,
+              -156.924,
+              985.609
+            ],
+            [
+              32.3295,
+              -103.893,
+              1077.11
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1860,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0656243,
+          0.985609,
+          0.103893
+        ],
+        [
+          0.0323295,
+          1.0771101,
+          0.156924
+        ]
+      ]
+    },
+    {
+      "id": "FMA14964",
+      "representation": "BP8147",
+      "en": "proximal part of ileum",
+      "zh": "回肠近段",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2574",
+          "file": "isa_BP3D_4.0_obj_99/FJ2574.obj",
+          "sha256": "95efa809fdb4e7ff9476d6ed869edb1b875fb370a2895c9d717b3855012286e9",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 380,
+          "bounds": [
+            [
+              -77.4416,
+              -173.629,
+              913.058
+            ],
+            [
+              -30.4915,
+              -122.856,
+              952.636
+            ]
+          ]
+        },
+        {
+          "element": "FJ2575",
+          "file": "isa_BP3D_4.0_obj_99/FJ2575.obj",
+          "sha256": "deaf8fb7eccd7299e1ebd2a8fd44c36963f0928e20b9a90af3f990a998ec5a0f",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 276,
+          "bounds": [
+            [
+              60.4381,
+              -156.296,
+              854.588
+            ],
+            [
+              101.842,
+              -134.15,
+              913.043
+            ]
+          ]
+        },
+        {
+          "element": "FJ2585",
+          "file": "isa_BP3D_4.0_obj_99/FJ2585.obj",
+          "sha256": "72e39f2f95685903bb8096867e91f2257ad8a196ac5000336dad062ed69b2899",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 288,
+          "bounds": [
+            [
+              -74.2897,
+              -161.12,
+              912.017
+            ],
+            [
+              -37.387,
+              -123.762,
+              939.867
+            ]
+          ]
+        },
+        {
+          "element": "FJ2596",
+          "file": "isa_BP3D_4.0_obj_99/FJ2596.obj",
+          "sha256": "0419cb978639690c490aec4f2b1788900ede03f2d449cb69508f8a82368dc9b7",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 226,
+          "bounds": [
+            [
+              -57.0853,
+              -168.072,
+              895.959
+            ],
+            [
+              -29.3715,
+              -138.307,
+              930.954
+            ]
+          ]
+        },
+        {
+          "element": "FJ2600",
+          "file": "isa_BP3D_4.0_obj_99/FJ2600.obj",
+          "sha256": "c7c801fbdc8e539f2dba427150375ad39ee9f569496e375f3a34fffa5f9bce65",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 256,
+          "bounds": [
+            [
+              -50.3058,
+              -177.47,
+              896.094
+            ],
+            [
+              -6.38006,
+              -148.788,
+              931.034
+            ]
+          ]
+        },
+        {
+          "element": "FJ2601",
+          "file": "isa_BP3D_4.0_obj_99/FJ2601.obj",
+          "sha256": "3fc886e2d341f009a75d4801b2a8da78675fba8940b56cf2a5e3bf0dbdf10e4e",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 208,
+          "bounds": [
+            [
+              -22.4645,
+              -178.461,
+              895.038
+            ],
+            [
+              16.8731,
+              -156.092,
+              924.568
+            ]
+          ]
+        },
+        {
+          "element": "FJ2602",
+          "file": "isa_BP3D_4.0_obj_99/FJ2602.obj",
+          "sha256": "a267d903d4d4aec37d1a33f544c388f303f4af587374c9571f9f72c9022a9c5c",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 270,
+          "bounds": [
+            [
+              -2.60773,
+              -179.765,
+              894.31
+            ],
+            [
+              35.7981,
+              -155.282,
+              920.453
+            ]
+          ]
+        },
+        {
+          "element": "FJ2603",
+          "file": "isa_BP3D_4.0_obj_99/FJ2603.obj",
+          "sha256": "51234caa44151485b834f812e0c623b712ceab4855cd078e8d6ace864f9a8b82",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 294,
+          "bounds": [
+            [
+              15.0327,
+              -176.943,
+              893.85
+            ],
+            [
+              60.5193,
+              -148.746,
+              917.935
+            ]
+          ]
+        },
+        {
+          "element": "FJ2604",
+          "file": "isa_BP3D_4.0_obj_99/FJ2604.obj",
+          "sha256": "47b6d5b7d24b9d2132cf4c3981211060b09b935af22ba2bc9a733d987f3ae5d9",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 198,
+          "bounds": [
+            [
+              38.0371,
+              -170.64,
+              886.167
+            ],
+            [
+              66.9543,
+              -148.147,
+              917.641
+            ]
+          ]
+        },
+        {
+          "element": "FJ2605",
+          "file": "isa_BP3D_4.0_obj_99/FJ2605.obj",
+          "sha256": "2dc70575a82f60648b3ddf50baa2ffc61a6b520577f440a4bed11bed75cac4ff",
+          "headerVersion": "4.0",
+          "concept": "FMA14964",
+          "representation": "BP8147",
+          "triangles": 332,
+          "bounds": [
+            [
+              38.6867,
+              -168.861,
+              884.683
+            ],
+            [
+              101.303,
+              -132.556,
+              913.76
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2728,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0774416,
+          0.854588,
+          0.122856
+        ],
+        [
+          0.101842,
+          0.952636,
+          0.179765
+        ]
+      ]
+    },
+    {
+      "id": "FMA14965",
+      "representation": "BP7819",
+      "en": "middle part of ileum",
+      "zh": "回肠中段",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2576",
+          "file": "isa_BP3D_4.0_obj_99/FJ2576.obj",
+          "sha256": "b7b49eab017f9c449a1582e35d1bea422eaab0887bc8ed6277f43a02b604a498",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 172,
+          "bounds": [
+            [
+              50.635,
+              -160.654,
+              853.17
+            ],
+            [
+              82.0279,
+              -135.681,
+              876.806
+            ]
+          ]
+        },
+        {
+          "element": "FJ2577",
+          "file": "isa_BP3D_4.0_obj_99/FJ2577.obj",
+          "sha256": "8f9e3052893a55935c7cfdda806b1b6bf6f38eb40ac810ffb1a6ad952f779bd3",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 314,
+          "bounds": [
+            [
+              20.4612,
+              -171.481,
+              855.84
+            ],
+            [
+              77.349,
+              -137.072,
+              886.841
+            ]
+          ]
+        },
+        {
+          "element": "FJ2578",
+          "file": "isa_BP3D_4.0_obj_99/FJ2578.obj",
+          "sha256": "8ba78df9ccdb5e8c8ca539977f9ca9e84b78bb7c94e2ecc666efd063de638fc6",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 292,
+          "bounds": [
+            [
+              -7.18398,
+              -174.753,
+              862.729
+            ],
+            [
+              43.0268,
+              -151.141,
+              897.631
+            ]
+          ]
+        },
+        {
+          "element": "FJ2579",
+          "file": "isa_BP3D_4.0_obj_99/FJ2579.obj",
+          "sha256": "bf60c4346cee2aed66452ab006b4e8d3170a1efc113be1a6e85f5de4a96241d8",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 280,
+          "bounds": [
+            [
+              -31.3361,
+              -173.768,
+              869.975
+            ],
+            [
+              13.1801,
+              -146.007,
+              903.371
+            ]
+          ]
+        },
+        {
+          "element": "FJ2580",
+          "file": "isa_BP3D_4.0_obj_99/FJ2580.obj",
+          "sha256": "a9ee9e0bbfd67bc3a8f9080986118f8c43e026d44cb7c2ea7ed357ba6ce0aa00",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 344,
+          "bounds": [
+            [
+              -61.0277,
+              -171.634,
+              859.973
+            ],
+            [
+              -10.9365,
+              -136.551,
+              906.352
+            ]
+          ]
+        },
+        {
+          "element": "FJ2581",
+          "file": "isa_BP3D_4.0_obj_99/FJ2581.obj",
+          "sha256": "232154b7d0fd2db88bcf554528b06e194e95b44c14db1a31430106341c9b8d9e",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 198,
+          "bounds": [
+            [
+              -59.0948,
+              -160.376,
+              857.18
+            ],
+            [
+              -18.8617,
+              -135.555,
+              882.276
+            ]
+          ]
+        },
+        {
+          "element": "FJ2582",
+          "file": "isa_BP3D_4.0_obj_99/FJ2582.obj",
+          "sha256": "27b35bc33d8df78680e39d688cfd33908fa271f1d6382f06c0f5a68e20dff89a",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 212,
+          "bounds": [
+            [
+              -41.7773,
+              -160.02,
+              841.353
+            ],
+            [
+              -14.2796,
+              -137.62,
+              880.484
+            ]
+          ]
+        },
+        {
+          "element": "FJ2583",
+          "file": "isa_BP3D_4.0_obj_99/FJ2583.obj",
+          "sha256": "7697f1b88616c8862dbc378541fbd3d0506fc5cdaa37e034d4fc33ae8a3fffc3",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 198,
+          "bounds": [
+            [
+              -34.6797,
+              -159.794,
+              838.64
+            ],
+            [
+              0.764023,
+              -136.91,
+              872.544
+            ]
+          ]
+        },
+        {
+          "element": "FJ2584",
+          "file": "isa_BP3D_4.0_obj_99/FJ2584.obj",
+          "sha256": "97e1d6fe23de7c6aea7f6c58ac0877e05e6e010b162500a6e297e6b0881b778b",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 228,
+          "bounds": [
+            [
+              -20.5685,
+              -160.151,
+              837.147
+            ],
+            [
+              3.72247,
+              -136.709,
+              872.293
+            ]
+          ]
+        },
+        {
+          "element": "FJ2586",
+          "file": "isa_BP3D_4.0_obj_99/FJ2586.obj",
+          "sha256": "19a3f0a5494e302dbe6ee526e670c0e9e139db00c4c4d96d670563659af24767",
+          "headerVersion": "4.0",
+          "concept": "FMA14965",
+          "representation": "BP7819",
+          "triangles": 264,
+          "bounds": [
+            [
+              -20.1925,
+              -159.253,
+              837.264
+            ],
+            [
+              22.143,
+              -133.025,
+              880.763
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2502,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0610277,
+          0.837147,
+          0.133025
+        ],
+        [
+          0.0820279,
+          0.906352,
+          0.174753
+        ]
+      ]
+    },
+    {
+      "id": "FMA14966",
+      "representation": "BP8262",
+      "en": "distal part of ileum",
+      "zh": "回肠远段",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2587",
+          "file": "isa_BP3D_4.0_obj_99/FJ2587.obj",
+          "sha256": "9e5cc5341e3b39f57bf4becbec23524f0ea99bd955d47809d7fde92e380883dd",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 228,
+          "bounds": [
+            [
+              1.36291,
+              -158.502,
+              837.124
+            ],
+            [
+              28.0182,
+              -136.612,
+              881.82
+            ]
+          ]
+        },
+        {
+          "element": "FJ2588",
+          "file": "isa_BP3D_4.0_obj_99/FJ2588.obj",
+          "sha256": "6c7357582ff3de713fc1ef5e4c55f964d101ef89881c84fa2bba5cf83e9d4506",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 266,
+          "bounds": [
+            [
+              5.24915,
+              -162.835,
+              835.854
+            ],
+            [
+              56.6944,
+              -138.098,
+              863.658
+            ]
+          ]
+        },
+        {
+          "element": "FJ2589",
+          "file": "isa_BP3D_4.0_obj_99/FJ2589.obj",
+          "sha256": "721c809f4ae4a2771b3a8d2eabbe20f860b04222ab3e7ae2fbd8767ad0ae6312",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 326,
+          "bounds": [
+            [
+              -1.36401,
+              -157.021,
+              814.205
+            ],
+            [
+              56.5438,
+              -121.049,
+              851.919
+            ]
+          ]
+        },
+        {
+          "element": "FJ2590",
+          "file": "isa_BP3D_4.0_obj_99/FJ2590.obj",
+          "sha256": "d946ba40b55f255cb8c862225f45f038fbf4e65630ea954d82a3f339a8caacc1",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 184,
+          "bounds": [
+            [
+              -9.46979,
+              -143.786,
+              805.29
+            ],
+            [
+              17.5977,
+              -120.563,
+              842.525
+            ]
+          ]
+        },
+        {
+          "element": "FJ2591",
+          "file": "isa_BP3D_4.0_obj_99/FJ2591.obj",
+          "sha256": "8f230a23d08a7ffbd0f07e27fb6e154b2ce6729e854447076b2d5d30e101a4ea",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 226,
+          "bounds": [
+            [
+              -19.2956,
+              -144.024,
+              805.546
+            ],
+            [
+              10.2693,
+              -121.77,
+              848.513
+            ]
+          ]
+        },
+        {
+          "element": "FJ2592",
+          "file": "isa_BP3D_4.0_obj_99/FJ2592.obj",
+          "sha256": "d6d4fb9be2fb7b21056c07fd4190e1c353f26160f573fa9b52cdb527b9969dee",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 236,
+          "bounds": [
+            [
+              -44.0483,
+              -144.631,
+              809.768
+            ],
+            [
+              -1.78639,
+              -123.26,
+              848.901
+            ]
+          ]
+        },
+        {
+          "element": "FJ2593",
+          "file": "isa_BP3D_4.0_obj_99/FJ2593.obj",
+          "sha256": "2dfee6d98ca94f1409758eae190361f22da3d7a131a6497bb0688434a358deb4",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 262,
+          "bounds": [
+            [
+              -46.4926,
+              -144.197,
+              813.455
+            ],
+            [
+              -22.2766,
+              -122.814,
+              847.174
+            ]
+          ]
+        },
+        {
+          "element": "FJ2594",
+          "file": "isa_BP3D_4.0_obj_99/FJ2594.obj",
+          "sha256": "4ea7ed0ed053f253e2cd0914e794b9a57612df85a33be6c64d8773a172f156c2",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 220,
+          "bounds": [
+            [
+              -51.7047,
+              -142.496,
+              829.97
+            ],
+            [
+              -22.9032,
+              -122.282,
+              859.911
+            ]
+          ]
+        },
+        {
+          "element": "FJ2595",
+          "file": "isa_BP3D_4.0_obj_99/FJ2595.obj",
+          "sha256": "781d7821c8d07c13865a61a1ef580f33d72aa13a2e7972570341d7e439192e28",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 258,
+          "bounds": [
+            [
+              -60.6548,
+              -143.616,
+              827.345
+            ],
+            [
+              -27.1689,
+              -122.225,
+              859.227
+            ]
+          ]
+        },
+        {
+          "element": "FJ2597",
+          "file": "isa_BP3D_4.0_obj_99/FJ2597.obj",
+          "sha256": "9c64e2a3c56511f6b2fb87426fa13179b5b8ece695e07f713d47a9752d885f5f",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 202,
+          "bounds": [
+            [
+              -79.087,
+              -143.706,
+              827.724
+            ],
+            [
+              -40.3768,
+              -119.97,
+              857.792
+            ]
+          ]
+        },
+        {
+          "element": "FJ2598",
+          "file": "isa_BP3D_4.0_obj_99/FJ2598.obj",
+          "sha256": "c57e625f4105c2353dd9bdaa269832f87959d01b3fe871c03d2710784d6f147c",
+          "headerVersion": "4.0",
+          "concept": "FMA14966",
+          "representation": "BP8262",
+          "triangles": 246,
+          "bounds": [
+            [
+              -79.9084,
+              -143.074,
+              843.734
+            ],
+            [
+              -57.4771,
+              -120.002,
+              885.464
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2654,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0799084,
+          0.80529,
+          0.11997
+        ],
+        [
+          0.0566944,
+          0.885464,
+          0.162835
+        ]
+      ]
+    },
+    {
+      "id": "FMA16981",
+      "representation": "BP8075",
+      "en": "proximal part of jejunum",
+      "zh": "空肠近段",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2606",
+          "file": "isa_BP3D_4.0_obj_99/FJ2606.obj",
+          "sha256": "ceb4b0952dab9ab7b111e4abc976905fc9290d23279f662c67743a531e39d781",
+          "headerVersion": "4.0",
+          "concept": "FMA16981",
+          "representation": "BP8075",
+          "triangles": 320,
+          "bounds": [
+            [
+              17.5921,
+              -146.877,
+              992.836
+            ],
+            [
+              95.3454,
+              -124.421,
+              1023.65
+            ]
+          ]
+        },
+        {
+          "element": "FJ2617",
+          "file": "isa_BP3D_4.0_obj_99/FJ2617.obj",
+          "sha256": "1f3712d408cf25b59a874fdccc96e4962b0b9f96b989436b7c260672f8972017",
+          "headerVersion": "4.0",
+          "concept": "FMA16981",
+          "representation": "BP8075",
+          "triangles": 234,
+          "bounds": [
+            [
+              53.5445,
+              -165.355,
+              988.836
+            ],
+            [
+              95.1999,
+              -134.059,
+              1017.55
+            ]
+          ]
+        },
+        {
+          "element": "FJ2622",
+          "file": "isa_BP3D_4.0_obj_99/FJ2622.obj",
+          "sha256": "c525056550f2df2796dc61fd051b36d4758eb30c18b9878847d2faa339643006",
+          "headerVersion": "4.0",
+          "concept": "FMA16981",
+          "representation": "BP8075",
+          "triangles": 160,
+          "bounds": [
+            [
+              57.7207,
+              -165.391,
+              982.665
+            ],
+            [
+              95.7064,
+              -134.109,
+              1003.19
+            ]
+          ]
+        },
+        {
+          "element": "FJ2623",
+          "file": "isa_BP3D_4.0_obj_99/FJ2623.obj",
+          "sha256": "deab41f6605dbf7279ea20b646f55cecdbe11196227570f04e6c04e8f3cf67bc",
+          "headerVersion": "4.0",
+          "concept": "FMA16981",
+          "representation": "BP8075",
+          "triangles": 386,
+          "bounds": [
+            [
+              19.9912,
+              -179.466,
+              964.359
+            ],
+            [
+              99.8323,
+              -133.805,
+              1003.36
+            ]
+          ]
+        },
+        {
+          "element": "FJ2624",
+          "file": "isa_BP3D_4.0_obj_99/FJ2624.obj",
+          "sha256": "ed0fccbab4937951bd011e04dbfc7234b0af9de617ce5c9d2e35ae72a2a0a9ed",
+          "headerVersion": "4.0",
+          "concept": "FMA16981",
+          "representation": "BP8075",
+          "triangles": 172,
+          "bounds": [
+            [
+              18.3224,
+              -181.947,
+              964.621
+            ],
+            [
+              40.6393,
+              -155.332,
+              993.545
+            ]
+          ]
+        },
+        {
+          "element": "FJ2625",
+          "file": "isa_BP3D_4.0_obj_99/FJ2625.obj",
+          "sha256": "a623c1b9fc406015c905a0b595ac43d4e2856bd32211054b8e6c12261a9f79dc",
+          "headerVersion": "4.0",
+          "concept": "FMA16981",
+          "representation": "BP8075",
+          "triangles": 152,
+          "bounds": [
+            [
+              15.6237,
+              -182.996,
+              965.951
+            ],
+            [
+              42.6768,
+              -155.499,
+              997.56
+            ]
+          ]
+        },
+        {
+          "element": "FJ2626",
+          "file": "isa_BP3D_4.0_obj_99/FJ2626.obj",
+          "sha256": "56b77d9e730476e5389ebd29616d135530c15f890255b30260084708b3ed3502",
+          "headerVersion": "4.0",
+          "concept": "FMA16981",
+          "representation": "BP8075",
+          "triangles": 330,
+          "bounds": [
+            [
+              8.66902,
+              -183.429,
+              943.297
+            ],
+            [
+              50.8658,
+              -147.922,
+              981.837
+            ]
+          ]
+        },
+        {
+          "element": "FJ2627",
+          "file": "isa_BP3D_4.0_obj_99/FJ2627.obj",
+          "sha256": "a778d272267d12fe00c22ae767233388ce0637b543514ee5860f00bd5e4bc19c",
+          "headerVersion": "4.0",
+          "concept": "FMA16981",
+          "representation": "BP8075",
+          "triangles": 190,
+          "bounds": [
+            [
+              30.4184,
+              -175.851,
+              946.846
+            ],
+            [
+              66.4988,
+              -148.343,
+              977.38
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1944,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.008669,
+          0.943297,
+          0.124421
+        ],
+        [
+          0.0998323,
+          1.0236501,
+          0.183429
+        ]
+      ]
+    },
+    {
+      "id": "FMA16982",
+      "representation": "BP7928",
+      "en": "middle part of jejunum",
+      "zh": "空肠中段",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2607",
+          "file": "isa_BP3D_4.0_obj_99/FJ2607.obj",
+          "sha256": "33a827a980591a6812a9b00548dd2666cbb7d9df43a10dbb99df05d5c71cbec7",
+          "headerVersion": "4.0",
+          "concept": "FMA16982",
+          "representation": "BP7928",
+          "triangles": 240,
+          "bounds": [
+            [
+              59.32,
+              -163.716,
+              937.796
+            ],
+            [
+              106.441,
+              -129.585,
+              967.545
+            ]
+          ]
+        },
+        {
+          "element": "FJ2608",
+          "file": "isa_BP3D_4.0_obj_99/FJ2608.obj",
+          "sha256": "5cf6825278ae05b432d4cfc7b8c94658f8b635b9f267cf9e7d15825e2e161233",
+          "headerVersion": "4.0",
+          "concept": "FMA16982",
+          "representation": "BP7928",
+          "triangles": 262,
+          "bounds": [
+            [
+              73.5061,
+              -154.018,
+              917.485
+            ],
+            [
+              106.621,
+              -129.096,
+              968.261
+            ]
+          ]
+        },
+        {
+          "element": "FJ2609",
+          "file": "isa_BP3D_4.0_obj_99/FJ2609.obj",
+          "sha256": "5820977f355a5032846e4644f7cc1c1ad10fc97d03c4d090084a227a66025849",
+          "headerVersion": "4.0",
+          "concept": "FMA16982",
+          "representation": "BP7928",
+          "triangles": 192,
+          "bounds": [
+            [
+              55.3677,
+              -169.44,
+              909.207
+            ],
+            [
+              91.9482,
+              -131.792,
+              936.219
+            ]
+          ]
+        },
+        {
+          "element": "FJ2610",
+          "file": "isa_BP3D_4.0_obj_99/FJ2610.obj",
+          "sha256": "35c51a444ccf74e86924a51e759acebc68df3c9767374f7514a6d7249949cc43",
+          "headerVersion": "4.0",
+          "concept": "FMA16982",
+          "representation": "BP7928",
+          "triangles": 296,
+          "bounds": [
+            [
+              18.9091,
+              -179.273,
+              909.649
+            ],
+            [
+              75.5743,
+              -144.478,
+              944.045
+            ]
+          ]
+        },
+        {
+          "element": "FJ2628",
+          "file": "isa_BP3D_4.0_obj_99/FJ2628.obj",
+          "sha256": "dd03f27a04c1472f661fa5947dd1f96a221d3b3cbf8736881342e38c8e07d54c",
+          "headerVersion": "4.0",
+          "concept": "FMA16982",
+          "representation": "BP7928",
+          "triangles": 236,
+          "bounds": [
+            [
+              42.5695,
+              -171.152,
+              938.543
+            ],
+            [
+              79.392,
+              -140.242,
+              977.201
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1226,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0189091,
+          0.909207,
+          0.129096
+        ],
+        [
+          0.106621,
+          0.977201,
+          0.179273
+        ]
+      ]
+    },
+    {
+      "id": "FMA16983",
+      "representation": "BP8240",
+      "en": "distal part of jejunum",
+      "zh": "空肠远段",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "intestinal",
+      "sources": [
+        {
+          "element": "FJ2611",
+          "file": "isa_BP3D_4.0_obj_99/FJ2611.obj",
+          "sha256": "fab83d71a7c55ff38a7e001ec65ba87c72329e2052f57f4e55396131990fcd90",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 226,
+          "bounds": [
+            [
+              -1.81454,
+              -183.234,
+              914.0
+            ],
+            [
+              46.0163,
+              -158.802,
+              944.522
+            ]
+          ]
+        },
+        {
+          "element": "FJ2612",
+          "file": "isa_BP3D_4.0_obj_99/FJ2612.obj",
+          "sha256": "3b1d17788c28dd42ec4df0897d2a7b272db3f9ab1fe01eb4c4d081a136d1c382",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 248,
+          "bounds": [
+            [
+              -31.1919,
+              -183.244,
+              925.884
+            ],
+            [
+              21.7858,
+              -158.546,
+              954.527
+            ]
+          ]
+        },
+        {
+          "element": "FJ2613",
+          "file": "isa_BP3D_4.0_obj_99/FJ2613.obj",
+          "sha256": "99988198d2e099191085d7f63509e644cd31f072e68bd6c5c70150b67e04f110",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 176,
+          "bounds": [
+            [
+              -7.60087,
+              -183.266,
+              916.205
+            ],
+            [
+              21.2449,
+              -160.386,
+              952.099
+            ]
+          ]
+        },
+        {
+          "element": "FJ2614",
+          "file": "isa_BP3D_4.0_obj_99/FJ2614.obj",
+          "sha256": "82e0d340fcecb3f92281164f628743c44279c9f0623a538838c767392120ffcb",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 232,
+          "bounds": [
+            [
+              -31.9863,
+              -182.963,
+              931.55
+            ],
+            [
+              9.45901,
+              -157.803,
+              963.52
+            ]
+          ]
+        },
+        {
+          "element": "FJ2615",
+          "file": "isa_BP3D_4.0_obj_99/FJ2615.obj",
+          "sha256": "3cd44349cedb608cb8543284724fbc0b2d72b82b3a27f64a2c2cf40a71b50542",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 264,
+          "bounds": [
+            [
+              -14.4039,
+              -182.422,
+              946.292
+            ],
+            [
+              12.2225,
+              -156.857,
+              984.217
+            ]
+          ]
+        },
+        {
+          "element": "FJ2616",
+          "file": "isa_BP3D_4.0_obj_99/FJ2616.obj",
+          "sha256": "b78342fabe75aae3ea257ad96665753608d4075ea009b474442921f75df8f88a",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 444,
+          "bounds": [
+            [
+              -50.3391,
+              -178.88,
+              963.955
+            ],
+            [
+              11.9044,
+              -151.733,
+              1016.76
+            ]
+          ]
+        },
+        {
+          "element": "FJ2618",
+          "file": "isa_BP3D_4.0_obj_99/FJ2618.obj",
+          "sha256": "ecfc2cee64c4d33a6b93dda51f106b53540f1bb9c81838c249b33572b426d7cb",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 222,
+          "bounds": [
+            [
+              -49.876,
+              -178.29,
+              960.939
+            ],
+            [
+              -9.6054,
+              -153.845,
+              1000.7
+            ]
+          ]
+        },
+        {
+          "element": "FJ2619",
+          "file": "isa_BP3D_4.0_obj_99/FJ2619.obj",
+          "sha256": "a512f1f727361770e076f00535b613d079849f11bb67cbf3d61fcb1185c94fce",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 260,
+          "bounds": [
+            [
+              -70.2478,
+              -178.632,
+              958.91
+            ],
+            [
+              -12.5299,
+              -150.386,
+              987.726
+            ]
+          ]
+        },
+        {
+          "element": "FJ2620",
+          "file": "isa_BP3D_4.0_obj_99/FJ2620.obj",
+          "sha256": "e7f483a03758fc9cd87052ec42fde85592fa5dc9238a2debd435029cf100ceba",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 284,
+          "bounds": [
+            [
+              -80.4586,
+              -170.556,
+              971.031
+            ],
+            [
+              -47.0328,
+              -127.621,
+              1012.38
+            ]
+          ]
+        },
+        {
+          "element": "FJ2621",
+          "file": "isa_BP3D_4.0_obj_99/FJ2621.obj",
+          "sha256": "c7f935511821560a84215fe13a231cb20ed9f614e6817a148a2dfca92c468d48",
+          "headerVersion": "4.0",
+          "concept": "FMA16983",
+          "representation": "BP8240",
+          "triangles": 500,
+          "bounds": [
+            [
+              -87.0539,
+              -175.072,
+              932.05
+            ],
+            [
+              -29.8587,
+              -117.49,
+              1011.77
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2856,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0870539,
+          0.914,
+          0.11749
+        ],
+        [
+          0.0460163,
+          1.01676,
+          0.183266
+        ]
+      ]
+    },
+    {
+      "id": "FMA7198",
+      "representation": "BP4631",
+      "en": "pancreas",
+      "zh": "胰腺",
+      "side": "midline",
+      "layer": "organ",
+      "region": "gut",
+      "joint": "visceral",
+      "sources": [
+        {
+          "element": "FJ1895",
+          "file": "isa_BP3D_4.0_obj_99/FJ1895.obj",
+          "sha256": "93a04dfb2a67ad7b9ad6e069c236a3f90cd8caae6470184689465fb5b82c854c",
+          "headerVersion": "4.0",
+          "concept": "FMA7198",
+          "representation": "BP4631",
+          "triangles": 4890,
+          "bounds": [
+            [
+              -47.9048,
+              -146.379,
+              1004.36
+            ],
+            [
+              72.6744,
+              -95.412,
+              1078.1
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4890,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0479048,
+          1.00436,
+          0.095412
+        ],
+        [
+          0.0726744,
+          1.0781,
+          0.146379
+        ]
+      ]
+    },
+    {
+      "id": "FMA15630",
+      "representation": "BP9014",
+      "en": "left adrenal gland",
+      "zh": "左肾上腺",
+      "side": "left",
+      "layer": "organ",
+      "region": "renal",
+      "joint": "adrenal",
+      "sources": [
+        {
+          "element": "FJ3129",
+          "file": "isa_BP3D_4.0_obj_99/FJ3129.obj",
+          "sha256": "f27a3de0431b334e16a91747805a59bc1cfa8eba9df53e0d50714aad3d02f603",
+          "headerVersion": "4.0",
+          "concept": "FMA15630",
+          "representation": "BP9014",
+          "triangles": 3996,
+          "bounds": [
+            [
+              27.315,
+              -83.2855,
+              1063.34
+            ],
+            [
+              75.4916,
+              -63.135,
+              1108.22
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3996,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.027315,
+          1.0633399,
+          0.063135
+        ],
+        [
+          0.0754916,
+          1.10822,
+          0.0832855
+        ]
+      ]
+    },
+    {
+      "id": "FMA15629",
+      "representation": "BP9132",
+      "en": "right adrenal gland",
+      "zh": "右肾上腺",
+      "side": "right",
+      "layer": "organ",
+      "region": "renal",
+      "joint": "adrenal",
+      "sources": [
+        {
+          "element": "FJ3130",
+          "file": "isa_BP3D_4.0_obj_99/FJ3130.obj",
+          "sha256": "7cb8a4545a2ae4cbde9a45819a83788bdaff643d0f1eea953b519f172228e424",
+          "headerVersion": "4.0",
+          "concept": "FMA15629",
+          "representation": "BP9132",
+          "triangles": 2294,
+          "bounds": [
+            [
+              -62.5344,
+              -102.342,
+              1045.52
+            ],
+            [
+              -30.6302,
+              -75.1055,
+              1087.8
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2294,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0625344,
+          1.0455199,
+          0.0751055
+        ],
+        [
+          -0.0306302,
+          1.0878,
+          0.102342
+        ]
+      ]
+    },
+    {
+      "id": "FMA15572",
+      "representation": "BP8750",
+      "en": "left ureter",
+      "zh": "左输尿管",
+      "side": "left",
+      "layer": "organ",
+      "region": "renal",
+      "joint": "urinary",
+      "sources": [
+        {
+          "element": "FJ3144",
+          "file": "isa_BP3D_4.0_obj_99/FJ3144.obj",
+          "sha256": "a23479f180175b44bfe76dbc4a7f1af38bc71fab9074bde68550f15dde509dd2",
+          "headerVersion": "4.0",
+          "concept": "FMA15572",
+          "representation": "BP8750",
+          "triangles": 2062,
+          "bounds": [
+            [
+              23.2688,
+              -119.751,
+              818.039
+            ],
+            [
+              79.3766,
+              -61.611,
+              1072.57
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2062,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0232688,
+          0.818039,
+          0.061611
+        ],
+        [
+          0.0793766,
+          1.07257,
+          0.119751
+        ]
+      ]
+    },
+    {
+      "id": "FMA15571",
+      "representation": "BP8912",
+      "en": "right ureter",
+      "zh": "右输尿管",
+      "side": "right",
+      "layer": "organ",
+      "region": "renal",
+      "joint": "urinary",
+      "sources": [
+        {
+          "element": "FJ3146",
+          "file": "isa_BP3D_4.0_obj_99/FJ3146.obj",
+          "sha256": "36ead328a80c36b4798ff49c05b2685b075c093ea75088e9c11a28a9622fb69d",
+          "headerVersion": "4.0",
+          "concept": "FMA15571",
+          "representation": "BP8912",
+          "triangles": 1924,
+          "bounds": [
+            [
+              -72.7935,
+              -118.969,
+              811.203
+            ],
+            [
+              -9.39929,
+              -60.3459,
+              1057.0
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1924,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0727935,
+          0.811203,
+          0.0603459
+        ],
+        [
+          -0.0093993,
+          1.057,
+          0.118969
+        ]
+      ]
+    },
+    {
+      "id": "FMA7205",
+      "representation": "BP9289",
+      "en": "left kidney",
+      "zh": "左肾",
+      "side": "left",
+      "layer": "organ",
+      "region": "renal",
+      "joint": "urinary",
+      "sources": [
+        {
+          "element": "FJ3145",
+          "file": "isa_BP3D_4.0_obj_99/FJ3145.obj",
+          "sha256": "1aa99f44cfec9046ae3d111f982cd6ca0c37ff7f460df58f4067867eb3696fa9",
+          "headerVersion": "4.0",
+          "concept": "FMA7205",
+          "representation": "BP9289",
+          "triangles": 2982,
+          "bounds": [
+            [
+              32.8399,
+              -100.185,
+              984.494
+            ],
+            [
+              90.383,
+              -59.5914,
+              1090.44
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2982,
+      "stage": "organs",
+      "bounds": [
+        [
+          0.0328399,
+          0.984494,
+          0.0595914
+        ],
+        [
+          0.090383,
+          1.09044,
+          0.100185
+        ]
+      ]
+    },
+    {
+      "id": "FMA7204",
+      "representation": "BP8907",
+      "en": "right kidney",
+      "zh": "右肾",
+      "side": "right",
+      "layer": "organ",
+      "region": "renal",
+      "joint": "urinary",
+      "sources": [
+        {
+          "element": "FJ3147",
+          "file": "isa_BP3D_4.0_obj_99/FJ3147.obj",
+          "sha256": "bb6cdab3da4f3d6aa246e70f122a8a5d8bfe1b4dfa586d48c3da50a39ae141b2",
+          "headerVersion": "4.0",
+          "concept": "FMA7204",
+          "representation": "BP8907",
+          "triangles": 2310,
+          "bounds": [
+            [
+              -87.5754,
+              -111.855,
+              966.812
+            ],
+            [
+              -30.4276,
+              -64.7001,
+              1071.24
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2310,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0875754,
+          0.966812,
+          0.0647001
+        ],
+        [
+          -0.0304276,
+          1.0712399,
+          0.111855
+        ]
+      ]
+    },
+    {
+      "id": "FMA15900",
+      "representation": "BP8497",
+      "en": "urinary bladder",
+      "zh": "膀胱",
+      "side": "midline",
+      "layer": "organ",
+      "region": "renal",
+      "joint": "urinary",
+      "sources": [
+        {
+          "element": "FJ3149",
+          "file": "isa_BP3D_4.0_obj_99/FJ3149.obj",
+          "sha256": "8a223a98d42816bc12d8a97e70b9f6def7a38c5b194ff78bfa6dc9e954576167",
+          "headerVersion": "4.0",
+          "concept": "FMA15900",
+          "representation": "BP8497",
+          "triangles": 226,
+          "bounds": [
+            [
+              -34.1466,
+              -128.24,
+              789.732
+            ],
+            [
+              32.6238,
+              -56.5253,
+              829.989
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 226,
+      "stage": "organs",
+      "bounds": [
+        [
+          -0.0341466,
+          0.789732,
+          0.0565253
+        ],
+        [
+          0.0326238,
+          0.829989,
+          0.12824
+        ]
+      ]
     }
   ],
   "models": [
@@ -57638,6 +64241,86 @@
       "bytes": 34105,
       "sha256": "ca1b0d489572886ba73e82a35b703e88981cb4f1dac7ad460d6dc2baefed4c3f",
       "key": "anatomy/v1/ca1b0d489572886ba73e82a35b703e88981cb4f1dac7ad460d6dc2baefed4c3f.glb.pack.gz"
+    },
+    {
+      "id": "airway-left-organ-all-shared-FMA68222",
+      "region": "airway",
+      "side": "left",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA68222",
+        "FMA68223",
+        "FMA68225",
+        "FMA68226",
+        "FMA68227",
+        "FMA68228",
+        "FMA68230",
+        "FMA68231",
+        "FMA68232",
+        "FMA68233",
+        "FMA7396"
+      ],
+      "maxVertices": 2072,
+      "triangles": 14721,
+      "glbBytes": 183516,
+      "glbSha256": "c4ee51ba1bda9d919947b4b1646c6b56756ff8a4bf2e5ba6e27665d59775daf4",
+      "packed": true,
+      "locality": true,
+      "bytes": 93786,
+      "sha256": "80b150c6bbf04dbbd5f9c97b9ee162febe288eaafc0fddd3e673425ca45078d7",
+      "key": "anatomy/v1/80b150c6bbf04dbbd5f9c97b9ee162febe288eaafc0fddd3e673425ca45078d7.glb.pack.gz"
+    },
+    {
+      "id": "airway-midline-organ-all-shared-FMA7394",
+      "region": "airway",
+      "side": "midline",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA7394"
+      ],
+      "maxVertices": 2500,
+      "triangles": 4996,
+      "glbBytes": 60820,
+      "glbSha256": "4f80b0ef7142979a6b73157426f15766c0014d99ac0f4aa5d71dc9c2612dba47",
+      "packed": true,
+      "locality": true,
+      "bytes": 32571,
+      "sha256": "9681e728b965a3644718a08ba58795a6837202766ed89a3b930630df77284eb5",
+      "key": "anatomy/v1/9681e728b965a3644718a08ba58795a6837202766ed89a3b930630df77284eb5.glb.pack.gz"
+    },
+    {
+      "id": "airway-right-organ-all-shared-FMA68211",
+      "region": "airway",
+      "side": "right",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA68211",
+        "FMA68212",
+        "FMA68213",
+        "FMA68214",
+        "FMA68215",
+        "FMA68216",
+        "FMA68218",
+        "FMA68220",
+        "FMA68221",
+        "FMA68321",
+        "FMA68418"
+      ],
+      "maxVertices": 3876,
+      "triangles": 46744,
+      "glbBytes": 568120,
+      "glbSha256": "ad0365b213dce9cfde15c5887ab0bc798ed7dfb4f892bcc06c6453485648357e",
+      "packed": true,
+      "locality": true,
+      "bytes": 286349,
+      "sha256": "f0f5994974aa17051081859aae0b5fec02f87fc28d85c97e71cdaaaf675111d0",
+      "key": "anatomy/v1/f0f5994974aa17051081859aae0b5fec02f87fc28d85c97e71cdaaaf675111d0.glb.pack.gz"
     },
     {
       "id": "arm-left-bone-all-shared-FMA23131",
@@ -58592,6 +65275,47 @@
       "key": "anatomy/v1/2f20b84a5fbf7b82e38b15c0885cfd2c629c43cc8a9b02afe8192a0103e8f264.glb.pack.gz"
     },
     {
+      "id": "face-left-cartilage-all-shared-FMA59506",
+      "region": "face",
+      "side": "left",
+      "layer": "cartilage",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA59506",
+        "FMA59513"
+      ],
+      "maxVertices": 214,
+      "triangles": 838,
+      "glbBytes": 11428,
+      "glbSha256": "784b5d8f3e57d4c20fbb6f652be9cf3732972f0402156a45567c1799ab84ee7a",
+      "packed": true,
+      "locality": true,
+      "bytes": 6155,
+      "sha256": "f6960daabb748f10de323fde2b60564b51759f267fbebc53a8bfc9165d83e748",
+      "key": "anatomy/v1/f6960daabb748f10de323fde2b60564b51759f267fbebc53a8bfc9165d83e748.glb.pack.gz"
+    },
+    {
+      "id": "face-midline-cartilage-all-shared-FMA59503",
+      "region": "face",
+      "side": "midline",
+      "layer": "cartilage",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA59503"
+      ],
+      "maxVertices": 209,
+      "triangles": 414,
+      "glbBytes": 5832,
+      "glbSha256": "68eeefdfe01a07e2bcaaa78b86dcdd81ca897e49372645b11d1f52fbd7210909",
+      "packed": true,
+      "locality": true,
+      "bytes": 3465,
+      "sha256": "4a75e2247a4c9d313d17295776b43f7f53e0d248b6f5bb94a8b6b28149a5b3fa",
+      "key": "anatomy/v1/4a75e2247a4c9d313d17295776b43f7f53e0d248b6f5bb94a8b6b28149a5b3fa.glb.pack.gz"
+    },
+    {
       "id": "face-midline-soft-all-shared-FMA59763",
       "region": "face",
       "side": "midline",
@@ -58612,6 +65336,62 @@
       "bytes": 32321,
       "sha256": "44d335125e1d3c29854748a532fe2bd13d8d4ef6414dd159668680c87f29a0c3",
       "key": "anatomy/v1/44d335125e1d3c29854748a532fe2bd13d8d4ef6414dd159668680c87f29a0c3.glb.pack.gz"
+    },
+    {
+      "id": "face-right-cartilage-all-shared-FMA59505",
+      "region": "face",
+      "side": "right",
+      "layer": "cartilage",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA59505",
+        "FMA59512"
+      ],
+      "maxVertices": 240,
+      "triangles": 842,
+      "glbBytes": 11480,
+      "glbSha256": "c6b95f4da45d773d87f35ee33cdeb83b96bb301f0a78109fcd0a1d5b90ad8ce9",
+      "packed": true,
+      "locality": true,
+      "bytes": 6103,
+      "sha256": "9fff27dcf329a836da9781a6e05f2caa6b8a717763c6e3b73fb37c58e13f0ab6",
+      "key": "anatomy/v1/9fff27dcf329a836da9781a6e05f2caa6b8a717763c6e3b73fb37c58e13f0ab6.glb.pack.gz"
+    },
+    {
+      "id": "gut-midline-organ-all-shared-FMA14542",
+      "region": "gut",
+      "side": "midline",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA14542",
+        "FMA14544",
+        "FMA14545",
+        "FMA14546",
+        "FMA14547",
+        "FMA14964",
+        "FMA14965",
+        "FMA14966",
+        "FMA16981",
+        "FMA16982",
+        "FMA16983",
+        "FMA7131",
+        "FMA7148",
+        "FMA7196",
+        "FMA7198",
+        "FMA7206"
+      ],
+      "maxVertices": 2796,
+      "triangles": 39308,
+      "glbBytes": 481456,
+      "glbSha256": "708f628f2ce794baa672f2ce8e87add39997f4553fbed5587624d42346c8b7ae",
+      "packed": true,
+      "locality": true,
+      "bytes": 260008,
+      "sha256": "38a74b89eadcbedcc6345e4e847efcd7f6a272a65b168a10a4822069bf5838f9",
+      "key": "anatomy/v1/38a74b89eadcbedcc6345e4e847efcd7f6a272a65b168a10a4822069bf5838f9.glb.pack.gz"
     },
     {
       "id": "hand-both-vessel-all-shared-FMA22923",
@@ -59048,6 +65828,86 @@
       "bytes": 216422,
       "sha256": "15bb8c17684e47a0354a569d8ce143b623772d790bcb774f4e27148d82f64516",
       "key": "anatomy/v1/15bb8c17684e47a0354a569d8ce143b623772d790bcb774f4e27148d82f64516.glb.pack.gz"
+    },
+    {
+      "id": "heart-left-organ-all-shared-FMA7247",
+      "region": "heart",
+      "side": "left",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA7247",
+        "FMA7254",
+        "FMA7264",
+        "FMA7265",
+        "FMA9465",
+        "FMA9466",
+        "FMA9531"
+      ],
+      "maxVertices": 3766,
+      "triangles": 14112,
+      "glbBytes": 173196,
+      "glbSha256": "d13871bc13d72b6f93ca01c4a22fb0a2f6991feff7f13cff46323cb0a2909bd1",
+      "packed": true,
+      "locality": true,
+      "bytes": 93288,
+      "sha256": "dd0b4d04d07671a074259b8c5e9268836afb1063ca7b1a1c31faf2b0fea92477",
+      "key": "anatomy/v1/dd0b4d04d07671a074259b8c5e9268836afb1063ca7b1a1c31faf2b0fea92477.glb.pack.gz"
+    },
+    {
+      "id": "heart-midline-organ-all-shared-FMA13884",
+      "region": "heart",
+      "side": "midline",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA13884",
+        "FMA7238",
+        "FMA7239",
+        "FMA7240",
+        "FMA7242",
+        "FMA7243",
+        "FMA7250",
+        "FMA7253"
+      ],
+      "maxVertices": 18706,
+      "triangles": 68341,
+      "glbBytes": 823308,
+      "glbSha256": "f08115ec6bc842e91af2dacdd014a27c664b43ccad477ac3caffca1c8d4f32e9",
+      "packed": true,
+      "locality": true,
+      "bytes": 438370,
+      "sha256": "3a42b4e7a7bd815f125133060c95c6fdbc0fd3926052759b18a32a7c93c2401f",
+      "key": "anatomy/v1/3a42b4e7a7bd815f125133060c95c6fdbc0fd3926052759b18a32a7c93c2401f.glb.pack.gz"
+    },
+    {
+      "id": "heart-right-organ-all-shared-FMA11359",
+      "region": "heart",
+      "side": "right",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA11359",
+        "FMA7249",
+        "FMA7252",
+        "FMA7260",
+        "FMA7261",
+        "FMA7262",
+        "FMA9291",
+        "FMA9457"
+      ],
+      "maxVertices": 8890,
+      "triangles": 26049,
+      "glbBytes": 317024,
+      "glbSha256": "4d01136f0878dc1658a1ab0aec4209622922cd066bd3bc1354e5d28c4c1061aa",
+      "packed": true,
+      "locality": true,
+      "bytes": 171467,
+      "sha256": "d02a663af44baf445bb536d0785a59e2d3120673af352e33dad9f7d92dddb282",
+      "key": "anatomy/v1/d02a663af44baf445bb536d0785a59e2d3120673af352e33dad9f7d92dddb282.glb.pack.gz"
     },
     {
       "id": "leg-left-bone-all-shared-FMA230988",
@@ -59902,6 +66762,52 @@
       "bytes": 534920,
       "sha256": "c058d229b867715710c452cb61108b07da6e7fdb8f4a3acb91b5c64620a047fb",
       "key": "anatomy/v1/c058d229b867715710c452cb61108b07da6e7fdb8f4a3acb91b5c64620a047fb.glb.pack.gz"
+    },
+    {
+      "id": "liver-midline-organ-all-shared-FMA13365",
+      "region": "liver",
+      "side": "midline",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA13365",
+        "FMA15739",
+        "FMA15741",
+        "FMA15742",
+        "FMA15743",
+        "FMA15744"
+      ],
+      "maxVertices": 9727,
+      "triangles": 78496,
+      "glbBytes": 945688,
+      "glbSha256": "d951b6e7026872f9ff967f2e9cf175ab9a01bbcfe06fa4c9a576671e3e809b48",
+      "packed": true,
+      "locality": true,
+      "bytes": 475470,
+      "sha256": "f9cc251343fb1042be1eb93a5ab222dcf41f9d48fb2a033bc3b376b0442673eb",
+      "key": "anatomy/v1/f9cc251343fb1042be1eb93a5ab222dcf41f9d48fb2a033bc3b376b0442673eb.glb.pack.gz"
+    },
+    {
+      "id": "liver-midline-organ-all-shared-FMA15746",
+      "region": "liver",
+      "side": "midline",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA15746",
+        "FMA7202"
+      ],
+      "maxVertices": 20378,
+      "triangles": 43144,
+      "glbBytes": 519136,
+      "glbSha256": "382a94c1c64cb8cf6374f7ce1c382bd4f61137460961ce23c53e3293aabece8c",
+      "packed": true,
+      "locality": true,
+      "bytes": 253328,
+      "sha256": "d2f989bf21b071434fb5a0aa25b73db7383423e46adb19fe823a8344bfb3648c",
+      "key": "anatomy/v1/d2f989bf21b071434fb5a0aa25b73db7383423e46adb19fe823a8344bfb3648c.glb.pack.gz"
     },
     {
       "id": "neck-left-muscle-deep-display-FMA13351",
@@ -60849,6 +67755,70 @@
       "bytes": 20860,
       "sha256": "e920ae5cd29b6d64083fd18c0798e93f33015a8ecf946b1978e4ba3f1810f06f",
       "key": "anatomy/v1/e920ae5cd29b6d64083fd18c0798e93f33015a8ecf946b1978e4ba3f1810f06f.glb.pack.gz"
+    },
+    {
+      "id": "renal-left-organ-all-shared-FMA15572",
+      "region": "renal",
+      "side": "left",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA15572",
+        "FMA15630",
+        "FMA7205"
+      ],
+      "maxVertices": 2000,
+      "triangles": 9040,
+      "glbBytes": 110368,
+      "glbSha256": "8e0d1f2c3d4ef7ca1160b31531eb66b17dc3bc1da81786c9ba13712e53e6dfcd",
+      "packed": true,
+      "locality": true,
+      "bytes": 58566,
+      "sha256": "64298f773aa1d193a9414d510d8d96fea973550c0a5628f8cabcbc9055d13059",
+      "key": "anatomy/v1/64298f773aa1d193a9414d510d8d96fea973550c0a5628f8cabcbc9055d13059.glb.pack.gz"
+    },
+    {
+      "id": "renal-midline-organ-all-shared-FMA15900",
+      "region": "renal",
+      "side": "midline",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA15900"
+      ],
+      "maxVertices": 115,
+      "triangles": 226,
+      "glbBytes": 3572,
+      "glbSha256": "869c26b994b8c04fd9c32cd206607f678b23431d1c325cdbc6fa30f66390a93f",
+      "packed": true,
+      "locality": true,
+      "bytes": 2254,
+      "sha256": "24b72402c1c4eed0360714e73336fe71dea5f7ccafca898f770c9423fd542212",
+      "key": "anatomy/v1/24b72402c1c4eed0360714e73336fe71dea5f7ccafca898f770c9423fd542212.glb.pack.gz"
+    },
+    {
+      "id": "renal-right-organ-all-shared-FMA15571",
+      "region": "renal",
+      "side": "right",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA15571",
+        "FMA15629",
+        "FMA7204"
+      ],
+      "maxVertices": 1157,
+      "triangles": 6528,
+      "glbBytes": 80224,
+      "glbSha256": "0166c7efc6b4b6f55def34117eefc576aa1e695a9bbdcba637ffc976461e417d",
+      "packed": true,
+      "locality": true,
+      "bytes": 42936,
+      "sha256": "497735c8e3c45b1eba6796b8b1b71235dc60c54423c9a7ad984dfdea5c35a7af",
+      "key": "anatomy/v1/497735c8e3c45b1eba6796b8b1b71235dc60c54423c9a7ad984dfdea5c35a7af.glb.pack.gz"
     },
     {
       "id": "shoulder-left-bone-all-shared-FMA13323",

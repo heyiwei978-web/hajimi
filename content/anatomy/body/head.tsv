@@ -291,3 +291,8 @@ FMA50575	BP9290	left superior cerebellar artery	左小脑上动脉	left	vessel	c
 FMA50574	BP7645	right superior cerebellar artery	右小脑上动脉	right	vessel	cranial				FJ1726
 FMA50520	BP7796	left posterior inferior cerebellar artery	左小脑后下动脉	left	vessel	cranial				FJ1700M,FJ1701M,FJ1702M,FJ1703M,FJ1704M,FJ1705M,FJ1706M,FJ1707M,FJ1708M,FJ1709M,FJ1710M,FJ1711M,FJ1715M
 FMA50519	BP7632	right posterior inferior cerebellar artery	右小脑后下动脉	right	vessel	cranial				FJ1700,FJ1701,FJ1702,FJ1703,FJ1704,FJ1705,FJ1706,FJ1707,FJ1708,FJ1709,FJ1710,FJ1711,FJ1715
+FMA59506	BP8231	left major alar cartilage	左大翼软骨	left	cartilage	face	nose			FJ2555
+FMA59505	BP8269	right major alar cartilage	右大翼软骨	right	cartilage	face	nose			FJ2554
+FMA59513	BP8535	left lateral nasal cartilage	左鼻外侧软骨	left	cartilage	face	nose			FJ2556
+FMA59512	BP8196	right lateral nasal cartilage	右鼻外侧软骨	right	cartilage	face	nose			FJ2558
+FMA59503	BP8657	septal nasal cartilage	鼻中隔软骨	midline	cartilage	face	nose			FJ2557

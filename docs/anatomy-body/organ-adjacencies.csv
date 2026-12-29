@@ -1,0 +1,17 @@
+范围,A,结构 A,B,结构 B,源面最近 mm,交叉面数对,说明,范围依据
+气管与主支气管,FMA7394,气管,FMA7396,左主支气管,0.0,146,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/bronchi
+气管与主支气管,FMA7394,气管,FMA68418,右主支气管（固有段）,0.0,71,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/bronchi
+泌尿道,FMA7204,右肾,FMA15571,右输尿管,0.0,177,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.cn/library/jie-pou-xue/shen-shu-niao-guan-he-shen-shang-xian
+泌尿道,FMA15571,右输尿管,FMA15900,膀胱,0.0,21,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.cn/library/jie-pou-xue/shen-shu-niao-guan-he-shen-shang-xian
+泌尿道,FMA7205,左肾,FMA15572,左输尿管,0.0,179,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.cn/library/jie-pou-xue/shen-shu-niao-guan-he-shen-shang-xian
+泌尿道,FMA15572,左输尿管,FMA15900,膀胱,0.0,24,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.cn/library/jie-pou-xue/shen-shu-niao-guan-he-shen-shang-xian
+上消化道与小肠,FMA7131,食管,FMA7148,胃,0.0,80,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system
+上消化道与小肠,FMA7148,胃,FMA7206,十二指肠,0.0,119,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system
+上消化道与小肠,FMA7206,十二指肠,FMA16981,空肠近段,0.0,28,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system
+上消化道与小肠,FMA16981,空肠近段,FMA16982,空肠中段,0.0,188,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system
+上消化道与小肠,FMA16982,空肠中段,FMA16983,空肠远段,0.0,114,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system
+上消化道与小肠,FMA16983,空肠远段,FMA14964,回肠近段,0.0,284,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system
+上消化道与小肠,FMA14964,回肠近段,FMA14965,回肠中段,0.0,260,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system
+上消化道与小肠,FMA14965,回肠中段,FMA14966,回肠远段,0.0,256,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system
+结肠,FMA14545,升结肠,FMA14546,横结肠,0.0,23,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system
+结肠,FMA14546,横结肠,FMA14547,降结肠,0.0,63,局部近接，不能确认腔隙连通，待医学审核,https://www.kenhub.com/en/library/anatomy/the-digestive-system

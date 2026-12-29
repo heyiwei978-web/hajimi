@@ -147,7 +147,8 @@ The [4.0 IS-A release](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/downloa
 supplies the [regional source manifest](content/anatomy/body/manifest.json).
 The regional selection includes the pelvis, lower limbs, spine, thoracic cage,
 shoulder girdle, back, abdominal wall, both upper limbs including hands,
-skull, teeth, orbits, throat, neck, and named vessels and nerves.
+skull, teeth, orbits, external nasal cartilage, throat, neck, named vessels
+and nerves, and separate cardiac, airway, digestive and urinary structures.
 The in-browser views, review bundles and screenshots include bilingual indexing,
 coordinate and unit conversion, vertex merging, exclusion of flagged fragments,
 lossless GLB transport, separate muscle-interface derivatives,

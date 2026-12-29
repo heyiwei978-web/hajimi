@@ -123,3 +123,25 @@
 - 按引入阶段，头颈及交界四类分别为 276→38、167→18、96→16、114→114。全模型 1,207→123、1,511→169、797→30、591→591。重新计算相邻肌面后，原躯干范围肌间余量 44→48，肌骨 115→124，列为优化优先项。原右腿和手术演示未改动。新分区血管神经均未移动。
 - [整面距离](target-distances.csv)新增 54 组，左、右肩胛舌骨肌至肩胛骨分别 4.49、5.22 mm，均为源面已有。累计 460 项中 29→30 高于 2 mm。总腱环两项、右上睑提肌腱和右中间腱缺逐束端点，[另表](attachments.csv)保留空值。右上睑提肌与腱局部表面重叠，默认显示肌肉，可在目录选择腱单独对照。源文件均保留。
 - [血管衔接](connections.csv)新增 12 组，左右颈总及颈内动脉表面间距 62.53、63.39 mm，左右锁骨下及椎动脉 50.15、50.93 mm。基底动脉有两块网格分量。颈外血管、迷走神经、面肌、部分咀嚼肌等见[缺项](../../content/anatomy/body/gaps.tsv)。不延伸管道，不以相交证明通畅。颅骨与头颈名称和范围参照[颅骨](https://www.kenhub.cn/library/jie-pou-xue/lu-gu)、[颈动脉](https://www.ncbi.nlm.nih.gov/books/NBK27421/)、[颈部解剖参考](https://www.ncbi.nlm.nih.gov/books/NBK470534/)。所有结构待医学审核。
+
+## 5　内脏与气道
+
+**胸腹内脏**　[正面](organs-organ/1440-front.jpg) · [侧面](organs-organ/1440-lateral.jpg) · [背面](organs-organ/1440-back.jpg) · [斜 45°](organs-organ/1440-quarter.jpg) · [手机](organs-organ/390-page.jpg)
+
+**心脏**　[正面](heart-organ/1440-front.jpg) · [侧面](heart-organ/1440-lateral.jpg) · [背面](heart-organ/1440-back.jpg) · [斜 45°](heart-organ/1440-quarter.jpg) · [手机](heart-organ/390-page.jpg)
+
+**瓣膜**　[正面](valves-organ/1440-front.jpg) · [侧面](valves-organ/1440-lateral.jpg) · [背面](valves-organ/1440-back.jpg) · [斜 45°](valves-organ/1440-quarter.jpg) · [手机](valves-organ/390-page.jpg)
+
+**气管及支气管树**　[正面](airway-organ/1440-front.jpg) · [侧面](airway-organ/1440-lateral.jpg) · [背面](airway-organ/1440-back.jpg) · [斜 45°](airway-organ/1440-quarter.jpg) · [手机](airway-organ/390-page.jpg)
+
+**肝与胆囊**　[正面](liver-organ/1440-front.jpg) · [侧面](liver-organ/1440-lateral.jpg) · [背面](liver-organ/1440-back.jpg) · [斜 45°](liver-organ/1440-quarter.jpg) · [手机](liver-organ/390-page.jpg)
+
+**消化道与胰脾**　[正面](gut-organ/1440-front.jpg) · [侧面](gut-organ/1440-lateral.jpg) · [背面](gut-organ/1440-back.jpg) · [斜 45°](gut-organ/1440-quarter.jpg) · [手机](gut-organ/390-page.jpg)
+
+**泌尿系统与肾上腺**　[正面](renal-organ/1440-front.jpg) · [侧面](renal-organ/1440-lateral.jpg) · [背面](renal-organ/1440-back.jpg) · [斜 45°](renal-organ/1440-quarter.jpg) · [手机](renal-organ/390-page.jpg)
+
+02:00　**部分完成**。[内脏表](../../content/anatomy/body/organs.tsv)含 23 项心脏结构、23 项气道、8 项肝胆、16 项消化道与胰脾、7 项泌尿及肾上腺。合计 77 项、204 个 OBJ，12 包 2,208,393 字节。另补录鼻中隔软骨、双侧大翼与鼻外侧软骨，3 包 15,723 字节。累计 1,136/1,136 有中英文名，191 包 51,288,271 字节。四类计数不变。已逐包还原，复查 460 个肌肉邻域、24 组血管和 16 组内脏衔接。40 项解剖单测与 9 组视图的 1440、390、320 像素检查通过。直接看内脏可用 `/anatomy?atlas=whole&region=organs`，全身组合默认隐藏该层。
+
+- [表面检查](organ-surfaces.csv)列出六个未闭合网格。32 项记录有自交，27 项仅为独立分量间交叉，5 项有分量内自交。后者是心室壁、源号 III 和 IV 的肝块、左右主支气管。[两两检查](organ-contacts.csv)在 2,926 对里有 154 对表面相交，包含心腔铸型和组织面接触，均保留原始表面。[16 组指定衔接](organ-adjacencies.csv)最近距离均为 0，不代表管腔连通。
+- 4.0 分区仅含气道，肺叶缺失。4 个支气管树原名未给左右，按源坐标分组待核。肝脏的两对源分块存在明显重合，不强行解释为完整肝段。盲肠及乙状结肠无独立标记。详见[逐项限制](../../content/anatomy/body/gaps.tsv)。五个心脏标签中的「右」限定心腔或瓣名，逐个绑定原 FMA 与 FJ 编号，未将位置映射到人体右半侧。
+- 名称及邻域依据见[支气管](https://www.kenhub.com/en/library/anatomy/bronchi)、[心瓣膜](https://pmc.ncbi.nlm.nih.gov/articles/PMC4209403/)、[肝脏解剖](https://pmc.ncbi.nlm.nih.gov/articles/PMC6448666/)、[小肠](https://www.kenhub.cn/library/jie-pou-xue/xiao-chang)、[肾与输尿管](https://www.kenhub.cn/library/jie-pou-xue/shen-shu-niao-guan-he-shen-shang-xian)、[鼻腔](https://www.kenhub.cn/library/jie-pou-xue/bi-qiang)。仅用于比对，几何与具体结构均待医学审核。
