@@ -1,0 +1,925 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "粗隆间移位",
+      "why": "overview",
+      "time": 0.25,
+      "caption": "AO/OTA 分型示意，内翻短缩与后内侧骨块待医学审核",
+      "tools": "",
+      "sha256": "442699f18ee71da26ebd06b2128bdcb274d24075a136db2fb8ec3fa3a2096eb0",
+      "file": "mobile/01-000.25-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "粗隆间移位",
+      "why": "trace",
+      "time": 1.82,
+      "caption": "AO/OTA 分型示意，内翻短缩与后内侧骨块待医学审核",
+      "tools": "",
+      "sha256": "5449841c3bd81540fd04a53406a281cf61ca9659109eabe1e1fb0f2bac46500a",
+      "file": "mobile/01-001.82-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "粗隆间移位",
+      "why": "mid",
+      "time": 2.8,
+      "caption": "AO/OTA 分型示意，内翻短缩与后内侧骨块待医学审核",
+      "tools": "",
+      "sha256": "0957c353ae86edfbf0c422dc22d16a0141a9f7360517c4271cfc87e22b80c48c",
+      "file": "mobile/01-002.80-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "粗隆间移位",
+      "why": "key",
+      "time": 3.81,
+      "caption": "AO/OTA 分型示意，内翻短缩与后内侧骨块待医学审核",
+      "tools": "",
+      "sha256": "a15a7470a7c9e069d5e7df410ddcb1f322f187f44440e62a1adba4a1dc1d9add",
+      "file": "mobile/01-003.81-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "粗隆间移位",
+      "why": "displacement",
+      "time": 5.04,
+      "caption": "AO/OTA 分型示意，内翻短缩与后内侧骨块待医学审核",
+      "tools": "",
+      "sha256": "84e003aec265117498d3f390cee48aaa19c669872450fc8ac908e83650fbd34b",
+      "file": "mobile/01-005.04-displacement.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "仰卧牵引体位",
+      "why": "mid",
+      "time": 7,
+      "caption": "右侧牵引与健侧外展示意，体位待医学审核",
+      "tools": "",
+      "sha256": "6e66cf61287c62fe526b62b339cbdd11316fda667e314c32fcaa68d677fd9132",
+      "file": "mobile/02-007.00-mid.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "仰卧牵引体位",
+      "why": "key",
+      "time": 7.5,
+      "caption": "右侧牵引与健侧外展示意，体位待医学审核",
+      "tools": "",
+      "sha256": "e2d21c40b37bb6113efdcdb1a0b8d04f6ba976ad667a8b5fb41ac1f9332128e8",
+      "file": "mobile/02-007.50-key.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "近端小切口",
+      "why": "before",
+      "time": 8.51,
+      "caption": "大转子近端局部放大，切口位置待医学审核",
+      "tools": "手术刀",
+      "sha256": "d7723ae695718ae381173fdfcae2ebe054b41f47fbbf7314bd93ab1526f21694",
+      "file": "mobile/03-008.51-before.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "近端小切口",
+      "why": "mid",
+      "time": 9.9,
+      "caption": "大转子近端局部放大，切口位置待医学审核",
+      "tools": "手术刀",
+      "sha256": "ac80a5dada429d6d73841858abf758051620c607bc9862999c8236c0650b2df3",
+      "file": "mobile/03-009.90-mid.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "近端小切口",
+      "why": "after",
+      "time": 11.3,
+      "caption": "大转子近端局部放大，切口位置待医学审核",
+      "tools": "手术刀",
+      "sha256": "087f582d4be33b3ca63e22d4e3423cd2f8ee42850da1d852ada4eacf9f7fb09d",
+      "file": "mobile/03-011.30-after.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "皮下分离",
+      "why": "before",
+      "time": 11.51,
+      "caption": "脂肪小叶向两侧分离，深度示意",
+      "tools": "钝性分离器",
+      "sha256": "d4debd278556657b36d757af7bee6517ef7daaa0de855d28ba54593120bd3574",
+      "file": "mobile/04-011.51-before.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "皮下分离",
+      "why": "mid",
+      "time": 12.9,
+      "caption": "脂肪小叶向两侧分离，深度示意",
+      "tools": "钝性分离器",
+      "sha256": "1c226f04f34c37c98a2888119098cf3e3757fe601d534a54ae0704b166c7eaf7",
+      "file": "mobile/04-012.90-mid.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "皮下分离",
+      "why": "after",
+      "time": 14.3,
+      "caption": "脂肪小叶向两侧分离，深度示意",
+      "tools": "钝性分离器",
+      "sha256": "970559119ae82110a6a3ac831dec713cdfcad4f84a8122ce714e912a80d5573e",
+      "file": "mobile/04-014.30-after.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "筋膜提起与切开",
+      "why": "before",
+      "time": 14.51,
+      "caption": "镊尖提起筋膜，沿切口延长示意",
+      "tools": "镊子 · 手术刀",
+      "sha256": "4ca9781f2315a687006d208bef908a67ca7b19b054f25ffcfafaea34b848a23f",
+      "file": "mobile/05-014.51-before.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "筋膜提起与切开",
+      "why": "mid",
+      "time": 15.95,
+      "caption": "镊尖提起筋膜，沿切口延长示意",
+      "tools": "镊子 · 手术刀",
+      "sha256": "850039d792c956a6e8e28256865c250b8abcfb118211f8345824c7539388e5ef",
+      "file": "mobile/05-015.95-mid.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "筋膜提起与切开",
+      "why": "after",
+      "time": 17.39,
+      "caption": "镊尖提起筋膜，沿切口延长示意",
+      "tools": "镊子 · 手术刀",
+      "sha256": "1dc35330636caa6a78c0098af1273ecf1639c8db8b948795fb7527b5e6472d5d",
+      "file": "mobile/05-017.39-after.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "肌间隙牵开",
+      "why": "before",
+      "time": 17.61,
+      "caption": "沿纤维分开，牵开与保护位置待医学审核",
+      "tools": "双拉钩",
+      "sha256": "2930e0cb4d91d5b607710734b2ae7cee5bcf971aa8cf3991cf5eefc6b905446c",
+      "file": "mobile/06-017.61-before.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "肌间隙牵开",
+      "why": "mid",
+      "time": 19.13,
+      "caption": "沿纤维分开，牵开与保护位置待医学审核",
+      "tools": "双拉钩",
+      "sha256": "0401c2d74b821d7d516b0327f1a652506f3d3d046e09b47200369ced0e3b1083",
+      "file": "mobile/06-019.13-mid.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "肌间隙牵开",
+      "why": "after",
+      "time": 20.64,
+      "caption": "沿纤维分开，牵开与保护位置待医学审核",
+      "tools": "双拉钩",
+      "sha256": "ca3c0f22b4bb3f7160f4f334ac9b1c91bd5741d9f30b138448c9bd53b23f5cee",
+      "file": "mobile/06-020.64-after.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "牵引与对位",
+      "why": "mid",
+      "time": 23.25,
+      "caption": "牵引、旋转纠正与对合，颈干关系示意待医学审核",
+      "tools": "",
+      "sha256": "4c57f8bd5369d6d141b55e385f459d8d2a6b588e93261f94307e10843393f31e",
+      "file": "mobile/07-023.25-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "牵引与对位",
+      "why": "key",
+      "time": 24.15,
+      "caption": "牵引、旋转纠正与对合，颈干关系示意待医学审核",
+      "tools": "",
+      "sha256": "e964ccc5097f3ba8a143e9fe028e35d9d991c0bd94ca70b01baa1a76d26b0a71",
+      "file": "mobile/07-024.15-key.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "入口定位与开口",
+      "why": "mid",
+      "time": 27.25,
+      "caption": "大转子尖部开口示意，进钉点待医学审核",
+      "tools": "开口钻 · 大转子尖开口示意",
+      "sha256": "423b42e03afe661d3dba646fd61ba7086c01ea63891a1bf7ecfacd751a86bdde",
+      "file": "mobile/08-027.25-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "入口定位与开口",
+      "why": "key",
+      "time": 27.79,
+      "caption": "大转子尖部开口示意，进钉点待医学审核",
+      "tools": "开口钻 · 反转退出示意",
+      "sha256": "0e3184677d879c276eeb0cfe44d8ff401f69fb988d0b53ed2e0efc3f5a7039de",
+      "file": "mobile/08-027.79-key.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "主导针入髓",
+      "why": "mid",
+      "time": 30.33,
+      "caption": "沿股骨干方向过骨折线，髓腔轨迹示意待医学审核",
+      "tools": "髓腔导针 · 旋转进针示意",
+      "sha256": "fb1ec1f48e5726a7aadd3227b9aaf7bd88a34465abd4f5ded44de011d237b7cc",
+      "file": "mobile/09-030.33-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "主导针入髓",
+      "why": "key",
+      "time": 30.89,
+      "caption": "沿股骨干方向过骨折线，髓腔轨迹示意待医学审核",
+      "tools": "髓腔导针 · 旋转进针示意",
+      "sha256": "c6f9ccd8878a71def50ffba79848a5ca4d88ddeb7463c59b65b8ce8cc41991b4",
+      "file": "mobile/09-030.89-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "首级扩髓",
+      "why": "mid",
+      "time": 33.48,
+      "caption": "沿导针扩髓后退钻，扩髓与否待医学审核",
+      "tools": "小径扩髓钻 · 沿导针扩髓示意",
+      "sha256": "101db5c4029e098e8f060e362037d4b22842c3fadf2585b45cbaf0cefbdf92ec",
+      "file": "mobile/10-033.48-mid.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "首级扩髓",
+      "why": "key",
+      "time": 34.04,
+      "caption": "沿导针扩髓后退钻，扩髓与否待医学审核",
+      "tools": "小径扩髓钻 · 反转退出示意",
+      "sha256": "4518e58f142089119e275710b9db5fde2424f31ce13f38b2b86ea0dd52d0e2ef",
+      "file": "mobile/10-034.04-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "换级扩髓",
+      "why": "mid",
+      "time": 36.63,
+      "caption": "更换较大钻头后退出，级次仅作示意",
+      "tools": "大径扩髓钻 · 沿导针扩髓示意",
+      "sha256": "0c110ae44a7f5e69f742941ec9d5c4b969941dc2da9cf885725eb2d09ed943ba",
+      "file": "mobile/11-036.63-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "换级扩髓",
+      "why": "key",
+      "time": 37.19,
+      "caption": "更换较大钻头后退出，级次仅作示意",
+      "tools": "大径扩髓钻 · 反转退出示意",
+      "sha256": "9fec66635d2ea13d637d3272d6a1ffef0015bbc15cd0cd2dd507e325b9719b93",
+      "file": "mobile/11-037.19-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "主钉沿针进给",
+      "why": "mid",
+      "time": 40.5,
+      "caption": "沿导针推进并分次敲入，主导针退出示意",
+      "tools": "骨锤 · 打入器 · 分次推进",
+      "sha256": "49c5ecceac5a685e550612efd2877e5116209051cbc495ba7bec3908eb1d799e",
+      "file": "mobile/12-040.50-mid.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "主钉沿针进给",
+      "why": "key",
+      "time": 41.33,
+      "caption": "沿导针推进并分次敲入，主导针退出示意",
+      "tools": "骨锤 · 打入器 · 分次推进",
+      "sha256": "6da27f026e633872423f4c7434ae060439fe470888c8c11be3dd00d2b6904886",
+      "file": "mobile/12-041.33-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "颈部导针",
+      "why": "mid",
+      "time": 44.4,
+      "caption": "瞄准架定位与头颈导引，方向和深度待医学审核",
+      "tools": "瞄准架 · 股骨颈导针",
+      "sha256": "6089144e4b3a6289c920f5ec43f8aedcb8f8c188ccb79e0503a95732d4fe5863",
+      "file": "mobile/13-044.40-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "颈部导针",
+      "why": "key",
+      "time": 44.98,
+      "caption": "瞄准架定位与头颈导引，方向和深度待医学审核",
+      "tools": "瞄准架 · 股骨颈导针",
+      "sha256": "9101fbcf3cfd2aa9d74a659312761f478da3e85bc489ff7cb2ea94acc85fe30a",
+      "file": "mobile/13-044.98-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "螺旋刀片入位",
+      "why": "mid",
+      "time": 47.75,
+      "caption": "螺旋刀片打入与加压，术式示意待医学审核",
+      "tools": "沿导针打入螺旋刀片并加压 · 术式示意，待医学审核",
+      "sha256": "90b94091362d4cbe25ec964803c138127026c0f15c14d9de7e4ed2da672cae02",
+      "file": "mobile/14-047.75-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "螺旋刀片入位",
+      "why": "key",
+      "time": 48.38,
+      "caption": "螺旋刀片打入与加压，术式示意待医学审核",
+      "tools": "沿导针打入螺旋刀片并加压 · 术式示意，待医学审核",
+      "sha256": "1d6f7efcde01eb7137d72592034b2dfd91328cbf00e41842b39de75d1d4e98ac",
+      "file": "mobile/14-048.38-key.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端瞄准",
+      "why": "mid",
+      "time": 51.08,
+      "caption": "远端锁定孔投影与导针位置示意，待医学审核",
+      "tools": "瞄准架 · 远端导针",
+      "sha256": "9b772ed7663f834ec1abb740b209cef25b5ad8f5d1a9139ac40d22a315e4dda6",
+      "file": "mobile/15-051.08-mid.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端瞄准",
+      "why": "key",
+      "time": 51.64,
+      "caption": "远端锁定孔投影与导针位置示意，待医学审核",
+      "tools": "瞄准架 · 远端导针",
+      "sha256": "5b976db01349eb61f28e90b32f933db1ec933b35d02e28213d60b2e61ca95d00",
+      "file": "mobile/15-051.64-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "远端钻孔",
+      "why": "mid",
+      "time": 54.28,
+      "caption": "沿远端导针钻孔与退钻，轨迹示意",
+      "tools": "远端空心钻 · 沿导针扩孔",
+      "sha256": "12360a1401ae3bb80e5e072c211551d074c94f080a123d6863743112586b43d4",
+      "file": "mobile/16-054.28-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "远端钻孔",
+      "why": "key",
+      "time": 54.86,
+      "caption": "沿远端导针钻孔与退钻，轨迹示意",
+      "tools": "远端空心钻 · 反转退出示意",
+      "sha256": "bc5130591b07d343f0a7eccd960f39534244fa51740e8613feb7dc5162b85eaf",
+      "file": "mobile/16-054.86-key.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "远端锁定",
+      "why": "mid",
+      "time": 57.55,
+      "caption": "逐圈旋入并退出导针，数量与深度待医学审核",
+      "tools": "远端锁定钉 · 空心六角驱动",
+      "sha256": "a49abb0bca23a41270e08f1498b3833e1cc9b174381b130fee6a54aa869884a4",
+      "file": "mobile/17-057.55-mid.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "远端锁定",
+      "why": "key",
+      "time": 58.14,
+      "caption": "逐圈旋入并退出导针，数量与深度待医学审核",
+      "tools": "远端锁定钉 · 空心六角驱动",
+      "sha256": "7a514f15da37acc987c3264373bcac426aa9759d2bd680f3b3c0b8a46b2a8302",
+      "file": "mobile/17-058.14-key.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "安装尾帽",
+      "why": "mid",
+      "time": 60.75,
+      "caption": "主钉尾帽旋入，规格与高低位置示意",
+      "tools": "尾帽 · 六角驱动",
+      "sha256": "667aafc1edbb5cc3138aa5050f1db8a5823f18ba7fe0600b8db964610901e3bd",
+      "file": "mobile/18-060.75-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "安装尾帽",
+      "why": "key",
+      "time": 61.31,
+      "caption": "主钉尾帽旋入，规格与高低位置示意",
+      "tools": "尾帽 · 六角驱动",
+      "sha256": "50ab997f3b49d9395228d1cc3247e44739f80abfc5065d5029740da1b9ddbc37",
+      "file": "mobile/18-061.31-key.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "正侧投影复核",
+      "why": "mid",
+      "time": 63.7,
+      "caption": "主钉与刀片位置、颈干关系示意，待医学审核",
+      "tools": "PFNA 主钉 · 螺旋刀片 · 远端锁定钉 · 尾帽",
+      "sha256": "bb7709a08f92f496e82a9f7f0df54801132fb2aec70465369f1f04038c3ef8c4",
+      "file": "mobile/19-063.70-mid.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "正侧投影复核",
+      "why": "key",
+      "time": 64.2,
+      "caption": "主钉与刀片位置、颈干关系示意，待医学审核",
+      "tools": "PFNA 主钉 · 螺旋刀片 · 远端锁定钉 · 尾帽",
+      "sha256": "9cc699e97e1cc7d907ad2a5c23200e970a2c9bd080de26cf46792d5c6522039e",
+      "file": "mobile/19-064.20-key.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "筋膜缝合",
+      "why": "before",
+      "time": 65.22,
+      "caption": "牵开后肌束回位，缝合筋膜与皮下靠拢示意",
+      "tools": "双拉钩",
+      "sha256": "5023be4dbf3a0004c981a2a21a050dff12198ed4ddf2bf965061084490aa93f9",
+      "file": "mobile/20-065.22-before.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "筋膜缝合",
+      "why": "mid",
+      "time": 66.75,
+      "caption": "牵开后肌束回位，缝合筋膜与皮下靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "0b06085e0b9154cc4540cc70c383d91aa285953d242b76f4d8d0a96e5c079482",
+      "file": "mobile/20-066.75-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "筋膜缝合",
+      "why": "after",
+      "time": 68.28,
+      "caption": "牵开后肌束回位，缝合筋膜与皮下靠拢示意",
+      "tools": "",
+      "sha256": "1209d4fb4ee8548cbfc345c0f17055ee8acf7da89dbea8473e3111ea251ed725",
+      "file": "mobile/20-068.28-after.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮肤缝合",
+      "why": "before",
+      "time": 68.51,
+      "caption": "皮缘缝合与结扣，关闭层次示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "af49c577984ed8d38ae9e14a73195545aca73ff6ee7d25a01c70a2b55ea4dd0e",
+      "file": "mobile/21-068.51-before.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮肤缝合",
+      "why": "mid",
+      "time": 69.98,
+      "caption": "皮缘缝合与结扣，关闭层次示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "ec5e0e35ca46c4e23b3b623e4af917d9a546de9fdf9b9c9b105eeef565c5d2a9",
+      "file": "mobile/21-069.98-mid.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮肤缝合",
+      "why": "after",
+      "time": 71.44,
+      "caption": "皮缘缝合与结扣，关闭层次示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "40f3dd5ce441ea1f83a5ad6c5a00a3cf2fb6216e8038fb253eb0ac39ac1e9f23",
+      "file": "mobile/21-071.44-after.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右髋完成态",
+      "why": "mid",
+      "time": 73.15,
+      "caption": "PFNA 内固定示意，非患者模型，待医学审核",
+      "tools": "PFNA 主钉 · 螺旋刀片 · 远端锁定钉 · 尾帽",
+      "sha256": "5ef6ebfcd96ba6a2609c6f588448e1098caa73afbee7738fe42f3ab6211f5517",
+      "file": "mobile/22-073.15-mid.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右髋完成态",
+      "why": "key",
+      "time": 73.73,
+      "caption": "PFNA 内固定示意，非患者模型，待医学审核",
+      "tools": "PFNA 主钉 · 螺旋刀片 · 远端锁定钉 · 尾帽",
+      "sha256": "6da495968db7783be7fab1599861b1e0c98c30b8844e07af47191395695eb6a7",
+      "file": "mobile/22-073.73-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右髋完成态",
+      "why": "final",
+      "time": 74.74,
+      "caption": "PFNA 内固定示意，非患者模型，待医学审核",
+      "tools": "PFNA 主钉 · 螺旋刀片 · 远端锁定钉 · 尾帽",
+      "sha256": "4bcef12641972e01586666aaf6de232232873c031623be79110faa5a76d14266",
+      "file": "mobile/22-074.74-final.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74764.4,
+    "writes": 4487,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 14.4,
+        "time": 0.01,
+        "title": "粗隆间移位"
+      },
+      {
+        "shot": 2,
+        "ms": 5615.2,
+        "time": 5.61,
+        "title": "仰卧牵引体位"
+      },
+      {
+        "shot": 3,
+        "ms": 8422.6,
+        "time": 8.41,
+        "title": "近端小切口"
+      },
+      {
+        "shot": 4,
+        "ms": 11414.8,
+        "time": 11.41,
+        "title": "皮下分离"
+      },
+      {
+        "shot": 5,
+        "ms": 14415,
+        "time": 14.41,
+        "title": "筋膜提起与切开"
+      },
+      {
+        "shot": 6,
+        "ms": 17514.7,
+        "time": 17.51,
+        "title": "肌间隙牵开"
+      },
+      {
+        "shot": 7,
+        "ms": 20765.3,
+        "time": 20.76,
+        "title": "牵引与对位"
+      },
+      {
+        "shot": 8,
+        "ms": 25765.2,
+        "time": 25.76,
+        "title": "入口定位与开口"
+      },
+      {
+        "shot": 9,
+        "ms": 28764.6,
+        "time": 28.76,
+        "title": "主导针入髓"
+      },
+      {
+        "shot": 10,
+        "ms": 31914.4,
+        "time": 31.91,
+        "title": "首级扩髓"
+      },
+      {
+        "shot": 11,
+        "ms": 35065.6,
+        "time": 35.06,
+        "title": "换级扩髓"
+      },
+      {
+        "shot": 12,
+        "ms": 38214.8,
+        "time": 38.21,
+        "title": "主钉沿针进给"
+      },
+      {
+        "shot": 13,
+        "ms": 42815.1,
+        "time": 42.81,
+        "title": "颈部导针"
+      },
+      {
+        "shot": 14,
+        "ms": 46014.8,
+        "time": 46.01,
+        "title": "螺旋刀片入位"
+      },
+      {
+        "shot": 15,
+        "ms": 49514.9,
+        "time": 49.51,
+        "title": "远端瞄准"
+      },
+      {
+        "shot": 16,
+        "ms": 52664.1,
+        "time": 52.66,
+        "title": "远端钻孔"
+      },
+      {
+        "shot": 17,
+        "ms": 55915,
+        "time": 55.91,
+        "title": "远端锁定"
+      },
+      {
+        "shot": 18,
+        "ms": 59215,
+        "time": 59.21,
+        "title": "安装尾帽"
+      },
+      {
+        "shot": 19,
+        "ms": 62315.3,
+        "time": 62.31,
+        "title": "正侧投影复核"
+      },
+      {
+        "shot": 20,
+        "ms": 65117.8,
+        "time": 65.11,
+        "title": "筋膜缝合"
+      },
+      {
+        "shot": 21,
+        "ms": 68415.4,
+        "time": 68.41,
+        "title": "皮肤缝合"
+      },
+      {
+        "shot": 22,
+        "ms": 71565.6,
+        "time": 71.56,
+        "title": "右髋完成态"
+      }
+    ],
+    "controlEnd": 74.75,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4486,
+    "fps": 60,
+    "target": 30,
+    "metTarget": true,
+    "effectiveFps": 60.002,
+    "firstFrameMs": 14.4,
+    "maxGapMs": 25.3,
+    "p95GapMs": 17.4,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.6,
+        "seconds": 5.6,
+        "title": "粗隆间移位",
+        "frames": 336,
+        "fps": 60,
+        "maxGapMs": 25.1
+      },
+      {
+        "number": 2,
+        "start": 5.6,
+        "end": 8.4,
+        "seconds": 2.8,
+        "title": "仰卧牵引体位",
+        "frames": 168,
+        "fps": 60,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 3,
+        "start": 8.4,
+        "end": 11.4,
+        "seconds": 3,
+        "title": "近端小切口",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 18.9
+      },
+      {
+        "number": 4,
+        "start": 11.4,
+        "end": 14.4,
+        "seconds": 3,
+        "title": "皮下分离",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 5,
+        "start": 14.4,
+        "end": 17.5,
+        "seconds": 3.1,
+        "title": "筋膜提起与切开",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 19.3
+      },
+      {
+        "number": 6,
+        "start": 17.5,
+        "end": 20.75,
+        "seconds": 3.25,
+        "title": "肌间隙牵开",
+        "frames": 195,
+        "fps": 60,
+        "maxGapMs": 19.6
+      },
+      {
+        "number": 7,
+        "start": 20.75,
+        "end": 25.75,
+        "seconds": 5,
+        "title": "牵引与对位",
+        "frames": 300,
+        "fps": 60,
+        "maxGapMs": 22.1
+      },
+      {
+        "number": 8,
+        "start": 25.75,
+        "end": 28.75,
+        "seconds": 3,
+        "title": "入口定位与开口",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 9,
+        "start": 28.75,
+        "end": 31.9,
+        "seconds": 3.15,
+        "title": "主导针入髓",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 10,
+        "start": 31.9,
+        "end": 35.05,
+        "seconds": 3.15,
+        "title": "首级扩髓",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 11,
+        "start": 35.05,
+        "end": 38.2,
+        "seconds": 3.15,
+        "title": "换级扩髓",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 12,
+        "start": 38.2,
+        "end": 42.8,
+        "seconds": 4.6,
+        "title": "主钉沿针进给",
+        "frames": 276,
+        "fps": 60,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 13,
+        "start": 42.8,
+        "end": 46,
+        "seconds": 3.2,
+        "title": "颈部导针",
+        "frames": 192,
+        "fps": 60,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 14,
+        "start": 46,
+        "end": 49.5,
+        "seconds": 3.5,
+        "title": "螺旋刀片入位",
+        "frames": 210,
+        "fps": 60,
+        "maxGapMs": 17.4
+      },
+      {
+        "number": 15,
+        "start": 49.5,
+        "end": 52.65,
+        "seconds": 3.15,
+        "title": "远端瞄准",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 18.7
+      },
+      {
+        "number": 16,
+        "start": 52.65,
+        "end": 55.9,
+        "seconds": 3.25,
+        "title": "远端钻孔",
+        "frames": 195,
+        "fps": 60,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 17,
+        "start": 55.9,
+        "end": 59.2,
+        "seconds": 3.3,
+        "title": "远端锁定",
+        "frames": 198,
+        "fps": 60,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 18,
+        "start": 59.2,
+        "end": 62.3,
+        "seconds": 3.1,
+        "title": "安装尾帽",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 19,
+        "start": 62.3,
+        "end": 65.1,
+        "seconds": 2.8,
+        "title": "正侧投影复核",
+        "frames": 168,
+        "fps": 60,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 20,
+        "start": 65.1,
+        "end": 68.4,
+        "seconds": 3.3,
+        "title": "筋膜缝合",
+        "frames": 198,
+        "fps": 60,
+        "maxGapMs": 20.7
+      },
+      {
+        "number": 21,
+        "start": 68.4,
+        "end": 71.55,
+        "seconds": 3.15,
+        "title": "皮肤缝合",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 20.7
+      },
+      {
+        "number": 22,
+        "start": 71.55,
+        "end": 74.75,
+        "seconds": 3.2,
+        "title": "右髋完成态",
+        "frames": 193,
+        "fps": 60.313,
+        "maxGapMs": 18.1
+      }
+    ]
+  }
+}

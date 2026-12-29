@@ -1,0 +1,1595 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "外科颈与大结节",
+      "why": "overview",
+      "time": 0.24,
+      "caption": "外科颈断裂与大结节移位，Neer 分型待核",
+      "tools": "右上臂 · 肩胛骨与锁骨",
+      "sha256": "5be73f510074e2e960a947b184e2cbd1441aac4db5b850df9507842d99db2c8f",
+      "file": "mobile/01-000.24-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外科颈与大结节",
+      "why": "shoulder",
+      "time": 1.18,
+      "caption": "外科颈断裂与大结节移位，Neer 分型待核",
+      "tools": "外科颈与大结节轮廓",
+      "sha256": "87a9a53854443880420e805276acee1d7aa7ab591931e10fd70e047c51f19d98",
+      "file": "mobile/01-001.18-shoulder.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外科颈与大结节",
+      "why": "trace",
+      "time": 1.75,
+      "caption": "外科颈断裂与大结节移位，Neer 分型待核",
+      "tools": "外科颈与大结节轮廓",
+      "sha256": "e48a87e61a4b29cc9e699ec30c98d649159967910b1e03ba64482e2f726da2d7",
+      "file": "mobile/01-001.75-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外科颈与大结节",
+      "why": "trace-neck",
+      "time": 2.2,
+      "caption": "外科颈断裂与大结节移位，Neer 分型待核",
+      "tools": "外科颈与大结节轮廓",
+      "sha256": "4a5a706f1053c58681065d7d61f45758719dc7f2b9c58111e860ac2fb0042333",
+      "file": "mobile/01-002.20-trace-neck.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外科颈与大结节",
+      "why": "mid",
+      "time": 2.69,
+      "caption": "外科颈断裂与大结节移位，Neer 分型待核",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "5791221bdb944bad0b214bc8b6993812fce024ec5dcecf5d8dca179abd73441d",
+      "file": "mobile/01-002.69-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外科颈与大结节",
+      "why": "gap",
+      "time": 3.33,
+      "caption": "外科颈断裂与大结节移位，Neer 分型待核",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "9c79e3df645a32c303bdaff69ffaf94e56e65caa63cb9daacf393493daf9e492",
+      "file": "mobile/01-003.33-gap.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外科颈与大结节",
+      "why": "key",
+      "time": 3.65,
+      "caption": "外科颈断裂与大结节移位，Neer 分型待核",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "5d2dc41229a52ef5bddcc4d30d2097b0af95ff53e966a7c51f3cd43a9f329473",
+      "file": "mobile/01-003.65-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外科颈与大结节",
+      "why": "displacement",
+      "time": 4.83,
+      "caption": "外科颈断裂与大结节移位，Neer 分型待核",
+      "tools": "大结节向后上方移位示意",
+      "sha256": "a250164a0a0ee2ac1a0772bd20cb9e8b132a378941ad92aaacf86bc7fd2c4282",
+      "file": "mobile/01-004.83-displacement.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外科颈与大结节",
+      "why": "tuberosity",
+      "time": 4.9,
+      "caption": "外科颈断裂与大结节移位，Neer 分型待核",
+      "tools": "大结节向后上方移位示意",
+      "sha256": "e9794f282019d829edb89c9af49170fdfe441604943dbf66b033bf70ffabe07f",
+      "file": "mobile/01-004.90-tuberosity.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "近端危险区",
+      "why": "mid",
+      "time": 6.92,
+      "caption": "血供不能由骨面判断，腋神经走行待补",
+      "tools": "骨性参照 · 不描绘神经血管走行",
+      "sha256": "90de21dae87c23051273aadfe51b814d17ccab3bb5f1d0637192e5ffa1d0ee1d",
+      "file": "mobile/02-006.92-mid.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "近端危险区",
+      "why": "key",
+      "time": 7.47,
+      "caption": "血供不能由骨面判断，腋神经走行待补",
+      "tools": "骨性参照 · 不描绘神经血管走行",
+      "sha256": "089edec6791d2a9c54bee4d1901a95628d45f26456bc6d13e5838d6ef32f29a2",
+      "file": "mobile/02-007.47-key.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "三角肌胸大肌间隙",
+      "why": "mid",
+      "time": 10.01,
+      "caption": "仅示前侧骨性关系，头静脉与长头腱保护待补",
+      "tools": "前方观察 · 肌间隙待补",
+      "sha256": "4fa082ff4291a250f1780268469576f522232a02fb2ffd25b50dd8e6b5aba40b",
+      "file": "mobile/03-010.01-mid.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "三角肌胸大肌间隙",
+      "why": "key",
+      "time": 10.56,
+      "caption": "仅示前侧骨性关系，头静脉与长头腱保护待补",
+      "tools": "前方观察 · 肌间隙待补",
+      "sha256": "9b8f68c0b530b05b2b9714130fa95d2cbc18f57570e09a348bc73faad9762e3d",
+      "file": "mobile/03-010.56-key.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "轴向牵引",
+      "why": "traction",
+      "time": 12.53,
+      "caption": "牵引骨干，分离与方向仅作示意",
+      "tools": "骨干沿长轴牵引示意",
+      "sha256": "66d26336d2342d79004455f7aae7b71098fed10688ba3ece4824360f9a3f8b70",
+      "file": "mobile/04-012.53-traction.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "轴向牵引",
+      "why": "mid",
+      "time": 13.13,
+      "caption": "牵引骨干，分离与方向仅作示意",
+      "tools": "骨干沿长轴牵引示意",
+      "sha256": "609bd6ca8309244afa96e86846bf27a43db11d54aba7183c5549522f498c1218",
+      "file": "mobile/04-013.13-mid.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "轴向牵引",
+      "why": "key",
+      "time": 13.7,
+      "caption": "牵引骨干，分离与方向仅作示意",
+      "tools": "骨干沿长轴牵引示意",
+      "sha256": "cb548f74bb14c48c0aaedaec640865e000cd056abb3fbe7842e8fb94e8669f98",
+      "file": "mobile/04-013.70-key.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "轴向牵引",
+      "why": "distraction",
+      "time": 13.98,
+      "caption": "牵引骨干，分离与方向仅作示意",
+      "tools": "骨干沿长轴牵引示意",
+      "sha256": "62e7e77621f34e844383dfd6228572071694d794608511f602155beb8279ea0a",
+      "file": "mobile/04-013.98-distraction.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "撬拨头颈块",
+      "why": "blade",
+      "time": 15.59,
+      "caption": "撬拨器进入骨折间隙，头颈块随动纠偏",
+      "tools": "撬拨器 · 进入骨折间隙",
+      "sha256": "310008f1a5c6cd01ecf795ddfbac8f0966f87c6875a34e253017de91953d8a16",
+      "file": "mobile/05-015.59-blade.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "撬拨头颈块",
+      "why": "touch",
+      "time": 16.02,
+      "caption": "撬拨器进入骨折间隙，头颈块随动纠偏",
+      "tools": "扁头撬拨 · 头颈块随动",
+      "sha256": "d45fd2f7abc5d86898ef5642e396fe3a3b24d9917d7e997d5203e76871a2321d",
+      "file": "mobile/05-016.02-touch.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "撬拨头颈块",
+      "why": "mid",
+      "time": 16.62,
+      "caption": "撬拨器进入骨折间隙，头颈块随动纠偏",
+      "tools": "扁头撬拨 · 头颈块随动",
+      "sha256": "0b72f9fe9f2f7708c6e952e730b98cd9a67f3b79576b9730b5a91fd508d9f8c0",
+      "file": "mobile/05-016.62-mid.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "撬拨头颈块",
+      "why": "lift",
+      "time": 17.04,
+      "caption": "撬拨器进入骨折间隙，头颈块随动纠偏",
+      "tools": "扁头撬拨 · 头颈块随动",
+      "sha256": "fea981210ac8c1801bbd553fa1327c69eff6d29c17adc6e02891298d1e17cb22",
+      "file": "mobile/05-017.04-lift.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "撬拨头颈块",
+      "why": "key",
+      "time": 17.3,
+      "caption": "撬拨器进入骨折间隙，头颈块随动纠偏",
+      "tools": "扁头撬拨 · 头颈块随动",
+      "sha256": "15604f62e445d6a4e43f72e2c0a5e9f7068dd0a1438397b50f15623a5ad964a7",
+      "file": "mobile/05-017.30-key.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "撬拨头颈块",
+      "why": "lever",
+      "time": 17.65,
+      "caption": "撬拨器进入骨折间隙，头颈块随动纠偏",
+      "tools": "扁头撬拨 · 头颈块随动",
+      "sha256": "f384a24994eecb7a7a53de1396d351e6e30dd797a855608a85871628ebf1ea14",
+      "file": "mobile/05-017.65-lever.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "撬拨头颈块",
+      "why": "clear",
+      "time": 17.98,
+      "caption": "撬拨器进入骨折间隙，头颈块随动纠偏",
+      "tools": "撬拨器 · 撤出",
+      "sha256": "ab755d566d4dc72d17b38e5ee3a522c71f2d562baa75d975ad8e9a2f1371efb4",
+      "file": "mobile/05-017.98-clear.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "头颈与骨干对位",
+      "why": "return",
+      "time": 19.43,
+      "caption": "先看外科颈对位，保留大结节分离",
+      "tools": "大结节另行牵引示意",
+      "sha256": "d15297182add3f118dbbbf017ebcf57ec9c39dbd473585b6479708b4b61ff1ab",
+      "file": "mobile/06-019.43-return.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "头颈与骨干对位",
+      "why": "mid",
+      "time": 20.1,
+      "caption": "先看外科颈对位，保留大结节分离",
+      "tools": "大结节另行牵引示意",
+      "sha256": "4c30c51e44c821359963522f90896bcb1e02c6da4dd43bc3e80e94fe0e372034",
+      "file": "mobile/06-020.10-mid.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "头颈与骨干对位",
+      "why": "cortex",
+      "time": 20.54,
+      "caption": "先看外科颈对位，保留大结节分离",
+      "tools": "大结节另行牵引示意",
+      "sha256": "92f285973a03589fbc1fbb61c4584876482223828cb5b7529388d0286819c942",
+      "file": "mobile/06-020.54-cortex.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "头颈与骨干对位",
+      "why": "key",
+      "time": 20.66,
+      "caption": "先看外科颈对位，保留大结节分离",
+      "tools": "大结节另行牵引示意",
+      "sha256": "75e7347c78270dacd9138c3a9c21699ce275419e6e1510173a1b44a743d382ba",
+      "file": "mobile/06-020.66-key.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "头颈与骨干对位",
+      "why": "settle",
+      "time": 21.2,
+      "caption": "先看外科颈对位，保留大结节分离",
+      "tools": "大结节另行牵引示意",
+      "sha256": "09ac2a44463deb26d5d4bcaa716b0f8534bed742d9e434b8a0a61f1e1b3c38c5",
+      "file": "mobile/06-021.20-settle.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "结节经骨穿线",
+      "why": "needle",
+      "time": 22.41,
+      "caption": "经骨缝线穿过结节示意，缺肩袖附着模型",
+      "tools": "弧形缝针 · 经骨牵引线",
+      "sha256": "2d78f92a0807e605b92cc3d7289a509e4c3d49e28df8cfc4ebdcf362f23ace3c",
+      "file": "mobile/07-022.41-needle.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "结节经骨穿线",
+      "why": "mid",
+      "time": 23.4,
+      "caption": "经骨缝线穿过结节示意，缺肩袖附着模型",
+      "tools": "弧形缝针 · 经骨牵引线",
+      "sha256": "b3f721e738d0e37af12467654811b6b7ec298ee1ee6aec9e146fe257b6dd2ae5",
+      "file": "mobile/07-023.40-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "结节经骨穿线",
+      "why": "thread",
+      "time": 23.55,
+      "caption": "经骨缝线穿过结节示意，缺肩袖附着模型",
+      "tools": "弧形缝针 · 经骨牵引线",
+      "sha256": "8fa06493eda34957601878bf5eea53d84d6d892e94fdb0b34144a16baa76e912",
+      "file": "mobile/07-023.55-thread.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "结节经骨穿线",
+      "why": "key",
+      "time": 24.02,
+      "caption": "经骨缝线穿过结节示意，缺肩袖附着模型",
+      "tools": "弧形缝针 · 经骨牵引线",
+      "sha256": "23f8df2e8f9bbc9836e44957f9d3aad9aa3b0af4b757aa05792bfa334426584d",
+      "file": "mobile/07-024.02-key.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "结节经骨穿线",
+      "why": "loop",
+      "time": 24.84,
+      "caption": "经骨缝线穿过结节示意，缺肩袖附着模型",
+      "tools": "弧形缝针 · 经骨牵引线",
+      "sha256": "694a445f0b0af7ea2f407a46d437ab963cc740756f1bbe22d6836e1af32093c7",
+      "file": "mobile/07-024.84-loop.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "缝线牵引复位",
+      "why": "tension",
+      "time": 25.79,
+      "caption": "缝线张紧，结节回到头颈块旁",
+      "tools": "牵引线 · 大结节对位示意",
+      "sha256": "f8c6b2ec6e1f29bae54027e96b6c39ee5df3f192837698ee54d17d4884b11fd1",
+      "file": "mobile/08-025.79-tension.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "缝线牵引复位",
+      "why": "reduce",
+      "time": 26.66,
+      "caption": "缝线张紧，结节回到头颈块旁",
+      "tools": "牵引线 · 大结节对位示意",
+      "sha256": "2d93c50dc8957ead134134970ec7d72b7934159b41cc7a486603094c1682fbb9",
+      "file": "mobile/08-026.66-reduce.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "缝线牵引复位",
+      "why": "mid",
+      "time": 26.71,
+      "caption": "缝线张紧，结节回到头颈块旁",
+      "tools": "牵引线 · 大结节对位示意",
+      "sha256": "2fb103bd6694d4b0689ac05fd3da9c558c28621224b3646f2640a34313bb312f",
+      "file": "mobile/08-026.71-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "缝线牵引复位",
+      "why": "key",
+      "time": 27.28,
+      "caption": "缝线张紧，结节回到头颈块旁",
+      "tools": "牵引线 · 大结节对位示意",
+      "sha256": "d3598fbd6bae7c2923cf0e78f52f93744b0bda8770385bc5ad1b74b7e32a4a32",
+      "file": "mobile/08-027.28-key.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "缝线牵引复位",
+      "why": "reduction",
+      "time": 27.94,
+      "caption": "缝线张紧，结节回到头颈块旁",
+      "tools": "牵引线 · 大结节对位示意",
+      "sha256": "cc83bfe5fbae48d877f23190531527b99c1d5471d5642fa3deb4085c0671a06b",
+      "file": "mobile/08-027.94-reduction.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "克氏针临时固定",
+      "why": "start",
+      "time": 29.21,
+      "caption": "骨干侧临时针跨过外科颈，针道待核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "b850861c4543c34943434007130419b1add9aa0d0fc1ca2fc5d95bcc6b51d3b5",
+      "file": "mobile/09-029.21-start.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "克氏针临时固定",
+      "why": "mid",
+      "time": 30.06,
+      "caption": "骨干侧临时针跨过外科颈，针道待核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "5206fd2196e576a8b94838d6dfecb9d66848ebe28b868257b41cb0fd4e93349e",
+      "file": "mobile/09-030.06-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "克氏针临时固定",
+      "why": "cross",
+      "time": 30.37,
+      "caption": "骨干侧临时针跨过外科颈，针道待核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "ca9d995d7d2d740dd791f3fa425ab721f26534881a4e34a12ee73b150bc0bde8",
+      "file": "mobile/09-030.37-cross.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "克氏针临时固定",
+      "why": "key",
+      "time": 30.69,
+      "caption": "骨干侧临时针跨过外科颈，针道待核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "c89ed7223886cd084bb15ce7fc2fb41aec2fa0539449e88435ee7c9344e02d28",
+      "file": "mobile/09-030.69-key.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "克氏针临时固定",
+      "why": "hold",
+      "time": 30.94,
+      "caption": "骨干侧临时针跨过外科颈，针道待核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "462dcdd83ebf3208d4d8a65dc39cf179e401c6322b669f55b64f2e897a1d8b5b",
+      "file": "mobile/09-030.94-hold.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "克氏针临时固定",
+      "why": "release",
+      "time": 31.26,
+      "caption": "骨干侧临时针跨过外科颈，针道待核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "659a97a93a069e8d10ac909b2500da53e153dd40ca42b0ecbf3c40df7e6f891d",
+      "file": "mobile/09-031.26-release.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "外侧钢板贴合",
+      "why": "approach",
+      "time": 32.54,
+      "caption": "示意钢板高度与大结节位置，末孔暂固定",
+      "tools": "大结节外侧 · 解剖型锁定钢板贴合",
+      "sha256": "d75a278c1e9f717bd86baf6757ac7797a4aca14213a1786c06c27aed183bd585",
+      "file": "mobile/10-032.54-approach.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "外侧钢板贴合",
+      "why": "fit",
+      "time": 33.33,
+      "caption": "示意钢板高度与大结节位置，末孔暂固定",
+      "tools": "大结节外侧 · 解剖型锁定钢板贴合",
+      "sha256": "c425664af0289cec4f3f6a7350e6b451009deecdbc5f5bebbe4560920515e1da",
+      "file": "mobile/10-033.33-fit.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "外侧钢板贴合",
+      "why": "mid",
+      "time": 33.42,
+      "caption": "示意钢板高度与大结节位置，末孔暂固定",
+      "tools": "大结节外侧 · 解剖型锁定钢板贴合",
+      "sha256": "7700be7897d32061a4347fe916e2979766eb42681ae70e5a3c7769864492d5c7",
+      "file": "mobile/10-033.42-mid.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "外侧钢板贴合",
+      "why": "key",
+      "time": 34,
+      "caption": "示意钢板高度与大结节位置，末孔暂固定",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "c20942c5be4653889b966a989799440cee7cc015ba23ff53085458f12b13488f",
+      "file": "mobile/10-034.00-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "外侧钢板贴合",
+      "why": "platepin",
+      "time": 34.16,
+      "caption": "示意钢板高度与大结节位置，末孔暂固定",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "96cbc03ce1e1b9ceadba6f4094c1fdfdac509b86acf872e2198a03ed7af87fbe",
+      "file": "mobile/10-034.16-platepin.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "wire",
+      "time": 35.41,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "肱骨头多方向锁定 · 第1孔 · 旋转进针",
+      "sha256": "c1bf553473f776d98e91760a4d9abfb0fef8f844bcb92499aa1a5641774ce672",
+      "file": "mobile/11-035.41-wire.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "drill",
+      "time": 36.08,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 空心钻沿针钻入",
+      "sha256": "0eed997957a682153e15a3b77aba48defa20702661d6a9e9fb6304251d224626",
+      "file": "mobile/11-036.08-drill.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "measure",
+      "time": 36.7,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "c733df729268de1394e91dffaf89a55ae4618c413c76b67f3e20774451e29465",
+      "file": "mobile/11-036.70-measure.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "mid",
+      "time": 36.73,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "618d5416ce42126e694e5b94017fae6fdd4a81f92c7a594730eed97ebfe0798b",
+      "file": "mobile/11-036.73-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "key",
+      "time": 37.34,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "fa18c38e1dfe250b4519c63dbb13187226019af8a1b25f2259fde04a00145c9d",
+      "file": "mobile/11-037.34-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "turn",
+      "time": 37.59,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "7b4d15328248449035b25014379180b93c4b01b870e92c48af2b45ae8f5f3022",
+      "file": "mobile/11-037.59-turn.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "头内锁定 · 第一孔",
+      "why": "seat",
+      "time": 38.14,
+      "caption": "导针与钻头沿第一孔倾斜进入，测深后旋入",
+      "tools": "第1孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "1093fa165ec199eee626de4284ed9e22d25662e618853e36c5c50abacc5b4945",
+      "file": "mobile/11-038.14-seat.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "wire",
+      "time": 38.8,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "肱骨头多方向锁定 · 第2孔 · 旋转进针",
+      "sha256": "3305b2588e624807b9b4c4b477f1d853e4192d26594902f7c28715b16c00de39",
+      "file": "mobile/12-038.80-wire.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "drill",
+      "time": 39.45,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 空心钻沿针钻入",
+      "sha256": "66d9c7af003932a8e41bc5ef4783434cd1565112e5f4593ce575ea5cf5a97e24",
+      "file": "mobile/12-039.45-drill.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "measure",
+      "time": 40.06,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "d6d8c5c5925308477c28e56e0767af308849eae7b67523ee0cff1fa9947f13e3",
+      "file": "mobile/12-040.06-measure.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "mid",
+      "time": 40.08,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "0a8ca0bf587a1c4cc6b4c57293615a1837ccbe140939dc42e4b282b0c8131a95",
+      "file": "mobile/12-040.08-mid.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "key",
+      "time": 40.68,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "2718f4d0a04d802abf05907002a5ee220cbdb0dc2bc8fac433bb9a857a08600c",
+      "file": "mobile/12-040.68-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "turn",
+      "time": 40.93,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "b3bd706d2454e0762b6db9b4ae45efc2ab5ce86ab672df21c1f27c4ce18cf836",
+      "file": "mobile/12-040.93-turn.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "头内锁定 · 第二孔",
+      "why": "seat",
+      "time": 41.47,
+      "caption": "更换导向轴，观察第二枚钉尖与骨面关系",
+      "tools": "第2孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "8ea750e6d6f4ddcc654d3e0e2cbcaf2bcbe8fdfd66a0f1d1a1c9d9e884a76ad2",
+      "file": "mobile/12-041.47-seat.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "wire",
+      "time": 42.12,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "肱骨头多方向锁定 · 第3孔 · 旋转进针",
+      "sha256": "d01385e8c2b54c3e1313b53f290072bf0700f3c80e2425b333730e63a1c6fe02",
+      "file": "mobile/13-042.12-wire.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "drill",
+      "time": 42.78,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 空心钻沿针钻入",
+      "sha256": "0017e7bd09ee1685b8a7396c0b6e585ad1f4e500c307bea111787400e6eadfa8",
+      "file": "mobile/13-042.78-drill.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "measure",
+      "time": 43.4,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "147c8ced8d9bea22e5bb09b2df976579ecd82a42cdc07d501a98897c9b129eeb",
+      "file": "mobile/13-043.40-measure.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "mid",
+      "time": 43.43,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "4f253716b4bf8306bc48cb9244e1ebdeb8a1f209f025f679ec36695a493a0b34",
+      "file": "mobile/13-043.43-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "key",
+      "time": 44.03,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "859e6a649f7239e29a6e4ff18e3266e8159a930b3bcc4c40a0244f13f784be0f",
+      "file": "mobile/13-044.03-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "turn",
+      "time": 44.29,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "3c02923ac1acc00c8f66801dd84312ac9194f7ec0fb16d60eed4a351104e28aa",
+      "file": "mobile/13-044.29-turn.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "头内锁定 · 第三孔",
+      "why": "seat",
+      "time": 44.83,
+      "caption": "第三孔转向后侧，轴向投影仅作示意",
+      "tools": "第3孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "bad6e90b1d0dca76a1d91fee230234dcd3b468071e46b0d29a9c01684ad050fb",
+      "file": "mobile/13-044.83-seat.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "wire",
+      "time": 45.49,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "肱骨头多方向锁定 · 第4孔 · 旋转进针",
+      "sha256": "17deba1055e96df5dfd7b32bcefb79a7032a085a428250e2abd272d06a93ca2b",
+      "file": "mobile/14-045.49-wire.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "drill",
+      "time": 46.16,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 空心钻沿针钻入",
+      "sha256": "b954bcc65d24805d16c7419c0b9cedc0b01c08dd8d8292df4a15d0ffe9ad1672",
+      "file": "mobile/14-046.16-drill.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "measure",
+      "time": 46.78,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "5c39cf6f14f60934f255c9387c6755fbb65fa9471a1a1d0acfd0101eaac154df",
+      "file": "mobile/14-046.78-measure.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "mid",
+      "time": 46.81,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "474a8e04e1f5dbf665b0e7421c51589a44cb4b03a50511708386e0c9865cd3c0",
+      "file": "mobile/14-046.81-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "key",
+      "time": 47.42,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "1031ec2c7ce9caed32b01fb3640da1f582597306f19c621fe19672aaaa0e24ea",
+      "file": "mobile/14-047.42-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "turn",
+      "time": 47.67,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "5116e682c17a8edfdb3df4d1c646df2f9035dbdcd34c80666c957a9021a90fdd",
+      "file": "mobile/14-047.67-turn.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "头内锁定 · 第四孔",
+      "why": "seat",
+      "time": 48.22,
+      "caption": "第四孔下排锁定，头内布局与深度待核",
+      "tools": "第4孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "d9ffd9fa5028978b894296884f8191c471099e2a99065a247c9a4b1f2b5d2119",
+      "file": "mobile/14-048.22-seat.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "结节缝线回穿",
+      "why": "eyelet",
+      "time": 49.23,
+      "caption": "穿过钢板缝线孔，收紧并留结示意",
+      "tools": "经钢板缝线孔 · 双股锁结示意",
+      "sha256": "00221e4744aaa145f2fa5931132dc48f88aebcb8d919975f00c006f3712603f1",
+      "file": "mobile/15-049.23-eyelet.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "结节缝线回穿",
+      "why": "thread-plate",
+      "time": 50.28,
+      "caption": "穿过钢板缝线孔，收紧并留结示意",
+      "tools": "经钢板缝线孔 · 双股锁结示意",
+      "sha256": "25cc43222a8b82be9f3e6aaec6f004ce8baed45656d0f348244fad83fbdb75a7",
+      "file": "mobile/15-050.28-thread-plate.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "结节缝线回穿",
+      "why": "mid",
+      "time": 50.43,
+      "caption": "穿过钢板缝线孔，收紧并留结示意",
+      "tools": "经钢板缝线孔 · 双股锁结示意",
+      "sha256": "31ce515c66809e2bafc5b6cfdf29972ad9a96679a7fa0ed4aa1c3dbe16602ab2",
+      "file": "mobile/15-050.43-mid.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "结节缝线回穿",
+      "why": "key",
+      "time": 51.12,
+      "caption": "穿过钢板缝线孔，收紧并留结示意",
+      "tools": "经钢板缝线孔 · 双股锁结示意",
+      "sha256": "555dc31f0c9faccc9e3321c03699ff457bf01a06e0e1c41985afba3d63824336",
+      "file": "mobile/15-051.12-key.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "结节缝线回穿",
+      "why": "loop",
+      "time": 51.28,
+      "caption": "穿过钢板缝线孔，收紧并留结示意",
+      "tools": "经钢板缝线孔 · 双股锁结示意",
+      "sha256": "130184e777c4b6542df06422ab0fd1b31cbde18f6b2e5fd261c464e4f107477d",
+      "file": "mobile/15-051.28-loop.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "结节缝线回穿",
+      "why": "knot",
+      "time": 51.87,
+      "caption": "穿过钢板缝线孔，收紧并留结示意",
+      "tools": "经钢板缝线孔 · 双股锁结示意",
+      "sha256": "a68c981ee4ffd02939f734be9929fb97fdd22dea0adf009f0475cd7c4a71a0c5",
+      "file": "mobile/15-051.87-knot.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "结节缝线回穿",
+      "why": "tie",
+      "time": 52.28,
+      "caption": "穿过钢板缝线孔，收紧并留结示意",
+      "tools": "经钢板缝线孔 · 双股锁结示意",
+      "sha256": "7bdf43b1f6ae748b00fa7475a64498bf2ae889797ad69ec0672148baa309ebb7",
+      "file": "mobile/15-052.28-tie.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "wire",
+      "time": 52.74,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "骨干锁定 · 第5孔 · 旋转进针",
+      "sha256": "77c0bf7deec62fd6b1a97e7fbe3e2fe9475cf32d1475d75a46ab42041572c711",
+      "file": "mobile/16-052.74-wire.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "drill",
+      "time": 53.39,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 空心钻沿针钻入",
+      "sha256": "7bbcd921a7a52636fd52adcc0814f2b6c4d238f37638e14ae86a693ed388f0b3",
+      "file": "mobile/16-053.39-drill.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "measure",
+      "time": 54.01,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "bac191e0b2b6f97e73c8b02d80d53b1167a3be36ccaf00dbe3492c73980aafad",
+      "file": "mobile/16-054.01-measure.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "mid",
+      "time": 54.03,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "ea044e8a1cfc031a773b4a225b556b5c5af17f7fcdef0fd18a3642e895be30ee",
+      "file": "mobile/16-054.03-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "key",
+      "time": 54.63,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "1fb4e500987074fcd39459df35a96719a5725c1a3952969636b986ddb4f9a59e",
+      "file": "mobile/16-054.63-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "turn",
+      "time": 54.89,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "1c1ae09ed79295ee31a01b600fd481db1cc607b0ffa1d2b3a7fe3c53cd158f38",
+      "file": "mobile/16-054.89-turn.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "骨干锁定 · 第一孔",
+      "why": "seat",
+      "time": 55.43,
+      "caption": "骨干侧首孔沿导针钻孔、测深与旋入",
+      "tools": "第5孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "23e8700c3640307f78151131c3e11d7640d700be0069303cca80226f32e08c8b",
+      "file": "mobile/16-055.43-seat.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "wire",
+      "time": 56.08,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "骨干锁定 · 第6孔 · 旋转进针",
+      "sha256": "35dbfdac050655df4078b4934b5f7fc74d2b87b0e001c89fc24a25a76822ddfc",
+      "file": "mobile/17-056.08-wire.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "drill",
+      "time": 56.74,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 空心钻沿针钻入",
+      "sha256": "a20e9595268ea8207283113627a6b14c4fa2daa67b34e87c87161c5a1c587392",
+      "file": "mobile/17-056.74-drill.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "measure",
+      "time": 57.36,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "0a2dc62a05986cfd9861ab5222ac600ec72015f8b84bf602b6b64c4b2a7b1ef7",
+      "file": "mobile/17-057.36-measure.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "mid",
+      "time": 57.38,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "37ce8094f4c02a6133d4382c3f87e76f923f720874445f3f6880727ac8d9b60d",
+      "file": "mobile/17-057.38-mid.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "key",
+      "time": 57.98,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "796a08531a5a792df8fbe4ed07e55075d2d1f1e3e9b3bc2f43113361ccaa8ab6",
+      "file": "mobile/17-057.98-key.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "turn",
+      "time": 58.24,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "91c68122965d1c3787a1c06358edc740629952f07fbc6dffcec22f781fc56b3e",
+      "file": "mobile/17-058.24-turn.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "骨干锁定 · 第二孔",
+      "why": "seat",
+      "time": 58.78,
+      "caption": "第二孔锁定，远侧皮质关系待核",
+      "tools": "第6孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "b6d6b406307779553cd20629a4d0625445a548078caef8b769cdccf26816e851",
+      "file": "mobile/17-058.78-seat.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "remove",
+      "time": 59.18,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "拔除临时克氏针 · 更换导针",
+      "sha256": "632a96199ff7faa2d41e6557cd07be33a78788fc9fa6a40214f383cf8136f65e",
+      "file": "mobile/18-059.18-remove.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "wire",
+      "time": 59.72,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "骨干锁定 · 第7孔 · 旋转进针",
+      "sha256": "9e7d2c39412e63c660b9cc96be1149c49fb2d14d6b655cde97eff2820eb8dae1",
+      "file": "mobile/18-059.72-wire.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "drill",
+      "time": 60.36,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 空心钻沿针钻入",
+      "sha256": "45b0fc23b0986fc3321a43434458037aac7fb3ab879840cd926f8a4f3bf080d7",
+      "file": "mobile/18-060.36-drill.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "mid",
+      "time": 60.84,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 测深尺对照导针尾端",
+      "sha256": "59f76b7006b665f35bdcdff53200075f3c7d05ba29f8dd7800202bd31d0fb99e",
+      "file": "mobile/18-060.84-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "measure",
+      "time": 60.96,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 测深尺对照导针尾端",
+      "sha256": "c80d609ba03a40e159a9073bc5607c5a537f60b5c6ddbed4329dc613a14b340d",
+      "file": "mobile/18-060.96-measure.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "key",
+      "time": 61.48,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 六角驱动旋入锁定钉",
+      "sha256": "5911ed85de5eb9e5c85d18f207e57abc451b8c86e9d1043876b5a74d8331401a",
+      "file": "mobile/18-061.48-key.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "turn",
+      "time": 61.82,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 六角驱动旋入锁定钉",
+      "sha256": "9641a0b579cf29b63b8802dbc46053ec2ab68b1c03d0a56f81c758d8c2d3d489",
+      "file": "mobile/18-061.82-turn.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "骨干锁定 · 第三孔",
+      "why": "seat",
+      "time": 62.35,
+      "caption": "撤板上定位针，末孔重新导向并锁定",
+      "tools": "第7孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "ff6babb9312d47b9b02d98483351f160aee01c1c6b18954e2ae2f08d59a530f1",
+      "file": "mobile/18-062.35-seat.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "撤出临时针",
+      "why": "grip",
+      "time": 63.12,
+      "caption": "保留钢板、结节缝线和锁定钉，取出临时针",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "74aa0578e5fbd7327071f594570d106bac3ce7f884fb2388d69cb9682481531a",
+      "file": "mobile/19-063.12-grip.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "撤出临时针",
+      "why": "mid",
+      "time": 64.19,
+      "caption": "保留钢板、结节缝线和锁定钉，取出临时针",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "811ad821856c286f2439c0bbe2b27a1fcdcd147e20b3399f7588891a56c25222",
+      "file": "mobile/19-064.19-mid.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "撤出临时针",
+      "why": "out",
+      "time": 64.25,
+      "caption": "保留钢板、结节缝线和锁定钉，取出临时针",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "5a2dd9cd1fdf5b644bbd51d30f86795d5239422f2ce83260e4e108167b2373df",
+      "file": "mobile/19-064.25-out.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "撤出临时针",
+      "why": "key",
+      "time": 64.76,
+      "caption": "保留钢板、结节缝线和锁定钉，取出临时针",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "3f99ede3a556150864ec52277f516a3ccd59b3561bf440d8ec434ea2a0ed6dde",
+      "file": "mobile/19-064.76-key.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "撤出临时针",
+      "why": "clear",
+      "time": 65.09,
+      "caption": "保留钢板、结节缝线和锁定钉，取出临时针",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "6b45eac731a1c84aaf0d48fdd9623ad00925d0596f520d84a417211b1ab80d44",
+      "file": "mobile/19-065.09-clear.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "头内钉与关节面",
+      "why": "mid",
+      "time": 67.1,
+      "caption": "正位看钉尖与头部轮廓，关节关系待核",
+      "tools": "肱骨近端钢板 · 多方向锁定与骨干固定示意",
+      "sha256": "2e68785be9cf97ae07673624a4edec6425980e656c7b7e1759c0206afbb9d5b3",
+      "file": "mobile/20-067.10-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "头内钉与关节面",
+      "why": "key",
+      "time": 67.58,
+      "caption": "正位看钉尖与头部轮廓，关节关系待核",
+      "tools": "肱骨近端钢板 · 多方向锁定与骨干固定示意",
+      "sha256": "e4fb0f654dafdbc88acde7cddee3e275ac8068a4a581299104bf72983ee042d1",
+      "file": "mobile/20-067.58-key.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "头内钉与关节面",
+      "why": "tips",
+      "time": 67.98,
+      "caption": "正位看钉尖与头部轮廓，关节关系待核",
+      "tools": "肱骨近端钢板 · 多方向锁定与骨干固定示意",
+      "sha256": "dd482e785274c02af8469d8ac6a487f99fc6d9b8d79230d776adaa7731dae5d7",
+      "file": "mobile/20-067.98-tips.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "正位与轴位",
+      "why": "mid",
+      "time": 69.85,
+      "caption": "两窗同步复核，轴位为投照方向示意",
+      "tools": "肱骨近端钢板 · 多方向锁定与骨干固定示意",
+      "sha256": "ca7a2245592a2b2b537134a1bfbf23ae676f8fd15b75fecf0f4d616fff33ae69",
+      "file": "mobile/21-069.85-mid.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "正位与轴位",
+      "why": "key",
+      "time": 70.36,
+      "caption": "两窗同步复核，轴位为投照方向示意",
+      "tools": "肱骨近端钢板 · 多方向锁定与骨干固定示意",
+      "sha256": "d29e1fc126f7b057d1b3e13b61f6c77a24cc59c45364579d52d11a722ed1be5f",
+      "file": "mobile/21-070.36-key.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "正位与轴位",
+      "why": "both",
+      "time": 70.79,
+      "caption": "两窗同步复核，轴位为投照方向示意",
+      "tools": "肱骨近端钢板 · 多方向锁定与骨干固定示意",
+      "sha256": "01562e63b82401d0a5cbda82cf17a5a14c973550702e6ef2750b1cc2d0082f49",
+      "file": "mobile/21-070.79-both.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右肩骨性终态",
+      "why": "mid",
+      "time": 73.1,
+      "caption": "软组织关闭待补，固定效果待医学审核",
+      "tools": "骨骼示意 · 分层关闭待补",
+      "sha256": "9a5035fd127ea81b6b286d26c1ae277298473527322659befd528a7d242a0dba",
+      "file": "mobile/22-073.10-mid.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右肩骨性终态",
+      "why": "key",
+      "time": 73.76,
+      "caption": "软组织关闭待补，固定效果待医学审核",
+      "tools": "骨骼示意 · 分层关闭待补",
+      "sha256": "05bde5c2cacaccd3a3d63ec82a6f59e00987600d7c497543d19a4cdbd161e129",
+      "file": "mobile/22-073.76-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右肩骨性终态",
+      "why": "final",
+      "time": 74.92,
+      "caption": "软组织关闭待补，固定效果待医学审核",
+      "tools": "骨骼示意 · 分层关闭待补",
+      "sha256": "a9a76edcfcf9e7d55b05d96474b4f9b8190e4d843d723c01cb1974b20c737086",
+      "file": "mobile/22-074.92-final.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74947.9,
+    "writes": 4498,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 14,
+        "time": 0.01,
+        "title": "外科颈与大结节"
+      },
+      {
+        "shot": 2,
+        "ms": 5382.4,
+        "time": 5.38,
+        "title": "近端危险区"
+      },
+      {
+        "shot": 3,
+        "ms": 8464.6,
+        "time": 8.46,
+        "title": "三角肌胸大肌间隙"
+      },
+      {
+        "shot": 4,
+        "ms": 11564.6,
+        "time": 11.56,
+        "title": "轴向牵引"
+      },
+      {
+        "shot": 5,
+        "ms": 14715,
+        "time": 14.71,
+        "title": "撬拨头颈块"
+      },
+      {
+        "shot": 6,
+        "ms": 18531,
+        "time": 18.53,
+        "title": "头颈与骨干对位"
+      },
+      {
+        "shot": 7,
+        "ms": 21681.9,
+        "time": 21.68,
+        "title": "结节经骨穿线"
+      },
+      {
+        "shot": 8,
+        "ms": 25148.9,
+        "time": 25.15,
+        "title": "缝线牵引复位"
+      },
+      {
+        "shot": 9,
+        "ms": 28300,
+        "time": 28.3,
+        "title": "克氏针临时固定"
+      },
+      {
+        "shot": 10,
+        "ms": 31831.3,
+        "time": 31.83,
+        "title": "外侧钢板贴合"
+      },
+      {
+        "shot": 11,
+        "ms": 35048.6,
+        "time": 35.05,
+        "title": "头内锁定 · 第一孔"
+      },
+      {
+        "shot": 12,
+        "ms": 38431.2,
+        "time": 38.43,
+        "title": "头内锁定 · 第二孔"
+      },
+      {
+        "shot": 13,
+        "ms": 41747.4,
+        "time": 41.75,
+        "title": "头内锁定 · 第三孔"
+      },
+      {
+        "shot": 14,
+        "ms": 45113.9,
+        "time": 45.11,
+        "title": "头内锁定 · 第四孔"
+      },
+      {
+        "shot": 15,
+        "ms": 48516,
+        "time": 48.51,
+        "title": "结节缝线回穿"
+      },
+      {
+        "shot": 16,
+        "ms": 52365.7,
+        "time": 52.36,
+        "title": "骨干锁定 · 第一孔"
+      },
+      {
+        "shot": 17,
+        "ms": 55714.2,
+        "time": 55.71,
+        "title": "骨干锁定 · 第二孔"
+      },
+      {
+        "shot": 18,
+        "ms": 59065.5,
+        "time": 59.06,
+        "title": "骨干锁定 · 第三孔"
+      },
+      {
+        "shot": 19,
+        "ms": 62631.3,
+        "time": 62.63,
+        "title": "撤出临时针"
+      },
+      {
+        "shot": 20,
+        "ms": 65764.8,
+        "time": 65.76,
+        "title": "头内钉与关节面"
+      },
+      {
+        "shot": 21,
+        "ms": 68448.4,
+        "time": 68.45,
+        "title": "正位与轴位"
+      },
+      {
+        "shot": 22,
+        "ms": 71281.9,
+        "time": 71.28,
+        "title": "右肩骨性终态"
+      }
+    ],
+    "controlEnd": 74.93,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4497,
+    "fps": 60,
+    "target": 30,
+    "metTarget": true,
+    "effectiveFps": 60.002,
+    "firstFrameMs": 14,
+    "maxGapMs": 23.1,
+    "p95GapMs": 17.4,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.37,
+        "seconds": 5.37,
+        "title": "外科颈与大结节",
+        "frames": 322,
+        "fps": 59.963,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 2,
+        "start": 5.37,
+        "end": 8.46,
+        "seconds": 3.09,
+        "title": "近端危险区",
+        "frames": 185,
+        "fps": 59.871,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 3,
+        "start": 8.46,
+        "end": 11.55,
+        "seconds": 3.09,
+        "title": "三角肌胸大肌间隙",
+        "frames": 186,
+        "fps": 60.194,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 4,
+        "start": 11.55,
+        "end": 14.71,
+        "seconds": 3.16,
+        "title": "轴向牵引",
+        "frames": 189,
+        "fps": 59.81,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 5,
+        "start": 14.71,
+        "end": 18.52,
+        "seconds": 3.81,
+        "title": "撬拨头颈块",
+        "frames": 229,
+        "fps": 60.105,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 6,
+        "start": 18.52,
+        "end": 21.67,
+        "seconds": 3.15,
+        "title": "头颈与骨干对位",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 23.1
+      },
+      {
+        "number": 7,
+        "start": 21.67,
+        "end": 25.13,
+        "seconds": 3.46,
+        "title": "结节经骨穿线",
+        "frames": 208,
+        "fps": 60.116,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 8,
+        "start": 25.13,
+        "end": 28.29,
+        "seconds": 3.16,
+        "title": "缝线牵引复位",
+        "frames": 189,
+        "fps": 59.81,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 9,
+        "start": 28.29,
+        "end": 31.82,
+        "seconds": 3.53,
+        "title": "克氏针临时固定",
+        "frames": 212,
+        "fps": 60.057,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 10,
+        "start": 31.82,
+        "end": 35.03,
+        "seconds": 3.21,
+        "title": "外侧钢板贴合",
+        "frames": 193,
+        "fps": 60.125,
+        "maxGapMs": 18.6
+      },
+      {
+        "number": 11,
+        "start": 35.03,
+        "end": 38.42,
+        "seconds": 3.39,
+        "title": "头内锁定 · 第一孔",
+        "frames": 203,
+        "fps": 59.882,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 12,
+        "start": 38.42,
+        "end": 41.74,
+        "seconds": 3.32,
+        "title": "头内锁定 · 第二孔",
+        "frames": 199,
+        "fps": 59.94,
+        "maxGapMs": 18
+      },
+      {
+        "number": 13,
+        "start": 41.74,
+        "end": 45.11,
+        "seconds": 3.37,
+        "title": "头内锁定 · 第三孔",
+        "frames": 202,
+        "fps": 59.941,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 14,
+        "start": 45.11,
+        "end": 48.5,
+        "seconds": 3.39,
+        "title": "头内锁定 · 第四孔",
+        "frames": 204,
+        "fps": 60.177,
+        "maxGapMs": 18
+      },
+      {
+        "number": 15,
+        "start": 48.5,
+        "end": 52.36,
+        "seconds": 3.86,
+        "title": "结节缝线回穿",
+        "frames": 231,
+        "fps": 59.845,
+        "maxGapMs": 18.5
+      },
+      {
+        "number": 16,
+        "start": 52.36,
+        "end": 55.7,
+        "seconds": 3.34,
+        "title": "骨干锁定 · 第一孔",
+        "frames": 201,
+        "fps": 60.18,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 17,
+        "start": 55.7,
+        "end": 59.06,
+        "seconds": 3.36,
+        "title": "骨干锁定 · 第二孔",
+        "frames": 201,
+        "fps": 59.821,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 18,
+        "start": 59.06,
+        "end": 62.62,
+        "seconds": 3.56,
+        "title": "骨干锁定 · 第三孔",
+        "frames": 214,
+        "fps": 60.112,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 19,
+        "start": 62.62,
+        "end": 65.76,
+        "seconds": 3.14,
+        "title": "撤出临时针",
+        "frames": 188,
+        "fps": 59.873,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 20,
+        "start": 65.76,
+        "end": 68.43,
+        "seconds": 2.67,
+        "title": "头内钉与关节面",
+        "frames": 161,
+        "fps": 60.3,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 21,
+        "start": 68.43,
+        "end": 71.27,
+        "seconds": 2.84,
+        "title": "正位与轴位",
+        "frames": 170,
+        "fps": 59.859,
+        "maxGapMs": 18
+      },
+      {
+        "number": 22,
+        "start": 71.27,
+        "end": 74.93,
+        "seconds": 3.66,
+        "title": "右肩骨性终态",
+        "frames": 221,
+        "fps": 60.383,
+        "maxGapMs": 18
+      }
+    ]
+  }
+}

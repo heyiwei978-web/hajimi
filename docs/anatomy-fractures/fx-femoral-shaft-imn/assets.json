@@ -1,0 +1,63 @@
+{
+  "baseBytes": 42239633,
+  "candidateBytes": 42441331,
+  "difference": 201698,
+  "sharedModules": [
+    {
+      "file": "anatomy-fracture-bone-67dcafcabecb82bc.js",
+      "bytes": 10767
+    },
+    {
+      "file": "anatomy-fracture-clamp-74d32bff27067589.js",
+      "bytes": 3710
+    },
+    {
+      "file": "anatomy-fracture-film-9fbc356dcf5f9d4a.js",
+      "bytes": 6267
+    },
+    {
+      "file": "anatomy-fracture-imn-f4e587a779203bb9.js",
+      "bytes": 3651
+    },
+    {
+      "file": "anatomy-fracture-labels-6bb65eb3813cbd36.js",
+      "bytes": 6640
+    },
+    {
+      "file": "anatomy-fracture-library-13705e18dc837873.css",
+      "bytes": 1959
+    },
+    {
+      "file": "anatomy-fracture-nail-6591030bad2712f1.js",
+      "bytes": 33081
+    },
+    {
+      "file": "anatomy-fracture-ream-490b9b95bf8bba55.js",
+      "bytes": 18321
+    },
+    {
+      "file": "anatomy-fracture-rig-a0bb89ebced4cd60.js",
+      "bytes": 13119
+    },
+    {
+      "file": "anatomy-fracture-screws-11ae95981333be0d.js",
+      "bytes": 20525
+    },
+    {
+      "file": "anatomy-fracture-stage-aa4c1403b3680f15.js",
+      "bytes": 9343
+    },
+    {
+      "file": "anatomy-fracture-window-356d57411678a02c.js",
+      "bytes": 29986
+    }
+  ],
+  "sharedBytes": 157369,
+  "procedure": {
+    "file": "anatomy-procedure-fx-femoral-shaft-imn-4e8b27264a51bf42.json",
+    "bytes": 15238
+  },
+  "procedureAllBytes": 42975,
+  "existingModuleDelta": 1354,
+  "additionalModelBytes": 0
+}
