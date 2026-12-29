@@ -303,9 +303,47 @@ test('private book library: import, desktop and mobile search, citations, filter
     assert.equal(response.status(),200);
     await page.goto(base+'/materials');
     await page.locator('a[href="/materials/books"]').first().click();
+    const sent=[], checks=[];
+    let wrote=false, rejected, resuming=false, lost, checkedLoss=false;
+    page.on('request',req=>{
+      if (req.url()!==base+'/api/materials?action=book-check') return;
+      const {hashes}=req.postDataJSON();
+      checks.push(hashes);
+      if (lost && hashes.includes(lost)) checkedLoss=true;
+    });
+    await page.route(base+'/api/materials?action=book-part',async route=>{
+      const hash=require('node:crypto').createHash('sha256').update(route.request().postDataBuffer()).digest('hex');
+      sent.push(hash);
+      // Reject only after a confirmed write, independent of concurrent worker order.
+      if (!resuming && wrote && !rejected) {
+        rejected=hash;
+        return route.fulfill({status:400,json:{error:'模拟拒绝分片'}});
+      }
+      const response=await route.fetch();
+      if (response.ok()) {
+        wrote=true;
+        if (resuming && !lost) {
+          lost=hash;
+          return route.fulfill({status:504,json:{error:'模拟写入后回执丢失'}});
+        }
+      }
+      return route.fulfill({response});
+    });
     await page.locator('#bsFiles').setInputFiles(path.join(tmp,'index'));
     await page.locator('#bsImport').click();
+    await page.locator('#bsProgress').filter({hasText:'未完成'}).waitFor({timeout:10000});
+    await page.locator('#bsImport:enabled').waitFor({timeout:5000});
+    assert.ok(rejected);
+    assert.equal(new Set(sent).size,sent.length,'a 400 must not trigger a retry');
+    const paused=await context.request.get(base+'/api/materials?action=books');
+    assert.deepEqual((await paused.json()).books,[],'partial upload must not switch the catalog');
+    resuming=true;
+    await page.locator('#bsImport').click();
     await page.locator('#bsProgress').filter({hasText:'导入成功'}).waitFor({timeout:30000});
+    assert.ok(lost && checkedLoss,'recover a lost receipt by checking the written part');
+    assert.ok(checks.every(batch=>batch.length>0 && batch.length<=8));
+    const expected=fs.readdirSync(path.join(tmp,'index')).filter(name=>name.endsWith('.gz')).map(name=>name.slice(0,-3));
+    assert.deepEqual(sent.sort(),[...expected,rejected].sort(),'only the rejected part may be uploaded twice');
     await page.locator('#bsManage summary').click();
     for (const width of [1280,390]) {
       await page.setViewportSize({width,height:844});

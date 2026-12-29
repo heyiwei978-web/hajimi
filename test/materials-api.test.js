@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createHmac, randomBytes, randomUUID} from 'node:crypto';
+import {createHash, createHmac, randomBytes, randomUUID} from 'node:crypto';
 import {BlobPreconditionFailedError} from '@vercel/blob';
 import {createSession} from '../api/_auth.js';
 import {createContentStore} from '../api/_content-store.js';
@@ -335,6 +335,63 @@ test('stale revisions, concurrent commits and backup failures protect existing i
   assert.equal((await broken.store.readIndex()).revision, 'missing');
 });
 
+test('book-check: only an authenticated same-origin batch of 1–8 distinct digests reaches storage',async t=>{
+  const cookie=auth(t);
+  const {backend}=fixture();
+  const handler=createMaterialsHandler({books:createBookService({storage:backend})});
+  const post=(body,headers={})=>call(handler,cookie,{method:'POST',query:{action:'book-check'},body,headers});
+  const hashes=Array.from({length:8},(_,i)=>String(i).repeat(64));
+  assert.equal((await post({hashes},{origin:'https://other.test'})).code,403);
+  assert.equal((await post({hashes},{'x-hajimi-admin':''})).code,403);
+  assert.equal((await post({hashes},{'content-type':'text/plain'})).code,415);
+  for (const invalid of [null,[],hashes[0],[hashes[0],hashes[0]],[...hashes,'a'.repeat(64)],
+    ['../catalog.json'],['A'.repeat(64)],['f'.repeat(63)],['f'.repeat(65)],[null],[[hashes[0]]]]) {
+    assert.equal((await post({hashes:invalid})).code,400);
+  }
+  assert.equal((await post({hashes,path:'other-file'})).code,400);
+  assert.equal(backend.calls.length,0);
+  const get=backend.get;
+  let active=0,peak=0;
+  backend.get=async (...args)=>{
+    peak=Math.max(peak,++active);
+    await new Promise(resolve=>setImmediate(resolve));
+    active--;
+    return get(...args);
+  };
+  const response=await post({hashes});
+  assert.equal(response.code,200);
+  assert.match(response.headers['cache-control'],/private, no-store/);
+  assert.match(response.headers['x-robots-tag'],/noindex/);
+  assert.deepEqual(response.body,{receipts:{},missing:hashes});
+  assert.equal(peak,2);
+  assert.deepEqual(backend.calls,hashes.map(hash=>['get','personal-books/v1/'+hash+'.gz',{access:'private',useCache:false}]));
+});
+
+test('book-check: a failed read or corrupt object never returns missing entries or partial receipts',async t=>{
+  const cookie=auth(t);
+  const {backend}=fixture();
+  const handler=createMaterialsHandler({books:createBookService({storage:backend})});
+  const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+  const check=digest=>call(handler,cookie,{method:'POST',query:{action:'book-check'},
+    body:{hashes:['0'.repeat(64),digest]}});
+  const valid=gzipSync('synthetic');
+  for (const [bytes,digest] of [[valid,hash(gzipSync('other'))],[Buffer.from('not gzip')],[gzipSync(randomBytes(CHUNK_SIZE+1))]]) {
+    const id=digest || hash(bytes);
+    backend.objects.set('personal-books/v1/'+id+'.gz',{body:bytes});
+    const response=await check(id);
+    assert.equal(response.code,422);
+    assert.deepEqual(Object.keys(response.body),['error']);
+  }
+  for (const read of [async()=>{throw new Error('offline');},async()=>undefined,async()=>({statusCode:404}),
+    async()=>({statusCode:200,stream:new ReadableStream({start(controller){controller.error(new Error('failed'));}})})]) {
+    backend.get=read;
+    const response=await check(hash(valid));
+    assert.equal(response.code,503);
+    assert.deepEqual(Object.keys(response.body),['error']);
+  }
+  assert.ok(backend.calls.every(([kind])=>kind==='get'));
+});
+
 test('private books: auth before storage, signed upload, empty result and strictly extractive answer',async t=>{
   const cookie=auth(t);
   const {backend}=fixture();
@@ -351,7 +408,7 @@ test('private books: auth before storage, signed upload, empty result and strict
     }});
   const handler=createMaterialsHandler({books});
   const post=(action,body,headers={})=>call(handler,cookie,{method:'POST',query:{action},body,headers});
-  for (const action of ['books','book-search','book-answer','book-part','book-catalog']) {
+  for (const action of ['books','book-search','book-answer','book-part','book-check','book-catalog']) {
     const blocked=await call(handler,'',{method:action==='books' ? 'GET' : 'POST',query:{action},body:{}});
     assert.equal(blocked.code,401);
     assert.match(blocked.headers['cache-control'],/no-store/);
@@ -387,7 +444,13 @@ test('private books: auth before storage, signed upload, empty result and strict
   const parts=[await put([{id:id+'-123',section:['星图'],start:1,end:1,pageKind:'marked',kind:'text',text}])];
   const shards=Array(SHARDS).fill(await put([id,{'星球':[1]}]));
   const catalog={schema:1,books:[{id,title:'纸环',volume:'甲',pages:1,count:1,parts}],shards};
-  const commit={catalog,revision:init.body.revision,receipts};
+  const writes=backend.calls.filter(([kind])=>kind==='put').length;
+  const absent='f'.repeat(64);
+  const recovered=await post('book-check',{hashes:[parts[0],absent,shards[0]]});
+  assert.equal(recovered.code,200);
+  assert.deepEqual(recovered.body,{receipts,missing:[absent]});
+  assert.equal(backend.calls.filter(([kind])=>kind==='put').length,writes);
+  const commit={catalog,revision:init.body.revision,receipts:recovered.body.receipts};
   assert.equal((await post('book-catalog',{...commit,receipts:{}})).code,409);
   assert.equal((await post('book-catalog',commit)).code,201);
   assert.equal((await post('book-catalog',commit)).code,409);
