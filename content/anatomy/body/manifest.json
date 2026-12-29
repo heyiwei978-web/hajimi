@@ -68196,11 +68196,11 @@
       "triangles": 179642,
       "glbBytes": 3234512,
       "glbSha256": "fda09fb843dc8b912404c8bfd1ea94128fe3524b85f0e313da90fd14110299d7",
-      "packed": false,
+      "packed": true,
       "locality": false,
-      "bytes": 1604887,
-      "sha256": "b444dc3dd2f8f8e3ac813c5cd525f499efb3799c25b99ec10586c4e5d14cbcc1",
-      "key": "anatomy/v1/b444dc3dd2f8f8e3ac813c5cd525f499efb3799c25b99ec10586c4e5d14cbcc1.glb.pack.gz",
+      "bytes": 1201605,
+      "sha256": "651a6e7a47c9d2270b5b484ae1581c77bafd09b03e39b751247e208fffb2e424",
+      "key": "anatomy/v1/651a6e7a47c9d2270b5b484ae1581c77bafd09b03e39b751247e208fffb2e424.glb.pack.gz",
       "sameSurfaces": true
     },
     {
@@ -68217,11 +68217,11 @@
       "triangles": 174354,
       "glbBytes": 3139908,
       "glbSha256": "45c0f58ed08c525e523bdfc5471d75c6da0730c27a44394fbcd5588d51a9ef79",
-      "packed": false,
+      "packed": true,
       "locality": false,
-      "bytes": 1562501,
-      "sha256": "d04f203e214206973cf87e4e53545b16e9a4a9dd344eac7b4c1988036698ab39",
-      "key": "anatomy/v1/d04f203e214206973cf87e4e53545b16e9a4a9dd344eac7b4c1988036698ab39.glb.pack.gz",
+      "bytes": 1187416,
+      "sha256": "3829f85f8efa6aac2921ab6c3e3905b8f2a4c2e761dc935b9e4255d5ae06d109",
+      "key": "anatomy/v1/3829f85f8efa6aac2921ab6c3e3905b8f2a4c2e761dc935b9e4255d5ae06d109.glb.pack.gz",
       "sameSurfaces": true
     },
     {
@@ -68238,11 +68238,11 @@
       "triangles": 284930,
       "glbBytes": 5130192,
       "glbSha256": "af5ca688a6c87695590d53890ed1292c69ae8d7b68e9a604dad7284be97216df",
-      "packed": false,
+      "packed": true,
       "locality": false,
-      "bytes": 2577009,
-      "sha256": "6477742b3a6f737a250bbcb1122bed9c74028824d53ce8935dc7398fbee99ff2",
-      "key": "anatomy/v1/6477742b3a6f737a250bbcb1122bed9c74028824d53ce8935dc7398fbee99ff2.glb.pack.gz"
+      "bytes": 1691729,
+      "sha256": "9a6897d96ec204e5251b04156cd24bdf0d9ff437035211ea65f1573b102f3178",
+      "key": "anatomy/v1/9a6897d96ec204e5251b04156cd24bdf0d9ff437035211ea65f1573b102f3178.glb.pack.gz"
     },
     {
       "id": "thorax-both-muscle-superficial-source-FMA9756",
@@ -68258,11 +68258,11 @@
       "triangles": 197622,
       "glbBytes": 3564204,
       "glbSha256": "5112b5f1e0c58d39e7e288b0f3938acda42e32613c9e7e896025e0859b3b916b",
-      "packed": false,
+      "packed": true,
       "locality": false,
-      "bytes": 1729174,
-      "sha256": "c5cbeddd58f3b87d848719292adc1632e2d0a1572439ad06f92c2757d05ec2bf",
-      "key": "anatomy/v1/c5cbeddd58f3b87d848719292adc1632e2d0a1572439ad06f92c2757d05ec2bf.glb.pack.gz"
+      "bytes": 1297581,
+      "sha256": "645a15f8ee2ceec08f2e1b362a6ea1de0d15ab49bb2f0788ca1b501885fb6c0a",
+      "key": "anatomy/v1/645a15f8ee2ceec08f2e1b362a6ea1de0d15ab49bb2f0788ca1b501885fb6c0a.glb.pack.gz"
     },
     {
       "id": "thorax-both-vessel-all-shared-FMA63822",
