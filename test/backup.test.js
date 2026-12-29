@@ -29,6 +29,7 @@ const DATA = {
   'cms/content.json': '{"cases":[]}', 'cms/history/a.json': '{}', 'private-gallery/images/x.webp': 'RIFF....WEBP',
   'personal-materials/index.json': '{"items":[]}', 'personal-materials/quotes.json': '{"quotes":[]}',
   'personal-materials/text/a-p000.json': '{"pages":[]}', 'personal-materials/chunks/a/0000.bin': '%PDF-1.7',
+  'personal-books/v1/catalog.json': '{}', 'personal-books/v1/text.gz': 'text', 'personal-books/v1/figures/a.gz': 'binary',
   'security/login-log.json': '{"success":[]}', 'monitoring/rate/abc.json': '{"count":1}', 'security/login-rate/x.json': '{}', 'security/note-rate/y.json': '{}'
 };
 
@@ -38,6 +39,7 @@ test('完整下载（跨分页）、跳过限流计数器与大 PDF 分片、生
     const manifest = await backupBlobs({sdk: fakeBlob(DATA), token: 'tok', outDir: dir, now: () => new Date('2026-11-18T03:17:00Z')});
     assert.deepEqual(manifest.files.map(f => f.pathname), [
       'cms/content.json', 'cms/history/a.json',
+      'personal-books/v1/catalog.json', 'personal-books/v1/text.gz',
       'personal-materials/index.json', 'personal-materials/quotes.json', 'personal-materials/text/a-p000.json',
       'private-gallery/images/x.webp', 'security/login-log.json'
     ]);
@@ -91,9 +93,10 @@ test('恢复默认只校验不写入；写回必须确认备份时间', async ()
     await assert.rejects(restoreBlobs({sdk: target, token: 'tok', dir, apply: true, confirm: 'wrong'}), /--confirm/);
     assert.equal(target.puts.length, 0);
     const {written} = await restoreBlobs({sdk: target, token: 'tok', dir, apply: true, confirm: '2026-11-18T03:17:00.000Z'});
-    assert.equal(written, 7);
+    assert.equal(written, 9);
     assert.deepEqual(target.puts.map(p => [p.pathname, p.options.access, p.options.contentType]).sort(), [
       ['cms/content.json', 'private', 'application/json; charset=utf-8'], ['cms/history/a.json', 'private', 'application/json; charset=utf-8'],
+      ['personal-books/v1/catalog.json', 'private', 'application/json; charset=utf-8'], ['personal-books/v1/text.gz', 'private', 'application/octet-stream'],
       ['personal-materials/index.json', 'private', 'application/json; charset=utf-8'], ['personal-materials/quotes.json', 'private', 'application/json; charset=utf-8'],
       ['personal-materials/text/a-p000.json', 'private', 'application/json; charset=utf-8'],
       ['private-gallery/images/x.webp', 'private', 'image/webp'], ['security/login-log.json', 'private', 'application/json; charset=utf-8']]);

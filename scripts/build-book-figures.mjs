@@ -4,6 +4,7 @@ import {basename,dirname,join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {checkCatalog} from '../api/_book-search.js';
+import {decodeImage} from '../api/_book-figures.js';
 import {PACK} from '../api/_book-terms.js';
 import {cleanText} from './book-passages.mjs';
 import {outsideRepo} from './build-book-index.mjs';
@@ -31,8 +32,9 @@ function outputFolder(path) {
 
 // 图号仅用于匹配，不改写图注或正文。整串匹配避免图 1-1 和图 1-10 混淆。
 function* labels(text,leading=false) {
-  const line=text.normalize('NFKC').replace(/\s*[-‐‑‒–—―−]\s*/g,'-');
-  for (const hit of line.matchAll(/(?:图|\bfig(?:ure)?\.?)\s*(\d+(?:[.-]\d+)*(?:[a-z](?![a-z0-9]))?)/gi)) {
+  const line=text.normalize('NFKC').replace(/\s*[-‐‑‒–—―−]\s*/g,'-').replace(/(\d)\s*\.\s*(?=\d)/g,'$1.');
+  // 不从不完整的复合编号中截取前缀。例如 1-2AB、1-2-A 不应被当成图 1-2。
+  for (const hit of line.matchAll(/(?:图|\bfig(?:ure)?\.?)\s*(\d+(?:[.-]\d+)*[a-z]?)(?![a-z0-9-]|\.[a-z0-9])/gi)) {
     if (!leading || hit.index===0) yield hit[1].toLowerCase();
   }
 }
@@ -122,12 +124,11 @@ function packs(encoded,book,images,stats,save) {
   }
   for (const image of images) {
     const raw=read(dir,image.page+'-'+image.ordinal+'.webp');
-    if (raw.length<20 || raw.toString('latin1',0,4)!=='RIFF' || raw.readUInt32LE(4)!==raw.length-8 ||
-        raw.toString('latin1',8,12)!=='WEBP' || !['VP8 ','VP8L','VP8X'].includes(raw.toString('latin1',12,16))) {
-      throw new Error('插图不是有效的 WebP 文件');
-    }
+    const webp=raw.toString('base64');
+    try { decodeImage(webp); }
+    catch { throw new Error('插图不是有效的 WebP 文件'); }
     if (pending.length===256 || bytes+raw.length>1170000) flush();
-    pending.push({image,page:image.page,webp:raw.toString('base64')});
+    pending.push({image,page:image.page,webp});
     bytes+=raw.length;
     stats.webpBytes+=raw.length;
   }

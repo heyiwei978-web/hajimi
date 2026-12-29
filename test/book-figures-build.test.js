@@ -106,12 +106,28 @@ test('book figures: pack slots restart at 256 while text preserves original bloc
   }
 });
 
+test('book figures: skip truncated figure identifiers and normalize spacing between digits',t=>{
+  const {out,create}=fixture(t,[
+    [title,text('图1-2AB、图1-2A1、图1-2-A、图1. 2。')],
+    [title,image('图1 纸星'),image('图1-2 折纸'),image('图1.2 蓝纸')]
+  ]);
+  create();
+  const [row]=unpack(out,catalog(out).books[0].parts[0]);
+  assert.deepEqual(row.figures.map(f=>f.caption),['图1.2 蓝纸']);
+});
+
 test('book figures: reject repositories, bad images, changed sources and damaged original shards',t=>{
   const make=()=>fixture(t,[[title,image('图1-1 纸星')]]);
   const {root,encoded,create}=make();
   assert.throws(()=>buildFigures(root,encoded,process.cwd()),/Git/);
   writeFileSync(join(encoded,catalog(root).books[0].id,'1-0.webp'),'invalid');
   assert.throws(create,/WebP/);
+  const empty=make();
+  const header=Buffer.from(webp,'base64').subarray(0,20);
+  header.writeUInt32LE(12,4);
+  header.writeUInt32LE(0,16);
+  writeFileSync(join(empty.encoded,catalog(empty.root).books[0].id,'1-0.webp'),header);
+  assert.throws(empty.create,/WebP/);
   const changed=make();
   writeFileSync(join(changed.root,'0','structured_content.json'),'{}');
   assert.throws(changed.create,/书源已变化/);

@@ -414,6 +414,18 @@ test('private book library: import, desktop and mobile search, figures, citation
     assert.ok(checks.every(batch=>batch.length>0 && batch.length<=8));
     const expected=fs.readdirSync(dir).filter(name=>name.endsWith('.gz')).map(name=>name.slice(0,-3));
     assert.deepEqual(sent.sort(),[...expected,rejected].sort(),'only the rejected part may be uploaded twice');
+    // 模拟恢复仅含目录和文字的备份，按需补回缺失的插图包。
+    const hash=new URL(figureUrl).searchParams.get('part');
+    const key='personal-books/v1/figures/'+hash+'.gz';
+    assert.ok(objects.delete(key));
+    assert.equal(objects.has('personal-books/v1/'+hash+'.gz'),false);
+    const previous=sent.length;
+    await page.locator('#bsFiles').setInputFiles(dir);
+    await page.locator('#bsRecheck').check();
+    await page.locator('#bsImport').click();
+    await page.locator('#bsProgress').filter({hasText:'上传确认 1 个。'}).waitFor({timeout:10000});
+    assert.deepEqual(sent.slice(previous),[hash]);
+    assert.ok(objects.has(key));
     await page.locator('#bsManage summary').click();
     for (const width of [1280,390]) {
       await page.setViewportSize({width,height:844});
