@@ -1,0 +1,215 @@
+id	representation	en	zh	side	layer	region	joint	depth	aliases	elements
+FMA12519	BP8831	atlas	第1颈椎（寰椎）	midline	bone	spine	cervical		C1	FJ3176
+FMA12520	BP8459	axis	第2颈椎（枢椎）	midline	bone	spine	cervical		C2	FJ3177
+FMA12521	BP9108	third cervical vertebra	第3颈椎	midline	bone	spine	cervical		C3	FJ3161
+FMA12522	BP8003	fourth cervical vertebra	第4颈椎	midline	bone	spine	cervical		C4	FJ3164
+FMA12523	BP8835	fifth cervical vertebra	第5颈椎	midline	bone	spine	cervical		C5	FJ3167
+FMA12524	BP7845	sixth cervical vertebra	第6颈椎	midline	bone	spine	cervical		C6	FJ3170
+FMA12525	BP7979	seventh cervical vertebra	第7颈椎	midline	bone	spine	cervical		C7	FJ3172
+FMA9165	BP8981	first thoracic vertebra	第1胸椎	midline	bone	spine	thoracic		T1	FJ3158
+FMA9187	BP8475	second thoracic vertebra	第2胸椎	midline	bone	spine	thoracic		T2	FJ3160
+FMA9209	BP8726	third thoracic vertebra	第3胸椎	midline	bone	spine	thoracic		T3	FJ3163
+FMA9248	BP9156	fourth thoracic vertebra	第4胸椎	midline	bone	spine	thoracic		T4	FJ3166
+FMA9922	BP8643	fifth thoracic vertebra	第5胸椎	midline	bone	spine	thoracic		T5	FJ3169
+FMA9945	BP8303	sixth thoracic vertebra	第6胸椎	midline	bone	spine	thoracic		T6	FJ3171
+FMA9968	BP8840	seventh thoracic vertebra	第7胸椎	midline	bone	spine	thoracic		T7	FJ3173
+FMA9991	BP9221	eighth thoracic vertebra	第8胸椎	midline	bone	spine	thoracic		T8	FJ3174
+FMA10014	BP8178	ninth thoracic vertebra	第9胸椎	midline	bone	spine	thoracic		T9	FJ3175
+FMA10037	BP8412	tenth thoracic vertebra	第10胸椎	midline	bone	spine	thoracic		T10	FJ3154
+FMA10059	BP8043	eleventh thoracic vertebra	第11胸椎	midline	bone	spine	thoracic		T11	FJ3155
+FMA10081	BP9250	twelfth thoracic vertebra	第12胸椎	midline	bone	spine	thoracic		T12	FJ3156
+FMA13072	BP8948	first lumbar vertebra	第1腰椎	midline	bone	spine	lumbar		L1	FJ3157
+FMA13073	BP8995	second lumbar vertebra	第2腰椎	midline	bone	spine	lumbar		L2	FJ3159
+FMA13074	BP8227	third lumbar vertebra	第3腰椎	midline	bone	spine	lumbar		L3	FJ3162
+FMA13075	BP8133	fourth lumbar vertebra	第4腰椎	midline	bone	spine	lumbar		L4	FJ3165
+FMA13076	BP8280	fifth lumbar vertebra	第5腰椎	midline	bone	spine	lumbar		L5	FJ3168
+FMA25058	BP9151	intervertebral disk of axis	C2 椎间盘（源编号）	midline	cartilage	spine	cervical			FJ3202
+FMA13896	BP9201	intervertebral disk of third cervical vertebra	C3 椎间盘（源编号）	midline	cartilage	spine	cervical			FJ3213
+FMA13897	BP8718	intervertebral disk of fourth cervical vertebra	C4 椎间盘（源编号）	midline	cartilage	spine	cervical			FJ3218
+FMA13898	BP7934	intervertebral disk of fifth cervical vertebra	C5 椎间盘（源编号）	midline	cartilage	spine	cervical			FJ3219
+FMA13899	BP9190	intervertebral disk of sixth cervical vertebra	C6 椎间盘（源编号）	midline	cartilage	spine	cervical			FJ3220
+FMA13900	BP8243	intervertebral disk of seventh cervical vertebra	C7 椎间盘（源编号）	midline	cartilage	spine	cervical			FJ3221
+FMA10458	BP9158	intervertebral disk of first thoracic vertebra	T1 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3222
+FMA13495	BP8514	intervertebral disk of second thoracic vertebra	T2 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3223
+FMA13500	BP9007	intervertebral disk of third thoracic vertebra	T3 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3224
+FMA13501	BP9269	intervertebral disk of fourth thoracic vertebra	T4 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3203
+FMA13502	BP8610	intervertebral disk of fifth thoracic vertebra	T5 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3204
+FMA13503	BP8652	intervertebral disk of sixth thoracic vertebra	T6 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3205
+FMA13504	BP8433	intervertebral disk of seventh thoracic vertebra	T7 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3206
+FMA13505	BP8829	intervertebral disk of eighth thoracic vertebra	T8 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3207
+FMA13506	BP8704	intervertebral disk of ninth thoracic vertebra	T9 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3208
+FMA13507	BP9069	intervertebral disk of tenth thoracic vertebra	T10 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3209
+FMA13508	BP7810	intervertebral disk of eleventh thoracic vertebra	T11 椎间盘（源编号）	midline	cartilage	spine	thoracic			FJ3210
+FMA16033	BP8891	intervertebral disk of first lumbar vertebra	L1 椎间盘（源编号）	midline	cartilage	spine	lumbar			FJ3212
+FMA16034	BP8683	intervertebral disk of second lumbar vertebra	L2 椎间盘（源编号）	midline	cartilage	spine	lumbar			FJ3214
+FMA16035	BP8046	intervertebral disk of third lumbar vertebra	L3 椎间盘（源编号）	midline	cartilage	spine	lumbar			FJ3215
+FMA16036	BP8261	intervertebral disk of fourth lumbar vertebra	L4 椎间盘（源编号）	midline	cartilage	spine	lumbar			FJ3216
+FMA16037	BP8781	intervertebral disk of fifth lumbar vertebra	L5 椎间盘（源编号）	midline	cartilage	spine	lumbar			FJ3217
+FMA10446	BP7812	intervertebral disk	椎间盘（节段未标）	midline	cartilage	spine	spine			FJ3211
+FMA7488	BP7865	xiphoid process	剑突	midline	bone	thorax	sternum			FJ3153
+FMA7487	BP8989	body of sternum	胸骨体	midline	bone	thorax	sternum			FJ3178
+FMA7486	BP8562	manubrium	胸骨柄	midline	bone	thorax	sternum			FJ3290
+FMA7987	BP8800	left first rib	左第1肋骨	left	bone	thorax	ribs			FJ3228
+FMA7857	BP8341	right first rib	右第1肋骨	right	bone	thorax	ribs			FJ3334
+FMA8012	BP8996	left second rib	左第2肋骨	left	bone	thorax	ribs			FJ3229
+FMA7882	BP9279	right second rib	右第2肋骨	right	bone	thorax	ribs			FJ3336
+FMA8039	BP8357	left third rib	左第3肋骨	left	bone	thorax	ribs			FJ3230
+FMA7909	BP8969	right third rib	右第3肋骨	right	bone	thorax	ribs			FJ3338
+FMA8148	BP8081	left fourth rib	左第4肋骨	left	bone	thorax	ribs			FJ3231
+FMA7957	BP9092	right fourth rib	右第4肋骨	right	bone	thorax	ribs			FJ3340
+FMA8093	BP8479	left fifth rib	左第5肋骨	left	bone	thorax	ribs			FJ3232
+FMA8066	BP8792	right fifth rib	右第5肋骨	right	bone	thorax	ribs			FJ3342
+FMA8202	BP9041	left sixth rib	左第6肋骨	left	bone	thorax	ribs			FJ3233
+FMA8175	BP8881	right sixth rib	右第6肋骨	right	bone	thorax	ribs			FJ3344
+FMA8256	BP9230	left seventh rib	左第7肋骨	left	bone	thorax	ribs			FJ3234
+FMA8229	BP8211	right seventh rib	右第7肋骨	right	bone	thorax	ribs			FJ3346
+FMA8310	BP8708	left eighth rib	左第8肋骨	left	bone	thorax	ribs			FJ3235
+FMA8283	BP9073	right eighth rib	右第8肋骨	right	bone	thorax	ribs			FJ3347
+FMA8391	BP8438	left ninth rib	左第9肋骨	left	bone	thorax	ribs			FJ3236
+FMA8364	BP9181	right ninth rib	右第9肋骨	right	bone	thorax	ribs			FJ3348
+FMA8472	BP9155	left tenth rib	左第10肋骨	left	bone	thorax	ribs			FJ3225
+FMA8445	BP8407	right tenth rib	右第10肋骨	right	bone	thorax	ribs			FJ3330
+FMA8532	BP9097	left eleventh rib	左第11肋骨	left	bone	thorax	ribs			FJ3226
+FMA8531	BP8951	right eleventh rib	右第11肋骨	right	bone	thorax	ribs			FJ3331
+FMA8534	BP9061	left twelfth rib	左第12肋骨	left	bone	thorax	ribs			FJ3227
+FMA8533	BP9236	right twelfth rib	右第12肋骨	right	bone	thorax	ribs			FJ3332
+FMA8005	BP8731	left first costal cartilage	左第1肋软骨	left	cartilage	thorax	ribs			FJ3239
+FMA7875	BP8434	right first costal cartilage	右第1肋软骨	right	cartilage	thorax	ribs			FJ3333
+FMA8031	BP8420	left second costal cartilage	左第2肋软骨	left	cartilage	thorax	ribs			FJ3242
+FMA7886	BP8906	right second costal cartilage	右第2肋软骨	right	cartilage	thorax	ribs			FJ3335
+FMA8058	BP8752	left third costal cartilage	左第3肋软骨	left	cartilage	thorax	ribs			FJ3245
+FMA7913	BP9006	right third costal cartilage	右第3肋软骨	right	cartilage	thorax	ribs			FJ3337
+FMA8167	BP8773	left fourth costal cartilage	左第4肋软骨	left	cartilage	thorax	ribs			FJ3248
+FMA7976	BP8536	right fourth costal cartilage	右第4肋软骨	right	cartilage	thorax	ribs			FJ3339
+FMA8112	BP8787	left fifth costal cartilage	左第5肋软骨	left	cartilage	thorax	ribs			FJ3251
+FMA8070	BP8822	right fifth costal cartilage	右第5肋软骨	right	cartilage	thorax	ribs			FJ3341
+FMA8221	BP8340	left sixth costal cartilage	左第6肋软骨	left	cartilage	thorax	ribs			FJ3254
+FMA8194	BP7868	right sixth costal cartilage	右第6肋软骨	right	cartilage	thorax	ribs			FJ3343
+FMA8275	BP8527	left seventh costal cartilage	左第7肋软骨	left	cartilage	thorax	ribs			FJ3255
+FMA8248	BP8368	right seventh costal cartilage	右第7肋软骨	right	cartilage	thorax	ribs			FJ3345
+FMA13323	BP8841	left clavicle	左锁骨	left	bone	shoulder	shoulder			FJ3237
+FMA13322	BP9271	right clavicle	右锁骨	right	bone	shoulder	shoulder			FJ3362
+FMA13396	BP9121	left scapula	左肩胛骨	left	bone	shoulder	shoulder			FJ3279
+FMA13395	BP9101	right scapula	右肩胛骨	right	bone	shoulder	shoulder			FJ3384
+FMA11336	BP6616	linea alba	腹白线	midline	fascia	abdomen	abdomen			FJ1448
+FMA13337	BP8154	left external oblique	左腹外斜肌	left	muscle	abdomen	abdomen	superficial		FJ1452M
+FMA13336	BP4967	right external oblique	右腹外斜肌	right	muscle	abdomen	abdomen	superficial		FJ1452
+FMA13295	BP8798	diaphragm	膈肌	midline	muscle	thorax	thorax	deep		FJ3131
+FMA45875	BP7862	abdominal part of left pectoralis major	左胸大肌腹部	left	muscle	thorax	shoulder	superficial		FJ1446M
+FMA45874	BP5615	abdominal part of right pectoralis major	右胸大肌腹部	right	muscle	thorax	shoulder	superficial		FJ1446
+FMA34691	BP9095	clavicular part of left pectoralis major	左胸大肌锁骨部	left	muscle	thorax	shoulder	superficial		FJ1447M
+FMA34690	BP5582	clavicular part of right pectoralis major	右胸大肌锁骨部	right	muscle	thorax	shoulder	superficial		FJ1447
+FMA79980	BP8323	sternocostal part of left pectoralis major	左胸大肌胸肋部	left	muscle	thorax	shoulder	superficial		FJ1464M
+FMA79979	BP5613	sternocostal part of right pectoralis major	右胸大肌胸肋部	right	muscle	thorax	shoulder	superficial		FJ1464
+FMA13376	BP9038	left pectoralis minor	左胸小肌	left	muscle	thorax	shoulder	deep		FJ1456M
+FMA13375	BP4775	right pectoralis minor	右胸小肌	right	muscle	thorax	shoulder	deep		FJ1456
+FMA13399	BP8760	left serratus anterior	左前锯肌	left	muscle	thorax	shoulder	superficial		FJ1459M
+FMA13398	BP4782	right serratus anterior	右前锯肌	right	muscle	thorax	shoulder	superficial		FJ1459
+FMA13411	BP8460	left subclavius	左锁骨下肌	left	muscle	thorax	shoulder	deep		FJ1460M
+FMA13412	BP4773	right subclavius	右锁骨下肌	right	muscle	thorax	shoulder	deep		FJ1460
+FMA9762	BP9030	left transversus thoracis	左胸横肌	left	muscle	thorax	thorax	deep		FJ1461M
+FMA9761	BP4963	right transversus thoracis	右胸横肌	right	muscle	thorax	thorax	deep		FJ1461
+FMA74078	BP8675	set of left levatores costarum breves	左短肋提肌群	left	muscle	thorax	thorax	deep		FJ1462M
+FMA74077	BP6639	set of right levatores costarum breves	右短肋提肌群	right	muscle	thorax	thorax	deep		FJ1462
+FMA74076	BP8466	set of left levatores costarum longi	左长肋提肌群	left	muscle	thorax	thorax	deep		FJ1463M
+FMA74075	BP6637	set of right levatores costarum longi	右长肋提肌群	right	muscle	thorax	thorax	deep		FJ1463
+FMA9756	BP8306	external intercostal muscle	双侧肋间外肌群	both	muscle	thorax	ribs	superficial		FJ1451,FJ1451M
+FMA9757	BP8018	internal intercostal muscle	双侧肋间内肌群	both	muscle	thorax	ribs	deep		FJ1455,FJ1455M
+FMA9758	BP9146	innermost intercostal muscle	双侧肋间最内肌群	both	muscle	thorax	ribs	deep		FJ1454,FJ1454M
+FMA33583	BP8225	ascending part of left trapezius	左斜方肌升部	left	muscle	back	shoulder	superficial		FJ1520M
+FMA33581	BP5638	ascending part of right trapezius	右斜方肌升部	right	muscle	back	shoulder	superficial		FJ1520
+FMA33587	BP8267	descending part of left trapezius	左斜方肌降部	left	muscle	back	shoulder	superficial		FJ1521M
+FMA33586	BP5636	descending part of right trapezius	右斜方肌降部	right	muscle	back	shoulder	superficial		FJ1521
+FMA33585	BP8252	transverse part of left trapezius	左斜方肌横部	left	muscle	back	shoulder	superficial		FJ1554M
+FMA33584	BP5610	transverse part of right trapezius	右斜方肌横部	right	muscle	back	shoulder	superficial		FJ1554
+FMA23090	BP8692	left lumbar rotator	左腰回旋肌	left	muscle	back	spine	deep		FJ1522M
+FMA23089	BP4729	right lumbar rotator	右腰回旋肌	right	muscle	back	spine	deep		FJ1522
+FMA81753	BP9111	left cervical rotator	左颈回旋肌	left	muscle	back	cervical	deep		FJ1524M
+FMA81752	BP4731	right cervical rotator	右颈回旋肌	right	muscle	back	cervical	deep		FJ1524
+FMA22745	BP8048	left iliocostalis cervicis	左颈髂肋肌	left	muscle	back	cervical	deep		FJ1526M
+FMA22744	BP4755	right iliocostalis cervicis	右颈髂肋肌	right	muscle	back	cervical	deep		FJ1526
+FMA22741	BP8937	left iliocostalis lumborum	左腰髂肋肌	left	muscle	back	spine	deep		FJ1527M
+FMA22740	BP4753	right iliocostalis lumborum	右腰髂肋肌	right	muscle	back	spine	deep		FJ1527
+FMA22743	BP8748	left iliocostalis thoracis	左胸髂肋肌	left	muscle	back	spine	deep		FJ1528M
+FMA22742	BP4751	right iliocostalis thoracis	右胸髂肋肌	right	muscle	back	spine	deep		FJ1528
+FMA32541	BP8746	left levator scapulae	左肩胛提肌	left	muscle	back	shoulder	superficial		FJ1532M
+FMA32540	BP4786	right levator scapulae	右肩胛提肌	right	muscle	back	shoulder	superficial		FJ1532
+FMA22756	BP9081	left longissimus capitis	左头最长肌	left	muscle	back	cervical	deep		FJ1533M
+FMA22754	BP4748	right longissimus capitis	右头最长肌	right	muscle	back	cervical	deep		FJ1533
+FMA22758	BP9126	left longissimus cervicis	左颈最长肌	left	muscle	back	cervical	deep		FJ1534M
+FMA22757	BP4746	right longissimus cervicis	右颈最长肌	right	muscle	back	cervical	deep		FJ1534
+FMA22753	BP8985	left longissimus thoracis	左胸最长肌	left	muscle	back	spine	deep		FJ1535M
+FMA22751	BP4744	right longissimus thoracis	右胸最长肌	right	muscle	back	spine	deep		FJ1535
+FMA13382	BP9245	left rhomboid major	左大菱形肌	left	muscle	back	shoulder	superficial		FJ1536M
+FMA13381	BP4780	right rhomboid major	右大菱形肌	right	muscle	back	shoulder	superficial		FJ1536
+FMA13384	BP8585	left rhomboid minor	左小菱形肌	left	muscle	back	shoulder	superficial		FJ1537M
+FMA13383	BP4784	right rhomboid minor	右小菱形肌	right	muscle	back	shoulder	superficial		FJ1537
+FMA22877	BP8700	left semispinalis capitis	左头半棘肌	left	muscle	back	cervical	deep		FJ1538M
+FMA22876	BP4717	right semispinalis capitis	右头半棘肌	right	muscle	back	cervical	deep		FJ1538
+FMA22875	BP8930	left semispinalis cervicis	左颈半棘肌	left	muscle	back	cervical	deep		FJ1539M
+FMA22874	BP4715	right semispinalis cervicis	右颈半棘肌	right	muscle	back	cervical	deep		FJ1539
+FMA22873	BP8316	left semispinalis thoracis	左胸半棘肌	left	muscle	back	spine	deep		FJ1540M
+FMA22872	BP4713	right semispinalis thoracis	右胸半棘肌	right	muscle	back	spine	deep		FJ1540
+FMA13406	BP9048	left serratus posterior inferior	左下后锯肌	left	muscle	back	spine	superficial		FJ1541M
+FMA13405	BP4768	right serratus posterior inferior	右下后锯肌	right	muscle	back	spine	superficial		FJ1541
+FMA13404	BP8298	left serratus posterior superior	左上后锯肌	left	muscle	back	spine	superficial		FJ1542M
+FMA13403	BP4766	right serratus posterior superior	右上后锯肌	right	muscle	back	spine	superficial		FJ1542
+FMA22780	BP8979	left spinalis thoracis	左胸棘肌	left	muscle	back	spine	deep		FJ1544M
+FMA22779	BP4763	right spinalis thoracis	右胸棘肌	right	muscle	back	spine	deep		FJ1544
+FMA22729	BP8022	left splenius capitis	左头夹肌	left	muscle	back	cervical	deep		FJ1545M
+FMA22728	BP4758	right splenius capitis	右头夹肌	right	muscle	back	cervical	deep		FJ1545
+FMA22727	BP8241	left splenius cervicis	左颈夹肌	left	muscle	back	cervical	deep		FJ1546M
+FMA22726	BP4760	right splenius cervicis	右颈夹肌	right	muscle	back	cervical	deep		FJ1546
+FMA22891	BP9137	left interspinalis thoracis	左胸棘间肌	left	muscle	back	spine	deep		FJ1551M
+FMA22890	BP4725	right interspinalis thoracis	右胸棘间肌	right	muscle	back	spine	deep		FJ1551
+FMA23083	BP8398	thoracic rotator	双侧胸回旋肌群	both	muscle	back	spine	deep		FJ1525,FJ1525M
+FMA22850	BP8895	lateral lumbar intertransversarius	双侧腰外侧横突间肌群	both	muscle	back	spine	deep		FJ1547,FJ1547M
+FMA22851	BP8809	medial lumbar intertransversarius	双侧腰内侧横突间肌群	both	muscle	back	spine	deep		FJ1548,FJ1548M
+FMA71442	BP9131	set of anterior cervical intertransversarii	双侧颈前横突间肌群	both	muscle	back	cervical	deep		FJ1549,FJ1549M
+FMA71307	BP8370	set of interspinales lumborum	双侧腰棘间肌群	both	muscle	back	spine	deep		FJ1550,FJ1550M
+FMA71309	BP9080	set of interspinales cervicis	双侧颈棘间肌群	both	muscle	back	cervical	deep		FJ1552,FJ1552M
+FMA71443	BP8656	set of posterior cervical intertransversarii	双侧颈后横突间肌群	both	muscle	back	cervical	deep		FJ1553,FJ1553M
+FMA77179	BP8423	spinalis	双侧棘肌（节段未标）	both	muscle	back	spine	deep		FJ1543,FJ1543M
+FMA87217	BP6004	descending thoracic aorta	胸主动脉降段	midline	vessel	thorax				FJ1931
+FMA3789	BP6008	abdominal aorta	腹主动脉	midline	vessel	abdomen				FJ1932
+FMA5011	BP5903	accessory hemiazygos vein	副半奇静脉	midline	vessel	thorax				FJ1981
+FMA3768	BP10322	arch of aorta	主动脉弓	midline	vessel	thorax				FJ3411
+FMA3736	BP10329	ascending aorta	升主动脉	midline	vessel	thorax				FJ3413
+FMA4838	BP10369	azygos vein	奇静脉	midline	vessel	thorax				FJ3416
+FMA3932	BP10355	brachiocephalic artery	头臂干	midline	vessel	thorax				FJ3417
+FMA4944	BP10360	hemiazygos vein	半奇静脉	midline	vessel	thorax				FJ3434
+FMA10951	BP10311	inferior vena cava	下腔静脉	midline	vessel	abdomen				FJ3441,FJ3659
+FMA4720	BP10292	superior vena cava	上腔静脉	midline	vessel	thorax				FJ3645
+FMA4088	BP6330	left superior intercostal artery	左最上肋间动脉	left	vessel	thorax				FJ1970
+FMA5042	BP6329	right superior intercostal artery	右最上肋间动脉	right	vessel	thorax				FJ1935
+FMA4083	BP6219	left superior epigastric artery	左腹壁上动脉	left	vessel	abdomen				FJ1971
+FMA3988	BP6218	right superior epigastric artery	右腹壁上动脉	right	vessel	abdomen				FJ1936
+FMA4068	BP6339	left internal thoracic artery	左胸廓内动脉	left	vessel	thorax				FJ1972
+FMA3969	BP6338	right internal thoracic artery	右胸廓内动脉	right	vessel	thorax				FJ1937
+FMA22676	BP6287	left lateral thoracic artery	左胸外侧动脉	left	vessel	thorax				FJ1976
+FMA22675	BP6288	right lateral thoracic artery	右胸外侧动脉	right	vessel	thorax				FJ1938
+FMA66243	BP6138	left first posterior intercostal artery	左第1肋间后动脉	left	vessel	thorax				FJ1973
+FMA66242	BP6139	right first posterior intercostal artery	右第1肋间后动脉	right	vessel	thorax				FJ1939
+FMA4112	BP6136	left second posterior intercostal artery	左第2肋间后动脉	left	vessel	thorax				FJ1974
+FMA5041	BP6135	right second posterior intercostal artery	右第2肋间后动脉	right	vessel	thorax				FJ1950
+FMA4654	BP6088	left subcostal artery	左肋下动脉	left	vessel	thorax				FJ1977
+FMA4634	BP6087	right subcostal artery	右肋下动脉	right	vessel	thorax				FJ1967
+FMA4077	BP6222	left musculophrenic artery	左肌膈动脉	left	vessel	thorax				FJ1979
+FMA10692	BP6221	right musculophrenic artery	右肌膈动脉	right	vessel	thorax				FJ1969
+FMA4797	BP5965	left superior intercostal vein	左上肋间静脉	left	vessel	thorax				FJ1986
+FMA4877	BP5901	right superior intercostal vein	右上肋间静脉	right	vessel	thorax				FJ1991
+FMA4758	BP5970	right internal thoracic vein	右胸廓内静脉	right	vessel	thorax				FJ1993
+FMA4951	BP5977	left subcostal vein	左肋下静脉	left	vessel	thorax				FJ1987
+FMA4844	BP5976	right subcostal vein	右肋下静脉	right	vessel	thorax				FJ1995
+FMA4786	BP5964	left musculophrenic vein	左肌膈静脉	left	vessel	thorax				FJ1988
+FMA4772	BP5963	right musculophrenic vein	右肌膈静脉	right	vessel	thorax				FJ1996
+FMA4694	BP10308	left subclavian artery	左锁骨下动脉	left	vessel	thorax				FJ3479
+FMA3953	BP10281	right subclavian artery	右锁骨下动脉	right	vessel	thorax				FJ3579
+FMA4761	BP10267	left brachiocephalic vein	左头臂静脉	left	vessel	thorax				FJ3482
+FMA4751	BP10354	right brachiocephalic vein	右头臂静脉	right	vessel	thorax				FJ3583
+FMA4763	BP10345	left subclavian vein	左锁骨下静脉	left	vessel	thorax				FJ3486
+FMA4755	BP10356	right subclavian vein	右锁骨下静脉	right	vessel	thorax				FJ3587
+FMA4785	BP10364	left superior epigastric vein	左腹壁上静脉	left	vessel	abdomen				FJ3530
+FMA4771	BP10337	right superior epigastric vein	右腹壁上静脉	right	vessel	abdomen				FJ3615
+FMA63822	BP6654	posterior intercostal arteries	双侧肋间后动脉群	both	vessel	thorax				FJ1961,FJ1975
+FMA70839	BP6659	set of anterior intercostal veins	双侧肋间前静脉群	both	vessel	thorax				FJ1985,FJ1994

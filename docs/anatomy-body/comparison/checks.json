@@ -1,0 +1,83 @@
+{
+  "review": "pending",
+  "source": {
+    "README_e.html": "6b555cb60621ab5ceaeab9b6dd0eda8cdf1828b993b77e7289684450656daf43",
+    "parts_list_e.txt": "824a34ed939a53375037d0d68b88ad2b63b1f0ae15a585632af2a63c2ab2e4af",
+    "composite_parts.txt": "17cd3611eb6b46558f983f890273fdb19f93806150ed95f6611acf4b81e90bc2",
+    "BodyParts3D_3.0_obj_95.zip": "4d9459548a723f528df26df62e7debf5dc24c58d983dc4f1889e02117dad2ded"
+  },
+  "units": "mm",
+  "method": "AABB + libigl/CGAL triangle intersections on float32 GLB coordinates",
+  "pairs": {
+    "肌肉-肌肉": {
+      "tested": 5778,
+      "before": 245,
+      "after": 46,
+      "trianglesBefore": 501410,
+      "trianglesAfter": 148676
+    },
+    "肌肉-骨骼": {
+      "tested": 8856,
+      "before": 527,
+      "after": 34,
+      "trianglesBefore": 199942,
+      "trianglesAfter": 22540
+    },
+    "肌肉-血管神经": {
+      "tested": 216,
+      "before": 0,
+      "after": 0,
+      "trianglesBefore": 0,
+      "trianglesAfter": 0
+    },
+    "管-管": {
+      "tested": 1,
+      "before": 0,
+      "after": 0,
+      "trianglesBefore": 0,
+      "trianglesAfter": 0
+    }
+  },
+  "byIntroduction": {
+    "comparison": {
+      "肌肉-肌肉": {
+        "before": 245,
+        "after": 46
+      },
+      "肌肉-骨骼": {
+        "before": 527,
+        "after": 34
+      },
+      "肌肉-血管神经": {
+        "before": 0,
+        "after": 0
+      },
+      "管-管": {
+        "before": 0,
+        "after": 0
+      }
+    }
+  },
+  "attachments": {
+    "samples": 0,
+    "over2mm": 0,
+    "unknown": 0
+  },
+  "names": 276,
+  "vesselsAndNerves": 2,
+  "over10mm": [],
+  "rejected": {
+    "BP3-FMA13337": "源网格无法构造可靠闭合体",
+    "BP3-FMA13358": "源网格无法构造可靠闭合体",
+    "BP3-FMA13375": "仅最大闭合分量局部修整，其余分量保留",
+    "BP3-FMA22878": "仅最大闭合分量局部修整，其余分量保留",
+    "BP3-FMA22879": "仅最大闭合分量局部修整，其余分量保留",
+    "BP3-FMA46797": "源网格无法构造可靠闭合体",
+    "BP3-FMA46818": "源网格无法构造可靠闭合体",
+    "BP3-FMA46827": "源网格无法构造可靠闭合体",
+    "BP3-FMA46829": "源网格无法构造可靠闭合体",
+    "BP3-FMA49007": "源网格无法构造可靠闭合体",
+    "BP3-FMA49013": "源网格无法构造可靠闭合体",
+    "BP3-FMA46836": "主要连通分量受损"
+  }
+}

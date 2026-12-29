@@ -1,0 +1,314 @@
+ID,部位,名称,原名,最大局部位移 mm,状态
+FMA14766,lower,左髂总动脉,left common iliac artery,0.0,待医学审核
+FMA14765,lower,右髂总动脉,right common iliac artery,0.0,待医学审核
+FMA21388,lower,左髂总静脉,left common iliac vein,0.0,待医学审核
+FMA21387,lower,右髂总静脉,right common iliac vein,0.0,待医学审核
+FMA18807,lower,左髂外动脉,left external iliac artery,0.0,待医学审核
+FMA18806,lower,右髂外动脉,right external iliac artery,0.0,待医学审核
+FMA18886,lower,左髂外静脉,left external iliac vein,0.0,待医学审核
+FMA18885,lower,右髂外静脉,right external iliac vein,0.0,待医学审核
+FMA18810,lower,左髂内动脉,left internal iliac artery,0.0,待医学审核
+FMA18809,lower,右髂内动脉,right internal iliac artery,0.0,待医学审核
+FMA18888,lower,左髂内静脉,left internal iliac vein,0.0,待医学审核
+FMA18887,lower,右髂内静脉,right internal iliac vein,0.0,待医学审核
+FMA70250,lower,左股动脉,left femoral artery,0.0,待医学审核
+FMA70249,lower,右股动脉,right femoral artery,0.0,待医学审核
+FMA21189,lower,左股静脉,left femoral vein,0.0,待医学审核
+FMA21188,lower,右股静脉,right femoral vein,0.0,待医学审核
+FMA51043,lower,左股深静脉,left deep femoral vein,0.0,待医学审核
+FMA51042,lower,右股深静脉,right deep femoral vein,0.0,待医学审核
+FMA21380,lower,左大隐静脉,left great saphenous vein,0.0,待医学审核
+FMA21379,lower,右大隐静脉,right great saphenous vein,0.0,待医学审核
+FMA44335,lower,左小隐静脉,left small saphenous vein,0.0,待医学审核
+FMA44334,lower,右小隐静脉,right small saphenous vein,0.0,待医学审核
+FMA77381,lower,左腘动脉,left popliteal artery,0.0,待医学审核
+FMA77380,lower,右腘动脉,right popliteal artery,0.0,待医学审核
+FMA44329,lower,左腘静脉,left popliteal vein,0.0,待医学审核
+FMA44328,lower,右腘静脉,right popliteal vein,0.0,待医学审核
+FMA43897,lower,左胫前动脉,left anterior tibial artery,0.0,待医学审核
+FMA43896,lower,右胫前动脉,right anterior tibial artery,0.0,待医学审核
+FMA44337,lower,左胫前静脉,left anterior tibial vein,0.0,待医学审核
+FMA44336,lower,右胫前静脉,right anterior tibial vein,0.0,待医学审核
+FMA43899,lower,左胫后动脉,left posterior tibial artery,0.0,待医学审核
+FMA43898,lower,右胫后动脉,right posterior tibial artery,0.0,待医学审核
+FMA44339,lower,左胫后静脉,left posterior tibial vein,0.0,待医学审核
+FMA44338,lower,右胫后静脉,right posterior tibial vein,0.0,待医学审核
+FMA44886,lower,左腓静脉,left fibular vein,0.0,待医学审核
+FMA44885,lower,右腓静脉,right fibular vein,0.0,待医学审核
+FMA20802,lower,左旋股外侧动脉,left lateral circumflex femoral artery,0.0,待医学审核
+FMA20801,lower,右旋股外侧动脉,right lateral circumflex femoral artery,0.0,待医学审核
+FMA22508,lower,左膝降动脉,left descending genicular artery,0.0,待医学审核
+FMA22507,lower,右膝降动脉,right descending genicular artery,0.0,待医学审核
+FMA43917,lower,左足背动脉,left dorsalis pedis artery,0.0,待医学审核
+FMA43916,lower,右足背动脉,right dorsalis pedis artery,0.0,待医学审核
+FMA43932,lower,左足底外侧动脉,left lateral plantar artery,0.0,待医学审核
+FMA43931,lower,右足底外侧动脉,right lateral plantar artery,0.0,待医学审核
+FMA43930,lower,左足底内侧动脉,left medial plantar artery,0.0,待医学审核
+FMA43929,lower,右足底内侧动脉,right medial plantar artery,0.0,待医学审核
+FMA43944,lower,左足底弓,left plantar arch,0.0,待医学审核
+FMA43943,lower,右足底弓,right plantar arch,0.0,待医学审核
+FMA69491,lower,左跗外侧动脉,left lateral tarsal artery,0.0,待医学审核
+FMA69490,lower,右跗外侧动脉,right lateral tarsal artery,0.0,待医学审核
+FMA69515,lower,左足底深动脉,left deep plantar artery,0.0,待医学审核
+FMA69514,lower,右足底深动脉,right deep plantar artery,0.0,待医学审核
+FMA22589,lower,左膝上外侧动脉,left lateral superior genicular artery,0.0,待医学审核
+FMA22588,lower,右膝上外侧动脉,right lateral superior genicular artery,0.0,待医学审核
+FMA22587,lower,左膝上内侧动脉,left medial superior genicular artery,0.0,待医学审核
+FMA22586,lower,右膝上内侧动脉,right medial superior genicular artery,0.0,待医学审核
+FMA43893,lower,左膝下外侧动脉,left inferior lateral genicular artery,0.0,待医学审核
+FMA43892,lower,右膝下外侧动脉,right inferior lateral genicular artery,0.0,待医学审核
+FMA43891,lower,左膝下内侧动脉,left inferior medial genicular artery,0.0,待医学审核
+FMA43890,lower,右膝下内侧动脉,right inferior medial genicular artery,0.0,待医学审核
+FMA22563,lower,左膝中动脉,left middle genicular artery,0.0,待医学审核
+FMA22562,lower,右膝中动脉,right middle genicular artery,0.0,待医学审核
+FMA44884,lower,左足底静脉弓,plantar venous arch of left foot,0.0,待医学审核
+FMA44883,lower,右足底静脉弓,plantar venous arch of right foot,0.0,待医学审核
+FMA44882,lower,左足背静脉弓,dorsal venous arch of left foot,0.0,待医学审核
+FMA44881,lower,右足背静脉弓,dorsal venous arch of right foot,0.0,待医学审核
+FMA87217,trunk,胸主动脉降段,descending thoracic aorta,0.0,待医学审核
+FMA3789,trunk,腹主动脉,abdominal aorta,0.0,待医学审核
+FMA5011,trunk,副半奇静脉,accessory hemiazygos vein,0.0,待医学审核
+FMA3768,trunk,主动脉弓,arch of aorta,0.0,待医学审核
+FMA3736,trunk,升主动脉,ascending aorta,0.0,待医学审核
+FMA4838,trunk,奇静脉,azygos vein,0.0,待医学审核
+FMA3932,trunk,头臂干,brachiocephalic artery,0.0,待医学审核
+FMA4944,trunk,半奇静脉,hemiazygos vein,0.09,待医学审核
+FMA10951,trunk,下腔静脉,inferior vena cava,0.0,待医学审核
+FMA4720,trunk,上腔静脉,superior vena cava,0.0,待医学审核
+FMA4088,trunk,左最上肋间动脉,left superior intercostal artery,0.0,待医学审核
+FMA5042,trunk,右最上肋间动脉,right superior intercostal artery,0.0,待医学审核
+FMA4083,trunk,左腹壁上动脉,left superior epigastric artery,0.0,待医学审核
+FMA3988,trunk,右腹壁上动脉,right superior epigastric artery,0.0,待医学审核
+FMA4068,trunk,左胸廓内动脉,left internal thoracic artery,0.0,待医学审核
+FMA3969,trunk,右胸廓内动脉,right internal thoracic artery,0.0,待医学审核
+FMA22676,trunk,左胸外侧动脉,left lateral thoracic artery,0.0,待医学审核
+FMA22675,trunk,右胸外侧动脉,right lateral thoracic artery,0.0,待医学审核
+FMA66243,trunk,左第1肋间后动脉,left first posterior intercostal artery,0.0,待医学审核
+FMA66242,trunk,右第1肋间后动脉,right first posterior intercostal artery,0.0,待医学审核
+FMA4112,trunk,左第2肋间后动脉,left second posterior intercostal artery,0.0,待医学审核
+FMA5041,trunk,右第2肋间后动脉,right second posterior intercostal artery,0.0,待医学审核
+FMA4654,trunk,左肋下动脉,left subcostal artery,0.0,待医学审核
+FMA4634,trunk,右肋下动脉,right subcostal artery,0.0,待医学审核
+FMA4077,trunk,左肌膈动脉,left musculophrenic artery,0.0,待医学审核
+FMA10692,trunk,右肌膈动脉,right musculophrenic artery,0.0,待医学审核
+FMA4797,trunk,左上肋间静脉,left superior intercostal vein,0.0,待医学审核
+FMA4877,trunk,右上肋间静脉,right superior intercostal vein,0.0,待医学审核
+FMA4758,trunk,右胸廓内静脉,right internal thoracic vein,0.0,待医学审核
+FMA4951,trunk,左肋下静脉,left subcostal vein,0.0,待医学审核
+FMA4844,trunk,右肋下静脉,right subcostal vein,0.0,待医学审核
+FMA4786,trunk,左肌膈静脉,left musculophrenic vein,0.0,待医学审核
+FMA4772,trunk,右肌膈静脉,right musculophrenic vein,0.0,待医学审核
+FMA4694,trunk,左锁骨下动脉,left subclavian artery,0.0,待医学审核
+FMA3953,trunk,右锁骨下动脉,right subclavian artery,0.0,待医学审核
+FMA4761,trunk,左头臂静脉,left brachiocephalic vein,0.0,待医学审核
+FMA4751,trunk,右头臂静脉,right brachiocephalic vein,0.0,待医学审核
+FMA4763,trunk,左锁骨下静脉,left subclavian vein,0.0,待医学审核
+FMA4755,trunk,右锁骨下静脉,right subclavian vein,0.0,待医学审核
+FMA4785,trunk,左腹壁上静脉,left superior epigastric vein,0.0,待医学审核
+FMA4771,trunk,右腹壁上静脉,right superior epigastric vein,0.0,待医学审核
+FMA63822,trunk,双侧肋间后动脉群,posterior intercostal arteries,0.0,待医学审核
+FMA70839,trunk,双侧肋间前静脉群,set of anterior intercostal veins,0.0,待医学审核
+FMA23069,upper,左胸肩峰动脉肩峰支,acromial branch of left thoraco-acromial artery,0.0,待医学审核
+FMA23068,upper,右胸肩峰动脉肩峰支,acromial branch of right thoraco-acromial artery,0.0,待医学审核
+FMA22683,upper,左旋肱前动脉,left anterior circumflex humeral artery,0.0,待医学审核
+FMA22682,upper,右旋肱前动脉,right anterior circumflex humeral artery,0.0,待医学审核
+FMA77955,upper,左旋肱前静脉,left anterior circumflex humeral vein,0.89999,待医学审核
+FMA77954,upper,右旋肱前静脉,right anterior circumflex humeral vein,0.94,待医学审核
+FMA22656,upper,左腋动脉,left axillary artery,0.0,待医学审核
+FMA22655,upper,右腋动脉,right axillary artery,0.0,待医学审核
+FMA13331,upper,左腋静脉,left axillary vein,0.0,待医学审核
+FMA13330,upper,右腋静脉,right axillary vein,0.0,待医学审核
+FMA23181,upper,左旋肩胛动脉,left circumflex scapular artery,0.0,待医学审核
+FMA23180,upper,右旋肩胛动脉,right circumflex scapular artery,0.0,待医学审核
+FMA77950,upper,左旋肩胛静脉,left circumflex scapular vein,0.0,待医学审核
+FMA77949,upper,右旋肩胛静脉,right circumflex scapular vein,0.0,待医学审核
+FMA23073,upper,左胸肩峰动脉三角肌支,deltoid branch of left thoraco-acromial artery,0.0,待医学审核
+FMA23072,upper,右胸肩峰动脉三角肌支,deltoid branch of right thoraco-acromial artery,0.0,待医学审核
+FMA10552,upper,左肩胛背动脉,left dorsal scapular artery,0.0,待医学审核
+FMA4057,upper,右肩胛背动脉,right dorsal scapular artery,0.0,待医学审核
+FMA71212,upper,左胸外侧静脉,left lateral thoracic vein,0.0,待医学审核
+FMA71211,upper,右胸外侧静脉,right lateral thoracic vein,0.0,待医学审核
+FMA22687,upper,左旋肱后动脉,left posterior circumflex humeral artery,0.0,待医学审核
+FMA22685,upper,右旋肱后动脉,right posterior circumflex humeral artery,0.0,待医学审核
+FMA22679,upper,左肩胛下动脉,left subscapular artery,0.0,待医学审核
+FMA22678,upper,右肩胛下动脉,right subscapular artery,0.0,待医学审核
+FMA23115,upper,左肩胛下静脉,left subscapular vein,0.0,待医学审核
+FMA23114,upper,右肩胛下静脉,right subscapular vein,0.0,待医学审核
+FMA50860,upper,左肩胛上静脉,left suprascapular vein,0.49589,待医学审核
+FMA50859,upper,右肩胛上静脉,right suprascapular vein,0.56926,待医学审核
+FMA10681,upper,左肩胛上动脉,left suprascapular artery,0.0,待医学审核
+FMA10698,upper,右肩胛上动脉,right suprascapular artery,0.0,待医学审核
+FMA66564,upper,左胸肩峰动脉干,trunk of left thoraco-acromial artery,0.0,待医学审核
+FMA66563,upper,右胸肩峰动脉干,trunk of right thoraco-acromial artery,0.0,待医学审核
+FMA66322,upper,左胸背动脉,left thoracodorsal artery,0.0,待医学审核
+FMA66321,upper,右胸背动脉,right thoracodorsal artery,0.0,待医学审核
+FMA71215,upper,左胸背静脉,left thoracodorsal vein,0.0,待医学审核
+FMA71214,upper,右胸背静脉,right thoracodorsal vein,0.0,待医学审核
+FMA23064,upper,左胸肩峰动脉胸肌支,pectoral branch of left thoraco-acromial artery,0.0,待医学审核
+FMA23063,upper,右胸肩峰动脉胸肌支,pectoral branch of right thoraco-acromial artery,0.0,待医学审核
+FMA23127,upper,左肱深动脉桡侧副支,radial collateral branch of left deep brachial artery,0.0,待医学审核
+FMA23126,upper,右肱深动脉桡侧副支,radial collateral branch of right deep brachial artery,0.0,待医学审核
+FMA22713,upper,左尺侧下副动脉,left inferior ulnar collateral artery,0.0,待医学审核
+FMA22712,upper,右尺侧下副动脉,right inferior ulnar collateral artery,0.0,待医学审核
+FMA22910,upper,左贵要静脉,left basilic vein,0.0,待医学审核
+FMA22909,upper,右贵要静脉,right basilic vein,0.0,待医学审核
+FMA22692,upper,左肱动脉,left brachial artery,0.0,待医学审核
+FMA22691,upper,右肱动脉,right brachial artery,0.0,待医学审核
+FMA13326,upper,左头静脉,left cephalic vein,0.0,待医学审核
+FMA13325,upper,右头静脉,right cephalic vein,0.0,待医学审核
+FMA22808,upper,左骨间总动脉,left common interosseous artery,0.0,待医学审核
+FMA22807,upper,右骨间总动脉,right common interosseous artery,0.0,待医学审核
+FMA22697,upper,左肱深动脉,left deep brachial artery,0.0,待医学审核
+FMA22696,upper,右肱深动脉,right deep brachial artery,0.0,待医学审核
+FMA22969,upper,左前臂正中静脉,left median antebrachial vein,0.0,待医学审核
+FMA22968,upper,右前臂正中静脉,right median antebrachial vein,0.0,待医学审核
+FMA22965,upper,左肘正中静脉,left median cubital vein,0.0,待医学审核
+FMA22964,upper,右肘正中静脉,right median cubital vein,0.0,待医学审核
+FMA22805,upper,左尺侧返动脉后支,left posterior ulnar recurrent artery,0.0,待医学审核
+FMA22804,upper,右尺侧返动脉后支,right posterior ulnar recurrent artery,0.0,待医学审核
+FMA22766,upper,左桡侧返动脉,left radial recurrent artery,0.0,待医学审核
+FMA22764,upper,右桡侧返动脉,right radial recurrent artery,0.0,待医学审核
+FMA268669,upper,左骨间返动脉,left recurrent interosseous artery,0.0,待医学审核
+FMA268667,upper,右骨间返动脉,right recurrent interosseous artery,0.0,待医学审核
+FMA22802,upper,左尺侧返动脉前支,left anterior ulnar recurrent artery,0.0,待医学审核
+FMA22801,upper,右尺侧返动脉前支,right anterior ulnar recurrent artery,0.0,待医学审核
+FMA22936,upper,左肱内侧静脉,left medial brachial vein,0.0,待医学审核
+FMA22935,upper,右肱内侧静脉,right medial brachial vein,0.0,待医学审核
+FMA23125,upper,左肱深动脉中副支,middle collateral branch of left deep brachial artery,0.0,待医学审核
+FMA23124,upper,右肱深动脉中副支,middle collateral branch of right deep brachial artery,0.0,待医学审核
+FMA22708,upper,左尺侧上副动脉,left superior ulnar collateral artery,0.0,待医学审核
+FMA22707,upper,右尺侧上副动脉,right superior ulnar collateral artery,0.0,待医学审核
+FMA22813,upper,左骨间前动脉,left anterior interosseous artery,0.0,待医学审核
+FMA22812,upper,右骨间前动脉,right anterior interosseous artery,0.0,待医学审核
+FMA22734,upper,左桡动脉,left radial artery,0.0,待医学审核
+FMA22733,upper,右桡动脉,right radial artery,0.0,待医学审核
+FMA22949,upper,左桡静脉,left radial vein,0.0,待医学审核
+FMA22948,upper,右桡静脉,right radial vein,0.0,待医学审核
+FMA22798,upper,左尺动脉,left ulnar artery,0.0,待医学审核
+FMA22797,upper,右尺动脉,right ulnar artery,0.0,待医学审核
+FMA22952,upper,左尺静脉,left ulnar vein,0.0,待医学审核
+FMA22951,upper,右尺静脉,right ulnar vein,0.0,待医学审核
+FMA22840,upper,左掌深弓,left deep palmar arch,0.0,待医学审核
+FMA22839,upper,右掌深弓,right deep palmar arch,0.0,待医学审核
+FMA62507,upper,左手背静脉网,dorsal venous network of left hand,0.0,待医学审核
+FMA62506,upper,右手背静脉网,dorsal venous network of right hand,0.0,待医学审核
+FMA22913,upper,左掌深静脉弓,left deep palmar venous arch,0.0,待医学审核
+FMA22912,upper,右掌深静脉弓,right deep palmar venous arch,0.0,待医学审核
+FMA22773,upper,左桡动脉腕背支,dorsal carpal branch of left radial artery,0.0,待医学审核
+FMA22772,upper,右桡动脉腕背支,dorsal carpal branch of right radial artery,0.0,待医学审核
+FMA22822,upper,左尺动脉腕背支,left dorsal carpal branch of ulnar artery,0.0,待医学审核
+FMA22821,upper,右尺动脉腕背支,right dorsal carpal branch of ulnar artery,0.0,待医学审核
+FMA22865,upper,左掌心动脉,left palmar metacarpal artery,0.0,待医学审核
+FMA22864,upper,右掌心动脉,right palmar metacarpal artery,0.0,待医学审核
+FMA22921,upper,左掌心静脉,left palmar metacarpal vein,0.0,待医学审核
+FMA22920,upper,右掌心静脉,right palmar metacarpal vein,0.0,待医学审核
+FMA22837,upper,左掌浅弓,left superficial palmar arterial arch,0.0,待医学审核
+FMA22835,upper,右掌浅弓,right superficial palmar arterial arch,0.0,待医学审核
+FMA22916,upper,左掌浅静脉弓,left superficial palmar venous arch,0.0,待医学审核
+FMA22915,upper,右掌浅静脉弓,right superficial palmar venous arch,0.0,待医学审核
+FMA22778,upper,左示指桡侧动脉,left arteria radialis indicis,0.0,待医学审核
+FMA22777,upper,右示指桡侧动脉,right arteria radialis indicis,0.0,待医学审核
+FMA85118,upper,左第1指掌侧总动脉,left first common palmar digital artery,0.0,待医学审核
+FMA22856,upper,右第1指掌侧总动脉,right first common palmar digital artery,0.0,待医学审核
+FMA85120,upper,左第2指掌侧总动脉,left second common palmar digital artery,0.0,待医学审核
+FMA85119,upper,右第2指掌侧总动脉,right second common palmar digital artery,0.0,待医学审核
+FMA85122,upper,左第3指掌侧总动脉,left third common palmar digital artery,0.0,待医学审核
+FMA85121,upper,右第3指掌侧总动脉,right third common palmar digital artery,0.0,待医学审核
+FMA85103,upper,左小指掌侧固有静脉,proper palmar digital vein of left little finger,1.08,待医学审核
+FMA85102,upper,右小指掌侧固有静脉,proper palmar digital vein of right little finger,1.08002,待医学审核
+FMA85097,upper,左示指掌侧固有静脉,proper palmar digital vein of left index finger,0.0,待医学审核
+FMA85096,upper,右示指掌侧固有静脉,proper palmar digital vein of right index finger,0.0,待医学审核
+FMA85099,upper,左中指掌侧固有静脉,proper palmar digital vein of left middle finger,0.0,待医学审核
+FMA85098,upper,右中指掌侧固有静脉,proper palmar digital vein of right middle finger,0.0,待医学审核
+FMA85101,upper,左环指掌侧固有静脉,proper palmar digital vein of left ring finger,0.23,待医学审核
+FMA85100,upper,右环指掌侧固有静脉,proper palmar digital vein of right ring finger,0.23001,待医学审核
+FMA23051,upper,左示指内侧指掌侧固有动脉,medial proper palmar digital artery of left index finger,0.0,待医学审核
+FMA23050,upper,右示指内侧指掌侧固有动脉,medial proper palmar digital artery of right index finger,0.0,待医学审核
+FMA22860,upper,左中指外侧指掌侧固有动脉,lateral proper palmar digital artery of left middle finger,0.0,待医学审核
+FMA22858,upper,右中指外侧指掌侧固有动脉,lateral proper palmar digital artery of right middle finger,0.0,待医学审核
+FMA85116,upper,左环指外侧指掌侧固有动脉,lateral proper palmar digital artery of left ring finger,0.0,待医学审核
+FMA85115,upper,右环指外侧指掌侧固有动脉,lateral proper palmar digital artery of right ring finger,0.0,待医学审核
+FMA85112,upper,右中指内侧指掌侧固有动脉,medial proper palmar digital artery of right middle finger,0.0,待医学审核
+FMA23055,upper,左小指外侧指掌侧固有动脉,lateral proper palmar digital artery of left little finger,0.0,待医学审核
+FMA23054,upper,右小指外侧指掌侧固有动脉,lateral proper palmar digital artery of right little finger,0.0,待医学审核
+FMA23052,upper,右环指内侧指掌侧固有动脉,medial proper palmar digital artery of right ring finger,0.0,待医学审核
+FMA85124,upper,左第4指掌侧总动脉,left fourth common palmar digital artery,0.0,待医学审核
+FMA85123,upper,右第4指掌侧总动脉,right fourth common palmar digital artery,0.0,待医学审核
+FMA22907,upper,左拇主要动脉,left arteria princeps pollicis,0.0,待医学审核
+FMA22905,upper,右拇主要动脉,right arteria princeps pollicis,0.0,待医学审核
+FMA70800,upper,双侧掌背动脉群,set of dorsal metacarpal arteries,0.0,待医学审核
+FMA22923,upper,双侧指掌侧总静脉,common palmar digital vein,0.0,待医学审核
+FMA70801,upper,双侧指背动脉群（仅手部）,set of dorsal digital arteries,0.0,待医学审核
+FMA52677,head,左筛前神经,left anterior ethmoidal nerve,0.0,待医学审核
+FMA52676,head,右筛前神经,right anterior ethmoidal nerve,0.0,待医学审核
+FMA53550,head,左睫状神经节,left ciliary ganglion,0.0,待医学审核
+FMA53549,head,右睫状神经节,right ciliary ganglion,0.0,待医学审核
+FMA52640,head,左额神经,left frontal nerve,0.0,待医学审核
+FMA52639,head,右额神经,right frontal nerve,0.0,待医学审核
+FMA52577,head,左动眼神经下支,inferior branch of left oculomotor nerve,0.0,待医学审核
+FMA52576,head,右动眼神经下支,inferior branch of right oculomotor nerve,0.0,待医学审核
+FMA52699,head,左滑车下神经,left infratrochlear nerve,0.0,待医学审核
+FMA52698,head,右滑车下神经,right infratrochlear nerve,0.0,待医学审核
+FMA52630,head,左泪腺神经,left lacrimal nerve,0.0,待医学审核
+FMA52629,head,右泪腺神经,right lacrimal nerve,0.0,待医学审核
+FMA52670,head,左鼻睫神经,left nasociliary nerve,0.0,待医学审核
+FMA52669,head,右鼻睫神经,right nasociliary nerve,0.0,待医学审核
+FMA52674,head,左鼻睫神经与睫状神经节交通支,communicating branch of left nasociliary nerve with left ciliary ganglion,0.0,待医学审核
+FMA52673,head,右鼻睫神经与睫状神经节交通支,communicating branch of right nasociliary nerve with right ciliary ganglion,0.0,待医学审核
+FMA52623,head,左眼神经,left ophthalmic nerve,0.0,待医学审核
+FMA52622,head,右眼神经,right ophthalmic nerve,0.0,待医学审核
+FMA50878,head,左视神经,left optic nerve,0.0,待医学审核
+FMA50875,head,右视神经,right optic nerve,0.0,待医学审核
+FMA52716,head,左筛后神经,left posterior ethmoidal nerve,0.0,待医学审核
+FMA52715,head,右筛后神经,right posterior ethmoidal nerve,0.0,待医学审核
+FMA82735,head,左睫状长神经,left long ciliary nerve,0.0,待医学审核
+FMA82734,head,右睫状长神经,right long ciliary nerve,0.0,待医学审核
+FMA52575,head,左动眼神经上支,superior branch of left oculomotor nerve,0.0,待医学审核
+FMA52574,head,右动眼神经上支,superior branch of right oculomotor nerve,0.0,待医学审核
+FMA52657,head,左眶上神经,left supra-orbital nerve,0.0,待医学审核
+FMA52656,head,右眶上神经,right supra-orbital nerve,0.0,待医学审核
+FMA52644,head,左滑车上神经,left supratrochlear nerve,0.0,待医学审核
+FMA52643,head,右滑车上神经,right supratrochlear nerve,0.0,待医学审核
+FMA50882,head,左滑车神经,left trochlear nerve,0.0,待医学审核
+FMA50881,head,右滑车神经,right trochlear nerve,0.0,待医学审核
+FMA7041,head,双侧睫状短神经,short ciliary nerve,0.0,待医学审核
+FMA4058,head,左颈总动脉,left common carotid artery,0.0,待医学审核
+FMA3941,head,右颈总动脉,right common carotid artery,0.0,待医学审核
+FMA4762,head,左颈内静脉,left internal jugular vein,0.0,待医学审核
+FMA4754,head,右颈内静脉,right internal jugular vein,0.0,待医学审核
+FMA4062,head,左颈内动脉,left internal carotid artery,0.0,待医学审核
+FMA3949,head,右颈内动脉,right internal carotid artery,0.0,待医学审核
+FMA4066,head,左椎动脉,left vertebral artery,0.0,待医学审核
+FMA3958,head,右椎动脉,right vertebral artery,0.0,待医学审核
+FMA10680,head,左甲状腺下动脉,left inferior thyroid artery,0.0,待医学审核
+FMA10697,head,右甲状腺下动脉,right inferior thyroid artery,0.0,待医学审核
+FMA4086,head,左肋颈干,left costocervical trunk,0.0,待医学审核
+FMA5039,head,右肋颈干,right costocervical trunk,0.0,待医学审核
+FMA4134,head,左颈深动脉,left deep cervical artery,0.0,待医学审核
+FMA10660,head,右颈深动脉,right deep cervical artery,0.0,待医学审核
+FMA4084,head,左甲状颈干,left thyrocervical trunk,0.0,待医学审核
+FMA3992,head,右甲状颈干,right thyrocervical trunk,0.0,待医学审核
+FMA10683,head,左颈浅动脉,left superficial cervical artery,0.0,待医学审核
+FMA10700,head,右颈浅动脉,right superficial cervical artery,0.0,待医学审核
+FMA10682,head,左颈横动脉,left transverse cervical artery,0.0,待医学审核
+FMA10699,head,右颈横动脉,right transverse cervical artery,0.0,待医学审核
+FMA49870,head,左眼动脉,left ophthalmic artery,0.0,待医学审核
+FMA49869,head,右眼动脉,right ophthalmic artery,0.0,待医学审核
+FMA50030,head,左大脑前动脉,left anterior cerebral artery,0.0,待医学审核
+FMA50029,head,右大脑前动脉,right anterior cerebral artery,0.0,待医学审核
+FMA50169,head,前交通动脉,anterior communicating artery,0.0,待医学审核
+FMA50367,head,左大脑中动脉蝶骨段,sphenoid part of left middle cerebral artery,0.0,待医学审核
+FMA50366,head,右大脑中动脉蝶骨段,sphenoid part of right middle cerebral artery,0.0,待医学审核
+FMA50370,head,左大脑中动脉岛叶段,insular part of left middle cerebral artery,0.0,待医学审核
+FMA50369,head,右大脑中动脉岛叶段,insular part of right middle cerebral artery,0.0,待医学审核
+FMA50542,head,基底动脉,basilar artery,0.0,待医学审核
+FMA50086,head,左后交通动脉,left posterior communicating artery,0.0,待医学审核
+FMA50085,head,右后交通动脉,right posterior communicating artery,0.0,待医学审核
+FMA50642,head,左大脑后动脉交通后段,postcommunicating part of left posterior cerebral artery,0.0,待医学审核
+FMA50641,head,右大脑后动脉交通后段,postcommunicating part of right posterior cerebral artery,0.0,待医学审核
+FMA50640,head,左大脑后动脉交通前段,precommunicating part of left posterior cerebral artery,0.0,待医学审核
+FMA50639,head,右大脑后动脉交通前段,precommunicating part of right posterior cerebral artery,0.0,待医学审核
+FMA50575,head,左小脑上动脉,left superior cerebellar artery,0.0,待医学审核
+FMA50574,head,右小脑上动脉,right superior cerebellar artery,0.0,待医学审核
+FMA50520,head,左小脑后下动脉,left posterior inferior cerebellar artery,0.0,待医学审核
+FMA50519,head,右小脑后下动脉,right posterior inferior cerebellar artery,0.0,待医学审核

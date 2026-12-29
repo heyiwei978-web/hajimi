@@ -1,0 +1,30 @@
+{
+  "FJ1825": {
+    "id": "FMA61974",
+    "largestFaces": 748,
+    "otherFaces": 12,
+    "review": "pending",
+    "note": "五个孤立分量合计面积低于原面的 0.01%，有碎片跨至另一侧。保留最大闭合分量，源名未标侧别。"
+  },
+  "FJ2549": {
+    "id": "FMA45858",
+    "largestFaces": 3788,
+    "otherFaces": 74,
+    "review": "pending",
+    "note": "右侧盆底肌。只显示最大闭合分量，零散分量合计面积不足原面的 0.1%，含对侧碎片。待医学审核。"
+  },
+  "FJ2550": {
+    "id": "FMA45854",
+    "largestFaces": 4566,
+    "otherFaces": 47,
+    "review": "pending",
+    "note": "右侧盆底肌。只显示最大闭合分量，零散分量合计面积不足原面的 0.1%，含对侧碎片。待医学审核。"
+  },
+  "FJ2551": {
+    "id": "FMA45856",
+    "largestFaces": 3380,
+    "otherFaces": 223,
+    "review": "pending",
+    "note": "右侧盆底肌。只显示最大闭合分量，零散分量合计面积不足原面的 0.1%，含对侧碎片。待医学审核。"
+  }
+}

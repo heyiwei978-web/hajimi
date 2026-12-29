@@ -1,0 +1,198 @@
+{
+  "review": "pending",
+  "source": {
+    "isa_parts_list_e.txt": "ab7796deedd49205e77f3609a1cb8c53e2bbee14ecb5c9a6ca05227469780513",
+    "isa_element_parts.txt": "a3de74423f943b0d724ae8f59b3a817f87c423a544f8db98113b1980817cbeaf",
+    "isa_BP3D_4.0_obj_99.zip": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793"
+  },
+  "units": "mm",
+  "method": "AABB + libigl/CGAL triangle intersections on float32 GLB coordinates",
+  "pairs": {
+    "肌肉-肌肉": {
+      "tested": 77028,
+      "before": 1235,
+      "after": 17,
+      "trianglesBefore": 397342,
+      "trianglesAfter": 125353
+    },
+    "肌肉-骨骼": {
+      "tested": 79779,
+      "before": 1525,
+      "after": 49,
+      "trianglesBefore": 304335,
+      "trianglesAfter": 39043
+    },
+    "肌肉-血管神经": {
+      "tested": 123009,
+      "before": 800,
+      "after": 12,
+      "trianglesBefore": 207524,
+      "trianglesAfter": 86022
+    },
+    "管-管": {
+      "tested": 48828,
+      "before": 591,
+      "after": 578,
+      "trianglesBefore": 73831,
+      "trianglesAfter": 72955
+    }
+  },
+  "byIntroduction": {
+    "lower": {
+      "肌肉-肌肉": {
+        "before": 265,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 356,
+        "after": 0
+      },
+      "肌肉-血管神经": {
+        "before": 188,
+        "after": 0
+      },
+      "管-管": {
+        "before": 97,
+        "after": 97
+      }
+    },
+    "trunk": {
+      "肌肉-肌肉": {
+        "before": 378,
+        "after": 2
+      },
+      "肌肉-骨骼": {
+        "before": 659,
+        "after": 43
+      },
+      "肌肉-血管神经": {
+        "before": 79,
+        "after": 4
+      },
+      "管-管": {
+        "before": 83,
+        "after": 82
+      }
+    },
+    "upper": {
+      "肌肉-肌肉": {
+        "before": 288,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 329,
+        "after": 2
+      },
+      "肌肉-血管神经": {
+        "before": 434,
+        "after": 2
+      },
+      "管-管": {
+        "before": 297,
+        "after": 285
+      }
+    },
+    "head": {
+      "肌肉-肌肉": {
+        "before": 276,
+        "after": 15
+      },
+      "肌肉-骨骼": {
+        "before": 167,
+        "after": 4
+      },
+      "肌肉-血管神经": {
+        "before": 96,
+        "after": 6
+      },
+      "管-管": {
+        "before": 114,
+        "after": 114
+      }
+    },
+    "organs": {
+      "肌肉-肌肉": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-血管神经": {
+        "before": 0,
+        "after": 0
+      },
+      "管-管": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "surface": {
+      "肌肉-肌肉": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-血管神经": {
+        "before": 0,
+        "after": 0
+      },
+      "管-管": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "neuro": {
+      "肌肉-肌肉": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-血管神经": {
+        "before": 0,
+        "after": 0
+      },
+      "管-管": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "pelvic": {
+      "肌肉-肌肉": {
+        "before": 28,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 14,
+        "after": 0
+      },
+      "肌肉-血管神经": {
+        "before": 3,
+        "after": 0
+      },
+      "管-管": {
+        "before": 0,
+        "after": 0
+      }
+    }
+  },
+  "attachments": {
+    "samples": 8,
+    "over2mm": 0,
+    "unknown": 4
+  },
+  "names": 1246,
+  "vesselsAndNerves": 313,
+  "over10mm": [],
+  "rejected": {
+    "FMA46585": "主要连通分量受损",
+    "FMA46589": "自交增加"
+  }
+}
