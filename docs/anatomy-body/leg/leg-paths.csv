@@ -1,0 +1,102 @@
+原ID,镜像ID,中文名,英文原名,既有校正最大位移 mm,本轮局部位移 mm,状态
+ARFA,L-ARFA,股动脉,Femoral artery,10.4354,0,超过 10 mm，待医学审核
+ARPF,L-ARPF,股深动脉,Deep femoral artery,10.4047,0,超过 10 mm，待医学审核
+ARCF,L-ARCF,旋股内、外侧动脉,Medial and lateral circumflex femoral arteries,34.2393,0,超过 10 mm，待医学审核
+ARPA,L-ARPA,腘动脉,Popliteal artery,8.5523,0,待医学审核
+ARGN,L-ARGN,膝上、下内外侧动脉,Superior and inferior genicular arteries,8.5712,0,待医学审核
+ARGD,L-ARGD,膝降动脉,Descending genicular artery,6.2849,0,待医学审核
+ARAT,L-ARAT,胫前动脉,Anterior tibial artery,8.299,0,待医学审核
+ARPT,L-ARPT,胫后动脉,Posterior tibial artery,7.2231,0,待医学审核
+ARFI,L-ARFI,腓动脉,Fibular artery,9.2793,0,待医学审核
+ARMA,L-ARMA,踝前内、外侧动脉,Anterior medial and lateral malleolar arteries,0.0,0,待医学审核
+ARDP,L-ARDP,足背动脉,Dorsalis pedis artery,0.0,0,待医学审核
+ARAC,L-ARAC,弓状动脉,Arcuate artery,0.0,0,待医学审核
+ARLT,L-ARLT,跗外侧动脉,Lateral tarsal artery,0.0,0,待医学审核
+ARMT,L-ARMT,跗内侧动脉,Medial tarsal arteries,0.0,0,待医学审核
+ARFP,L-ARFP,腓动脉穿支,Perforating branch of fibular artery,1.7177,0,待医学审核
+ARMC,L-ARMC,胫后动脉跟内侧支,Medial calcaneal branches of posterior tibial artery,0.0,0,待医学审核
+ARLC,L-ARLC,腓动脉跟外侧支,Lateral calcaneal branches of fibular artery,0.0,0,待医学审核
+ARMP,L-ARMP,足底内侧动脉,Medial plantar artery,0.0,0,待医学审核
+ARLP,L-ARLP,足底外侧动脉,Lateral plantar artery,0.0,0,待医学审核
+ARDA,L-ARDA,足底深弓,Deep plantar arch,0.0,0,待医学审核
+ARDB,L-ARDB,足底深支,Deep plantar branch,0.0,0,待医学审核
+ARDM,L-ARDM,足背跖动脉,Dorsal metatarsal arteries,0.0,0,待医学审核
+ARPM,L-ARPM,足底跖动脉与趾底总动脉,Plantar metatarsal and common digital arteries,0.0,0,待医学审核
+VEFV,L-VEFV,股静脉,Femoral vein,13.9235,0,超过 10 mm，待医学审核
+VEPV,L-VEPV,腘静脉,Popliteal vein,10.3415,0,超过 10 mm，待医学审核
+VETA,L-VETA,胫前静脉,Anterior tibial vein,12.6936,0,超过 10 mm，待医学审核
+VETP,L-VETP,胫后静脉,Posterior tibial vein,6.7655,0,待医学审核
+VEFI,L-VEFI,腓静脉,Fibular vein,10.9933,0,超过 10 mm，待医学审核
+VEDA,L-VEDA,足背静脉弓,Dorsal venous arch,0.0,0,待医学审核
+VEMM,L-VEMM,足内侧缘静脉,Medial marginal vein,0.0,0,待医学审核
+VELM,L-VELM,足外侧缘静脉,Lateral marginal vein,0.0,0,待医学审核
+VEGS,L-VEGS,大隐静脉,Great saphenous vein,6.9811,0,待医学审核
+VESS,L-VESS,小隐静脉,Small saphenous vein,30.9377,0,超过 10 mm，待医学审核
+VEDG,L-VEDG,足背跖静脉,Dorsal metatarsal veins,0.0,0,待医学审核
+VEMP,L-VEMP,足底内侧静脉,Medial plantar vein,0.0,0,待医学审核
+VELP,L-VELP,足底外侧静脉,Lateral plantar vein,0.0,0,待医学审核
+VEPD,L-VEPD,足底深静脉弓,Deep plantar venous arch,0.0,0,待医学审核
+VEPM,L-VEPM,足底跖静脉,Plantar metatarsal veins,0.0,0,待医学审核
+NRSC,L-NRSC,坐骨神经,Sciatic nerve,24.2214,0,超过 10 mm，待医学审核
+NRTI,L-NRTI,胫神经,Tibial nerve,19.2516,0,超过 10 mm，待医学审核
+NRCF,L-NRCF,腓总神经,Common fibular nerve,10.1408,0,超过 10 mm，待医学审核
+NRDF,L-NRDF,腓深神经,Deep fibular nerve,12.8963,0,超过 10 mm，待医学审核
+NRSF,L-NRSF,腓浅神经,Superficial fibular nerve,9.2459,0,待医学审核
+NRSU,L-NRSU,腓肠神经与腓肠内侧皮神经,Medial sural cutaneous and sural nerve,36.4431,0,超过 10 mm，待医学审核
+NRLC,L-NRLC,腓肠外侧皮神经与交通支,Lateral sural cutaneous nerve and communicating branch,16.0355,0,超过 10 mm，待医学审核
+NRFE,L-NRFE,股神经,Femoral nerve,6.8745,0,待医学审核
+NRQU,L-NRQU,股神经肌支,Femoral nerve muscular branches,19.7654,0,超过 10 mm，待医学审核
+NRSN,L-NRSN,隐神经,Saphenous nerve,7.5086,0,待医学审核
+NROB,L-NROB,闭孔神经,Obturator nerve,17.9975,0,超过 10 mm，待医学审核
+NRLF,L-NRLF,股外侧皮神经,Lateral femoral cutaneous nerve,11.6317,0,超过 10 mm，待医学审核
+NRPC,L-NRPC,股后皮神经,Posterior femoral cutaneous nerve,16.2287,0,超过 10 mm，待医学审核
+NRMP,L-NRMP,足底内侧神经,Medial plantar nerve,0.0,0,待医学审核
+NRLP,L-NRLP,足底外侧神经,Lateral plantar nerve,0.0,0,待医学审核
+NRLB,L-NRLB,足底外侧神经深支,Deep branch of lateral plantar nerve,0.0,0,待医学审核
+NRPD,L-NRPD,趾底总神经,Common plantar digital nerves,0.0,0,待医学审核
+ARD1,L-ARD1,拇趾趾底固有动脉,Proper plantar digital arteries — hallux,0.0,0,待医学审核
+NRD1,L-NRD1,拇趾趾底固有神经,Proper plantar digital nerves — hallux,0.0,0,待医学审核
+VED1,L-VED1,拇趾趾底静脉,Plantar digital veins — hallux,0.0,0,待医学审核
+ARD2,L-ARD2,第2趾趾底固有动脉,Proper plantar digital arteries — second toe,0.0,0,待医学审核
+NRD2,L-NRD2,第2趾趾底固有神经,Proper plantar digital nerves — second toe,0.0,0,待医学审核
+VED2,L-VED2,第2趾趾底静脉,Plantar digital veins — second toe,0.0,0,待医学审核
+ARD3,L-ARD3,第3趾趾底固有动脉,Proper plantar digital arteries — third toe,0.0,0,待医学审核
+NRD3,L-NRD3,第3趾趾底固有神经,Proper plantar digital nerves — third toe,0.0,0,待医学审核
+VED3,L-VED3,第3趾趾底静脉,Plantar digital veins — third toe,0.0,0,待医学审核
+ARD4,L-ARD4,第4趾趾底固有动脉,Proper plantar digital arteries — fourth toe,0.0,0,待医学审核
+NRD4,L-NRD4,第4趾趾底固有神经,Proper plantar digital nerves — fourth toe,0.0,0,待医学审核
+VED4,L-VED4,第4趾趾底静脉,Plantar digital veins — fourth toe,0.0,0,待医学审核
+ARD5,L-ARD5,第5趾趾底固有动脉,Proper plantar digital arteries — fifth toe,0.0,0,待医学审核
+NRD5,L-NRD5,第5趾趾底固有神经,Proper plantar digital nerves — fifth toe,0.0,0,待医学审核
+VED5,L-VED5,第5趾趾底静脉,Plantar digital veins — fifth toe,0.0,0,待医学审核
+NRMC,L-NRMC,胫神经跟内侧支,Medial calcaneal branch of tibial nerve,0.0,0,待医学审核
+NRLA,L-NRLA,腓肠神经跟外侧支,Lateral calcaneal branch of sural nerve,0.0,0,待医学审核
+NRDL,L-NRDL,腓深神经足背外侧支,Lateral terminal branch of deep fibular nerve,0.0,0,待医学审核
+NRDD,L-NRDD,腓深神经足背内侧支,Medial terminal branch of deep fibular nerve,0.0,0,待医学审核
+NRDC,L-NRDC,足背内侧与中间皮神经,Medial and intermediate dorsal cutaneous nerves,0.0,0,待医学审核
+NRLD,L-NRLD,足背外侧皮神经,Lateral dorsal cutaneous nerve,0.0,0,待医学审核
+NRAH,L-NRAH,拇展肌支,Branch to abductor hallucis,0.0,0,待医学审核
+NRFB,L-NRFB,趾短屈肌支,Branch to flexor digitorum brevis,0.0,0,待医学审核
+NRQP,L-NRQP,足底方肌支,Branch to quadratus plantae,0.0,0,待医学审核
+NRBX,L-NRBX,跟下神经（小趾展肌支）,Inferior calcaneal nerve (Baxter nerve),0.0,0,待医学审核
+ARPC,L-ARPC,跖间后穿支,Proximal perforating branches,0.0,0,待医学审核
+ARPD,L-ARPD,跖间前穿支,Distal perforating branches,0.0,0,待医学审核
+ARX1,L-ARX1,拇趾趾背动脉,Dorsal digital arteries of hallux,0.0,0,待医学审核
+ARX2,L-ARX2,第2趾趾背动脉,Dorsal digital arteries of second toe,0.0,0,待医学审核
+ARX3,L-ARX3,第3趾趾背动脉,Dorsal digital arteries of third toe,0.0,0,待医学审核
+ARX4,L-ARX4,第4趾趾背动脉,Dorsal digital arteries of fourth toe,0.0,0,待医学审核
+ARX5,L-ARX5,第5趾趾背动脉,Dorsal digital arteries of fifth toe,0.0,0,待医学审核
+ARPN,L-ARPN,趾底固有动脉的趾背支,Dorsal branches of proper plantar digital arteries,0.0,0,待医学审核
+VEDP,L-VEDP,足背深静脉,Deep dorsal veins of foot,0.0,0,待医学审核
+VEX1,L-VEX1,拇趾趾背静脉,Dorsal digital veins of hallux,0.0,0,待医学审核
+VEX2,L-VEX2,第2趾趾背静脉,Dorsal digital veins of second toe,0.0,0,待医学审核
+VEX3,L-VEX3,第3趾趾背静脉,Dorsal digital veins of third toe,0.0,0,待医学审核
+VEX4,L-VEX4,第4趾趾背静脉,Dorsal digital veins of fourth toe,0.0,0,待医学审核
+VEX5,L-VEX5,第5趾趾背静脉,Dorsal digital veins of fifth toe,0.0,0,待医学审核
+NRCW,L-NRCW,足背皮神经 · 第2、4间隙支,Dorsal cutaneous branches to the second and fourth webs,0.0,0,待医学审核
+NRX1,L-NRX1,拇趾趾背神经,Dorsal digital nerves of hallux,0.0,0,待医学审核
+NRX2,L-NRX2,第2趾趾背神经,Dorsal digital nerves of second toe,0.0,0,待医学审核
+NRX3,L-NRX3,第3趾趾背神经,Dorsal digital nerves of third toe,0.0,0,待医学审核
+NRX4,L-NRX4,第4趾趾背神经,Dorsal digital nerves of fourth toe,0.0,0,待医学审核
+NRX5,L-NRX5,第5趾趾背神经,Dorsal digital nerves of fifth toe,0.0,0,待医学审核
+NRMB,L-NRMB,腓深神经 · 趾短伸肌支,Motor branch to extensor digitorum brevis,0.0,0,待医学审核

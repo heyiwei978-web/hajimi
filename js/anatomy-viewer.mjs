@@ -571,10 +571,14 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     region = frameBox;
     const offset = camera.position.clone().sub(controls.target);
     controls.target.fromArray((region || model).center);
+    // The left study is a true reflected instance. The loader, contact patch,
+    // attachment fields and the independent THA viewer keep their right-hand data.
+    const signX = model.mirrored ? -1 : 1;
+    controls.target.x *= signX;
     if (region?.ankle && (direction === 'lateral' || direction === 'medial') && canvas.clientWidth < 500) {
       // Shift the ankle target 17 mm posteriorly in the malleolar frame.
       // This keeps the heel and both bursae clear of the side controls.
-      controls.target.x += .017 * .6;
+      controls.target.x += signX * .017 * .6;
       controls.target.z -= .017 * .8;
     }
     if (extension) controls.target.y = extension === 'proximal' ? .023 : -.031;
@@ -585,19 +589,22 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       // malleolar axes as the teaching reconstruction in limb_ankle.py.
       const axis = direction === 'lateral' || direction === 'medial';
       const sign = direction === 'medial' || direction === 'front' ? 1 : -1;
-      camera.position.x += sign * (axis ? 2.4 : -1.8);
+      camera.position.x += signX * sign * (axis ? 2.4 : -1.8);
       camera.position.z += sign * (axis ? 1.8 : 2.4);
     } else if (direction === 'lateral' || direction === 'medial') {
       // Source X is positive towards the model's left. Look in from the
       // outside of the selected leg for a lateral view, inside for medial.
-      camera.position.x += (side === 'right' ? -3 : 3) * (direction === 'lateral' ? 1 : -1);
+      camera.position.x += signX * (side === 'right' ? -3 : 3) * (direction === 'lateral' ? 1 : -1);
     } else if (direction === 'dorsal' || direction === 'plantar') {
       // The metatarsal row in this pose also rolls around the long axis.
       // View the foot along the normal of the local frame in limb.py.
       const sign = direction === 'dorsal' ? 3 : -3;
-      camera.position.x -= .6379 * sign;
+      camera.position.x -= signX * .6379 * sign;
       camera.position.y += .3762 * sign;
       camera.position.z += .672 * sign;
+    } else if (direction === 'quarter') {
+      camera.position.x -= signX * 3 * Math.SQRT1_2;
+      camera.position.z += 3 * Math.SQRT1_2;
     } else if (direction === 'oblique') {
       // In direct posterior projection, the anterior tibial and fibular
       // paths can appear to meet even though their depths differ by 17 mm.
@@ -761,6 +768,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     if (next.context) for (const mesh of active) fitContact(mesh, contact);
     if (useEdges || next.context) bindJunctions(active);
     root.clear();
+    root.scale.x = next.mirrored ? -1 : 1;
     for (const mesh of active) {
       if (layers.includes(mesh.userData.layer)) root.add(mesh);
     }

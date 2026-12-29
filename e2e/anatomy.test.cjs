@@ -802,3 +802,44 @@ test('骨科解剖：补建文件不可用只显示 MRI，恢复教学版后可�
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
+
+test('左下肢镜像保留侧别、点选与源面，切换右侧不下载另一份模型', async () => {
+  const {page, context, errors} = await pageFor(390, {hasTouch: true, isMobile: true});
+  try {
+    const downloads = [];
+    page.on('request', r => { if (r.url().endsWith('.gz')) downloads.push(r.url()); });
+    const ready = async () => {
+      await page.locator('#volume').waitFor({state: 'visible'});
+      await settle(page);
+    };
+    await page.goto(base + '/anatomy?atlas=leftleg&structure=L-ARFA');
+    await ready();
+    assert.equal(await page.textContent('#fma'), 'L-ARFA');
+    assert.equal(await page.textContent('#partName'), '左股动脉');
+    assert.match(await page.textContent('#scope'), /右下肢镜像/);
+    const ids = await page.locator('#parts button').evaluateAll(rows => rows.map(b => b.dataset.id));
+    assert.equal(new Set(ids).size, 260);
+    assert.ok(ids.every(id => id.startsWith('L-')));
+    await page.selectOption('#limbPreset', 'skin');
+    await ready();
+    await page.click('[data-id="L-SKTH"]');
+    await page.click('#peel');
+    await ready();
+    assert.equal(await page.textContent('#fma'), 'L-SKTH');
+    await page.selectOption('#limbPreset', 'whole');
+    await ready();
+    await page.selectOption('#angle', 'quarter');
+    await page.click('#lite');
+    await ready();
+    assert.equal(await page.locator('#parts button').count(), 67);
+    assert.equal(await page.locator('[data-id="L-UM1"]').count(), 1);
+    await page.click('#fine');
+    await ready();
+    await page.click('[data-view="leg"]');
+    await ready();
+    assert.equal(await page.textContent('#fma'), 'UM17');
+    assert.equal(await page.locator('[data-id="UM1"]').count(), 1);
+    assert.equal(new Set(downloads).size, downloads.length);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});

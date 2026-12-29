@@ -1,0 +1,68 @@
+{
+  "method": "AABB + libigl CGAL intersect_other, rendered float32",
+  "source": {
+    "context.glb.gz": "64aa2b17682d6c102c0922aa9ee29f6e93d14ddc6a16ebe766a1f87fbe0673fa",
+    "leg.glb.gz": "a13df15008d3e8181dfe96bdb3307804d6e481257d7f38ff4a27eafe98bd9bcf",
+    "support.glb.gz": "6f646e89524b29b1c971fec5d2469cb675fc4f854cc1d4dea8540fa4e542b7d5",
+    "routes.glb.gz": "935370a6305a1aee5d8a87f00c61b6594407b80c146d2ec2022e7ba4f0519ece",
+    "skin.glb.gz": "7573a3bc20f28c86a8d6918ead35fc741b8fcd66b4109dbd2734a0a201e3a67c",
+    "contact.bin.gz": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03"
+  },
+  "beforeAndAfter248": {
+    "肌肉-肌肉": {
+      "tested": 861,
+      "before": 90,
+      "after": 0,
+      "trianglesBefore": 84749,
+      "trianglesAfter": 0
+    },
+    "肌肉-骨骼": {
+      "tested": 1386,
+      "before": 29,
+      "after": 0,
+      "trianglesBefore": 14274,
+      "trianglesAfter": 0
+    },
+    "肌肉-血管神经": {
+      "tested": 4242,
+      "before": 109,
+      "after": 5,
+      "trianglesBefore": 12022,
+      "trianglesAfter": 93
+    },
+    "管-管": {
+      "tested": 5050,
+      "before": 169,
+      "after": 175,
+      "trianglesBefore": 11318,
+      "trianglesAfter": 10248
+    }
+  },
+  "mirrorIdentical": true,
+  "legNames": 260,
+  "vesselsAndNerves": 101,
+  "pins": 73,
+  "pinsOver2mm": 0,
+  "priorCoursesOver10mm": [
+    "ARFA",
+    "ARPF",
+    "ARCF",
+    "VEFV",
+    "VEPV",
+    "VETA",
+    "VEFI",
+    "VESS",
+    "NRSC",
+    "NRTI",
+    "NRCF",
+    "NRDF",
+    "NRSU",
+    "NRLC",
+    "NRQU",
+    "NROB",
+    "NRLF",
+    "NRPC"
+  ],
+  "newCoursesOver10mm": [],
+  "review": "pending"
+}

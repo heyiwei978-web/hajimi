@@ -125,3 +125,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+## Lower-limb teaching views
+
+Jeevaraaj N Vivekanandan and Juliana Binti Usman, 2026.
+[A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male](https://doi.org/10.22452/RD/5T6TZ7), Universiti Malaya,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [source inventory](content/anatomy/context/manifest.json) and
+[long-segment inventory](content/anatomy/context/leg.json) document selection,
+reorientation and reduction of right-side surfaces. The [teaching additions](content/anatomy/context/limb.json)
+include adapted BodyParts3D 3.0 toe templates, estimated paths and tissue interfaces.
+The [skin envelope](content/anatomy/context/skin.json) is estimated.
+The left teaching view and its screenshots reflect those surfaces in the sagittal
+plane, using separate display IDs. They provide no independent left-side measurements.

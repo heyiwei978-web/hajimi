@@ -1,0 +1,261 @@
+右ID,左ID,右中文,左中文,源英文,层,审核
+UM1,L-UM1,右股骨,左股骨,Femur,bone,镜像教学示意，待医学审核
+UM2,L-UM2,右胫骨,左胫骨,Tibia,bone,镜像教学示意，待医学审核
+UM3,L-UM3,右腓骨,左腓骨,Fibula,bone,镜像教学示意，待医学审核
+UM4,L-UM4,右髌骨,左髌骨,Patella,bone,镜像教学示意，待医学审核
+UM5,L-UM5,右股骨远端软骨,左股骨远端软骨,Femur Distal cartilage,cartilage,镜像教学示意，待医学审核
+UM6,L-UM6,右髌骨软骨,左髌骨软骨,Patella cartilage,cartilage,镜像教学示意，待医学审核
+UM7,L-UM7,右胫骨软骨,左胫骨软骨,Tibia cartilage,cartilage,镜像教学示意，待医学审核
+UM8,L-UM8,右半月板（合并标签）,左半月板（合并标签）,Knee meniscus,meniscus,镜像教学示意，待医学审核
+UM9,L-UM9,右前交叉韧带,左前交叉韧带,ACL ligament,ligament,镜像教学示意，待医学审核
+UM10,L-UM10,右后交叉韧带,左后交叉韧带,PCL ligament,ligament,镜像教学示意，待医学审核
+UM11,L-UM11,右腓侧副韧带,左腓侧副韧带,LCL ligament,ligament,镜像教学示意，待医学审核
+UM12,L-UM12,右胫侧副韧带,左胫侧副韧带,MCL ligament,ligament,镜像教学示意，待医学审核
+UM13,L-UM13,右髌韧带,左髌韧带,Patella ligament,ligament,镜像教学示意，待医学审核
+UM14,L-UM14,右股四头肌腱,左股四头肌腱,Quadriceps tendon,tendon,镜像教学示意，待医学审核
+UM15,L-UM15,右股二头肌长头,左股二头肌长头,Bicep Femoris Longhead,muscle,镜像教学示意，待医学审核
+UM16,L-UM16,右股二头肌短头,左股二头肌短头,Bicep Femoris Shorthead,muscle,镜像教学示意，待医学审核
+UM17,L-UM17,右股直肌,左股直肌,Rectus Femoris,muscle,镜像教学示意，待医学审核
+UM18,L-UM18,右股中间肌,左股中间肌,Vastus Intermedius,muscle,镜像教学示意，待医学审核
+UM19,L-UM19,右股外侧肌,左股外侧肌,Vastus Lateralis,muscle,镜像教学示意，待医学审核
+UM20,L-UM20,右股内侧肌,左股内侧肌,Vastus Medialis,muscle,镜像教学示意，待医学审核
+UM21,L-UM21,右大收肌,左大收肌,Adductor Magnus,muscle,镜像教学示意，待医学审核
+UM22,L-UM22,右股薄肌,左股薄肌,Gracilis,muscle,镜像教学示意，待医学审核
+UM23,L-UM23,右缝匠肌,左缝匠肌,Sartorius,muscle,镜像教学示意，待医学审核
+UM24,L-UM24,右半膜肌,左半膜肌,Semimembranosus,muscle,镜像教学示意，待医学审核
+UM25,L-UM25,右半腱肌,左半腱肌,Semitendinosus,muscle,镜像教学示意，待医学审核
+UM26,L-UM26,右腓肠肌外侧头,左腓肠肌外侧头,Gastrocnemius Lateral,muscle,镜像教学示意，待医学审核
+UM27,L-UM27,右腓肠肌内侧头,左腓肠肌内侧头,Gastrocnemius Medial,muscle,镜像教学示意，待医学审核
+UM28,L-UM28,右腘肌,左腘肌,Popliteus,muscle,镜像教学示意，待医学审核
+UM29,L-UM29,右比目鱼肌,左比目鱼肌,Soleus,muscle,镜像教学示意，待医学审核
+UM30,L-UM30,右胫骨前肌,左胫骨前肌,Tibialis Anterior,muscle,镜像教学示意，待医学审核
+UM31,L-UM31,右腓骨长肌,左腓骨长肌,Peroneus Longus,muscle,镜像教学示意，待医学审核
+UM32,L-UM32,右趾长伸肌,左趾长伸肌,Extensor Digitorum Longus,muscle,镜像教学示意，待医学审核
+UM33,L-UM33,右骨盆,左骨盆,Right hemipelvis,bone,镜像教学示意，待医学审核
+UM34,L-UM34,右距骨,左距骨,Talus,bone,镜像教学示意，待医学审核
+UM35,L-UM35,右跟骨,左跟骨,Calcaneus,bone,镜像教学示意，待医学审核
+UM36,L-UM36,右足舟骨,左足舟骨,Navicular,bone,镜像教学示意，待医学审核
+UM37,L-UM37,右骰骨,左骰骨,Cuboid,bone,镜像教学示意，待医学审核
+UM38,L-UM38,右内侧楔骨,左内侧楔骨,Medial Cuneiform,bone,镜像教学示意，待医学审核
+UM39,L-UM39,右中间楔骨,左中间楔骨,Intermediate Cuneiform,bone,镜像教学示意，待医学审核
+UM40,L-UM40,右外侧楔骨,左外侧楔骨,Lateral Cuneiform,bone,镜像教学示意，待医学审核
+UM42,L-UM42,右股骨头软骨,左股骨头软骨,Femoral head cartilage,cartilage,镜像教学示意，待医学审核
+UM43,L-UM43,右臀大肌,左臀大肌,Gluteus Maximus,muscle,镜像教学示意，待医学审核
+UM44,L-UM44,右臀中肌,左臀中肌,Gluteus Medius,muscle,镜像教学示意，待医学审核
+UM45,L-UM45,右臀小肌,左臀小肌,Gluteus Minimus,muscle,镜像教学示意，待医学审核
+UM46,L-UM46,右髂肌,左髂肌,Iliacus,muscle,镜像教学示意，待医学审核
+UM47,L-UM47,右腰大肌,左腰大肌,Psoas Major,muscle,镜像教学示意，待医学审核
+UM48,L-UM48,右阔筋膜张肌,左阔筋膜张肌,Tensor Fasciae Latae,muscle,镜像教学示意，待医学审核
+UM49,L-UM49,右梨状肌,左梨状肌,Piriformis,muscle,镜像教学示意，待医学审核
+UM50,L-UM50,右闭孔内肌,左闭孔内肌,Obturator Internus,muscle,镜像教学示意，待医学审核
+UM51,L-UM51,右闭孔外肌,左闭孔外肌,Obturator Externus,muscle,镜像教学示意，待医学审核
+UM52,L-UM52,右上孖肌,左上孖肌,Superior Gemellus,muscle,镜像教学示意，待医学审核
+UM53,L-UM53,右下孖肌,左下孖肌,Inferior Gemellus,muscle,镜像教学示意，待医学审核
+UM54,L-UM54,右股方肌,左股方肌,Quadratus femoris,muscle,镜像教学示意，待医学审核
+UM55,L-UM55,右耻骨肌,左耻骨肌,Pectineus,muscle,镜像教学示意，待医学审核
+UM56,L-UM56,右短收肌,左短收肌,Adductor Brevis,muscle,镜像教学示意，待医学审核
+UM57,L-UM57,右长收肌,左长收肌,Adductor Longus,muscle,镜像教学示意，待医学审核
+UM58,L-UM58,右胫骨后肌,左胫骨后肌,Tibialis Posterior,muscle,镜像教学示意，待医学审核
+UM59,L-UM59,右拇长伸肌,左拇长伸肌,Extensor Hallucis Longus,muscle,镜像教学示意，待医学审核
+UM60,L-UM60,右拇长屈肌,左拇长屈肌,Flexor Hallucis Longus,muscle,镜像教学示意，待医学审核
+UM61,L-UM61,右趾长屈肌,左趾长屈肌,Flexor Digitorum Longus,muscle,镜像教学示意，待医学审核
+UM62,L-UM62,右小趾展肌,左小趾展肌,Abductor Digiti Minimi,muscle,镜像教学示意，待医学审核
+UM63,L-UM63,右拇展肌,左拇展肌,Abductor Hallucis,muscle,镜像教学示意，待医学审核
+UM64,L-UM64,右趾短伸肌,左趾短伸肌,Extensor Digitorum Brevis,muscle,镜像教学示意，待医学审核
+UM65,L-UM65,右趾短屈肌,左趾短屈肌,Flexor Digitorum Brevis,muscle,镜像教学示意，待医学审核
+UM66,L-UM66,右足底方肌,左足底方肌,Quadratus Plantae,muscle,镜像教学示意，待医学审核
+UM67,L-UM67,右跟腱,左跟腱,Achilles tendon,tendon,镜像教学示意，待医学审核
+MT1,L-MT1,右第1跖骨,左第1跖骨,Metatarsal 1,bone,镜像教学示意，待医学审核
+PH11,L-PH11,右拇趾近节趾骨,左拇趾近节趾骨,proximal phalanx of right big toe,bone,镜像教学示意，待医学审核
+PH13,L-PH13,右拇趾远节趾骨,左拇趾远节趾骨,distal phalanx of right big toe,bone,镜像教学示意，待医学审核
+MT2,L-MT2,右第2跖骨,左第2跖骨,Metatarsal 2,bone,镜像教学示意，待医学审核
+PH21,L-PH21,右第2趾近节趾骨,左第2趾近节趾骨,proximal phalanx of right second toe,bone,镜像教学示意，待医学审核
+PH22,L-PH22,右第2趾中节趾骨,左第2趾中节趾骨,middle phalanx of right second toe,bone,镜像教学示意，待医学审核
+PH23,L-PH23,右第2趾远节趾骨,左第2趾远节趾骨,distal phalanx of right second toe,bone,镜像教学示意，待医学审核
+MT3,L-MT3,右第3跖骨,左第3跖骨,Metatarsal 3,bone,镜像教学示意，待医学审核
+PH31,L-PH31,右第3趾近节趾骨,左第3趾近节趾骨,proximal phalanx of right third toe,bone,镜像教学示意，待医学审核
+PH32,L-PH32,右第3趾中节趾骨,左第3趾中节趾骨,middle phalanx of right third toe,bone,镜像教学示意，待医学审核
+PH33,L-PH33,右第3趾远节趾骨,左第3趾远节趾骨,distal phalanx of right third toe,bone,镜像教学示意，待医学审核
+MT4,L-MT4,右第4跖骨,左第4跖骨,Metatarsal 4,bone,镜像教学示意，待医学审核
+PH41,L-PH41,右第4趾近节趾骨,左第4趾近节趾骨,proximal phalanx of right fourth toe,bone,镜像教学示意，待医学审核
+PH42,L-PH42,右第4趾中节趾骨,左第4趾中节趾骨,middle phalanx of right fourth toe,bone,镜像教学示意，待医学审核
+PH43,L-PH43,右第4趾远节趾骨,左第4趾远节趾骨,distal phalanx of right fourth toe,bone,镜像教学示意，待医学审核
+MT5,L-MT5,右第5跖骨,左第5跖骨,Metatarsal 5,bone,镜像教学示意，待医学审核
+PH51,L-PH51,右第5趾近节趾骨,左第5趾近节趾骨,proximal phalanx of right little toe,bone,镜像教学示意，待医学审核
+PH52,L-PH52,右第5趾中节趾骨,左第5趾中节趾骨,middle phalanx of right little toe,bone,镜像教学示意，待医学审核
+PH53,L-PH53,右第5趾远节趾骨,左第5趾远节趾骨,distal phalanx of right little toe,bone,镜像教学示意，待医学审核
+SE1,L-SE1,右第1跖骨内侧籽骨,左第1跖骨内侧籽骨,Medial hallucal sesamoid,bone,镜像教学示意，待医学审核
+SE2,L-SE2,右第1跖骨外侧籽骨,左第1跖骨外侧籽骨,Lateral hallucal sesamoid,bone,镜像教学示意，待医学审核
+TNTA,L-TNTA,右胫骨前肌腱,左胫骨前肌腱,Tibialis anterior tendon,tendon,镜像教学示意，待医学审核
+TNTP,L-TNTP,右胫骨后肌腱足舟骨支,左胫骨后肌腱足舟骨支,"Tibialis posterior tendon, navicular attachment",tendon,镜像教学示意，待医学审核
+TNPL,L-TNPL,右腓骨长肌腱,左腓骨长肌腱,Fibularis longus tendon,tendon,镜像教学示意，待医学审核
+TNPB,L-TNPB,右腓骨短肌腱（外踝以下）,左腓骨短肌腱（外踝以下）,"Fibularis brevis tendon, distal segment",tendon,镜像教学示意，待医学审核
+TNFT,L-TNFT,右第三腓骨肌腱末段,左第三腓骨肌腱末段,"Fibularis tertius tendon, distal course",tendon,镜像教学示意，待医学审核
+TNEH,L-TNEH,右拇长伸肌腱,左拇长伸肌腱,Extensor hallucis longus tendon,tendon,镜像教学示意，待医学审核
+TNFH,L-TNFH,右拇长屈肌腱,左拇长屈肌腱,Flexor hallucis longus tendon,tendon,镜像教学示意，待医学审核
+TNED,L-TNED,右趾长伸肌腱与趾背腱膜,左趾长伸肌腱与趾背腱膜,Extensor digitorum longus tendons and expansions,tendon,镜像教学示意，待医学审核
+TNFD,L-TNFD,右趾长屈肌腱,左趾长屈肌腱,Flexor digitorum longus tendons,tendon,镜像教学示意，待医学审核
+TNFB,L-TNFB,右趾短屈肌腱,左趾短屈肌腱,Flexor digitorum brevis tendons,tendon,镜像教学示意，待医学审核
+TNEB,L-TNEB,右趾短伸肌腱,左趾短伸肌腱,Extensor digitorum brevis tendons,tendon,镜像教学示意，待医学审核
+TNHB,L-TNHB,右拇短伸肌腱,左拇短伸肌腱,Extensor hallucis brevis tendon,tendon,镜像教学示意，待医学审核
+TNHF,L-TNHF,右拇短屈肌腱（内、外侧束）,左拇短屈肌腱（内、外侧束）,Flexor hallucis brevis tendons at sesamoids,tendon,镜像教学示意，待医学审核
+TNAH,L-TNAH,右拇展肌腱,左拇展肌腱,Abductor hallucis tendon,tendon,镜像教学示意，待医学审核
+TNAM,L-TNAM,右小趾展肌腱,左小趾展肌腱,Abductor digiti minimi tendon,tendon,镜像教学示意，待医学审核
+TNBF,L-TNBF,右股二头肌腱,左股二头肌腱,Biceps femoris tendon,tendon,镜像教学示意，待医学审核
+TNSM,L-TNSM,右半膜肌腱（直接束）,左半膜肌腱（直接束）,Semimembranosus tendon,tendon,镜像教学示意，待医学审核
+TNPO,L-TNPO,右腘肌腱,左腘肌腱,Popliteus tendon,tendon,镜像教学示意，待医学审核
+TNSA,L-TNSA,右缝匠肌腱,左缝匠肌腱,Sartorius tendon,tendon,镜像教学示意，待医学审核
+TNGR,L-TNGR,右股薄肌腱,左股薄肌腱,Gracilis tendon,tendon,镜像教学示意，待医学审核
+TNST,L-TNST,右半腱肌腱,左半腱肌腱,Semitendinosus tendon,tendon,镜像教学示意，待医学审核
+ARFA,L-ARFA,右股动脉,左股动脉,Femoral artery,vessel,镜像教学示意，待医学审核
+ARPF,L-ARPF,右股深动脉,左股深动脉,Deep femoral artery,vessel,镜像教学示意，待医学审核
+ARCF,L-ARCF,右旋股内、外侧动脉,左旋股内、外侧动脉,Medial and lateral circumflex femoral arteries,vessel,镜像教学示意，待医学审核
+ARPA,L-ARPA,右腘动脉,左腘动脉,Popliteal artery,vessel,镜像教学示意，待医学审核
+ARGN,L-ARGN,右膝上、下内外侧动脉,左膝上、下内外侧动脉,Superior and inferior genicular arteries,vessel,镜像教学示意，待医学审核
+ARGD,L-ARGD,右膝降动脉,左膝降动脉,Descending genicular artery,vessel,镜像教学示意，待医学审核
+ARAT,L-ARAT,右胫前动脉,左胫前动脉,Anterior tibial artery,vessel,镜像教学示意，待医学审核
+ARPT,L-ARPT,右胫后动脉,左胫后动脉,Posterior tibial artery,vessel,镜像教学示意，待医学审核
+ARFI,L-ARFI,右腓动脉,左腓动脉,Fibular artery,vessel,镜像教学示意，待医学审核
+ARMA,L-ARMA,右踝前内、外侧动脉,左踝前内、外侧动脉,Anterior medial and lateral malleolar arteries,vessel,镜像教学示意，待医学审核
+ARDP,L-ARDP,右足背动脉,左足背动脉,Dorsalis pedis artery,vessel,镜像教学示意，待医学审核
+ARAC,L-ARAC,右弓状动脉,左弓状动脉,Arcuate artery,vessel,镜像教学示意，待医学审核
+ARLT,L-ARLT,右跗外侧动脉,左跗外侧动脉,Lateral tarsal artery,vessel,镜像教学示意，待医学审核
+ARMT,L-ARMT,右跗内侧动脉,左跗内侧动脉,Medial tarsal arteries,vessel,镜像教学示意，待医学审核
+ARFP,L-ARFP,右腓动脉穿支,左腓动脉穿支,Perforating branch of fibular artery,vessel,镜像教学示意，待医学审核
+ARMC,L-ARMC,右胫后动脉跟内侧支,左胫后动脉跟内侧支,Medial calcaneal branches of posterior tibial artery,vessel,镜像教学示意，待医学审核
+ARLC,L-ARLC,右腓动脉跟外侧支,左腓动脉跟外侧支,Lateral calcaneal branches of fibular artery,vessel,镜像教学示意，待医学审核
+ARMP,L-ARMP,右足底内侧动脉,左足底内侧动脉,Medial plantar artery,vessel,镜像教学示意，待医学审核
+ARLP,L-ARLP,右足底外侧动脉,左足底外侧动脉,Lateral plantar artery,vessel,镜像教学示意，待医学审核
+ARDA,L-ARDA,右足底深弓,左足底深弓,Deep plantar arch,vessel,镜像教学示意，待医学审核
+ARDB,L-ARDB,右足底深支,左足底深支,Deep plantar branch,vessel,镜像教学示意，待医学审核
+ARDM,L-ARDM,右足背跖动脉,左足背跖动脉,Dorsal metatarsal arteries,vessel,镜像教学示意，待医学审核
+ARPM,L-ARPM,右足底跖动脉与趾底总动脉,左足底跖动脉与趾底总动脉,Plantar metatarsal and common digital arteries,vessel,镜像教学示意，待医学审核
+VEFV,L-VEFV,右股静脉,左股静脉,Femoral vein,vessel,镜像教学示意，待医学审核
+VEPV,L-VEPV,右腘静脉,左腘静脉,Popliteal vein,vessel,镜像教学示意，待医学审核
+VETA,L-VETA,右胫前静脉,左胫前静脉,Anterior tibial vein,vessel,镜像教学示意，待医学审核
+VETP,L-VETP,右胫后静脉,左胫后静脉,Posterior tibial vein,vessel,镜像教学示意，待医学审核
+VEFI,L-VEFI,右腓静脉,左腓静脉,Fibular vein,vessel,镜像教学示意，待医学审核
+VEDA,L-VEDA,右足背静脉弓,左足背静脉弓,Dorsal venous arch,vessel,镜像教学示意，待医学审核
+VEMM,L-VEMM,右足内侧缘静脉,左足内侧缘静脉,Medial marginal vein,vessel,镜像教学示意，待医学审核
+VELM,L-VELM,右足外侧缘静脉,左足外侧缘静脉,Lateral marginal vein,vessel,镜像教学示意，待医学审核
+VEGS,L-VEGS,右大隐静脉,左大隐静脉,Great saphenous vein,vessel,镜像教学示意，待医学审核
+VESS,L-VESS,右小隐静脉,左小隐静脉,Small saphenous vein,vessel,镜像教学示意，待医学审核
+VEDG,L-VEDG,右足背跖静脉,左足背跖静脉,Dorsal metatarsal veins,vessel,镜像教学示意，待医学审核
+VEMP,L-VEMP,右足底内侧静脉,左足底内侧静脉,Medial plantar vein,vessel,镜像教学示意，待医学审核
+VELP,L-VELP,右足底外侧静脉,左足底外侧静脉,Lateral plantar vein,vessel,镜像教学示意，待医学审核
+VEPD,L-VEPD,右足底深静脉弓,左足底深静脉弓,Deep plantar venous arch,vessel,镜像教学示意，待医学审核
+VEPM,L-VEPM,右足底跖静脉,左足底跖静脉,Plantar metatarsal veins,vessel,镜像教学示意，待医学审核
+NRSC,L-NRSC,右坐骨神经,左坐骨神经,Sciatic nerve,nerve,镜像教学示意，待医学审核
+NRTI,L-NRTI,右胫神经,左胫神经,Tibial nerve,nerve,镜像教学示意，待医学审核
+NRCF,L-NRCF,右腓总神经,左腓总神经,Common fibular nerve,nerve,镜像教学示意，待医学审核
+NRDF,L-NRDF,右腓深神经,左腓深神经,Deep fibular nerve,nerve,镜像教学示意，待医学审核
+NRSF,L-NRSF,右腓浅神经,左腓浅神经,Superficial fibular nerve,nerve,镜像教学示意，待医学审核
+NRSU,L-NRSU,右腓肠神经与腓肠内侧皮神经,左腓肠神经与腓肠内侧皮神经,Medial sural cutaneous and sural nerve,nerve,镜像教学示意，待医学审核
+NRLC,L-NRLC,右腓肠外侧皮神经与交通支,左腓肠外侧皮神经与交通支,Lateral sural cutaneous nerve and communicating branch,nerve,镜像教学示意，待医学审核
+NRFE,L-NRFE,右股神经,左股神经,Femoral nerve,nerve,镜像教学示意，待医学审核
+NRQU,L-NRQU,右股神经肌支,左股神经肌支,Femoral nerve muscular branches,nerve,镜像教学示意，待医学审核
+NRSN,L-NRSN,右隐神经,左隐神经,Saphenous nerve,nerve,镜像教学示意，待医学审核
+NROB,L-NROB,右闭孔神经,左闭孔神经,Obturator nerve,nerve,镜像教学示意，待医学审核
+NRLF,L-NRLF,右股外侧皮神经,左股外侧皮神经,Lateral femoral cutaneous nerve,nerve,镜像教学示意，待医学审核
+NRPC,L-NRPC,右股后皮神经,左股后皮神经,Posterior femoral cutaneous nerve,nerve,镜像教学示意，待医学审核
+NRMP,L-NRMP,右足底内侧神经,左足底内侧神经,Medial plantar nerve,nerve,镜像教学示意，待医学审核
+NRLP,L-NRLP,右足底外侧神经,左足底外侧神经,Lateral plantar nerve,nerve,镜像教学示意，待医学审核
+NRLB,L-NRLB,右足底外侧神经深支,左足底外侧神经深支,Deep branch of lateral plantar nerve,nerve,镜像教学示意，待医学审核
+NRPD,L-NRPD,右趾底总神经,左趾底总神经,Common plantar digital nerves,nerve,镜像教学示意，待医学审核
+ARD1,L-ARD1,右拇趾趾底固有动脉,左拇趾趾底固有动脉,Proper plantar digital arteries — hallux,vessel,镜像教学示意，待医学审核
+NRD1,L-NRD1,右拇趾趾底固有神经,左拇趾趾底固有神经,Proper plantar digital nerves — hallux,nerve,镜像教学示意，待医学审核
+VED1,L-VED1,右拇趾趾底静脉,左拇趾趾底静脉,Plantar digital veins — hallux,vessel,镜像教学示意，待医学审核
+ARD2,L-ARD2,右第2趾趾底固有动脉,左第2趾趾底固有动脉,Proper plantar digital arteries — second toe,vessel,镜像教学示意，待医学审核
+NRD2,L-NRD2,右第2趾趾底固有神经,左第2趾趾底固有神经,Proper plantar digital nerves — second toe,nerve,镜像教学示意，待医学审核
+VED2,L-VED2,右第2趾趾底静脉,左第2趾趾底静脉,Plantar digital veins — second toe,vessel,镜像教学示意，待医学审核
+ARD3,L-ARD3,右第3趾趾底固有动脉,左第3趾趾底固有动脉,Proper plantar digital arteries — third toe,vessel,镜像教学示意，待医学审核
+NRD3,L-NRD3,右第3趾趾底固有神经,左第3趾趾底固有神经,Proper plantar digital nerves — third toe,nerve,镜像教学示意，待医学审核
+VED3,L-VED3,右第3趾趾底静脉,左第3趾趾底静脉,Plantar digital veins — third toe,vessel,镜像教学示意，待医学审核
+ARD4,L-ARD4,右第4趾趾底固有动脉,左第4趾趾底固有动脉,Proper plantar digital arteries — fourth toe,vessel,镜像教学示意，待医学审核
+NRD4,L-NRD4,右第4趾趾底固有神经,左第4趾趾底固有神经,Proper plantar digital nerves — fourth toe,nerve,镜像教学示意，待医学审核
+VED4,L-VED4,右第4趾趾底静脉,左第4趾趾底静脉,Plantar digital veins — fourth toe,vessel,镜像教学示意，待医学审核
+ARD5,L-ARD5,右第5趾趾底固有动脉,左第5趾趾底固有动脉,Proper plantar digital arteries — fifth toe,vessel,镜像教学示意，待医学审核
+NRD5,L-NRD5,右第5趾趾底固有神经,左第5趾趾底固有神经,Proper plantar digital nerves — fifth toe,nerve,镜像教学示意，待医学审核
+VED5,L-VED5,右第5趾趾底静脉,左第5趾趾底静脉,Plantar digital veins — fifth toe,vessel,镜像教学示意，待医学审核
+NRMC,L-NRMC,右胫神经跟内侧支,左胫神经跟内侧支,Medial calcaneal branch of tibial nerve,nerve,镜像教学示意，待医学审核
+NRLA,L-NRLA,右腓肠神经跟外侧支,左腓肠神经跟外侧支,Lateral calcaneal branch of sural nerve,nerve,镜像教学示意，待医学审核
+NRDL,L-NRDL,右腓深神经足背外侧支,左腓深神经足背外侧支,Lateral terminal branch of deep fibular nerve,nerve,镜像教学示意，待医学审核
+NRDD,L-NRDD,右腓深神经足背内侧支,左腓深神经足背内侧支,Medial terminal branch of deep fibular nerve,nerve,镜像教学示意，待医学审核
+NRDC,L-NRDC,右足背内侧与中间皮神经,左足背内侧与中间皮神经,Medial and intermediate dorsal cutaneous nerves,nerve,镜像教学示意，待医学审核
+NRLD,L-NRLD,右足背外侧皮神经,左足背外侧皮神经,Lateral dorsal cutaneous nerve,nerve,镜像教学示意，待医学审核
+NRAH,L-NRAH,右拇展肌支,左拇展肌支,Branch to abductor hallucis,nerve,镜像教学示意，待医学审核
+NRFB,L-NRFB,右趾短屈肌支,左趾短屈肌支,Branch to flexor digitorum brevis,nerve,镜像教学示意，待医学审核
+NRQP,L-NRQP,右足底方肌支,左足底方肌支,Branch to quadratus plantae,nerve,镜像教学示意，待医学审核
+NRBX,L-NRBX,右跟下神经（小趾展肌支）,左跟下神经（小趾展肌支）,Inferior calcaneal nerve (Baxter nerve),nerve,镜像教学示意，待医学审核
+LGATF,L-LGATF,右距腓前韧带,左距腓前韧带,Anterior talofibular ligament (ATFL),ligament,镜像教学示意，待医学审核
+LGCF,L-LGCF,右跟腓韧带,左跟腓韧带,Calcaneofibular ligament (CFL),ligament,镜像教学示意，待医学审核
+LGPTF,L-LGPTF,右距腓后韧带,左距腓后韧带,Posterior talofibular ligament (PTFL),ligament,镜像教学示意，待医学审核
+LGAIT,L-LGAIT,右下胫腓前韧带,左下胫腓前韧带,Anterior inferior tibiofibular ligament (AITFL),ligament,镜像教学示意，待医学审核
+LGPIT,L-LGPIT,右下胫腓后韧带,左下胫腓后韧带,Posterior inferior tibiofibular ligament (PITFL),ligament,镜像教学示意，待医学审核
+LGTTN,L-LGTTN,右三角韧带 · 胫舟部,左三角韧带 · 胫舟部,"Deltoid ligament, tibionavicular part",ligament,镜像教学示意，待医学审核
+LGTTC,L-LGTTC,右三角韧带 · 胫跟部,左三角韧带 · 胫跟部,"Deltoid ligament, tibiocalcaneal part",ligament,镜像教学示意，待医学审核
+LGTTA,L-LGTTA,右三角韧带 · 胫距前部,左三角韧带 · 胫距前部,"Deltoid ligament, anterior tibiotalar part",ligament,镜像教学示意，待医学审核
+LGTTP,L-LGTTP,右三角韧带 · 胫距后部,左三角韧带 · 胫距后部,"Deltoid ligament, posterior tibiotalar part",ligament,镜像教学示意，待医学审核
+LGTCL,L-LGTCL,右距跟外侧韧带,左距跟外侧韧带,Lateral talocalcaneal ligament,ligament,镜像教学示意，待医学审核
+LGTCM,L-LGTCM,右距跟内侧韧带,左距跟内侧韧带,Medial talocalcaneal ligament,ligament,镜像教学示意，待医学审核
+LGTCP,L-LGTCP,右距跟后韧带,左距跟后韧带,Posterior talocalcaneal ligament,ligament,镜像教学示意，待医学审核
+LGIO,L-LGIO,右下胫腓骨间韧带,左下胫腓骨间韧带,Distal tibiofibular interosseous ligament,ligament,镜像教学示意，待医学审核
+LGTR,L-LGTR,右下胫腓横韧带,左下胫腓横韧带,Inferior transverse tibiofibular ligament,ligament,镜像教学示意，待医学审核
+LGTCI,L-LGTCI,右距跟骨间韧带,左距跟骨间韧带,Interosseous talocalcaneal ligament,ligament,镜像教学示意，待医学审核
+LGTN,L-LGTN,右距舟背侧韧带,左距舟背侧韧带,Dorsal talonavicular ligament,ligament,镜像教学示意，待医学审核
+LGBN,L-LGBN,右分歧韧带 · 跟舟部,左分歧韧带 · 跟舟部,Calcaneonavicular part of bifurcate ligament,ligament,镜像教学示意，待医学审核
+LGBC,L-LGBC,右分歧韧带 · 跟骰部,左分歧韧带 · 跟骰部,Calcaneocuboid part of bifurcate ligament,ligament,镜像教学示意，待医学审核
+LGCC,L-LGCC,右跟骰背侧韧带,左跟骰背侧韧带,Dorsal calcaneocuboid ligament,ligament,镜像教学示意，待医学审核
+LGVN,L-LGVN,右骰舟背侧韧带,左骰舟背侧韧带,Dorsal cuboideonavicular ligament,ligament,镜像教学示意，待医学审核
+LGCN,L-LGCN,右楔舟背侧韧带,左楔舟背侧韧带,Dorsal cuneonavicular ligaments,ligament,镜像教学示意，待医学审核
+LGIC,L-LGIC,右楔骨间背侧韧带,左楔骨间背侧韧带,Dorsal intercuneiform ligaments,ligament,镜像教学示意，待医学审核
+LGCU,L-LGCU,右楔骰背侧韧带,左楔骰背侧韧带,Dorsal cuneocuboid ligament,ligament,镜像教学示意，待医学审核
+LGTM,L-LGTM,右跗跖背侧韧带,左跗跖背侧韧带,Dorsal tarsometatarsal ligaments,ligament,镜像教学示意，待医学审核
+LGMM,L-LGMM,右跖骨背侧韧带,左跖骨背侧韧带,Dorsal metatarsal ligaments,ligament,镜像教学示意，待医学审核
+LGSP,L-LGSP,右跟舟足底韧带（弹簧韧带）,左跟舟足底韧带（弹簧韧带）,Plantar calcaneonavicular (spring) ligament,ligament,镜像教学示意，待医学审核
+LGPS,L-LGPS,右足底短韧带（跟骰足底韧带）,左足底短韧带（跟骰足底韧带）,Short plantar ligament,ligament,镜像教学示意，待医学审核
+LGPL,L-LGPL,右足底长韧带,左足底长韧带,Long plantar ligament,ligament,镜像教学示意，待医学审核
+RTES,L-RTES,右伸肌上支持带,左伸肌上支持带,Superior extensor retinaculum,retinaculum,镜像教学示意，待医学审核
+RTEI,L-RTEI,右伸肌下支持带,左伸肌下支持带,Inferior extensor retinaculum,retinaculum,镜像教学示意，待医学审核
+RTFL,L-RTFL,右屈肌支持带,左屈肌支持带,Flexor retinaculum of ankle,retinaculum,镜像教学示意，待医学审核
+RTFS,L-RTFS,右腓骨肌上支持带,左腓骨肌上支持带,Superior fibular retinaculum,retinaculum,镜像教学示意，待医学审核
+RTFI,L-RTFI,右腓骨肌下支持带,左腓骨肌下支持带,Inferior fibular retinaculum,retinaculum,镜像教学示意，待医学审核
+BUML,L-BUML,右外踝皮下囊,左外踝皮下囊,Subcutaneous bursa of lateral malleolus,bursa,镜像教学示意，待医学审核
+BUMM,L-BUMM,右内踝皮下囊,左内踝皮下囊,Subcutaneous bursa of medial malleolus,bursa,镜像教学示意，待医学审核
+BUCS,L-BUCS,右跟骨皮下囊,左跟骨皮下囊,Subcutaneous calcaneal bursa,bursa,镜像教学示意，待医学审核
+BUCR,L-BUCR,右跟腱下囊（跟骨后囊）,左跟腱下囊（跟骨后囊）,Retrocalcaneal bursa,bursa,镜像教学示意，待医学审核
+TNTC,L-TNTC,右胫骨后肌腱 · 内侧楔骨束,左胫骨后肌腱 · 内侧楔骨束,"Tibialis posterior, medial cuneiform slip",tendon,镜像教学示意，待医学审核
+SHPC,L-SHPC,右腓骨肌总腱鞘,左腓骨肌总腱鞘,Common fibular tendon sheath (opened),sheath,镜像教学示意，待医学审核
+SHTA,L-SHTA,右胫骨前肌腱鞘,左胫骨前肌腱鞘,Tibialis anterior tendon sheath (opened),sheath,镜像教学示意，待医学审核
+SHEH,L-SHEH,右拇长伸肌腱鞘,左拇长伸肌腱鞘,Extensor hallucis longus tendon sheath (opened),sheath,镜像教学示意，待医学审核
+SHED,L-SHED,右趾长伸肌腱鞘（主干段）,左趾长伸肌腱鞘（主干段）,Extensor digitorum longus tendon sheath (opened),sheath,镜像教学示意，待医学审核
+SHTP,L-SHTP,右胫骨后肌腱鞘,左胫骨后肌腱鞘,Tibialis posterior tendon sheath (opened),sheath,镜像教学示意，待医学审核
+SHFD,L-SHFD,右趾长屈肌腱鞘,左趾长屈肌腱鞘,Flexor digitorum longus tendon sheath (opened),sheath,镜像教学示意，待医学审核
+SHFH,L-SHFH,右拇长屈肌腱鞘,左拇长屈肌腱鞘,Flexor hallucis longus tendon sheath (opened),sheath,镜像教学示意，待医学审核
+SHPL,L-SHPL,右腓骨长肌腱鞘,左腓骨长肌腱鞘,Fibularis longus tendon sheath (opened),sheath,镜像教学示意，待医学审核
+SHPB,L-SHPB,右腓骨短肌腱鞘,左腓骨短肌腱鞘,Fibularis brevis tendon sheath (opened),sheath,镜像教学示意，待医学审核
+ARPC,L-ARPC,右跖间后穿支,左跖间后穿支,Proximal perforating branches,vessel,镜像教学示意，待医学审核
+ARPD,L-ARPD,右跖间前穿支,左跖间前穿支,Distal perforating branches,vessel,镜像教学示意，待医学审核
+ARX1,L-ARX1,右拇趾趾背动脉,左拇趾趾背动脉,Dorsal digital arteries of hallux,vessel,镜像教学示意，待医学审核
+ARX2,L-ARX2,右第2趾趾背动脉,左第2趾趾背动脉,Dorsal digital arteries of second toe,vessel,镜像教学示意，待医学审核
+ARX3,L-ARX3,右第3趾趾背动脉,左第3趾趾背动脉,Dorsal digital arteries of third toe,vessel,镜像教学示意，待医学审核
+ARX4,L-ARX4,右第4趾趾背动脉,左第4趾趾背动脉,Dorsal digital arteries of fourth toe,vessel,镜像教学示意，待医学审核
+ARX5,L-ARX5,右第5趾趾背动脉,左第5趾趾背动脉,Dorsal digital arteries of fifth toe,vessel,镜像教学示意，待医学审核
+ARPN,L-ARPN,右趾底固有动脉的趾背支,左趾底固有动脉的趾背支,Dorsal branches of proper plantar digital arteries,vessel,镜像教学示意，待医学审核
+VEDP,L-VEDP,右足背深静脉,左足背深静脉,Deep dorsal veins of foot,vessel,镜像教学示意，待医学审核
+VEX1,L-VEX1,右拇趾趾背静脉,左拇趾趾背静脉,Dorsal digital veins of hallux,vessel,镜像教学示意，待医学审核
+VEX2,L-VEX2,右第2趾趾背静脉,左第2趾趾背静脉,Dorsal digital veins of second toe,vessel,镜像教学示意，待医学审核
+VEX3,L-VEX3,右第3趾趾背静脉,左第3趾趾背静脉,Dorsal digital veins of third toe,vessel,镜像教学示意，待医学审核
+VEX4,L-VEX4,右第4趾趾背静脉,左第4趾趾背静脉,Dorsal digital veins of fourth toe,vessel,镜像教学示意，待医学审核
+VEX5,L-VEX5,右第5趾趾背静脉,左第5趾趾背静脉,Dorsal digital veins of fifth toe,vessel,镜像教学示意，待医学审核
+NRCW,L-NRCW,右足背皮神经 · 第2、4间隙支,左足背皮神经 · 第2、4间隙支,Dorsal cutaneous branches to the second and fourth webs,nerve,镜像教学示意，待医学审核
+NRX1,L-NRX1,右拇趾趾背神经,左拇趾趾背神经,Dorsal digital nerves of hallux,nerve,镜像教学示意，待医学审核
+NRX2,L-NRX2,右第2趾趾背神经,左第2趾趾背神经,Dorsal digital nerves of second toe,nerve,镜像教学示意，待医学审核
+NRX3,L-NRX3,右第3趾趾背神经,左第3趾趾背神经,Dorsal digital nerves of third toe,nerve,镜像教学示意，待医学审核
+NRX4,L-NRX4,右第4趾趾背神经,左第4趾趾背神经,Dorsal digital nerves of fourth toe,nerve,镜像教学示意，待医学审核
+NRX5,L-NRX5,右第5趾趾背神经,左第5趾趾背神经,Dorsal digital nerves of fifth toe,nerve,镜像教学示意，待医学审核
+NRMB,L-NRMB,右腓深神经 · 趾短伸肌支,左腓深神经 · 趾短伸肌支,Motor branch to extensor digitorum brevis,nerve,镜像教学示意，待医学审核
+SKTH,L-SKTH,右大腿皮肤,左大腿皮肤,Skin of thigh,skin,镜像教学示意，待医学审核
+SKKN,L-SKKN,右膝部皮肤,左膝部皮肤,Skin of knee,skin,镜像教学示意，待医学审核
+SKCA,L-SKCA,右小腿皮肤,左小腿皮肤,Skin of leg below knee,skin,镜像教学示意，待医学审核
+SKFT,L-SKFT,右踝足皮肤,左踝足皮肤,Skin of ankle and foot,skin,镜像教学示意，待医学审核
