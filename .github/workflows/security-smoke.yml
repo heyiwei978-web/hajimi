@@ -48,6 +48,12 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Check responsive layout, search and keyboard flows
         run: npm run test:browser
+      - name: Verify paused deployment, external atlas and size budget
+        env:
+          ATLAS_ASSET_BASE_URL: https://atlas.example.org/atlas
+        run: |
+          npm run build
+          node scripts/check-deployment-build.mjs
 
   production-security-smoke:
     if: github.event_name == 'workflow_dispatch'
