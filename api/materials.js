@@ -130,6 +130,7 @@ export function createMaterialsHandler({store = materialsStore, books = bookServ
         if (action === 'book-search' || action === 'book-answer') {
           return res.status(200).json(await books.query(req, action === 'book-answer'));
         }
+        if (action === 'book-check') return res.status(200).json(await books.check(req.body));
         if (action === 'book-catalog') return res.status(201).json(await books.commit(req.body));
         if (isBinaryUpload) {
           const contentType = req.headers?.['content-type'] || '';

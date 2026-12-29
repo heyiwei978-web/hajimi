@@ -3,6 +3,7 @@ import {gunzipSync} from 'node:zlib';
 import {BlobPreconditionFailedError} from '@vercel/blob';
 import {blob} from './_blob-auth.js';
 import {ContentError} from './_content-store.js';
+import {CHUNK_SIZE} from './_materials-store.js';
 import {consumeNoteQuota} from './_note-limit.js';
 import {findIdentifier} from './note-generate.js';
 import {BOOK_PREFIX,EMPTY_RESULT,checkCatalog,createBookSearch} from './_book-search.js';
@@ -12,11 +13,13 @@ const path = BOOK_PREFIX+'catalog.json';
 const privateWrite = {access:'private',addRandomSuffix:false};
 const objects = cat => cat ? [...new Set([...cat.shards,...cat.books.flatMap(b=>b.parts)])] : [];
 const conflict = () => new ContentError(409,'索引版本已变化，请刷新后重新选择文件夹');
+const invalidPart = () => new ContentError(422,'已存索引分片未通过校验，已停止导入，请核对后重试');
+const gzipOptions = {maxOutputLength:32*1024*1024};
 
 export function createBookService({storage=blob,env=process.env,fetchImpl=globalThis.fetch,quota=consumeNoteQuota,timeoutMs,preferenceSeed}={}) {
-  async function get(name) {
+  async function get(name,allowMissing=name==='catalog.json') {
     const result = await storage.get(BOOK_PREFIX+name,{access:'private',useCache:false});
-    if (result===null && name==='catalog.json') return null;
+    if (result===null && allowMissing) return null;
     if (result?.statusCode!==200) throw new Error();
     return result;
   }
@@ -47,9 +50,43 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
   function receipt(hash) {
     return createHmac('sha256',env.HAJIMI_SESSION_SECRET).update('book-part/v1:'+hash).digest('base64url');
   }
+  // 仅查指定散列。存储明确返回 null 才表示缺失，读取异常必须中止整批。
+  async function checkPart(hash) {
+    const result = await get(hash+'.gz',true);
+    if (result===null) return null;
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of result.stream) {
+      size += chunk.byteLength;
+      if (size>CHUNK_SIZE) throw invalidPart();
+      chunks.push(chunk);
+    }
+    const buffer = Buffer.concat(chunks,size);
+    if (createHash('sha256').update(buffer).digest('hex')!==hash) throw invalidPart();
+    try { gunzipSync(buffer,gzipOptions); }
+    catch { throw invalidPart(); }
+    return receipt(hash);
+  }
+  async function check(body) {
+    const {hashes} = body;
+    if (Object.keys(body).length!==1 || !Array.isArray(hashes) || hashes.length<1 || hashes.length>8 ||
+        new Set(hashes).size!==hashes.length || !hashes.every(hash=>typeof hash==='string' && /^[a-f0-9]{64}$/.test(hash))) {
+      throw new ContentError(400,'请提供 1 至 8 个不同的有效分片散列');
+    }
+    const receipts = {}, missing = [];
+    for (let i=0;i<hashes.length;i+=2) {
+      const batch = hashes.slice(i,i+2);
+      const signatures = await Promise.all(batch.map(checkPart));
+      batch.forEach((hash,index)=>{
+        if (signatures[index]===null) missing.push(hash);
+        else receipts[hash]=signatures[index];
+      });
+    }
+    return {receipts,missing};
+  }
   async function part(buffer) {
     try {
-      gunzipSync(buffer,{maxOutputLength:32*1024*1024});
+      gunzipSync(buffer,gzipOptions);
     } catch {
       throw new ContentError(400,'索引分片格式不正确');
     }
@@ -95,7 +132,7 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     const empty = rows.some(row=>row.reviewOnly) ? '未找到可直接摘录的答案，请核对标记的原文。' : EMPTY_RESULT;
     return {rows,...result,message:result.items.length ? '' : empty};
   }
-  return {list,query,part,commit};
+  return {list,query,check,part,commit};
 }
 
 export const bookService = createBookService();
