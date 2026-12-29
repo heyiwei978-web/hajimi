@@ -1,0 +1,34 @@
+{
+  "id": "osteoarticular-tuberculosis",
+  "name": "骨关节结核",
+  "english": "Osteoarticular Tuberculosis",
+  "category": "感染",
+  "site": "关节",
+  "aliases": [
+    "骨与关节结核",
+    "Bone and Joint Tuberculosis"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "骨关节结核"
+}

@@ -28,5 +28,11 @@
   "scoliosis",
   "thoracolumbar-fracture",
   "acetabular-fracture",
-  "humeral-shaft-fracture"
+  "humeral-shaft-fracture",
+  "tibiofibular-shaft-fracture",
+  "rheumatoid-arthritis",
+  "gouty-arthritis",
+  "pyogenic-osteomyelitis",
+  "osteoarticular-tuberculosis",
+  "lumbar-spondylolisthesis"
 ]
