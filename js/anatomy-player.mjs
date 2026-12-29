@@ -62,6 +62,32 @@ export async function start(url, model) {
   $('movieTitle').textContent = board.title;
   $('approach').textContent = board.approach;
   $('movieSource').textContent = board.source;
+  if (board.fx) {
+    dialog.classList.add('fx-study');
+    const controls = $('movieSource').nextElementSibling;
+    controls.textContent = '拖动旋转，双指或滚轮缩放。点「恢复视角」回到自动运镜。点「连续」可切换到单步播放。';
+    const credit = controls.nextElementSibling;
+    if (board.fx.dataset === 'BP3D4') {
+      credit.textContent = 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International。含网格简化、教学切分及着色。';
+      const link = add(credit, 'a', '数据和许可');
+      link.href = 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html';
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+    }
+    for (const item of board.evidence || []) {
+      const p = document.createElement('p');
+      const link = add(p,'a',item.label);
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      p.append('　'+item.scope);
+      notes.insertBefore(p,notes.querySelector('h3'));
+    }
+    if (board.fx.skeletal) {
+      const banner = add($('movieStage'),'p','软组织层待全身模型补齐');
+      banner.className = 'fx-missing';
+    }
+  }
   board.pending.forEach(text => add($('pendingList'), 'li', text));
   scrub.max = duration;
   $('endTime').textContent = stamp(duration);
@@ -232,11 +258,15 @@ export async function start(url, model) {
   status.textContent = '正在载入三维模型…';
   const timeout = setTimeout(() => controller.abort(), 30000);
   try {
-    const {createStage} = await import('./anatomy-stage.mjs');
+    const {createStage} = board.fx
+      ? await import(JSON.parse($('anatomyData').content.textContent).fractureStage)
+      : await import('./anatomy-stage.mjs');
     stage = await createStage(board, model, $('movieCanvas'), $('movieLabels'), controller.signal, {
       reset: $('resetMovie'), tools: $('movieTools'),
       refresh() { if (!animation && stage) render(time); },
-      progress(n,total) { if (!fallback) status.textContent = '正在载入三维模型 · ' + n + ' / ' + total; }
+      progress(n,total,label='正在载入三维模型') {
+        if (!fallback) status.textContent = label + ' · ' + n + ' / ' + total;
+      }
     });
     $('movieCanvas').addEventListener('webglcontextlost', unavailable, {once: true});
     new ResizeObserver(() => { if (stage && !animation) render(time); }).observe($('movieStage'));
