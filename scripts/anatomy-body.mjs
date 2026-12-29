@@ -1,0 +1,84 @@
+import {createHash} from 'node:crypto';
+import {existsSync, readFileSync} from 'node:fs';
+
+const root = new URL('../content/anatomy/body/', import.meta.url);
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const read = file => readFileSync(new URL(file, root), 'utf8');
+const valid = value => /^[a-f0-9]{64}$/.test(value);
+const layerNames = new Set(['bone', 'muscle', 'vessel', 'nerve', 'tendon', 'ligament', 'fascia', 'membrane', 'skin', 'organ']);
+
+export function regionalIndex(data, reference) {
+  if (data.dataset !== reference.dataset || data.tree !== 'IS-A' || data.review !== 'pending' ||
+      data.license !== reference.license || data.credit !== reference.credit ||
+      Object.entries(reference.inputs).some(([key, value]) => data.inputs[key] !== value)) {
+    throw new Error('BP3D source release or rights changed');
+  }
+  const byId = new Map(), inventory = new Set(), names = new Set();
+  const parts = data.parts.map(part => {
+    const {id, en, zh, representation, review, layer, side, region, stage, bounds,
+      depth, joint, vein, direction, sources, aliases, shapeFlags, volumeRatio} = part;
+    if (!/^FMA\d+$/.test(id) || !en || !zh || !representation || byId.has(id) || names.has(zh) ||
+        review !== 'pending' || !layerNames.has(layer) || !stage || !region ||
+        !['left','right','midline','both'].includes(side) ||
+        (side === 'left' && !zh.startsWith('左')) || (side === 'right' && !zh.startsWith('右')) ||
+        !sources.some(s => !s.held) || sources.some(s => !valid(s.sha256) || inventory.has(s.element)) ||
+        bounds.length !== 2 || bounds.some(v => v.length !== 3 || v.some(n => !Number.isFinite(n))) ||
+        (layer === 'muscle' && (!direction || Math.abs(Math.hypot(...direction)-1) > .001))) {
+      throw new Error('Invalid regional part ' + id);
+    }
+    byId.set(id, part);
+    names.add(zh);
+    for (const s of sources) inventory.add(s.element);
+    return {id, en, zh, representation, layer, side, region, stage, bounds, depth, joint,
+      vein, direction, aliases, shapeFlags, volumeRatio, held: sources.some(s => s.held),
+      elements: sources.filter(s => !s.held).map(s => s.element)};
+  });
+  const seen = new Set(), keys = new Set();
+  const packs = data.models.map(entry => {
+    const {key, sha256, glbSha256, bytes, packed, locality, glbBytes, layer, region,
+      version, side, depth, parts: ids, triangles} = entry;
+    if (key !== 'anatomy/v1/' + sha256 + '.glb.pack.gz' || keys.has(key) ||
+        !valid(sha256) || !valid(glbSha256) || !Number.isSafeInteger(bytes) || bytes <= 0 || bytes > 3800000 ||
+        !Number.isSafeInteger(glbBytes) || glbBytes <= 0 || glbBytes > 20000000 ||
+        !ids.length || !['display','shared','source'].includes(version)) throw new Error('Invalid pack');
+    keys.add(key);
+    let sum = 0;
+    for (const id of ids) {
+      const p = byId.get(id);
+      if (!p || p.layer !== layer || p.region !== region || p.side !== side || (p.depth || 'all') !== depth ||
+          (layer === 'muscle') === (version === 'shared') || seen.has(id + version)) {
+        throw new Error('Mismatched pack ' + id);
+      }
+      sum += version === 'display' ? p.displayTriangles : p.triangles;
+      seen.add(id + version);
+    }
+    if (sum !== triangles) throw new Error('Regional triangle count mismatch');
+    return {sha256, bytes, packed, locality, glbBytes, layer, version, parts: ids};
+  });
+  for (const {id, layer} of parts) {
+    const versions = layer === 'muscle' ? ['display','source'] : ['shared'];
+    if (versions.some(v => !seen.has(id + v))) throw new Error('Incomplete model set ' + id);
+  }
+  return {parts, packs, review: 'pending', credit: data.credit, license: data.license};
+}
+
+export function publishRegional(emit, reference) {
+  if (!existsSync(new URL('manifest.json', root))) return null;
+  const manifest = JSON.parse(read('manifest.json'));
+  for (const stage of new Set(manifest.parts.map(p => p.stage))) {
+    if (!/^[a-z]+$/.test(stage)) throw new Error('Unexpected region name');
+    const lines = read(stage + '.tsv').trimEnd().split(/\r?\n/);
+    const expected = manifest.parts.filter(p => p.stage === stage);
+    if (lines.length !== expected.length+1 || expected.some((p, i) => {
+      const src = {...p, elements: p.sources.map(s => s.element).join(',')};
+      return lines[0].split('\t').map(k => src[k] || '').join('\t') !== lines[i+1];
+    })) throw new Error('Rebuild changed anatomy table ' + stage);
+  }
+  const index = regionalIndex(manifest, reference);
+  const url = emit('body-catalog.json', JSON.stringify(index));
+  const module = emit('body-study.js', read('../../../js/anatomy-body.mjs'));
+  const verification = new URL('r2-verification.json', root);
+  const ready = existsSync(verification) &&
+    JSON.parse(read('r2-verification.json')).index === sha(JSON.stringify(index.packs.map(p => p.sha256)));
+  return {url, module, ready};
+}

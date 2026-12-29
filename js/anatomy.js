@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const {parts, models, detailed, viewer, specimen, context, leg, plates, player, procedures} = JSON.parse($('anatomyData').content.textContent);
+  const {parts, models, detailed, viewer, specimen, context, leg, plates, player, procedures, regional} = JSON.parse($('anatomyData').content.textContent);
   const procedure = new URLSearchParams(location.search).get('procedure');
   if (Object.hasOwn(procedures, procedure)) {
     $('procedure').showModal();
@@ -27,6 +27,16 @@
     GDDG: 0xfc7d6d, GDPN: 0xfc7d6d, GDPR: 0xffa339, GDCF: 0xffa339};
   const atlasPalette = {...palette, bone: 0xeed9b9, muscle: 0xb85140, tendon: 0x9ab8d4,
     cartilage: 0x83d1e3, ligament: 0x9882bc, retinaculum: 0x74a491, pad: 0xe5a33b};
+  if (regional) {
+    $('wholeAtlas').hidden = false;
+    $('wholeAtlas').onclick = () => location.assign('/anatomy?atlas=whole');
+    if (new URLSearchParams(location.search).get('atlas') === 'whole') {
+      import(regional.module).then(module => module.start(regional, viewer, layers, palette, atlasPalette)).catch(() => {
+        $('stageStatus').textContent = '分区目录加载失败，请刷新重试。';
+      });
+      return;
+    }
+  }
   let colors = palette;
   const colorFor = (layer, id) => guideColors[id] || colors[byId.get(id)?.vein || ['SPL72', 'SPL77', 'SPL78'].includes(id) ? 'vein'
     : ['SPL35', 'UM13'].includes(id) ? 'tendon' : layer];
@@ -1173,5 +1183,5 @@
   const initial = byId.get(leftId ? requested.slice(2) : requested);
   if (initial?.teaching) teaching = true;
   const limb = leftId || params.get('atlas') === 'leftleg' ? 'leftleg' : params.get('atlas') === 'leg' ? 'leg' : null;
-  changeView(limb && (!initial || initial.context) ? limb : initial ? viewOf(initial) : params.get('atlas') === 'long' ? 'context' : params.get('quality') === 'lite' || params.get('atlas') === 'body' ? 'right' : 'spl', initial);
+  changeView(limb && (!initial || initial.context) ? limb : initial ? viewOf(initial) : params.get('atlas') === 'skeleton' ? 'body' : params.get('atlas') === 'long' ? 'context' : params.get('quality') === 'lite' || params.get('atlas') === 'body' ? 'right' : 'spl', initial);
 })();

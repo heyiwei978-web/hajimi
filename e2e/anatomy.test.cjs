@@ -843,3 +843,40 @@ test('左下肢镜像保留侧别、点选与源面，切换右侧不下载另�
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
+
+test('分区模型无网络时保留双语目录，不影响右腿教学或全身骨架', async () => {
+  const {page, context, errors} = await pageFor(390, {hasTouch: true});
+  try {
+    const hashes = new Set();
+    await page.route('**/api/anatomy-model?*', async route => {
+      const target = new URL(route.request().url());
+      assert.equal(target.origin,base);
+      assert.match(target.search,/^\?sha=[0-9a-f]{64}$/);
+      hashes.add(target.searchParams.get('sha'));
+      await route.fulfill({status:404});
+    });
+    await page.goto(base + '/anatomy?atlas=leg');
+    await page.locator('#parts button').first().waitFor();
+    assert.equal(hashes.size,0);
+    const file = path.join(root,'content/anatomy/body/manifest.json');
+    if (!fs.existsSync(file)) {
+      assert.ok(await page.locator('#wholeAtlas').isHidden());
+      return;
+    }
+    await page.click('#wholeAtlas');
+    await page.locator('#openBundle').waitFor({state:'visible'});
+    await page.waitForFunction(() => document.querySelector('#modelInfo').textContent.includes('目录仍可'));
+    const model = JSON.parse(fs.readFileSync(file));
+    assert.ok(hashes.size > 0 && hashes.size < model.models.length);
+    assert.ok([...hashes].every(hash => model.models.some(p => p.region === 'pelvis' && p.sha256 === hash)));
+    assert.equal(await page.textContent('#partName'),'右髋骨');
+    await page.fill('#filter','FMA24498');
+    await page.click('[data-id="FMA24498"]');
+    assert.equal(await page.textContent('#partName'),'左跟骨');
+    assert.equal(await page.textContent('#partEnglish'),'left calcaneus');
+    assert.equal(await page.locator('#bodyRegion').inputValue(),'leftleg');
+    await page.click('[data-view="body"]');
+    await page.locator('[data-view="body"][aria-pressed="true"]').waitFor();
+    assert.deepEqual(errors,[]);
+  } finally { await context.close(); }
+});

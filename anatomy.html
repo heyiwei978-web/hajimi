@@ -37,6 +37,7 @@
       <button data-view="leftleg" aria-pressed="false">左腿镜像</button>
       <button data-view="context" aria-pressed="false">右膝长段</button>
       <button data-view="body">全身骨架</button>
+      <button id="wholeAtlas" aria-pressed="false" hidden>全身分层</button>
       <button data-view="right">右膝骨肌</button>
       <button data-view="left">左膝骨肌</button>
       <!-- PROCEDURES -->
@@ -110,6 +111,20 @@
         <noscript>请启用 JavaScript 查看模型和结构目录。</noscript>
       </div>
       <div class="ana-controls">
+        <div id="bodyBar" hidden>
+          <select id="bodyRegion" aria-label="选择观察部位"></select>
+          <select id="bodyDepth" aria-label="组织组合">
+            <option value="combined">骨肌与管道</option>
+            <option value="bone">骨性结构</option>
+            <option value="superficial">浅组肌肉</option>
+            <option value="deep">深组肌肉</option>
+            <option value="routes">血管与神经</option>
+            <option value="organ">内脏</option>
+            <option value="custom" disabled>自定义分层</option>
+          </select>
+          <button id="openBundle" title="在本机打开 .a3d 分包，不上传文件">本地包</button>
+          <input id="bodyBundle" type="file" accept=".a3d" hidden>
+        </div>
         <p id="modelInfo" role="status" hidden></p>
         <select id="limbPreset" aria-label="右下肢图谱分层" hidden>
           <option value="whole">整腿 · 皮下各层</option>
@@ -204,6 +219,7 @@
           <button id="vessel" hidden>血管</button>
           <button id="nerve" hidden>神经</button>
           <button id="fascia" aria-pressed="false">筋膜</button>
+          <button id="organ" aria-pressed="false" hidden>内脏</button>
         </div>
         <label id="sliceControl" hidden>内侧<input id="slice" aria-label="矢状面位置，从内侧到外侧" type="range" min="0" max="86" value="51">外侧</label>
         <button id="lookup" aria-label="查找结构">查找</button>

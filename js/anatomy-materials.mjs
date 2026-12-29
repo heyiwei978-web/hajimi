@@ -267,7 +267,7 @@ function pattern() {
 
 export function appearance(mesh, layer) {
   const id = mesh.name;
-  const [direction, fan = 0] = courses[id] || [];
+  const [direction, fan = 0] = courses[id] || [mesh.userData?.course];
   const tendon = pairs.find(([a,b]) => id === a || id === b)?.[1];
   const endAxis = tendon ? new Vector3(...courses[tendon][0]).normalize() : new Vector3();
   const axis = new Vector3(...(direction || [0,-1,0])).normalize();

@@ -1,0 +1,109 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {existsSync, readFileSync} from 'node:fs';
+import {createAnatomyModelHandler} from '../api/anatomy-model.js';
+import {checkedBytes, openBundle} from '../js/anatomy-body.mjs';
+import {regionalIndex, publishRegional} from '../scripts/anatomy-body.mjs';
+
+const payload = Buffer.from('regional anatomy transport fixture');
+const sha256 = createHash('sha256').update(payload).digest('hex');
+const entry = {sha256, bytes: payload.length, key: 'anatomy/v1/' + sha256 + '.glb.pack.gz'};
+
+function response() {
+  return {headers: {}, setHeader(name, value) { this.headers[name] = value; },
+    status(code) { this.code = code; return this; },
+    json(data) { this.data = data; }, end(data) { this.data = data; }};
+}
+
+test('regional model URL is fixed, hash-scoped and read-only, and forwards no credentials', async () => {
+  const calls = [];
+  const handler = createAnatomyModelHandler({objects:[entry], request: async (url, options) => {
+    calls.push([url,options]);
+    return new Response(payload);
+  }});
+  for (const [method, query, code] of [
+    ['POST',{sha:sha256},405], ['PUT',{sha:sha256},405], ['DELETE',{sha:sha256},405],
+    ['GET',{sha:'a'.repeat(64)},404], ['GET',{sha:[sha256]},404],
+    ['GET',{sha:'../../example'},404], ['GET',{sha:sha256, q:'redirect'},404],
+    ['GET',{sha:sha256},200], ['HEAD',{sha:sha256},200]
+  ]) {
+    const res = response();
+    await handler({method, query, headers:{cookie:'no-forward', authorization:'no-forward'}},res);
+    assert.equal(res.code,code);
+    if (code === 200) {
+      assert.equal(res.headers['Content-Type'],'application/octet-stream');
+      assert.deepEqual(res.data, method === 'GET' ? payload : undefined);
+      assert.match(res.headers['Cache-Control'],/immutable/);
+    }
+  }
+  assert.equal(calls.length,2);
+  for (const [url,options] of calls) {
+    assert.equal(url,'https://assets.wdyxzl.icu/' + entry.key);
+    assert.equal(options.redirect,'error');
+    assert.deepEqual(options.headers,{'Accept-Encoding':'identity'});
+  }
+});
+
+test('missing, redirected, truncated, overlong or substituted R2 objects fail closed', async () => {
+  for (const result of [
+    new Response(null,{status:404}), new Response(null,{status:302}),
+    new Response(payload.subarray(1)), new Response(Buffer.concat([payload,payload])),
+    new Response(Buffer.alloc(payload.length)), new Response(payload,{headers:{'Content-Encoding':'gzip'}})
+  ]) {
+    const handler = createAnatomyModelHandler({objects:[entry], request:async () => result});
+    const res = response();
+    await handler({method:'GET',query:{sha:sha256},headers:{}},res);
+    assert.equal(res.code,result.status === 404 ? 404 : 502);
+    assert.equal(res.data,undefined);
+    assert.equal(res.headers['Cache-Control'],'no-store');
+  }
+});
+
+test('local review bundle is data-only, byte-counted, SHA-256 verified and never uploaded', async () => {
+  const header = Buffer.from(JSON.stringify([[sha256,payload.length]]));
+  const prefix = Buffer.alloc(8);
+  prefix.write('ABA1');
+  prefix.writeUInt32LE(header.length,4);
+  const signal = new AbortController().signal;
+  const unpack = buf => openBundle(new Blob([prefix,header,buf]),[entry]);
+  const bytes = await checkedBytes(entry,signal,await unpack(payload));
+  assert.deepEqual(Buffer.from(bytes),payload);
+  await assert.rejects(unpack(payload.subarray(1)));
+  await assert.rejects(unpack(Buffer.concat([payload,payload])));
+  const swapped = await unpack(Buffer.alloc(payload.length));
+  await assert.rejects(checkedBytes(entry,signal,swapped),/Unverified/);
+  await assert.rejects(openBundle(new Blob([prefix,header,payload]),[{...entry,sha256:'a'.repeat(64)}]));
+});
+
+const file = new URL('../content/anatomy/body/manifest.json',import.meta.url);
+const reference = JSON.parse(readFileSync(new URL('../content/anatomy/manifest.json',import.meta.url)));
+test('the optional BP3D expansion publishes labels and a controller, never the regional model bytes', () => {
+  const emitted = [];
+  const result = publishRegional((file, data) => {
+    assert.equal(typeof data,'string');
+    emitted.push(file);
+    return file;
+  },reference);
+  if (!existsSync(file)) {
+    assert.equal(result,null);
+    assert.deepEqual(emitted,[]);
+    return;
+  }
+  assert.deepEqual(emitted,['body-catalog.json','body-study.js']);
+  const manifest = JSON.parse(readFileSync(file));
+  const {parts,packs} = regionalIndex(manifest,reference);
+  assert.ok(parts.length >= 257);
+  assert.ok(parts.every(p => p.zh && p.en && p.elements.length));
+  assert.ok(packs.every(p => p.bytes <= 3800000));
+  assert.equal(packs.some(p => p.version === 'source'),true);
+  for (const bad of [
+    x => { x.parts[0].review='approved'; }, x => { x.parts[0].side='right'; x.parts[0].zh='左'; },
+    x => { x.models[0].key='unknown'; }, x => { x.models[0].triangles++; },
+    x => { x.models.pop(); }, x => { x.parts[0].zh=''; }, x => { x.parts[0].sources=[]; }
+  ]) {
+    const copy = structuredClone(manifest);
+    bad(copy);
+    assert.throws(() => regionalIndex(copy,reference));
+  }
+});

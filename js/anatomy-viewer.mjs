@@ -555,13 +555,16 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     const box = region || model;
     const width = model.spl && canvas.closest('dialog[open]') && h > w ? box.width * .91 : box.width;
     // Leave the hip below the toolbar without shrinking the foot into the bottom controls.
-    const toolbar = model.extra ? 50 : 0;
+    const toolbar = model.extra || model.regional ? 50 : 0;
     const span = Math.max(box.height / Math.max(1, h-toolbar), width / w);
-    camera.top = span * (h + toolbar) / 2;
-    camera.bottom = -span * (h - toolbar) / 2;
+    const padding = model.regional ? 0 : toolbar;
+    camera.top = span * (h + padding) / 2;
+    camera.bottom = -span * (h - padding) / 2;
     camera.right = span * w / 2;
     camera.left = -camera.right;
-    camera.updateProjectionMatrix();
+    // Keep the regional toolbar inset constant in screen pixels at any zoom.
+    if (model.regional) camera.setViewOffset(w, h, 0, -toolbar/2, w, h);
+    else camera.updateProjectionMatrix();
     // Supersample small 1x viewports as well, with a bounded render budget.
     const density = movingLeg ? Math.min(1.25, pixelRatio) : Math.min(2, Math.max(pixelRatio, Math.sqrt(1_250_000 / (w * h))));
     renderer.setSize(Math.round(w * density), Math.round(h * density), false);
@@ -634,7 +637,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
   });
   controls.addEventListener('change', () => {
-    if (interacting && model?.extra && !movingLeg) {
+    if (interacting && (model?.extra || model?.regional) && !movingLeg) {
       movingLeg = true;
       resize();
     }
@@ -701,24 +704,46 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     return decoded;
   }
   async function load(asset, layer, signal) {
-    if (cache.has(asset.url)) return cache.get(asset.url);
+    if (cache.has(asset.url)) {
+      const found = cache.get(asset.url);
+      cache.delete(asset.url);
+      cache.set(asset.url, found);
+      return found;
+    }
     const bytes = await readBytes(asset, signal);
     const gltf = await loader.parseAsync(bytes, '');
     const meshes = [];
     gltf.scene.traverse(mesh => {
       if (!mesh.isMesh) return;
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
-      const kind = ['teaching','context','extra','support','routes'].includes(layer) ? byId.get(mesh.name)?.layer : layer;
+      const part = byId.get(mesh.name);
+      const kind = ['teaching','context','extra','support','routes','regional'].includes(layer) ? part?.layer : layer;
+      if (layer === 'regional' && part?.direction) mesh.userData.course = part.direction;
       if (!kind) throw new Error('Unknown tissue');
       mesh.material = tissue(mesh, kind, colorFor(kind, mesh.name));
       mesh.userData.layer = kind;
       meshes.push(mesh);
     });
+    if (layer === 'regional' && (meshes.length !== asset.parts.length || meshes.some((m, i) =>
+      m.name !== asset.parts[i] || m.userData.layer !== asset.layer))) throw new Error('Regional part mismatch');
     if (layer === 'skin') joinSkinNormals(meshes);
     if (!meshes.length) throw new Error('Empty model');
     signal.throwIfAborted();
     cache.set(asset.url, meshes);
     return meshes;
+  }
+  async function regionPacks(packs, signal) {
+    const results = [];
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < packs.length) {
+        signal.throwIfAborted();
+        const i = cursor++;
+        results[i] = await load(packs[i], 'regional', signal);
+      }
+    };
+    await Promise.all(Array.from({length: Math.min(4, packs.length)}, worker));
+    return results;
   }
   async function show(next, layers, signal, sectionRequested, teaching) {
     if (sectionRequested && !cutaway) {
@@ -738,7 +763,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       p.teaching && layers.includes(p.layer))) required.push('teaching');
     const useEdges = teaching && next.spl && !sectionRequested;
     const [sets, edge, contact] = await Promise.all([
-      Promise.all(required.map(async layer => {
+      next.regional ? regionPacks(next.packs, signal) : Promise.all(required.map(async layer => {
         try {
           return await load(next[layer], layer, signal);
         } catch (cause) {
@@ -770,7 +795,26 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     root.clear();
     root.scale.x = next.mirrored ? -1 : 1;
     for (const mesh of active) {
-      if (layers.includes(mesh.userData.layer)) root.add(mesh);
+      if (layers.includes(mesh.userData.layer) && (!next.ids || next.ids.has(mesh.name))) root.add(mesh);
+    }
+    // Cap inactive regional cache by buffer sizes. Current visible packs
+    // stay resident, including a whole-body set explicitly chosen by the user.
+    if (next.regional) {
+      const current = new Set(next.packs.map(asset => asset.url));
+      let free = 20 * 1024 * 1024;
+      for (const [url, meshes] of [...cache].reverse()) {
+        if (current.has(url)) continue;
+        for (const {geometry} of meshes) {
+          free -= geometry.index.array.byteLength;
+          for (const value of Object.values(geometry.attributes)) free -= value.array.byteLength;
+        }
+        if (free >= 0) continue;
+        cache.delete(url);
+        for (const mesh of meshes) {
+          mesh.geometry.dispose();
+          mesh.material.dispose();
+        }
+      }
     }
     // Only keep large SPL geometries for the active density. Never mount
     // two subjects or both resolutions just to swap between them.
@@ -788,7 +832,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       const previous = model;
       model = next;
       region = null;
-      controls.maxZoom = next.extra ? 48 : 12;
+      controls.maxZoom = next.extra || next.regional ? 48 : 12;
       renderer.shadowMap.enabled = Boolean(model.fine);
       if (previous) {
         // Keep the orbit and zoom for direct density comparisons. Each scene
@@ -803,7 +847,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   }
   function style({selected, hidden, solo, opacity, pierce, reveal, labels, highlight, slice, landmark, teaching, preset, atlas}) {
     const cut = slice != null;
-    polished = Boolean(atlas && (teaching || model.context) && !cut);
+    polished = Boolean(atlas && (teaching || model.context || model.regional) && !cut);
     fill.intensity = polished ? 1.15 : model.fine ? 1.04 : 1.25;
     light.intensity = polished ? 2.53 : model.fine ? 2.48 : 2.4;
     rim.intensity = polished ? 1.52 : model.fine ? 1.55 : 1.45;
@@ -865,7 +909,9 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     box.getCenter(controls.target);
     camera.position.copy(controls.target).add(delta);
     controls.update();
-    zoom(.85 * Math.min(camera.right, camera.top) / (radius * camera.zoom));
+    const room = Math.min(camera.right, model.regional
+      ? camera.top * (1 - 50 / Math.max(100, canvas.clientHeight)) : camera.top);
+    zoom(.85 * room / (radius * camera.zoom));
   }
   function surface(id, tibia) {
     const mesh = root.children.find(child => child.name === id);
@@ -894,9 +940,13 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
 }
 
 async function readBytes(asset, signal) {
-  const response = await fetch(asset.url, {signal});
-  if (!response.ok) throw new Error('GLB request failed');
-  let bytes = await response.arrayBuffer();
+  let bytes;
+  if (asset.read) bytes = await asset.read(signal);
+  else {
+    const response = await fetch(asset.url, {signal});
+    if (!response.ok) throw new Error('GLB request failed');
+    bytes = await response.arrayBuffer();
+  }
   // Some static hosts already decode gzip on the wire.
   if (new DataView(bytes).getUint16(0) === 0x1f8b) {
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));

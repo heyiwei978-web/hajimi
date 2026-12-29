@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {publishRegional} from './anatomy-body.mjs';
 import {reorder} from '../js/anatomy-transport.mjs';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
@@ -296,7 +297,8 @@ export function publishAnatomy(directory) {
     else if (name === 'context') context.model.poster = poster;
     else for (const model of Object.values(knee.models)) model[name === 'original' ? 'poster' : 'illustration'] = poster;
   }
-  const data = JSON.stringify({viewer, player, procedures, plates: plates.plates, parts: [...parts, ...knee.parts, ...context.parts], models: manifest.models,
+  const regional = publishRegional(emit, manifest);
+  const data = JSON.stringify({viewer, player, procedures, regional, plates: plates.plates, parts: [...parts, ...knee.parts, ...context.parts], models: manifest.models,
     context: context.model, leg: context.leg,
     detailed: detail.models, specimen: knee.models}).replaceAll('<', '\\u003c');
   const page = new URL('anatomy.html', directory);

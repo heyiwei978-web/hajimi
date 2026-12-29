@@ -1,0 +1,524 @@
+// Independent BP3D 4.0 study. No UM, SPL or surgical transforms enter this scene.
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(globalThis.location?.search);
+const presets = [
+  ['pelvis', '骨盆', p => p.region === 'pelvis'],
+  ['hips', '双髋', p => p.stage === 'lower' && (p.region === 'pelvis' || p.joint === 'hip' || p.layer === 'vessel' && p.bounds[1][1] > .7)],
+  ['lower', '骨盆与双腿', p => p.stage === 'lower'],
+  ['leftleg', '左下肢', p => p.stage === 'lower' && p.side !== 'right'],
+  ['rightleg', '右下肢', p => p.stage === 'lower' && p.side !== 'left'],
+  ['trunk', '躯干与脊柱', p => p.stage === 'trunk' || p.region === 'pelvis'],
+  ['spine', '脊柱', p => p.region === 'spine' || p.id === 'FMA16202'],
+  ['thorax', '胸廓与肩带', p => ['thorax','shoulder','spine'].includes(p.region)],
+  ['upper', '肩带与双臂', p => p.stage === 'upper' || p.region === 'shoulder'],
+  ['leftarm', '左上肢', p => (p.stage === 'upper' || p.region === 'shoulder') && p.side !== 'right'],
+  ['rightarm', '右上肢', p => (p.stage === 'upper' || p.region === 'shoulder') && p.side !== 'left'],
+  ['lefthand', '左手', p => p.region === 'hand' && p.side === 'left'],
+  ['righthand', '右手', p => p.region === 'hand' && p.side === 'right'],
+  ['head', '头颈', p => p.stage === 'head' || p.joint === 'cervical'],
+  ['organs', '胸腹内脏', p => p.layer === 'organ' || p.region === 'thorax' && p.layer === 'bone'],
+  ['all', '全身组合', () => true]
+];
+const tissue = {
+  combined: p => !['skin','organ'].includes(p.layer),
+  bone: p => p.layer === 'bone',
+  superficial: p => p.depth === 'superficial' || p.layer === 'bone',
+  deep: p => p.depth === 'deep' || p.layer === 'bone',
+  routes: p => ['vessel','nerve','bone'].includes(p.layer),
+  organ: p => p.layer === 'organ'
+};
+const matches = {
+  bone: p => p.layer === 'bone',
+  superficial: p => p.depth === 'superficial',
+  deep: p => p.depth === 'deep',
+  routes: p => ['vessel','nerve'].includes(p.layer),
+  organ: p => p.layer === 'organ'
+};
+const stageName = {lower: '骨盆与下肢', trunk: '躯干', upper: '上肢', head: '头颈', organs: '内脏'};
+const nav = {spl: '', leg: '?atlas=leg', leftleg: '?atlas=leftleg', context: '?atlas=long',
+  body: '?atlas=skeleton', right: '?structure=FMA24486', left: '?structure=FMA24487'};
+const metric = bytes => (bytes / 1e6).toFixed(2) + ' MB';
+const hex = bytes => [...new Uint8Array(bytes)].map(n => n.toString(16).padStart(2, '0')).join('');
+
+export async function openBundle(file, packs) {
+  const prefix = new DataView(await file.slice(0, 8).arrayBuffer());
+  const n = prefix.getUint32(4, true);
+  if (prefix.getUint32(0) !== 0x41424131 || !n || n > 500000) throw new Error('Header');
+  const entries = JSON.parse(await file.slice(8, 8+n).text());
+  if (!Array.isArray(entries) || entries.length !== packs.length) throw new Error('Count');
+  const expected = new Map(packs.map(p => [p.sha256, p.bytes]));
+  let offset = 8+n;
+  const blobs = new Map();
+  for (const [hash, bytes] of entries) {
+    if (expected.get(hash) !== bytes || !expected.has(hash) || blobs.has(hash)) throw new Error('Pack');
+    blobs.set(hash, file.slice(offset, offset+bytes));
+    offset += bytes;
+  }
+  if (offset !== file.size) throw new Error('Size');
+  return blobs;
+}
+
+export async function checkedBytes(pack, signal, bundle) {
+  const blob = bundle?.get(pack.sha256);
+  const data = blob ? await blob.arrayBuffer() : await fetch(pack.url, {
+    signal, credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer'
+  }).then(response => {
+    if (!response.ok || Number(response.headers.get('content-length')) > pack.bytes) throw new Error('Asset unavailable');
+    return response.arrayBuffer();
+  });
+  signal.throwIfAborted();
+  if (data.byteLength !== pack.bytes || hex(await crypto.subtle.digest('SHA-256', data)) !== pack.sha256) {
+    throw new Error('Unverified bytes');
+  }
+  return data;
+}
+
+function frame(list) {
+  const box = [0,1,2].map(i => [Math.min(...list.map(p => p.bounds[0][i])), Math.max(...list.map(p => p.bounds[1][i]))]);
+  const center = box.map(([a,b]) => (a+b)/2);
+  const [width, height, depth] = box.map(([a,b]) => b-a);
+  return {center, width: Math.hypot(width, depth) * 1.08, height: height * 1.11};
+}
+
+function marker(id, name, u, v) {
+  const mark = $('marker');
+  mark.hidden = true;
+  if (!id || u === undefined) return;
+  const w = $('volume').clientWidth, h = $('volume').clientHeight;
+  const x = u*w, y = v*h, width = Math.min(w-24, name.length*13 + 20);
+  const right = x < w * .48, left = right ? w-width-12 : 12;
+  const end = right ? left : left+width;
+  const cy = Math.max(75, Math.min(h-(right ? 164 : 48), y + (y < h/2 ? -46 : 46)));
+  mark.querySelector('circle').setAttribute('cx', x);
+  mark.querySelector('circle').setAttribute('cy', y);
+  mark.querySelector('polyline').setAttribute('points', [x,y,(x+end)/2,cy,end,cy].join(' '));
+  mark.querySelector('g').setAttribute('transform', 'translate(' + left + ',' + (cy-14) + ')');
+  mark.querySelector('rect').setAttribute('width', width);
+  mark.querySelector('text').textContent = name;
+  mark.hidden = false;
+}
+
+function swatch(color) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('width',12);
+  svg.setAttribute('height',12);
+  const dot = document.createElementNS(svg.namespaceURI, 'circle');
+  dot.setAttribute('cx',6);
+  dot.setAttribute('cy',6);
+  dot.setAttribute('r',5);
+  dot.setAttribute('fill','#' + color.toString(16).padStart(6,'0'));
+  svg.append(dot);
+  return svg;
+}
+
+export async function start(config, viewer, layerNames, palette, atlasPalette) {
+  for (const button of document.querySelectorAll('[data-view]')) {
+    button.setAttribute('aria-pressed','false');
+    button.onclick = () => location.assign('/anatomy' + nav[button.dataset.view]);
+  }
+  $('mri').onclick = () => location.assign('/anatomy?atlas=mri');
+  $('wholeAtlas').setAttribute('aria-pressed','true');
+  const response = await fetch(config.url);
+  if (!response.ok) throw new Error('No catalogue');
+  const {parts, packs} = await response.json();
+  const byId = new Map(parts.map(p => [p.id, p]));
+  const regions = presets.filter(([id,,test]) => {
+    if (['trunk','spine','thorax','upper','leftarm','rightarm','head','organs'].includes(id)) {
+      const stage = ({spine:'trunk', thorax:'trunk', leftarm:'upper', rightarm:'upper'})[id] || id;
+      if (!parts.some(p => p.stage === stage)) return false;
+    }
+    return parts.some(test);
+  });
+  const initial = byId.get(params.get('structure'));
+  const area = $('bodyRegion'), depth = $('bodyDepth');
+  const events = $('stageStatus'), info = $('modelInfo'), canvas = $('volume');
+  const panel = canvas.closest('.ana-screen'), stage = panel.parentElement;
+  const filter = $('filter'), orient = $('angle'), dialog = $('theatre');
+  const labels = {...layerNames, organ:'内脏', tendon:'肌腱', membrane:'膜', fascia:'筋膜'};
+  const state = {atlas:true, solo:false, opacity:new Map(), hidden:new Set(), labels:true, highlight:null,
+    selected:null, reveal:false, pierce:false, teaching:false};
+  const color = (layer, id) => {
+    const p = byId.get(id);
+    if (layer === 'organ') return p?.color || 0xbb6962;
+    return (state.atlas ? atlasPalette : palette)[p?.vein ? 'vein' : layer] ?? 0xadc7c6;
+  };
+  let mode = params.get('source') === 'bp' ? 'source' : 'display';
+  let scene, controller, local, box, regional = [], active = [], layers = new Set();
+  let running = false, visible = false, depthLimit, requestedAngle = 'front';
+  let canFetch = config.ready || ['127.0.0.1','localhost','[::1]'].includes(location.hostname);
+  const show = p => active.includes(p) && !state.hidden.has(p.id) && (!state.solo || state.selected === p.id);
+  const pressed = (id, value) => $(id).setAttribute('aria-pressed', String(value));
+  const areaName = () => area.selectedOptions[0].textContent;
+  for (const [id,name] of regions) area.add(new Option(name,id));
+  for (const asset of packs) {
+    asset.url = '/api/anatomy-model?sha=' + asset.sha256;
+    asset.read = signal => checkedBytes(asset, signal, local);
+  }
+  $('anatomyMain').setAttribute('data-regional','');
+  $('bodyBar').hidden = info.hidden = $('limits').hidden = false;
+  $('quality').setAttribute('aria-label','肌肉展示面与源面对照');
+  $('fine').textContent = '展示面';
+  $('lite').textContent = '源面';
+  $('filter').placeholder = '全身搜索 · 中文、英文或 ID';
+  $('footAngles').hidden = $('surfaces').hidden = true;
+  $('sides').label = '侧面';
+  orient.querySelector('[value="lateral"]').textContent = '右侧观';
+  orient.querySelector('[value="medial"]').textContent = '左侧观';
+  orient.querySelector('[value="quarter"]').hidden = false;
+  $('finishNote').textContent = '教学材质 · 肌肉纹理按形状主轴示意 · 待医学审核';
+  $('orientation').textContent = '分区图谱';
+  $('membrane').textContent = '膜';
+  $('focusKnee').textContent = '聚焦所选结构';
+  $('textOnly').querySelector('div').hidden = true;
+  const buttons = [...$('layers').querySelectorAll('button')];
+  const search = new Map(parts.map(p => [p.id, [p.zh,p.en,p.id,p.representation,p.aliases,...p.elements].join(' ').toLowerCase()]));
+
+  function list() {
+    const query = filter.value.trim().toLowerCase();
+    const matches = query ? parts.filter(p => search.get(p.id).includes(query)) : regional;
+    const all = $('parts'), scroll = all.scrollTop, frag = document.createDocumentFragment();
+    $('count').textContent = (query ? '全身 · ' : '') + matches.length + ' 项';
+    for (const [layer, label] of Object.entries(labels)) {
+      const group = matches.filter(p => p.layer === layer);
+      if (!group.length) continue;
+      const heading = document.createElement('h3');
+      heading.textContent = label + ' · ' + group.length;
+      frag.append(heading);
+      for (const p of group) {
+        const button = document.createElement('button');
+        button.dataset.id = p.id;
+        button.setAttribute('aria-current',String(state.selected === p.id));
+        const name = document.createElement('small'), tag = document.createElement('span');
+        name.lang = 'en';
+        name.textContent = p.en;
+        tag.textContent = !regional.includes(p) ? '转到' : !show(p) ? '未显示' : state.selected === p.id ? '已选' : '';
+        button.append(swatch(color(layer,p.id)),p.zh,name,tag);
+        frag.append(button);
+      }
+    }
+    if (!matches.length) {
+      const note = document.createElement('p');
+      note.textContent = '未收录匹配项。可试用英文原名或 FMA 编号。';
+      frag.append(note);
+    }
+    all.replaceChildren(frag);
+    all.scrollTop = scroll;
+  }
+
+  function detail() {
+    const p = byId.get(state.selected);
+    $('partName').textContent = $('textName').textContent = p.zh;
+    $('partEnglish').textContent = $('textEnglish').textContent = p.en;
+    $('detailType').textContent = stageName[p.stage] + ' / ' + labels[p.layer] +
+      (p.depth === 'deep' ? ' · 深组' : p.depth === 'superficial' ? ' · 浅组' : '') +
+      (show(p) ? '' : ' · 未显示');
+    $('fma').textContent = p.id;
+    $('representation').textContent = p.representation;
+    $('elements').textContent = p.elements.join(' · ');
+    const notes = [];
+    if (p.held) notes.push('已隔离侧别信息冲突的源片段。');
+    if (p.region === 'pelvis' && p.aliases) notes.push('髂骨、坐骨、耻骨与髋臼位于同一髋骨网格，不能单独剥离。');
+    if (p.layer === 'muscle') {
+      if (mode === 'display') {
+        notes.push('局部修整肌肉交界以减少穿插，可选「源面」对照。');
+        if (p.volumeRatio != null && p.volumeRatio < .9) notes.push('网格体积估计约保留 ' + (100*p.volumeRatio).toFixed(1) + '%。');
+        if (p.shapeFlags?.length) notes.push(p.shapeFlags.join('、') + '。');
+      }
+      notes.push('深浅分组与沿形状主轴生成的纹理仅供观察。');
+    } else if (['vessel','nerve'].includes(p.layer)) {
+      notes.push('按源面显示，交会、分支及连续性待复核。');
+    }
+    notes.push('BodyParts3D 4.0 · 独立坐标，不与左右腿教学模型叠加。');
+    $('scope').textContent = notes.join('');
+    $('hidePart').textContent = show(p) ? '隐藏' : '显示';
+    $('solo').textContent = state.solo ? '退出单显' : '单独显示';
+    pressed('solo',state.solo);
+    $('alpha').value = state.opacity.get(p.id) ?? 100;
+    $('alphaValue').textContent = $('alpha').value + '%';
+  }
+
+  function draw() {
+    const enabled = visible && !running;
+    $('orientation').hidden = $('textOnly').hidden = visible;
+    $('partTools').hidden = $('focusKnee').hidden = !enabled;
+    $('focusKnee').disabled = !show(byId.get(state.selected));
+    for (const key of ['angle','labels','finish','expand']) $(key).hidden = !enabled;
+    panel.querySelector('.ana-camera').hidden = !enabled;
+    $('finish').textContent = state.atlas ? '纯色' : '材质';
+    $('expandedSource').textContent = areaName() + ' · BP3D 4.0 · ' + (mode === 'source' ? '源面' : '展示面');
+    pressed('labels',state.labels);
+    pressed('fine',mode === 'display');
+    pressed('lite',mode === 'source');
+    $('quality').hidden = !regional.some(p => p.layer === 'muscle');
+    for (const button of buttons) {
+      button.hidden = !regional.some(p => p.layer === button.id);
+      pressed(button.id,layers.has(button.id));
+      button.disabled = layers.size === 1 && layers.has(button.id);
+    }
+    $('peel').hidden = !enabled || !layers.has('skin');
+    $('pierce').hidden = !enabled || !layers.has('bone') || layers.size === 1 || state.solo;
+    pressed('pierce', state.pierce);
+    $('marker').hidden = true;
+    list();
+    detail();
+    if (enabled) scene.style(state);
+  }
+
+  function resetAngle(angle) {
+    requestedAngle = angle;
+    orient.value = angle;
+    if (visible) scene.orient(angle,'right',null,box);
+  }
+
+  function adjustSelection() {
+    if (!active.some(p => p.id === state.selected)) {
+      state.selected = (active.find(p => p.id === 'FMA16586') || active[0]).id;
+      state.highlight = null;
+      state.solo = false;
+    }
+  }
+
+  async function load(reset = false) {
+    controller?.abort();
+    controller = new AbortController();
+    const {signal} = controller;
+    active = regional.filter(p => layers.has(p.layer) && (!depthLimit || p.layer !== 'muscle' || p.depth === depthLimit));
+    if (!active.length) {
+      depthLimit = null;
+      active = regional.filter(p => layers.has(p.layer));
+    }
+    adjustSelection();
+    const ids = new Set(active.map(p => p.id));
+    const required = packs.filter(pack => (pack.version === 'shared' || pack.version === mode) &&
+      pack.parts.some(id => ids.has(id)));
+    const size = metric(required.reduce((sum, p) => sum + p.bytes, 0));
+    info.textContent = areaName() + ' · ' + active.length + ' 项 · ' + size + ' · ' +
+      (local ? '本地分包' : 'BP3D 4.0') + ' · 待医学审核';
+    running = true;
+    if (reset) visible = false;
+    canvas.hidden = !visible;
+    events.textContent = '载入分包…';
+    draw();
+    if (!local && !canFetch) {
+      events.textContent = '';
+      info.textContent = '云端分包尚未核验。可用「本地包」选择配套 .a3d 文件，仅读取本机内容。';
+      $('nextPart').parentElement.hidden = false;
+      $('previousPart').textContent = '打开本地包';
+      $('nextPart').textContent = '尝试云端';
+      running = false;
+      return;
+    }
+    $('nextPart').parentElement.hidden = true;
+    try {
+      if (!scene) {
+        const {makeViewer} = await import(viewer);
+        signal.throwIfAborted();
+        scene = makeViewer(canvas,id => {
+          if (!running && id) choose(byId.get(id),false);
+        }, () => {
+          controller?.abort();
+          visible = running = false;
+          canvas.hidden = true;
+          events.textContent = '三维环境已中断，请刷新。';
+          draw();
+        }, (id,u,v) => marker(state.labels && id, byId.get(id)?.zh, u,v),
+        () => { orient.value = requestedAngle = 'free'; }, color, byId);
+      }
+      if (reset || !box) box = frame(area.value === 'hips' ? regional.filter(p => p.region === 'pelvis') : regional);
+      const model = {...box, fine:true, regional:true, packs:required, ids};
+      await scene.show(model,[...layers],signal,false,false);
+      signal.throwIfAborted();
+      visible = true;
+      running = canvas.hidden = false;
+      events.textContent = '';
+      if (reset) resetAngle(requestedAngle === 'free' ? 'front' : requestedAngle);
+      draw();
+    } catch (error) {
+      if (signal.aborted) return;
+      controller.abort();
+      canvas.hidden = true;
+      running = visible = false;
+      events.textContent = '';
+      const problem = local ? '本地分包校验或三维载入失败' : '分包或三维环境不可用';
+      info.textContent = problem + '。目录仍可查阅，可重新选择 .a3d 文件或重试。';
+      $('nextPart').parentElement.hidden = false;
+      $('previousPart').textContent = '打开本地包';
+      $('nextPart').textContent = '重试';
+      draw();
+    }
+  }
+
+  function setDepth(name) {
+    if (!Object.hasOwn(tissue,name) || !regional.some(tissue[name]) ||
+        (matches[name] && !regional.some(matches[name]))) name = 'combined';
+    if (!regional.some(tissue[name])) name = 'organ';
+    depth.value = name;
+    layers = new Set(regional.filter(tissue[name]).map(p => p.layer));
+    depthLimit = ['superficial','deep'].includes(name) ? name : null;
+    state.hidden.clear();
+    state.opacity.clear();
+    if (name === 'routes') {
+      for (const p of regional) if (p.layer === 'bone') state.opacity.set(p.id,20);
+    }
+    state.solo = state.reveal = state.pierce = false;
+    state.highlight = null;
+  }
+
+  function configure(region, name, part) {
+    const entry = regions.find(([id]) => id === region) || regions[0];
+    area.value = entry[0];
+    regional = parts.filter(entry[2]);
+    for (const option of depth.options) {
+      const test = matches[option.value];
+      option.hidden = test ? !regional.some(test) : false;
+    }
+    setDepth(name || (area.value === 'organs' ? 'organ' : 'combined'));
+    state.selected = part?.id || null;
+    if (part) {
+      if (!layers.has(part.layer) || (part.depth && depthLimit && part.depth !== depthLimit)) {
+        depthLimit = null;
+        depth.value = 'custom';
+      }
+      layers.add(part.layer);
+      state.highlight = part.id;
+      state.reveal = part.layer !== 'skin';
+    }
+    $('parts').scrollTop = 0;
+  }
+
+  function where(p) {
+    if (p.layer === 'skin') return 'all';
+    if (p.region === 'hand') return p.side + 'hand';
+    if (p.stage === 'upper' && ['left','right'].includes(p.side)) return p.side + 'arm';
+    if (p.region === 'pelvis') return 'pelvis';
+    if (p.region === 'leg') return p.side + 'leg';
+    return p.stage;
+  }
+
+  async function choose(p, fromList) {
+    if (!p) return;
+    const change = !regional.includes(p);
+    const wasSolo = state.solo;
+    if (change) configure(where(p), null, p);
+    if (!layers.has(p.layer) || (depthLimit && p.layer === 'muscle' && p.depth !== depthLimit)) {
+      layers.add(p.layer);
+      depthLimit = null;
+      depth.value = 'custom';
+    }
+    state.hidden.delete(p.id);
+    state.selected = state.highlight = p.id;
+    state.solo = state.pierce = false;
+    state.reveal = fromList && p.layer !== 'skin' && layers.size > 1;
+    if (running || change || !active.includes(p)) await load(change);
+    else {
+      if (wasSolo) resetAngle(requestedAngle);
+      draw();
+    }
+    if (fromList && matchMedia('(max-width:999px)').matches) $('anatomyMain').scrollIntoView();
+    if (!fromList && !filter.value) {
+      const row = $('parts').querySelector('[aria-current=true]');
+      if (row) $('parts').scrollTop = row.offsetTop - row.parentElement.offsetTop - 60;
+    }
+  }
+
+  function selectRegion() {
+    filter.value = '';
+    configure(area.value);
+    requestedAngle = 'front';
+    load(true);
+  }
+  area.onchange = selectRegion;
+  depth.onchange = () => {
+    setDepth(depth.value);
+    load(true);
+  };
+  $('filter').oninput = () => { $('parts').scrollTop = 0; list(); };
+  $('parts').onclick = event => {
+    const id = event.target.closest('button')?.dataset.id;
+    if (id) choose(byId.get(id),true);
+  };
+  $('lookup').onclick = () => { filter.focus(); filter.select(); };
+  $('restore').onclick = selectRegion;
+  $('homeView').onclick = () => {
+    state.solo = state.reveal = state.pierce = false;
+    resetAngle('front');
+    draw();
+  };
+  $('focusKnee').onclick = () => { if (visible) scene.fit(state.selected); };
+  $('larger').onclick = () => scene.zoom(1.25);
+  $('smaller').onclick = () => scene.zoom(.8);
+  orient.onchange = () => resetAngle(orient.value);
+  $('labels').onclick = () => { state.labels = !state.labels; draw(); };
+  $('finish').onclick = () => { state.atlas = !state.atlas; draw(); };
+  $('expand').onclick = () => {
+    if (dialog.open) return dialog.close();
+    dialog.prepend(panel);
+    $('expand').textContent = '收起';
+    dialog.showModal();
+    $('expand').focus({preventScroll:true});
+  };
+  dialog.onclose = () => {
+    stage.prepend(panel);
+    $('expand').textContent = '展开';
+    $('expand').focus({preventScroll:true});
+  };
+  $('pierce').onclick = () => {
+    state.pierce = !state.pierce;
+    state.reveal = false;
+    draw();
+  };
+  $('peel').onclick = () => $('skin').click();
+  $('alpha').oninput = () => {
+    state.opacity.set(state.selected,Number($('alpha').value));
+    $('alphaValue').textContent = $('alpha').value + '%';
+    scene.style(state);
+  };
+  $('hidePart').onclick = () => {
+    state.reveal = state.solo = false;
+    if (state.hidden.has(state.selected)) state.hidden.delete(state.selected);
+    else state.hidden.add(state.selected);
+    draw();
+  };
+  $('solo').onclick = () => {
+    state.hidden.delete(state.selected);
+    state.reveal = state.pierce = false;
+    state.solo = !state.solo;
+    draw();
+    if (state.solo) scene.fit(state.selected);
+    else resetAngle(requestedAngle);
+  };
+  for (const btn of buttons) btn.onclick = () => {
+    if (layers.has(btn.id)) {
+      if (layers.size === 1) return;
+      layers.delete(btn.id);
+    } else layers.add(btn.id);
+    depth.value = 'custom';
+    state.reveal = state.solo = state.pierce = false;
+    load();
+  };
+  for (const [id, variant] of [['fine','display'],['lite','source']]) $(id).onclick = () => {
+    if (variant === mode) return;
+    mode = variant;
+    load();
+  };
+  $('openBundle').onclick = $('previousPart').onclick = () => $('bodyBundle').click();
+  $('nextPart').onclick = () => { canFetch = true; load(true); };
+  $('bodyBundle').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = '';
+    try {
+      local = await openBundle(file, packs);
+      await load(true);
+    } catch {
+      info.textContent = '文件不匹配。请使用与本版目录配套的 .a3d 文件。此前的选择已保留。';
+    }
+  };
+  const requested = params.get('region');
+  const id = initial && !regions.find(([id,,test]) => id === requested && test(initial)) ? where(initial) : requested;
+  configure(id,params.get('layers'),initial);
+  const angle = params.get('angle');
+  if (['front','back','lateral','medial','quarter'].includes(angle)) requestedAngle = angle;
+  await load(true);
+}
