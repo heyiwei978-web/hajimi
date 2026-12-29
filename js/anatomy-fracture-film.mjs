@@ -39,16 +39,17 @@ export function projectionSet(root,outlines=[]) {
     materials.set(key,m);
     return m;
   }
-  const soft = outlines.map(({geometry,driver,source})=>{
+  const soft = outlines.map(({geometry,driver,source,regions})=>{
     if (!geometry || !driver) throw new Error('Missing projection outline '+source);
     const mesh = new T.Mesh(geometry,material('soft'));
     mesh.name = source;
     mesh.matrixAutoUpdate = false;
     scene.add(mesh);
-    return {mesh,driver};
+    return {mesh,driver,regions};
   });
-  function sync() {
-    for (const {mesh,driver} of soft) {
+  function sync(region) {
+    for (const {mesh,driver,regions} of soft) {
+      mesh.visible = !regions || regions.includes(region);
       mesh.matrix.copy(driver.matrixWorld);
       mesh.matrixWorldNeedsUpdate = true;
     }
@@ -115,7 +116,7 @@ export function fluoroscope(renderer,scene,spec,outlines) {
   output.add(new T.Mesh(new T.PlaneGeometry(2,2),film));
   return (mode,alpha,w,h,region,fraction=1)=>{
     if (!mode || alpha<=.001) return [];
-    sync();
+    sync(region);
     const area = region ? spec.regions[region] : spec;
     const focus = vector(area.focus);
     const positions = area.views || spec.views;

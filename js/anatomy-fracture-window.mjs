@@ -2,10 +2,12 @@ import * as T from 'three';
 import {instrument, ribbon} from './anatomy-instruments.mjs';
 import {finish} from './anatomy-studio.mjs';
 import {tissue, weave} from './anatomy-tissue.mjs';
+import {jointCapsule} from './anatomy-fracture-capsule.mjs';
 
 // Local teaching section (+Z outwards). Profiles are illustrative, not a
 // patient segmentation, a measurement scale or a prescribed access route.
 const phases = ['skin','fat','fascia','muscle','deep','hold','closeDeep','closeSkin'];
+const jointPhases = ['skin','fat','fascia','muscle','capsule','closeCapsule','closeDeep','closeSkin'];
 const roles = ['skin','fat','fascia','muscle','periosteum'];
 const z = [0,-2.58,-6.43,-7.38,-10.87];
 const depth = [2.18,3.38,.42,2.84,.28];
@@ -433,9 +435,9 @@ function sweep(t,n,pose,side=1) {
 
 // A pulled strand is grown along its centreline, followed by two small
 // turns and a short free end. Its bite points follow the actual moving lips.
-function suture(parent,p,deep,num,material) {
+function suture(parent,p,deep,num,material,capsule) {
   const k=deep ? 2 : 0;
-  const u=deep ? 0 : num ? -.36 : .36;
+  const u=capsule ? capsule.bites[num] : deep ? 0 : num ? -.36 : .36;
   const y=p.y+p.half*u;
   const rows=43,segments=7;
   const g=new T.BufferGeometry();
@@ -448,13 +450,13 @@ function suture(parent,p,deep,num,material) {
   }
   g.setIndex(faces);
   const mesh=new T.Mesh(g,material);
-  mesh.name='window-stitch-'+p.i+'-'+(deep?'fascia':num);
-  mesh.userData={role:'suture',partOf:mesh.name,contact:roles[k]};
+  mesh.name='window-stitch-'+p.i+'-'+(capsule?'capsule-'+num:deep?'fascia':num);
+  mesh.userData={role:'suture',partOf:mesh.name,contact:capsule?'capsule':roles[k]};
   mesh.frustumCulled=false;
   parent.add(mesh);
   let last,tip;
   return ()=>{
-    const cursor=deep ? p.state.deep : p.state.stitch-num;
+    const cursor=capsule ? capsule.cursor-num : deep ? p.state.deep : p.state.stitch-num;
     const draw=stroke(cursor,.10,.49);
     const knot=stroke(cursor,.55,.79);
     const tension=stroke(cursor,.43,.78);
@@ -462,8 +464,9 @@ function suture(parent,p,deep,num,material) {
     // back against its knot before the fat lips return over the fascia.
     const seated=deep ? ease(cursor,.92,1.10) : 0;
     const r=row(p,u,1);
-    const gap=r.gap[k]+(deep ? .22 : .58+depth[0]*Math.sin(.817*r.roll));
-    const top=z[k]+wound(p.x,y)+(deep ? .21*r.film : 1.03*r.roll)+.14;
+    const anchor=capsule && capsule.anchor(u);
+    const gap=anchor ? anchor.gap : r.gap[k]+(deep ? .22 : .58+depth[0]*Math.sin(.817*r.roll));
+    const top=anchor ? anchor.top : z[k]+wound(p.x,y)+(deep ? .21*r.film : 1.03*r.roll)+.14;
     const key=[gap,top,draw,knot,tension,seated].join('|');
     if (key===last) return tip;
     last=key;
@@ -507,7 +510,7 @@ function suture(parent,p,deep,num,material) {
   };
 }
 
-function operate(root,cells) {
+function operate(root,cells,capsule) {
   const n=cells.length;
   const centre=[cells.reduce((a,p)=>a+p.x,0)/n,cells.reduce((a,p)=>a+p.y,0)/n,-3.3];
   const knife=blade(root), pinch=forceps(root), driver=holder(root);
@@ -516,6 +519,8 @@ function operate(root,cells) {
   const blue=new T.MeshStandardMaterial({color:0x10496d,roughness:.53,side:T.DoubleSide});
   const deepThreads=cells.map(p=>suture(root,p,true,0,blue));
   const skinThreads=cells.flatMap(p=>[0,1].map(k=>suture(root,p,false,k,blue)));
+  const capsuleThreads=capsule?.bites.map((_,i)=>suture(root,cells[0],true,i,blue,capsule));
+  const muscleName=capsule ? '肌束示意' : '肌间隙';
   const blueInk='#9fdcff',warm='#ffe19b';
   function edge(p,k,u,side) {
     const r=row(p,u,side);
@@ -527,6 +532,8 @@ function operate(root,cells) {
   const tag=(text,at,side='left',line=.31,ink=warm)=>[text,at,side,line,null,ink];
   return t=>{
     const labels=[], tools=[];
+    const joint=capsule?.update(t);
+    const jointTips=capsuleThreads?.map(f=>f());
     const tips=deepThreads.map(f=>f());
     const bites=skinThreads.map(f=>f());
     const deep=t>=2;
@@ -577,7 +584,7 @@ function operate(root,cells) {
       if (weight>.45) labels.push(tag('筋膜提起',tent));
       else labels.push(tag(deep ? '深筋膜' : '切口',incision.working ? tip : edge(p,phase,0,-1)));
       if (!deep && p.state.roll>.49) labels.push(tag('皮缘',edge(p,0,.35,1),'right',.65,blueInk));
-      if (deep && p.state.film>.46) labels.push(tag('肌间隙',edge(p,3,.28,1),'right',.67));
+      if (deep && p.state.film>.46) labels.push(tag(muscleName,edge(p,3,.28,1),'right',.67));
     }
     const hooksEnd=.08+.84*(n-1+.69)/n;
     const hooksTime=t<4 ? Math.min(hooksEnd,t-3) : blend(hooksEnd,1,ease(t,6,6.19));
@@ -607,33 +614,51 @@ function operate(root,cells) {
       },side);
       hooks[i].show(hook?.pos,'muscle');
       if (hook && !i) {
-        tools.push('双拉钩');
+        tools.push(capsule && t<4 ? '双拉钩 · 髂胫束区' : '双拉钩');
         focus=hook.target;
         const p=cells[hook.i];
-        labels.push(tag('肌间隙',hook.working ? focus : edge(p,3,hookRow(-1),-1)));
-        if (p.state.hold>.57) labels.push(tag('骨膜边缘',edge(p,4,.18,1),'right',.68,blueInk));
+        labels.push(tag(muscleName,hook.working ? focus : edge(p,3,hookRow(-1),-1)));
+        if (p.state.hold>.57) labels.push(joint ? tag('关节囊',joint.lip,'right',.68,blueInk)
+          : tag('骨膜边缘',edge(p,4,.18,1),'right',.68,blueInk));
       }
     }
     const closing=t>=7;
-    const held=closing ? bites : tips;
-    const stitch=sweep(slot(closing ? 7 : 6,t),held.length,i=>held[i],1);
-    driver.show(stitch?.pos,closing ? 'skin' : 'fascia');
+    const capsuleClosure=joint && t>=5 && t<6;
+    const held=capsuleClosure ? jointTips : closing ? bites : tips;
+    const clock=capsuleClosure ? t-5 : slot(closing ? 7 : 6,t);
+    const stitch=sweep(clock,held.length,i=>held[i],1);
+    driver.show(stitch?.pos,capsuleClosure ? 'capsule' : closing ? 'skin' : 'fascia');
+    if (joint && t>=4 && t<6) {
+      const cut=sweep(t-4,1,()=>joint.tip);
+      knife.show(cut?.pos,'capsule');
+      knife.obj.rotation.set(.16,-.32,-.19);
+      const cutting=cut && t<4.785;
+      const point=cutting ? joint.tip : stitch ? stitch.target : joint.lip;
+      const follow=ease(t,4,4.13)*(1-ease(t,5.9,6));
+      focus=focus.map((v,j)=>blend(v,point[j],follow));
+      labels.length=0;
+      if (cut) tools.push('手术刀');
+      if (!stitch) labels.push(tag(cutting ? '切开关节囊' : '关节囊切缘',point));
+      if (joint.amount>.57 && !stitch) labels.push(tag('平台关节面',joint.floor,'right',.69,blueInk));
+      else if (cut) labels.push(tag('髂胫束区',edge(cells[0],3,.16,1),'right',.69,blueInk));
+    }
     if (stitch) {
-      const cursor=station(slot(closing ? 7 : 6,t),held.length)-stitch.i;
+      const cursor=station(clock,held.length)-stitch.i;
       const rock=stroke(cursor,.10,.47)-stroke(cursor,.5,.78);
       const u=cursor-Math.floor(cursor);
       const approach=stroke(u,.13,.43)-stroke(u,.80,1);
       driver.obj.rotation.z=closing ? -.38+.72*rock : Math.PI/2+.69*(2*approach-1);
-      driver.obj.scale.set(closing ? 1 : .83,closing ? 1 : .80,1);
+      driver.obj.scale.set(closing ? 1 : .83,closing ? 1 : .80,capsuleClosure ? 1.15 : 1);
       tools.push('持针器 · 缝针 · 缝线');
-      focus=stitch.target;
-      labels.push(tag(closing ? '皮肤缝合' : '筋膜缝合',held[stitch.i],'left',.29,blueInk));
+      if (!capsuleClosure) focus=stitch.target;
+      labels.push(tag(capsuleClosure ? '关节囊缝合' : closing ? '皮肤缝合' : '筋膜缝合',
+        held[stitch.i],'left',.29,blueInk));
     }
     if (!focus) {
       const p=cells[t>=6.8 && t<7 ? 0 : n-1];
       const k=t<1 || t>=7 ? 0 : t<2 || t>=6.8 ? 1 : t<3 ? 2 : 3;
       focus=edge(p,k,.14,-1);
-      labels.push(tag(['皮缘','皮下脂肪','深筋膜','肌间隙'][k],focus));
+      labels.push(tag(['皮缘','皮下脂肪','深筋膜',muscleName][k],focus));
     }
     // Travel between stages through a shared framing point, not the
     // off-screen handle. Keep a held pair of hooks steady until removal.
@@ -650,12 +675,22 @@ export function surgicalWindow(spec={}) {
   root.name='surgical-window';
   const cells=ports(spec);
   const tile=weave();
-  const draw=roles.map((_,k)=>surface(root,cells,tile,k));
-  const pose=operate(root,cells);
+  let capsule;
+  if (spec.joint && Object.keys(spec.joint).length) {
+    if (cells.length!==1 || typeof spec.joint!=='object' || Array.isArray(spec.joint)) {
+      throw Error('Expected a single joint window');
+    }
+    const p=cells[0];
+    p.span=4.42;
+    if (Math.min(p.x-p.minX,p.maxX-p.x)<=p.span*2.7+1.7) throw Error('Joint window too narrow');
+    capsule=jointCapsule(root,p,spec.joint,tile);
+  }
+  const draw=(capsule ? roles.slice(0,4) : roles).map((_,k)=>surface(root,cells,tile,k));
+  const pose=operate(root,cells,capsule);
   function update(stage,fraction,lite=false) {
-    const index=phases.indexOf(stage);
+    const index=capsule ? stage==='hold' ? 5 : jointPhases.indexOf(stage) : phases.indexOf(stage);
     if (index<0 || !Number.isFinite(fraction)) throw Error('Invalid window pose');
-    const t=index+clamp(fraction);
+    const t=capsule && stage==='hold' ? 5 : index+clamp(fraction);
     for (const p of cells) {
       const s=p.state=state(t,p.i,cells.length);
       // Keep static layers out of CPU buffer and normal recomputation.

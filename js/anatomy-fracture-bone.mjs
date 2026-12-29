@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {finish} from './anatomy-studio.mjs';
+import {pocket} from './anatomy-fracture-pocket.mjs';
 
 export const vector = a => new T.Vector3(...a);
 export const unit = a => vector(a).normalize();
@@ -209,7 +210,7 @@ function fractureInk(parent,loop,radius) {
 }
 
 export function buildFragments(parent,source,spec) {
-  const cut = fractureSection(source,spec), [shell,bed] = caps(cut,spec);
+  const cut = fractureSection(source,spec), [shell,bed] = spec.pocket ? pocket(cut,spec,0) : caps(cut,spec);
   const groups = [], surfaces = [], ink = [];
   for (const side of [0,1]) {
     const group = new T.Group(), name = spec.ids[side];
@@ -217,8 +218,9 @@ export function buildFragments(parent,source,spec) {
     parent.add(group);
     groups.push(group);
     const outer = painted(cut.sides[side],name+'-cortex','bone','fragment',group,1,spec.source);
-    const rim = painted(side?reversed(shell):shell,name+'-rim','rim','fragment',group);
-    const core = painted(side?reversed(bed):bed,name+'-bed','core','fragment',group);
+    const [edge,inside]=!side ? [shell,bed] : spec.pocket ? pocket(cut,spec,1) : [reversed(shell),reversed(bed)];
+    const rim = painted(edge,name+'-rim','rim','fragment',group);
+    const core = painted(inside,name+'-bed','core','fragment',group);
     // The adjacent faces are not extra cortical shells in projection.
     rim.userData.xray = core.userData.xray = 'soft';
     for (const mesh of [outer,rim,core]) {

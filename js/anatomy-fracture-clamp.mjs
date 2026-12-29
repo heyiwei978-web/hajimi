@@ -65,9 +65,19 @@ export function reductionClamp(parent,spec) {
       Math.max(0,(f-depart)/(end-depart))**3);
     root.position.copy(center).addScaledVector(approach,distance);
     const open = 1-ramp(f,near,grip)+ramp(f,release,depart);
-    for (const {joint,side} of levers) joint.rotation.y=-side*open*.158;
-    const key = center.clone().addScaledVector(approach,distance+pivot*scale);
-    info.labels=[...(info.labels || []),[spec.name,key.toArray(),'left',.58,spec.anchor,'#f6cd8e']];
+    let turn=0;
+    if (spec.displacement) {
+      const keys=spec.displacement;
+      const k=Math.max(0,keys.findLastIndex(([at])=>at<=f));
+      const [a,x]=keys[k], [b,y]=keys[k+1] || keys[k];
+      const delta=.5*(a===b?x:x+(y-x)*ramp(f,a,b));
+      turn=Math.asin((radius+delta/scale)/Math.hypot(pivot,radius))-Math.atan2(radius,pivot);
+      root.position.addScaledVector(cross,-delta).addScaledVector(approach,
+        -scale*(pivot*(1-Math.cos(turn))+radius*Math.sin(turn)));
+    }
+    for (const {joint,side} of levers) joint.rotation.y=-side*(open*.158+turn);
+    const key = root.position.clone().addScaledVector(approach,pivot*scale);
+    info.labels=[...(info.labels || []),[spec.name,key.toArray(),'left',spec.row ?? .58,spec.anchor,'#f6cd8e']];
     info.tools = spec.name+' · '+(open<.05?'轻夹示意':f<grip?'辅助夹持示意':'松开与撤出');
   };
 }

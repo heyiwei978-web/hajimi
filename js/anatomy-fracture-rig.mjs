@@ -6,6 +6,9 @@ import {surgicalWindow} from './anatomy-fracture-window.mjs';
 import {reamingSystem} from './anatomy-fracture-ream.mjs';
 import {nailSystem} from './anatomy-fracture-nail.mjs';
 import {reductionClamp} from './anatomy-fracture-clamp.mjs';
+import {accessPortal,jointFinish} from './anatomy-fracture-pocket.mjs';
+import {elevationSystem} from './anatomy-fracture-elevation.mjs';
+import {plateSystem} from './anatomy-fracture-plate.mjs';
 
 const rad = Math.PI/180;
 const mix = (a,b,x) => a+(b-a)*x;
@@ -206,6 +209,14 @@ export function fractureRig(board,sources) {
     fragments.push({...section,spec});
     if (spec.effects) beds.push(flesh(scene,section.cut,spec,section.groups,clock));
   }
+  if (fx.elevation) {
+    const {port,base,patch,surface}=fx.elevation;
+    const host=nodes.get(base).group;
+    const layers=[base+'-cortex',base+'-to-'+patch+'-rim',base+'-to-'+patch+'-bed'];
+    const portal=layers.map(name=>accessPortal(host.getObjectByName(name),port));
+    if (!portal[0] || !portal[2]) throw new Error('Portal must connect cortex to socket');
+    for (const id of surface.parts) jointFinish(nodes.get(id).group.getObjectByName(id+'-cortex'),surface);
+  }
   for (const b of fx.bones || []) {
     const group = new T.Group();
     group.name = b.id;
@@ -225,6 +236,12 @@ export function fractureRig(board,sources) {
   const nail = fx.nail && nailSystem(fx.nail);
   if (ream) scene.add(ream.root,nail.root);
   const beginNail = shots.findIndex(s=>s.stage==='open');
+  const plate = fx.plate && plateSystem(fx.plate,get(fx.plate.source));
+  const elevation = fx.elevation && elevationSystem(fx.elevation);
+  const plateStart = shots.findIndex(s=>s.stage==='plate');
+  const plateEnd = shots.findLastIndex(s=>s.stage==='plateHole');
+  if (plate) scene.add(plate.root);
+  if (elevation) scene.add(elevation.root);
   const finishNail = shots.findLastIndex(s=>s.stage==='cap');
   const traction = fx.traction && tractionFrame(nodes.get(fx.traction.anchor).group,fx.traction);
   const first = shots.findIndex(shot=>shot.stage==='wire');
@@ -254,9 +271,19 @@ export function fractureRig(board,sources) {
         mesh.material.userData.accent.value = highlight*(mesh.name.endsWith('-rim') ? .62 : .024);
       }
     }
-    let info = {labels:shot.labels,tools:shot.tools || ''};
+    let info = {labels:shot.labels.slice(),tools:shot.tools || ''};
     const cue = shot.cues?.findLast(([at])=>fraction>=at);
     if (cue) info.tools = cue[1];
+    if (plate) {
+      const phase = i<plateStart?'idle':i>plateEnd?'locked':shot.stage;
+      const live = plate.update(phase,fraction,shot);
+      if (i>=plateStart && i<=plateEnd) info = live;
+      else if (phase==='locked' && !shot.window) info.tools=live.tools;
+    }
+    if (elevation) {
+      const phase = i>plateEnd?'locked':shot.stage;
+      elevation.update(phase,fraction,shot,info);
+    }
     for (const apply of clamps) apply(shot,fraction,info);
     if (traction) traction(shot.position?fraction:0);
     if (screws) {

@@ -309,6 +309,48 @@
       "module": "js/anatomy-fracture-nail.mjs",
       "action": "近、远锁定钉独立旋转进给，徒手远端孔透视",
       "first": "fx-femoral-shaft-imn"
+    },
+    {
+      "id": "elevator",
+      "name": "关节面顶棒",
+      "module": "js/anatomy-fracture-elevation.mjs",
+      "action": "经骨窗支撑塌陷块并退出",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "graft-tube",
+      "name": "漏斗式填充器",
+      "module": "js/anatomy-fracture-elevation.mjs",
+      "action": "活塞推进，骨样颗粒经过通道向缺损内散开",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "locking-plate",
+      "name": "外侧支撑钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "按骨面塑形，多孔成形并贴靠",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "locking-screw",
+      "name": "锁定螺钉",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "按导孔轴旋进并落座",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "plate-chuck",
+      "name": "导针夹头",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "旋转推进导针，在孔轴上脱开后退出",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "plate-temp",
+      "name": "钢板暂固定针",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "保持板位，永久固定后按镜头顺序退出",
+      "first": "fx-tibial-plateau-plate"
     }
   ],
   "byProcedure": {
@@ -389,6 +431,70 @@
         "clampSpring": [
           0.31,
           0.9
+        ]
+      }
+    },
+    "fx-tibial-plateau-plate": {
+      "notes": [
+        "灰蓝钛色区分钢板和银色器械，浅金色标识锁定螺钉。",
+        "关节面亮泽仅在原始网格的朝上区域，关节囊和少量浅黄液体用于区分切口深度。",
+        "关节面 top 的第三项为 clearcoat，囊壁与液体的第三项为透明度。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ],
+        "brass": [
+          0.34,
+          0.86
+        ],
+        "grip": [
+          0.36,
+          0.84
+        ],
+        "blue": [
+          0.34,
+          0.86
+        ],
+        "ink": [
+          0.3,
+          0.84
+        ],
+        "chip": [
+          0.77,
+          0
+        ],
+        "capsule": [
+          0.45,
+          0,
+          0.91
+        ],
+        "fluid": [
+          0.35,
+          0,
+          0.7
+        ],
+        "top": [
+          0.25,
+          0,
+          0.4
         ]
       }
     }

@@ -116,8 +116,8 @@ export async function createStage(board,model,canvas,svg,signal,ui) {
   const shadows = lights(renderer,camera);
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   const mark = overlay(svg,nodes);
-  const outlines = (board.fx.projections.tissues || []).map(({source,parent})=>({
-    geometry:sources.get(source),driver:nodes.get(parent).group,source
+  const outlines = (board.fx.projections.tissues || []).map(({source,parent,regions})=>({
+    geometry:sources.get(source),driver:nodes.get(parent).group,source,regions
   }));
   const screen = fluoroscope(renderer,scene,board.fx.projections,outlines);
   const {shots} = board;
