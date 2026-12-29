@@ -1,0 +1,101 @@
+id	representation	en	zh	side	layer	region	joint	depth	aliases	elements
+FMA72669	BP10465	right angular gyrus	右角回	right	organ	cortex				FJ1733
+FMA72670	BP10462	left angular gyrus	左角回	left	organ	cortex				FJ1732
+FMA72717	BP10488	right cingulate gyrus	右扣带回	right	organ	cortex				FJ1740
+FMA72718	BP10471	left cingulate gyrus	左扣带回	left	organ	cortex				FJ1739
+FMA72657	BP10442	right inferior frontal gyrus	右额下回	right	organ	cortex				FJ1745
+FMA72658	BP10475	left inferior frontal gyrus	左额下回	left	organ	cortex				FJ1744
+FMA72687	BP10483	right inferior temporal gyrus	右颞下回	right	organ	cortex				FJ1747
+FMA72688	BP10437	left inferior temporal gyrus	左颞下回	left	organ	cortex				FJ1746
+FMA72977	BP10476	right insula	右岛叶	right	organ	cortex			脑岛	FJ1749
+FMA72978	BP10486	left insula	左岛叶	left	organ	cortex			脑岛	FJ1748
+FMA72689	BP10450	right fusiform gyrus	右梭状回	right	organ	cortex				FJ1784
+FMA72690	BP10449	left fusiform gyrus	左梭状回	left	organ	cortex				FJ1783
+FMA72705	BP10447	right parahippocampal gyrus	右海马旁回	right	organ	cortex				FJ1786
+FMA72706	BP10439	left parahippocampal gyrus	左海马旁回	left	organ	cortex				FJ1785
+FMA72655	BP10461	right middle frontal gyrus	右额中回	right	organ	cortex				FJ1788
+FMA72656	BP10463	left middle frontal gyrus	左额中回	left	organ	cortex				FJ1787
+FMA72685	BP10448	right middle temporal gyrus	右颞中回	right	organ	cortex				FJ1790
+FMA72686	BP10446	left middle temporal gyrus	左颞中回	left	organ	cortex				FJ1789
+FMA72975	BP10440	right occipital lobe	右枕叶	right	organ	cortex				FJ1792
+FMA72976	BP10477	left occipital lobe	左枕叶	left	organ	cortex				FJ1791
+FMA256194	BP5675	orbital gyrus	眶回（源分组）	both	organ	cortex				FJ1793,FJ1794
+FMA72665	BP10480	right postcentral gyrus	右中央后回	right	organ	cortex				FJ1798
+FMA72666	BP10473	left postcentral gyrus	左中央后回	left	organ	cortex				FJ1797
+FMA72661	BP10459	right precentral gyrus	右中央前回	right	organ	cortex				FJ1801
+FMA72662	BP10466	left precentral gyrus	左中央前回	left	organ	cortex				FJ1800
+FMA72653	BP10457	right superior frontal gyrus	右额上回	right	organ	cortex				FJ1834
+FMA72654	BP10453	left superior frontal gyrus	左额上回	left	organ	cortex				FJ1833
+FMA72671	BP10460	right superior parietal lobule	右顶上小叶	right	organ	cortex				FJ1836
+FMA72672	BP10458	left superior parietal lobule	左顶上小叶	left	organ	cortex				FJ1835
+FMA72800	BP10484	anterior part of right superior temporal gyrus	右颞上回前部	right	organ	cortex				FJ1838
+FMA72801	BP10464	anterior part of left superior temporal gyrus	左颞上回前部	left	organ	cortex				FJ1837
+FMA72804	BP10433	posterior part of right superior temporal gyrus	右颞上回后部	right	organ	cortex				FJ1840
+FMA72805	BP10444	posterior part of left superior temporal gyrus	左颞上回后部	left	organ	cortex				FJ1839
+FMA72667	BP10469	right supramarginal gyrus	右缘上回	right	organ	cortex				FJ1842
+FMA72668	BP10438	left supramarginal gyrus	左缘上回	left	organ	cortex				FJ1841
+FMA260791	BP10430	white matter of right cerebral hemisphere	右大脑半球白质	right	organ	core				FJ1806
+FMA260794	BP10423	white matter of left cerebral hemisphere	左大脑半球白质	left	organ	core				FJ1758
+FMA86464	BP6576	corpus callosum	胼胝体	midline	organ	core				FJ1742
+FMA61961	BP6578	anterior commissure	前连合	midline	organ	core			前联合	FJ1734
+FMA62072	BP6553	posterior commissure	后连合	midline	organ	core			后联合	FJ1799
+FMA72906	BP10445	right internal capsule	右内囊	right	organ	core				FJ1751
+FMA72907	BP10456	left internal capsule	左内囊	left	organ	core				FJ1750
+FMA61970	BP6551	commissure of fornix of forebrain	穹窿连合	midline	organ	core			穹隆连合 穹窿联合	FJ1741
+FMA72924	BP10452	right fornix of forebrain	右穹窿	right	organ	core				FJ1804
+FMA72925	BP10472	left fornix of forebrain	左穹窿	left	organ	core				FJ1756
+FMA72713	BP10432	right hippocampus	右海马	right	organ	core				FJ1807
+FMA72714	BP10455	left hippocampus	左海马	left	organ	core				FJ1759
+FMA72826	BP10425	right caudate nucleus	右尾状核	right	organ	core				FJ1802
+FMA72827	BP10482	left caudate nucleus	左尾状核	left	organ	core				FJ1754
+FMA72828	BP10426	right putamen	右壳核	right	organ	core			豆状核 壳	FJ1823
+FMA72829	BP10474	left putamen	左壳核	left	organ	core			豆状核 壳	FJ1776
+FMA72830	BP10481	right globus pallidus	右苍白球	right	organ	core				FJ1805
+FMA72831	BP10485	left globus pallidus	左苍白球	left	organ	core				FJ1757
+FMA72832	BP10478	right amygdala	右杏仁体	right	organ	core			杏仁核	FJ1829
+FMA72833	BP10428	left amygdala	左杏仁体	left	organ	core			杏仁核	FJ1753
+FMA61842	BP6580	septum of telencephalon	终脑隔（源名）	midline	organ	core				FJ1832
+FMA61974	BP6563	stria terminalis	终纹（未标侧别部分）	unspecified	organ	core				FJ1825
+FMA72940	BP10422	left stria terminalis	左终纹	left	organ	core				FJ1778
+FMA258714	BP10434	right thalamus	右丘脑	right	organ	core				FJ1827
+FMA258716	BP10487	left thalamus	左丘脑	left	organ	core				FJ1782
+FMA73413	BP10431	right stria medullaris of thalamus	右丘脑髓纹	right	organ	core				FJ1824
+FMA73414	BP10435	left stria medullaris of thalamus	左丘脑髓纹	left	organ	core				FJ1777
+FMA62032	BP6549	habenula	缰（源名）	midline	organ	core				FJ1743
+FMA62008	BP6496	hypothalamus	下丘脑	midline	organ	core				FJ1760,FJ1808
+FMA62327	BP6548	tuber cinereum	灰结节	midline	organ	core				FJ1780,FJ1828
+FMA74877	BP6596	mammillary body	乳头体（源分组）	both	organ	core				FJ1768,FJ1815
+FMA61975	BP6558	lamina terminalis	终板（脑）	midline	organ	core				FJ1764,FJ1812
+FMA62033	BP5525	pineal body	松果体	midline	organ	core				FJ1795
+FMA13889	BP4630	pituitary gland	垂体	midline	organ	core				FJ1796
+FMA73303	BP10429	right lateral geniculate body	右外侧膝状体	right	organ	core				FJ1813
+FMA73304	BP10443	left lateral geniculate body	左外侧膝状体	left	organ	core				FJ1766
+FMA73309	BP7746	right medial geniculate body	右内侧膝状体	right	organ	core				FJ1816
+FMA73310	BP9165	left medial geniculate body	左内侧膝状体	left	organ	core				FJ1816M
+FMA62045	BP5710	optic chiasm	视交叉	midline	organ	core				FJ1771,FJ1818
+FMA62382	BP10467	right optic tract	右视束	right	organ	core				FJ1820
+FMA67936	BP10451	left optic tract	左视束	left	organ	core				FJ1773
+FMA78449	BP10436	right lateral ventricle	右侧脑室	right	organ	ventricles				FJ1814
+FMA78450	BP10468	left lateral ventricle	左侧脑室	left	organ	ventricles				FJ1767
+FMA78454	BP5515	third ventricle	第三脑室	midline	organ	ventricles				FJ1730
+FMA78469	BP5514	fourth ventricle	第四脑室	midline	organ	ventricles				FJ1731
+FMA75351	BP6671	interventricular foramen	室间孔（源分组）	both	organ	ventricles				FJ1752
+FMA61934	BP5507	choroid plexus of cerebral hemisphere	大脑半球脉络丛（源分组）	both	organ	ventricles				FJ1755,FJ1803
+FMA78467	BP5516	cerebral aqueduct	中脑水管	midline	organ	ventricles			大脑导水管	FJ1738
+FMA78497	BP5511	central canal of spinal cord	脊髓中央管（局部）	midline	organ	ventricles				FJ1737
+FMA67944	BP5696	cerebellum	小脑	midline	organ	brainstem				FJ1781,FJ1830
+FMA61993	BP5695	midbrain	中脑	midline	organ	brainstem			脑干	FJ1770,FJ1817
+FMA62394	BP6560	peduncle of midbrain	大脑脚（中脑）	both	organ	brainstem				FJ1774,FJ1821
+FMA83740	BP6669	interpeduncular fossa	脚间窝	midline	organ	brainstem				FJ1763,FJ1811
+FMA67943	BP6545	pons	脑桥	midline	organ	brainstem			脑干	FJ1775,FJ1822
+FMA62004	BP5693	medulla oblongata	延髓	midline	organ	brainstem			脑干	FJ1769,FJ1831
+FMA73463	BP10454	brachium of right inferior colliculus	右下丘臂	right	organ	brainstem				FJ1809
+FMA73464	BP10441	brachium of left inferior colliculus	左下丘臂	left	organ	brainstem				FJ1761
+FMA73434	BP10427	right inferior colliculus	右下丘	right	organ	brainstem				FJ1810
+FMA73435	BP10479	left inferior colliculus	左下丘	left	organ	brainstem				FJ1762
+FMA73422	BP10470	right superior colliculus	右上丘	right	organ	brainstem				FJ1826
+FMA73423	BP10424	left superior colliculus	左上丘	left	organ	brainstem				FJ1779
+FMA58081	BP6492	anterior chamber of right eyeball	右眼前房	right	soft	ocular	orbit			FJ1332
+FMA58082	BP6493	anterior chamber of left eyeball	左眼前房	left	soft	ocular	orbit			FJ1282
+FMA59541	BP6675	right lacrimal lake	右泪湖	right	soft	ocular	orbit			FJ1352
+FMA59542	BP6676	left lacrimal lake	左泪湖	left	soft	ocular	orbit			FJ1301

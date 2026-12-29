@@ -1,0 +1,78 @@
+id	representation	en	zh	side	layer	region	joint	depth	aliases	elements
+FMA13884	BP7815	wall of ventricle	心室壁（整体）	midline	organ	heart	chamber			FJ2428
+FMA9531	BP9267	wall of left atrium	左心房壁	left	organ	heart	chamber			FJ2438
+FMA9457	BP8712	wall of right atrium	右心房壁	right	organ	heart	chamber			FJ2439
+FMA9466	BP8928	cavity of left ventricle	左心室腔	left	organ	heart	chamber			FJ2422
+FMA9291	BP9227	cavity of right ventricle	右心室腔	right	organ	heart	chamber			FJ2423
+FMA9465	BP8719	cavity of left atrium	左心房腔	left	organ	heart	chamber			FJ2425
+FMA11359	BP8677	cavity of right atrium	右心房腔	right	organ	heart	chamber			FJ2424
+FMA7242	BP8614	anterior leaflet of mitral valve	二尖瓣前叶	midline	organ	heart	valve			FJ2420
+FMA7243	BP8834	posterior leaflet of mitral valve	二尖瓣后叶	midline	organ	heart	valve			FJ2432
+FMA7238	BP8711	anterior leaflet of tricuspid valve	三尖瓣前叶	midline	organ	heart	valve			FJ2421
+FMA7239	BP8544	posterior leaflet of tricuspid valve	三尖瓣后叶	midline	organ	heart	valve			FJ2433
+FMA7240	BP8648	septal leaflet of tricuspid valve	三尖瓣隔叶	midline	organ	heart	valve			FJ2436
+FMA7250	BP8601	posterior cusp of pulmonary valve	肺动脉瓣后瓣（源名）	midline	organ	heart	valve			FJ2427
+FMA7253	BP8415	anterior cusp of aortic valve	主动脉瓣前瓣（源名）	midline	organ	heart	valve			FJ2435
+FMA7247	BP9071	left anterior cusp of pulmonary valve	左前瓣（肺动脉瓣源名）	left	organ	heart	valve			FJ2417
+FMA7249	BP9033	right anterior cusp of pulmonary valve	右前瓣（肺动脉瓣源名）	right	organ	heart	valve			FJ2434
+FMA7254	BP8827	left posterior cusp of aortic valve	左后瓣（主动脉瓣源名）	left	organ	heart	valve			FJ2426
+FMA7252	BP7905	right posterior cusp of aortic valve	右后瓣（主动脉瓣源名）	right	organ	heart	valve			FJ2431
+FMA7260	BP9283	anterior papillary muscle of right ventricle	右心室前乳头肌	right	organ	heart	chamber			FJ2419
+FMA7261	BP8146	posterior papillary muscle of right ventricle	右心室后乳头肌	right	organ	heart	chamber			FJ2430
+FMA7262	BP8088	septal papillary muscle of right ventricle	右心室隔侧乳头肌	right	organ	heart	chamber			FJ2437
+FMA7264	BP8949	lateral papillary muscle of left ventricle	左心室外侧乳头肌（源名）	left	organ	heart	chamber			FJ2429
+FMA7265	BP8573	anterolateral head of lateral papillary muscle of left ventricle	左心室外侧乳头肌前外侧头（源名）	left	organ	heart	chamber			FJ2418
+FMA7394	BP7849	trachea	气管	midline	organ	airway	trachea			FJ2541
+FMA7396	BP8386	left main bronchus	左主支气管	left	organ	airway	trachea			FJ2450
+FMA68418	BP8732	right main bronchus proper	右主支气管（固有段）	right	organ	airway	trachea			FJ2539
+FMA68223	BP8229	left apical segmental bronchial tree	左尖段支气管树	left	organ	airway	segment			FJ2444,FJ2460,FJ2461,FJ2462,FJ2463,FJ2464
+FMA68211	BP8086	right apical segmental bronchial tree	右尖段支气管树	right	organ	airway	segment			FJ2454,FJ2520,FJ2521,FJ2522,FJ2523,FJ2524,FJ2525,FJ2526
+FMA68222	BP7924	left anterior segmental bronchial tree	左前段支气管树	left	organ	airway	segment			FJ2443,FJ2467,FJ2468,FJ2469,FJ2471,FJ2472,FJ2473,FJ2474
+FMA68212	BP7982	right anterior segmental bronchial tree	右前段支气管树	right	organ	airway	segment			FJ2453,FJ2509,FJ2510,FJ2511,FJ2512,FJ2513,FJ2514
+FMA68225	BP8694	left posterior segmental bronchial tree	左后段支气管树	left	organ	airway	segment			FJ2447,FJ2465,FJ2466
+FMA68213	BP8644	right posterior segmental bronchial tree	右后段支气管树	right	organ	airway	segment			FJ2458,FJ2515,FJ2516,FJ2517,FJ2518,FJ2519
+FMA68228	BP8416	left superior segmental bronchial tree	左上段支气管树	left	organ	airway	segment			FJ2448,FJ2479,FJ2480,FJ2482,FJ2483,FJ2484,FJ2485
+FMA68216	BP7994	right superior segmental bronchial tree	右上段支气管树	right	organ	airway	segment			FJ2459,FJ2495,FJ2496,FJ2497,FJ2498,FJ2499,FJ2500,FJ2501,FJ2502
+FMA68230	BP8759	left medial basal segmental bronchial tree	左内侧底段支气管树	left	organ	airway	segment			FJ2442,FJ2537
+FMA68218	BP7932	right medial basal segmental bronchial tree	右内侧底段支气管树	right	organ	airway	segment			FJ2456,FJ2488
+FMA68231	BP8011	left anterior basal segmental bronchial tree	左前底段支气管树	left	organ	airway	segment			FJ2535,FJ2536,FJ2538
+FMA68321	BP8250	right anterior basal segmental bronchial tree	右前底段支气管树	right	organ	airway	segment			FJ2452,FJ2493,FJ2494
+FMA68232	BP9045	left lateral basal segmental bronchial tree	左外侧底段支气管树	left	organ	airway	segment			FJ2445,FJ2532,FJ2533,FJ2534
+FMA68220	BP8090	right lateral basal segmental bronchial tree	右外侧底段支气管树	right	organ	airway	segment			FJ2455,FJ2490,FJ2491,FJ2492
+FMA68233	BP8584	left posterior basal segmental bronchial tree	左后底段支气管树	left	organ	airway	segment			FJ2446,FJ2527,FJ2528,FJ2529,FJ2530,FJ2531
+FMA68221	BP7919	right posterior basal segmental bronchial tree	右后底段支气管树	right	organ	airway	segment			FJ2457,FJ2470,FJ2481,FJ2486,FJ2487,FJ2489
+FMA68215	BP7978	lateral segmental bronchial tree	右外侧段支气管树	right	organ	airway	segment			FJ2449,FJ2503,FJ2504,FJ2505
+FMA68214	BP8364	medial segmental bronchial tree	右内侧段支气管树	right	organ	airway	segment			FJ2451,FJ2506,FJ2507,FJ2508
+FMA68226	BP8806	superior lingular bronchial tree	左上舌段支气管树	left	organ	airway	segment			FJ2476,FJ2477,FJ2478,FJ2540
+FMA68227	BP9109	inferior lingular bronchial tree	左下舌段支气管树	left	organ	airway	segment			FJ2441,FJ2475
+FMA13365	BP8727	caudate lobe of liver	肝尾状叶	midline	organ	liver	hepatic			FJ2816
+FMA7202	BP9029	gallbladder	胆囊	midline	organ	liver	biliary			FJ2817
+FMA15739	BP8890	hepatovenous segment ii	肝分块（源号 II）	midline	organ	liver	hepatic			FJ2818
+FMA15741	BP8982	hepatovenous segment iii	肝分块（源号 III）	midline	organ	liver	hepatic			FJ2819
+FMA15742	BP8871	hepatovenous segment iv	肝分块（源号 IV）	midline	organ	liver	hepatic			FJ2820
+FMA15743	BP8976	hepatovenous segment v	肝分块（源号 V）	midline	organ	liver	hepatic			FJ2821
+FMA15744	BP9210	hepatovenous segment vi	肝分块（源号 VI）	midline	organ	liver	hepatic			FJ2822
+FMA15746	BP8866	hepatovenous segment viii	肝分块（源号 VIII，含两片）	midline	organ	liver	hepatic			FJ2823,FJ2824
+FMA7196	BP8804	spleen	脾	midline	organ	gut	visceral			FJ2561
+FMA7131	BP9222	esophagus	食管	midline	organ	gut	visceral			FJ2563
+FMA7148	BP7926	stomach	胃	midline	organ	gut	visceral			FJ2564
+FMA14542	BP8994	appendix	阑尾	midline	organ	gut	intestinal			FJ2565
+FMA14545	BP9195	ascending colon	升结肠	midline	organ	gut	intestinal			FJ2566
+FMA14547	BP8743	descending colon	降结肠	midline	organ	gut	intestinal			FJ2567
+FMA14544	BP9212	rectum	直肠	midline	organ	gut	intestinal			FJ2571
+FMA14546	BP8403	transverse colon	横结肠	midline	organ	gut	intestinal			FJ2572
+FMA7206	BP8646	duodenum	十二指肠	midline	organ	gut	intestinal			FJ2573
+FMA14964	BP8147	proximal part of ileum	回肠近段	midline	organ	gut	intestinal			FJ2574,FJ2575,FJ2585,FJ2596,FJ2600,FJ2601,FJ2602,FJ2603,FJ2604,FJ2605
+FMA14965	BP7819	middle part of ileum	回肠中段	midline	organ	gut	intestinal			FJ2576,FJ2577,FJ2578,FJ2579,FJ2580,FJ2581,FJ2582,FJ2583,FJ2584,FJ2586
+FMA14966	BP8262	distal part of ileum	回肠远段	midline	organ	gut	intestinal			FJ2587,FJ2588,FJ2589,FJ2590,FJ2591,FJ2592,FJ2593,FJ2594,FJ2595,FJ2597,FJ2598
+FMA16981	BP8075	proximal part of jejunum	空肠近段	midline	organ	gut	intestinal			FJ2606,FJ2617,FJ2622,FJ2623,FJ2624,FJ2625,FJ2626,FJ2627
+FMA16982	BP7928	middle part of jejunum	空肠中段	midline	organ	gut	intestinal			FJ2607,FJ2608,FJ2609,FJ2610,FJ2628
+FMA16983	BP8240	distal part of jejunum	空肠远段	midline	organ	gut	intestinal			FJ2611,FJ2612,FJ2613,FJ2614,FJ2615,FJ2616,FJ2618,FJ2619,FJ2620,FJ2621
+FMA7198	BP4631	pancreas	胰腺	midline	organ	gut	visceral			FJ1895
+FMA15630	BP9014	left adrenal gland	左肾上腺	left	organ	renal	adrenal			FJ3129
+FMA15629	BP9132	right adrenal gland	右肾上腺	right	organ	renal	adrenal			FJ3130
+FMA15572	BP8750	left ureter	左输尿管	left	organ	renal	urinary			FJ3144
+FMA15571	BP8912	right ureter	右输尿管	right	organ	renal	urinary			FJ3146
+FMA7205	BP9289	left kidney	左肾	left	organ	renal	urinary			FJ3145
+FMA7204	BP8907	right kidney	右肾	right	organ	renal	urinary			FJ3147
+FMA15900	BP8497	urinary bladder	膀胱	midline	organ	renal	urinary			FJ3149

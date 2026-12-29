@@ -1,0 +1,632 @@
+版本,左ID,左中文,左英文,右ID,右中文,右英文,层,区域,审核
+BodyParts3D 4.0,FMA45875,左胸大肌腹部,abdominal part of left pectoralis major,FMA45874,右胸大肌腹部,abdominal part of right pectoralis major,muscle,thorax,待医学审核
+BodyParts3D 4.0,FMA37464,左小趾展肌,abductor digiti minimi of left foot,FMA37463,右小趾展肌,abductor digiti minimi of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA37397,左小指展肌,abductor digiti minimi of left hand,FMA37396,右小指展肌,abductor digiti minimi of right hand,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA37460,左拇展肌（足）,left abductor hallucis,FMA37459,右拇展肌（足）,right abductor hallucis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA37387,左拇短展肌,left abductor pollicis brevis,FMA37386,右拇短展肌,right abductor pollicis brevis,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA38517,左拇长展肌,left abductor pollicis longus,FMA38516,右拇长展肌,right abductor pollicis longus,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA23069,左胸肩峰动脉肩峰支,acromial branch of left thoraco-acromial artery,FMA23068,右胸肩峰动脉肩峰支,acromial branch of right thoraco-acromial artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA34683,左三角肌肩峰部,acromial part of left deltoid,FMA34682,右三角肌肩峰部,acromial part of right deltoid,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA22454,左短收肌,left adductor brevis,FMA22452,右短收肌,right adductor brevis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22457,左长收肌,left adductor longus,FMA22456,右长收肌,right adductor longus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22460,左大收肌,left adductor magnus,FMA22459,右大收肌,right adductor magnus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA43887,左小收肌,left adductor minimus,FMA43886,右小收肌,right adductor minimus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA15630,左肾上腺,left adrenal gland,FMA15629,右肾上腺,right adrenal gland,organ,renal,待医学审核
+BodyParts3D 4.0,FMA72833,左杏仁体,left amygdala,FMA72832,右杏仁体,right amygdala,organ,core,待医学审核
+BodyParts3D 4.0,FMA37706,左肘肌,left anconeus,FMA37705,右肘肌,right anconeus,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA72670,左角回,left angular gyrus,FMA72669,右角回,right angular gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA68231,左前底段支气管树,left anterior basal segmental bronchial tree,FMA68321,右前底段支气管树,right anterior basal segmental bronchial tree,organ,airway,待医学审核
+BodyParts3D 4.0,FMA50030,左大脑前动脉,left anterior cerebral artery,FMA50029,右大脑前动脉,right anterior cerebral artery,vessel,cranial,待医学审核
+BodyParts3D 4.0,FMA58082,左眼前房,anterior chamber of left eyeball,FMA58081,右眼前房,anterior chamber of right eyeball,soft,ocular,待医学审核
+BodyParts3D 4.0,FMA22683,左旋肱前动脉,left anterior circumflex humeral artery,FMA22682,右旋肱前动脉,right anterior circumflex humeral artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA77955,左旋肱前静脉,left anterior circumflex humeral vein,FMA77954,右旋肱前静脉,right anterior circumflex humeral vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA7247,左前瓣（肺动脉瓣源名）,left anterior cusp of pulmonary valve,FMA7249,右前瓣（肺动脉瓣源名）,right anterior cusp of pulmonary valve,organ,heart,待医学审核
+BodyParts3D 4.0,FMA52677,左筛前神经,left anterior ethmoidal nerve,FMA52676,右筛前神经,right anterior ethmoidal nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA22813,左骨间前动脉,left anterior interosseous artery,FMA22812,右骨间前动脉,right anterior interosseous artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA72801,左颞上回前部,anterior part of left superior temporal gyrus,FMA72800,右颞上回前部,anterior part of right superior temporal gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA68222,左前段支气管树,left anterior segmental bronchial tree,FMA68212,右前段支气管树,right anterior segmental bronchial tree,organ,airway,待医学审核
+BodyParts3D 4.0,FMA43897,左胫前动脉,left anterior tibial artery,FMA43896,右胫前动脉,right anterior tibial artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA44337,左胫前静脉,left anterior tibial vein,FMA44336,右胫前静脉,right anterior tibial vein,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA22802,左尺侧返动脉前支,left anterior ulnar recurrent artery,FMA22801,右尺侧返动脉前支,right anterior ulnar recurrent artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA68223,左尖段支气管树,left apical segmental bronchial tree,FMA68211,右尖段支气管树,right apical segmental bronchial tree,organ,airway,待医学审核
+BodyParts3D 4.0,FMA22907,左拇主要动脉,left arteria princeps pollicis,FMA22905,右拇主要动脉,right arteria princeps pollicis,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA22778,左示指桡侧动脉,left arteria radialis indicis,FMA22777,右示指桡侧动脉,right arteria radialis indicis,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA46605,左杓会厌肌,left aryepiglotticus,FMA46604,右杓会厌肌,right aryepiglotticus,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA55114,左杓状软骨,left arytenoid cartilage,FMA55113,右杓状软骨,right arytenoid cartilage,cartilage,throat,待医学审核
+BodyParts3D 4.0,FMA33583,左斜方肌升部,ascending part of left trapezius,FMA33581,右斜方肌升部,ascending part of right trapezius,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22656,左腋动脉,left axillary artery,FMA22655,右腋动脉,right axillary artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA13331,左腋静脉,left axillary vein,FMA13330,右腋静脉,right axillary vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA22910,左贵要静脉,left basilic vein,FMA22909,右贵要静脉,right basilic vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA22692,左肱动脉,left brachial artery,FMA22691,右肱动脉,right brachial artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA37669,左肱肌,left brachialis,FMA37668,右肱肌,right brachialis,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA4761,左头臂静脉,left brachiocephalic vein,FMA4751,右头臂静脉,right brachiocephalic vein,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA38487,左肱桡肌,left brachioradialis,FMA38486,右肱桡肌,right brachioradialis,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA73464,左下丘臂,brachium of left inferior colliculus,FMA73463,右下丘臂,brachium of right inferior colliculus,organ,brainstem,待医学审核
+BodyParts3D 4.0,FMA264844,左跟腱,left calcaneal tendon,FMA258847,右跟腱,right calcaneal tendon,tendon,leg,待医学审核
+BodyParts3D 4.0,FMA24498,左跟骨,left calcaneus,FMA24497,右跟骨,right calcaneus,bone,leg,待医学审核
+BodyParts3D 4.0,FMA24447,左头状骨,left capitate,FMA24446,右头状骨,right capitate,bone,hand,待医学审核
+BodyParts3D 4.0,FMA72827,左尾状核,left caudate nucleus,FMA72826,右尾状核,right caudate nucleus,organ,core,待医学审核
+BodyParts3D 4.0,FMA9465,左心房腔,cavity of left atrium,FMA11359,右心房腔,cavity of right atrium,organ,heart,待医学审核
+BodyParts3D 4.0,FMA9466,左心室腔,cavity of left ventricle,FMA9291,右心室腔,cavity of right ventricle,organ,heart,待医学审核
+BodyParts3D 4.0,FMA13326,左头静脉,left cephalic vein,FMA13325,右头静脉,right cephalic vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA81753,左颈回旋肌,left cervical rotator,FMA81752,右颈回旋肌,right cervical rotator,muscle,back,待医学审核
+BodyParts3D 4.0,FMA49145,左外直肌节制韧带,check ligament of left lateral rectus,FMA49144,右外直肌节制韧带,check ligament of right lateral rectus,ligament,orbit,待医学审核
+BodyParts3D 4.0,FMA49148,左内直肌节制韧带,check ligament of left medial rectus,FMA49147,右内直肌节制韧带,check ligament of right medial rectus,ligament,orbit,待医学审核
+BodyParts3D 4.0,FMA58300,左脉络膜,left choroid,FMA58299,右脉络膜,right choroid,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA53550,左睫状神经节,left ciliary ganglion,FMA53549,右睫状神经节,right ciliary ganglion,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA72718,左扣带回,left cingulate gyrus,FMA72717,右扣带回,right cingulate gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA23181,左旋肩胛动脉,left circumflex scapular artery,FMA23180,右旋肩胛动脉,right circumflex scapular artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA77950,左旋肩胛静脉,left circumflex scapular vein,FMA77949,右旋肩胛静脉,right circumflex scapular vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA13323,左锁骨,left clavicle,FMA13322,右锁骨,right clavicle,bone,shoulder,待医学审核
+BodyParts3D 4.0,FMA34681,左三角肌锁骨部,clavicular part of left deltoid,FMA34680,右三角肌锁骨部,clavicular part of right deltoid,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA34691,左胸大肌锁骨部,clavicular part of left pectoralis major,FMA34690,右胸大肌锁骨部,clavicular part of right pectoralis major,muscle,thorax,待医学审核
+BodyParts3D 4.0,FMA46444,左尾骨肌,left coccygeus,FMA46443,右尾骨肌,right coccygeus,muscle,floor,待医学审核
+BodyParts3D 4.0,FMA4058,左颈总动脉,left common carotid artery,FMA3941,右颈总动脉,right common carotid artery,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA14766,左髂总动脉,left common iliac artery,FMA14765,右髂总动脉,right common iliac artery,vessel,pelvis,待医学审核
+BodyParts3D 4.0,FMA21388,左髂总静脉,left common iliac vein,FMA21387,右髂总静脉,right common iliac vein,vessel,pelvis,待医学审核
+BodyParts3D 4.0,FMA22808,左骨间总动脉,left common interosseous artery,FMA22807,右骨间总动脉,right common interosseous artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA49073,左总腱环,left common tendinous ring,FMA49072,右总腱环,right common tendinous ring,tendon,orbit,待医学审核
+BodyParts3D 4.0,FMA52674,左鼻睫神经与睫状神经节交通支,communicating branch of left nasociliary nerve with left ciliary ganglion,FMA52673,右鼻睫神经与睫状神经节交通支,communicating branch of right nasociliary nerve with right ciliary ganglion,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA55252,左弹性圆锥,left conus elasticus,FMA55251,右弹性圆锥,right conus elasticus,membrane,throat,待医学审核
+BodyParts3D 4.0,FMA37666,左喙肱肌,left coracobrachialis,FMA37665,右喙肱肌,right coracobrachialis,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA58240,左角膜,left cornea,FMA58239,右角膜,right cornea,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA55116,左小角软骨,left corniculate cartilage,FMA55115,右小角软骨,right corniculate cartilage,cartilage,throat,待医学审核
+BodyParts3D 4.0,FMA58484,左睫状冠,left corona ciliaris,FMA58483,右睫状冠,right corona ciliaris,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA4086,左肋颈干,left costocervical trunk,FMA5039,右肋颈干,right costocervical trunk,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA24529,左骰骨,left cuboid bone,FMA24528,右骰骨,right cuboid bone,bone,leg,待医学审核
+BodyParts3D 4.0,FMA55118,左楔状软骨,left cuneiform cartilage,FMA55117,右楔状软骨,right cuneiform cartilage,cartilage,throat,待医学审核
+BodyParts3D 4.0,FMA22697,左肱深动脉,left deep brachial artery,FMA22696,右肱深动脉,right deep brachial artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA4134,左颈深动脉,left deep cervical artery,FMA10660,右颈深动脉,right deep cervical artery,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA51043,左股深静脉,left deep femoral vein,FMA51042,右股深静脉,right deep femoral vein,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA22840,左掌深弓,left deep palmar arch,FMA22839,右掌深弓,right deep palmar arch,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA22913,左掌深静脉弓,left deep palmar venous arch,FMA22912,右掌深静脉弓,right deep palmar venous arch,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA69515,左足底深动脉,left deep plantar artery,FMA69514,右足底深动脉,right deep plantar artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA23073,左胸肩峰动脉三角肌支,deltoid branch of left thoraco-acromial artery,FMA23072,右胸肩峰动脉三角肌支,deltoid branch of right thoraco-acromial artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA22508,左膝降动脉,left descending genicular artery,FMA22507,右膝降动脉,right descending genicular artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA33587,左斜方肌降部,descending part of left trapezius,FMA33586,右斜方肌降部,descending part of right trapezius,muscle,back,待医学审核
+BodyParts3D 4.0,FMA46293,左二腹肌,left digastric,FMA46292,右二腹肌,right digastric,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA32651,左拇趾远节趾骨,distal phalanx of left big toe,FMA32650,右拇趾远节趾骨,distal phalanx of right big toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA32657,左第4趾远节趾骨,distal phalanx of left fourth toe,FMA32656,右第4趾远节趾骨,distal phalanx of right fourth toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA23953,左示指远节指骨,distal phalanx of left index finger,FMA24460,右示指远节指骨,distal phalanx of right index finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA23959,左小指远节指骨,distal phalanx of left little finger,FMA24463,右小指远节指骨,distal phalanx of right little finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA32659,左第5趾远节趾骨,distal phalanx of left little toe,FMA32658,右第5趾远节趾骨,distal phalanx of right little toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA23955,左中指远节指骨,distal phalanx of left middle finger,FMA24461,右中指远节指骨,distal phalanx of right middle finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA23957,左环指远节指骨,distal phalanx of left ring finger,FMA24462,右环指远节指骨,distal phalanx of right ring finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA32653,左第2趾远节趾骨,distal phalanx of left second toe,FMA32652,右第2趾远节趾骨,distal phalanx of right second toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA32655,左第3趾远节趾骨,distal phalanx of left third toe,FMA32654,右第3趾远节趾骨,distal phalanx of right third toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA23951,左拇指远节指骨,distal phalanx of left thumb,FMA24459,右拇指远节指骨,distal phalanx of right thumb,bone,hand,待医学审核
+BodyParts3D 4.0,FMA22773,左桡动脉腕背支,dorsal carpal branch of left radial artery,FMA22772,右桡动脉腕背支,dorsal carpal branch of right radial artery,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA22822,左尺动脉腕背支,left dorsal carpal branch of ulnar artery,FMA22821,右尺动脉腕背支,right dorsal carpal branch of ulnar artery,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA10552,左肩胛背动脉,left dorsal scapular artery,FMA4057,右肩胛背动脉,right dorsal scapular artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA44882,左足背静脉弓,dorsal venous arch of left foot,FMA44881,右足背静脉弓,dorsal venous arch of right foot,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA62507,左手背静脉网,dorsal venous network of left hand,FMA62506,右手背静脉网,dorsal venous network of right hand,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA43917,左足背动脉,left dorsalis pedis artery,FMA43916,右足背动脉,right dorsalis pedis artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA8310,左第8肋骨,left eighth rib,FMA8283,右第8肋骨,right eighth rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA8532,左第11肋骨,left eleventh rib,FMA8531,右第11肋骨,right eleventh rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA38499,左桡侧腕短伸肌,left extensor carpi radialis brevis,FMA38498,右桡侧腕短伸肌,right extensor carpi radialis brevis,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA38496,左桡侧腕长伸肌,left extensor carpi radialis longus,FMA38495,右桡侧腕长伸肌,right extensor carpi radialis longus,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA38508,左尺侧腕伸肌,left extensor carpi ulnaris,FMA38507,右尺侧腕伸肌,right extensor carpi ulnaris,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA38505,左小指伸肌,left extensor digiti minimi,FMA38504,右小指伸肌,right extensor digiti minimi,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA38502,左指伸肌,left extensor digitorum,FMA38501,右指伸肌,right extensor digitorum,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA22549,左趾长伸肌,left extensor digitorum longus,FMA22548,右趾长伸肌,right extensor digitorum longus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA51145,左拇短伸肌（足）,left extensor hallucis brevis,FMA51144,右拇短伸肌（足）,right extensor hallucis brevis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22547,左拇长伸肌（足）,left extensor hallucis longus,FMA22546,右拇长伸肌（足）,right extensor hallucis longus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA38526,左示指伸肌,left extensor indicis,FMA38525,右示指伸肌,right extensor indicis,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA38520,左拇短伸肌,left extensor pollicis brevis,FMA38519,右拇短伸肌,right extensor pollicis brevis,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA38523,左拇长伸肌,left extensor pollicis longus,FMA38522,右拇长伸肌,right extensor pollicis longus,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA18807,左髂外动脉,left external iliac artery,FMA18806,右髂外动脉,right external iliac artery,vessel,pelvis,待医学审核
+BodyParts3D 4.0,FMA18886,左髂外静脉,left external iliac vein,FMA18885,右髂外静脉,right external iliac vein,vessel,pelvis,待医学审核
+BodyParts3D 4.0,FMA13337,左腹外斜肌,left external oblique,FMA13336,右腹外斜肌,right external oblique,muscle,abdomen,待医学审核
+BodyParts3D 4.0,FMA70250,左股动脉,left femoral artery,FMA70249,右股动脉,right femoral artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA21189,左股静脉,left femoral vein,FMA21188,右股静脉,right femoral vein,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA24475,左股骨,left femur,FMA24474,右股骨,right femur,bone,leg,待医学审核
+BodyParts3D 4.0,FMA24481,左腓骨,left fibula,FMA24480,右腓骨,right fibula,bone,leg,待医学审核
+BodyParts3D 4.0,FMA44886,左腓静脉,left fibular vein,FMA44885,右腓静脉,right fibular vein,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA22555,左腓骨短肌,left fibularis brevis,FMA22554,右腓骨短肌,right fibularis brevis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22553,左腓骨长肌,left fibularis longus,FMA22552,右腓骨长肌,right fibularis longus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22551,左第三腓骨肌,left fibularis tertius,FMA22550,右第三腓骨肌,right fibularis tertius,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA8112,左第5肋软骨,left fifth costal cartilage,FMA8070,右第5肋软骨,right fifth costal cartilage,cartilage,thorax,待医学审核
+BodyParts3D 4.0,FMA24473,左第5掌骨,left fifth metacarpal bone,FMA24472,右第5掌骨,right fifth metacarpal bone,bone,hand,待医学审核
+BodyParts3D 4.0,FMA24516,左第5跖骨,left fifth metatarsal bone,FMA24515,右第5跖骨,right fifth metatarsal bone,bone,leg,待医学审核
+BodyParts3D 4.0,FMA8093,左第5肋骨,left fifth rib,FMA8066,右第5肋骨,right fifth rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA85118,左第1指掌侧总动脉,left first common palmar digital artery,FMA22856,右第1指掌侧总动脉,right first common palmar digital artery,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA8005,左第1肋软骨,left first costal cartilage,FMA7875,右第1肋软骨,right first costal cartilage,cartilage,thorax,待医学审核
+BodyParts3D 4.0,FMA37718,左第1足蚓状肌,first lumbrical of left foot,FMA37717,右第1足蚓状肌,first lumbrical of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA24465,左第1掌骨,left first metacarpal bone,FMA24464,右第1掌骨,right first metacarpal bone,bone,hand,待医学审核
+BodyParts3D 4.0,FMA24508,左第1跖骨,left first metatarsal bone,FMA24507,右第1跖骨,right first metatarsal bone,bone,leg,待医学审核
+BodyParts3D 4.0,FMA37746,左第1足底骨间肌,first plantar interosseous of left foot,FMA37745,右第1足底骨间肌,first plantar interosseous of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA66243,左第1肋间后动脉,left first posterior intercostal artery,FMA66242,右第1肋间后动脉,right first posterior intercostal artery,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA7987,左第1肋骨,left first rib,FMA7857,右第1肋骨,right first rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA37466,左足底方肌,left flexor accessorius,FMA37465,右足底方肌,right flexor accessorius,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA38461,左桡侧腕屈肌,left flexor carpi radialis,FMA38460,右桡侧腕屈肌,right flexor carpi radialis,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA37472,左小趾短屈肌,flexor digiti minimi brevis of left foot,FMA37471,右小趾短屈肌,flexor digiti minimi brevis of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA37399,左小指短屈肌,flexor digiti minimi brevis of left hand,FMA37398,右小指短屈肌,flexor digiti minimi brevis of right hand,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA37462,左趾短屈肌,left flexor digitorum brevis,FMA37461,右趾短屈肌,right flexor digitorum brevis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA65017,左趾长屈肌,left flexor digitorum longus,FMA65016,右趾长屈肌,right flexor digitorum longus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA38480,左指深屈肌,left flexor digitorum profundus,FMA38479,右指深屈肌,right flexor digitorum profundus,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA38471,左指浅屈肌,left flexor digitorum superficialis,FMA38470,右指浅屈肌,right flexor digitorum superficialis,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA65015,左拇长屈肌（足）,left flexor hallucis longus,FMA65014,右拇长屈肌（足）,right flexor hallucis longus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA38484,左拇长屈肌,left flexor pollicis longus,FMA38482,右拇长屈肌,right flexor pollicis longus,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA40121,左腕屈肌支持带,flexor retinaculum of left wrist,FMA40120,右腕屈肌支持带,flexor retinaculum of right wrist,ligament,hand,待医学审核
+BodyParts3D 4.0,FMA72925,左穹窿,left fornix of forebrain,FMA72924,右穹窿,right fornix of forebrain,organ,core,待医学审核
+BodyParts3D 4.0,FMA85124,左第4指掌侧总动脉,left fourth common palmar digital artery,FMA85123,右第4指掌侧总动脉,right fourth common palmar digital artery,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA8167,左第4肋软骨,left fourth costal cartilage,FMA7976,右第4肋软骨,right fourth costal cartilage,cartilage,thorax,待医学审核
+BodyParts3D 4.0,FMA37484,左第4足蚓状肌,fourth lumbrical of left foot,FMA37483,右第4足蚓状肌,fourth lumbrical of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA24471,左第4掌骨,left fourth metacarpal bone,FMA24470,右第4掌骨,right fourth metacarpal bone,bone,hand,待医学审核
+BodyParts3D 4.0,FMA24514,左第4跖骨,left fourth metatarsal bone,FMA24513,右第4跖骨,right fourth metatarsal bone,bone,leg,待医学审核
+BodyParts3D 4.0,FMA8148,左第4肋骨,left fourth rib,FMA7957,右第4肋骨,right fourth rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA52640,左额神经,left frontal nerve,FMA52639,右额神经,right frontal nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA72690,左梭状回,left fusiform gyrus,FMA72689,右梭状回,right fusiform gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA22337,左下孖肌,left gemellus inferior,FMA22336,右下孖肌,right gemellus inferior,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22335,左上孖肌,left gemellus superior,FMA22334,右上孖肌,right gemellus superior,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA46702,左颏舌肌,left genioglossus,FMA46698,右颏舌肌,right genioglossus,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA46327,左颏舌骨肌,left geniohyoid,FMA46326,右颏舌骨肌,right geniohyoid,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA72831,左苍白球,left globus pallidus,FMA72830,右苍白球,right globus pallidus,organ,core,待医学审核
+BodyParts3D 4.0,FMA22329,左臀大肌,left gluteus maximus,FMA22328,右臀大肌,right gluteus maximus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22331,左臀中肌,left gluteus medius,FMA22330,右臀中肌,right gluteus medius,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22333,左臀小肌,left gluteus minimus,FMA22332,右臀小肌,right gluteus minimus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA43884,左股薄肌,left gracilis,FMA43883,右股薄肌,right gracilis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA21380,左大隐静脉,left great saphenous vein,FMA21379,右大隐静脉,right great saphenous vein,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA24449,左钩骨,left hamate,FMA24448,右钩骨,right hamate,bone,hand,待医学审核
+BodyParts3D 4.0,FMA16587,左髋骨,left hip bone,FMA16586,右髋骨,right hip bone,bone,pelvis,待医学审核
+BodyParts3D 4.0,FMA72714,左海马,left hippocampus,FMA72713,右海马,right hippocampus,organ,core,待医学审核
+BodyParts3D 4.0,FMA38618,左尺侧腕屈肌肱头,humeral head of left flexor carpi ulnaris,FMA38617,右尺侧腕屈肌肱头,humeral head of right flexor carpi ulnaris,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA38561,左旋前圆肌肱头,humeral head of left pronator teres,FMA38560,右旋前圆肌肱头,humeral head of right pronator teres,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA23131,左肱骨,left humerus,FMA23130,右肱骨,right humerus,bone,arm,待医学审核
+BodyParts3D 4.0,FMA46704,左舌骨舌肌,left hyoglossus,FMA46703,右舌骨舌肌,right hyoglossus,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA22323,左髂肌,left iliacus,FMA22322,右髂肌,right iliacus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA45859,左髂尾肌,left iliococcygeus,FMA45858,右髂尾肌,right iliococcygeus,muscle,floor,待医学审核
+BodyParts3D 4.0,FMA22745,左颈髂肋肌,left iliocostalis cervicis,FMA22744,右颈髂肋肌,right iliocostalis cervicis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22741,左腰髂肋肌,left iliocostalis lumborum,FMA22740,右腰髂肋肌,right iliocostalis lumborum,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22743,左胸髂肋肌,left iliocostalis thoracis,FMA22742,右胸髂肋肌,right iliocostalis thoracis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA58777,左髂胫束,left iliotibial tract,FMA58776,右髂胫束,right iliotibial tract,fascia,leg,待医学审核
+BodyParts3D 4.0,FMA52577,左动眼神经下支,inferior branch of left oculomotor nerve,FMA52576,右动眼神经下支,inferior branch of right oculomotor nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA73435,左下丘,left inferior colliculus,FMA73434,右下丘,right inferior colliculus,organ,brainstem,待医学审核
+BodyParts3D 4.0,FMA72658,左额下回,left inferior frontal gyrus,FMA72657,右额下回,right inferior frontal gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA43893,左膝下外侧动脉,left inferior lateral genicular artery,FMA43892,右膝下外侧动脉,right inferior lateral genicular artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA43891,左膝下内侧动脉,left inferior medial genicular artery,FMA43890,右膝下内侧动脉,right inferior medial genicular artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA54738,左下鼻甲,left inferior nasal concha,FMA54737,右下鼻甲,right inferior nasal concha,bone,skull,待医学审核
+BodyParts3D 4.0,FMA49051,左眼下斜肌,left inferior oblique,FMA49050,右眼下斜肌,right inferior oblique,muscle,orbit,待医学审核
+BodyParts3D 4.0,FMA46636,左咽下缩肌,left inferior pharyngeal constrictor,FMA46635,右咽下缩肌,right inferior pharyngeal constrictor,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA49047,左眼下直肌,left inferior rectus,FMA49046,右眼下直肌,right inferior rectus,muscle,orbit,待医学审核
+BodyParts3D 4.0,FMA72688,左颞下回,left inferior temporal gyrus,FMA72687,右颞下回,right inferior temporal gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA10680,左甲状腺下动脉,left inferior thyroid artery,FMA10697,右甲状腺下动脉,right inferior thyroid artery,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA22713,左尺侧下副动脉,left inferior ulnar collateral artery,FMA22712,右尺侧下副动脉,right inferior ulnar collateral artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA32548,左冈下肌,left infraspinatus muscle,FMA32547,右冈下肌,right infraspinatus muscle,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA52699,左滑车下神经,left infratrochlear nerve,FMA52698,右滑车下神经,right infratrochlear nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA72978,左岛叶,left insula,FMA72977,右岛叶,right insula,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA50370,左大脑中动脉岛叶段,insular part of left middle cerebral artery,FMA50369,右大脑中动脉岛叶段,insular part of right middle cerebral artery,vessel,cranial,待医学审核
+BodyParts3D 4.0,FMA24524,左中间楔骨,left intermediate cuneiform bone,FMA24523,右中间楔骨,right intermediate cuneiform bone,bone,leg,待医学审核
+BodyParts3D 4.0,FMA72907,左内囊,left internal capsule,FMA72906,右内囊,right internal capsule,organ,core,待医学审核
+BodyParts3D 4.0,FMA4062,左颈内动脉,left internal carotid artery,FMA3949,右颈内动脉,right internal carotid artery,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA18810,左髂内动脉,left internal iliac artery,FMA18809,右髂内动脉,right internal iliac artery,vessel,pelvis,待医学审核
+BodyParts3D 4.0,FMA18888,左髂内静脉,left internal iliac vein,FMA18887,右髂内静脉,right internal iliac vein,vessel,pelvis,待医学审核
+BodyParts3D 4.0,FMA4762,左颈内静脉,left internal jugular vein,FMA4754,右颈内静脉,right internal jugular vein,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA4068,左胸廓内动脉,left internal thoracic artery,FMA3969,右胸廓内动脉,right internal thoracic artery,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA23708,左前臂骨间膜,interosseous membrane of left forearm,FMA23707,右前臂骨间膜,interosseous membrane of right forearm,membrane,arm,待医学审核
+BodyParts3D 4.0,FMA35193,左小腿骨间膜,interosseous membrane of left leg,FMA35192,右小腿骨间膜,interosseous membrane of right leg,membrane,leg,待医学审核
+BodyParts3D 4.0,FMA22891,左胸棘间肌,left interspinalis thoracis,FMA22890,右胸棘间肌,right interspinalis thoracis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA58237,左虹膜,left iris,FMA58236,右虹膜,right iris,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA7205,左肾,left kidney,FMA7204,右肾,right kidney,organ,renal,待医学审核
+BodyParts3D 4.0,FMA53646,左泪骨,left lacrimal bone,FMA53645,右泪骨,right lacrimal bone,bone,skull,待医学审核
+BodyParts3D 4.0,FMA59583,左泪小管,left lacrimal canaliculus,FMA59582,右泪小管,right lacrimal canaliculus,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA59103,左泪腺,left lacrimal gland,FMA59102,右泪腺,right lacrimal gland,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA59542,左泪湖,left lacrimal lake,FMA59541,右泪湖,right lacrimal lake,soft,ocular,待医学审核
+BodyParts3D 4.0,FMA52630,左泪腺神经,left lacrimal nerve,FMA52629,右泪腺神经,right lacrimal nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA59546,左泪囊,left lacrimal sac,FMA59545,右泪囊,right lacrimal sac,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA68232,左外侧底段支气管树,left lateral basal segmental bronchial tree,FMA68220,右外侧底段支气管树,right lateral basal segmental bronchial tree,organ,airway,待医学审核
+BodyParts3D 4.0,FMA20802,左旋股外侧动脉,left lateral circumflex femoral artery,FMA20801,右旋股外侧动脉,right lateral circumflex femoral artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA46581,左环杓侧肌,left lateral crico-arytenoid,FMA46580,右环杓侧肌,right lateral crico-arytenoid,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA24526,左外侧楔骨,left lateral cuneiform bone,FMA24525,右外侧楔骨,right lateral cuneiform bone,bone,leg,待医学审核
+BodyParts3D 4.0,FMA73304,左外侧膝状体,left lateral geniculate body,FMA73303,右外侧膝状体,right lateral geniculate body,organ,core,待医学审核
+BodyParts3D 4.0,FMA45974,左拇短屈肌外侧头（足）,lateral head of left flexor hallucis brevis,FMA45973,右拇短屈肌外侧头（足）,lateral head of right flexor hallucis brevis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA45961,左腓肠肌外侧头,lateral head of left gastrocnemius,FMA45960,右腓肠肌外侧头,lateral head of right gastrocnemius,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA37698,左肱三头肌外侧头,lateral head of left triceps brachii,FMA37697,右肱三头肌外侧头,lateral head of right triceps brachii,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA59513,左鼻外侧软骨,left lateral nasal cartilage,FMA59512,右鼻外侧软骨,right lateral nasal cartilage,cartilage,face,待医学审核
+BodyParts3D 4.0,FMA43932,左足底外侧动脉,left lateral plantar artery,FMA43931,右足底外侧动脉,right lateral plantar artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA23055,左小指外侧指掌侧固有动脉,lateral proper palmar digital artery of left little finger,FMA23054,右小指外侧指掌侧固有动脉,lateral proper palmar digital artery of right little finger,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA22860,左中指外侧指掌侧固有动脉,lateral proper palmar digital artery of left middle finger,FMA22858,右中指外侧指掌侧固有动脉,lateral proper palmar digital artery of right middle finger,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA85116,左环指外侧指掌侧固有动脉,lateral proper palmar digital artery of left ring finger,FMA85115,右环指外侧指掌侧固有动脉,lateral proper palmar digital artery of right ring finger,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA49055,左眼外直肌,left lateral rectus,FMA49054,右眼外直肌,right lateral rectus,muscle,orbit,待医学审核
+BodyParts3D 4.0,FMA22589,左膝上外侧动脉,left lateral superior genicular artery,FMA22588,右膝上外侧动脉,right lateral superior genicular artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA69491,左跗外侧动脉,left lateral tarsal artery,FMA69490,右跗外侧动脉,right lateral tarsal artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA22676,左胸外侧动脉,left lateral thoracic artery,FMA22675,右胸外侧动脉,right lateral thoracic artery,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA71212,左胸外侧静脉,left lateral thoracic vein,FMA71211,右胸外侧静脉,right lateral thoracic vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA55141,左甲状舌骨外侧韧带,left lateral thyrohyoid ligament,FMA55140,右甲状舌骨外侧韧带,right lateral thyrohyoid ligament,ligament,throat,待医学审核
+BodyParts3D 4.0,FMA78450,左侧脑室,left lateral ventricle,FMA78449,右侧脑室,right lateral ventricle,organ,ventricles,待医学审核
+BodyParts3D 4.0,FMA58243,左晶状体,left lens,FMA58242,右晶状体,right lens,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA49049,左上睑提肌,left levator palpebrae superioris,FMA49048,右上睑提肌,right levator palpebrae superioris,muscle,orbit,待医学审核
+BodyParts3D 4.0,FMA32541,左肩胛提肌,left levator scapulae,FMA32540,右肩胛提肌,right levator scapulae,muscle,back,待医学审核
+BodyParts3D 4.0,FMA46729,左腭帆提肌,left levator veli palatini,FMA46728,右腭帆提肌,right levator veli palatini,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA82735,左睫状长神经,left long ciliary nerve,FMA82734,右睫状长神经,right long ciliary nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA37687,左肱二头肌长头,long head of left biceps brachii,FMA37686,右肱二头肌长头,long head of right biceps brachii,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA45889,左股二头肌长头,long head of left biceps femoris,FMA45888,右股二头肌长头,long head of right biceps femoris,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA37700,左肱三头肌长头,long head of left triceps brachii,FMA37699,右肱三头肌长头,long head of right triceps brachii,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA44250,左足底长韧带,left long plantar ligament,FMA44249,右足底长韧带,right long plantar ligament,ligament,leg,待医学审核
+BodyParts3D 4.0,FMA22756,左头最长肌,left longissimus capitis,FMA22754,右头最长肌,right longissimus capitis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22758,左颈最长肌,left longissimus cervicis,FMA22757,右颈最长肌,right longissimus cervicis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22753,左胸最长肌,left longissimus thoracis,FMA22751,右胸最长肌,right longissimus thoracis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA46310,左头长肌,left longus capitis,FMA46309,右头长肌,right longus capitis,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA57143,左下颌中切牙（恒牙）,left lower central secondary incisor tooth,FMA57142,右下颌中切牙（恒牙）,right lower central secondary incisor tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55704,左下颌第1磨牙（恒牙）,left lower first secondary molar tooth,FMA55705,右下颌第1磨牙（恒牙）,right lower first secondary molar tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55693,左下颌第1前磨牙（恒牙）,left lower first secondary premolar tooth,FMA55694,右下颌第1前磨牙（恒牙）,right lower first secondary premolar tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA57141,左下颌侧切牙（恒牙）,left lower lateral secondary incisor tooth,FMA57140,右下颌侧切牙（恒牙）,right lower lateral secondary incisor tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55703,左下颌第2磨牙（恒牙）,left lower second secondary molar tooth,FMA55706,右下颌第2磨牙（恒牙）,right lower second secondary molar tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55692,左下颌第2前磨牙（恒牙）,left lower second secondary premolar tooth,FMA55695,右下颌第2前磨牙（恒牙）,right lower second secondary premolar tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55687,左下颌尖牙（恒牙）,left lower secondary canine tooth,FMA55686,右下颌尖牙（恒牙）,right lower secondary canine tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA23090,左腰回旋肌,left lumbar rotator,FMA23089,右腰回旋肌,right lumbar rotator,muscle,back,待医学审核
+BodyParts3D 4.0,FMA24438,左月骨,left lunate,FMA24437,右月骨,right lunate,bone,hand,待医学审核
+BodyParts3D 4.0,FMA59506,左大翼软骨,left major alar cartilage,FMA59505,右大翼软骨,right major alar cartilage,cartilage,face,待医学审核
+BodyParts3D 4.0,FMA53650,左上颌骨,left maxilla,FMA53649,右上颌骨,right maxilla,bone,skull,待医学审核
+BodyParts3D 4.0,FMA68230,左内侧底段支气管树,left medial basal segmental bronchial tree,FMA68218,右内侧底段支气管树,right medial basal segmental bronchial tree,organ,airway,待医学审核
+BodyParts3D 4.0,FMA22936,左肱内侧静脉,left medial brachial vein,FMA22935,右肱内侧静脉,right medial brachial vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA24522,左内侧楔骨,left medial cuneiform bone,FMA24521,右内侧楔骨,right medial cuneiform bone,bone,leg,待医学审核
+BodyParts3D 4.0,FMA73310,左内侧膝状体,left medial geniculate body,FMA73309,右内侧膝状体,right medial geniculate body,organ,core,待医学审核
+BodyParts3D 4.0,FMA45972,左拇短屈肌内侧头（足）,medial head of left flexor hallucis brevis,FMA45971,右拇短屈肌内侧头（足）,medial head of right flexor hallucis brevis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA45958,左腓肠肌内侧头,medial head of left gastrocnemius,FMA45957,右腓肠肌内侧头,medial head of right gastrocnemius,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA37696,左肱三头肌内侧头,medial head of left triceps brachii,FMA37695,右肱三头肌内侧头,medial head of right triceps brachii,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA43930,左足底内侧动脉,left medial plantar artery,FMA43929,右足底内侧动脉,right medial plantar artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA23051,左示指内侧指掌侧固有动脉,medial proper palmar digital artery of left index finger,FMA23050,右示指内侧指掌侧固有动脉,medial proper palmar digital artery of right index finger,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA49057,左眼内直肌,left medial rectus,FMA49056,右眼内直肌,right medial rectus,muscle,orbit,待医学审核
+BodyParts3D 4.0,FMA22587,左膝上内侧动脉,left medial superior genicular artery,FMA22586,右膝上内侧动脉,right medial superior genicular artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA22969,左前臂正中静脉,left median antebrachial vein,FMA22968,右前臂正中静脉,right median antebrachial vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA22965,左肘正中静脉,left median cubital vein,FMA22964,右肘正中静脉,right median cubital vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA23125,左肱深动脉中副支,middle collateral branch of left deep brachial artery,FMA23124,右肱深动脉中副支,middle collateral branch of right deep brachial artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA72656,左额中回,left middle frontal gyrus,FMA72655,右额中回,right middle frontal gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA22563,左膝中动脉,left middle genicular artery,FMA22562,右膝中动脉,right middle genicular artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA32647,左第4趾中节趾骨,middle phalanx of left fourth toe,FMA32646,右第4趾中节趾骨,middle phalanx of right fourth toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA23938,左示指中节指骨,middle phalanx of left index finger,FMA24455,右示指中节指骨,middle phalanx of right index finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA23944,左小指中节指骨,middle phalanx of left little finger,FMA24458,右小指中节指骨,middle phalanx of right little finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA230988,左第5趾中节趾骨,middle phalanx of left little toe,FMA230986,右第5趾中节趾骨,middle phalanx of right little toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA23940,左中指中节指骨,middle phalanx of left middle finger,FMA24456,右中指中节指骨,middle phalanx of right middle finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA23942,左环指中节指骨,middle phalanx of left ring finger,FMA24457,右环指中节指骨,middle phalanx of right ring finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA32643,左第2趾中节趾骨,middle phalanx of left second toe,FMA32642,右第2趾中节趾骨,middle phalanx of right second toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA32645,左第3趾中节趾骨,middle phalanx of left third toe,FMA32644,右第3趾中节趾骨,middle phalanx of right third toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA72686,左颞中回,left middle temporal gyrus,FMA72685,右颞中回,right middle temporal gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA4077,左肌膈动脉,left musculophrenic artery,FMA10692,右肌膈动脉,right musculophrenic artery,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA4786,左肌膈静脉,left musculophrenic vein,FMA4772,右肌膈静脉,right musculophrenic vein,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA46322,左下颌舌骨肌,left mylohyoid,FMA46321,右下颌舌骨肌,right mylohyoid,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA53648,左鼻骨,left nasal bone,FMA53647,右鼻骨,right nasal bone,bone,skull,待医学审核
+BodyParts3D 4.0,FMA52670,左鼻睫神经,left nasociliary nerve,FMA52669,右鼻睫神经,right nasociliary nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA59556,左鼻泪管,left nasolacrimal duct,FMA59555,右鼻泪管,right nasolacrimal duct,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA24501,左足舟骨,navicular bone of left foot,FMA24500,右足舟骨,navicular bone of right foot,bone,leg,待医学审核
+BodyParts3D 4.0,FMA8391,左第9肋骨,left ninth rib,FMA8364,右第9肋骨,right ninth rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA46585,左杓斜肌,left oblique arytenoid,FMA46584,右杓斜肌,right oblique arytenoid,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA46019,左拇收肌斜头（足）,oblique head of left adductor hallucis,FMA46018,右拇收肌斜头（足）,oblique head of right adductor hallucis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA46122,左拇收肌斜头,oblique head of left adductor pollicis,FMA46121,右拇收肌斜头,oblique head of right adductor pollicis,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA46614,左环甲肌斜部,oblique part of left cricothyroid,FMA46613,右环甲肌斜部,oblique part of right cricothyroid,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA32537,左头下斜肌,left obliquus capitis inferior,FMA32536,右头下斜肌,right obliquus capitis inferior,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA32535,左头上斜肌,left obliquus capitis superior,FMA32534,右头上斜肌,right obliquus capitis superior,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA22327,左闭孔外肌,left obturator externus,FMA22326,右闭孔外肌,right obturator externus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22325,左闭孔内肌,left obturator internus,FMA22324,右闭孔内肌,right obturator internus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA72976,左枕叶,left occipital lobe,FMA72975,右枕叶,right occipital lobe,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA13349,左肩胛舌骨肌,left omohyoid,FMA13348,右肩胛舌骨肌,right omohyoid,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA49870,左眼动脉,left ophthalmic artery,FMA49869,右眼动脉,right ophthalmic artery,vessel,orbit,待医学审核
+BodyParts3D 4.0,FMA52623,左眼神经,left ophthalmic nerve,FMA52622,右眼神经,right ophthalmic nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA86035,左小趾对跖肌,opponens digiti minimi of left foot,FMA86034,右小趾对跖肌,opponens digiti minimi of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA37401,左小指对掌肌,opponens digiti minimi of left hand,FMA37400,右小指对掌肌,opponens digiti minimi of right hand,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA37391,左拇对掌肌,left opponens pollicis,FMA37390,右拇对掌肌,right opponens pollicis,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA50878,左视神经,left optic nerve,FMA50875,右视神经,right optic nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA58608,左视网膜视部,optic part of left retina,FMA58607,右视网膜视部,optic part of right retina,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA67936,左视束,left optic tract,FMA62382,右视束,right optic tract,organ,core,待医学审核
+BodyParts3D 4.0,FMA53656,左腭骨,left palatine bone,FMA53655,右腭骨,right palatine bone,bone,skull,待医学审核
+BodyParts3D 4.0,FMA46672,左腭咽肌,left palatopharyngeus,FMA46671,右腭咽肌,right palatopharyngeus,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA22865,左掌心动脉,left palmar metacarpal artery,FMA22864,右掌心动脉,right palmar metacarpal artery,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA22921,左掌心静脉,left palmar metacarpal vein,FMA22920,右掌心静脉,right palmar metacarpal vein,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA38464,左掌长肌,left palmaris longus,FMA38463,右掌长肌,right palmaris longus,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA72706,左海马旁回,left parahippocampal gyrus,FMA72705,右海马旁回,right parahippocampal gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA52789,左顶骨,left parietal bone,FMA52788,右顶骨,right parietal bone,bone,skull,待医学审核
+BodyParts3D 4.0,FMA24487,左髌骨,left patella,FMA24486,右髌骨,right patella,bone,leg,待医学审核
+BodyParts3D 4.0,FMA22451,左耻骨肌,left pectineus,FMA22450,右耻骨肌,right pectineus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA23064,左胸肩峰动脉胸肌支,pectoral branch of left thoraco-acromial artery,FMA23063,右胸肩峰动脉胸肌支,pectoral branch of right thoraco-acromial artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA13376,左胸小肌,left pectoralis minor,FMA13375,右胸小肌,right pectoralis minor,muscle,thorax,待医学审核
+BodyParts3D 4.0,FMA22341,左梨状肌,left piriformis,FMA22340,右梨状肌,right piriformis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA24442,左豌豆骨,left pisiform,FMA24441,右豌豆骨,right pisiform,bone,hand,待医学审核
+BodyParts3D 4.0,FMA43944,左足底弓,left plantar arch,FMA43943,右足底弓,right plantar arch,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA44884,左足底静脉弓,plantar venous arch of left foot,FMA44883,右足底静脉弓,plantar venous arch of right foot,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA22561,左跖肌,left plantaris,FMA22560,右跖肌,right plantaris,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA45740,左颈阔肌,left platysma,FMA45739,右颈阔肌,right platysma,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA77381,左腘动脉,left popliteal artery,FMA77380,右腘动脉,right popliteal artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA44329,左腘静脉,left popliteal vein,FMA44328,右腘静脉,right popliteal vein,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA22592,左腘肌,left popliteus,FMA22591,右腘肌,right popliteus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA72666,左中央后回,left postcentral gyrus,FMA72665,右中央后回,right postcentral gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA50642,左大脑后动脉交通后段,postcommunicating part of left posterior cerebral artery,FMA50641,右大脑后动脉交通后段,postcommunicating part of right posterior cerebral artery,vessel,cranial,待医学审核
+BodyParts3D 4.0,FMA68233,左后底段支气管树,left posterior basal segmental bronchial tree,FMA68221,右后底段支气管树,right posterior basal segmental bronchial tree,organ,airway,待医学审核
+BodyParts3D 4.0,FMA22687,左旋肱后动脉,left posterior circumflex humeral artery,FMA22685,右旋肱后动脉,right posterior circumflex humeral artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA50086,左后交通动脉,left posterior communicating artery,FMA50085,右后交通动脉,right posterior communicating artery,vessel,cranial,待医学审核
+BodyParts3D 4.0,FMA46578,左环杓后肌,left posterior crico-arytenoid,FMA46577,右环杓后肌,right posterior crico-arytenoid,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA7254,左后瓣（主动脉瓣源名）,left posterior cusp of aortic valve,FMA7252,右后瓣（主动脉瓣源名）,right posterior cusp of aortic valve,organ,heart,待医学审核
+BodyParts3D 4.0,FMA52716,左筛后神经,left posterior ethmoidal nerve,FMA52715,右筛后神经,right posterior ethmoidal nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA50520,左小脑后下动脉,left posterior inferior cerebellar artery,FMA50519,右小脑后下动脉,right posterior inferior cerebellar artery,vessel,cranial,待医学审核
+BodyParts3D 4.0,FMA72805,左颞上回后部,posterior part of left superior temporal gyrus,FMA72804,右颞上回后部,posterior part of right superior temporal gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA68225,左后段支气管树,left posterior segmental bronchial tree,FMA68213,右后段支气管树,right posterior segmental bronchial tree,organ,airway,待医学审核
+BodyParts3D 4.0,FMA43899,左胫后动脉,left posterior tibial artery,FMA43898,右胫后动脉,right posterior tibial artery,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA44339,左胫后静脉,left posterior tibial vein,FMA44338,右胫后静脉,right posterior tibial vein,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA22805,左尺侧返动脉后支,left posterior ulnar recurrent artery,FMA22804,右尺侧返动脉后支,right posterior ulnar recurrent artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA72662,左中央前回,left precentral gyrus,FMA72661,右中央前回,right precentral gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA50640,左大脑后动脉交通前段,precommunicating part of left posterior cerebral artery,FMA50639,右大脑后动脉交通前段,precommunicating part of right posterior cerebral artery,vessel,cranial,待医学审核
+BodyParts3D 4.0,FMA38455,左旋前方肌,left pronator quadratus,FMA38454,右旋前方肌,right pronator quadratus,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA85097,左示指掌侧固有静脉,proper palmar digital vein of left index finger,FMA85096,右示指掌侧固有静脉,proper palmar digital vein of right index finger,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA85103,左小指掌侧固有静脉,proper palmar digital vein of left little finger,FMA85102,右小指掌侧固有静脉,proper palmar digital vein of right little finger,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA85099,左中指掌侧固有静脉,proper palmar digital vein of left middle finger,FMA85098,右中指掌侧固有静脉,proper palmar digital vein of right middle finger,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA85101,左环指掌侧固有静脉,proper palmar digital vein of left ring finger,FMA85100,右环指掌侧固有静脉,proper palmar digital vein of right ring finger,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA43254,左拇趾近节趾骨,proximal phalanx of left big toe,FMA43253,右拇趾近节趾骨,proximal phalanx of right big toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA32639,左第4趾近节趾骨,proximal phalanx of left fourth toe,FMA32638,右第4趾近节趾骨,proximal phalanx of right fourth toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA71915,左示指近节指骨,proximal phalanx of left index finger,FMA24451,右示指近节指骨,proximal phalanx of right index finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA66791,左小指近节指骨,proximal phalanx of left little finger,FMA24454,右小指近节指骨,proximal phalanx of right little finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA32641,左第5趾近节趾骨,proximal phalanx of left little toe,FMA32640,右第5趾近节趾骨,proximal phalanx of right little toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA71908,左中指近节指骨,proximal phalanx of left middle finger,FMA24452,右中指近节指骨,proximal phalanx of right middle finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA71916,左环指近节指骨,proximal phalanx of left ring finger,FMA24453,右环指近节指骨,proximal phalanx of right ring finger,bone,hand,待医学审核
+BodyParts3D 4.0,FMA32635,左第2趾近节趾骨,proximal phalanx of left second toe,FMA32634,右第2趾近节趾骨,proximal phalanx of right second toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA32637,左第3趾近节趾骨,proximal phalanx of left third toe,FMA32636,右第3趾近节趾骨,proximal phalanx of right third toe,bone,leg,待医学审核
+BodyParts3D 4.0,FMA65470,左拇指近节指骨,proximal phalanx of left thumb,FMA24450,右拇指近节指骨,proximal phalanx of right thumb,bone,hand,待医学审核
+BodyParts3D 4.0,FMA22343,左腰大肌,left psoas major,FMA22342,右腰大肌,right psoas major,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA55620,左翼下颌缝,left pterygomandibular raphe,FMA55619,右翼下颌缝,right pterygomandibular raphe,fascia,throat,待医学审核
+BodyParts3D 4.0,FMA45855,左耻骨尾骨肌,left pubococcygeus,FMA45854,右耻骨尾骨肌,right pubococcygeus,muscle,floor,待医学审核
+BodyParts3D 4.0,FMA45857,左耻骨直肠肌,left puborectalis,FMA45856,右耻骨直肠肌,right puborectalis,muscle,floor,待医学审核
+BodyParts3D 4.0,FMA72829,左壳核,left putamen,FMA72828,右壳核,right putamen,organ,core,待医学审核
+BodyParts3D 4.0,FMA22339,左股方肌,left quadratus femoris,FMA22338,右股方肌,right quadratus femoris,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22734,左桡动脉,left radial artery,FMA22733,右桡动脉,right radial artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA23127,左肱深动脉桡侧副支,radial collateral branch of left deep brachial artery,FMA23126,右肱深动脉桡侧副支,radial collateral branch of right deep brachial artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA22766,左桡侧返动脉,left radial recurrent artery,FMA22764,右桡侧返动脉,right radial recurrent artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA22949,左桡静脉,left radial vein,FMA22948,右桡静脉,right radial vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA23465,左桡骨,left radius,FMA23464,右桡骨,right radius,bone,arm,待医学审核
+BodyParts3D 4.0,FMA46314,左头前直肌,left rectus capitis anterior,FMA46313,右头前直肌,right rectus capitis anterior,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA46318,左头侧直肌,left rectus capitis lateralis,FMA46317,右头侧直肌,right rectus capitis lateralis,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA32531,左头后大直肌,left rectus capitis posterior major,FMA32530,右头后大直肌,right rectus capitis posterior major,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA32533,左头后小直肌,left rectus capitis posterior minor,FMA32532,右头后小直肌,right rectus capitis posterior minor,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA38929,左股直肌,left rectus femoris,FMA38928,右股直肌,right rectus femoris,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA268669,左骨间返动脉,left recurrent interosseous artery,FMA268667,右骨间返动脉,right recurrent interosseous artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA13382,左大菱形肌,left rhomboid major,FMA13381,右大菱形肌,right rhomboid major,muscle,back,待医学审核
+BodyParts3D 4.0,FMA13384,左小菱形肌,left rhomboid minor,FMA13383,右小菱形肌,right rhomboid minor,muscle,back,待医学审核
+BodyParts3D 4.0,FMA46670,左咽鼓管咽肌,left salpingopharyngeus,FMA46669,右咽鼓管咽肌,right salpingopharyngeus,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA22355,左缝匠肌,left sartorius,FMA22354,右缝匠肌,right sartorius,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA13393,左前斜角肌,left scalenus anterior,FMA13392,右前斜角肌,right scalenus anterior,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA13391,左中斜角肌,left scalenus medius,FMA13390,右中斜角肌,right scalenus medius,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA13389,左后斜角肌,left scalenus posterior,FMA13388,右后斜角肌,right scalenus posterior,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA24436,左手舟骨,left scaphoid,FMA24435,右手舟骨,right scaphoid,bone,hand,待医学审核
+BodyParts3D 4.0,FMA13396,左肩胛骨,left scapula,FMA13395,右肩胛骨,right scapula,bone,shoulder,待医学审核
+BodyParts3D 4.0,FMA58272,左巩膜,left sclera,FMA58271,右巩膜,right sclera,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA85120,左第2指掌侧总动脉,left second common palmar digital artery,FMA85119,右第2指掌侧总动脉,right second common palmar digital artery,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA8031,左第2肋软骨,left second costal cartilage,FMA7886,右第2肋软骨,right second costal cartilage,cartilage,thorax,待医学审核
+BodyParts3D 4.0,FMA37720,左第2足蚓状肌,second lumbrical of left foot,FMA37719,右第2足蚓状肌,second lumbrical of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA24467,左第2掌骨,left second metacarpal bone,FMA24466,右第2掌骨,right second metacarpal bone,bone,hand,待医学审核
+BodyParts3D 4.0,FMA24510,左第2跖骨,left second metatarsal bone,FMA24509,右第2跖骨,right second metatarsal bone,bone,leg,待医学审核
+BodyParts3D 4.0,FMA37744,左第2足底骨间肌,second plantar interosseous of left foot,FMA37743,右第2足底骨间肌,second plantar interosseous of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA4112,左第2肋间后动脉,left second posterior intercostal artery,FMA5041,右第2肋间后动脉,right second posterior intercostal artery,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA8012,左第2肋骨,left second rib,FMA7882,右第2肋骨,right second rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA22449,左半膜肌,left semimembranosus,FMA22448,右半膜肌,right semimembranosus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA22877,左头半棘肌,left semispinalis capitis,FMA22876,右头半棘肌,right semispinalis capitis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22875,左颈半棘肌,left semispinalis cervicis,FMA22874,右颈半棘肌,right semispinalis cervicis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22873,左胸半棘肌,left semispinalis thoracis,FMA22872,右胸半棘肌,right semispinalis thoracis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22359,左半腱肌,left semitendinosus,FMA22358,右半腱肌,right semitendinosus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA13399,左前锯肌,left serratus anterior,FMA13398,右前锯肌,right serratus anterior,muscle,thorax,待医学审核
+BodyParts3D 4.0,FMA13406,左下后锯肌,left serratus posterior inferior,FMA13405,右下后锯肌,right serratus posterior inferior,muscle,back,待医学审核
+BodyParts3D 4.0,FMA13404,左上后锯肌,left serratus posterior superior,FMA13403,右上后锯肌,right serratus posterior superior,muscle,back,待医学审核
+BodyParts3D 4.0,FMA45098,左足部籽骨组,sesamoid bone of left foot,FMA45097,右足部籽骨组,sesamoid bone of right foot,bone,leg,待医学审核
+BodyParts3D 4.0,FMA42405,左手背侧骨间肌群,set of dorsal interossei of left hand,FMA42404,右手背侧骨间肌群,set of dorsal interossei of right hand,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA74078,左短肋提肌群,set of left levatores costarum breves,FMA74077,右短肋提肌群,set of right levatores costarum breves,muscle,thorax,待医学审核
+BodyParts3D 4.0,FMA74076,左长肋提肌群,set of left levatores costarum longi,FMA74075,右长肋提肌群,set of right levatores costarum longi,muscle,thorax,待医学审核
+BodyParts3D 4.0,FMA42399,左手蚓状肌群,set of lumbricals of left hand,FMA42398,右手蚓状肌群,set of lumbricals of right hand,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA42403,左手掌侧骨间肌群,set of palmar interossei of left hand,FMA42402,右手掌侧骨间肌群,set of palmar interossei of right hand,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA8275,左第7肋软骨,left seventh costal cartilage,FMA8248,右第7肋软骨,right seventh costal cartilage,cartilage,thorax,待医学审核
+BodyParts3D 4.0,FMA8256,左第7肋骨,left seventh rib,FMA8229,右第7肋骨,right seventh rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA37685,左肱二头肌短头,short head of left biceps brachii,FMA37684,右肱二头肌短头,short head of right biceps brachii,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA45892,左股二头肌短头,short head of left biceps femoris,FMA45891,右股二头肌短头,short head of right biceps femoris,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA8221,左第6肋软骨,left sixth costal cartilage,FMA8194,右第6肋软骨,right sixth costal cartilage,cartilage,thorax,待医学审核
+BodyParts3D 4.0,FMA8202,左第6肋骨,left sixth rib,FMA8175,右第6肋骨,right sixth rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA44335,左小隐静脉,left small saphenous vein,FMA44334,右小隐静脉,right small saphenous vein,vessel,leg,待医学审核
+BodyParts3D 4.0,FMA22559,左比目鱼肌,left soleus,FMA22558,右比目鱼肌,right soleus,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA50367,左大脑中动脉蝶骨段,sphenoid part of left middle cerebral artery,FMA50366,右大脑中动脉蝶骨段,sphenoid part of right middle cerebral artery,vessel,cranial,待医学审核
+BodyParts3D 4.0,FMA34685,左三角肌肩胛冈部,spinal part of left deltoid,FMA34684,右三角肌肩胛冈部,spinal part of right deltoid,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA22780,左胸棘肌,left spinalis thoracis,FMA22779,右胸棘肌,right spinalis thoracis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22729,左头夹肌,left splenius capitis,FMA22728,右头夹肌,right splenius capitis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA22727,左颈夹肌,left splenius cervicis,FMA22726,右颈夹肌,right splenius cervicis,muscle,back,待医学审核
+BodyParts3D 4.0,FMA13409,左胸锁乳突肌,left sternocleidomastoid,FMA13408,右胸锁乳突肌,right sternocleidomastoid,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA79980,左胸大肌胸肋部,sternocostal part of left pectoralis major,FMA79979,右胸大肌胸肋部,sternocostal part of right pectoralis major,muscle,thorax,待医学审核
+BodyParts3D 4.0,FMA13347,左胸骨舌骨肌,left sternohyoid,FMA13346,右胸骨舌骨肌,right sternohyoid,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA13351,左胸骨甲状肌,left sternothyroid,FMA13350,右胸骨甲状肌,right sternothyroid,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA46612,左环甲肌直部,straight part of left cricothyroid,FMA46611,右环甲肌直部,straight part of right cricothyroid,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA73414,左丘脑髓纹,left stria medullaris of thalamus,FMA73413,右丘脑髓纹,right stria medullaris of thalamus,organ,core,待医学审核
+BodyParts3D 4.0,FMA45827,左茎突舌骨肌,left stylohyoid,FMA45826,右茎突舌骨肌,right stylohyoid,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA72311,左茎突舌骨韧带,left stylohyoid ligament,FMA72309,右茎突舌骨韧带,right stylohyoid ligament,ligament,throat,待医学审核
+BodyParts3D 4.0,FMA46668,左茎突咽肌,left stylopharyngeus,FMA46667,右茎突咽肌,right stylopharyngeus,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA4694,左锁骨下动脉,left subclavian artery,FMA3953,右锁骨下动脉,right subclavian artery,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA4763,左锁骨下静脉,left subclavian vein,FMA4755,右锁骨下静脉,right subclavian vein,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA13411,左锁骨下肌,left subclavius,FMA13412,右锁骨下肌,right subclavius,muscle,thorax,待医学审核
+BodyParts3D 4.0,FMA4654,左肋下动脉,left subcostal artery,FMA4634,右肋下动脉,right subcostal artery,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA4951,左肋下静脉,left subcostal vein,FMA4844,右肋下静脉,right subcostal vein,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA59805,左舌下腺,left sublingual gland,FMA59804,右舌下腺,right sublingual gland,soft,throat,待医学审核
+BodyParts3D 4.0,FMA59803,左下颌下腺,left submandibular gland,FMA59802,右下颌下腺,right submandibular gland,soft,throat,待医学审核
+BodyParts3D 4.0,FMA22679,左肩胛下动脉,left subscapular artery,FMA22678,右肩胛下动脉,right subscapular artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA23115,左肩胛下静脉,left subscapular vein,FMA23114,右肩胛下静脉,right subscapular vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA13415,左肩胛下肌,left subscapularis,FMA13414,右肩胛下肌,right subscapularis,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA10683,左颈浅动脉,left superficial cervical artery,FMA10700,右颈浅动脉,right superficial cervical artery,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA65199,左拇短屈肌浅头,superficial head of left flexor pollicis brevis,FMA65198,右拇短屈肌浅头,superficial head of right flexor pollicis brevis,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA22837,左掌浅弓,left superficial palmar arterial arch,FMA22835,右掌浅弓,right superficial palmar arterial arch,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA22916,左掌浅静脉弓,left superficial palmar venous arch,FMA22915,右掌浅静脉弓,right superficial palmar venous arch,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA52575,左动眼神经上支,superior branch of left oculomotor nerve,FMA52574,右动眼神经上支,superior branch of right oculomotor nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA50575,左小脑上动脉,left superior cerebellar artery,FMA50574,右小脑上动脉,right superior cerebellar artery,vessel,cranial,待医学审核
+BodyParts3D 4.0,FMA73423,左上丘,left superior colliculus,FMA73422,右上丘,right superior colliculus,organ,brainstem,待医学审核
+BodyParts3D 4.0,FMA4083,左腹壁上动脉,left superior epigastric artery,FMA3988,右腹壁上动脉,right superior epigastric artery,vessel,abdomen,待医学审核
+BodyParts3D 4.0,FMA4785,左腹壁上静脉,left superior epigastric vein,FMA4771,右腹壁上静脉,right superior epigastric vein,vessel,abdomen,待医学审核
+BodyParts3D 4.0,FMA72654,左额上回,left superior frontal gyrus,FMA72653,右额上回,right superior frontal gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA4088,左最上肋间动脉,left superior intercostal artery,FMA5042,右最上肋间动脉,right superior intercostal artery,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA4797,左上肋间静脉,left superior intercostal vein,FMA4877,右上肋间静脉,right superior intercostal vein,vessel,thorax,待医学审核
+BodyParts3D 4.0,FMA49053,左眼上斜肌,left superior oblique,FMA49052,右眼上斜肌,right superior oblique,muscle,orbit,待医学审核
+BodyParts3D 4.0,FMA72672,左顶上小叶,left superior parietal lobule,FMA72671,右顶上小叶,right superior parietal lobule,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA46632,左咽上缩肌,left superior pharyngeal constrictor,FMA46631,右咽上缩肌,right superior pharyngeal constrictor,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA49045,左眼上直肌,left superior rectus,FMA49044,右眼上直肌,right superior rectus,muscle,orbit,待医学审核
+BodyParts3D 4.0,FMA68228,左上段支气管树,left superior segmental bronchial tree,FMA68216,右上段支气管树,right superior segmental bronchial tree,organ,airway,待医学审核
+BodyParts3D 4.0,FMA22708,左尺侧上副动脉,left superior ulnar collateral artery,FMA22707,右尺侧上副动脉,right superior ulnar collateral artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA38514,左旋后肌,left supinator,FMA38513,右旋后肌,right supinator,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA52657,左眶上神经,left supra-orbital nerve,FMA52656,右眶上神经,right supra-orbital nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA72668,左缘上回,left supramarginal gyrus,FMA72667,右缘上回,right supramarginal gyrus,organ,cortex,待医学审核
+BodyParts3D 4.0,FMA10681,左肩胛上动脉,left suprascapular artery,FMA10698,右肩胛上动脉,right suprascapular artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA50860,左肩胛上静脉,left suprascapular vein,FMA50859,右肩胛上静脉,right suprascapular vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA32545,左冈上肌,left supraspinatus,FMA32544,右冈上肌,right supraspinatus,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA52644,左滑车上神经,left supratrochlear nerve,FMA52643,右滑车上神经,right supratrochlear nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA58840,左晶状体悬韧带,suspensory ligament of left lens,FMA58839,右晶状体悬韧带,suspensory ligament of right lens,ligament,orbit,待医学审核
+BodyParts3D 4.0,FMA24483,左距骨,left talus,FMA24482,右距骨,right talus,bone,leg,待医学审核
+BodyParts3D 4.0,FMA59090,左下睑板,tarsal plate of left lower eyelid,FMA59089,右下睑板,tarsal plate of right lower eyelid,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA59092,左上睑板,tarsal plate of left upper eyelid,FMA59091,右上睑板,tarsal plate of right upper eyelid,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA52739,左颞骨,left temporal bone,FMA52738,右颞骨,right temporal bone,bone,skull,待医学审核
+BodyParts3D 4.0,FMA22426,左阔筋膜张肌,left tensor fasciae latae,FMA22425,右阔筋膜张肌,right tensor fasciae latae,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA46732,左腭帆张肌,left tensor veli palatini,FMA46731,右腭帆张肌,right tensor veli palatini,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA8472,左第10肋骨,left tenth rib,FMA8445,右第10肋骨,right tenth rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA32552,左大圆肌,left teres major,FMA32551,右大圆肌,right teres major,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA32554,左小圆肌,left teres minor,FMA32553,右小圆肌,right teres minor,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA258716,左丘脑,left thalamus,FMA258714,右丘脑,right thalamus,organ,core,待医学审核
+BodyParts3D 4.0,FMA85122,左第3指掌侧总动脉,left third common palmar digital artery,FMA85121,右第3指掌侧总动脉,right third common palmar digital artery,vessel,hand,待医学审核
+BodyParts3D 4.0,FMA8058,左第3肋软骨,left third costal cartilage,FMA7913,右第3肋软骨,right third costal cartilage,cartilage,thorax,待医学审核
+BodyParts3D 4.0,FMA37486,左第3足蚓状肌,third lumbrical of left foot,FMA37485,右第3足蚓状肌,third lumbrical of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA24469,左第3掌骨,left third metacarpal bone,FMA24468,右第3掌骨,right third metacarpal bone,bone,hand,待医学审核
+BodyParts3D 4.0,FMA24512,左第3跖骨,left third metatarsal bone,FMA24511,右第3跖骨,right third metatarsal bone,bone,leg,待医学审核
+BodyParts3D 4.0,FMA37742,左第3足底骨间肌,third plantar interosseous of left foot,FMA37741,右第3足底骨间肌,third plantar interosseous of right foot,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA8039,左第3肋骨,left third rib,FMA7909,右第3肋骨,right third rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA66322,左胸背动脉,left thoracodorsal artery,FMA66321,右胸背动脉,right thoracodorsal artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA71215,左胸背静脉,left thoracodorsal vein,FMA71214,右胸背静脉,right thoracodorsal vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA46590,左甲杓肌,left thyro-arytenoid,FMA46589,右甲杓肌,right thyro-arytenoid,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA4084,左甲状颈干,left thyrocervical trunk,FMA3992,右甲状颈干,right thyrocervical trunk,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA13353,左甲状舌骨肌,left thyrohyoid,FMA13352,右甲状舌骨肌,right thyrohyoid,muscle,neck,待医学审核
+BodyParts3D 4.0,FMA55134,左甲状舌骨膜,left thyrohyoid membrane,FMA55133,右甲状舌骨膜,right thyrohyoid membrane,membrane,throat,待医学审核
+BodyParts3D 4.0,FMA24478,左胫骨,left tibia,FMA24477,右胫骨,right tibia,bone,leg,待医学审核
+BodyParts3D 4.0,FMA22545,左胫骨前肌,left tibialis anterior,FMA22544,右胫骨前肌,right tibialis anterior,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA65019,左胫骨后肌,left tibialis posterior,FMA65018,右胫骨后肌,right tibialis posterior,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA10682,左颈横动脉,left transverse cervical artery,FMA10699,右颈横动脉,right transverse cervical artery,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA46021,左拇收肌横头（足）,transverse head of left adductor hallucis,FMA46020,右拇收肌横头（足）,transverse head of right adductor hallucis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA46124,左拇收肌横头,transverse head of left adductor pollicis,FMA46123,右拇收肌横头,transverse head of right adductor pollicis,muscle,hand,待医学审核
+BodyParts3D 4.0,FMA33585,左斜方肌横部,transverse part of left trapezius,FMA33584,右斜方肌横部,transverse part of right trapezius,muscle,back,待医学审核
+BodyParts3D 4.0,FMA9762,左胸横肌,left transversus thoracis,FMA9761,右胸横肌,right transversus thoracis,muscle,thorax,待医学审核
+BodyParts3D 4.0,FMA24444,左大多角骨,left trapezium,FMA24443,右大多角骨,right trapezium,bone,hand,待医学审核
+BodyParts3D 4.0,FMA24445,左小多角骨,left trapezoid,FMA23725,右小多角骨,right trapezoid,bone,hand,待医学审核
+BodyParts3D 4.0,FMA24440,左三角骨,left triquetral,FMA24439,右三角骨,right triquetral,bone,hand,待医学审核
+BodyParts3D 4.0,FMA49068,左眼上斜肌滑车,trochlea of left superior oblique,FMA49067,右眼上斜肌滑车,trochlea of right superior oblique,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA50882,左滑车神经,left trochlear nerve,FMA50881,右滑车神经,right trochlear nerve,nerve,orbit,待医学审核
+BodyParts3D 4.0,FMA66564,左胸肩峰动脉干,trunk of left thoraco-acromial artery,FMA66563,右胸肩峰动脉干,trunk of right thoraco-acromial artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA8534,左第12肋骨,left twelfth rib,FMA8533,右第12肋骨,right twelfth rib,bone,thorax,待医学审核
+BodyParts3D 4.0,FMA23468,左尺骨,left ulna,FMA23467,右尺骨,right ulna,bone,arm,待医学审核
+BodyParts3D 4.0,FMA22798,左尺动脉,left ulnar artery,FMA22797,右尺动脉,right ulnar artery,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA38620,左尺侧腕屈肌尺头,ulnar head of left flexor carpi ulnaris,FMA38619,右尺侧腕屈肌尺头,ulnar head of right flexor carpi ulnaris,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA38563,左旋前圆肌尺头,ulnar head of left pronator teres,FMA38562,右旋前圆肌尺头,ulnar head of right pronator teres,muscle,arm,待医学审核
+BodyParts3D 4.0,FMA22952,左尺静脉,left ulnar vein,FMA22951,右尺静脉,right ulnar vein,vessel,arm,待医学审核
+BodyParts3D 4.0,FMA55682,左上颌中切牙（恒牙）,left upper central secondary incisor tooth,FMA55681,右上颌中切牙（恒牙）,right upper central secondary incisor tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55699,左上颌第1磨牙（恒牙）,left upper first secondary molar tooth,FMA55698,右上颌第1磨牙（恒牙）,right upper first secondary molar tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55690,左上颌第1前磨牙（恒牙）,left upper first secondary premolar tooth,FMA55689,右上颌第1前磨牙（恒牙）,right upper first secondary premolar tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55683,左上颌侧切牙（恒牙）,left upper lateral secondary incisor tooth,FMA55680,右上颌侧切牙（恒牙）,right upper lateral secondary incisor tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55700,左上颌第2磨牙（恒牙）,left upper second secondary molar tooth,FMA55697,右上颌第2磨牙（恒牙）,right upper second secondary molar tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55691,左上颌第2前磨牙（恒牙）,left upper second secondary premolar tooth,FMA55688,右上颌第2前磨牙（恒牙）,right upper second secondary premolar tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA55799,左上颌尖牙（恒牙）,left upper secondary canine tooth,FMA55798,右上颌尖牙（恒牙）,right upper secondary canine tooth,dental,skull,待医学审核
+BodyParts3D 4.0,FMA15572,左输尿管,left ureter,FMA15571,右输尿管,right ureter,organ,renal,待医学审核
+BodyParts3D 4.0,FMA38935,左股中间肌,left vastus intermedius,FMA38934,右股中间肌,right vastus intermedius,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA38931,左股外侧肌,left vastus lateralis,FMA38930,右股外侧肌,right vastus lateralis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA38933,左股内侧肌,left vastus medialis,FMA38932,右股内侧肌,right vastus medialis,muscle,leg,待医学审核
+BodyParts3D 4.0,FMA4066,左椎动脉,left vertebral artery,FMA3958,右椎动脉,right vertebral artery,vessel,neck,待医学审核
+BodyParts3D 4.0,FMA58829,左玻璃体,left vitreous body,FMA58828,右玻璃体,right vitreous body,soft,orbit,待医学审核
+BodyParts3D 4.0,FMA55246,左声韧带,left vocal ligament,FMA55245,右声韧带,right vocal ligament,ligament,throat,待医学审核
+BodyParts3D 4.0,FMA46593,左声带肌,left vocalis,FMA46592,右声带肌,right vocalis,muscle,throat,待医学审核
+BodyParts3D 4.0,FMA9531,左心房壁,wall of left atrium,FMA9457,右心房壁,wall of right atrium,organ,heart,待医学审核
+BodyParts3D 4.0,FMA260794,左大脑半球白质,white matter of left cerebral hemisphere,FMA260791,右大脑半球白质,white matter of right cerebral hemisphere,organ,core,待医学审核
+BodyParts3D 4.0,FMA52893,左颧骨,left zygomatic bone,FMA52892,右颧骨,right zygomatic bone,bone,skull,待医学审核
+BodyParts3D 3.0,BP3-FMA45875,左胸大肌腹部,abdominal part of left pectoralis major,BP3-FMA45874,右胸大肌腹部,abdominal part of right pectoralis major,muscle,chest3,待医学审核
+BodyParts3D 3.0,BP3-FMA33583,左斜方肌升部,ascending part of left trapezius,BP3-FMA33581,右斜方肌升部,ascending part of right trapezius,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA46836,左颊肌,left buccinator,BP3-FMA46835,右颊肌,right buccinator,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA13323,左锁骨,left clavicle,BP3-FMA13322,右锁骨,right clavicle,bone,shoulder3,待医学审核
+BodyParts3D 3.0,BP3-FMA34691,左胸大肌锁骨部,clavicular part of left pectoralis major,BP3-FMA34690,右胸大肌锁骨部,clavicular part of right pectoralis major,muscle,chest3,待医学审核
+BodyParts3D 3.0,BP3-FMA46797,左皱眉肌,left corrugator supercilii,BP3-FMA46796,右皱眉肌,right corrugator supercilii,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA49005,左咬肌深部,deep part of left masseter,BP3-FMA49004,右咬肌深部,deep part of right masseter,muscle,jaw3,待医学审核
+BodyParts3D 3.0,BP3-FMA46830,左降口角肌,left depressor anguli oris,BP3-FMA46829,右降口角肌,right depressor anguli oris,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA46818,左降下唇肌,left depressor labii inferioris,BP3-FMA46817,右降下唇肌,right depressor labii inferioris,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA55609,左降鼻中隔肌,left depressor septi nasi,BP3-FMA55608,右降鼻中隔肌,right depressor septi nasi,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA33587,左斜方肌降部,descending part of left trapezius,BP3-FMA33586,右斜方肌降部,descending part of right trapezius,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA8310,左第8肋骨,left eighth rib,BP3-FMA8283,右第8肋骨,right eighth rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8532,左第11肋骨,left eleventh rib,BP3-FMA8531,右第11肋骨,right eleventh rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA13337,左腹外斜肌,left external oblique,BP3-FMA13336,右腹外斜肌,right external oblique,muscle,wall3,待医学审核
+BodyParts3D 3.0,BP3-FMA8112,左第5肋软骨,left fifth costal cartilage,BP3-FMA8070,右第5肋软骨,right fifth costal cartilage,cartilage,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8093,左第5肋骨,left fifth rib,BP3-FMA8066,右第5肋骨,right fifth rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8005,左第1肋软骨,left first costal cartilage,BP3-FMA7875,右第1肋软骨,right first costal cartilage,cartilage,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA7987,左第1肋骨,left first rib,BP3-FMA7857,右第1肋骨,right first rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8167,左第4肋软骨,left fourth costal cartilage,BP3-FMA7976,右第4肋软骨,right fourth costal cartilage,cartilage,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8148,左第4肋骨,left fourth rib,BP3-FMA7957,右第4肋骨,right fourth rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA46760,左枕额肌额腹,left frontalis,BP3-FMA46759,右枕额肌额腹,right frontalis,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA16587,左髋骨,left hip bone,BP3-FMA16586,右髋骨,right hip bone,bone,pelvis3,待医学审核
+BodyParts3D 3.0,BP3-FMA23131,左肱骨,left humerus,BP3-FMA23130,右肱骨,right humerus,bone,humerus3,待医学审核
+BodyParts3D 3.0,BP3-FMA22323,左髂肌,left iliacus,BP3-FMA22322,右髂肌,right iliacus,muscle,wall3,待医学审核
+BodyParts3D 3.0,BP3-FMA22745,左颈髂肋肌,left iliocostalis cervicis,BP3-FMA22744,右颈髂肋肌,right iliocostalis cervicis,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA22741,左腰髂肋肌,left iliocostalis lumborum,BP3-FMA22740,右腰髂肋肌,right iliocostalis lumborum,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA22743,左胸髂肋肌,left iliocostalis thoracis,BP3-FMA22742,右胸髂肋肌,right iliocostalis thoracis,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA54738,左下鼻甲,left inferior nasal concha,BP3-FMA54737,右下鼻甲,right inferior nasal concha,bone,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA13893,左腹内斜肌,left internal oblique,BP3-FMA13892,右腹内斜肌,right internal oblique,muscle,wall3,待医学审核
+BodyParts3D 3.0,BP3-FMA7205,左肾,left kidney,BP3-FMA7204,右肾,right kidney,organ,viscera3,待医学审核
+BodyParts3D 3.0,BP3-FMA53646,左泪骨,left lacrimal bone,BP3-FMA53645,右泪骨,right lacrimal bone,bone,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA13359,左背阔肌,left latissimus dorsi,BP3-FMA13358,右背阔肌,right latissimus dorsi,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA46824,左提口角肌,left levator anguli oris,BP3-FMA46823,右提口角肌,right levator anguli oris,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA46807,左提上唇肌,left levator labii superioris,BP3-FMA46806,右提上唇肌,right levator labii superioris,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA46804,左提上唇鼻翼肌,left levator labii superioris alaeque nasi,BP3-FMA46803,右提上唇鼻翼肌,right levator labii superioris alaeque nasi,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA22758,左颈最长肌,left longissimus cervicis,BP3-FMA22757,右颈最长肌,right longissimus cervicis,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA22753,左胸最长肌,left longissimus thoracis,BP3-FMA22751,右胸最长肌,right longissimus thoracis,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA57143,左下颌中切牙（恒牙）,left lower central secondary incisor tooth,BP3-FMA57142,右下颌中切牙（恒牙）,right lower central secondary incisor tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA55704,左下颌第1磨牙（恒牙）,left lower first secondary molar tooth,BP3-FMA55705,右下颌第1磨牙（恒牙）,right lower first secondary molar tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA55693,左下颌第1前磨牙（恒牙）,left lower first secondary premolar tooth,BP3-FMA55694,右下颌第1前磨牙（恒牙）,right lower first secondary premolar tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA49023,左翼外肌下头,lower head of left lateral pterygoid,BP3-FMA49022,右翼外肌下头,lower head of right lateral pterygoid,muscle,jaw3,待医学审核
+BodyParts3D 3.0,BP3-FMA57141,左下颌侧切牙（恒牙）,left lower lateral secondary incisor tooth,BP3-FMA57140,右下颌侧切牙（恒牙）,right lower lateral secondary incisor tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA7371,左肺下叶,lower lobe of left lung,BP3-FMA7337,右肺下叶,lower lobe of right lung,organ,lungs3,待医学审核
+BodyParts3D 3.0,BP3-FMA55703,左下颌第2磨牙（恒牙）,left lower second secondary molar tooth,BP3-FMA55706,右下颌第2磨牙（恒牙）,right lower second secondary molar tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA55692,左下颌第2前磨牙（恒牙）,left lower second secondary premolar tooth,BP3-FMA55695,右下颌第2前磨牙（恒牙）,right lower second secondary premolar tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA55687,左下颌尖牙（恒牙）,left lower secondary canine tooth,BP3-FMA55686,右下颌尖牙（恒牙）,right lower secondary canine tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA53650,左上颌骨,left maxilla,BP3-FMA53649,右上颌骨,right maxilla,bone,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA49013,左翼内肌,left medial pterygoid,BP3-FMA49012,右翼内肌,right medial pterygoid,muscle,jaw3,待医学审核
+BodyParts3D 3.0,BP3-FMA46827,左颏肌,left mentalis,BP3-FMA46826,右颏肌,right mentalis,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA22879,左多裂肌,left multifidus,BP3-FMA22878,右多裂肌,right multifidus,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA53648,左鼻骨,left nasal bone,BP3-FMA53647,右鼻骨,right nasal bone,bone,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA55607,左鼻肌,left nasalis,BP3-FMA55606,右鼻肌,right nasalis,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA8391,左第9肋骨,left ninth rib,BP3-FMA8364,右第9肋骨,right ninth rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA46762,左枕额肌枕腹,left occipitalis,BP3-FMA46761,右枕额肌枕腹,right occipitalis,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA50878,左视神经,left optic nerve,BP3-FMA50875,右视神经,right optic nerve,nerve,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA46783,左眼轮匝肌眶部,orbital part of left orbicularis oculi,BP3-FMA46782,右眼轮匝肌眶部,orbital part of right orbicularis oculi,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA53656,左腭骨,left palatine bone,BP3-FMA53655,右腭骨,right palatine bone,bone,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA46786,左眼轮匝肌睑部,palpebral part of left orbicularis oculi,BP3-FMA46785,右眼轮匝肌睑部,palpebral part of right orbicularis oculi,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA52789,左顶骨,left parietal bone,BP3-FMA52788,右顶骨,right parietal bone,bone,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA13376,左胸小肌,left pectoralis minor,BP3-FMA13375,右胸小肌,right pectoralis minor,muscle,chest3,待医学审核
+BodyParts3D 3.0,BP3-FMA55611,左降眉间肌,left procerus,BP3-FMA55610,右降眉间肌,right procerus,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA22343,左腰大肌,left psoas major,BP3-FMA22342,右腰大肌,right psoas major,muscle,wall3,待医学审核
+BodyParts3D 3.0,BP3-FMA22347,左锥状肌,left pyramidalis,BP3-FMA22346,右锥状肌,right pyramidalis,muscle,wall3,待医学审核
+BodyParts3D 3.0,BP3-FMA22349,左腰方肌,left quadratus lumborum,BP3-FMA22348,右腰方肌,right quadratus lumborum,muscle,wall3,待医学审核
+BodyParts3D 3.0,BP3-FMA13378,左腹直肌,left rectus abdominis,BP3-FMA13377,右腹直肌,right rectus abdominis,muscle,wall3,待医学审核
+BodyParts3D 3.0,BP3-FMA13382,左大菱形肌,left rhomboid major,BP3-FMA13381,右大菱形肌,right rhomboid major,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA13384,左小菱形肌,left rhomboid minor,BP3-FMA13383,右小菱形肌,right rhomboid minor,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA46840,左笑肌,left risorius,BP3-FMA46839,右笑肌,right risorius,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA13396,左肩胛骨,left scapula,BP3-FMA13395,右肩胛骨,right scapula,bone,shoulder3,待医学审核
+BodyParts3D 3.0,BP3-FMA8031,左第2肋软骨,left second costal cartilage,BP3-FMA7886,右第2肋软骨,right second costal cartilage,cartilage,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8012,左第2肋骨,left second rib,BP3-FMA7882,右第2肋骨,right second rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA22875,左颈半棘肌,left semispinalis cervicis,BP3-FMA22874,右颈半棘肌,right semispinalis cervicis,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA22873,左胸半棘肌,left semispinalis thoracis,BP3-FMA22872,右胸半棘肌,right semispinalis thoracis,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA13399,左前锯肌,left serratus anterior,BP3-FMA13398,右前锯肌,right serratus anterior,muscle,chest3,待医学审核
+BodyParts3D 3.0,BP3-FMA8275,左第7肋软骨,left seventh costal cartilage,BP3-FMA8248,右第7肋软骨,right seventh costal cartilage,cartilage,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8256,左第7肋骨,left seventh rib,BP3-FMA8229,右第7肋骨,right seventh rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8221,左第6肋软骨,left sixth costal cartilage,BP3-FMA8194,右第6肋软骨,right sixth costal cartilage,cartilage,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8202,左第6肋骨,left sixth rib,BP3-FMA8175,右第6肋骨,right sixth rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA22782,左颈棘肌,left spinalis cervicis,BP3-FMA22781,右颈棘肌,right spinalis cervicis,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA22780,左胸棘肌,left spinalis thoracis,BP3-FMA22779,右胸棘肌,right spinalis thoracis,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA79980,左胸大肌胸肋部,sternocostal part of left pectoralis major,BP3-FMA79979,右胸大肌胸肋部,sternocostal part of right pectoralis major,muscle,chest3,待医学审核
+BodyParts3D 3.0,BP3-FMA49002,左咬肌浅部,superficial part of left masseter,BP3-FMA49001,右咬肌浅部,superficial part of right masseter,muscle,jaw3,待医学审核
+BodyParts3D 3.0,BP3-FMA52739,左颞骨,left temporal bone,BP3-FMA52738,右颞骨,right temporal bone,bone,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA49008,左颞肌,left temporalis,BP3-FMA49007,右颞肌,right temporalis,muscle,jaw3,待医学审核
+BodyParts3D 3.0,BP3-FMA8472,左第10肋骨,left tenth rib,BP3-FMA8445,右第10肋骨,right tenth rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8058,左第3肋软骨,left third costal cartilage,BP3-FMA7913,右第3肋软骨,right third costal cartilage,cartilage,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA8039,左第3肋骨,left third rib,BP3-FMA7909,右第3肋骨,right third rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA33585,左斜方肌横部,transverse part of left trapezius,BP3-FMA33584,右斜方肌横部,transverse part of right trapezius,muscle,dorsal3,待医学审核
+BodyParts3D 3.0,BP3-FMA22345,左腹横肌,left transversus abdominis,BP3-FMA22344,右腹横肌,right transversus abdominis,muscle,wall3,待医学审核
+BodyParts3D 3.0,BP3-FMA8534,左第12肋骨,left twelfth rib,BP3-FMA8533,右第12肋骨,right twelfth rib,bone,thorax3,待医学审核
+BodyParts3D 3.0,BP3-FMA55682,左上颌中切牙（恒牙）,left upper central secondary incisor tooth,BP3-FMA55681,右上颌中切牙（恒牙）,right upper central secondary incisor tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA55699,左上颌第1磨牙（恒牙）,left upper first secondary molar tooth,BP3-FMA55698,右上颌第1磨牙（恒牙）,right upper first secondary molar tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA55690,左上颌第1前磨牙（恒牙）,left upper first secondary premolar tooth,BP3-FMA55689,右上颌第1前磨牙（恒牙）,right upper first secondary premolar tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA49025,左翼外肌上头,upper head of left lateral pterygoid,BP3-FMA49024,右翼外肌上头,upper head of right lateral pterygoid,muscle,jaw3,待医学审核
+BodyParts3D 3.0,BP3-FMA55683,左上颌侧切牙（恒牙）,left upper lateral secondary incisor tooth,BP3-FMA55680,右上颌侧切牙（恒牙）,right upper lateral secondary incisor tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA7370,左肺上叶,upper lobe of left lung,BP3-FMA7333,右肺上叶,upper lobe of right lung,organ,lungs3,待医学审核
+BodyParts3D 3.0,BP3-FMA55700,左上颌第2磨牙（恒牙）,left upper second secondary molar tooth,BP3-FMA55697,右上颌第2磨牙（恒牙）,right upper second secondary molar tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA55691,左上颌第2前磨牙（恒牙）,left upper second secondary premolar tooth,BP3-FMA55688,右上颌第2前磨牙（恒牙）,right upper second secondary premolar tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA55799,左上颌尖牙（恒牙）,left upper secondary canine tooth,BP3-FMA55798,右上颌尖牙（恒牙）,right upper secondary canine tooth,dental,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA52893,左颧骨,left zygomatic bone,BP3-FMA52892,右颧骨,right zygomatic bone,bone,skull3,待医学审核
+BodyParts3D 3.0,BP3-FMA46813,左颧大肌,left zygomaticus major,BP3-FMA46812,右颧大肌,right zygomaticus major,muscle,face3,待医学审核
+BodyParts3D 3.0,BP3-FMA46815,左颧小肌,left zygomaticus minor,BP3-FMA46814,右颧小肌,right zygomaticus minor,muscle,face3,待医学审核

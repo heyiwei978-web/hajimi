@@ -1,0 +1,70 @@
+目标,索引,命中概念数,源ID与原名,对应元素数,其中已显示元素,同名OBJ头或3.0同ID文件,检索表达式,限制
+尾骨,4.0 IS-A,0,,0,0,,coccyx|coccygeal vertebra|coccygeal bone,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+尾骨,4.0 PART-OF,0,,0,0,,coccyx|coccygeal vertebra|coccygeal bone,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+尾骨,3.0,0,,0,0,,coccyx|coccygeal vertebra|coccygeal bone,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+臂丛,4.0 IS-A,0,,0,0,,brachial plexus|plexus brachialis,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+臂丛,4.0 PART-OF,0,,0,0,,brachial plexus|plexus brachialis,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+臂丛,3.0,0,,0,0,,brachial plexus|plexus brachialis,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+肌皮神经,4.0 IS-A,0,,0,0,,musculocutaneous nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+肌皮神经,4.0 PART-OF,0,,0,0,,musculocutaneous nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+肌皮神经,3.0,0,,0,0,,musculocutaneous nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腋神经,4.0 IS-A,0,,0,0,,axillary nerve|circumflex nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腋神经,4.0 PART-OF,0,,0,0,,axillary nerve|circumflex nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腋神经,3.0,0,,0,0,,axillary nerve|circumflex nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+正中神经,4.0 IS-A,0,,0,0,,median nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+正中神经,4.0 PART-OF,0,,0,0,,median nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+正中神经,3.0,0,,0,0,,median nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+尺神经,4.0 IS-A,0,,0,0,,ulnar nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+尺神经,4.0 PART-OF,0,,0,0,,ulnar nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+尺神经,3.0,0,,0,0,,ulnar nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+桡神经,4.0 IS-A,0,,0,0,,radial nerve|musculospiral nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+桡神经,4.0 PART-OF,0,,0,0,,radial nerve|musculospiral nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+桡神经,3.0,0,,0,0,,radial nerve|musculospiral nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+迷走神经,4.0 IS-A,0,,0,0,,vagus|vagal nerve|pneumogastric nerve|tenth cranial nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+迷走神经,4.0 PART-OF,0,,0,0,,vagus|vagal nerve|pneumogastric nerve|tenth cranial nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+迷走神经,3.0,0,,0,0,,vagus|vagal nerve|pneumogastric nerve|tenth cranial nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+肋间神经,4.0 IS-A,0,,0,0,,intercostal nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+肋间神经,4.0 PART-OF,0,,0,0,,intercostal nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+肋间神经,3.0,0,,0,0,,intercostal nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+坐骨神经,4.0 IS-A,0,,0,0,,sciatic nerve|ischiadic nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+坐骨神经,4.0 PART-OF,0,,0,0,,sciatic nerve|ischiadic nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+坐骨神经,3.0,0,,0,0,,sciatic nerve|ischiadic nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+股神经,4.0 IS-A,0,,0,0,,femoral nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+股神经,4.0 PART-OF,0,,0,0,,femoral nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+股神经,3.0,0,,0,0,,femoral nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+闭孔神经,4.0 IS-A,0,,0,0,,obturator nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+闭孔神经,4.0 PART-OF,0,,0,0,,obturator nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+闭孔神经,3.0,0,,0,0,,obturator nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+胫神经,4.0 IS-A,0,,0,0,,tibial nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+胫神经,4.0 PART-OF,0,,0,0,,tibial nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+胫神经,3.0,0,,0,0,,tibial nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腓总神经,4.0 IS-A,0,,0,0,,(?:common )?(?:fibular|peroneal) nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腓总神经,4.0 PART-OF,0,,0,0,,(?:common )?(?:fibular|peroneal) nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腓总神经,3.0,0,,0,0,,(?:common )?(?:fibular|peroneal) nerve,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+颈外动脉,4.0 IS-A,0,,0,0,,external carotid,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+颈外动脉,4.0 PART-OF,0,,0,0,,external carotid,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+颈外动脉,3.0,0,,0,0,,external carotid,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+颈外静脉,4.0 IS-A,1,FMA14317 tributary of external jugular vein,2,2,,external jugular,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+颈外静脉,4.0 PART-OF,0,,0,0,,external jugular,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+颈外静脉,3.0,0,,0,0,,external jugular,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腹直肌,4.0 IS-A,0,,0,0,,rectus abdominis,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腹直肌,4.0 PART-OF,0,,0,0,,rectus abdominis,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腹直肌,3.0,3,FMA9628 rectus abdominis | FMA13377 right rectus abdominis | FMA13378 left rectus abdominis,2,2,FMA13377 FMA13378,rectus abdominis,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腹内斜肌,4.0 IS-A,0,,0,0,,internal (?:abdominal )?oblique,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腹内斜肌,4.0 PART-OF,0,,0,0,,internal (?:abdominal )?oblique,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腹内斜肌,3.0,3,FMA13891 internal oblique | FMA13892 right internal oblique | FMA13893 left internal oblique,2,2,FMA13892 FMA13893,internal (?:abdominal )?oblique,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腹横肌,4.0 IS-A,0,,0,0,,transversus abdominis|transverse abdominal,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腹横肌,4.0 PART-OF,0,,0,0,,transversus abdominis|transverse abdominal,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腹横肌,3.0,3,FMA15570 transversus abdominis | FMA22344 right transversus abdominis | FMA22345 left transversus abdominis,2,2,FMA22344 FMA22345,transversus abdominis|transverse abdominal,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+背阔肌,4.0 IS-A,0,,0,0,,latissimus dorsi,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+背阔肌,4.0 PART-OF,0,,0,0,,latissimus dorsi,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+背阔肌,3.0,3,FMA13357 latissimus dorsi | FMA13358 right latissimus dorsi | FMA13359 left latissimus dorsi,2,2,FMA13358 FMA13359,latissimus dorsi,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+多裂肌,4.0 IS-A,0,,0,0,,multifidus,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+多裂肌,4.0 PART-OF,0,,0,0,,multifidus,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+多裂肌,3.0,3,FMA22827 multifidus | FMA22878 right multifidus | FMA22879 left multifidus,2,2,FMA22878 FMA22879,multifidus,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腰方肌,4.0 IS-A,0,,0,0,,quadratus lumborum,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腰方肌,4.0 PART-OF,0,,0,0,,quadratus lumborum,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+腰方肌,3.0,3,FMA15569 quadratus lumborum | FMA22348 right quadratus lumborum | FMA22349 left quadratus lumborum,2,2,FMA22348 FMA22349,quadratus lumborum,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+肺叶,4.0 IS-A,0,,0,0,,(?:upper|lower|middle) lobe of (?:left |right )?lung,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+肺叶,4.0 PART-OF,5,FMA7333 upper lobe of right lung | FMA7337 lower lobe of right lung | FMA7370 upper lobe of left lung | FMA7371 lower lobe of left lung | FMA7383 middle lobe of lung,280,98,,(?:upper|lower|middle) lobe of (?:left |right )?lung,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面
+肺叶,3.0,7,FMA7334 upper lobe of lung | FMA7383 middle lobe of lung | FMA7335 lower lobe of lung | FMA7333 upper lobe of right lung | FMA7337 lower lobe of right lung | FMA7370 upper lobe of left lung | FMA7371 lower lobe of left lung,5,5,FMA7333 FMA7337 FMA7370 FMA7371 FMA7383,(?:upper|lower|middle) lobe of (?:left |right )?lung,仅作索引筛查，命中含上位概念和组成部分，未命中不排除异名或未标注表面

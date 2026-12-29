@@ -1,0 +1,51 @@
+{
+  "partOfInputs": {
+    "partof_parts_list_e.txt": "9224080557053e6f1322f1e13ab27f0ecde0db19bb3b505f0631afad230eeebd",
+    "partof_element_parts.txt": "3f5f6df1028eb122b30de77c711597b6bb8e5541658e5985859fd228adbf88ea"
+  },
+  "concepts": {
+    "4.0 IS-A": 2905,
+    "4.0 PART-OF": 1368,
+    "3.0": 1523
+  },
+  "elements": {
+    "4.0 IS-A": 2234,
+    "4.0 PART-OF": 1258,
+    "3.0": 934
+  },
+  "lobeElements": 280,
+  "additionalPartOfElements": 0,
+  "selectedElements": {
+    "4.0": 1481,
+    "3.0": 276
+  },
+  "labels": {
+    "BodyParts3D 4.0": {
+      "names": 1246,
+      "pairs": 529,
+      "single": 20,
+      "sides": {
+        "left": 538,
+        "right": 540,
+        "midline": 142,
+        "both": 25,
+        "unspecified": 1
+      }
+    },
+    "BodyParts3D 3.0": {
+      "names": 276,
+      "pairs": 102,
+      "single": 1,
+      "sides": {
+        "midline": 68,
+        "left": 102,
+        "right": 103,
+        "both": 3
+      }
+    },
+    "repeatedConcepts": 200,
+    "distinctConcepts": 1322,
+    "existingLegPairs": 260,
+    "review": "pending"
+  }
+}

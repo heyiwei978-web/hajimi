@@ -1,0 +1,10 @@
+id	representation	en	zh	side	layer	region	joint	depth	aliases	elements
+FMA46442	BP9016	tendinous arch of levator ani	肛提肌腱弓（双侧）	both	fascia	floor	pelvis	deep		FJ1465,FJ1465M,FJ2552,FJ2553
+FMA46443	BP8115	right coccygeus	右尾骨肌	right	muscle	floor	pelvis	deep		FJ2547
+FMA46444	BP9157	left coccygeus	左尾骨肌	left	muscle	floor	pelvis	deep		FJ1449M,FJ2542
+FMA45854	BP9143	right pubococcygeus	右耻骨尾骨肌	right	muscle	floor	pelvis	deep	肛提肌	FJ2550
+FMA45855	BP7791	left pubococcygeus	左耻骨尾骨肌	left	muscle	floor	pelvis	deep	肛提肌	FJ1457M,FJ2545
+FMA45856	BP8202	right puborectalis	右耻骨直肠肌	right	muscle	floor	pelvis	deep	肛提肌	FJ2551
+FMA45857	BP8228	left puborectalis	左耻骨直肠肌	left	muscle	floor	pelvis	deep	肛提肌	FJ1458M,FJ2546
+FMA45858	BP8874	right iliococcygeus	右髂尾肌	right	muscle	floor	pelvis	deep	肛提肌	FJ2549
+FMA45859	BP8007	left iliococcygeus	左髂尾肌	left	muscle	floor	pelvis	deep	肛提肌	FJ1453M,FJ2544
