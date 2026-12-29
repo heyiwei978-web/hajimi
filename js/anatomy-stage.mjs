@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {instrument} from './anatomy-instruments.mjs';
+import {finish, lights, motionFinish} from './anatomy-studio.mjs';
 import {procedureSurfaces} from './anatomy-viewer.mjs';
 
 const vec = a => new T.Vector3(...a);
@@ -17,7 +19,7 @@ export function sample(curve, t) {
   for (let i = 2; i < curve.length; i += 2) {
     if (t > curve[i]) continue;
     const u = clamp((t - curve[i-2]) / (curve[i] - curve[i-2]));
-    return blend(curve[i-1], curve[i+1], smooth(u));
+    return blend(curve[i-1], curve[i+1], u < .5 ? 2*u*u : 1 - 2*(1-u)**2);
   }
   return curve.at(-1);
 }
@@ -265,14 +267,13 @@ function flap(g, spec) {
 }
 
 function geometry(spec, sources, cuts) {
-  const {shape, at, size, axis, radius} = spec;
+  const {shape, at, axis, radius} = spec;
   let g;
   if (spec.source) g = sources.get(spec.source).clone();
   else if (shape === 'side') g = cuts[spec.cut].sides[spec.side].clone();
   else if (shape === 'cap') g = cap(cuts[spec.cut], spec.hole, spec.boundary);
   else if (shape === 'edge') g = tube(cuts[spec.cut].loops[0], radius, true);
   else if (shape === 'path') g = tube(spec.path.map(vec), radius);
-  else if (shape === 'box') g = new T.BoxGeometry(...size);
   else if (shape === 'sphere') g = new T.SphereGeometry(radius, 48, 32);
   else if (shape === 'bowl') g = bowl(radius, spec.inside);
   else if (shape === 'ring') g = new T.TorusGeometry(radius, spec.wire, 10, 72).rotateX(-Math.PI/2);
@@ -285,7 +286,7 @@ function geometry(spec, sources, cuts) {
       points.push(vec([Math.cos(a)*radius, i*spec.length/96, Math.sin(a)*radius]));
     }
     g = tube(points, spec.wire);
-  } else throw new Error('Unknown storyboard shape');
+  } else g = instrument(spec);
   if (spec.scale) g.scale(...spec.scale);
   if (spec.rotation) g.rotateZ(spec.rotation * rad);
   if (axis) g.applyQuaternion(new T.Quaternion().setFromUnitVectors(up, unit(axis)));
@@ -325,6 +326,7 @@ function makeMaterial(spec, palette, g) {
 }
 
 export function assembly(board, sources) {
+  const center = vec(board.registration.center);
   const cuts = {};
   const scene = new T.Scene();
   const nodes = new Map();
@@ -345,33 +347,109 @@ export function assembly(board, sources) {
     for (const item of spec.items || []) {
       const g = geometry(item, sources, cuts);
       const m = makeMaterial(item, board.palette, g);
+      finish(m, g, item, center);
       const mesh = new T.Mesh(g, m);
+      mesh.receiveShadow = true;
       mesh.renderOrder = item.order || 0;
       group.add(mesh);
-      surfaces.push({mesh, opacity: item.opacity ?? 1, glow: m.emissiveIntensity,
+      surfaces.push({mesh, item, material:m, motion:motionFinish(m,item,g,center), color:m.color.clone(), opacity: item.opacity ?? 1, glow: m.emissiveIntensity,
         plane: m.clippingPlanes?.[0].clone()});
     }
-    nodes.set(spec.id, {group, surfaces, spec});
+    const guide = spec.trace && new T.CatmullRomCurve3(spec.trace.map(vec));
+    nodes.set(spec.id, {group, surfaces, spec, guide});
   }
-  const pose = (shot, fraction) => {
-    const channels = {...board.presets[shot.preset], ...shot.tracks};
-    for (const [id, {group, spec, surfaces}] of nodes) {
+  const pose = poseSampler(board, nodes);
+  return {scene, pose, nodes, cuts};
+}
+
+// Outside its working stroke a tool runs clear of the field. Cubic
+// deceleration on entry and acceleration on exit keep the head readable.
+export function travel(pass, t) {
+  const [start, ready, retract, end] = pass;
+  if (t < ready) return clamp((ready - t) / (ready - start))**3;
+  if (t > retract) return clamp((t - retract) / (end - retract))**3;
+  return 0;
+}
+
+export function cameraFrame(shots, index, t) {
+  const shot = shots[index];
+  const previous = shots[index-1];
+  const start = previous?.to || previous?.camera || shot.camera;
+  const arrival = previous ? .85 : 0;
+  const seconds = shot.seconds*t;
+  const entering = seconds < arrival;
+  const a = entering ? start : shot.camera;
+  const b = entering ? shot.camera : shot.to || a;
+  const u = entering ? smooth(seconds / arrival) : smooth((seconds-arrival)/(shot.seconds-arrival));
+  // Logarithmic field size gives a constant change of scale per unit of
+  // eased travel. Couple centre and span so the hip stays in frame.
+  const height = a[3] * (b[3]/a[3])**u;
+  const pan = Math.abs(a[3]-b[3]) < .01 ? u : (height-a[3]) / (b[3]-a[3]);
+  return a.map((v,i) => i === 3 ? height : i === 4 ? v*(b[i]/v)**u : blend(v,b[i],i < 3 ? pan : u));
+}
+
+function poseSampler(board, nodes) {
+  const edits = board.shots.map(shot => ({...board.presets[shot.preset], ...shot.tracks}));
+  return (shot, fraction, trial = false, lite = false) => {
+    const index = board.shots.indexOf(shot);
+    const channels = edits[index];
+    const previous = edits[index-1];
+    const seconds = shot.seconds*fraction;
+    const ramp = smooth(clamp(seconds/.5));
+    const pulse = seconds < 1.6 ? Math.sin(seconds*Math.PI/.8)**2 : 0;
+    const names = new Set();
+    for (const [id, {group, spec, surfaces, guide}] of nodes) {
+      const pass = shot.passes?.[id];
+      const transit = pass ? travel(pass,fraction) : 0;
       const read = (suffix, initial = 0) => sample(channels[id + suffix] ?? initial, fraction);
-      const opacity = read('', spec.parent ? 1 : 0);
-      group.visible = opacity > .001;
-      if (!group.visible) continue;
+      const gate = spec.parent ? 1 : 0;
+      let opacity = read('', gate);
+      // Split meshes coincide with the intact bone at the edit. No
+      // double-rendered coplanar shell, and no opacity track on instruments.
+      const layer = !pass && !spec.instrument && !spec.implant && !spec.solid && !shot.replace?.includes(id);
+      const prior = key => sample(previous?.[id+key] ?? (key ? 0 : gate), 1);
+      const active = previous && ramp < 1 && layer && (!spec.parent || previous[spec.parent]);
+      const retiring = active && !opacity && prior('') && !channels[id];
+      if (active) opacity = blend(prior(''), opacity, ramp);
+      group.visible = opacity > .001 && (!pass || transit < 1);
+      if (!group.visible || !group.parent.visible) continue;
+      if (pass) opacity = 1;
+      if (spec.instrument) names.add(spec.instrument);
+      function value(key) {
+        if (retiring) return prior(key);
+        if (active && prior('') && opacity && !spec.parent) return blend(prior(key),read(key),ramp);
+        return read(key);
+      }
+      const spin = value('.spin');
+      let saw = 0;
+      if (spec.oscillate) {
+        const [from,to,degrees,hz] = spec.oscillate;
+        const weight = smooth(clamp(Math.min(fraction-from, to-fraction)*27));
+        saw = weight*degrees*Math.sin(seconds*hz*2*Math.PI);
+      }
       group.quaternion.identity();
-      if (spec.axis) group.quaternion.setFromAxisAngle(unit(spec.axis), read('.spin')*rad);
-      if (spec.turn) group.quaternion.multiply(new T.Quaternion().setFromAxisAngle(unit(spec.turn), read('.turn')*rad));
-      if (spec.roll) group.quaternion.multiply(new T.Quaternion().setFromAxisAngle(unit(spec.roll), read('.roll')*rad));
+      if (spec.axis) group.quaternion.setFromAxisAngle(unit(spec.axis), spin*rad);
+      if (spec.turn) group.quaternion.multiply(new T.Quaternion().setFromAxisAngle(unit(spec.turn), value('.turn')*rad));
+      if (spec.roll) group.quaternion.multiply(new T.Quaternion().setFromAxisAngle(unit(spec.roll), value('.roll')*rad));
       const pivot = vec(spec.pivot || [0,0,0]);
       group.position.copy(pivot).sub(pivot.clone().applyQuaternion(group.quaternion));
-      if (spec.shift) group.position.addScaledVector(vec(spec.shift), read('.move'));
-      if (spec.lift) group.position.addScaledVector(vec(spec.lift), read('.lift'));
+      if (guide) group.position.add(guide.getPointAt(value('.move')).sub(pivot));
+      else if (spec.shift) group.position.addScaledVector(vec(spec.shift), value('.move'));
+      if (spec.lift) group.position.addScaledVector(vec(spec.lift), value('.lift'));
+      if (transit) group.position.addScaledVector(vec(pass[4]),transit);
       group.updateWorldMatrix(true, false);
       const light = read('.light');
-      for (const {mesh, opacity: alpha, glow, plane} of surfaces) {
-        const material = mesh.material;
+      const focus = shot.focus?.includes(id);
+      for (const {mesh, opacity: alpha, glow, plane, item, color, material, motion} of surfaces) {
+        const ink = material.userData;
+        if (item.shape === 'serrated') {
+          mesh.quaternion.setFromAxisAngle(unit(spec.axis), saw*rad);
+          mesh.position.copy(pivot).sub(pivot.clone().applyQuaternion(mesh.quaternion));
+        }
+        if (spec.implant) {
+          if (trial) material.color.set(board.palette.trial[0]);
+          else material.color.copy(color);
+        }
         material.opacity = alpha*opacity;
         const transparent = material.opacity < .995;
         if (material.transparent !== transparent) {
@@ -379,14 +457,19 @@ export function assembly(board, sources) {
           material.depthWrite = !transparent;
           material.needsUpdate = true;
         }
+        mesh.castShadow = !transparent && !plane;
         material.emissiveIntensity = glow + light;
+        ink.accent.value = focus ? (.13+.45*pulse)*ramp : 0;
+        ink.bed.value = item.source === board.registration.socketSource ? sample(shot.reamed || 0, fraction) : 0;
         if (plane) material.clippingPlanes[0].copy(plane).applyMatrix4(group.matrixWorld);
-        if (mesh.morphTargetInfluences) mesh.morphTargetInfluences[0] = read('.open');
+        mesh.material = lite ? motion() : material;
+        if (mesh.morphTargetInfluences) mesh.morphTargetInfluences[0] = value('.open');
       }
     }
+    return [...names].join(' · ');
   };
-  return {scene, pose, nodes, cuts};
 }
+
 
 function annotations(svg, nodes, camera) {
   let previous;
@@ -397,7 +480,7 @@ function annotations(svg, nodes, camera) {
     svg.append(element);
     return element;
   }
-  return (labels, width, height) => {
+  return (labels, width, height, phase) => {
     if (previous !== labels) {
       svg.replaceChildren();
       markers = labels.map(([name, , , , , ink = '#85f5d2']) => {
@@ -422,8 +505,8 @@ function annotations(svg, nodes, camera) {
       const w = font*name.length + 22;
       const h = font + 15;
       const left = side === 'left';
-      const bx = left ? margin : width - w - margin;
-      const by = Math.min(height - 48, Math.max(76, height*row));
+      const bx = (left ? margin : width - w - margin) + (left ? 1 : -1)*20*(1-phase);
+      const by = Math.min(height - 48, Math.max(82, height*row));
       const end = left ? bx+w : bx;
       const {line, dot, text, box} = markers[i];
       const visible = x >= 0 && x <= width && y >= 0 && y <= height;
@@ -442,8 +525,76 @@ function annotations(svg, nodes, camera) {
   };
 }
 
-export async function createStage(board, model, canvas, svg, signal) {
-  const renderer = new T.WebGLRenderer({canvas, alpha: true, antialias: true});
+// Interaction holds the chosen orbit and magnification, while the target
+// continues to follow the operation. Only an explicit reset rejoins the cut.
+function navigation(canvas, reset, refresh) {
+  const contacts = new Map();
+  let manual, home, last;
+  function apply(yaw, pitch) {
+    last = {yaw, pitch, scale:1};
+    if (home) {
+      const t = smooth(clamp((performance.now()-home)/420));
+      for (const k of Object.keys(last)) last[k] = blend(manual[k],last[k],t);
+      if (t === 1) {
+        home = manual = null;
+        reset.disabled = true;
+      } else refresh();
+    } else if (manual) last = {...manual};
+    return last;
+  }
+  function begin() {
+    manual = {...last};
+    home = null;
+    reset.disabled = false;
+  }
+  function separation() {
+    const [a,b] = contacts.values();
+    return Math.max(2,Math.hypot(a.x-b.x,a.y-b.y));
+  }
+  function amplify(ratio) {
+    manual.scale = Math.max(.62, Math.min(4,manual.scale*ratio));
+  }
+  canvas.addEventListener('pointerdown', e => {
+    if (contacts.size > 1 || e.button !== 0 || !last) return;
+    canvas.setPointerCapture(e.pointerId);
+    contacts.set(e.pointerId,e);
+    begin();
+  });
+  canvas.addEventListener('pointermove', e => {
+    const start = contacts.get(e.pointerId);
+    if (!start) return;
+    const distance = contacts.size === 2 && separation();
+    contacts.set(e.pointerId,e);
+    if (distance) amplify(separation()/distance);
+    else {
+      manual.yaw -= (e.x-start.x)*.37;
+      manual.pitch = Math.max(-82, Math.min(82,manual.pitch+(e.y-start.y)*.32));
+    }
+    refresh();
+  });
+  canvas.addEventListener('lostpointercapture', e => contacts.delete(e.pointerId));
+  canvas.addEventListener('wheel', e => {
+    if (!last) return;
+    e.preventDefault();
+    begin();
+    amplify(Math.exp(-e.deltaY*.0016));
+    refresh();
+  }, {passive:false});
+  reset.onclick = () => {
+    if (manual) {
+      contacts.clear();
+      manual = {...last};
+      // Use the short way home even after more than one complete turn.
+      manual.yaw -= 360*Math.round(manual.yaw/360);
+      home = performance.now();
+      refresh();
+    }
+  };
+  return apply;
+}
+
+export async function createStage(board, model, canvas, svg, signal, ui) {
+  const renderer = new T.WebGLRenderer({canvas, alpha:true, antialias:true});
   renderer.localClippingEnabled = true;
   const ids = new Set(board.nodes.flatMap(n => (n.items || []).map(item => item.source)).filter(Boolean));
   for (const cut of Object.values(board.sections)) if (cut.source) ids.add(cut.source);
@@ -452,60 +603,50 @@ export async function createStage(board, model, canvas, svg, signal) {
     ids.add(spec.source);
     spec.surfaces.forEach(id => ids.add(id));
   }
-  const sources = await procedureSurfaces(model, ids, signal);
+  const sources = await procedureSurfaces(model, ids, signal, ui.progress);
   const {scene, pose, nodes} = assembly(board, sources);
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 1, 4800);
   scene.add(camera);
-  scene.add(new T.HemisphereLight(0xfff7ef, 0x8f9eac, 1.45));
-  const keyLight = new T.DirectionalLight(0xfff3df, 2.05);
-  const rim = new T.DirectionalLight(0xb7e2ff, 2.65);
-  const fill = new T.DirectionalLight(0xc9e0ff, .65);
-  for (const light of [keyLight, rim, fill]) {
-    camera.add(light, light.target);
-    light.target.position.set(0,0,-1600);
-  }
-  keyLight.position.set(-800, 1050, -630);
-  rim.position.set(500, 200, -2300);
-  fill.position.set(700,-400,-800);
+  const shadows = lights(renderer, camera);
   const annotate = annotations(svg, nodes, camera);
-  let width;
-  let height;
-  const mix = document.createElement('canvas');
-  mix.setAttribute('aria-hidden', 'true');
-  mix.className = 'movie-dissolve';
-  mix.hidden = true;
-  canvas.after(mix);
-  function draw(shot, fraction, transition = true) {
+  let width, height, ratio, queued;
+  let previous = 0;
+  let slow = 0;
+  let tier = navigator.hardwareConcurrency <= 4 || canvas.clientWidth < 560 ? 1 : 0;
+  shadows(!tier);
+  const view = navigation(canvas, ui.reset, () => {
+    if (!queued) queued = requestAnimationFrame(() => {
+      queued = null;
+      ui.refresh();
+    });
+  });
+  function draw(shot, fraction, playing, trial) {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
-    if (w !== width || h !== height) {
+    const now = performance.now();
+    if (previous && playing && tier < 3) {
+      slow = now-previous > 46 ? slow+1 : Math.max(0,slow-1);
+      if (slow >= 5) {
+        shadows(false);
+        ++tier;
+        slow = 0;
+      }
+    }
+    previous = playing ? now : 0;
+    const dpr = Math.min(devicePixelRatio, [1.65,1.35,.94,.68][playing ? tier : Math.min(tier,1)]);
+    if (width !== w || height !== h || ratio !== dpr) {
       width = w;
       height = h;
-      renderer.setPixelRatio(Math.min(devicePixelRatio, w < 560 ? 1.6 : 1.4));
+      ratio = dpr;
+      renderer.setPixelRatio(ratio);
       renderer.setSize(w, h, false);
     }
-    // Only the two short dissolves need a second image. Take it in the
-    // same animation frame, without enabling preserveDrawingBuffer.
-    const next = board.shots[board.shots.indexOf(shot) + 1];
-    const fade = transition && next && shot.transition === '叠化' ? smooth(clamp(1-(1-fraction)*shot.seconds/.52)) : 0;
-    if (transition) mix.hidden = fade === 0;
-    if (fade > 0) draw(next, 0, false);
-    const ctx = fade > 0 && mix.getContext('2d');
-    if (ctx) {
-      if (mix.width !== canvas.width || mix.height !== canvas.height) {
-        mix.width = canvas.width;
-        mix.height = canvas.height;
-      }
-      ctx.clearRect(0, 0, mix.width, mix.height);
-      ctx.globalAlpha = fade;
-      ctx.drawImage(canvas, 0, 0);
-    }
-    pose(shot, fraction);
-    // Target, minimum vertical and horizontal coverage, azimuth, elevation.
-    const [x,y,z,v,u,yaw,pitch] = shot.camera.map((a, i) =>
-      shot.to ? blend(a, shot.to[i], smooth(clamp(fraction / (shot.hold || 1)))) : a);
-    const span = Math.max(v, u*h/w);
+    const names = pose(shot, fraction, trial, playing && tier >= 2);
+    if (ui.tools.textContent !== names) ui.tools.textContent = names;
+    const [x,y,z,v,u,azimuth,elevation] = cameraFrame(board.shots, board.shots.indexOf(shot), fraction);
+    const {yaw,pitch,scale} = view(azimuth,elevation);
+    const span = Math.max(v,u*h/w)/scale;
     camera.top = span/2;
     camera.bottom = -span/2;
     camera.right = span*w/h/2;
@@ -516,16 +657,11 @@ export async function createStage(board, model, canvas, svg, signal) {
     camera.lookAt(focus);
     camera.updateMatrixWorld();
     renderer.render(scene, camera);
-    if (!transition) return;
-    if (ctx) {
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = 1-fade;
-      ctx.drawImage(canvas,0,0);
-      ctx.globalCompositeOperation = 'source-over';
-      renderer.clear();
-    }
-    svg.setAttribute('opacity', 1-fade);
-    annotate(shot.labels, w, h);
+    const age = fraction*shot.seconds;
+    const phase = 1-(1-clamp((age-.32)/.3))**3;
+    const exit = playing ? 1-smooth(clamp((age-shot.seconds+.19)/.19)) : 1;
+    svg.setAttribute('opacity', phase*(shot === board.shots.at(-1) ? 1 : exit));
+    annotate(shot.labels, w, h, phase);
     canvas.dataset.frame = shot.title;
   }
   return {draw};

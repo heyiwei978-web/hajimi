@@ -187,7 +187,7 @@ html:has(#procedure[open]),body:has(#procedure[open]){overflow:hidden}
 #procedure :is(button,a){font:inherit;cursor:pointer;color:inherit}
 #procedure button{border:0;background:none;padding:0;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px}
 #procedure button:disabled{cursor:default;opacity:.36}
-#procedure :is(a,button,input):focus-visible{outline:2px solid var(--movie-accent);outline-offset:-2px}
+#procedure :is(a,button,input,select):focus-visible{outline:2px solid var(--movie-accent);outline-offset:-2px}
 #procedure button:hover:not(:disabled){background-color:var(--movie-hover)}
 #procedure :is(button,a) svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #procedure :is(h2,p){margin:0}
@@ -199,14 +199,26 @@ html:has(#procedure[open]),body:has(#procedure[open]){overflow:hidden}
 #procedure #movieInfo{margin-left:auto;color:var(--movie-warning);font-size:13px;white-space:nowrap}
 #movieInfo::before{content:"i";border:1px solid;border-radius:50%;width:15px;line-height:15px}
 #movieStage{position:relative;overflow:hidden;isolation:isolate;background:var(--movie-canvas)}
-#movieCanvas,#movieLabels,.movie-dissolve{display:block;position:absolute;inset:0;width:100%;height:100%}
-#movieLabels{pointer-events:none}
+#movieCanvas,#movieLabels{display:block;position:absolute;inset:0;width:100%;height:100%}
+#movieCanvas{touch-action:none;cursor:grab}
+#movieCanvas:active{cursor:grabbing}
+#movieLabels,.movie-heading,.movie-note{pointer-events:none}
 #movieStage [hidden]{display:none}
-.movie-heading,#shotMode{position:absolute;left:24px;text-shadow:0 1px 5px var(--movie-shadow),0 1px 14px var(--movie-shadow)}
+.movie-heading,.movie-note{position:absolute;left:24px;text-shadow:0 1px 5px var(--movie-shadow),0 1px 14px var(--movie-shadow)}
 .movie-heading{top:22px}
 #shotCount{font-size:14px;font-variant-numeric:tabular-nums;color:var(--movie-accent);letter-spacing:.07em}
 #shotTitle{color:var(--movie-text);font-size:clamp(17px,1.6vw,24px);font-weight:600;letter-spacing:.02em}
-#shotMode{bottom:15px;font-size:12px;color:var(--movie-detail)}
+.movie-note{bottom:15px;font-size:12px;color:var(--movie-detail);display:flex;flex-direction:column-reverse;gap:4px}
+#movieTools{color:var(--movie-accent);font-weight:600;font-size:14px}
+.movie-view{display:flex;align-items:end;position:absolute;bottom:10px;right:14px;gap:6px}
+#procedure .movie-view button,#procedure #stepMovie,#movieSpeed{min-height:36px;background:var(--movie-hover);color:var(--movie-detail);font-size:13px;padding-inline:12px;border:1px solid var(--movie-scroll);border-radius:8px}
+#movieSpeed{font-family:inherit;cursor:pointer}
+#procedure :is(#trialMovie,#stepMovie)[aria-pressed=true]{color:var(--movie-accent);background:var(--movie-selected);border-color:var(--movie-accent)}
+#procedure #resetMovie:disabled{display:none}
+@keyframes movie-step{from{transform:translateY(7px);opacity:.08}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .movie-heading.enter,#caption.enter{animation:movie-step .3s ease-out both}
+}
 #movieStatus:not(:empty){position:absolute;inset:20% 7%;display:grid;align-content:center;text-align:center;white-space:pre-line;color:var(--movie-text);line-height:2}
 #shots{grid-column:2;grid-row:2/4;background:var(--movie-raised);border-left:1px solid var(--movie-line);display:flex;flex-direction:column;min-height:0}
 #shots>div{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;color:var(--movie-muted);font-size:14px;border-bottom:1px solid var(--movie-line)}
@@ -218,7 +230,7 @@ html:has(#procedure[open]),body:has(#procedure[open]){overflow:hidden}
 #procedure #movieSteps [aria-current=step]{background:var(--movie-selected);box-shadow:inset 3px 0 var(--movie-accent);color:var(--movie-accent)}
 #movieSteps [aria-current=step] :is(span,time){color:inherit}
 #procedure>footer{padding:12px max(24px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));border-top:1px solid var(--movie-line)}
-#caption{text-align:center;font-size:clamp(16px,1.35vw,21px);line-height:1.5;font-weight:500}
+#caption{text-align:center;text-wrap:balance;font-size:clamp(16px,1.35vw,21px);line-height:1.5;font-weight:500}
 .movie-track,.movie-buttons{display:flex;align-items:center;justify-content:center;gap:14px}
 .movie-track time{color:var(--movie-detail);font-size:13px;font-variant-numeric:tabular-nums}
 #movieTime{min-width:0;flex:1;height:34px;margin:0;cursor:pointer;accent-color:var(--movie-accent);touch-action:pan-y}
@@ -239,17 +251,30 @@ html:has(#procedure[open]),body:has(#procedure[open]){overflow:hidden}
   #procedure #exitMovie{padding-right:8px;min-width:34px}
   #exitMovie span,#approach{display:none}
   #movieTitle{font-size:16px}
-  .movie-heading,#shotMode{left:15px}
+  .movie-heading,.movie-note{left:15px}
   .movie-heading{top:13px}
-  #shotMode{bottom:10px}
+  .movie-note{bottom:10px}
+  .movie-view{right:10px;flex-direction:column}
+  #procedure .movie-view button{font-size:12px;padding-inline:8px}
   #shots{display:none}
   #shots.expanded{display:flex;position:absolute;inset:0 0 0 auto;width:min(88%,350px);padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom);box-shadow:-20vw 0 0 20vw var(--movie-scrim);z-index:1}
   #procedure :is(#openShots,#closeShots){display:flex;padding:0 12px;color:var(--movie-accent);background:var(--movie-hover);font-size:13px}
   #openShots{position:absolute;top:12px;right:12px;border:1px solid var(--movie-line)}
   #procedure>footer{padding-inline:14px}
   #caption{display:grid;align-content:center;min-height:3em}
-  .movie-buttons{gap:6px}
-  #procedure .movie-buttons button{padding-inline:9px}
+  .movie-buttons{gap:5px}
+  #procedure .movie-buttons button{padding-inline:6px}
+  #procedure #stepMovie,#movieSpeed{padding-inline:6px}
+  #movieSpeed{width:64px}
+}
+@media(max-width:420px){
+  #procedure .movie-buttons :is(#prevShot,#nextShot) svg{display:none}
+  #procedure .movie-buttons button{font-size:14px}
+  #procedure #playMovie{width:44px;height:44px}
+  #procedure #stepMovie{min-width:43px}
+  #movieSpeed{padding-inline:2px;width:58px}
+  .movie-note{font-size:11px}
+  #movieTools{font-size:13px}
 }
 @media(max-height:520px){
   #procedure>header{padding-block:0}
@@ -259,6 +284,6 @@ html:has(#procedure[open]),body:has(#procedure[open]){overflow:hidden}
   #procedure .movie-buttons button{min-height:40px}
   #procedure .movie-buttons button svg{display:none}
   #procedure #playMovie svg{display:block}
-  #shotMode{bottom:4px}
+  .movie-note{bottom:4px}
   .movie-heading{top:6px}
 }

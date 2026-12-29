@@ -908,11 +908,13 @@ function unpackOverlay(data) {
 
 // A procedure owns its geometry. It can section or animate it without
 // invalidating the atlas cache or touching the original mesh buffers.
-export async function procedureSurfaces(model, ids, signal) {
+export async function procedureSurfaces(model, ids, signal, progress) {
+  let received = 0;
   const meshes = new Map();
   const loader = new GLTFLoader();
   const [contact, ...groups] = await Promise.all(['contact', 'context', 'extra', 'routes', 'skin'].map(async layer => {
     const bytes = await readBytes(model[layer], signal);
+    progress?.(++received, 5);
     return layer === 'contact' ? unpackOverlay(bytes) : (await loader.parseAsync(bytes, '')).scene;
   }));
   signal.throwIfAborted();

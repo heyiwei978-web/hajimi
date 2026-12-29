@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {before, test} from 'node:test';
-import {Vector3} from 'three';
+import {Box3, Frustum, Matrix4, OrthographicCamera, Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {timeline} from '../js/anatomy-player.mjs';
-import {assembly, sample} from '../js/anatomy-stage.mjs';
+import {assembly, cameraFrame, sample, travel} from '../js/anatomy-stage.mjs';
 
 const read = file => readFileSync(new URL('../content/anatomy/' + file, import.meta.url));
 const board = JSON.parse(read('procedures/tha.json'));
@@ -41,12 +41,12 @@ test('THA 按分镜时长而非参考视频的时间点定位，任意拖动都�
   const {duration, starts, frame} = timeline(shots);
   assert.equal(board.review, 'pending');
   assert.equal(board.pending.length, 5);
-  assert.deepEqual(shots.map(s => s.seconds), [5,6,6,6,6,6,6,6,6,6,7,6,6,7,6,6,7,7,6,7,6,6,6,5]);
-  assert.equal(duration, 147);
+  assert.deepEqual(shots.map(s => s.seconds), [3.25,3.5,3.25,3.5,3.5,3.5,3.75,3.75,3.75,3.25,4,4,4,4,3.75,4,4,4,3.75,4,3.75,3.25,3.75,3.75]);
+  assert.equal(duration, 89);
   assert.equal(frame(-1).time, 0);
-  assert.deepEqual(frame(150), {index:23, time:147, fraction:1});
+  assert.deepEqual(frame(150), {index:23, time:89, fraction:1});
   assert.equal(shots[22].reference, '02:18');
-  assert.equal(starts[22], 136);
+  assert.equal(starts[22], 81.5);
   assert.deepEqual(shots[4].labels.map(mark => mark[0]), ['股神经','股动脉','股静脉']);
   assert.ok(shots[4].labels.every(([,p], i, rows) => i === 0 || p[0] > rows[i-1][1][0]));
   const ids = new Set(board.nodes.map(n => n.id));
@@ -132,7 +132,7 @@ test('打入轴、杯衬与头的间隙以及复位后全程同心，倒播定�
 });
 
 test('换械时同一通道内只有一件器械，敲击至接触面即停止', () => {
-  const tracks = shots[16].tracks;
+  const passes = shots[16].passes;
   const hammer = shots[13].tracks;
   const axis = v(registration.socket);
   const limit = (name, choose) => {
@@ -150,11 +150,131 @@ test('换械时同一通道内只有一件器械，敲击至接触面即停止',
   const strikes = [];
   for (let i = 0; i <= 1000; i++) {
     const t = i / 1000;
-    assert.ok(['opener', 'small', 'large'].filter(k => sample(tracks[k], t) > 0).length <= 1);
+    assert.ok(['opener', 'small', 'large'].filter(k => travel(passes[k],t) < 1).length <= 1);
     if (sample(hammer.mallet, t) === 0) continue;
     const distance = gap + sample(hammer['mallet.move'], t) - sample(hammer['seater.move'], t);
     assert.ok(distance >= 0);
     if (distance < .002) strikes.push(t);
   }
   assert.equal(strikes.length, 2);
+});
+
+test('24 镜运动连续，机位边界重合，任意 0.8 秒窗口内均有运镜', () => {
+  for (const [i,shot] of shots.entries()) {
+    const frame = t => cameraFrame(shots, i, t);
+    const poses = Array.from({length:101}, (_, j) => frame(j/100));
+    const rays = poses.map(p => new Vector3().setFromSphericalCoords(1,(90-p[6])*Math.PI/180,p[5]*Math.PI/180));
+    let arc = 0;
+    for (let j = 1; j < rays.length; ++j) arc += rays[j].angleTo(rays[j-1])*180/Math.PI;
+    assert.ok(arc <= 40.001,shot.title);
+    for (let j = 0; j+20 < poses.length; j++) {
+      assert.ok(poses.slice(j+1,j+21).some(p => p.some((n,k) => Math.abs(n-poses[j][k])>.01)),shot.title);
+    }
+    if (!i) continue;
+    const last = cameraFrame(shots,i-1,1);
+    frame(0).forEach((v,k) => assert.ok(Math.abs(v-last[k])<1e-7, shot.title));
+    pose(i,1);
+    const visible = () => [...rig.nodes.values()].filter(n => n.group.visible && n.group.parent.visible);
+    const from = new Map(visible().map(n => [n,n.group.matrixWorld.clone()]));
+    pose(i+1,0);
+    for (const n of visible()) if (from.has(n)) {
+      const prev = from.get(n).elements;
+      assert.ok(n.group.matrixWorld.elements.every((v,k) => Math.abs(v-prev[k])<.0001), shot.title+' '+n.spec.id);
+    }
+  }
+});
+
+test('进退场仅用位移，器械无方块占位，工作阶段锯片摆动而握柄保持稳定', () => {
+  const seen = new Set();
+  for (const [i,shot] of shots.entries()) {
+    for (const [id,pass] of Object.entries(shot.passes || {})) {
+      const n = node(id);
+      if (!n.spec.instrument) continue;
+      seen.add(id);
+      const [a,b,c,d] = pass;
+      assert.ok(a < b && b < c && c < d);
+      assert.ok(Math.abs(travel(pass,(a+b)/2)-.125)<1e-6);
+      assert.ok(Math.abs(travel(pass,(c+d)/2)-.125)<1e-6);
+      assert.equal(travel(pass,0),1);
+      assert.equal(travel(pass,1),1);
+      pose(i+1,(b+c)/2);
+      assert.ok(n.group.visible && n.group.parent.visible);
+      assert.ok(n.surfaces.every(s => s.mesh.material.opacity === 1 && s.item.shape !== 'box'));
+      assert.ok(n.surfaces.every(s => s.mesh.geometry.attributes.position.array.every(Number.isFinite)));
+    }
+  }
+  assert.deepEqual(seen, new Set(board.nodes.filter(n => n.instrument).map(n => n.id)));
+  pose(11,.45);
+  const saw = node('saw');
+  const blade = saw.surfaces[0].mesh;
+  const grip = saw.surfaces[1].mesh;
+  const turn = blade.quaternion.clone();
+  const steady = grip.quaternion.clone();
+  pose(11,.469);
+  assert.ok(turn.angleTo(blade.quaternion) > .01);
+  assert.ok(steady.angleTo(grip.quaternion) < 1e-6);
+  assert.ok(turn.angleTo(steady) < .053);
+});
+
+test('臼杯与股骨柄各二次敲击，同步落座，试模对照不移动假体', () => {
+  for (const [num,id,face,hammer,axis] of [[14,'cup','seater','mallet',registration.socket],[18,'stem','stemTool','stemMallet',registration.canal]]) {
+    const tracks = shots[num-1].tracks;
+    const along = (name,t) => sample(tracks[name+'.move'],t);
+    const hits = [];
+    for (let i = 450; i <= 735; ++i) {
+      const t = i/1000;
+      assert.equal(along(id,t),along(face,t));
+      const gap = along(hammer,t) - along(face,t);
+      assert.ok(gap >= -1e-6);
+      if (Math.abs(gap) < 1e-5) hits.push(i);
+    }
+    assert.deepEqual(hits, [544,700]);
+    assert.ok(along(id,.544) > along(id,.7));
+    assert.equal(along(id,1),0);
+    assert.deepEqual(node(id).spec.shift,axis);
+    pose(num,.6);
+    const n = node(id);
+    const source = n.group.matrixWorld.clone();
+    const tint = n.surfaces[0].mesh.material.color.clone();
+    rig.pose(shots[num-1],.6,true);
+    assert.ok(n.group.matrixWorld.equals(source));
+    assert.ok(!n.surfaces[0].mesh.material.color.equals(tint));
+    pose(num,.6);
+    assert.ok(n.surfaces[0].mesh.material.color.equals(tint));
+  }
+});
+
+test('进出场边界在电脑和竖屏自动机位外，拖动回看与正放同位', () => {
+  const camera = new OrthographicCamera(-1,1,1,-1,1,4800);
+  for (const [i,shot] of shots.entries()) {
+    for (const [id,pass] of Object.entries(shot.passes || {})) {
+      const [a,b,c,d] = pass;
+      const times = [];
+      if (a !== b) times.push(a+.0001);
+      if (c !== d) times.push(d-.0001);
+      for (const t of times) {
+        pose(i+1,t);
+        const g = node(id).group;
+        assert.ok(g.visible && g.parent.visible,id);
+        const position = g.matrixWorld.clone();
+        const [x,y,z,v,u,yaw,pitch] = cameraFrame(shots,i,t);
+        const focus = new Vector3(x,y,z);
+        camera.position.setFromSphericalCoords(1600,(90-pitch)*Math.PI/180,yaw*Math.PI/180).add(focus);
+        camera.lookAt(focus);
+        camera.updateMatrixWorld();
+        for (const aspect of [390/634,1051/684]) {
+          camera.top = Math.max(v,u/aspect)/2;
+          camera.bottom = -camera.top;
+          camera.right = camera.top*aspect;
+          camera.left = -camera.right;
+          camera.updateProjectionMatrix();
+          const frustum = new Frustum().setFromProjectionMatrix(new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+          assert.ok(!frustum.intersectsBox(new Box3().setFromObject(g,true)),shot.title+' '+id);
+        }
+        pose(24,1);
+        pose(i+1,t);
+        assert.ok(g.matrixWorld.equals(position));
+      }
+    }
+  }
 });
