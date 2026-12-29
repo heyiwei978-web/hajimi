@@ -1,0 +1,54 @@
+{
+  "FMA258847": [
+    {
+      "target": "FMA24497",
+      "end": "low",
+      "label": "跟骨端",
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK499917/"
+    },
+    {
+      "target": "FMA22558",
+      "end": "high",
+      "label": "肌腱移行区（比目鱼肌）",
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK499917/"
+    },
+    {
+      "target": "FMA45957",
+      "end": "high",
+      "label": "肌腱移行区（腓肠肌内侧头）",
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK499917/"
+    },
+    {
+      "target": "FMA45960",
+      "end": "high",
+      "label": "肌腱移行区（腓肠肌外侧头）",
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK499917/"
+    }
+  ],
+  "FMA264844": [
+    {
+      "target": "FMA24498",
+      "end": "low",
+      "label": "跟骨端",
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK499917/"
+    },
+    {
+      "target": "FMA22559",
+      "end": "high",
+      "label": "肌腱移行区（比目鱼肌）",
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK499917/"
+    },
+    {
+      "target": "FMA45958",
+      "end": "high",
+      "label": "肌腱移行区（腓肠肌内侧头）",
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK499917/"
+    },
+    {
+      "target": "FMA45961",
+      "end": "high",
+      "label": "肌腱移行区（腓肠肌外侧头）",
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK499917/"
+    }
+  ]
+}

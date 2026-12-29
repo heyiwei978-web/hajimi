@@ -1,0 +1,67 @@
+ID,部位,名称,原名,最大局部位移 mm,状态
+FMA14766,lower,左髂总动脉,left common iliac artery,0.0,待医学审核
+FMA14765,lower,右髂总动脉,right common iliac artery,0.0,待医学审核
+FMA21388,lower,左髂总静脉,left common iliac vein,0.0,待医学审核
+FMA21387,lower,右髂总静脉,right common iliac vein,0.0,待医学审核
+FMA18807,lower,左髂外动脉,left external iliac artery,0.0,待医学审核
+FMA18806,lower,右髂外动脉,right external iliac artery,0.0,待医学审核
+FMA18886,lower,左髂外静脉,left external iliac vein,0.0,待医学审核
+FMA18885,lower,右髂外静脉,right external iliac vein,0.0,待医学审核
+FMA18810,lower,左髂内动脉,left internal iliac artery,0.0,待医学审核
+FMA18809,lower,右髂内动脉,right internal iliac artery,0.0,待医学审核
+FMA18888,lower,左髂内静脉,left internal iliac vein,0.0,待医学审核
+FMA18887,lower,右髂内静脉,right internal iliac vein,0.0,待医学审核
+FMA70250,lower,左股动脉,left femoral artery,0.0,待医学审核
+FMA70249,lower,右股动脉,right femoral artery,0.0,待医学审核
+FMA21189,lower,左股静脉,left femoral vein,0.0,待医学审核
+FMA21188,lower,右股静脉,right femoral vein,0.0,待医学审核
+FMA51043,lower,左股深静脉,left deep femoral vein,0.0,待医学审核
+FMA51042,lower,右股深静脉,right deep femoral vein,0.0,待医学审核
+FMA21380,lower,左大隐静脉,left great saphenous vein,0.0,待医学审核
+FMA21379,lower,右大隐静脉,right great saphenous vein,0.0,待医学审核
+FMA44335,lower,左小隐静脉,left small saphenous vein,0.0,待医学审核
+FMA44334,lower,右小隐静脉,right small saphenous vein,0.0,待医学审核
+FMA77381,lower,左腘动脉,left popliteal artery,0.0,待医学审核
+FMA77380,lower,右腘动脉,right popliteal artery,0.0,待医学审核
+FMA44329,lower,左腘静脉,left popliteal vein,0.0,待医学审核
+FMA44328,lower,右腘静脉,right popliteal vein,0.0,待医学审核
+FMA43897,lower,左胫前动脉,left anterior tibial artery,0.0,待医学审核
+FMA43896,lower,右胫前动脉,right anterior tibial artery,0.0,待医学审核
+FMA44337,lower,左胫前静脉,left anterior tibial vein,0.0,待医学审核
+FMA44336,lower,右胫前静脉,right anterior tibial vein,0.0,待医学审核
+FMA43899,lower,左胫后动脉,left posterior tibial artery,0.0,待医学审核
+FMA43898,lower,右胫后动脉,right posterior tibial artery,0.0,待医学审核
+FMA44339,lower,左胫后静脉,left posterior tibial vein,0.0,待医学审核
+FMA44338,lower,右胫后静脉,right posterior tibial vein,0.0,待医学审核
+FMA44886,lower,左腓静脉,left fibular vein,0.0,待医学审核
+FMA44885,lower,右腓静脉,right fibular vein,0.0,待医学审核
+FMA20802,lower,左旋股外侧动脉,left lateral circumflex femoral artery,0.0,待医学审核
+FMA20801,lower,右旋股外侧动脉,right lateral circumflex femoral artery,0.0,待医学审核
+FMA22508,lower,左膝降动脉,left descending genicular artery,0.0,待医学审核
+FMA22507,lower,右膝降动脉,right descending genicular artery,0.0,待医学审核
+FMA43917,lower,左足背动脉,left dorsalis pedis artery,0.0,待医学审核
+FMA43916,lower,右足背动脉,right dorsalis pedis artery,0.0,待医学审核
+FMA43932,lower,左足底外侧动脉,left lateral plantar artery,0.0,待医学审核
+FMA43931,lower,右足底外侧动脉,right lateral plantar artery,0.0,待医学审核
+FMA43930,lower,左足底内侧动脉,left medial plantar artery,0.0,待医学审核
+FMA43929,lower,右足底内侧动脉,right medial plantar artery,0.0,待医学审核
+FMA43944,lower,左足底弓,left plantar arch,0.0,待医学审核
+FMA43943,lower,右足底弓,right plantar arch,0.0,待医学审核
+FMA69491,lower,左跗外侧动脉,left lateral tarsal artery,0.0,待医学审核
+FMA69490,lower,右跗外侧动脉,right lateral tarsal artery,0.0,待医学审核
+FMA69515,lower,左足底深动脉,left deep plantar artery,0.0,待医学审核
+FMA69514,lower,右足底深动脉,right deep plantar artery,0.0,待医学审核
+FMA22589,lower,左膝上外侧动脉,left lateral superior genicular artery,0.0,待医学审核
+FMA22588,lower,右膝上外侧动脉,right lateral superior genicular artery,0.0,待医学审核
+FMA22587,lower,左膝上内侧动脉,left medial superior genicular artery,0.0,待医学审核
+FMA22586,lower,右膝上内侧动脉,right medial superior genicular artery,0.0,待医学审核
+FMA43893,lower,左膝下外侧动脉,left inferior lateral genicular artery,0.0,待医学审核
+FMA43892,lower,右膝下外侧动脉,right inferior lateral genicular artery,0.0,待医学审核
+FMA43891,lower,左膝下内侧动脉,left inferior medial genicular artery,0.0,待医学审核
+FMA43890,lower,右膝下内侧动脉,right inferior medial genicular artery,0.0,待医学审核
+FMA22563,lower,左膝中动脉,left middle genicular artery,0.0,待医学审核
+FMA22562,lower,右膝中动脉,right middle genicular artery,0.0,待医学审核
+FMA44884,lower,左足底静脉弓,plantar venous arch of left foot,0.0,待医学审核
+FMA44883,lower,右足底静脉弓,plantar venous arch of right foot,0.0,待医学审核
+FMA44882,lower,左足背静脉弓,dorsal venous arch of left foot,0.0,待医学审核
+FMA44881,lower,右足背静脉弓,dorsal venous arch of right foot,0.0,待医学审核

@@ -1,0 +1,69 @@
+{
+  "review": "pending",
+  "source": {
+    "isa_parts_list_e.txt": "ab7796deedd49205e77f3609a1cb8c53e2bbee14ecb5c9a6ca05227469780513",
+    "isa_element_parts.txt": "a3de74423f943b0d724ae8f59b3a817f87c423a544f8db98113b1980817cbeaf",
+    "isa_BP3D_4.0_obj_99.zip": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793"
+  },
+  "units": "mm",
+  "method": "AABB + libigl/CGAL triangle intersections on float32 GLB coordinates",
+  "pairs": {
+    "肌肉-肌肉": {
+      "tested": 6903,
+      "before": 265,
+      "after": 0,
+      "trianglesBefore": 40757,
+      "trianglesAfter": 0
+    },
+    "肌肉-骨骼": {
+      "tested": 7670,
+      "before": 356,
+      "after": 0,
+      "trianglesBefore": 35873,
+      "trianglesAfter": 0
+    },
+    "肌肉-血管神经": {
+      "tested": 7788,
+      "before": 188,
+      "after": 0,
+      "trianglesBefore": 26158,
+      "trianglesAfter": 0
+    },
+    "管-管": {
+      "tested": 2145,
+      "before": 97,
+      "after": 97,
+      "trianglesBefore": 13988,
+      "trianglesAfter": 13988
+    }
+  },
+  "byIntroduction": {
+    "lower": {
+      "肌肉-肌肉": {
+        "before": 265,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 356,
+        "after": 0
+      },
+      "肌肉-血管神经": {
+        "before": 188,
+        "after": 0
+      },
+      "管-管": {
+        "before": 97,
+        "after": 97
+      }
+    }
+  },
+  "attachments": {
+    "samples": 8,
+    "over2mm": 0,
+    "unknown": 0
+  },
+  "names": 257,
+  "vesselsAndNerves": 66,
+  "over10mm": [],
+  "rejected": {}
+}

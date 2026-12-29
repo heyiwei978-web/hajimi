@@ -1,0 +1,258 @@
+ID,中文,原名,侧别,层,分区,关节分组,来源,状态
+FMA16587,左髋骨,left hip bone,left,bone,pelvis,hip,FJ3288,待医学审核
+FMA16586,右髋骨,right hip bone,right,bone,pelvis,hip,FJ3152,待医学审核
+FMA16202,骶骨,sacrum,midline,bone,pelvis,pelvis,FJ3393,待医学审核
+FMA24475,左股骨,left femur,left,bone,leg,hip,FJ3259,待医学审核
+FMA24474,右股骨,right femur,right,bone,leg,hip,FJ3365,待医学审核
+FMA24481,左腓骨,left fibula,left,bone,leg,knee,FJ3260,待医学审核
+FMA24480,右腓骨,right fibula,right,bone,leg,knee,FJ3366,待医学审核
+FMA24478,左胫骨,left tibia,left,bone,leg,knee,FJ3282,待医学审核
+FMA24477,右胫骨,right tibia,right,bone,leg,knee,FJ3387,待医学审核
+FMA24487,左髌骨,left patella,left,bone,leg,knee,FJ3275,待医学审核
+FMA24486,右髌骨,right patella,right,bone,leg,knee,FJ3381,待医学审核
+FMA24483,左距骨,left talus,left,bone,leg,ankle,FJ3280,待医学审核
+FMA24482,右距骨,right talus,right,bone,leg,ankle,FJ3385,待医学审核
+FMA24498,左跟骨,left calcaneus,left,bone,leg,ankle,FJ3256,待医学审核
+FMA24497,右跟骨,right calcaneus,right,bone,leg,ankle,FJ3360,待医学审核
+FMA24501,左足舟骨,navicular bone of left foot,left,bone,leg,ankle,FJ3307,待医学审核
+FMA24500,右足舟骨,navicular bone of right foot,right,bone,leg,ankle,FJ3308,待医学审核
+FMA24529,左骰骨,left cuboid bone,left,bone,leg,ankle,FJ3258,待医学审核
+FMA24528,右骰骨,right cuboid bone,right,bone,leg,ankle,FJ3364,待医学审核
+FMA24522,左内侧楔骨,left medial cuneiform bone,left,bone,leg,ankle,FJ3271,待医学审核
+FMA24521,右内侧楔骨,right medial cuneiform bone,right,bone,leg,ankle,FJ3377,待医学审核
+FMA24524,左中间楔骨,left intermediate cuneiform bone,left,bone,leg,ankle,FJ3264,待医学审核
+FMA24523,右中间楔骨,right intermediate cuneiform bone,right,bone,leg,ankle,FJ3370,待医学审核
+FMA24526,左外侧楔骨,left lateral cuneiform bone,left,bone,leg,ankle,FJ3267,待医学审核
+FMA24525,右外侧楔骨,right lateral cuneiform bone,right,bone,leg,ankle,FJ3373,待医学审核
+FMA45098,左足部籽骨组,sesamoid bone of left foot,left,bone,leg,ankle,FJ3266 FJ3270,待医学审核
+FMA45097,右足部籽骨组,sesamoid bone of right foot,right,bone,leg,ankle,FJ3372 FJ3376,待医学审核
+FMA24508,左第1跖骨,left first metatarsal bone,left,bone,leg,ankle,FJ3241,待医学审核
+FMA24507,右第1跖骨,right first metatarsal bone,right,bone,leg,ankle,FJ3351,待医学审核
+FMA24510,左第2跖骨,left second metatarsal bone,left,bone,leg,ankle,FJ3244,待医学审核
+FMA24509,右第2跖骨,right second metatarsal bone,right,bone,leg,ankle,FJ3353,待医学审核
+FMA24512,左第3跖骨,left third metatarsal bone,left,bone,leg,ankle,FJ3247,待医学审核
+FMA24511,右第3跖骨,right third metatarsal bone,right,bone,leg,ankle,FJ3355,待医学审核
+FMA24514,左第4跖骨,left fourth metatarsal bone,left,bone,leg,ankle,FJ3250,待医学审核
+FMA24513,右第4跖骨,right fourth metatarsal bone,right,bone,leg,ankle,FJ3357,待医学审核
+FMA24516,左第5跖骨,left fifth metatarsal bone,left,bone,leg,ankle,FJ3253,待医学审核
+FMA24515,右第5跖骨,right fifth metatarsal bone,right,bone,leg,ankle,FJ3359,待医学审核
+FMA43254,左拇趾近节趾骨,proximal phalanx of left big toe,left,bone,leg,ankle,FJ3329,待医学审核
+FMA43253,右拇趾近节趾骨,proximal phalanx of right big toe,right,bone,leg,ankle,FJ3310,待医学审核
+FMA32635,左第2趾近节趾骨,proximal phalanx of left second toe,left,bone,leg,ankle,FJ3328,待医学审核
+FMA32634,右第2趾近节趾骨,proximal phalanx of right second toe,right,bone,leg,ankle,FJ3319,待医学审核
+FMA32637,左第3趾近节趾骨,proximal phalanx of left third toe,left,bone,leg,ankle,FJ3311,待医学审核
+FMA32636,右第3趾近节趾骨,proximal phalanx of right third toe,right,bone,leg,ankle,FJ3320,待医学审核
+FMA32639,左第4趾近节趾骨,proximal phalanx of left fourth toe,left,bone,leg,ankle,FJ3312,待医学审核
+FMA32638,右第4趾近节趾骨,proximal phalanx of right fourth toe,right,bone,leg,ankle,FJ3321,待医学审核
+FMA32641,左第5趾近节趾骨,proximal phalanx of left little toe,left,bone,leg,ankle,FJ3315,待医学审核
+FMA32640,右第5趾近节趾骨,proximal phalanx of right little toe,right,bone,leg,ankle,FJ3324,待医学审核
+FMA32643,左第2趾中节趾骨,middle phalanx of left second toe,left,bone,leg,ankle,FJ3293,待医学审核
+FMA32642,右第2趾中节趾骨,middle phalanx of right second toe,right,bone,leg,ankle,FJ3300,待医学审核
+FMA32645,左第3趾中节趾骨,middle phalanx of left third toe,left,bone,leg,ankle,FJ3294,待医学审核
+FMA32644,右第3趾中节趾骨,middle phalanx of right third toe,right,bone,leg,ankle,FJ3301,待医学审核
+FMA32647,左第4趾中节趾骨,middle phalanx of left fourth toe,left,bone,leg,ankle,FJ3295,待医学审核
+FMA32646,右第4趾中节趾骨,middle phalanx of right fourth toe,right,bone,leg,ankle,FJ3302,待医学审核
+FMA230988,左第5趾中节趾骨,middle phalanx of left little toe,left,bone,leg,ankle,FJ3298,待医学审核
+FMA230986,右第5趾中节趾骨,middle phalanx of right little toe,right,bone,leg,ankle,FJ3305,待医学审核
+FMA32651,左拇趾远节趾骨,distal phalanx of left big toe,left,bone,leg,ankle,FJ3182,待医学审核
+FMA32650,右拇趾远节趾骨,distal phalanx of right big toe,right,bone,leg,ankle,FJ3192,待医学审核
+FMA32653,左第2趾远节趾骨,distal phalanx of left second toe,left,bone,leg,ankle,FJ3179,待医学审核
+FMA32652,右第2趾远节趾骨,distal phalanx of right second toe,right,bone,leg,ankle,FJ3189,待医学审核
+FMA32655,左第3趾远节趾骨,distal phalanx of left third toe,left,bone,leg,ankle,FJ3180,待医学审核
+FMA32654,右第3趾远节趾骨,distal phalanx of right third toe,right,bone,leg,ankle,FJ3190,待医学审核
+FMA32657,左第4趾远节趾骨,distal phalanx of left fourth toe,left,bone,leg,ankle,FJ3181,待医学审核
+FMA32656,右第4趾远节趾骨,distal phalanx of right fourth toe,right,bone,leg,ankle,FJ3191,待医学审核
+FMA32659,左第5趾远节趾骨,distal phalanx of left little toe,left,bone,leg,ankle,FJ3185,待医学审核
+FMA32658,右第5趾远节趾骨,distal phalanx of right little toe,right,bone,leg,ankle,FJ3195,待医学审核
+FMA37718,左第1足蚓状肌,first lumbrical of left foot,left,muscle,leg,ankle,FJ1383M,待医学审核
+FMA37717,右第1足蚓状肌,first lumbrical of right foot,right,muscle,leg,ankle,FJ1383,待医学审核
+FMA37746,左第1足底骨间肌,first plantar interosseous of left foot,left,muscle,leg,ankle,FJ1384M,待医学审核
+FMA37745,右第1足底骨间肌,first plantar interosseous of right foot,right,muscle,leg,ankle,FJ1384,待医学审核
+FMA37720,左第2足蚓状肌,second lumbrical of left foot,left,muscle,leg,ankle,FJ1385M,待医学审核
+FMA37719,右第2足蚓状肌,second lumbrical of right foot,right,muscle,leg,ankle,FJ1385,待医学审核
+FMA37744,左第2足底骨间肌,second plantar interosseous of left foot,left,muscle,leg,ankle,FJ1386M,待医学审核
+FMA37743,右第2足底骨间肌,second plantar interosseous of right foot,right,muscle,leg,ankle,FJ1386,待医学审核
+FMA37486,左第3足蚓状肌,third lumbrical of left foot,left,muscle,leg,ankle,FJ1387M,待医学审核
+FMA37485,右第3足蚓状肌,third lumbrical of right foot,right,muscle,leg,ankle,FJ1387,待医学审核
+FMA37742,左第3足底骨间肌,third plantar interosseous of left foot,left,muscle,leg,ankle,FJ1388M,待医学审核
+FMA37741,右第3足底骨间肌,third plantar interosseous of right foot,right,muscle,leg,ankle,FJ1388,待医学审核
+FMA37484,左第4足蚓状肌,fourth lumbrical of left foot,left,muscle,leg,ankle,FJ1389M,待医学审核
+FMA37483,右第4足蚓状肌,fourth lumbrical of right foot,right,muscle,leg,ankle,FJ1389,待医学审核
+FMA37464,左小趾展肌,abductor digiti minimi of left foot,left,muscle,leg,ankle,FJ1390M,待医学审核
+FMA37463,右小趾展肌,abductor digiti minimi of right foot,right,muscle,leg,ankle,FJ1390,待医学审核
+FMA37472,左小趾短屈肌,flexor digiti minimi brevis of left foot,left,muscle,leg,ankle,FJ1391M,待医学审核
+FMA37471,右小趾短屈肌,flexor digiti minimi brevis of right foot,right,muscle,leg,ankle,FJ1391,待医学审核
+FMA35193,左小腿骨间膜,interosseous membrane of left leg,left,membrane,leg,knee,FJ1392M,待医学审核
+FMA35192,右小腿骨间膜,interosseous membrane of right leg,right,membrane,leg,knee,FJ1392,待医学审核
+FMA45974,左拇短屈肌外侧头,lateral head of left flexor hallucis brevis,left,muscle,leg,ankle,FJ1393M,待医学审核
+FMA45973,右拇短屈肌外侧头,lateral head of right flexor hallucis brevis,right,muscle,leg,ankle,FJ1393,待医学审核
+FMA45961,左腓肠肌外侧头,lateral head of left gastrocnemius,left,muscle,leg,knee,FJ1394M,待医学审核
+FMA45960,右腓肠肌外侧头,lateral head of right gastrocnemius,right,muscle,leg,knee,FJ1394,待医学审核
+FMA45889,左股二头肌长头,long head of left biceps femoris,left,muscle,leg,hip,FJ1395M,待医学审核
+FMA45888,右股二头肌长头,long head of right biceps femoris,right,muscle,leg,hip,FJ1395,待医学审核
+FMA45972,左拇短屈肌内侧头,medial head of left flexor hallucis brevis,left,muscle,leg,ankle,FJ1396M,待医学审核
+FMA45971,右拇短屈肌内侧头,medial head of right flexor hallucis brevis,right,muscle,leg,ankle,FJ1396,待医学审核
+FMA45958,左腓肠肌内侧头,medial head of left gastrocnemius,left,muscle,leg,knee,FJ1397M,待医学审核
+FMA45957,右腓肠肌内侧头,medial head of right gastrocnemius,right,muscle,leg,knee,FJ1397,待医学审核
+FMA46019,左拇收肌斜头,oblique head of left adductor hallucis,left,muscle,leg,ankle,FJ1398M,待医学审核
+FMA46018,右拇收肌斜头,oblique head of right adductor hallucis,right,muscle,leg,ankle,FJ1398,待医学审核
+FMA86035,左小趾对跖肌,opponens digiti minimi of left foot,left,muscle,leg,ankle,FJ1399M,待医学审核
+FMA86034,右小趾对跖肌,opponens digiti minimi of right foot,right,muscle,leg,ankle,FJ1399,待医学审核
+FMA37460,左拇展肌,left abductor hallucis,left,muscle,leg,ankle,FJ1400M,待医学审核
+FMA37459,右拇展肌,right abductor hallucis,right,muscle,leg,ankle,FJ1400,待医学审核
+FMA22454,左短收肌,left adductor brevis,left,muscle,leg,hip,FJ1401M,待医学审核
+FMA22452,右短收肌,right adductor brevis,right,muscle,leg,hip,FJ1401,待医学审核
+FMA22457,左长收肌,left adductor longus,left,muscle,leg,hip,FJ1402M,待医学审核
+FMA22456,右长收肌,right adductor longus,right,muscle,leg,hip,FJ1402,待医学审核
+FMA22460,左大收肌,left adductor magnus,left,muscle,leg,hip,FJ1403M,待医学审核
+FMA22459,右大收肌,right adductor magnus,right,muscle,leg,hip,FJ1403,待医学审核
+FMA43887,左小收肌,left adductor minimus,left,muscle,leg,hip,FJ1404M,待医学审核
+FMA43886,右小收肌,right adductor minimus,right,muscle,leg,hip,FJ1404,待医学审核
+FMA264844,左跟腱,left calcaneal tendon,left,tendon,leg,ankle,FJ1405M,待医学审核
+FMA258847,右跟腱,right calcaneal tendon,right,tendon,leg,ankle,FJ1405,待医学审核
+FMA22549,左趾长伸肌,left extensor digitorum longus,left,muscle,leg,ankle,FJ1406M,待医学审核
+FMA22548,右趾长伸肌,right extensor digitorum longus,right,muscle,leg,ankle,FJ1406,待医学审核
+FMA51145,左拇短伸肌,left extensor hallucis brevis,left,muscle,leg,ankle,FJ1407M,待医学审核
+FMA51144,右拇短伸肌,right extensor hallucis brevis,right,muscle,leg,ankle,FJ1407,待医学审核
+FMA22547,左拇长伸肌,left extensor hallucis longus,left,muscle,leg,ankle,FJ1408M,待医学审核
+FMA22546,右拇长伸肌,right extensor hallucis longus,right,muscle,leg,ankle,FJ1408,待医学审核
+FMA22555,左腓骨短肌,left fibularis brevis,left,muscle,leg,ankle,FJ1409M,待医学审核
+FMA22554,右腓骨短肌,right fibularis brevis,right,muscle,leg,ankle,FJ1409,待医学审核
+FMA22553,左腓骨长肌,left fibularis longus,left,muscle,leg,ankle,FJ1410M,待医学审核
+FMA22552,右腓骨长肌,right fibularis longus,right,muscle,leg,ankle,FJ1410,待医学审核
+FMA22551,左第三腓骨肌,left fibularis tertius,left,muscle,leg,ankle,FJ1411M,待医学审核
+FMA22550,右第三腓骨肌,right fibularis tertius,right,muscle,leg,ankle,FJ1411,待医学审核
+FMA37466,左足底方肌,left flexor accessorius,left,muscle,leg,ankle,FJ1412M,待医学审核
+FMA37465,右足底方肌,right flexor accessorius,right,muscle,leg,ankle,FJ1412,待医学审核
+FMA37462,左趾短屈肌,left flexor digitorum brevis,left,muscle,leg,ankle,FJ1413M,待医学审核
+FMA37461,右趾短屈肌,right flexor digitorum brevis,right,muscle,leg,ankle,FJ1413,待医学审核
+FMA65017,左趾长屈肌,left flexor digitorum longus,left,muscle,leg,ankle,FJ1414M,待医学审核
+FMA65016,右趾长屈肌,right flexor digitorum longus,right,muscle,leg,ankle,FJ1414,待医学审核
+FMA65015,左拇长屈肌,left flexor hallucis longus,left,muscle,leg,ankle,FJ1415M,待医学审核
+FMA65014,右拇长屈肌,right flexor hallucis longus,right,muscle,leg,ankle,FJ1415,待医学审核
+FMA22337,左下孖肌,left gemellus inferior,left,muscle,leg,hip,FJ1416M,待医学审核
+FMA22336,右下孖肌,right gemellus inferior,right,muscle,leg,hip,FJ1416,待医学审核
+FMA22335,左上孖肌,left gemellus superior,left,muscle,leg,hip,FJ1417M,待医学审核
+FMA22334,右上孖肌,right gemellus superior,right,muscle,leg,hip,FJ1417,待医学审核
+FMA22329,左臀大肌,left gluteus maximus,left,muscle,leg,hip,FJ1418M,待医学审核
+FMA22328,右臀大肌,right gluteus maximus,right,muscle,leg,hip,FJ1418,待医学审核
+FMA22331,左臀中肌,left gluteus medius,left,muscle,leg,hip,FJ1419M,待医学审核
+FMA22330,右臀中肌,right gluteus medius,right,muscle,leg,hip,FJ1419,待医学审核
+FMA22333,左臀小肌,left gluteus minimus,left,muscle,leg,hip,FJ1420M,待医学审核
+FMA22332,右臀小肌,right gluteus minimus,right,muscle,leg,hip,FJ1420,待医学审核
+FMA43884,左股薄肌,left gracilis,left,muscle,leg,hip,FJ1421M,待医学审核
+FMA43883,右股薄肌,right gracilis,right,muscle,leg,hip,FJ1421,待医学审核
+FMA22323,左髂肌,left iliacus,left,muscle,leg,hip,FJ1422M,待医学审核
+FMA22322,右髂肌,right iliacus,right,muscle,leg,hip,FJ1422,待医学审核
+FMA58777,左髂胫束,left iliotibial tract,left,fascia,leg,hip,FJ1423M,待医学审核
+FMA58776,右髂胫束,right iliotibial tract,right,fascia,leg,hip,FJ1423,待医学审核
+FMA44250,左足底长韧带,left long plantar ligament,left,ligament,leg,ankle,FJ1424M,待医学审核
+FMA44249,右足底长韧带,right long plantar ligament,right,ligament,leg,ankle,FJ1424,待医学审核
+FMA22327,左闭孔外肌,left obturator externus,left,muscle,leg,hip,FJ1425M,待医学审核
+FMA22326,右闭孔外肌,right obturator externus,right,muscle,leg,hip,FJ1425,待医学审核
+FMA22325,左闭孔内肌,left obturator internus,left,muscle,leg,hip,FJ1426M,待医学审核
+FMA22324,右闭孔内肌,right obturator internus,right,muscle,leg,hip,FJ1426,待医学审核
+FMA22451,左耻骨肌,left pectineus,left,muscle,leg,hip,FJ1427M,待医学审核
+FMA22450,右耻骨肌,right pectineus,right,muscle,leg,hip,FJ1427,待医学审核
+FMA22341,左梨状肌,left piriformis,left,muscle,leg,hip,FJ1428M,待医学审核
+FMA22340,右梨状肌,right piriformis,right,muscle,leg,hip,FJ1428,待医学审核
+FMA22561,左跖肌,left plantaris,left,muscle,leg,knee,FJ1429M,待医学审核
+FMA22560,右跖肌,right plantaris,right,muscle,leg,knee,FJ1429,待医学审核
+FMA22592,左腘肌,left popliteus,left,muscle,leg,knee,FJ1430M,待医学审核
+FMA22591,右腘肌,right popliteus,right,muscle,leg,knee,FJ1430,待医学审核
+FMA22343,左腰大肌,left psoas major,left,muscle,leg,hip,FJ1431M,待医学审核
+FMA22342,右腰大肌,right psoas major,right,muscle,leg,hip,FJ1431,待医学审核
+FMA22339,左股方肌,left quadratus femoris,left,muscle,leg,hip,FJ1432M,待医学审核
+FMA22338,右股方肌,right quadratus femoris,right,muscle,leg,hip,FJ1432,待医学审核
+FMA38929,左股直肌,left rectus femoris,left,muscle,leg,hip,FJ1433M,待医学审核
+FMA38928,右股直肌,right rectus femoris,right,muscle,leg,hip,FJ1433,待医学审核
+FMA22355,左缝匠肌,left sartorius,left,muscle,leg,hip,FJ1434M,待医学审核
+FMA22354,右缝匠肌,right sartorius,right,muscle,leg,hip,FJ1434,待医学审核
+FMA22449,左半膜肌,left semimembranosus,left,muscle,leg,hip,FJ1435M,待医学审核
+FMA22448,右半膜肌,right semimembranosus,right,muscle,leg,hip,FJ1435,待医学审核
+FMA22359,左半腱肌,left semitendinosus,left,muscle,leg,hip,FJ1436M,待医学审核
+FMA22358,右半腱肌,right semitendinosus,right,muscle,leg,hip,FJ1436,待医学审核
+FMA22559,左比目鱼肌,left soleus,left,muscle,leg,knee,FJ1437M,待医学审核
+FMA22558,右比目鱼肌,right soleus,right,muscle,leg,knee,FJ1437,待医学审核
+FMA22426,左阔筋膜张肌,left tensor fasciae latae,left,muscle,leg,hip,FJ1438M,待医学审核
+FMA22425,右阔筋膜张肌,right tensor fasciae latae,right,muscle,leg,hip,FJ1438,待医学审核
+FMA22545,左胫骨前肌,left tibialis anterior,left,muscle,leg,ankle,FJ1439M,待医学审核
+FMA22544,右胫骨前肌,right tibialis anterior,right,muscle,leg,ankle,FJ1439,待医学审核
+FMA65019,左胫骨后肌,left tibialis posterior,left,muscle,leg,ankle,FJ1440M,待医学审核
+FMA65018,右胫骨后肌,right tibialis posterior,right,muscle,leg,ankle,FJ1440,待医学审核
+FMA38935,左股中间肌,left vastus intermedius,left,muscle,leg,knee,FJ1441M,待医学审核
+FMA38934,右股中间肌,right vastus intermedius,right,muscle,leg,knee,FJ1441,待医学审核
+FMA38931,左股外侧肌,left vastus lateralis,left,muscle,leg,knee,FJ1442M,待医学审核
+FMA38930,右股外侧肌,right vastus lateralis,right,muscle,leg,knee,FJ1442,待医学审核
+FMA38933,左股内侧肌,left vastus medialis,left,muscle,leg,knee,FJ1443M,待医学审核
+FMA38932,右股内侧肌,right vastus medialis,right,muscle,leg,knee,FJ1443,待医学审核
+FMA45892,左股二头肌短头,short head of left biceps femoris,left,muscle,leg,knee,FJ1444M,待医学审核
+FMA45891,右股二头肌短头,short head of right biceps femoris,right,muscle,leg,knee,FJ1444,待医学审核
+FMA46021,左拇收肌横头,transverse head of left adductor hallucis,left,muscle,leg,ankle,FJ1445M,待医学审核
+FMA46020,右拇收肌横头,transverse head of right adductor hallucis,right,muscle,leg,ankle,FJ1445,待医学审核
+FMA14766,左髂总动脉,left common iliac artery,left,vessel,pelvis,hip,FJ3464,待医学审核
+FMA14765,右髂总动脉,right common iliac artery,right,vessel,pelvis,hip,FJ3565,待医学审核
+FMA21388,左髂总静脉,left common iliac vein,left,vessel,pelvis,hip,FJ3465,待医学审核
+FMA21387,右髂总静脉,right common iliac vein,right,vessel,pelvis,hip,FJ3566,待医学审核
+FMA18807,左髂外动脉,left external iliac artery,left,vessel,pelvis,hip,FJ3466,待医学审核
+FMA18806,右髂外动脉,right external iliac artery,right,vessel,pelvis,hip,FJ3567,待医学审核
+FMA18886,左髂外静脉,left external iliac vein,left,vessel,pelvis,hip,FJ3484 FJ3522 FJ3523 FJ3524,待医学审核
+FMA18885,右髂外静脉,right external iliac vein,right,vessel,pelvis,hip,FJ3568,待医学审核
+FMA18810,左髂内动脉,left internal iliac artery,left,vessel,pelvis,hip,FJ3468,待医学审核
+FMA18809,右髂内动脉,right internal iliac artery,right,vessel,pelvis,hip,FJ3569,待医学审核
+FMA18888,左髂内静脉,left internal iliac vein,left,vessel,pelvis,hip,FJ3469 FJ3470 FJ3471,待医学审核
+FMA18887,右髂内静脉,right internal iliac vein,right,vessel,pelvis,hip,FJ3570 FJ3571 FJ3572 FJ3607 FJ3608 FJ3609,待医学审核
+FMA70250,左股动脉,left femoral artery,left,vessel,leg,,FJ2074,待医学审核
+FMA70249,右股动脉,right femoral artery,right,vessel,leg,,FJ2143,待医学审核
+FMA21189,左股静脉,left femoral vein,left,vessel,leg,,FJ2102,待医学审核
+FMA21188,右股静脉,right femoral vein,right,vessel,leg,,FJ2144,待医学审核
+FMA51043,左股深静脉,left deep femoral vein,left,vessel,leg,,FJ2099,待医学审核
+FMA51042,右股深静脉,right deep femoral vein,right,vessel,leg,,FJ2135,待医学审核
+FMA21380,左大隐静脉,left great saphenous vein,left,vessel,leg,,FJ2103,待医学审核
+FMA21379,右大隐静脉,right great saphenous vein,right,vessel,leg,,FJ2145,待医学审核
+FMA44335,左小隐静脉,left small saphenous vein,left,vessel,leg,,FJ2121,待医学审核
+FMA44334,右小隐静脉,right small saphenous vein,right,vessel,leg,,FJ2176,待医学审核
+FMA77381,左腘动脉,left popliteal artery,left,vessel,leg,,FJ2086,待医学审核
+FMA77380,右腘动脉,right popliteal artery,right,vessel,leg,,FJ2170,待医学审核
+FMA44329,左腘静脉,left popliteal vein,left,vessel,leg,,FJ2117,待医学审核
+FMA44328,右腘静脉,right popliteal vein,right,vessel,leg,,FJ2171,待医学审核
+FMA43897,左胫前动脉,left anterior tibial artery,left,vessel,leg,,FJ2065,待医学审核
+FMA43896,右胫前动脉,right anterior tibial artery,right,vessel,leg,,FJ2130,待医学审核
+FMA44337,左胫前静脉,left anterior tibial vein,left,vessel,leg,,FJ2097 FJ2183,待医学审核
+FMA44336,右胫前静脉,right anterior tibial vein,right,vessel,leg,,FJ2132 FJ2193,待医学审核
+FMA43899,左胫后动脉,left posterior tibial artery,left,vessel,leg,,FJ2087,待医学审核
+FMA43898,右胫后动脉,right posterior tibial artery,right,vessel,leg,,FJ2172,待医学审核
+FMA44339,左胫后静脉,left posterior tibial vein,left,vessel,leg,,FJ2118,待医学审核
+FMA44338,右胫后静脉,right posterior tibial vein,right,vessel,leg,,FJ2173,待医学审核
+FMA44886,左腓静脉,left fibular vein,left,vessel,leg,,FJ2184 FJ2187,待医学审核
+FMA44885,右腓静脉,right fibular vein,right,vessel,leg,,FJ2190 FJ2194 FJ2200,待医学审核
+FMA20802,左旋股外侧动脉,left lateral circumflex femoral artery,left,vessel,leg,,FJ2078,待医学审核
+FMA20801,右旋股外侧动脉,right lateral circumflex femoral artery,right,vessel,leg,,FJ2158,待医学审核
+FMA22508,左膝降动脉,left descending genicular artery,left,vessel,leg,,FJ2069,待医学审核
+FMA22507,右膝降动脉,right descending genicular artery,right,vessel,leg,,FJ2137,待医学审核
+FMA43917,左足背动脉,left dorsalis pedis artery,left,vessel,leg,,FJ2073,待医学审核
+FMA43916,右足背动脉,right dorsalis pedis artery,right,vessel,leg,,FJ2055,待医学审核
+FMA43932,左足底外侧动脉,left lateral plantar artery,left,vessel,leg,,FJ2079,待医学审核
+FMA43931,右足底外侧动脉,right lateral plantar artery,right,vessel,leg,,FJ2159,待医学审核
+FMA43930,左足底内侧动脉,left medial plantar artery,left,vessel,leg,,FJ2082,待医学审核
+FMA43929,右足底内侧动脉,right medial plantar artery,right,vessel,leg,,FJ2164,待医学审核
+FMA43944,左足底弓,left plantar arch,left,vessel,leg,,FJ2085,待医学审核
+FMA43943,右足底弓,right plantar arch,right,vessel,leg,,FJ2169,待医学审核
+FMA69491,左跗外侧动脉,left lateral tarsal artery,left,vessel,leg,,FJ2081,待医学审核
+FMA69490,右跗外侧动脉,right lateral tarsal artery,right,vessel,leg,,FJ2163,待医学审核
+FMA69515,左足底深动脉,left deep plantar artery,left,vessel,leg,,FJ2068,待医学审核
+FMA69514,右足底深动脉,right deep plantar artery,right,vessel,leg,,FJ2136,待医学审核
+FMA22589,左膝上外侧动脉,left lateral superior genicular artery,left,vessel,leg,,FJ2080,待医学审核
+FMA22588,右膝上外侧动脉,right lateral superior genicular artery,right,vessel,leg,,FJ2162,待医学审核
+FMA22587,左膝上内侧动脉,left medial superior genicular artery,left,vessel,leg,,FJ2083,待医学审核
+FMA22586,右膝上内侧动脉,right medial superior genicular artery,right,vessel,leg,,FJ2166,待医学审核
+FMA43893,左膝下外侧动脉,left inferior lateral genicular artery,left,vessel,leg,,FJ2076,待医学审核
+FMA43892,右膝下外侧动脉,right inferior lateral genicular artery,right,vessel,leg,,FJ2150,待医学审核
+FMA43891,左膝下内侧动脉,left inferior medial genicular artery,left,vessel,leg,,FJ2077,待医学审核
+FMA43890,右膝下内侧动脉,right inferior medial genicular artery,right,vessel,leg,,FJ2152,待医学审核
+FMA22563,左膝中动脉,left middle genicular artery,left,vessel,leg,,FJ2084,待医学审核
+FMA22562,右膝中动脉,right middle genicular artery,right,vessel,leg,,FJ2167,待医学审核
+FMA44884,左足底静脉弓,plantar venous arch of left foot,left,vessel,leg,,FJ2128,待医学审核
+FMA44883,右足底静脉弓,plantar venous arch of right foot,right,vessel,leg,,FJ2129,待医学审核
+FMA44882,左足背静脉弓,dorsal venous arch of left foot,left,vessel,leg,,FJ2059 FJ2060,待医学审核
+FMA44881,右足背静脉弓,dorsal venous arch of right foot,right,vessel,leg,,FJ2061 FJ2062,待医学审核

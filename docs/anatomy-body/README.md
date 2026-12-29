@@ -41,3 +41,22 @@
 3. 查看 `content/anatomy/body/manifest.json`、双语表、隔离记录和 `docs/anatomy-body/` 的重测结果。展示面把肌肉与固定骨面、管壁及较小肌肉的交界作局部布尔修整。仅在拷贝上尝试闭合、去自交、留出亚毫米间距。校验转换到米后的 float32 数据。拒绝体积严重变化、自交增加或主要连通分量明显受损的结果，保留未解问题。技术阈值不代表医学许可，不能通过减少交叉推断体积正确。
 4. GLB 原文与无损传输编码逐包往返核验，仓库外 `objects/` 中的文件按清单的 `key` 对应 R2。部署构建只输出目录和加载代码。运行时同源只读接口仅访问 `assets.wdyxzl.icu/anatomy/v1/` 下列入清单的对象，校验字节数与 SHA-256，不转发凭证、不跟随重定向。没有改 CSP、上传接口或生产配置。
 5. 打开 `/anatomy?atlas=whole`，用「本地包」选择本轮输出的 `.a3d` 即可逐区读取。仅使用与当前目录匹配的压缩字节，不读取文件内脚本或标签。分包缺失时目录仍能查阅，在线预览需遵守原有的登录限制。
+
+## 1B　同源骨盆与双下肢
+
+[骨盆正面](pelvis/1440-front.jpg) · [侧面](pelvis/1440-lateral.jpg) · [背面](pelvis/1440-back.jpg) · [斜 45°](pelvis/1440-quarter.jpg) · [手机](pelvis/390-page.jpg)
+
+[双髋正面](hips/1440-front.jpg) · [侧面](hips/1440-lateral.jpg) · [背面](hips/1440-back.jpg) · [斜 45°](hips/1440-quarter.jpg)
+
+[双下肢正面](lower/1440-front.jpg) · [侧面](lower/1440-lateral.jpg) · [背面](lower/1440-back.jpg) · [斜 45°](lower/1440-quarter.jpg) · [管道](lower/1440-routes.jpg) · [源面](lower/1440-source.jpg) · [单显](lower/1440-solo.jpg)
+
+[同源左腿正面](leftleg/1440-front.jpg) · [侧面](leftleg/1440-lateral.jpg) · [背面](leftleg/1440-back.jpg) · [斜 45°](leftleg/1440-quarter.jpg)
+
+00:42　**部分完成**。独立的 BP3D 4.0 [双语索引](../../content/anatomy/body/lower.tsv)共 257 项，276 个 FJ 来源中隔离 1 个侧别冲突片段。命名 257/257，含 66 条血管。新增 31 包，8,313,884 字节，含肌肉源面对照，初始骨盆取 143,534 字节。R2 待上传。四类在已隔离异常片段的同一集合上分别为 265→0、356→0、188→0、97→97。保留管道交会全部待审。原始 276 片段未隔离时为 265、356、190、98，隔离本身不作修复计数。未移动血管。双侧跟腱共 8 项局部距离均为 0，仍须确认接触深度和止点。
+
+优先复核左右腘肌、跖肌的展示面，保留体积约 78% 至 80%，全部 17 个低于 90% 的肌肉见 [表面逐项表](muscle-surfaces.csv)。体积根据三角网格计算，未闭合面和自交会影响估计。原始结构始终可以切换。髋、膝、踝的 joint 字段供后续分组，尚无患者特异的转轴。
+
+- [待审与缺项](../../content/anatomy/body/gaps.tsv)列出没有单独尾骨、髂骨、髋臼等数据的限制。髂骨和髋臼表面随各侧完整髋骨显示，不拆出无来源的边界。另见[骨盆结构参考](https://pmc.ncbi.nlm.nih.gov/articles/PMC8801847/)。
+- [双侧跟腱端部](attachments.csv)按[跟腱资料](https://www.ncbi.nlm.nih.gov/books/NBK499917/)选择目标，骨面交叉也记录为 0 mm。未标出其他精确端点的肌腹不作止点合格声明。
+- 小趾对跖肌取[中文解剖资料](https://www.kenhub.cn/library/jie-pou-xue/xia-zhi-jie-pou-xue)的用法，[变异与命名](https://www.imaios.cn/en/e-anatomy/anatomical-structures/opponens-digiti-minimi-muscle-of-foot-14224284)待审核。小收肌[名称参照](https://www.imaios.cn/cn/e-anatomy/anatomical-structures/adductor-minimus-14257024)。
+- 全部数据维持 pending。沿用 [4.0 官方下载页](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)与[许可](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)，隔离项见 [hold.json](../../content/anatomy/body/hold.json)。

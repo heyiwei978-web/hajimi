@@ -138,3 +138,16 @@ include adapted BodyParts3D 3.0 toe templates, estimated paths and tissue interf
 The [skin envelope](content/anatomy/context/skin.json) is estimated.
 The left teaching view and its screenshots reflect those surfaces in the sagittal
 plane, using separate display IDs. They provide no independent left-side measurements.
+
+## Regional BodyParts3D anatomy studies
+
+BodyParts3D, © The Database Center for Life Science licensed under
+[CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The [4.0 IS-A release](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)
+supplies the [regional source manifest](content/anatomy/body/manifest.json).
+The in-browser views, review bundles and screenshots include bilingual indexing,
+coordinate and unit conversion, vertex merging, exclusion of flagged fragments,
+lossless GLB transport, separate muscle-interface derivatives,
+shape-based illustrative fibre directions and surface styling. The two muscle
+versions share the same FMA identifiers. This release does not imply endorsement
+or clinical validation by the authors or the database.
