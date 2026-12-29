@@ -2822,7 +2822,7 @@
         }
       ],
       "checks": {
-        "ci": "草稿 #283 提交 b7cf2412 的 Vercel success。目标分支不触发主干 CI，未标完成。",
+        "ci": "草稿 #283 提交 271e1232 的 Vercel success。目标分支不触发主干 CI，未标完成。",
         "geometry": {
           "sampleCount": 1901,
           "pairSamples": 236998,
@@ -2919,11 +2919,95 @@
     "unit": "Node 22 外置资源基线 532/533，首轮 553/554，均仅临时目录复制异常。后续新增线尾用例，22/22 定向通过。",
     "browser": "基线与首例 144/150，6 项已有 Windows 复制换行差异。另测首例 2/2。",
     "tha": "基线 59.159/59.407 fps，扩展后 59.202/59.407，调整进度文字后并行测试时 57.670/59.482。24 镜双端，详见 docs/anatomy-fractures/tha/。",
-    "midUnit": "第五例镜头过渡修正后、秒数微调前全仓复测 619/620。仍为 clinical-new-disease.test.js 退出 3221226505。"
+    "midUnit": "第五例镜头过渡修正后、秒数微调前全仓复测 619/620。仍为 clinical-new-disease.test.js 退出 3221226505。",
+    "finalAtlas": "最终图谱专项 236/236。代码规范检查通过，临床质量检查 0 阻断、0 待核、2 条提醒。",
+    "finalUnit": "Node 22，外置资产配置 733/734。开工 532/533。两次均仅 clinical-new-disease.test.js 进程退出 3221226505。系统 Node 26 单独运行该文件 3/3。",
+    "finalBrowser": "浏览器 146/152，基线 144/150。相同六项 Windows 复制换行断言失败。两项新增骨折用例通过，全髋和原有图谱用例通过。用于浏览器测试的 116 个图谱构建资源与交付版本逐字节相同。"
   },
   "progress": [
     "2026-12-30 02:16:25 UTC+8 · 完成 0，待医学审核 2，半成品 0，未开始 9。当前第 3 例 股骨干骨折。#258 Vercel success，#264 Vercel success，#268 Vercel success。均为图谱草稿，无主干 CI。1 号 59.986/59.999 fps、分镜 13887 B，2 号 59.987/60 fps、分镜 13850 B，新增模型 0 B。第 3 例末轮复验 59.959/60 fps、15,238 B，构建净增 36,311 B，无新增模型，89 项图谱测试通过。全髋 59.158/59.22 fps。工作树含本例分镜、登记、几何与截图待提交，无其他改动。",
     "2026-12-30 04:16:28 UTC+8 · 完成 0，待医学审核 5，半成品 3，未开始 3。当前第 9 例 尺桡骨双骨折。#258 Vercel success，#264 Vercel success，#268 Vercel success，#273 Vercel success，#275 Vercel success，#276 Vercel success，#277 Vercel success，#278 Vercel success，#279 Vercel success。均为图谱草稿，无主干 CI。1 号 59.986/59.999 fps、分镜 13887 B，2 号 59.987/60 fps、分镜 13850 B，3 号 59.959/60 fps、分镜 15238 B，4 号 59.977/59.999 fps、分镜 14743 B，5 号 59.973/59.946 fps、分镜 18095 B，6 号 59.89/60 fps、分镜 16979 B，7 号 59.932/60 fps、分镜 17083 B，8 号 59.932/59.999 fps、分镜 17743 B，新增模型 0 B。核对已推送 8 例 173 镜、逐镜图 1,472 张、待审 63 项、分镜合计 127,618 B。锁骨版全髋 59.267/59.493 fps，114 张对照、图谱 162/162 通过。当前前臂专用分支仅本例两道断面、分镜草案、登记与几何检查在制，未暂存。已记录右肘原始相交 4 对，跟踪新增变化。",
     "2026-12-30 06:16:24 UTC+8 · 完成 0，待医学审核 7，半成品 5，未开始 0。当前已登记到第 12 例。#258 Vercel success，#264 Vercel success，#268 Vercel success，#273 Vercel success，#275 Vercel success，#276 Vercel success，#277 Vercel success，#278 Vercel success，#279 Vercel success，#280 Vercel success，#281 Vercel success，#282 Vercel success，#283 Vercel success。均为图谱草稿，无主干 CI。1 号 59.986/59.999 fps、分镜 13887 B，2 号 59.987/60 fps、分镜 13850 B，3 号 59.959/60 fps、分镜 15238 B，4 号 59.977/59.999 fps、分镜 14743 B，5 号 59.973/59.946 fps、分镜 18095 B，6 号 59.89/60 fps、分镜 16979 B，7 号 59.932/60 fps、分镜 17083 B，8 号 59.932/59.999 fps、分镜 17743 B，9 号 59.959/60 fps、分镜 20479 B，10 号 59.984/60 fps、分镜 20831 B，11 号 59.918/59.947 fps、分镜 22568 B，12 号 59.984/59.973 fps、分镜 18487 B，新增模型 0 B。12 例已推送，260 镜、原图 2,542 张，补图 210 张。分镜 209,983 B，累计构建增量 571,829 B。全髋 59.310/59.504 fps、114 帧对照，图谱测试 229/229。依次回看至第 7 例。1、3、4 号复测分别 59.986/58.312、59.973/60、59.959/59.997 fps。第 12 例累计分支仅有第 7 例跟拍与测试未暂存。新镜头测试 4/5，末孔因先撤定位针时点不同，正在修正。"
-  ]
+  ],
+  "optimization": {
+    "reference": "90d9b9f3",
+    "content": "271e1232",
+    "reviewedInOrder": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "passes": 2,
+    "revised": [
+      1,
+      3,
+      4,
+      7,
+      10
+    ],
+    "followUp": "第 4 例第 8–11 镜另做连续显露复核。此前的首尾版及原始证据保留。",
+    "cameraSampleHz": 120,
+    "sceneSamples": 15860,
+    "cameraSteps": 107397,
+    "shots": 260,
+    "reviewItems": 100,
+    "screenshots": {
+      "original": 2542,
+      "revised": 620,
+      "linked": 2930
+    },
+    "evidence": "docs/anatomy-fractures/camera-review.json",
+    "finalBuildBytes": 42812543,
+    "netAddedBytes": 572910,
+    "addedModelBytes": 0,
+    "latestChecks": {
+      "sampleCount": 24345,
+      "pairSamples": 1926205,
+      "abnormal": 0,
+      "unclassified": 0,
+      "scope": "只合计逐例最新 24 Hz 及动作时点，不重复计入旧版及 120 Hz 复测。"
+    },
+    "tha": {
+      "fps": [
+        59.298,
+        59.569
+      ],
+      "gap": [
+        211.8,
+        154.5
+      ],
+      "pixels": [
+        1,
+        1
+      ],
+      "identical": [
+        34,
+        41
+      ],
+      "evidence": "docs/anatomy-fractures/fx-pelvis-external-fixator/tha-final-review/",
+      "note": "24 镜完整播放，每端 57 张。第 4 例连续显露调整前采样，调整后非骨折图谱资源 75/75 逐字节相同。"
+    },
+    "limits": "未作医学签字。桌面帧率略低于 60，第 4 例与回归测试并行时为 56.93。仅在桌面显卡模拟手机。",
+    "soloPlateau": {
+      "fps": [
+        60,
+        60
+      ],
+      "maxIntervalMs": [
+        38.1,
+        21.5
+      ],
+      "boardSha256": "7dcaec158559506af9a90d94f13c36778d73cb8ab94492b3a32796aa0656036e",
+      "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/camera-continuous/solo-fps.json"
+    }
+  }
 }
