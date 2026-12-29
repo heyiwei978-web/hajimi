@@ -63,9 +63,9 @@ BP3-FMA33581,右斜方肌升部,BP3-FMA10014,第9胸椎,棘突及韧带起区（
 BP3-FMA33581,右斜方肌升部,BP3-FMA10037,第10胸椎,棘突及韧带起区（仅核对相邻范围）,1.937283,1.937283,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
 BP3-FMA33581,右斜方肌升部,BP3-FMA10059,第11胸椎,棘突及韧带起区（仅核对相邻范围）,2.479257,2.479257,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
 BP3-FMA33581,右斜方肌升部,BP3-FMA10081,第12胸椎,棘突及韧带起区（仅核对相邻范围）,2.037872,2.037872,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
-BP3-FMA13375,右胸小肌,BP3-FMA7909,右第3肋骨,肋骨起区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
-BP3-FMA13375,右胸小肌,BP3-FMA7957,右第4肋骨,肋骨起区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
-BP3-FMA13375,右胸小肌,BP3-FMA8066,右第5肋骨,肋骨起区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13375,右胸小肌,BP3-FMA7909,右第3肋骨,肋骨起区,0.0,0.014386,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13375,右胸小肌,BP3-FMA7957,右第4肋骨,肋骨起区,0.0,0.013409,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13375,右胸小肌,BP3-FMA8066,右第5肋骨,肋骨起区,0.0,0.014494,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
 BP3-FMA13375,右胸小肌,BP3-FMA13395,右肩胛骨,喙突区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
 BP3-FMA34691,左胸大肌锁骨部,BP3-FMA23131,左肱骨,止区（各部共腱，非独立端点）,0.0,0.062706,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
 BP3-FMA79980,左胸大肌胸肋部,BP3-FMA23131,左肱骨,止区（各部共腱，非独立端点）,0.0,0.061592,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
