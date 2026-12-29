@@ -22,6 +22,18 @@ test('reject invalid or ambiguous bases without echoing any supplied text', () =
   }
 });
 
+test('reject bases that HTML or replacement strings would reinterpret', () => {
+  for (const token of ['&amp;', '&quest;', '&copy', '$&', '$$']) {
+    assert.throws(() => normalizeAtlasAssetBaseUrl(origin + '/' + marker + '/' + token), error => {
+      assert.match(error.message, /ATLAS_ASSET_BASE_URL/);
+      assert.ok(!error.stack.includes(marker));
+      return true;
+    });
+  }
+  const escaped = origin + '/a%26b/%24%24/$value';
+  assert.equal(normalizeAtlasAssetBaseUrl(escaped), escaped);
+});
+
 test('ordinary HTTPS hosts and paths retain their exact published spelling', t => {
   const warning = t.mock.method(console, 'warn', () => {});
   for (const base of [origin, origin + ':8443/a%20b', origin + '/sub/@atlas', 'https://[::1]:9443/images']) {

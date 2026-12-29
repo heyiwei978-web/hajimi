@@ -24,9 +24,10 @@ export function normalizeAtlasAssetBaseUrl(value) {
   if (typeof value !== 'string') throw new Error(invalid);
   const raw = value.trim().replace(/\/+$/, '');
   // URL parsing hides empty delimiters and normalizes whitespace and backslashes.
-  // The original spelling is also embedded in an HTML attribute.
+  // Patella URLs go through String.replace and an HTML attribute, while the
+  // JSON indexes use the literal path. Reject HTML references and $& / $$.
   if (!/^https:\/\/[^/]/i.test(raw) || /^https:\/\/[^/]*@/i.test(raw) ||
-      /[?#\\\s"'<>\x60\u0000-\u001f\u007f]/.test(raw)) throw new Error(invalid);
+      /[?#&\\\s"'<>\x60\u0000-\u001f\u007f]|\$\$/.test(raw)) throw new Error(invalid);
   // Avoid native parser errors that can carry the original input.
   if (!URL.canParse(raw)) throw new Error(invalid);
   return raw;
