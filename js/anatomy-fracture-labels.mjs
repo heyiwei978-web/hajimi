@@ -118,9 +118,12 @@ function spanGuide(root,nodes) {
 // A contour follows the actual designated surface samples in their own
 // rigid groups. The lengths live in screen space only during the reveal.
 function contourGuide(root,nodes) {
+  const backing=element(root,'path',{fill:'none',stroke:'#142236','stroke-width':5.4,
+    'stroke-linejoin':'round','stroke-linecap':'round',pathLength:1});
   const line=element(root,'path',{fill:'none',stroke:ochre,'stroke-width':2.3,
     'stroke-linejoin':'round','stroke-linecap':'round',pathLength:1});
-  return (samples,camera,w,h,time)=>{
+  return (samples,camera,w,h,time,contrast)=>{
+    set(backing,{visibility:samples && contrast?'visible':'hidden'});
     set(line,{visibility:samples?'visible':'hidden'});
     if (!samples) return;
     const points=samples.flatMap(([id,path])=>path.map(xyz=>{
@@ -128,7 +131,9 @@ function contourGuide(root,nodes) {
       return ((p.x+1)*w*.5).toFixed(2)+' '+((1-p.y)*h*.5).toFixed(2);
     }));
     const f=ramp(time,.08,1.18);
-    set(line,{d:'M'+points.join('L'),'stroke-dasharray':f+' 1.1',opacity:.9*f});
+    const path={d:'M'+points.join('L'),'stroke-dasharray':f+' 1.1',opacity:.9*f};
+    if(contrast) set(backing,path);
+    set(line,path);
   };
 }
 
@@ -166,6 +171,35 @@ function deepMargin(root,nodes) {
   };
 }
 
+// Keep both tips tied to the original cortical edges. The arrows show
+// relative travel only. They are not a scale or a force measurement.
+function compressionGuide(root,nodes) {
+  const g=element(root,'g',{'data-compression':'true'});
+  const arrows=[teal,ochre].map(color=>['#132638',color].map((stroke,i)=>
+    element(g,'path',{fill:'none',stroke,'stroke-width':i?2.25:4.4,
+      'stroke-linecap':'round','stroke-linejoin':'round'})));
+  return (samples,camera,w,h,t)=>{
+    set(g,{display:samples && t>=.41?'inline':'none'});
+    if(!samples || t<.41) return;
+    const [[x,y],[u,v]]=samples.map(([id,at])=>{
+      const p=vector(at).applyMatrix4(nodes.get(id).group.matrixWorld).project(camera);
+      return [(p.x+1)*w/2,(1-p.y)*h/2];
+    });
+    const dx=u-x,dy=v-y,d=Math.hypot(dx,dy);
+    if(d<.01) return set(g,{display:'none'});
+    const a=dx/d,b=dy/d;
+    const length=Math.min(w*.054,36);
+    const path=(x,y,sign)=>{
+      const p=(along,across)=>(x-sign*a*along-b*across)+' '+(y-sign*b*along+a*across);
+      const gap=3+length*.4*(1-ramp(t,.7,.88));
+      return 'M'+p(length+gap,0)+'L'+p(gap,0)+'M'+p(gap+6,-4.5)+'L'+p(gap,0)+'L'+p(gap+6,4.5);
+    };
+    set(g,{opacity:ramp(t,.41,.56)*(1-ramp(t,.94,1))});
+    arrows[0].forEach(l=>set(l,{d:path(x,y,1)}));
+    arrows[1].forEach(l=>set(l,{d:path(u,v,-1)}));
+  };
+}
+
 // Labels are built once. Only projected anchors and text change per frame.
 // The right-hand fluoroscopy field has its own reserved margin.
 export function overlay(svg,nodes) {
@@ -173,6 +207,7 @@ export function overlay(svg,nodes) {
   const span = spanGuide(group,nodes);
   const contour = contourGuide(group,nodes);
   const danger = deepMargin(group,nodes);
+  const compression = compressionGuide(group,nodes);
   const markers = Array.from({length:4},()=>marker(group));
   const views = [cArm(svg),cArm(svg)];
   const diagram = positioning(svg);
@@ -192,8 +227,9 @@ export function overlay(svg,nodes) {
     const skeletal = Boolean(board.fx.skeletal);
     const max = (note?4:5) - plates.length - (shot.position?1:0) - (skeletal?1:0);
     span(shot.spanGuide,camera,w,h,info.time);
-    contour(shot.contour,camera,w,h,age);
+    contour(shot.contour,camera,w,h,age,shot.contrast);
     danger(shot.deepMargin,camera,w,h,age,phase);
+    compression(shot.compression,camera,w,h,age/shot.seconds);
     for (const [name,point,side,row,parent,ink=teal,after] of info.labels.slice(0,Math.min(4,max))) {
       if (after!=null && info.time<after) continue;
       const p = vector(point);

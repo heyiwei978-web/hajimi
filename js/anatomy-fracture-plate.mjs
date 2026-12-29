@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {finish} from './anatomy-studio.mjs';
-import {plateFrame,plateGeometry,lead,thread,cupRadius} from './anatomy-fracture-plating.mjs';
+import {plateFrame,plateGeometry,thread,cupRadius,coneRadius,headTravel} from './anatomy-fracture-plating.mjs';
 
 const tau=2*Math.PI;
 const clamp=t=>Math.max(0,Math.min(1,t));
@@ -14,6 +14,14 @@ const hex=(z,r)=>a=>[z,polygon(r,a,6)];
 const rib=(z,r,n=8)=>a=>[z,r*(.95+.05*Math.cos(n*a))];
 const gold='#fac584',blue='#a9e5f6';
 const label=(name,p,side,y,color=blue)=>[name,p.toArray(),side,y,null,color];
+
+// The eccentric head travels down the ramp while the drilled far fragment
+// and all coaxial parts translate together. Match the rigid-motion keys.
+export function compressionProgress(index,t) {
+  if(index!==1) return index>1?1:0;
+  const u=span(t,.70,.88);
+  return u<.5?2*u*u:1-2*(1-u)**2;
+}
 
 // A revolved closed cross section, also used for the open viewing slot.
 // The first surface goes forward, the return path goes back through the bore.
@@ -61,24 +69,27 @@ function needle(size,r) {
   return shell([[-size,0],[-size,.78*r],[-size+.14,r],[-4,r],[-3.65,.97*r],
     tip(-3.2,.99*r),tip(-.34,.082),[0,0]],24);
 }
-function plateBolt({length,lag,smooth}) {
-  // One lead runs from the shaft into the locking head. Using the same
-  // z/lead-angle/tau phase as the plate keeps mating flanks interleaved.
-  const rows=lag?[[0,2.47],[.095,2.66],[.29,2.775],[.35,2.79]]:
+function plateBolt({length,lag,smooth,cortical,pitch}) {
+  // Locking heads share the shaft thread phase. Cortical heads instead
+  // bear on the smooth conical seat used to construct the plate.
+  const rows=cortical?[[0,2.34],[.095,2.56],[.275,2.756],[.35,2.79]]:
+    lag?[[0,2.47],[.095,2.66],[.29,2.775],[.35,2.79]]:
     [[0,2.22],[.095,2.36],[.29,2.415],[.35,2.38]];
   for(let i=0;i<=22;i++) {
     const z=.39+1.84*i/22;
-    rows.push(lag?[z,cupRadius(z)-.061]:a=>[z,2.325+.37*thread(z,a)]);
+    if(cortical) rows.push([z,Math.min(2.83,coneRadius(z))]);
+    else rows.push(lag?[z,cupRadius(z)-.061]:a=>[z,2.325+.37*thread(z,a)]);
   }
-  rows.push([2.31,2.235],[2.48,1.89],[2.68,1.51]);
+  if(cortical) rows.push([2.31,coneRadius(2.31)],[2.48,coneRadius(2.48)],[2.68,1.51]);
+  else rows.push([2.31,2.235],[2.48,1.89],[2.68,1.51]);
   // Keep the near fragment on the smooth glide segment. The first crest
   // forms beyond the cut, with the same insertion lead as the lock screws.
   const first=lag?smooth:2.82;
-  const turns=Math.ceil((lag?length-smooth-.71:length-3.5)/lead);
+  const turns=Math.ceil((lag?length-smooth-.71:length-3.5)/pitch);
   const samples=turns*10;
   for(let i=0;i<=samples;i++) {
     const z=first+(lag?length-smooth-.71:length-3.53)*i/samples;
-    rows.push(a=>[z,1.51+.39*thread(z,a)*clamp(Math.min(i,samples-i)/5)]);
+    rows.push(a=>[z,1.51+.39*thread(z,a,pitch)*clamp(Math.min(i,samples-i)/5)]);
   }
   rows.push([length-.36,1.35],[length,1.03],[length,.85],[length-.28,.748],
     [2,.748],[1.82,.865],hex(1.82,1.38),hex(1.66,1.51),hex(.2,1.51),hex(0,1.71));
@@ -228,10 +239,16 @@ function installLane(container,h,i,kit) {
   add(gauge,'scale','graduations',graduations,'ink');
   const cursor=add(gauge,'cursor','cursor',()=>band(-1.17,2.34,3.86,3.24),'brass');
   add(gauge,'grip','gauge-grip',()=>grip(-148,5.62,.89),'blue');
-  const contact=h.lag?' smooth glide shank, distal lag thread':' threaded locking purchase, flush plate face';
+  const contact=h.cortical?' cortical thread, smooth bearing head':
+    h.lag?' smooth glide shank, distal lag thread':' threaded locking purchase, flush plate face';
   const screw=group('screw',kit.source+contact,'implant');
-  const bolt=add(screw,'cannulated','bolt-'+h.length+'-'+h.smooth,()=>plateBolt(h),h.lag?'silver':'bolt');
-  Object.assign(screw.userData,{pitch:lead,length:h.length});
+  const bolt=add(screw,'cannulated','bolt-'+h.length+'-'+h.smooth,()=>plateBolt(h),h.lag||h.cortical?'silver':'bolt');
+  Object.assign(screw.userData,{pitch:h.pitch,length:h.length});
+  if(h.cortical) {
+    const kind=h.shift?'eccentric':'cortical';
+    Object.assign(screw.userData,{kind});
+    Object.assign(bolt.userData,{kind});
+  }
   if(h.lag) {
     Object.assign(screw.userData,{kind:'lag',threadStart:h.smooth});
     Object.assign(bolt.userData,{kind:'lag',threadStart:h.smooth});
@@ -240,7 +257,8 @@ function installLane(container,h,i,kit) {
   add(bit,'hex','driver',driver,'silver');
   add(bit,'handle','drive-handle',()=>grip(-109,7.36,.86),'grip');
   add(bit,'trim','drive-index',()=>band(-108,2.12,2.8,2.22),'brass');
-  return {...h,base,guide,drill,chips,gauge,cursor,screw,bit,k,wireEnd,drillEnd};
+  const at=h.shift?t=>h.at(t).addScaledVector(kit.slide,(h.foot[1]-base.position.y)/h.shift):h.at;
+  return {...h,at,base,guide,drill,chips,gauge,cursor,screw,bit,k,wireEnd,drillEnd};
 }
 function place(group,z,spin=0) {
   group.visible=true;
@@ -274,18 +292,19 @@ function measure(l,t) {
   return z;
 }
 function insert(l,t) {
-  const offset=-(l.length+1)*(1-ease(t,.17,.81));
-  const z=offset+arrive(t,.17),spin=tau*offset/lead;
+  const offset=l.shift?-(l.length+1-headTravel)*(1-ease(t,.075,.30))-headTravel*(1-l.progress):
+    -(l.length+1)*(1-ease(t,.17,.81));
+  const z=offset+arrive(t,l.shift?.075:.17),spin=tau*offset/l.pitch;
   if(t>0) place(l.screw,z,spin);
-  if(t>0 && t<1) place(l.bit,z+1.49+depart(t,.81),spin);
+  if(t>0 && t<1) place(l.bit,z+1.49+depart(t,l.shift?.90:.81),spin);
   return z;
 }
 
 // All operations own their transforms. Seeking backward or jumping from a
 // finished plate to a different hole requires no replay or accumulated angle.
 function operate(l,t) {
-  const id='第'+l.k+'孔';
-  const bolt=l.lag?'拉力螺钉':'锁定钉 '+l.k;
+  const id=l.shift?'第2孔 · 偏心位':'第'+l.k+'孔';
+  const bolt=l.cortical?'皮质骨螺钉 '+l.k:l.lag?'拉力螺钉':'锁定钉 '+l.k;
   const focus=l.at(l.length*.33);
   const labels=[label(id,l.at(-.28),'left',.32)];
   let tools;
@@ -310,11 +329,14 @@ function operate(l,t) {
     place(l.guide.wire,l.wireEnd);
     const z=insert(l,span(t,.61,.91));
     labels.length=0;
-    if(l.screw.visible) labels.push(label(bolt,l.at(z+l.length-4),'right',.32,gold));
+    if(l.screw.visible) labels.push(label(bolt,l.at(z+l.length-4),'right',l.shift?.502:.32,gold));
     if(l.bit.visible) labels.push(label('六角驱动',l.at(l.bit.position.z-9),'left',l.limit!==undefined?.37:.65));
     if(l.limit!==undefined) labels.push(label('下方皮质',l.at(l.limit),'left',.68,gold));
     if(l.lag && l.screw.visible) labels.push(label('光杆段',l.at(z+l.smooth*.57),'left',.33));
-    tools=l.lag?'拉力螺钉 · 远段螺纹与加压示意':id+' · 六角驱动旋入锁定钉';
+    if(l.cortical) {
+      if(l.shift) labels.push(label('偏心滑孔',l.at(0),'left',.238,gold));
+      tools=l.shift?'偏心孔 · 钉头沿斜面滑移加压示意':id+' · 旋入皮质骨螺钉';
+    } else tools=l.lag?'拉力螺钉 · 远段螺纹与加压示意':id+' · 六角驱动旋入锁定钉';
   } else {
     place(l.screw,0);
     const z=l.guide.pull(span(t,.91,1),l.wireEnd);
@@ -326,6 +348,17 @@ function operate(l,t) {
 }
 
 function captions(source,holes) {
+  if(holes[0].cortical) {
+    const bone=source==='FMA23467'?'尺骨':'桡骨';
+    const name=bone+'直型加压钢板';
+    return {
+      name,center:holes[0],fitting:name+' · 贴合',
+      row:i=>bone+(i===1 || i===2?'远端固定':'近端固定'),
+      locked:()=>({tools:name+' · 皮质骨螺钉固定示意',labels:[
+        label(name,holes[0].at(0),'left',.32,gold),
+        label('偏心加压孔',holes[1].at(0),'right',.65)]})
+    };
+  }
   if(source==='FMA13322') return {
     center:holes[0],name:'锁骨上方解剖型钢板',fitting:'锁骨上方钢板 · 随形贴合',
     row:i=>i<3?'肩峰侧锁定':'胸骨侧锁定',
@@ -372,7 +405,9 @@ export function plateSystem(spec,source) {
   container.scale.setScalar(frame.scale);
   root.add(container);
   const kit=hardware(spec.source);
-  const body=kit.part(container,'body',undefined,spec.source+' registered lateral surface','implant');
+  if(spec.slide) kit.slide=new T.Vector3(...spec.slide);
+  const surface=frame.travel?' registered compression plate':' registered lateral surface';
+  const body=kit.part(container,'body',undefined,spec.source+surface,'implant');
   delete body.userData.axisIndex;
   const geometry=plateGeometry(spec,source,frame);
   kit.add(body,'contoured','plate',()=>geometry,'plate');
@@ -388,6 +423,10 @@ export function plateSystem(spec,source) {
   if(!pivot || temporary!==holes.length-1) throw new Error('Reserve the last hole for temporary fixation');
   const pin=mountWire(pivot.base,'temp','temp-chuck',temporary,84,.485,kit);
   const tip=pivot.length*.63;
+  if(spec.prefix) root.traverse(m=>{
+    if(m.name) m.name=spec.prefix+'-'+m.name;
+    if(m.userData.partOf) m.userData.partOf=spec.prefix+'-'+m.userData.partOf;
+  });
   function update(stage,fraction,shot={}) {
     if(!Number.isFinite(fraction) || !['idle','plate','plateHole','locked'].includes(stage)) {
       throw new Error('Unknown plate phase');
@@ -396,18 +435,24 @@ export function plateSystem(spec,source) {
     root.visible=stage!=='idle';
     for(const lane of holes) for(const g of lane.base.children) g.visible=false;
     const index=shot.index ?? 0;
+    if(frame.travel) {
+      const l=holes[1];
+      l.progress=stage==='locked'?1:stage==='plateHole'?compressionProgress(index,t):0;
+      l.base.position.y=l.foot[1]-l.shift*(1-l.progress);
+    }
     let info={tools:'',labels:[],focus:center.at(0).toArray()};
-    place(body,stage==='plate'?arrive(t,.48,159):0);
+    place(body,stage==='plate'?arrive(t,frame.travel?.22:.48,159):0);
     if(stage==='plate') {
       const anchor=center.tilt?center.at(0).addScaledVector(frame.z,body.position.z*frame.scale):
         center.at(body.position.z);
       const labels=[label(text.name,anchor,'left',.31,gold)];
-      if(t>.5) {
-        const z=pin.advance(span(t,.5,1),tip);
+      const begin=frame.travel?.24:.5;
+      if(t>begin) {
+        const z=pin.advance(span(t,begin,frame.travel?.64:1),tip);
         labels.push(label('临时克氏针',pivot.at(z),'right',.69));
       }
-      info={tools:t<.5?text.fitting:'克氏针 · 临时固定钢板',labels,
-        focus:(t<.5?center:pivot).at(0).toArray()};
+      info={tools:t<begin?text.fitting:'克氏针 · 临时固定钢板',labels,
+        focus:(t<begin?center:pivot).at(0).toArray()};
     } else if(stage==='plateHole') {
       if(!Number.isInteger(index) || !holes[index]) throw new Error('Unknown plate hole');
       for(let i=0;i<index;i++) place(holes[i].screw,0);

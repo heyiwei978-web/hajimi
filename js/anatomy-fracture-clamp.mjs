@@ -70,6 +70,8 @@ export function reductionClamp(parent,spec) {
     const leaving=!stages || index===stages.length-1;
     root.visible = (stages ? index>=0 : shot.stage===spec.stage) &&
       (!entering || f>start) && (!leaving || f<end);
+    const sharedShot = stages && spec.releaseAfterFixation && leaving;
+    if (sharedShot && f>=release) info.tools='复位钳撤出 · 保持临时固定';
     if (!root.visible) return;
     const distance = 174*scale*((entering ? (1-Math.min(1,(f-start)/(near-start)))**3 : 0)+
       (leaving ? Math.max(0,(f-depart)/(end-depart))**3 : 0));
@@ -87,6 +89,12 @@ export function reductionClamp(parent,spec) {
     }
     for (const {joint,side} of levers) joint.rotation.y=-side*(open*.158+turn);
     if (!entering && !leaving) return;
+    // Share the last shot with the plate. Keep the wire callouts until
+    // release, and restore them once the clamp clears the bone.
+    if (sharedShot) {
+      if (f<release || distance>pivot*scale) return;
+      info.labels=[];
+    }
     const key = root.position.clone().addScaledVector(approach,pivot*scale);
     info.labels=[...(info.labels || []),[spec.name,key.toArray(),spec.labelSide ?? 'left',
       spec.row ?? .58,spec.anchor,'#f6cd8e']];

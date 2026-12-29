@@ -414,6 +414,20 @@
       "module": "js/anatomy-fracture-plating.mjs",
       "action": "双钳维持时从上方贴合，末孔临时定位，骨折两侧逐孔限深钻入、测深与锁定",
       "first": "fx-clavicle-plate"
+    },
+    {
+      "id": "forearm-compression-plate",
+      "name": "尺桡骨直型加压钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "贴骨直板、独立长圆偏心孔和承压斜面",
+      "first": "fx-forearm-both-bone-plate"
+    },
+    {
+      "id": "forearm-cortical-screw",
+      "name": "皮质骨螺钉",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "细螺距旋进，偏心位置带动骨段滑移",
+      "first": "fx-forearm-both-bone-plate"
     }
   ],
   "byProcedure": {
@@ -710,6 +724,31 @@
         "silver": [
           0.31,
           0.9
+        ]
+      }
+    },
+    "fx-forearm-both-bone-plate": {
+      "notes": [
+        "钉与承压斜面采用冷银和灰蓝两种金属，导针较亮，区分孔壁与钉头。",
+        "每板仅保留四个工作孔演示普通孔、偏心孔、补钉和拔针。板型、长度、孔数及螺钉均需审核。",
+        "加压时保留钢板的参考坐标，远段、钻孔通道及对应螺钉同步移动，箭头与皮质边缘随动。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
         ]
       }
     }

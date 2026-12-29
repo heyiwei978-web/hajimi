@@ -212,6 +212,52 @@ function attachmentCue(mesh,spec,nodes) {
   };
 }
 
+// The fixed and moving parts share one axis at the end of a study.
+// Its endpoints are supplied by the case, never inferred from a view.
+function axialTurn(scene,nodes,spec,clock) {
+  const moving=new T.Group(), axis=unit(spec.axis), pivot=vector(spec.pivot);
+  moving.name='axial-turn';
+  const frames=spec.keys.map(([when,degrees])=>[clock.time(when),degrees*rad]);
+  if(frames.length<2 || frames.some(([t],i)=>i && t<=frames[i-1][0])) throw new Error('Invalid turn');
+  for(const id of spec.roots) {
+    const part=nodes.get(id).group;
+    if(part.parent!==scene) throw new Error('Turn requires independent roots');
+    moving.add(part);
+  }
+  scene.add(moving);
+  return time=>{
+    const i=frames.findLastIndex(([t])=>t<=time);
+    const [a,x]=frames[Math.max(0,i)], [b,y]=frames[i+1] || frames.at(-1);
+    moving.quaternion.setFromAxisAngle(axis,a===b?x:mix(x,y,ramp(time,a,b)));
+    moving.position.copy(pivot).applyQuaternion(moving.quaternion).negate().add(pivot);
+  };
+}
+
+// A partially fitted first plate can stay in place throughout reduction
+// and fixation on the other side. Reconstruct the hold even on a seek.
+function stagedPlate(spec,source,nodes,shots) {
+  const fitting=spec.prefix+'Plate', hole=spec.prefix+'Hole';
+  const actions=shots.filter(s=>s.stage===fitting || s.stage===hole);
+  if(actions[0]?.stage!==fitting || actions.length!==spec.holes.length+1 ||
+    actions.slice(1).some((s,i)=>s.stage!==hole || s.index!==i)) throw new Error('Invalid plate sequence');
+  const kit=plateSystem(spec,source);
+  nodes.get(spec.anchor).group.add(kit.root);
+  let prior=null;
+  const previous=shots.map(s=>{
+    const held=prior;
+    if(s.stage===fitting || s.stage===hole) prior=s;
+    return held;
+  });
+  return (s,i,t)=>{
+    if(s.stage===fitting) return kit.update('plate',t,s);
+    if(s.stage===hole) return kit.update('plateHole',t,s);
+    const last=previous[i];
+    if(!last) kit.update('idle',0);
+    else if(last===actions.at(-1)) kit.update('locked',1);
+    else kit.update(last.stage===fitting?'plate':'plateHole',1,last);
+  };
+}
+
 export function fractureRig(board,sources) {
   const {fx,shots} = board;
   const clock = actionClock(shots);
@@ -264,6 +310,8 @@ export function fractureRig(board,sources) {
   }
   const cues = trackSurfaces.filter(s=>s.spec.cue).map(s=>attachmentCue(s.mesh,s.spec.cue,nodes));
   const motion = fx.motions.map(m=>rigidMotion(nodes.get(m.id).group,m,clock));
+  if(fx.turn) motion.push(axialTurn(scene,nodes,fx.turn,clock));
+  const plates=(fx.plates || []).map(p=>stagedPlate(p,get(p.source),nodes,shots));
   const clamps = (fx.clamps || []).map(s=>reductionClamp(nodes.get(s.anchor).group,s));
   const field = fx.window && fieldFor(fx.window,nodes);
   const fields = new Map(Object.entries(fx.windows || {}).map(([key,spec])=>{
@@ -336,6 +384,7 @@ export function fractureRig(board,sources) {
     let info = {labels:shot.labels.slice(),tools:shot.tools || ''};
     const cue = shot.cues?.findLast(([at])=>fraction>=at);
     if (cue) info.tools = cue[1];
+    for(const update of plates) info=update(shot,i,fraction) || info;
     if (plate) {
       const phase = i<plateStart?'idle':i>plateEnd?'locked':shot.stage;
       // Keep a partially fitted plate and its temporary wire unchanged
