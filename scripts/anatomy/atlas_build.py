@@ -14,6 +14,7 @@ from atlas_refine import refine_fixed
 from atlas_restore import recover
 from atlas_thorax import fit_ribs
 from atlas_floor import fit_floor, other_contacts
+from atlas_fine import fit_edges
 from atlas_mutual import refine_mutual
 from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
@@ -235,10 +236,15 @@ def build(source, archive, stages, output):
         raise ValueError(f"Missing or duplicate regional names: {duplicates}")
     parts, raw = load(source, archive, stages)
     print("Pinned sources", len(parts), sum(len(m.faces) for m in raw.values()), flush=True)
-    # Keep the existing solver and all earlier meshes independent of the floor.
-    floor = {k: p for k, p in parts.items() if p["stage"] == "pelvic"}
-    extra = {k: raw.pop(k) for k in floor}
-    for k in floor:
+    # Reproduce the staged release. The opt-in shell was added after the
+    # original vessel and muscle fits. It has a separate intersection report
+    # and cannot retroactively select a different course for a finger vein.
+    later = {k: p for k, p in parts.items() if p["stage"] in ("surface", "neuro", "pelvic")}
+    floor = {k for k, p in later.items() if p["stage"] == "pelvic"}
+    if any(p["layer"] not in ("skin", "organ", "soft") for k, p in later.items() if k not in floor):
+        raise ValueError("Review the new tissue before changing the baseline")
+    extra = {k: raw.pop(k) for k in later}
+    for k in later:
         parts.pop(k)
     before = scan(parts, raw)
     print("Source surface contacts", sizes(before), flush=True)
@@ -248,11 +254,12 @@ def build(source, archive, stages, output):
     recover(parts, raw, models, EVIDENCE)
     refine_mutual(parts, raw, models, rejected, EVIDENCE)
     fit_ribs(parts, raw, models, rejected, EVIDENCE)
+    parts.update(later)
+    raw.update(extra)
+    models.update(extra)
     if floor:
-        parts.update(floor)
-        raw.update(extra)
-        models.update(extra)
         fit_floor(parts, raw, models, EVIDENCE)
+        fit_edges(parts, raw, models, EVIDENCE)
         other_contacts(parts, raw, models, EVIDENCE)
         before = scan(parts, raw, previous=before, changed=set(floor))
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
