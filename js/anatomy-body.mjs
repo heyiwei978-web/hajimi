@@ -159,6 +159,64 @@ function swatch(color) {
   return svg;
 }
 
+const normalized = value => value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+
+export function studyLookup({guides = [],legs = []} = {}) {
+  const notes = new Map(), names = new Map(), codes = new Map(), cautions = new Map();
+  for (const [terms,note,ids,leg] of guides) {
+    for (const term of terms) notes.set(normalized(term), {note,ids,leg});
+    if (leg) cautions.set(leg,note);
+  }
+  for (const [id,zh,en] of legs) {
+    codes.set(id,{zh,en});
+    for (const name of [zh,en]) names.set(normalized(name),id);
+  }
+  return entered => {
+    const query = normalized(entered);
+    const prefix = query.match(/^(左侧?|右侧?|left |right )/);
+    const key = prefix ? query.slice(prefix[0].length).trim() : query;
+    const info = notes.get(key);
+    const code = key.toUpperCase();
+    let side = prefix ? (/^左|^left/.test(prefix[0]) ? 'left' : 'right') : '';
+    let leg = info?.leg || names.get(key);
+    if (!prefix && codes.has(code.replace(/^L-/,''))) {
+      side = code.startsWith('L-') ? 'left' : 'right';
+      leg = code.replace(/^L-/,'');
+    }
+    const links = [];
+    if (leg && codes.has(leg)) {
+      const {zh} = codes.get(leg);
+      if (side !== 'left') links.push(['右腿教学 · ' + zh, 'leg', leg]);
+      if (side !== 'right') links.push(['左腿镜像 · ' + zh, 'leftleg', 'L-' + leg]);
+    }
+    return {side,note:info?.note || cautions.get(leg) || '',ids:info?.ids || [],links};
+  };
+}
+
+function renderGuide(frag, note, links) {
+  const box = document.createElement('div');
+  box.className = 'ana-guide';
+  box.setAttribute('role','status');
+  if (note) box.append(note);
+  if (links.length) {
+    const desc = document.createElement('p');
+    desc.textContent = '以下为独立教学示意，在新标签页打开。';
+    box.append(desc);
+    for (const [title,atlas,structure] of links) {
+      const link = document.createElement('a');
+      link.href = '/anatomy?' + new URLSearchParams({atlas,structure});
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = title;
+      box.append(link);
+    }
+  }
+  const status = document.createElement('small');
+  status.textContent = '待医学审核';
+  box.append(status);
+  frag.append(box);
+}
+
 export async function start(config, viewer, layerNames, palette, atlasPalette) {
   for (const button of document.querySelectorAll('[data-view]')) {
     button.setAttribute('aria-pressed','false');
@@ -168,7 +226,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   $('wholeAtlas').setAttribute('aria-pressed','true');
   const response = await fetch(config.url);
   if (!response.ok) throw new Error('No catalogue');
-  const {parts, packs, joints = [], alternatives = []} = await response.json();
+  const {parts, packs, joints = [], alternatives = [], lookup} = await response.json();
+  const studyTip = studyLookup(lookup);
   const byId = new Map(parts.map(p => [p.id, p]));
   // Long forearm muscles and vessels reach the hand. Include their original
   // surfaces with a small wrist margin and frame the hand, not the full arm.
@@ -302,17 +361,22 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   }
 
   function list() {
-    const query = filter.value.trim().toLowerCase();
+    const query = normalized(filter.value);
     if (directory && directory.query === query && directory.regional === regional && directory.atlas === state.atlas) {
       updateRows(directory.rows);
       return;
     }
     const rows = [], members = new Set(regional);
-    const matches = query ? parts.filter(p => search.get(p.id).includes(query)) : regional;
+    const {note,links,ids,side} = studyTip(query);
+    const recommended = ids.map(id => byId.get(id)).filter(p => p && (!side || p.side === side));
+    const matches = query ? parts.filter(p => !recommended.includes(p) && search.get(p.id).includes(query)) : regional;
     const all = $('parts'), scroll = all.scrollTop, frag = document.createDocumentFragment();
-    $('count').textContent = (query ? '全身 · ' : '') + matches.length + ' 项';
-    for (const [layer, label] of Object.entries(labels)) {
-      const group = matches.filter(p => p.layer === layer);
+    $('count').textContent = (query ? '全身 · ' : '') + (matches.length + recommended.length) + ' 项' +
+      (links.length ? ' · 教学 ' + links.length : '');
+    if (note || links.length) renderGuide(frag,note,links);
+    const groups = Object.entries(labels).map(([layer,label]) => [label,matches.filter(p => p.layer === layer)]);
+    if (recommended.length) groups.unshift([peer(recommended[0]) ? '3.0 对照' : '4.0 主版',recommended]);
+    for (const [label,group] of groups) {
       if (!group.length) continue;
       const heading = document.createElement('h3');
       heading.textContent = label + ' · ' + group.length;
@@ -324,11 +388,11 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
         name.lang = 'en';
         name.textContent = (peer(p) ? '3.0 · ' : '') + p.en;
         rows.push({p,button,tag,inside:members.has(p)});
-        button.append(swatch(color(layer,p.id)),p.zh,name,tag);
+        button.append(swatch(color(p.layer,p.id)),p.zh,name,tag);
         frag.append(button);
       }
     }
-    if (!matches.length) {
+    if (!matches.length && !recommended.length && !note && !links.length) {
       const note = document.createElement('p');
       note.textContent = '未收录匹配项。可试用英文原名或 FMA 编号。';
       frag.append(note);

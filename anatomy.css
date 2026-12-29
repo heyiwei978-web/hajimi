@@ -150,6 +150,10 @@
 #plate{flex-shrink:0;min-width:0;max-width:100%;height:38px;padding:0 8px;border:1px solid var(--ds-line);border-radius:9px;color:var(--ds-text);background:var(--ds-surface);font:inherit;font-size:13px}
 #plateNote{font-size:12px;line-height:1.65;color:var(--ds-muted);overflow:auto;max-height:144px;flex-shrink:0}
 #parts{overflow:auto;scrollbar-width:thin;max-height:370px}
+.ana-guide{background:var(--ds-bg);padding:12px;margin:6px 0 10px;line-height:1.65;border-radius:8px;font-size:15px;overflow-wrap:anywhere}
+.ana-guide p{margin:4px 0}
+.ana-guide a{display:flex;align-items:center;min-height:44px;color:var(--ds-blue-strong);text-underline-offset:3px}
+.ana-guide small{display:block;margin-top:4px}
 #parts h3{font-size:13px;color:var(--ds-muted);margin:12px 6px 6px}
 #parts button{display:grid;width:100%;grid-template-columns:16px 1fr auto;align-items:center;padding:9px 10px;text-align:left;border:0;background:transparent;color:var(--ds-text)}
 #parts button:focus-visible{outline-offset:-3px}

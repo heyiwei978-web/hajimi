@@ -4,8 +4,8 @@ import {createHash} from 'node:crypto';
 import {existsSync, readFileSync} from 'node:fs';
 import {createAnatomyModelHandler} from '../api/anatomy-model.js';
 import {reorder} from '../js/anatomy-transport.mjs';
-import {checkedBytes, openBundle} from '../js/anatomy-body.mjs';
-import {regionalIndex, regionalJoints, publishRegional, regionalCatalog, companionIndex, checkCrossings} from '../scripts/anatomy-body.mjs';
+import {checkedBytes, openBundle, studyLookup} from '../js/anatomy-body.mjs';
+import {searchGuides, regionalIndex, regionalJoints, publishRegional, regionalCatalog, companionIndex, checkCrossings} from '../scripts/anatomy-body.mjs';
 
 const payload = Buffer.from('regional anatomy transport fixture');
 const sha256 = createHash('sha256').update(payload).digest('hex');
@@ -338,4 +338,70 @@ test('each exported crossing retains its original row and complete triangle-pair
     }
     assert.equal(data.pairs.filter(([a,,k]) => k<4 && a.startsWith(prefix || 'FMA')).length,total);
   }
+});
+
+test('missing, partial and comparison search guides keep sides and releases distinct', () => {
+  const prefix = 'type\tterms\ttargets\tnote\n';
+  const source = [{id:'FMA11',stage:'head'},{id:'BP3-FMA12',stage:'comparison'}];
+  const limb = [{id:'NR01',zh:'测试支',en:'Test branch',layer:'nerve',side:'right'}];
+  const data = searchGuides(prefix + [
+    'missing\t独立项|absent\t\t暂缺',
+    'related\t部分\tFMA11\t缺段',
+    'comparison\t对照项\tBP3-FMA12\t另列',
+    'leg\t分支\tNR01\t教学'
+  ].join('\n'),source,limb);
+  const lookup = studyLookup(data);
+  assert.equal(lookup('独立项').note,'暂缺');
+  assert.equal(lookup('独立项的局部').note,'');
+  assert.deepEqual(lookup('部分').ids,['FMA11']);
+  assert.deepEqual(lookup('对照项').ids,['BP3-FMA12']);
+  assert.equal(lookup('left   ABSENT').side,'left');
+  assert.equal(lookup('left   ABSENT').note,'暂缺');
+  assert.equal(lookup('测试支').links.length,2);
+  for (const q of ['左侧分支','左测试支','left Test branch','L-NR01','ｌ－ｎｒ０１']) {
+    const result = lookup(q);
+    assert.equal(result.note,'教学');
+    assert.deepEqual(result.links.map(item => item.slice(1)),[['leftleg','L-NR01']]);
+  }
+  assert.deepEqual(lookup('NR01').links[0].slice(1),['leg','NR01']);
+  assert.equal(lookup('左NR01').links.length,0);
+  assert.equal(lookup('https://example.org/').links.length,0);
+  for (const invalid of ['leg\t名称\tx\t未知','leg\t名称\tNR01 NR01\t重复',
+    'missing\t词\tFMA11\t冲突','related\t词\tBP3-FMA12\t版本','comparison\t词\tFMA11\t版本',
+    'missing\t词|词\t\t重复','leg\t词\tNR01&other=q\t参数','missing\t词\t\t']) {
+    assert.throws(() => searchGuides(prefix + invalid,source,limb));
+  }
+  assert.deepEqual(studyLookup()('x').links,[]);
+});
+
+test('every teaching route remains discoverable in Chinese, English and by its own side ID', () => {
+  const guideFile = new URL('search-guides.tsv',file);
+  if (!existsSync(file) || !existsSync(guideFile)) return;
+  const base = JSON.parse(readFileSync(new URL('../manifest.json',file)));
+  const out = {};
+  publishRegional((key,value) => { out[key] = value; return key; },base);
+  const index = JSON.parse(out['body-catalog.json']);
+  const lookup = studyLookup(index.lookup);
+  const limb = JSON.parse(readFileSync(new URL('../context/limb.json',file)));
+  const paths = limb.parts.filter(p => ['vessel','nerve'].includes(p.layer));
+  assert.equal(paths.length,101);
+  assert.equal(index.lookup.legs.length,paths.length);
+  for (const {id,zh,en} of paths) {
+    for (const term of [zh,en]) assert.deepEqual(lookup(term).links.map(link => link[2]),[id,'L-'+id]);
+    for (const term of [id,'右'+zh,'right '+en]) {
+      assert.deepEqual(lookup(term).links.map(link => link[2]),[id],term);
+    }
+    for (const term of ['L-'+id,'左侧'+zh,'left '+en]) {
+      assert.deepEqual(lookup(term).links.map(link => link[2]),['L-'+id],term);
+    }
+  }
+  assert.match(lookup('尾骨').note,/未收录独立/);
+  assert.equal(lookup('尾骨肌').note,'');
+  for (const word of ['正中神经','brachial plexus','左迷走神经','ulnar nerve','右桡神经']) {
+    assert.equal(lookup(word).ids.length,0);
+    assert.match(lookup(word).note,/未收录/);
+  }
+  const lung = lookup('肺叶').ids;
+  assert.equal(lung.length,5);
+  assert.ok(lung.every(id => index.parts.some(p => p.id === id && p.region === 'lungs3' && p.layer === 'organ')));
 });

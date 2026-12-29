@@ -182,9 +182,52 @@ export function checkCrossings(data, index) {
   return data;
 }
 
+// Strictly data-driven. Regional anatomy can direct a search to the teaching
+// scene, but the scene itself keeps different IDs, geometry and coordinates.
+export function searchGuides(tsv, regional, limb) {
+  const lines = tsv.trimEnd().split(/\r?\n/);
+  if (lines.shift() !== 'type\tterms\ttargets\tnote') throw new Error('Search guide header changed');
+  const legs = limb.filter(p => p.layer === 'vessel' || p.layer === 'nerve').map(({id,zh,en,side}) => {
+    if (!/^[A-Z][A-Z0-9]{2,9}$/.test(id) || !zh || !en || side !== 'right') {
+      throw new Error('Unrecognized teaching reference');
+    }
+    return [id,zh,en];
+  });
+  const ids = new Set(legs.map(row => row[0]));
+  const byId = new Map(regional.map(p => [p.id,p]));
+  const seen = new Set();
+  if (ids.size !== legs.length) throw new Error('Duplicate teaching ID');
+  const guides = lines.map(line => {
+    const fields = line.split('\t');
+    const [type,keys,targets,note] = fields;
+    if (fields.length !== 4 || !['leg','missing','related','comparison'].includes(type) ||
+        !keys || !note || note.length > 110) throw new Error('Invalid search guide');
+    const terms = keys.split('|'), links = targets ? targets.split(' ') : [];
+    for (const term of terms) {
+      if (!term || term !== term.trim().toLowerCase() || seen.has(term)) throw new Error('Invalid term ' + term);
+      seen.add(term);
+    }
+    if ((type === 'missing') !== !links.length || new Set(links).size !== links.length ||
+        (type === 'leg' && (links.length !== 1 || !ids.has(links[0])))) throw new Error('Invalid guide target');
+    if (type !== 'leg') {
+      for (const target of links) {
+        const item = byId.get(target);
+        if (!item || (item.stage === 'comparison') !== (type === 'comparison')) {
+          throw new Error('Unlisted or mixed study target ' + target);
+        }
+      }
+    }
+    return [terms,note,type === 'leg' ? [] : links,type === 'leg' ? links[0] : null];
+  });
+  return {legs,guides};
+}
+
 export function publishRegional(emit, reference) {
   if (!existsSync(new URL('manifest.json', root))) return null;
   const {index} = regionalCatalog(reference);
+  if (existsSync(new URL('search-guides.tsv',root))) {
+    index.lookup = searchGuides(read('search-guides.tsv'),index.parts,JSON.parse(read('../context/limb.json')).parts);
+  }
   if (existsSync(new URL('joints.json', root))) {
     index.joints = regionalJoints(JSON.parse(read('joints.json')),index.parts);
   }
