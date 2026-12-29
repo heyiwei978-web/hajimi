@@ -15,6 +15,7 @@ from atlas_restore import recover
 from atlas_thorax import fit_ribs
 from atlas_floor import fit_floor, other_contacts
 from atlas_fine import fit_edges
+from atlas_shoulder import fit_shoulders
 from atlas_mutual import refine_mutual
 from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
@@ -260,6 +261,7 @@ def build(source, archive, stages, output):
     if floor:
         fit_floor(parts, raw, models, EVIDENCE)
         fit_edges(parts, raw, models, EVIDENCE)
+        fit_shoulders(parts, raw, models, EVIDENCE)
         other_contacts(parts, raw, models, EVIDENCE)
         before = scan(parts, raw, previous=before, changed=set(floor))
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
