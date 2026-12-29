@@ -231,7 +231,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   }
   const style = () => scene.style(suppressed.size ?
     {...state, hidden:new Set([...state.hidden,...suppressed])} : state);
-  const show = p => active.includes(p) && !state.hidden.has(p.id) && !suppressed.has(p.id) &&
+  let activeParts = new Set();
+  const show = p => activeParts.has(p) && !state.hidden.has(p.id) && !suppressed.has(p.id) &&
     (!state.solo || state.selected === p.id);
   const pressed = (id, value) => $(id).setAttribute('aria-pressed', String(value));
   const areaName = () => area.selectedOptions[0].textContent;
@@ -281,8 +282,32 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     }
   }
 
+  // A change in visibility or selection need not replace the whole directory.
+  // Keeping the original button also preserves keyboard focus and scroll.
+  let directory;
+  function updateRows(rows) {
+    for (const row of rows) {
+      const {p,button,tag,inside} = row;
+      const current = state.selected === p.id;
+      if (current !== row.current) {
+        row.current = current;
+        button.setAttribute('aria-current',String(current));
+      }
+      const note = !inside ? '转到' : !show(p) ? '未显示' : current ? '已选' : '';
+      if (note !== row.note) {
+        row.note = note;
+        tag.textContent = note;
+      }
+    }
+  }
+
   function list() {
     const query = filter.value.trim().toLowerCase();
+    if (directory && directory.query === query && directory.regional === regional && directory.atlas === state.atlas) {
+      updateRows(directory.rows);
+      return;
+    }
+    const rows = [], members = new Set(regional);
     const matches = query ? parts.filter(p => search.get(p.id).includes(query)) : regional;
     const all = $('parts'), scroll = all.scrollTop, frag = document.createDocumentFragment();
     $('count').textContent = (query ? '全身 · ' : '') + matches.length + ' 项';
@@ -295,11 +320,10 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       for (const p of group) {
         const button = document.createElement('button');
         button.dataset.id = p.id;
-        button.setAttribute('aria-current',String(state.selected === p.id));
         const name = document.createElement('small'), tag = document.createElement('span');
         name.lang = 'en';
         name.textContent = (peer(p) ? '3.0 · ' : '') + p.en;
-        tag.textContent = !regional.includes(p) ? '转到' : !show(p) ? '未显示' : state.selected === p.id ? '已选' : '';
+        rows.push({p,button,tag,inside:members.has(p)});
         button.append(swatch(color(layer,p.id)),p.zh,name,tag);
         frag.append(button);
       }
@@ -309,6 +333,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       note.textContent = '未收录匹配项。可试用英文原名或 FMA 编号。';
       frag.append(note);
     }
+    updateRows(rows);
+    directory = {query,regional,atlas:state.atlas,rows};
     all.replaceChildren(frag);
     all.scrollTop = scroll;
   }
@@ -440,6 +466,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       depthLimit = null;
       active = regional.filter(p => layers.has(p.layer));
     }
+    activeParts = new Set(active);
     adjustSelection();
     const ids = new Set(active.map(p => p.id));
     const required = packs.filter(pack => (pack.version === 'shared' || pack.version === mode) &&

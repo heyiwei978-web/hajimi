@@ -49,6 +49,31 @@ function monitor() {
   requestAnimationFrame(ready);
 }
 
+// Trigger the same state transitions twelve times. Include synchronous
+// layout, not the following GPU frame, and watch for wholesale replacement.
+async function directorySample() {
+  const dir = document.getElementById('parts');
+  const first = dir.querySelector('button'), selected = dir.querySelector('[aria-current=true]');
+  const observer = new MutationObserver(() => {});
+  observer.observe(dir,{childList:true});
+  const durations = [], raf = () => new Promise(resolve => requestAnimationFrame(resolve));
+  let changed = 0, height;
+  for (let i=0;i<12;i++) {
+    const start = performance.now();
+    document.getElementById(i<6?'labels':'hidePart').click();
+    height = dir.scrollHeight;
+    durations.push(performance.now()-start);
+    for (const record of observer.takeRecords()) changed += record.addedNodes.length + record.removedNodes.length;
+    await raf();
+    await raf();
+  }
+  observer.disconnect();
+  durations.sort((a,b) => a-b);
+  return {rows:dir.querySelectorAll('button').length,height,changed,
+    sameSelection:selected===dir.querySelector('[aria-current=true]'),sameFirst:first===dir.querySelector('button'),
+    medianMs:Math.round(50*(durations[5]+durations[6]))/100,worstMs:Math.round(100*durations.at(-1))/100};
+}
+
 async function measure(browser,origin,view,width,pass) {
   const [region,layers = 'combined'] = view.split(':');
   const original = ['leg','leftleg'].includes(region);
@@ -104,6 +129,7 @@ async function measure(browser,origin,view,width,pass) {
         staticPixels:probe.size[0],movingPixels:probe.size[end-1],
         times:probe.frames.slice(offset,end)};
     },{offset,end,original});
+    if (['all','upper'].includes(region)) result.directory = await page.evaluate(directorySample);
     const times = result.times;
     delete result.times;
     assert.deepEqual(errors,[]);

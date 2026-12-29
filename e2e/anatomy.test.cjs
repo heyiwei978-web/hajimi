@@ -892,7 +892,10 @@ test('分区模型无网络时保留双语目录，不影响右腿教学或全�
       await page.selectOption('#bodyRegion','orbit');
       const tag = id => page.locator('[data-id="' + id + '"] span').textContent();
       assert.equal(await tag('FMA54159'),'未显示');
+      const button = await page.locator('[data-id="FMA54159"]').elementHandle();
       await page.click('[data-id="FMA54159"]');
+      assert.ok(await button.evaluate(node => node.isConnected && node.getAttribute('aria-current') === 'true'));
+      await button.dispose();
       assert.equal(await tag('FMA49048'),'未显示');
       assert.equal(await tag('FMA54159'),'已选');
       assert.match(await page.textContent('#scope'),/重合面/);

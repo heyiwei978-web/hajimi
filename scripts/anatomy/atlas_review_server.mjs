@@ -5,6 +5,7 @@ import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFil
 import {createServer} from 'node:http';
 import {dirname, extname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {gzipSync} from 'node:zlib';
 
 const self = fileURLToPath(import.meta.url);
 const here = dirname(self);
@@ -41,7 +42,7 @@ function portable(output, target) {
     }
   }
   if (!index || index !== summary.index) throw new Error('Build and review bundle have different catalogues');
-  const contents = {bundle:summary.bundle, sha256:summary.sha256, index, headers, files};
+  const contents = {bundle:summary.bundle, sha256:summary.sha256, index, headers, files,serverSha256:sha(readFileSync(self))};
   const dir = join(target,'review-' + sha(JSON.stringify(contents)).slice(0,12));
   mkdirSync(dir,{recursive:true});
   for (const route of routes) {
@@ -63,6 +64,7 @@ function portable(output, target) {
     '若浏览器没有自动打开，可复制窗口中的地址。使用完按 Ctrl+C 或关闭窗口。\r\n' +
     '只提供解剖图谱、左腿镜像和原有演示。其他栏目不在本地包内。\r\n' +
     '顶部选择“全身分层”，在模型下方切换部位。点击结构可单显、调透明度、聚焦。展示面与源面可以切换。\r\n' +
+    '在部位列表选择“交会复核”，选类型和结构对。用“互换”改变半透明项，或在局部和两项全貌之间切换。\r\n' +
     '按需加载本地文件。托管预览中点“本地包”可选取同目录 .a3d 文件，不上传文件。\r\n' +
     '仅供研究教学，待医学审核。不得用于诊疗、测量或手术规划。来源与许可见图谱页。\r\n');
   console.log(dir);
@@ -91,6 +93,15 @@ export function reviewServer(dir) {
     if (sha(bytes) !== digest) throw new Error('Static file changed ' + route);
     files.set(route,bytes);
   }
+  // HTTP compression applies to static text only. Never transform a model
+  // response whose exact compressed bytes are checked in the browser.
+  const gzip = new Map();
+  for (const [key, bytes] of files) {
+    if (bytes.length >= 1024 && ['.json','.html','.js','.css'].includes(extname(key))) {
+      const smaller = gzipSync(bytes,{level:6});
+      if (smaller.length < bytes.length) gzip.set(key,smaller);
+    }
+  }
   const server = createServer((req,res) => {
     const host = '127.0.0.1:' + server.address().port;
     const finish = (code, body = '') => {
@@ -106,9 +117,20 @@ export function reviewServer(dir) {
       res.writeHead(302,{Location:'/anatomy?atlas=whole'});
       return res.end();
     }
-    const body = files.get(key);
+    let body = files.get(key);
     if (!body) return finish(404,'本地预览只包含解剖图谱。请返回上一页。');
     for (const {key:name,value} of cfg.headers) res.setHeader(name,value);
+    if (gzip.has(key)) {
+      res.setHeader('Vary','Accept-Encoding');
+      const allowed = (req.headers['accept-encoding'] || '').split(',').some(item => {
+        const match = /^gzip(?:\s*;\s*q=(0(?:\.\d{1,3})?|1(?:\.0{1,3})?))?$/i.exec(item.trim());
+        return match && (match[1] === undefined || Number(match[1]) > 0);
+      });
+      if (allowed) {
+        body = gzip.get(key);
+        res.setHeader('Content-Encoding','gzip');
+      }
+    }
     res.writeHead(200,{'Content-Type':types[extname(key)] || 'application/octet-stream',
       'Content-Length':body.length,'Cache-Control':'private, max-age=1800'});
     res.end(req.method === 'HEAD' ? undefined : body);
