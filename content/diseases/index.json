@@ -4,5 +4,11 @@
   "hip-osteoarthritis",
   "lumbar-disc-herniation",
   "lumbar-spinal-stenosis",
-  "cervical-spondylosis"
+  "cervical-spondylosis",
+  "rotator-cuff-tear",
+  "meniscus-injury",
+  "acl-injury",
+  "osteoporosis",
+  "femoral-neck-fracture",
+  "intertrochanteric-fracture"
 ]
