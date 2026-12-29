@@ -1,4 +1,4 @@
-name: THA preview · site quality on fcb538f3e
+name: THA preview · site quality on f03b13397
 # Test this one exact PR commit without the dispatch-only production probes.
 on:
   push:
@@ -19,10 +19,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: fcb538f3eb5ab013126d5be96a1b949f52cf0a95
+          ref: f03b13397aa3fdc1940185bec204f69a592727d4
           persist-credentials: false
       - name: Verify the exact preview commit
-        run: test "$(git rev-parse HEAD)" = "fcb538f3eb5ab013126d5be96a1b949f52cf0a95"
+        run: test "$(git rev-parse HEAD)" = "f03b13397aa3fdc1940185bec204f69a592727d4"
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
