@@ -2012,7 +2012,7 @@
         }
       ],
       "checks": {
-        "ci": "内容提交 22ef6f31 的 Vercel pending。目标分支不触发主干 CI，未标完成。",
+        "ci": "草稿 #281 提交 a45de092 的 Vercel success。目标分支不触发主干 CI，未标完成。",
         "geometry": {
           "sampleCount": 2074,
           "pairSamples": 136488,
@@ -2120,9 +2120,9 @@
       "region": "后足",
       "side": "右",
       "disease": "跟骨骨折",
-      "status": "未开始",
-      "shotCount": 0,
-      "duration": 0,
+      "status": "待医学审核",
+      "shotCount": 22,
+      "duration": 74.73,
       "pr": null,
       "dependency": "结构齐全",
       "dataset": "UM",
@@ -2137,50 +2137,236 @@
       ],
       "gaps": "跟骨 5672 面，缺后关节面独立软骨、完整皮瓣神经分支，腓骨肌腱只覆盖外踝以下。皮瓣精度待核。",
       "review": "pending",
-      "reviewCount": 8,
+      "reviewCount": 9,
       "reviewItems": [
         {
-          "subject": "Sanders 名称及塌陷",
-          "shots": []
+          "subject": "分型与移位",
+          "shots": [
+            1,
+            2,
+            3
+          ],
+          "detail": "01–03　Sanders 分型名称、后关节面受累及塌陷形态，结节短缩、外侧壁增宽与方向。"
         },
         {
-          "subject": "测量线与形态",
-          "shots": []
+          "subject": "测量标志点",
+          "shots": [
+            1,
+            3,
+            18
+          ],
+          "detail": "01、03、18　俯视宽度与侧位 Böhler 角三点的选择、变小方向、侧位对线。无测量值。"
         },
         {
-          "subject": "外侧皮瓣和危险区",
-          "shots": []
+          "subject": "体位和切口",
+          "shots": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "detail": "02、04–07　侧卧定位、外侧扩大 L 形切口两臂与转角、皮下脂肪和筋膜连续性、皮瓣掀起范围。"
         },
         {
-          "subject": "复位顺序及抬升",
-          "shots": []
+          "subject": "神经与皮瓣保护",
+          "shots": [
+            2,
+            4,
+            7,
+            19,
+            20,
+            21
+          ],
+          "detail": "02、04、07、19–21　腓肠神经及跟外侧支、腓骨长短肌腱走行、皮瓣血供、保护措施、克氏针牵开与退针。未建分支不可据此推断安全边界。"
         },
         {
-          "subject": "植骨与否",
-          "shots": []
+          "subject": "撬拨与牵引次序",
+          "shots": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "detail": "08–11　外侧壁掀开、关节面抬升支点、后结节牵引钳接触和旋转纠正。参考病例先还原结节，当前按题设先抬升，需专项核对。"
         },
         {
-          "subject": "钢板与支撑排钉",
-          "shots": []
+          "subject": "骨缺损与暂固定",
+          "shots": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "detail": "09–13　关节面下空腔位置、是否植骨、临时针方向与保留时机，以及回放外侧壁的顺序。"
         },
         {
-          "subject": "载距突方向与深度",
-          "shots": []
+          "subject": "钢板、支撑钉与载距突方向",
+          "shots": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "detail": "13–18　外侧板轮廓及贴合，关节面下支撑、第二孔斜向载距突、结节及前部的钉道、角度和深度。四孔为简化示例。"
         },
         {
-          "subject": "侧轴位投照与判定",
-          "shots": []
+          "subject": "透视复核",
+          "shots": [
+            9,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "detail": "09、12、14–18　侧位、Harris 轴位及双窗朝向，螺钉与距下关节面、内侧骨面的关系、宽度及轴线判读。"
+        },
+        {
+          "subject": "关闭及术后活动",
+          "shots": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "detail": "19–22　全厚皮瓣回覆、转角皮缘保护、深浅针脚、缝合张力及术后活动表述。未做灌注、负荷或张力评估。"
         }
       ],
       "checks": {
-        "ci": "未触发",
-        "geometry": null,
-        "desktopFps": null,
-        "mobileFps": null,
-        "bytes": null,
-        "evidence": null
+        "ci": "等待草稿检查",
+        "geometry": {
+          "sampleCount": 2038,
+          "pairSamples": 250694,
+          "hz": 24,
+          "extraActionTimes": 186,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 6590,
+          "baseline": 222,
+          "requiredObserved": 41,
+          "forbiddenRules": 193,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.918,
+        "mobileFps": 59.947,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          79.9,
+          60.4
+        ],
+        "screenshots": [
+          138,
+          138
+        ],
+        "bytes": 22568,
+        "sharedBytes": 25490,
+        "netChange": 48058,
+        "newModelBytes": 0,
+        "modelTransfer": 4991816,
+        "transfer": 6811458,
+        "evidence": "docs/anatomy-fractures/fx-calcaneus-plate/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.73 秒。MP4 原始录屏含首尾就绪画面，76.133 秒、2284 帧，整段解码通过。",
+        "tha": {
+          "fps": [
+            59.224,
+            59.493
+          ],
+          "gap": [
+            189.4,
+            159.6
+          ],
+          "pixels": [
+            1,
+            2
+          ],
+          "identical": [
+            33,
+            38
+          ],
+          "evidence": "docs/anatomy-fractures/fx-calcaneus-plate/tha-regression/"
+        },
+        "videoCheck": "桌面教学预览 2,242 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
       },
-      "blockers": []
+      "blockers": [
+        "参考示例先还原后结节，本片按题设先抬升关节面，顺序、钳位、空腔植骨、支撑和载距突方向待核。",
+        "无独立后关节面软骨。皮瓣为局部教学切面，未模拟完整血供和神经末梢、牵开针穿骨、切口张力、灌注或负荷。按示意使用四孔，不作临床选型。",
+        "主干 CI 未触发，基线存在 Windows 失败。"
+      ],
+      "renderedParts": [
+        "UM35",
+        "UM34",
+        "UM37",
+        "UM2",
+        "UM3",
+        "UM36",
+        "UM38",
+        "UM39",
+        "UM40",
+        "MT1",
+        "PH11",
+        "PH13",
+        "MT2",
+        "PH21",
+        "PH22",
+        "PH23",
+        "MT3",
+        "PH31",
+        "PH32",
+        "PH33",
+        "MT4",
+        "PH41",
+        "PH42",
+        "PH43",
+        "MT5",
+        "PH51",
+        "PH52",
+        "PH53",
+        "UM67",
+        "NRSU",
+        "NRLA",
+        "NRLD",
+        "TNPL",
+        "TNPB",
+        "SKFT"
+      ],
+      "approved": false,
+      "missingShots": [
+        "02 现有腓肠神经及分支、腓骨肌腱用于相对位置参考。04–07、19–21 为局部皮瓣教学切面，缺独立血供与完整微小分支。",
+        "09、18 为后关节面骨性标志，无独立软骨层。11 留空腔，植骨未演示。"
+      ],
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "scalpel",
+        "needle-holder",
+        "projection",
+        "pointed-clamp",
+        "k-wire",
+        "elevator",
+        "guide",
+        "drill",
+        "gauge",
+        "driver",
+        "locking-screw",
+        "plate-chuck",
+        "plate-temp",
+        "heel-osteotome",
+        "heel-jack",
+        "flap-wires",
+        "heel-plate"
+      ],
+      "preview": "/anatomy?procedure=fx-calcaneus-plate",
+      "renderNotes": [
+        "三切面四块独立运动。移动前后的侧位三点分别绘制。L 形局部全厚皮瓣、双针牵开与回覆，抬升后牵引结节，临时针穿过外侧板窗。",
+        "修正血肿与断端、第二斜孔内缘与钻杆接触。调整牵引钳视角、皮瓣标签和参考线。腓骨肌腱沿用图谱接触修正。"
+      ]
     },
     {
       "queue": 12,
