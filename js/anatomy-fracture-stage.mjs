@@ -109,6 +109,13 @@ export function shotFrame(shots,i,t,info) {
     const action = current.follow*ramp(t,.05,.3)*(1-ramp(t,.72,1));
     for (let k=0;k<3;k++) frame[k]+=(info.focus[k]-frame[k])*action;
   }
+  if (current.travel) {
+    // Leave room above the plate for the gauge and the entering driver.
+    // The shot clock stays continuous through exchanges of instruments.
+    const {times:[a,b,c,d],delta}=current.travel;
+    const blend=ramp(t,a,b)*(1-ramp(t,c,d));
+    for(let j=0;j<delta.length;j++) frame[j]+=blend*delta[j];
+  }
   return frame;
 }
 

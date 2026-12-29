@@ -58,13 +58,23 @@ export function reductionClamp(parent,spec) {
     return {joint,side};
   });
   const [start,near,grip,release,depart,end]=spec.interval;
+  const stages=spec.stages;
+  if (stages && (stages.length<2 || new Set(stages).size!==stages.length || spec.displacement)) {
+    throw Error('Expected distinct stages for a clamp attached to one moving fragment');
+  }
   return (shot,f,info)=>{
-    root.visible = shot.stage===spec.stage && f>start && f<end;
+    // A staged clamp stays on the same cortical points between the two
+    // action shots. Each side of the edit has its own local time interval.
+    const index=stages?.indexOf(shot.stage);
+    const entering=!stages || index===0;
+    const leaving=!stages || index===stages.length-1;
+    root.visible = (stages ? index>=0 : shot.stage===spec.stage) &&
+      (!entering || f>start) && (!leaving || f<end);
     if (!root.visible) return;
-    const distance = 174*scale*((1-Math.min(1,(f-start)/(near-start)))**3+
-      Math.max(0,(f-depart)/(end-depart))**3);
+    const distance = 174*scale*((entering ? (1-Math.min(1,(f-start)/(near-start)))**3 : 0)+
+      (leaving ? Math.max(0,(f-depart)/(end-depart))**3 : 0));
     root.position.copy(center).addScaledVector(approach,distance);
-    const open = 1-ramp(f,near,grip)+ramp(f,release,depart);
+    const open = (entering ? 1-ramp(f,near,grip) : 0)+(leaving ? ramp(f,release,depart) : 0);
     let turn=0;
     if (spec.displacement) {
       const keys=spec.displacement;
@@ -76,8 +86,11 @@ export function reductionClamp(parent,spec) {
         -scale*(pivot*(1-Math.cos(turn))+radius*Math.sin(turn)));
     }
     for (const {joint,side} of levers) joint.rotation.y=-side*(open*.158+turn);
+    if (!entering && !leaving) return;
     const key = root.position.clone().addScaledVector(approach,pivot*scale);
-    info.labels=[...(info.labels || []),[spec.name,key.toArray(),'left',spec.row ?? .58,spec.anchor,'#f6cd8e']];
-    info.tools = spec.name+' · '+(open<.05?'轻夹示意':f<grip?'辅助夹持示意':'松开与撤出');
+    info.labels=[...(info.labels || []),[spec.name,key.toArray(),spec.labelSide ?? 'left',
+      spec.row ?? .58,spec.anchor,'#f6cd8e']];
+    info.tools = stages ? '尖头复位钳 · '+(entering ? '分段夹持示意' : '松开与撤出')
+      : spec.name+' · '+(open<.05?'轻夹示意':f<grip?'辅助夹持示意':'松开与撤出');
   };
 }

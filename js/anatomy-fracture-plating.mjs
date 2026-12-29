@@ -90,6 +90,17 @@ const profiles={
     [71.94,-1237.09],[70.18,-1240.6],[72.17,-1258],[73.62,-1274.75],
     [72.41,-1288.23],[69.27,-1298.2],[66.09,-1305.66],[64.27,-1310.26],
     [63.98,-1315.57],[64.16,-1321.3]
+  ],
+  // FMA13322, superior view in (X,Z). The narrow S-shaped bridge
+  // carries no apertures over the reduced midshaft fragment.
+  'clavicle-superior':[
+    [-124,71.94],[-117.71,71.4],[-111.56,73.64],[-105.63,76.8],[-99.8,82.17],
+    [-94.98,88.06],[-90.03,96.7],[-84.89,105.7],[-79.79,113.98],[-74.83,120.22],
+    [-70.56,124.86],[-64.11,129.75],[-57.92,134.56],[-50.08,137.8],[-42.69,139.58],
+    [-39.75,138.93],[-38.12,136.39],[-38.77,133.45],[-41.31,131.82],[-47.92,131.1],
+    [-54.08,127.84],[-59.89,124.25],[-65.44,119.14],[-69.57,115.48],[-74.21,110.02],
+    [-79.11,102.3],[-83.97,93.3],[-89.02,84.22],[-94.2,76.83],[-101.57,71.2],
+    [-108.44,66.56],[-116.69,64.6],[-124,64.06],[-126.79,65.21],[-127.94,68],[-126.79,70.79]
   ]
 };
 function footprint(spec) {
@@ -151,6 +162,19 @@ function projection(source,frame,outline) {
     if(!Number.isFinite(z)) throw new Error('Outside registered plate surface '+p);
     return z;
   }
+  function opposite(p) {
+    // Along a superior plate axis the first distinct hit after entry is
+    // the inferior wall. A shared triangle edge may report the same hit twice.
+    const items=cells.get(cell(bin(p[0]),bin(p[1])))||[];
+    const entry=height(p);
+    let exit=Infinity;
+    for(const face of items) {
+      const z=zAt(face,p,true);
+      if(z>entry+1e-6) exit=Math.min(exit,z);
+    }
+    if(!Number.isFinite(exit)) throw new Error('Missing opposing plate surface');
+    return exit;
+  }
   function overlap(vertices) {
     // On the intersection of two projected triangles, the height difference
     // is affine. Its maximum occurs at a clipped polygon vertex.
@@ -180,7 +204,7 @@ function projection(source,frame,outline) {
     }
     return error;
   }
-  return {height,overlap,lo,hi};
+  return {height,opposite,overlap,lo,hi};
 }
 
 // Incremental Delaunay triangulation. A fine boundary ring and a protected
@@ -250,7 +274,7 @@ function triangulate(points,outline,rings) {
 
 export function plateGeometry(spec,source,frame=plateFrame(spec)) {
   const outline=footprint(spec);
-  const {height,overlap,lo,hi}=projection(source,frame,outline);
+  const {height,opposite,overlap,lo,hi}=projection(source,frame,outline);
   const {holes,eyelets}=frame;
   const ports=holes.concat(eyelets);
   const uv=outline.slice();
@@ -283,7 +307,8 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
     const gap=overlap(tri.map(i=>[...uv[i],heights[i]]));
     for(const i of tri) relief[i]=Math.max(relief[i],gap);
   }
-  const clearance={'fibula-lateral':.146,'radius-volar':.146,'humerus-lateral':.19}[spec.layout]??.063;
+  const clearance={'fibula-lateral':.146,'radius-volar':.146,'humerus-lateral':.19,
+    'clavicle-superior':.18}[spec.layout]??.063;
   const bottom=heights.map((z,i)=>{
     let back=z-relief[i]-clearance;
     // Each eyelet has a shallow transverse tunnel exiting the posterior
@@ -392,7 +417,9 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
       }
       entry=start+hi;
     }
-    details.push({entry,seat:start,innerMin:Math.min(...levels),innerMax:Math.max(...levels)});
+    const detail={entry,seat:start,innerMin:Math.min(...levels),innerMax:Math.max(...levels)};
+    if(spec.layout==='clavicle-superior') detail.opposite=opposite(foot);
+    details.push(detail);
   });
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));

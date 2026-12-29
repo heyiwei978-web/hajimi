@@ -407,6 +407,13 @@
       "module": "js/anatomy-fracture-suture.mjs",
       "action": "经骨穿线、牵引复位、双股穿过钢板孔收结留置",
       "first": "fx-proximal-humerus-plate"
+    },
+    {
+      "id": "clavicle-plate",
+      "name": "锁骨上方解剖型钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "双钳维持时从上方贴合，末孔临时定位，骨折两侧逐孔限深钻入、测深与锁定",
+      "first": "fx-clavicle-plate"
     }
   ],
   "byProcedure": {
@@ -674,6 +681,35 @@
         "suture": [
           0.48,
           0
+        ]
+      }
+    },
+    "fx-clavicle-plate": {
+      "notes": [
+        "冷银锁骨板和暖金钉区分，导针及钻头用亮银，便于观察下方皮质距离。",
+        "双钳复用同一尖头几何，采用不同的入场、夹持与释放时点。",
+        "橙色虚线及半透明带只沿下方骨缘显示深面危险区，没有神经血管或胸膜模型。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "silver": [
+          0.31,
+          0.9
         ]
       }
     }

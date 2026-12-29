@@ -132,12 +132,47 @@ function contourGuide(root,nodes) {
   };
 }
 
+// A one-sided translucent warning follows the sampled inferior cortex.
+// Its outer edge is only graphic padding. It depicts no vessel or nerve.
+function deepMargin(root,nodes) {
+  const g=element(root,'g',{'data-deep-margin':'true'});
+  const shade=element(g,'path',{fill:ochre,'fill-opacity':.2,stroke:'none'});
+  const rim=element(g,'path',{fill:'none',stroke:ochre,'stroke-width':2,
+    'stroke-linecap':'round','stroke-dasharray':'5 3'});
+  return (paths,camera,w,h,age,phase)=>{
+    set(g,{display:paths?'inline':'none'});
+    if (!paths) return;
+    const point=p=>p.map(x=>x.toFixed(2)).join(' ');
+    let bands='',edges='';
+    for(const [id,samples] of paths) {
+      const m=nodes.get(id).group.matrixWorld;
+      const upper=[],lower=[];
+      for(const xyz of samples) {
+        const v=vector(xyz).applyMatrix4(m).project(camera);
+        const p=vector(xyz).add(vector([0,-1,-.18])).applyMatrix4(m).project(camera);
+        const dx=(p.x-v.x)*w,dy=(v.y-p.y)*h;
+        const width=Math.min(25,w*.044)/Math.max(1e-6,Math.hypot(dx,dy));
+        const x=(1+v.x)*w/2,y=(1-v.y)*h/2;
+        upper.push(point([x,y]));
+        lower.push(point([x+dx*width,y+dy*width]));
+      }
+      const line='M'+upper.join('L');
+      edges+=line;
+      bands+=line+'L'+lower.reverse().join('L')+'Z';
+    }
+    set(rim,{d:edges});
+    set(shade,{d:bands});
+    set(g,{opacity:ramp(age,.27,.91)*phase});
+  };
+}
+
 // Labels are built once. Only projected anchors and text change per frame.
 // The right-hand fluoroscopy field has its own reserved margin.
 export function overlay(svg,nodes) {
   const group = element(svg,'g');
   const span = spanGuide(group,nodes);
   const contour = contourGuide(group,nodes);
+  const danger = deepMargin(group,nodes);
   const markers = Array.from({length:4},()=>marker(group));
   const views = [cArm(svg),cArm(svg)];
   const diagram = positioning(svg);
@@ -158,6 +193,7 @@ export function overlay(svg,nodes) {
     const max = (note?4:5) - plates.length - (shot.position?1:0) - (skeletal?1:0);
     span(shot.spanGuide,camera,w,h,info.time);
     contour(shot.contour,camera,w,h,age);
+    danger(shot.deepMargin,camera,w,h,age,phase);
     for (const [name,point,side,row,parent,ink=teal,after] of info.labels.slice(0,Math.min(4,max))) {
       if (after!=null && info.time<after) continue;
       const p = vector(point);

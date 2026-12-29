@@ -202,6 +202,10 @@ function mountWire(base,name,holder,i,length,r,kit) {
 }
 
 function installLane(container,h,i,kit) {
+  const wireEnd=h.length+1.5,drillEnd=h.length+.45;
+  if(h.limit!==undefined && !(Math.max(wireEnd,drillEnd,h.length)<h.limit)) {
+    throw new Error('Plate tool would cross the inferior cortex at hole '+(i+1));
+  }
   const base=new T.Group();
   const k=i+1;
   base.name='plate-channel-'+k;
@@ -236,7 +240,7 @@ function installLane(container,h,i,kit) {
   add(bit,'hex','driver',driver,'silver');
   add(bit,'handle','drive-handle',()=>grip(-109,7.36,.86),'grip');
   add(bit,'trim','drive-index',()=>band(-108,2.12,2.8,2.22),'brass');
-  return {...h,base,guide,drill,chips,gauge,cursor,screw,bit,k,wireEnd:h.length+1.5};
+  return {...h,base,guide,drill,chips,gauge,cursor,screw,bit,k,wireEnd,drillEnd};
 }
 function place(group,z,spin=0) {
   group.visible=true;
@@ -246,12 +250,12 @@ function place(group,z,spin=0) {
 
 function drillAdvance(l,t) {
   const progress=ease(t,.19,.61),back=ease(t,.64,.84);
-  const z=arrive(t,.19)+(l.length+.45)*(progress-back)+depart(t,.84);
+  const z=arrive(t,.19)+l.drillEnd*(progress-back)+depart(t,.84);
   if(t>0 && t<1) place(l.drill,z,tau*(12*ease(t,.12,.61)-3*back));
   if(z>l.depth && t<.61) {
     l.chips.visible=true;
     l.chips.children.forEach((m,i)=>{
-      const f=span(z,l.depth,l.length+.45);
+      const f=span(z,l.depth,l.drillEnd);
       const u=(f*2.38+i*.618)%1;
       const a=i*2.4+f;
       const r=1.92+(3.37+.21*i)*u;
@@ -293,7 +297,9 @@ function operate(l,t) {
     place(l.guide.wire,l.wireEnd);
     const u=span(t,.18,.43),z=drillAdvance(l,u);
     if(l.drill.visible) labels.push(label('空心钻',l.at(z-3),'right',.63,gold));
-    tools=id+' · 空心钻'+(u<.64?'沿针钻入':'反转退出示意');
+    const feed=l.limit!==undefined?'沿针限深钻入示意':'沿针钻入';
+    tools=id+' · 空心钻'+(u<.64?feed:'反转退出示意');
+    if(l.limit!==undefined) labels.push(label('下方皮质',l.at(l.limit),'left',.68,gold));
   } else if(t<.61) {
     place(l.guide.wire,l.wireEnd);
     const z=measure(l,span(t,.43,.61));
@@ -305,7 +311,8 @@ function operate(l,t) {
     const z=insert(l,span(t,.61,.91));
     labels.length=0;
     if(l.screw.visible) labels.push(label(bolt,l.at(z+l.length-4),'right',.32,gold));
-    if(l.bit.visible) labels.push(label('六角驱动',l.at(l.bit.position.z-9),'left',.65));
+    if(l.bit.visible) labels.push(label('六角驱动',l.at(l.bit.position.z-9),'left',l.limit!==undefined?.37:.65));
+    if(l.limit!==undefined) labels.push(label('下方皮质',l.at(l.limit),'left',.68,gold));
     if(l.lag && l.screw.visible) labels.push(label('光杆段',l.at(z+l.smooth*.57),'left',.33));
     tools=l.lag?'拉力螺钉 · 远段螺纹与加压示意':id+' · 六角驱动旋入锁定钉';
   } else {
@@ -319,6 +326,13 @@ function operate(l,t) {
 }
 
 function captions(source,holes) {
+  if(source==='FMA13322') return {
+    center:holes[0],name:'锁骨上方解剖型钢板',fitting:'锁骨上方钢板 · 随形贴合',
+    row:i=>i<3?'肩峰侧锁定':'胸骨侧锁定',
+    locked:()=>({tools:'锁骨上方钢板 · 骨折两侧锁定示意',labels:[
+      label('肩峰侧锁定钉',holes[1].at(0),'left',.32,gold),
+      label('胸骨侧锁定钉',holes[4].at(0),'right',.64)]})
+  };
   if(source==='FMA23130') return {
     center:holes[2],name:'肱骨近端外侧锁定钢板',fitting:'大结节外侧 · 解剖型锁定钢板贴合',
     row:i=>i<4?'肱骨头多方向锁定':'骨干锁定',
@@ -364,9 +378,11 @@ export function plateSystem(spec,source) {
   kit.add(body,'contoured','plate',()=>geometry,'plate');
   const text=captions(spec.source,frame.holes);
   const center=text.center;
-  const holes=frame.holes.map((h,i)=>installLane(container,{
-    ...h,row:text.row(i),depth:geometry.userData.details[i].entry-h.start
-  },i,kit));
+  const holes=frame.holes.map((h,i)=>{
+    const {entry,opposite}=geometry.userData.details[i];
+    const limit=opposite===undefined?undefined:opposite-h.start;
+    return installLane(container,{...h,row:text.row(i),depth:entry-h.start,limit},i,kit);
+  });
   const temporary=spec.temporary ?? holes.length-1;
   const pivot=holes[temporary];
   if(!pivot || temporary!==holes.length-1) throw new Error('Reserve the last hole for temporary fixation');
