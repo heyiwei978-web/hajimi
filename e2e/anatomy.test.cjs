@@ -802,3 +802,155 @@ test('骨科解剖：补建文件不可用只显示 MRI，恢复教学版后可�
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
+
+test('左下肢镜像保留侧别、点选与源面，切换右侧不下载另一份模型', async () => {
+  const {page, context, errors} = await pageFor(390, {hasTouch: true, isMobile: true});
+  try {
+    const downloads = [];
+    page.on('request', r => { if (r.url().endsWith('.gz')) downloads.push(r.url()); });
+    const ready = async () => {
+      await page.locator('#volume').waitFor({state: 'visible'});
+      await settle(page);
+    };
+    await page.goto(base + '/anatomy?atlas=leftleg&structure=L-ARFA');
+    await ready();
+    assert.equal(await page.textContent('#fma'), 'L-ARFA');
+    assert.equal(await page.textContent('#partName'), '左股动脉');
+    assert.match(await page.textContent('#scope'), /右下肢镜像/);
+    const ids = await page.locator('#parts button').evaluateAll(rows => rows.map(b => b.dataset.id));
+    assert.equal(new Set(ids).size, 260);
+    assert.ok(ids.every(id => id.startsWith('L-')));
+    await page.selectOption('#limbPreset', 'skin');
+    await ready();
+    await page.click('[data-id="L-SKTH"]');
+    await page.click('#peel');
+    await ready();
+    assert.equal(await page.textContent('#fma'), 'L-SKTH');
+    await page.selectOption('#limbPreset', 'whole');
+    await ready();
+    await page.selectOption('#angle', 'quarter');
+    await page.click('#lite');
+    await ready();
+    assert.equal(await page.locator('#parts button').count(), 67);
+    assert.equal(await page.locator('[data-id="L-UM1"]').count(), 1);
+    await page.click('#fine');
+    await ready();
+    await page.click('[data-view="leg"]');
+    await ready();
+    assert.equal(await page.textContent('#fma'), 'UM17');
+    assert.equal(await page.locator('[data-id="UM1"]').count(), 1);
+    assert.equal(new Set(downloads).size, downloads.length);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('分区模型无网络时保留双语目录，不影响右腿教学或全身骨架', async () => {
+  const {page, context, errors} = await pageFor(390, {hasTouch: true});
+  try {
+    const hashes = new Set();
+    await page.route('**/api/anatomy-model?*', async route => {
+      const target = new URL(route.request().url());
+      assert.equal(target.origin,base);
+      assert.match(target.search,/^\?sha=[0-9a-f]{64}$/);
+      hashes.add(target.searchParams.get('sha'));
+      await route.fulfill({status:404});
+    });
+    await page.goto(base + '/anatomy?atlas=leg');
+    await page.locator('#parts button').first().waitFor();
+    assert.equal(hashes.size,0);
+    assert.ok(await page.locator('#contactBar').isHidden());
+    assert.ok(await page.locator('#bodyBar').isHidden());
+    const file = path.join(root,'content/anatomy/body/manifest.json');
+    if (!fs.existsSync(file)) {
+      assert.ok(await page.locator('#wholeAtlas').isHidden());
+      return;
+    }
+    await page.click('#wholeAtlas');
+    await page.locator('#openBundle').waitFor({state:'visible'});
+    await page.waitForFunction(() => document.querySelector('#modelInfo').textContent.includes('目录仍可'));
+    const model = JSON.parse(fs.readFileSync(file));
+    assert.ok(hashes.size > 0 && hashes.size < model.models.length);
+    assert.ok([...hashes].every(hash => model.models.some(p => p.region === 'pelvis' && p.sha256 === hash)));
+    assert.equal(await page.textContent('#partName'),'右髋骨');
+    if (fs.existsSync(path.join(root,'content/anatomy/body/search-guides.tsv'))) {
+      const guide = page.locator('#parts .ana-guide');
+      const existing = hashes.size;
+      await page.fill('#filter','尾骨');
+      assert.match(await guide.textContent(),/未收录独立尾骨/);
+      assert.equal(await page.locator('#parts button').count(),4);
+      await page.fill('#filter','左侧正中神经');
+      assert.match(await guide.textContent(),/未收录正中神经/);
+      assert.equal(await page.locator('#parts button, #parts a').count(),0);
+      await page.fill('#filter','股动脉');
+      assert.equal(await page.locator('#parts button').count(),2);
+      assert.equal(await page.locator('#parts a').count(),2);
+      await page.fill('#filter','左侧股神经');
+      assert.equal(await page.locator('#parts a').count(),1);
+      const target = await guide.locator('a').getAttribute('href');
+      assert.equal(target,'/anatomy?atlas=leftleg&structure=L-NRFE');
+      assert.equal(hashes.size,existing);
+      const opened = context.waitForEvent('page');
+      await guide.locator('a').click();
+      const leg = await opened;
+      await leg.locator('[data-id="L-NRFE"]').waitFor();
+      assert.equal(await leg.textContent('#partName'),'左股神经');
+      await leg.close();
+      assert.equal(await page.inputValue('#filter'),'左侧股神经');
+      await page.fill('#filter','肺叶');
+      assert.equal(await page.locator('#parts button').count(),5);
+      await page.fill('#filter','left lung lobes');
+      assert.equal(await page.locator('#parts button').count(),2);
+      await page.click('[data-id="BP3-FMA7370"]');
+      assert.equal(await page.textContent('#partName'),'左肺上叶');
+      assert.equal(await page.inputValue('#bodyRegion'),'lungs3');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),false);
+    }
+    await page.fill('#filter','FMA24498');
+    await page.click('[data-id="FMA24498"]');
+    assert.equal(await page.textContent('#partName'),'左跟骨');
+    assert.equal(await page.textContent('#partEnglish'),'left calcaneus');
+    assert.equal(await page.locator('#bodyRegion').inputValue(),'leftleg');
+    if (model.parts.some(p => p.layer === 'organ')) {
+      await page.selectOption('#bodyRegion','all');
+      assert.equal(await page.getAttribute('#organ','aria-pressed'),'false');
+      assert.equal(await page.locator('[data-id="FMA7148"] span').textContent(),'未显示');
+      await page.selectOption('#bodyRegion','organs');
+      assert.equal(await page.locator('#bodyDepth').inputValue(),'organ');
+      assert.equal(await page.getAttribute('#organ','aria-pressed'),'true');
+      await page.selectOption('#bodyRegion','heart');
+      assert.equal(await page.locator('#parts button').count(),23);
+      assert.match(await page.textContent('#scope'),/心腔/);
+    }
+    if (model.parts.some(p => p.id === 'FMA54159')) {
+      await page.selectOption('#bodyRegion','orbit');
+      const tag = id => page.locator('[data-id="' + id + '"] span').textContent();
+      assert.equal(await tag('FMA54159'),'未显示');
+      const button = await page.locator('[data-id="FMA54159"]').elementHandle();
+      await page.click('[data-id="FMA54159"]');
+      assert.ok(await button.evaluate(node => node.isConnected && node.getAttribute('aria-current') === 'true'));
+      await button.dispose();
+      assert.equal(await tag('FMA49048'),'未显示');
+      assert.equal(await tag('FMA54159'),'已选');
+      assert.match(await page.textContent('#scope'),/重合面/);
+      await page.click('[data-id="FMA49048"]');
+      assert.equal(await tag('FMA54159'),'未显示');
+    }
+    if (fs.existsSync(path.join(root,'content/anatomy/body/crossings.json'))) {
+      await page.selectOption('#bodyRegion','contacts');
+      await page.locator('#contactBar').waitFor({state:'visible'});
+      const pair = await page.inputValue('#contactPair');
+      assert.match(pair,/^FMA\d+~FMA\d+$/);
+      assert.equal(await page.locator('#parts button').count(),2);
+      assert.ok((await page.textContent('#contactText')).includes('三角面'));
+      assert.equal(new URL(await page.getAttribute('#contactLink','href'),base).searchParams.get('contact'),pair);
+      await page.click('#contactNext');
+      assert.notEqual(await page.inputValue('#contactPair'),pair);
+      await page.selectOption('#bodyRegion','pelvis');
+      assert.ok(await page.locator('#contactBar').isHidden());
+      assert.ok(await page.locator('#bodyDepth').isVisible());
+    }
+    await page.click('[data-view="body"]');
+    await page.locator('[data-view="body"][aria-pressed="true"]').waitFor();
+    assert.deepEqual(errors,[]);
+  } finally { await context.close(); }
+});

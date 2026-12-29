@@ -33,9 +33,12 @@ export function reorder(data, restore, locality = false) {
   const out = new Uint8Array(data);
   for (const a of accessors) {
     const v = bufferViews[a.bufferView];
-    const indices = a.type === 'SCALAR' && a.componentType === 5123;
-    const predicted = indices && locality;
-    const stride = indices ? 6 : 12;
+    // Regional meshes can exceed 65,535 vertices. Keep the 32-bit
+    // triangle deltas lossless and the legacy short-index encoding intact.
+    const short = a.type === 'SCALAR' && a.componentType === 5123;
+    const indices = short || (a.type === 'SCALAR' && a.componentType === 5125);
+    const predicted = short && locality;
+    const stride = short ? 6 : 12;
     const count = indices ? a.count / 3 : a.count;
     const offset = start + v.byteOffset;
     if ((!indices && (a.type !== 'VEC3' || a.componentType !== 5126)) ||
@@ -45,14 +48,14 @@ export function reorder(data, restore, locality = false) {
     }
     const source = new Uint8Array(data.subarray(offset, offset+v.byteLength));
     const target = out.subarray(offset, offset+v.byteLength);
-    const Word = indices ? Uint16Array : Uint32Array;
+    const Word = short ? Uint16Array : Uint32Array;
     const first = indices ? 0 : 3;
     if (predicted && !restore) neighbours(new Uint16Array(source.buffer), false);
     else if (!restore) {
       const words = new Word(source.buffer);
       for (let i=words.length-1; i>=first; i--) {
         const delta = words[i] - (i < 3 ? 0 : words[i-3]);
-        const signed = indices ? (delta << 16) >> 16 : delta | 0;
+        const signed = short ? (delta << 16) >> 16 : delta | 0;
         words[i] = (signed << 1) ^ (signed >> 31);
       }
     }

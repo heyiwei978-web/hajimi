@@ -11,3 +11,5 @@ libigl==2.6.1
 python-fcl==0.7.0.11
 networkx==3.7
 rtree==1.4.1
+# Optional only for the offline BP3D regional display surface build
+manifold3d==4.0.0
