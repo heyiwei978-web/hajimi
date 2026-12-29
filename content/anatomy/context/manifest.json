@@ -1,0 +1,948 @@
+{
+  "review": "pending",
+  "side": "right",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://doi.org/10.22452/RD/5T6TZ7",
+  "notice": "Jeevaraaj N Vivekanandan and Juliana Binti Usman, 2026. A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male. Universiti Malaya, https://doi.org/10.22452/RD/5T6TZ7. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Selected right lower limb STL surfaces, reoriented and reduced for teaching. No registration to another subject.",
+  "file": "https://researchdata.um.edu.my/api/access/datafile/596",
+  "archiveSha256": "0c6c7fa81329dba949e00c7d99de37afef0352368eb5b386eb8034ec0b66ec86",
+  "transform": "3D Slicer STL LPS mm to (L,S,-P)/1000 metres. No registration.",
+  "processing": "Identical vertices merged. Zero-area triangles removed. Bone/muscle over 16000 faces: QEM 15%, topology and normal preservation. Error is 95th percentile and maximum distance, reduced vertices to source, in mm.",
+  "model": {
+    "file": "context.glb.gz",
+    "bytes": 2847372,
+    "glbBytes": 3684744,
+    "sha256": "64aa2b17682d6c102c0922aa9ee29f6e93d14ddc6a16ebe766a1f87fbe0673fa",
+    "glbSha256": "6c9aa6b90d33a76ae8c939c53bdc65121bd8012e80d7521727a26c592ea81ebb"
+  },
+  "parts": [
+    {
+      "id": "UM1",
+      "zh": "股骨",
+      "en": "Femur",
+      "side": "right",
+      "review": "pending",
+      "layer": "bone",
+      "file": "Final Model STL files/Segmentation_Bone_Femur.stl",
+      "sha256": "cca47e8afdda3d90bab7d74e3534a5e411e2479b6448f986d56a89f27c99e978",
+      "boundsLPS": [
+        [
+          -87.60881805419922,
+          -14.896214485168457,
+          -339.7283935546875
+        ],
+        [
+          2.3162407875061035,
+          53.24224090576172,
+          101.2497787475586
+        ]
+      ],
+      "sourceTriangles": 108184,
+      "triangles": 16228,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.037151,
+        0.096906
+      ]
+    },
+    {
+      "id": "UM2",
+      "zh": "胫骨",
+      "en": "Tibia",
+      "side": "right",
+      "review": "pending",
+      "layer": "bone",
+      "file": "Final Model STL files/Segmentation_Bone_Tibia.stl",
+      "sha256": "70b44bc56b556d91c729e6073a32f05d0fb3a3e7f4ec0c93a4f5b40680d6811d",
+      "boundsLPS": [
+        [
+          -93.89885711669922,
+          0.0468815416097641,
+          -697.2589111328125
+        ],
+        [
+          -21.11252784729004,
+          66.94017028808594,
+          -336.22979736328125
+        ]
+      ],
+      "sourceTriangles": 74064,
+      "triangles": 11110,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.036332,
+        0.10344
+      ]
+    },
+    {
+      "id": "UM3",
+      "zh": "腓骨",
+      "en": "Fibula",
+      "side": "right",
+      "review": "pending",
+      "layer": "bone",
+      "file": "Final Model STL files/Segmentation_Bone_Fibula.stl",
+      "sha256": "1f4c41852cf7e9bd1f553632dbaf84e3cdb433247d23a28409203430c86f2f9c",
+      "boundsLPS": [
+        [
+          -98.58615112304688,
+          44.18109130859375,
+          -711.0271606445312
+        ],
+        [
+          -66.4682388305664,
+          75.77053833007812,
+          -351.1623840332031
+        ]
+      ],
+      "sourceTriangles": 25484,
+      "triangles": 3822,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.0711,
+        0.205497
+      ]
+    },
+    {
+      "id": "UM4",
+      "zh": "髌骨",
+      "en": "Patella",
+      "side": "right",
+      "review": "pending",
+      "layer": "bone",
+      "file": "Final Model STL files/Segmentation_Bone_Patella.stl",
+      "sha256": "5e7780e1395332950edf6c02fc59a537e54444de58dc0f220c9054bfe77c0fff",
+      "boundsLPS": [
+        [
+          -86.20047760009766,
+          -38.0897102355957,
+          -323.8033447265625
+        ],
+        [
+          -47.224613189697266,
+          -14.734588623046875,
+          -285.7049255371094
+        ]
+      ],
+      "sourceTriangles": 7380,
+      "triangles": 7380,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM5",
+      "zh": "股骨远端软骨",
+      "en": "Femur Distal cartilage",
+      "side": "right",
+      "review": "pending",
+      "layer": "cartilage",
+      "file": "Final Model STL files/Segmentation_Cartilage_Femur Distal .stl",
+      "sha256": "ba670fd8fe935b60bb3648bed50d3352bdc3db2b2623d3c2a24ee55e0cec3b9e",
+      "boundsLPS": [
+        [
+          -86.19075775146484,
+          -12.083362579345703,
+          -343.208740234375
+        ],
+        [
+          -12.58637809753418,
+          56.241722106933594,
+          -304.2397155761719
+        ]
+      ],
+      "sourceTriangles": 22796,
+      "triangles": 22788,
+      "removedZeroArea": 8,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM6",
+      "zh": "髌骨软骨",
+      "en": "Patella cartilage",
+      "side": "right",
+      "review": "pending",
+      "layer": "cartilage",
+      "file": "Final Model STL files/Segmentation_Cartilage_Patella.stl",
+      "sha256": "b05387d7f434b4015a1d581ad7bba08dedea70b488d266c94260732a4a925390",
+      "boundsLPS": [
+        [
+          -82.55133056640625,
+          -27.98874855041504,
+          -316.10791015625
+        ],
+        [
+          -46.32372283935547,
+          -11.259899139404297,
+          -288.2223815917969
+        ]
+      ],
+      "sourceTriangles": 4364,
+      "triangles": 4364,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM7",
+      "zh": "胫骨软骨",
+      "en": "Tibia cartilage",
+      "side": "right",
+      "review": "pending",
+      "layer": "cartilage",
+      "file": "Final Model STL files/Segmentation_Cartilage_Tibia .stl",
+      "sha256": "7dbfbe8b6e78d4306f9d35a75e37a3b9e7a436bb64659b50e1ba7680bc5c5f7d",
+      "boundsLPS": [
+        [
+          -88.62415313720703,
+          3.2869150638580322,
+          -345.74078369140625
+        ],
+        [
+          -20.91050910949707,
+          50.734188079833984,
+          -333.8027038574219
+        ]
+      ],
+      "sourceTriangles": 6356,
+      "triangles": 6348,
+      "removedZeroArea": 8,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM8",
+      "zh": "半月板（合并标签）",
+      "en": "Knee meniscus",
+      "side": "right",
+      "review": "pending",
+      "layer": "meniscus",
+      "file": "Final Model STL files/Segmentation_Meniscus_Knee.stl",
+      "sha256": "ef781315590c6d84028f615c8e0bc63173865fddb86a4e5064a815ace3fd1359",
+      "boundsLPS": [
+        [
+          -89.6810531616211,
+          3.1397793292999268,
+          -343.32489013671875
+        ],
+        [
+          -16.188045501708984,
+          49.33066940307617,
+          -329.50933837890625
+        ]
+      ],
+      "sourceTriangles": 5204,
+      "triangles": 5196,
+      "removedZeroArea": 8,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM9",
+      "zh": "前交叉韧带",
+      "en": "ACL ligament",
+      "side": "right",
+      "review": "pending",
+      "layer": "ligament",
+      "file": "Final Model STL files/Segmentation_Ligament_ACL.stl",
+      "sha256": "62ae8ab641bb3073449819de127194be621acd000aa26057688bc8f8d9076d54",
+      "boundsLPS": [
+        [
+          -62.843746185302734,
+          16.486160278320312,
+          -340.32666015625
+        ],
+        [
+          -50.86668014526367,
+          42.192161560058594,
+          -306.31683349609375
+        ]
+      ],
+      "sourceTriangles": 2672,
+      "triangles": 2672,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM10",
+      "zh": "后交叉韧带",
+      "en": "PCL ligament",
+      "side": "right",
+      "review": "pending",
+      "layer": "ligament",
+      "file": "Final Model STL files/Segmentation_Ligament_PCL.stl",
+      "sha256": "786a8ae4a45c42a11f80d7c378e9c41be30593bc03e970d7bf8fc489240cb3e4",
+      "boundsLPS": [
+        [
+          -53.696502685546875,
+          23.155231475830078,
+          -348.91180419921875
+        ],
+        [
+          -38.81327819824219,
+          47.331790924072266,
+          -321.6435241699219
+        ]
+      ],
+      "sourceTriangles": 2732,
+      "triangles": 2732,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM11",
+      "zh": "腓侧副韧带",
+      "en": "LCL ligament",
+      "side": "right",
+      "review": "pending",
+      "layer": "ligament",
+      "file": "Final Model STL files/Segmentation_Ligament_LCL.stl",
+      "sha256": "b4a222fec9b6a6d03656c2448264ac5daac5b756b8a7a18d3be27de1bf7e593a",
+      "boundsLPS": [
+        [
+          -100.6855697631836,
+          38.7017822265625,
+          -360.56500244140625
+        ],
+        [
+          -84.45648956298828,
+          60.67637634277344,
+          -312.5106201171875
+        ]
+      ],
+      "sourceTriangles": 1916,
+      "triangles": 1916,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM12",
+      "zh": "胫侧副韧带",
+      "en": "MCL ligament",
+      "side": "right",
+      "review": "pending",
+      "layer": "ligament",
+      "file": "Final Model STL files/Segmentation_Ligament_MCL.stl",
+      "sha256": "f5f1ca536754456140470590d95f79b1143bfd9b8ba5153ad78721c861c0793d",
+      "boundsLPS": [
+        [
+          -24.837745666503906,
+          16.4328670501709,
+          -361.0527038574219
+        ],
+        [
+          -8.680720329284668,
+          24.082502365112305,
+          -317.779052734375
+        ]
+      ],
+      "sourceTriangles": 1784,
+      "triangles": 1768,
+      "removedZeroArea": 16,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM13",
+      "zh": "髌韧带",
+      "en": "Patella ligament",
+      "side": "right",
+      "review": "pending",
+      "layer": "ligament",
+      "file": "Final Model STL files/Segmentation_Ligament_Patella .stl",
+      "sha256": "92885e29d132834daabb4476731648a804eca3743eec11fb2376ee80495e395b",
+      "boundsLPS": [
+        [
+          -85.34288787841797,
+          -35.59540939331055,
+          -375.05340576171875
+        ],
+        [
+          -59.588626861572266,
+          8.84877872467041,
+          -310.9832763671875
+        ]
+      ],
+      "sourceTriangles": 10004,
+      "triangles": 10004,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM14",
+      "zh": "股四头肌腱",
+      "en": "Quadriceps tendon",
+      "side": "right",
+      "review": "pending",
+      "layer": "tendon",
+      "file": "Final Model STL files/Segmentation_Tendon_Quadriceps .stl",
+      "sha256": "f08968890b5f9899abadb0746288b09e6483644e23f5666a8d525600ea622d73",
+      "boundsLPS": [
+        [
+          -79.9726791381836,
+          -34.887001037597656,
+          -292.3441467285156
+        ],
+        [
+          -46.953617095947266,
+          -15.21458911895752,
+          -202.96847534179688
+        ]
+      ],
+      "sourceTriangles": 10472,
+      "triangles": 10472,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM15",
+      "zh": "股二头肌长头",
+      "en": "Bicep Femoris Longhead",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Bicep Femoris Longhead.stl",
+      "sha256": "00b08d673c83a87af9af6aa6ca8a006feb3cd9418df018348b96b1de84457009",
+      "boundsLPS": [
+        [
+          -73.60836791992188,
+          44.175758361816406,
+          -276.58892822265625
+        ],
+        [
+          -11.659581184387207,
+          94.68812561035156,
+          23.032100677490234
+        ]
+      ],
+      "sourceTriangles": 65928,
+      "triangles": 9884,
+      "removedZeroArea": 4,
+      "vertexErrorMm": [
+        0.034038,
+        0.104648
+      ]
+    },
+    {
+      "id": "UM16",
+      "zh": "股二头肌短头",
+      "en": "Bicep Femoris Shorthead",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Bicep Femoris Shorthead.stl",
+      "sha256": "0becfe778a029ba18dec2513742de80da2a96208116e7b2faff22ddd9b6c67a1",
+      "boundsLPS": [
+        [
+          -94.87240600585938,
+          22.731412887573242,
+          -329.64569091796875
+        ],
+        [
+          -48.77055358886719,
+          66.84727478027344,
+          -74.14251708984375
+        ]
+      ],
+      "sourceTriangles": 38332,
+      "triangles": 5750,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.046112,
+        0.163223
+      ]
+    },
+    {
+      "id": "UM17",
+      "zh": "股直肌",
+      "en": "Rectus Femoris",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Rectus Femoris.stl",
+      "sha256": "10c3d22724bc265c8dbafd123882a5f935af164f5235fa499b679f4fda8af824",
+      "boundsLPS": [
+        [
+          -83.19580841064453,
+          -58.92096710205078,
+          -206.10081481933594
+        ],
+        [
+          -16.211528778076172,
+          -12.641359329223633,
+          109.8095932006836
+        ]
+      ],
+      "sourceTriangles": 68956,
+      "triangles": 10342,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.032258,
+        0.109765
+      ]
+    },
+    {
+      "id": "UM18",
+      "zh": "股中间肌",
+      "en": "Vastus Intermedius",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Vastus Intermedius.stl",
+      "sha256": "63905be2a88afa8f1268b5aaae5656ae24f6e970cf0097aff53025f0d76ed622",
+      "boundsLPS": [
+        [
+          -90.94490814208984,
+          -38.21108627319336,
+          -288.7882080078125
+        ],
+        [
+          -20.59400177001953,
+          55.0767822265625,
+          44.14019775390625
+        ]
+      ],
+      "sourceTriangles": 130684,
+      "triangles": 19602,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.036019,
+        0.120093
+      ]
+    },
+    {
+      "id": "UM19",
+      "zh": "股外侧肌",
+      "en": "Vastus Lateralis",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Vastus Lateralis.stl",
+      "sha256": "97c5883d5c61e091c96d4efab5d8ffd7799108597f2aa63119c4d76ae100f439",
+      "boundsLPS": [
+        [
+          -114.45841217041016,
+          -48.58573532104492,
+          -288.80548095703125
+        ],
+        [
+          -42.12655258178711,
+          61.34620666503906,
+          67.34416961669922
+        ]
+      ],
+      "sourceTriangles": 153432,
+      "triangles": 23014,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.027411,
+        0.079678
+      ]
+    },
+    {
+      "id": "UM20",
+      "zh": "股内侧肌",
+      "en": "Vastus Medialis",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Vastus Medialis.stl",
+      "sha256": "f4a41ed46acdfdee46220f0543de1fb8495d5a3a3a4feb738168885d8d622c04",
+      "boundsLPS": [
+        [
+          -61.52312469482422,
+          -48.364830017089844,
+          -306.75750732421875
+        ],
+        [
+          5.922379493713379,
+          20.996013641357422,
+          0.5829470753669739
+        ]
+      ],
+      "sourceTriangles": 102584,
+      "triangles": 15388,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.030666,
+        0.100601
+      ]
+    },
+    {
+      "id": "UM21",
+      "zh": "大收肌",
+      "en": "Adductor Magnus",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Adductor Magnus.stl",
+      "sha256": "059fbce678c835d32890b7277aec6f3565669493950814bd9197bcda43ed4078",
+      "boundsLPS": [
+        [
+          -54.33733367919922,
+          -7.970637798309326,
+          -244.08157348632812
+        ],
+        [
+          41.2963752746582,
+          70.44973754882812,
+          35.98832702636719
+        ]
+      ],
+      "sourceTriangles": 109772,
+      "triangles": 16458,
+      "removedZeroArea": 8,
+      "vertexErrorMm": [
+        0.033783,
+        0.129345
+      ]
+    },
+    {
+      "id": "UM22",
+      "zh": "股薄肌",
+      "en": "Gracilis",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Gracilis.stl",
+      "sha256": "87c8c25c2421b3b19e755a6c3bb8dc5c41248ea6d99a026cdb2e8c7ff1d3a103",
+      "boundsLPS": [
+        [
+          -9.124018669128418,
+          -13.614265441894531,
+          -287.09478759765625
+        ],
+        [
+          47.97513961791992,
+          60.87502670288086,
+          17.408262252807617
+        ]
+      ],
+      "sourceTriangles": 49912,
+      "triangles": 7482,
+      "removedZeroArea": 4,
+      "vertexErrorMm": [
+        0.042637,
+        0.138373
+      ]
+    },
+    {
+      "id": "UM23",
+      "zh": "缝匠肌",
+      "en": "Sartorius",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Sartorius.stl",
+      "sha256": "ce73a78d6b3be5421ca07f6592aba27bc0defd0b9fcadbc45d20fc054c22abcb",
+      "boundsLPS": [
+        [
+          -52.875431060791016,
+          -57.64470291137695,
+          -320.1653747558594
+        ],
+        [
+          18.51777458190918,
+          46.13211441040039,
+          124.0974349975586
+        ]
+      ],
+      "sourceTriangles": 59276,
+      "triangles": 8890,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.047382,
+        0.128346
+      ]
+    },
+    {
+      "id": "UM24",
+      "zh": "半膜肌",
+      "en": "Semimembranosus",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Semimembranosus.stl",
+      "sha256": "5e292248cfbdcfdede6e67d599f2f0efa6f7cc9b280b74a160e2439ea3450eeb",
+      "boundsLPS": [
+        [
+          -48.36968231201172,
+          24.545759201049805,
+          -317.77301025390625
+        ],
+        [
+          32.24385070800781,
+          90.85101318359375,
+          -29.79372215270996
+        ]
+      ],
+      "sourceTriangles": 72092,
+      "triangles": 10814,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.036545,
+        0.134067
+      ]
+    },
+    {
+      "id": "UM25",
+      "zh": "半腱肌",
+      "en": "Semitendinosus",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Semitendinosus.stl",
+      "sha256": "e54cf88f0480edee324683542b856129d84bb7c5dd5a46a08fec90589e526237",
+      "boundsLPS": [
+        [
+          -41.72883224487305,
+          51.85220718383789,
+          -262.55682373046875
+        ],
+        [
+          9.401236534118652,
+          91.96781921386719,
+          27.97835922241211
+        ]
+      ],
+      "sourceTriangles": 50488,
+      "triangles": 7572,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.038659,
+        0.11902
+      ]
+    },
+    {
+      "id": "UM26",
+      "zh": "腓肠肌外侧头",
+      "en": "Gastrocnemius Lateral",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Gastrocnemius Lateral.stl",
+      "sha256": "e27c9683921db997b38490c6a73414eb84215145a7079a2ba8087236f79c00f2",
+      "boundsLPS": [
+        [
+          -104.33130645751953,
+          55.38725280761719,
+          -506.3931579589844
+        ],
+        [
+          -25.84583282470703,
+          105.2083511352539,
+          -292.4245300292969
+        ]
+      ],
+      "sourceTriangles": 56272,
+      "triangles": 8440,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.033521,
+        0.110566
+      ]
+    },
+    {
+      "id": "UM27",
+      "zh": "腓肠肌内侧头",
+      "en": "Gastrocnemius Medial",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Gastrocnemius Medial.stl",
+      "sha256": "51b3b4b33a857d8daf1eab3995302a250aa19c5e63997bd1028cc33b028afbfb",
+      "boundsLPS": [
+        [
+          -50.79821014404297,
+          24.610498428344727,
+          -530.9364624023438
+        ],
+        [
+          -4.869778633117676,
+          99.349853515625,
+          -275.00537109375
+        ]
+      ],
+      "sourceTriangles": 62076,
+      "triangles": 9310,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.035217,
+        0.092351
+      ]
+    },
+    {
+      "id": "UM28",
+      "zh": "腘肌",
+      "en": "Popliteus",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Popliteus.stl",
+      "sha256": "93c9e714064bc9eb0543bd7108047da098476b25d99594180b1e8a7a7bfcd011",
+      "boundsLPS": [
+        [
+          -72.79898071289062,
+          30.772260665893555,
+          -440.1565856933594
+        ],
+        [
+          -37.91707992553711,
+          59.12813186645508,
+          -346.6758728027344
+        ]
+      ],
+      "sourceTriangles": 9784,
+      "triangles": 9784,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "UM29",
+      "zh": "比目鱼肌",
+      "en": "Soleus",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Soleus.stl",
+      "sha256": "3531f5b7acb8e1f67239d2216bb914681f0edcf90cc6800018a431278e1157a5",
+      "boundsLPS": [
+        [
+          -111.93111419677734,
+          27.740562438964844,
+          -653.6866455078125
+        ],
+        [
+          -18.492664337158203,
+          100.64877319335938,
+          -350.5084533691406
+        ]
+      ],
+      "sourceTriangles": 104692,
+      "triangles": 15704,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.03103,
+        0.100553
+      ]
+    },
+    {
+      "id": "UM30",
+      "zh": "胫骨前肌",
+      "en": "Tibialis Anterior",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Tibialis Anterior.stl",
+      "sha256": "9c88a593d7c7bbb457fba14a13c05e193798d83ae77039c00d831099789d6747",
+      "boundsLPS": [
+        [
+          -107.97010803222656,
+          1.8099758625030518,
+          -749.898193359375
+        ],
+        [
+          -40.43788146972656,
+          56.6898193359375,
+          -363.8607177734375
+        ]
+      ],
+      "sourceTriangles": 49108,
+      "triangles": 7268,
+      "removedZeroArea": 98,
+      "vertexErrorMm": [
+        0.043433,
+        0.121471
+      ]
+    },
+    {
+      "id": "UM31",
+      "zh": "腓骨长肌",
+      "en": "Peroneus Longus",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Peroneus Longus.stl",
+      "sha256": "d56a562bf1a3a558f2870faf43598771f15576773cba5f824339bfc697996910",
+      "boundsLPS": [
+        [
+          -116.7969970703125,
+          39.45059585571289,
+          -707.9342651367188
+        ],
+        [
+          -57.48371887207031,
+          89.1172866821289,
+          -361.9487609863281
+        ]
+      ],
+      "sourceTriangles": 53420,
+      "triangles": 8012,
+      "removedZeroArea": 0,
+      "vertexErrorMm": [
+        0.041828,
+        0.12386
+      ]
+    },
+    {
+      "id": "UM32",
+      "zh": "趾长伸肌",
+      "en": "Extensor Digitorum Longus",
+      "side": "right",
+      "review": "pending",
+      "layer": "muscle",
+      "file": "Final Model STL files/Segmentation_Muscle_Extensor Digitorum Longus.stl",
+      "sha256": "e21ce0c81994f008f2dda5bf6979892588645deb26b643196cc2a172a7d724a8",
+      "boundsLPS": [
+        [
+          -109.19632720947266,
+          28.944744110107422,
+          -704.9935913085938
+        ],
+        [
+          -75.0572509765625,
+          64.90635681152344,
+          -358.68243408203125
+        ]
+      ],
+      "sourceTriangles": 33932,
+      "triangles": 5084,
+      "removedZeroArea": 6,
+      "vertexErrorMm": [
+        0.061563,
+        0.151707
+      ]
+    }
+  ]
+}

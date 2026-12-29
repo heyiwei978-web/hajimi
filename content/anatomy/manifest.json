@@ -1,0 +1,5820 @@
+{
+  "version": "1.0",
+  "dataset": "BodyParts3D 4.0",
+  "tree": "IS-A",
+  "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "notice": "https://dbarchive.biosciencedbc.jp/update_histories/180",
+  "review": "pending",
+  "inputs": {
+    "isa_parts_list_e.txt": "ab7796deedd49205e77f3609a1cb8c53e2bbee14ecb5c9a6ca05227469780513",
+    "isa_element_parts.txt": "a3de74423f943b0d724ae8f59b3a817f87c423a544f8db98113b1980817cbeaf",
+    "isa_BP3D_4.0_obj_99.zip": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793"
+  },
+  "models": {
+    "body": {
+      "center": [
+        2.0746929868503683e-05,
+        0.7827908430133708,
+        0.10898488806087332
+      ],
+      "width": 0.7905912895073007,
+      "height": 1.8943623665610294,
+      "poster": {
+        "sha256": "92eefe240d344793dc5b3233b33485406c1cf6ddd6383e62741c5797658fb00a",
+        "bytes": 38484
+      },
+      "bone": {
+        "sha256": "0200c9c1231233afdf40c488b5dd0708978e2770445b5bd5b1b2e233d750719e",
+        "bytes": 837568,
+        "triangles": {
+          "FMA24474": 1600,
+          "FMA24475": 1600,
+          "FMA24477": 1600,
+          "FMA24478": 1600,
+          "FMA24486": 306,
+          "FMA24487": 310,
+          "FMA24480": 1142,
+          "FMA24481": 1124,
+          "FMA52734": 1600,
+          "FMA9613": 1600,
+          "FMA52735": 1600,
+          "FMA52736": 1600,
+          "FMA52737": 1598,
+          "FMA52740": 1600,
+          "FMA52741": 1342,
+          "FMA52745": 854,
+          "FMA52746": 1600,
+          "FMA52747": 1598,
+          "FMA9710": 1600,
+          "FMA9711": 1600,
+          "FMA52748": 1600,
+          "FMA52749": 1600,
+          "FMA9914": 1816,
+          "FMA7574": 1888,
+          "FMA7486": 1600,
+          "FMA7487": 1600,
+          "FMA7488": 922,
+          "FMA16202": 1600,
+          "FMA23889": 1644,
+          "FMA9612": 1594,
+          "FMA23914": 2056,
+          "FMA24491": 1620,
+          "FMA24492": 1598,
+          "FMA24493": 2056,
+          "FMA13322": 1146,
+          "FMA13323": 1176,
+          "FMA13395": 1600,
+          "FMA13396": 1600,
+          "FMA23130": 1600,
+          "FMA23131": 1600,
+          "FMA23464": 672,
+          "FMA23465": 632,
+          "FMA23467": 834,
+          "FMA23468": 824,
+          "FMA16586": 1600,
+          "FMA16587": 1600,
+          "FMA54736": 1452,
+          "FMA45096": 482
+        }
+      }
+    },
+    "right": {
+      "center": [
+        -0.0722845,
+        0.371035,
+        0.08345395
+      ],
+      "width": 0.18,
+      "height": 0.24,
+      "poster": {
+        "sha256": "820fa003a27c2eebd0fa6703c4920cd4b833f6f96f601edbacc599d5980d7c04",
+        "bytes": 13074
+      },
+      "bone": {
+        "sha256": "bebf5fd13b57f85c45b566553dfb3ca5c17fe7552d5af1c9300cd66c2d192834",
+        "bytes": 76908,
+        "triangles": {
+          "FMA24474": 3102,
+          "FMA24477": 1664,
+          "FMA24486": 306,
+          "FMA24480": 1142
+        }
+      },
+      "muscle": {
+        "sha256": "5ff26293569f6dc8777c8a11d51e663af67f565fa08812c8fde4cfb19473342f",
+        "bytes": 565312,
+        "triangles": {
+          "FMA38928": 5688,
+          "FMA38930": 6688,
+          "FMA38932": 4552,
+          "FMA38934": 4260,
+          "FMA22354": 3444,
+          "FMA22358": 2712,
+          "FMA22448": 4612,
+          "FMA45888": 5110,
+          "FMA45891": 1728,
+          "FMA22591": 858,
+          "FMA45957": 3842,
+          "FMA45960": 3052
+        }
+      },
+      "fascia": {
+        "sha256": "d074205a75d63c3b59fac73a6a49714bf41c3a7d4f9e002465e03d1a22874529",
+        "bytes": 206872,
+        "triangles": {
+          "FMA58776": 17172
+        }
+      }
+    },
+    "left": {
+      "center": [
+        0.07224459999999999,
+        0.37095900000000004,
+        0.08324855
+      ],
+      "width": 0.18,
+      "height": 0.24,
+      "poster": {
+        "sha256": "a94c7a1f4ef625e974b0a22269a2c9d2eddffd6fd14261f59d49296e7b65194c",
+        "bytes": 13270
+      },
+      "bone": {
+        "sha256": "4c91478140afc639670382c25203a63f875f68d3806584c362136da81763c30f",
+        "bytes": 78300,
+        "triangles": {
+          "FMA24475": 3204,
+          "FMA24478": 1692,
+          "FMA24487": 310,
+          "FMA24481": 1124
+        }
+      },
+      "muscle": {
+        "sha256": "09d65d973f54f197cdd78c05aa4d1a45fc562f93a32b5e0565698b814bef5cb9",
+        "bytes": 565296,
+        "triangles": {
+          "FMA38929": 5688,
+          "FMA38931": 6688,
+          "FMA38933": 4552,
+          "FMA38935": 4260,
+          "FMA22355": 3444,
+          "FMA22359": 2712,
+          "FMA22449": 4612,
+          "FMA45889": 5110,
+          "FMA45892": 1728,
+          "FMA22592": 858,
+          "FMA45958": 3842,
+          "FMA45961": 3052
+        }
+      },
+      "fascia": {
+        "sha256": "af96899bdfeba72a4f69efbd149dda096c3883d7f61fd79e00ec812f9d74716d",
+        "bytes": 206868,
+        "triangles": {
+          "FMA58777": 17172
+        }
+      }
+    }
+  },
+  "transform": "OBJ millimeters (x,y,z) to glTF meters (x,z,-y) / 1000. No viewer-generated mirrors.",
+  "reduction": "Per ELEMENT allocation by triangle count, minimum target 72. Body 1600, knee 15000 per concept. Fascia retains all faces.",
+  "parts": [
+    {
+      "id": "FMA24474",
+      "representation": "BP8920",
+      "zh": "右股骨",
+      "en": "right femur",
+      "key": "femur",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "bone",
+      "expectedElement": "FJ3365",
+      "sources": [
+        {
+          "element": "FJ3365",
+          "file": "isa_BP3D_4.0_obj_99/FJ3365.obj",
+          "sha256": "fdb4ca8433fbc2c528e2b5e6ed68d659f787febd46401a564920f947f9f76356",
+          "concept": "FMA24474",
+          "representation": "BP8920",
+          "triangles": 3102,
+          "bounds": [
+            [
+              -150.134,
+              -112.192,
+              368.15
+            ],
+            [
+              -31.8943,
+              -49.5302,
+              834.252
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24475",
+      "representation": "BP9042",
+      "zh": "左股骨",
+      "en": "left femur",
+      "key": "femur",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "bone",
+      "expectedElement": "FJ3259",
+      "sources": [
+        {
+          "element": "FJ3259",
+          "file": "isa_BP3D_4.0_obj_99/FJ3259.obj",
+          "sha256": "103d637aa4c949b20dc9306b1cc0da64625cfddcf8df82719eda73d35ad00183",
+          "concept": "FMA24475",
+          "representation": "BP9042",
+          "triangles": 3204,
+          "bounds": [
+            [
+              31.9662,
+              -112.276,
+              368.056
+            ],
+            [
+              150.237,
+              -49.4822,
+              834.239
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24477",
+      "representation": "BP8031",
+      "zh": "右胫骨",
+      "en": "right tibia",
+      "key": "tibia",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "bone",
+      "expectedElement": "FJ3387",
+      "sources": [
+        {
+          "element": "FJ3387",
+          "file": "isa_BP3D_4.0_obj_99/FJ3387.obj",
+          "sha256": "4f206c177346e599d4d832d4fafc4b2994d2390b4eeefa9a0bc1009685cf2f86",
+          "concept": "FMA24477",
+          "representation": "BP8031",
+          "triangles": 1664,
+          "bounds": [
+            [
+              -109.353,
+              -114.835,
+              -6.03716
+            ],
+            [
+              -35.216,
+              -52.0729,
+              373.92
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24478",
+      "representation": "BP9202",
+      "zh": "左胫骨",
+      "en": "left tibia",
+      "key": "tibia",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "bone",
+      "expectedElement": "FJ3282",
+      "sources": [
+        {
+          "element": "FJ3282",
+          "file": "isa_BP3D_4.0_obj_99/FJ3282.obj",
+          "sha256": "75e0119fc1098a30c2b966776ac7da5b745bff99152d61c9948d6a7bc1aca671",
+          "concept": "FMA24478",
+          "representation": "BP9202",
+          "triangles": 1692,
+          "bounds": [
+            [
+              35.0342,
+              -114.515,
+              -6.09533
+            ],
+            [
+              109.455,
+              -51.9821,
+              373.862
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24486",
+      "representation": "BP8390",
+      "zh": "右髌骨",
+      "en": "right patella",
+      "key": "patella",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "bone",
+      "expectedElement": "FJ3381",
+      "sources": [
+        {
+          "element": "FJ3381",
+          "file": "isa_BP3D_4.0_obj_99/FJ3381.obj",
+          "sha256": "e07c666107a37756b5ab9d521c54e17a3b6e465304f72468af311fd869b0af95",
+          "concept": "FMA24486",
+          "representation": "BP8390",
+          "triangles": 306,
+          "bounds": [
+            [
+              -102.288,
+              -122.727,
+              361.486
+            ],
+            [
+              -60.6208,
+              -100.992,
+              400.796
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24487",
+      "representation": "BP8378",
+      "zh": "左髌骨",
+      "en": "left patella",
+      "key": "patella",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "bone",
+      "expectedElement": "FJ3275",
+      "sources": [
+        {
+          "element": "FJ3275",
+          "file": "isa_BP3D_4.0_obj_99/FJ3275.obj",
+          "sha256": "fe0a91f542fc67684ae5342a0060acac3e7f8034e327ed1ee73cb3796dfb7806",
+          "concept": "FMA24487",
+          "representation": "BP8378",
+          "triangles": 310,
+          "bounds": [
+            [
+              60.5925,
+              -122.751,
+              361.497
+            ],
+            [
+              102.224,
+              -100.901,
+              400.763
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24480",
+      "representation": "BP8009",
+      "zh": "右腓骨",
+      "en": "right fibula",
+      "key": "fibula",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "bone",
+      "expectedElement": "FJ3366",
+      "sources": [
+        {
+          "element": "FJ3366",
+          "file": "isa_BP3D_4.0_obj_99/FJ3366.obj",
+          "sha256": "83beeabb5376ad6ac6dcd3c94da33c64e01117f3f248e09b593bf7b1328c5294",
+          "concept": "FMA24480",
+          "representation": "BP8009",
+          "triangles": 1142,
+          "bounds": [
+            [
+              -120.165,
+              -78.1688,
+              -25.2799
+            ],
+            [
+              -84.3445,
+              -48.4874,
+              359.15
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24481",
+      "representation": "BP8251",
+      "zh": "左腓骨",
+      "en": "left fibula",
+      "key": "fibula",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "bone",
+      "expectedElement": "FJ3260",
+      "sources": [
+        {
+          "element": "FJ3260",
+          "file": "isa_BP3D_4.0_obj_99/FJ3260.obj",
+          "sha256": "2f29bdb59023acfd8cb20cbbef459efd3bd155529be2460486d997b329c9368c",
+          "concept": "FMA24481",
+          "representation": "BP8251",
+          "triangles": 1124,
+          "bounds": [
+            [
+              84.529,
+              -78.119,
+              -25.1906
+            ],
+            [
+              120.108,
+              -48.534,
+              359.131
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA38928",
+      "representation": "BP5598",
+      "zh": "右股直肌",
+      "en": "right rectus femoris",
+      "key": "rectus-femoris",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1433",
+      "sources": [
+        {
+          "element": "FJ1433",
+          "file": "isa_BP3D_4.0_obj_99/FJ1433.obj",
+          "sha256": "f984a07a4bfb0135d209db75df582c287c281823bfc790bdf2c0e765275303a9",
+          "concept": "FMA38928",
+          "representation": "BP5598",
+          "triangles": 5688,
+          "bounds": [
+            [
+              -154.449,
+              -152.466,
+              314.708
+            ],
+            [
+              -62.9145,
+              -83.8998,
+              871.104
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA38929",
+      "representation": "BP8094",
+      "zh": "左股直肌",
+      "en": "left rectus femoris",
+      "key": "rectus-femoris",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1433M",
+      "sources": [
+        {
+          "element": "FJ1433M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1433M.obj",
+          "sha256": "52c047ee1e8a7e3d88a81a13e193ded2a76bcc1705287d684e353cca9f44e809",
+          "concept": "FMA38929",
+          "representation": "BP8094",
+          "triangles": 5688,
+          "bounds": [
+            [
+              62.9145,
+              -152.466,
+              314.708
+            ],
+            [
+              154.449,
+              -83.8998,
+              871.104
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA38930",
+      "representation": "BP5602",
+      "zh": "右股外侧肌",
+      "en": "right vastus lateralis",
+      "key": "vastus-lateralis",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1442",
+      "sources": [
+        {
+          "element": "FJ1442",
+          "file": "isa_BP3D_4.0_obj_99/FJ1442.obj",
+          "sha256": "9494097e55c3057e171cc806e7f04d9f5e43378ed6a6525ef53fa35b2363eef2",
+          "concept": "FMA38930",
+          "representation": "BP5602",
+          "triangles": 6688,
+          "bounds": [
+            [
+              -159.632,
+              -137.051,
+              317.932
+            ],
+            [
+              -84.0565,
+              -57.5032,
+              788.167
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA38931",
+      "representation": "BP8754",
+      "zh": "左股外侧肌",
+      "en": "left vastus lateralis",
+      "key": "vastus-lateralis",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1442M",
+      "sources": [
+        {
+          "element": "FJ1442M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1442M.obj",
+          "sha256": "7ad55dbee49634686105c0139383b9d9a80a4a504407a1bcd2fb8e77a18d7231",
+          "concept": "FMA38931",
+          "representation": "BP8754",
+          "triangles": 6688,
+          "bounds": [
+            [
+              84.0565,
+              -137.051,
+              317.932
+            ],
+            [
+              159.633,
+              -57.5032,
+              788.167
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA38932",
+      "representation": "BP5600",
+      "zh": "右股内侧肌",
+      "en": "right vastus medialis",
+      "key": "vastus-medialis",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1443",
+      "sources": [
+        {
+          "element": "FJ1443",
+          "file": "isa_BP3D_4.0_obj_99/FJ1443.obj",
+          "sha256": "b0e1ed8c748bff7ed9178feebac71c30fe8e4ba4cafe4c8c596995a88bce6f32",
+          "concept": "FMA38932",
+          "representation": "BP5600",
+          "triangles": 4552,
+          "bounds": [
+            [
+              -105.601,
+              -146.901,
+              340.548
+            ],
+            [
+              -34.9392,
+              -89.132,
+              738.179
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA38933",
+      "representation": "BP9128",
+      "zh": "左股内侧肌",
+      "en": "left vastus medialis",
+      "key": "vastus-medialis",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1443M",
+      "sources": [
+        {
+          "element": "FJ1443M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1443M.obj",
+          "sha256": "3ab38683cbfccf907cff44b2f7e5e8a38e996c1bc1840bbb45c68f1ac7203fe8",
+          "concept": "FMA38933",
+          "representation": "BP9128",
+          "triangles": 4552,
+          "bounds": [
+            [
+              34.9393,
+              -146.901,
+              340.548
+            ],
+            [
+              105.601,
+              -89.132,
+              738.179
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA38934",
+      "representation": "BP5604",
+      "zh": "右股中间肌",
+      "en": "right vastus intermedius",
+      "key": "vastus-intermedius",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1441",
+      "sources": [
+        {
+          "element": "FJ1441",
+          "file": "isa_BP3D_4.0_obj_99/FJ1441.obj",
+          "sha256": "ac7b47ab87ed208dfccb1781bd5a84e62f27a592494dd291f0691be90f0699f0",
+          "concept": "FMA38934",
+          "representation": "BP5604",
+          "triangles": 4260,
+          "bounds": [
+            [
+              -133.095,
+              -135.139,
+              342.485
+            ],
+            [
+              -76.2071,
+              -76.2608,
+              769.744
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA38935",
+      "representation": "BP9207",
+      "zh": "左股中间肌",
+      "en": "left vastus intermedius",
+      "key": "vastus-intermedius",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1441M",
+      "sources": [
+        {
+          "element": "FJ1441M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1441M.obj",
+          "sha256": "15316288ea8a0ff240d4d96a8ccfc905e3eaed2e17ecdf41e1346bcec86c58a4",
+          "concept": "FMA38935",
+          "representation": "BP9207",
+          "triangles": 4260,
+          "bounds": [
+            [
+              76.2071,
+              -135.139,
+              342.485
+            ],
+            [
+              133.096,
+              -76.2608,
+              769.744
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA22354",
+      "representation": "BP4994",
+      "zh": "右缝匠肌",
+      "en": "right sartorius",
+      "key": "sartorius",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1434",
+      "sources": [
+        {
+          "element": "FJ1434",
+          "file": "isa_BP3D_4.0_obj_99/FJ1434.obj",
+          "sha256": "58d06b39c69840e3f2429b7c0d7c990ae7e2f677e088ad154eb6c96b39d67e96",
+          "concept": "FMA22354",
+          "representation": "BP4994",
+          "triangles": 3444,
+          "bounds": [
+            [
+              -131.186,
+              -140.956,
+              274.19
+            ],
+            [
+              -20.6605,
+              -83.9907,
+              901.792
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA22355",
+      "representation": "BP8876",
+      "zh": "左缝匠肌",
+      "en": "left sartorius",
+      "key": "sartorius",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1434M",
+      "sources": [
+        {
+          "element": "FJ1434M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1434M.obj",
+          "sha256": "8833f825000f322376a3ecc5dee0ef31012b11c68608dced897dbb5cb4a5262e",
+          "concept": "FMA22355",
+          "representation": "BP8876",
+          "triangles": 3444,
+          "bounds": [
+            [
+              20.6605,
+              -140.956,
+              274.19
+            ],
+            [
+              131.186,
+              -83.9907,
+              901.792
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA22358",
+      "representation": "BP4991",
+      "zh": "右半腱肌",
+      "en": "right semitendinosus",
+      "key": "semitendinosus",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1436",
+      "sources": [
+        {
+          "element": "FJ1436",
+          "file": "isa_BP3D_4.0_obj_99/FJ1436.obj",
+          "sha256": "afc04f9baf2eb4c5ccf320398dc0e4c61c430cc96877f052fe22298c3981015c",
+          "concept": "FMA22358",
+          "representation": "BP4991",
+          "triangles": 2712,
+          "bounds": [
+            [
+              -68.2937,
+              -98.5865,
+              283.125
+            ],
+            [
+              -26.9358,
+              -24.7803,
+              763.703
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA22359",
+      "representation": "BP9066",
+      "zh": "左半腱肌",
+      "en": "left semitendinosus",
+      "key": "semitendinosus",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1436M",
+      "sources": [
+        {
+          "element": "FJ1436M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1436M.obj",
+          "sha256": "3bdaba4ae9ba4242e2c2f520c8ddf4b579b0c25c112bc5c8bae3ecd282d159e6",
+          "concept": "FMA22359",
+          "representation": "BP9066",
+          "triangles": 2712,
+          "bounds": [
+            [
+              26.9357,
+              -98.5865,
+              283.125
+            ],
+            [
+              68.2937,
+              -24.7803,
+              763.703
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA22448",
+      "representation": "BP4989",
+      "zh": "右半膜肌",
+      "en": "right semimembranosus",
+      "key": "semimembranosus",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1435",
+      "sources": [
+        {
+          "element": "FJ1435",
+          "file": "isa_BP3D_4.0_obj_99/FJ1435.obj",
+          "sha256": "6bb44f2eb6b8ca3e083e0d144ac6eb726504a24adb2e2f5fca0600467e8739f1",
+          "concept": "FMA22448",
+          "representation": "BP4989",
+          "triangles": 4612,
+          "bounds": [
+            [
+              -70.9992,
+              -103.495,
+              315.926
+            ],
+            [
+              -13.1749,
+              -37.3297,
+              754.438
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA22449",
+      "representation": "BP7829",
+      "zh": "左半膜肌",
+      "en": "left semimembranosus",
+      "key": "semimembranosus",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1435M",
+      "sources": [
+        {
+          "element": "FJ1435M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1435M.obj",
+          "sha256": "3c92acac74a48bd50cc6a2841e172f84b0752738cc1a4abf65f8176a29ffaebf",
+          "concept": "FMA22449",
+          "representation": "BP7829",
+          "triangles": 4612,
+          "bounds": [
+            [
+              13.1749,
+              -103.495,
+              315.926
+            ],
+            [
+              70.9991,
+              -37.3296,
+              754.438
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA45888",
+      "representation": "BP5575",
+      "zh": "右股二头肌长头",
+      "en": "long head of right biceps femoris",
+      "key": "biceps-long",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1395",
+      "sources": [
+        {
+          "element": "FJ1395",
+          "file": "isa_BP3D_4.0_obj_99/FJ1395.obj",
+          "sha256": "c1e80ff2da7358a9c607b3b6fa5d6e453aecdd50480881492ae343528c0b63eb",
+          "concept": "FMA45888",
+          "representation": "BP5575",
+          "triangles": 5110,
+          "bounds": [
+            [
+              -126.642,
+              -72.1878,
+              327.905
+            ],
+            [
+              -48.6928,
+              -18.3096,
+              764.753
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA45889",
+      "representation": "BP8331",
+      "zh": "左股二头肌长头",
+      "en": "long head of left biceps femoris",
+      "key": "biceps-long",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1395M",
+      "sources": [
+        {
+          "element": "FJ1395M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1395M.obj",
+          "sha256": "f50cb6c8d13fe543c59543c5c1ccf5aea3b72f4dc016b636cd09f8640416b41e",
+          "concept": "FMA45889",
+          "representation": "BP8331",
+          "triangles": 5110,
+          "bounds": [
+            [
+              48.6927,
+              -72.1878,
+              327.905
+            ],
+            [
+              126.642,
+              -18.3095,
+              764.753
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA45891",
+      "representation": "BP5573",
+      "zh": "右股二头肌短头",
+      "en": "short head of right biceps femoris",
+      "key": "biceps-short",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1444",
+      "sources": [
+        {
+          "element": "FJ1444",
+          "file": "isa_BP3D_4.0_obj_99/FJ1444.obj",
+          "sha256": "1d7d670b2e13088633db1011ed3daee1b6130064248de5384c0a832ad617c3d8",
+          "concept": "FMA45891",
+          "representation": "BP5573",
+          "triangles": 1728,
+          "bounds": [
+            [
+              -117.409,
+              -87.4787,
+              328.19
+            ],
+            [
+              -80.6712,
+              -50.8818,
+              646.62
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA45892",
+      "representation": "BP8616",
+      "zh": "左股二头肌短头",
+      "en": "short head of left biceps femoris",
+      "key": "biceps-short",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1444M",
+      "sources": [
+        {
+          "element": "FJ1444M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1444M.obj",
+          "sha256": "9c2cda110b099f9f15149c0f956acd9713fc357413979e2b9341bfd2d00d2cb4",
+          "concept": "FMA45892",
+          "representation": "BP8616",
+          "triangles": 1728,
+          "bounds": [
+            [
+              80.6712,
+              -87.4787,
+              328.19
+            ],
+            [
+              117.409,
+              -50.8818,
+              646.62
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA22591",
+      "representation": "BP5006",
+      "zh": "右腘肌",
+      "en": "right popliteus",
+      "key": "popliteus",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1430",
+      "sources": [
+        {
+          "element": "FJ1430",
+          "file": "isa_BP3D_4.0_obj_99/FJ1430.obj",
+          "sha256": "077cf8301b69861a953ba178e781b4269e51aa112434e1ef88caf446b1b7ce81",
+          "concept": "FMA22591",
+          "representation": "BP5006",
+          "triangles": 858,
+          "bounds": [
+            [
+              -109.488,
+              -93.2612,
+              261.922
+            ],
+            [
+              -56.6275,
+              -47.5807,
+              406.611
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA22592",
+      "representation": "BP9241",
+      "zh": "左腘肌",
+      "en": "left popliteus",
+      "key": "popliteus",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1430M",
+      "sources": [
+        {
+          "element": "FJ1430M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1430M.obj",
+          "sha256": "ae9e4221aadb8d8f07d0dd430b73df5b7266301bb4371fb56084139f0006c937",
+          "concept": "FMA22592",
+          "representation": "BP9241",
+          "triangles": 858,
+          "bounds": [
+            [
+              56.6275,
+              -93.2612,
+              261.922
+            ],
+            [
+              109.488,
+              -47.5807,
+              406.611
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA45957",
+      "representation": "BP5539",
+      "zh": "右腓肠肌内侧头",
+      "en": "medial head of right gastrocnemius",
+      "key": "gastrocnemius-medial",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1397",
+      "sources": [
+        {
+          "element": "FJ1397",
+          "file": "isa_BP3D_4.0_obj_99/FJ1397.obj",
+          "sha256": "37c288a07483428b4595fea6501e49596950c7c0b4c8e1154f5c591adf541957",
+          "concept": "FMA45957",
+          "representation": "BP5539",
+          "triangles": 3842,
+          "bounds": [
+            [
+              -74.2357,
+              -92.6934,
+              122.833
+            ],
+            [
+              -21.7597,
+              -13.6614,
+              432.102
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA45958",
+      "representation": "BP9217",
+      "zh": "左腓肠肌内侧头",
+      "en": "medial head of left gastrocnemius",
+      "key": "gastrocnemius-medial",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1397M",
+      "sources": [
+        {
+          "element": "FJ1397M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1397M.obj",
+          "sha256": "742feb22411fd9bc9e1c8d9497aadb56494a41dfbbd6b1fcded5e9e094413617",
+          "concept": "FMA45958",
+          "representation": "BP9217",
+          "triangles": 3842,
+          "bounds": [
+            [
+              21.7597,
+              -92.6934,
+              122.833
+            ],
+            [
+              74.2358,
+              -13.6614,
+              432.102
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA45960",
+      "representation": "BP5541",
+      "zh": "右腓肠肌外侧头",
+      "en": "lateral head of right gastrocnemius",
+      "key": "gastrocnemius-lateral",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1394",
+      "sources": [
+        {
+          "element": "FJ1394",
+          "file": "isa_BP3D_4.0_obj_99/FJ1394.obj",
+          "sha256": "5601928fae85667b7ee9c04a2264955cbc55be1f0541adc4793110110a22ee16",
+          "concept": "FMA45960",
+          "representation": "BP5541",
+          "triangles": 3052,
+          "bounds": [
+            [
+              -116.992,
+              -80.6506,
+              132.801
+            ],
+            [
+              -61.167,
+              -5.80911,
+              423.261
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA45961",
+      "representation": "BP7939",
+      "zh": "左腓肠肌外侧头",
+      "en": "lateral head of left gastrocnemius",
+      "key": "gastrocnemius-lateral",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "muscle",
+      "expectedElement": "FJ1394M",
+      "sources": [
+        {
+          "element": "FJ1394M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1394M.obj",
+          "sha256": "66c438114ee4478c4f8f425aa1e1fed77e4f12c6756a5677214c358e7e5240fe",
+          "concept": "FMA45961",
+          "representation": "BP7939",
+          "triangles": 3052,
+          "bounds": [
+            [
+              61.167,
+              -80.6506,
+              132.801
+            ],
+            [
+              116.992,
+              -5.80911,
+              423.261
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA58776",
+      "representation": "BP5628",
+      "zh": "右髂胫束",
+      "en": "right iliotibial tract",
+      "key": "iliotibial-tract",
+      "side": "right",
+      "region": "膝关节",
+      "layer": "fascia",
+      "expectedElement": "FJ1423",
+      "sources": [
+        {
+          "element": "FJ1423",
+          "file": "isa_BP3D_4.0_obj_99/FJ1423.obj",
+          "sha256": "95808077a49e7c023ce324cc22b6da80d32c09cbcade1ed67529977d3b912a5a",
+          "concept": "FMA58776",
+          "representation": "BP5628",
+          "triangles": 17172,
+          "bounds": [
+            [
+              -162.519,
+              -113.37,
+              314.287
+            ],
+            [
+              -91.8024,
+              -32.6369,
+              945.152
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA58777",
+      "representation": "BP8856",
+      "zh": "左髂胫束",
+      "en": "left iliotibial tract",
+      "key": "iliotibial-tract",
+      "side": "left",
+      "region": "膝关节",
+      "layer": "fascia",
+      "expectedElement": "FJ1423M",
+      "sources": [
+        {
+          "element": "FJ1423M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1423M.obj",
+          "sha256": "8824cc2bf1090d9d450a1fadcacd4ce8d396bc038b0ad1809b3401c0a6baa7f1",
+          "concept": "FMA58777",
+          "representation": "BP8856",
+          "triangles": 17172,
+          "bounds": [
+            [
+              91.8023,
+              -113.37,
+              314.287
+            ],
+            [
+              162.519,
+              -32.6368,
+              945.152
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52734",
+      "representation": "BP8209",
+      "zh": "额骨",
+      "en": "frontal bone",
+      "key": "frontal-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3200",
+          "file": "isa_BP3D_4.0_obj_99/FJ3200.obj",
+          "sha256": "c1b6006a7512f12a5ced0a16bfd51d937599d48855aedb31b8329c22c6c4cbbf",
+          "concept": "FMA52734",
+          "representation": "BP8209",
+          "triangles": 14510,
+          "bounds": [
+            [
+              -63.3025,
+              -177.385,
+              1520.89
+            ],
+            [
+              61.9921,
+              -106.639,
+              1629.94
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA9613",
+      "representation": "BP9058",
+      "zh": "顶骨",
+      "en": "parietal bone",
+      "key": "parietal-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3274",
+          "file": "isa_BP3D_4.0_obj_99/FJ3274.obj",
+          "sha256": "3ea548705f605b2aaa3f958fb38f338a41ceda2dd265ac1facf387a14d48b869",
+          "concept": "FMA52789",
+          "representation": "BP9209",
+          "triangles": 13210,
+          "bounds": [
+            [
+              -7.86774,
+              -131.686,
+              1517.8
+            ],
+            [
+              74.8565,
+              14.9522,
+              1636.27
+            ]
+          ]
+        },
+        {
+          "element": "FJ3380",
+          "file": "isa_BP3D_4.0_obj_99/FJ3380.obj",
+          "sha256": "9d80649d038eb8882735f8606791f0ccd20da7ad2bc2523889b13a568c46f23b",
+          "concept": "FMA52788",
+          "representation": "BP9057",
+          "triangles": 13002,
+          "bounds": [
+            [
+              -76.1885,
+              -127.886,
+              1517.88
+            ],
+            [
+              5.00244,
+              14.8314,
+              1636.27
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52735",
+      "representation": "BP9177",
+      "zh": "枕骨",
+      "en": "occipital bone",
+      "key": "occipital-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3309",
+          "file": "isa_BP3D_4.0_obj_99/FJ3309.obj",
+          "sha256": "cb22e220bdaa561cc823995fd60687ffedd28b27bc153bd8e6e08d08b9f1787d",
+          "concept": "FMA52735",
+          "representation": "BP9177",
+          "triangles": 12450,
+          "bounds": [
+            [
+              -61.9612,
+              -100.959,
+              1477.77
+            ],
+            [
+              60.7053,
+              18.001,
+              1584.51
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52736",
+      "representation": "BP8498",
+      "zh": "蝶骨",
+      "en": "sphenoid bone",
+      "key": "sphenoid-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3394",
+          "file": "isa_BP3D_4.0_obj_99/FJ3394.obj",
+          "sha256": "a26bc20212d6be9d94f59b9dd73f52fe243084542008041abe559e8eb1fe70aa",
+          "concept": "FMA52736",
+          "representation": "BP8498",
+          "triangles": 8154,
+          "bounds": [
+            [
+              -56.3198,
+              -145.019,
+              1478.91
+            ],
+            [
+              55.0329,
+              -90.4127,
+              1548.46
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52737",
+      "representation": "BP7992",
+      "zh": "颞骨",
+      "en": "temporal bone",
+      "key": "temporal-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3281",
+          "file": "isa_BP3D_4.0_obj_99/FJ3281.obj",
+          "sha256": "3340dc4438cfff074a847aab6c61ff260e67f5f2a28782d78b467036551b5228",
+          "concept": "FMA52739",
+          "representation": "BP7991",
+          "triangles": 4936,
+          "bounds": [
+            [
+              11.6242,
+              -133.567,
+              1475.48
+            ],
+            [
+              72.5853,
+              -35.0704,
+              1551.46
+            ]
+          ]
+        },
+        {
+          "element": "FJ3386",
+          "file": "isa_BP3D_4.0_obj_99/FJ3386.obj",
+          "sha256": "6afc99cc5def21a5241cf2dd73a8df98df02039a0643a10b710472b00faff168",
+          "concept": "FMA52738",
+          "representation": "BP8875",
+          "triangles": 4928,
+          "bounds": [
+            [
+              -73.9894,
+              -133.736,
+              1475.57
+            ],
+            [
+              -12.6951,
+              -35.0126,
+              1551.53
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52740",
+      "representation": "BP8991",
+      "zh": "筛骨",
+      "en": "ethmoid",
+      "key": "ethmoid",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3199",
+          "file": "isa_BP3D_4.0_obj_99/FJ3199.obj",
+          "sha256": "695b3068a1baa854723d94aa8351469d0b47f3fff076aec8bfb67234a3f74913",
+          "concept": "FMA52740",
+          "representation": "BP8991",
+          "triangles": 22276,
+          "bounds": [
+            [
+              -21.5099,
+              -167.2,
+              1497.28
+            ],
+            [
+              20.2014,
+              -119.816,
+              1532.34
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52741",
+      "representation": "BP8104",
+      "zh": "泪骨",
+      "en": "lacrimal bone",
+      "key": "lacrimal-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3265",
+          "file": "isa_BP3D_4.0_obj_99/FJ3265.obj",
+          "sha256": "63a323409de37a396f5843d913582883ee010fb99b30bfb9c0829e19f1a9e306",
+          "concept": "FMA53646",
+          "representation": "BP8103",
+          "triangles": 640,
+          "bounds": [
+            [
+              7.31944,
+              -164.732,
+              1497.87
+            ],
+            [
+              17.9311,
+              -150.764,
+              1526.88
+            ]
+          ]
+        },
+        {
+          "element": "FJ3371",
+          "file": "isa_BP3D_4.0_obj_99/FJ3371.obj",
+          "sha256": "35ad9b8362703d264d263b9ef3e748b7fa057102254793168a326f710191ab27",
+          "concept": "FMA53645",
+          "representation": "BP8741",
+          "triangles": 702,
+          "bounds": [
+            [
+              -18.0419,
+              -165.51,
+              1501.88
+            ],
+            [
+              -7.48647,
+              -150.947,
+              1527.35
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52745",
+      "representation": "BP8559",
+      "zh": "鼻骨",
+      "en": "nasal bone",
+      "key": "nasal-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3272",
+          "file": "isa_BP3D_4.0_obj_99/FJ3272.obj",
+          "sha256": "3d2d6e0108168bea26afe6ecbc67ac071ac9d36554c779537d458a91beab6798",
+          "concept": "FMA53648",
+          "representation": "BP8558",
+          "triangles": 438,
+          "bounds": [
+            [
+              -2.52242,
+              -189.467,
+              1501.85
+            ],
+            [
+              7.19993,
+              -169.29,
+              1533.49
+            ]
+          ]
+        },
+        {
+          "element": "FJ3378",
+          "file": "isa_BP3D_4.0_obj_99/FJ3378.obj",
+          "sha256": "0f520a998385d99a6690ae1210ef772ff42668290f7cb9f680663d9ba859dd1c",
+          "concept": "FMA53647",
+          "representation": "BP9060",
+          "triangles": 416,
+          "bounds": [
+            [
+              -9.14871,
+              -190.833,
+              1501.17
+            ],
+            [
+              -0.741411,
+              -169.585,
+              1533.19
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52746",
+      "representation": "BP7931",
+      "zh": "腭骨",
+      "en": "palatine bone",
+      "key": "palatine-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3273",
+          "file": "isa_BP3D_4.0_obj_99/FJ3273.obj",
+          "sha256": "6cc647347d365728a110aecdeee0b04c7e2942e222f11943584114e5153739a4",
+          "concept": "FMA53656",
+          "representation": "BP7930",
+          "triangles": 1938,
+          "bounds": [
+            [
+              -1.54324,
+              -149.962,
+              1470.16
+            ],
+            [
+              27.4584,
+              -103.322,
+              1513.4
+            ]
+          ]
+        },
+        {
+          "element": "FJ3379",
+          "file": "isa_BP3D_4.0_obj_99/FJ3379.obj",
+          "sha256": "1afc5cf78d1e04ba48644f19c2cf160cc2aaaf214c6a0b3701cd75ba5f27689e",
+          "concept": "FMA53655",
+          "representation": "BP8406",
+          "triangles": 1736,
+          "bounds": [
+            [
+              -28.8104,
+              -149.907,
+              1470.45
+            ],
+            [
+              0.147221,
+              -103.313,
+              1513.34
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52747",
+      "representation": "BP8496",
+      "zh": "颧骨",
+      "en": "zygomatic bone",
+      "key": "zygomatic-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3287",
+          "file": "isa_BP3D_4.0_obj_99/FJ3287.obj",
+          "sha256": "f980079df389bd6022ee8c62ee6a86fd7295a7de4df04c6c86161d05fec9404c",
+          "concept": "FMA52893",
+          "representation": "BP8495",
+          "triangles": 1434,
+          "bounds": [
+            [
+              31.8933,
+              -161.432,
+              1480.62
+            ],
+            [
+              63.2444,
+              -121.743,
+              1536.74
+            ]
+          ]
+        },
+        {
+          "element": "FJ3392",
+          "file": "isa_BP3D_4.0_obj_99/FJ3392.obj",
+          "sha256": "f57ad5a328448831906197c664eb6f867a5129686118ec13ad2fe266397af263",
+          "concept": "FMA52892",
+          "representation": "BP8777",
+          "triangles": 1556,
+          "bounds": [
+            [
+              -64.5779,
+              -161.453,
+              1480.64
+            ],
+            [
+              -33.2346,
+              -121.774,
+              1536.64
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA9710",
+      "representation": "BP8776",
+      "zh": "犁骨",
+      "en": "vomer",
+      "key": "vomer",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3395",
+          "file": "isa_BP3D_4.0_obj_99/FJ3395.obj",
+          "sha256": "eb7803276cf5a8b22cad6f06110d22167f175c6b6fc36c8d29ba64a6ba30740d",
+          "concept": "FMA9710",
+          "representation": "BP8776",
+          "triangles": 7218,
+          "bounds": [
+            [
+              -6.11122,
+              -165.807,
+              1474.59
+            ],
+            [
+              4.81104,
+              -110.747,
+              1518.11
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA9711",
+      "representation": "BP8310",
+      "zh": "上颌骨",
+      "en": "maxilla",
+      "key": "maxilla",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3269",
+          "file": "isa_BP3D_4.0_obj_99/FJ3269.obj",
+          "sha256": "4b2fc7ca9807f2ff698356bd6db32d4eb784fd399c0aa14b032bb8c01ce34626",
+          "concept": "FMA53650",
+          "representation": "BP9046",
+          "triangles": 5198,
+          "bounds": [
+            [
+              -3.06793,
+              -182.88,
+              1463.99
+            ],
+            [
+              45.7952,
+              -126.814,
+              1533.29
+            ]
+          ]
+        },
+        {
+          "element": "FJ3375",
+          "file": "isa_BP3D_4.0_obj_99/FJ3375.obj",
+          "sha256": "57c6fc64a4de7ee70888609dae3e61304e6fafb0cbd103b40133e8f2dcb47f9c",
+          "concept": "FMA53649",
+          "representation": "BP8309",
+          "triangles": 5324,
+          "bounds": [
+            [
+              -47.6107,
+              -184.029,
+              1463.99
+            ],
+            [
+              -0.251054,
+              -129.374,
+              1533.35
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52748",
+      "representation": "BP8107",
+      "zh": "下颌骨",
+      "en": "mandible",
+      "key": "mandible",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3289",
+          "file": "isa_BP3D_4.0_obj_99/FJ3289.obj",
+          "sha256": "9719365b56b7d2fd93d7aa443e97b284dfc6163d81075ea70c6b175d84fbaf55",
+          "concept": "FMA52748",
+          "representation": "BP8107",
+          "triangles": 5576,
+          "bounds": [
+            [
+              -53.8459,
+              -173.832,
+              1421.63
+            ],
+            [
+              52.5541,
+              -89.8537,
+              1506.1
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA52749",
+      "representation": "BP8836",
+      "zh": "舌骨",
+      "en": "hyoid bone",
+      "key": "hyoid-bone",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ2772",
+          "file": "isa_BP3D_4.0_obj_99/FJ2772.obj",
+          "sha256": "fdd9e9908c280b4e9d70044f81bc2e41083bdbdddf5e696ad9e215bbbbee05da",
+          "concept": "FMA52749",
+          "representation": "BP8836",
+          "triangles": 1196,
+          "bounds": [
+            [
+              -19.5242,
+              -129.0,
+              1422.37
+            ],
+            [
+              18.2825,
+              -94.4187,
+              1440.86
+            ]
+          ]
+        },
+        {
+          "element": "FJ3201",
+          "file": "isa_BP3D_4.0_obj_99/FJ3201.obj",
+          "sha256": "c7ca539db01e4d17276037663f07981153e450175583d584ff078a4fdc1af34d",
+          "concept": "FMA52749",
+          "representation": "BP8836",
+          "triangles": 1196,
+          "bounds": [
+            [
+              -19.5242,
+              -129.0,
+              1422.37
+            ],
+            [
+              18.2825,
+              -94.4187,
+              1440.86
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA9914",
+      "representation": "BP7847",
+      "zh": "椎骨",
+      "en": "vertebra",
+      "key": "vertebra",
+      "side": "group",
+      "region": "躯干",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3154",
+          "file": "isa_BP3D_4.0_obj_99/FJ3154.obj",
+          "sha256": "e54e7d7667d4ca3b06c895681f3b0b3a3dfc3a822c84cef32bb593d39a734a0b",
+          "concept": "FMA10037",
+          "representation": "BP8412",
+          "triangles": 2790,
+          "bounds": [
+            [
+              -33.6568,
+              -84.0578,
+              1099.77
+            ],
+            [
+              32.2452,
+              -7.8225,
+              1157.13
+            ]
+          ]
+        },
+        {
+          "element": "FJ3155",
+          "file": "isa_BP3D_4.0_obj_99/FJ3155.obj",
+          "sha256": "8f0bde79d7d9b7a3951e139f3065a99f64e0d708a5906dd52ce64a5c3ac94889",
+          "concept": "FMA10059",
+          "representation": "BP8043",
+          "triangles": 2674,
+          "bounds": [
+            [
+              -26.761,
+              -92.5324,
+              1075.72
+            ],
+            [
+              25.5593,
+              -13.0089,
+              1129.27
+            ]
+          ]
+        },
+        {
+          "element": "FJ3156",
+          "file": "isa_BP3D_4.0_obj_99/FJ3156.obj",
+          "sha256": "9cebb1cbab90e4c9a89613bb5e2a3f8a494cb1fed463582393ef788ecedc17d1",
+          "concept": "FMA10081",
+          "representation": "BP9250",
+          "triangles": 2772,
+          "bounds": [
+            [
+              -22.3864,
+              -101.385,
+              1049.96
+            ],
+            [
+              21.0548,
+              -22.5609,
+              1101.59
+            ]
+          ]
+        },
+        {
+          "element": "FJ3157",
+          "file": "isa_BP3D_4.0_obj_99/FJ3157.obj",
+          "sha256": "050c6b5e0430ec913a9688319b7f2db26c96d54a4b05117e3a2d4600a3e0bb93",
+          "concept": "FMA13072",
+          "representation": "BP8948",
+          "triangles": 2972,
+          "bounds": [
+            [
+              -35.7798,
+              -109.48,
+              1015.2
+            ],
+            [
+              34.4614,
+              -29.2224,
+              1071.98
+            ]
+          ]
+        },
+        {
+          "element": "FJ3158",
+          "file": "isa_BP3D_4.0_obj_99/FJ3158.obj",
+          "sha256": "f34077d619b91edf22712aa7b5471484ac320d7743568a1ce51ee7cd5c47e4b5",
+          "concept": "FMA9165",
+          "representation": "BP8981",
+          "triangles": 1700,
+          "bounds": [
+            [
+              -37.383,
+              -86.8719,
+              1347.22
+            ],
+            [
+              35.9162,
+              -17.0867,
+              1376.9
+            ]
+          ]
+        },
+        {
+          "element": "FJ3159",
+          "file": "isa_BP3D_4.0_obj_99/FJ3159.obj",
+          "sha256": "cd43668c49f441caa674d2ae0f0c830389e404bd7fc8731e443e367ed75f5536",
+          "concept": "FMA13073",
+          "representation": "BP8995",
+          "triangles": 3214,
+          "bounds": [
+            [
+              -40.3509,
+              -114.72,
+              992.316
+            ],
+            [
+              39.0608,
+              -34.3488,
+              1039.76
+            ]
+          ]
+        },
+        {
+          "element": "FJ3160",
+          "file": "isa_BP3D_4.0_obj_99/FJ3160.obj",
+          "sha256": "f073643171dd777056cb7e05d09faa36c17ed15b9478694e97d6d674d74a6d81",
+          "concept": "FMA9187",
+          "representation": "BP8475",
+          "triangles": 1938,
+          "bounds": [
+            [
+              -35.9221,
+              -82.6758,
+              1326.59
+            ],
+            [
+              34.5784,
+              -12.1205,
+              1360.36
+            ]
+          ]
+        },
+        {
+          "element": "FJ3161",
+          "file": "isa_BP3D_4.0_obj_99/FJ3161.obj",
+          "sha256": "250177b8a8902fe0de1ec30ec1b5c819eb0990eaa56dde16e376532e90b1a996",
+          "concept": "FMA12521",
+          "representation": "BP9108",
+          "triangles": 2030,
+          "bounds": [
+            [
+              -29.8428,
+              -87.8132,
+              1417.0
+            ],
+            [
+              28.5393,
+              -38.1331,
+              1445.74
+            ]
+          ]
+        },
+        {
+          "element": "FJ3162",
+          "file": "isa_BP3D_4.0_obj_99/FJ3162.obj",
+          "sha256": "b7c4cd93b0b6a17d941df8500cc600182a27f50042adf73c769d8347e1258943",
+          "concept": "FMA13074",
+          "representation": "BP8227",
+          "triangles": 3272,
+          "bounds": [
+            [
+              -40.2029,
+              -115.353,
+              967.693
+            ],
+            [
+              38.841,
+              -29.514,
+              1009.73
+            ]
+          ]
+        },
+        {
+          "element": "FJ3163",
+          "file": "isa_BP3D_4.0_obj_99/FJ3163.obj",
+          "sha256": "07154bd47487450ee094ffeccb8f3d92dba6a7c6601e4826c1e7d58b5c7acd22",
+          "concept": "FMA9209",
+          "representation": "BP8726",
+          "triangles": 2038,
+          "bounds": [
+            [
+              -32.9661,
+              -76.7363,
+              1302.23
+            ],
+            [
+              31.8409,
+              -1.36011,
+              1341.85
+            ]
+          ]
+        },
+        {
+          "element": "FJ3164",
+          "file": "isa_BP3D_4.0_obj_99/FJ3164.obj",
+          "sha256": "757d6d8b998534522b1c4eb4a46afb78985b33ffea25a6fb595dac3af0b25924",
+          "concept": "FMA12522",
+          "representation": "BP8003",
+          "triangles": 2410,
+          "bounds": [
+            [
+              -27.7534,
+              -89.1081,
+              1404.6
+            ],
+            [
+              26.3775,
+              -40.6936,
+              1432.14
+            ]
+          ]
+        },
+        {
+          "element": "FJ3165",
+          "file": "isa_BP3D_4.0_obj_99/FJ3165.obj",
+          "sha256": "7c1627d83f8af5e25bbe6becfb7bc9086b0eb595e892667f14dec809af3bf0c6",
+          "concept": "FMA13075",
+          "representation": "BP8133",
+          "triangles": 3512,
+          "bounds": [
+            [
+              -42.7661,
+              -110.405,
+              938.664
+            ],
+            [
+              41.4154,
+              -26.1562,
+              983.402
+            ]
+          ]
+        },
+        {
+          "element": "FJ3166",
+          "file": "isa_BP3D_4.0_obj_99/FJ3166.obj",
+          "sha256": "23fcfc3e97b1b18367ee141ef5a2e265044b1018cdd4341029b78d6eb05badee",
+          "concept": "FMA9248",
+          "representation": "BP9156",
+          "triangles": 2066,
+          "bounds": [
+            [
+              -35.4617,
+              -69.6049,
+              1277.74
+            ],
+            [
+              34.282,
+              -0.197896,
+              1321.41
+            ]
+          ]
+        },
+        {
+          "element": "FJ3167",
+          "file": "isa_BP3D_4.0_obj_99/FJ3167.obj",
+          "sha256": "4da25138de206eccf115870b0d0ed501f6f5b3f0cb5805ae467a93efec4e949b",
+          "concept": "FMA12523",
+          "representation": "BP8835",
+          "triangles": 2196,
+          "bounds": [
+            [
+              -29.6978,
+              -90.7726,
+              1393.77
+            ],
+            [
+              28.3332,
+              -36.0825,
+              1417.99
+            ]
+          ]
+        },
+        {
+          "element": "FJ3168",
+          "file": "isa_BP3D_4.0_obj_99/FJ3168.obj",
+          "sha256": "b0d7ed14a39b4d43deab03e6d2276cef0d442ea407975f31ac8f999d6acb9f6a",
+          "concept": "FMA13076",
+          "representation": "BP8280",
+          "triangles": 3892,
+          "bounds": [
+            [
+              -51.0007,
+              -99.0765,
+              904.595
+            ],
+            [
+              49.5736,
+              -18.245,
+              954.833
+            ]
+          ]
+        },
+        {
+          "element": "FJ3169",
+          "file": "isa_BP3D_4.0_obj_99/FJ3169.obj",
+          "sha256": "6b2fa54b0dd7c41403f7b64a53264e23f48f41e8dea00a2993cacee5f3e6ec9b",
+          "concept": "FMA9922",
+          "representation": "BP8643",
+          "triangles": 2280,
+          "bounds": [
+            [
+              -36.1515,
+              -66.009,
+              1239.77
+            ],
+            [
+              34.8897,
+              0.0185499,
+              1297.27
+            ]
+          ]
+        },
+        {
+          "element": "FJ3170",
+          "file": "isa_BP3D_4.0_obj_99/FJ3170.obj",
+          "sha256": "325aad855a336d6019d62cc760b24d9eb3459ac7550cab4cd148dbabe3a0e9c6",
+          "concept": "FMA12524",
+          "representation": "BP7845",
+          "triangles": 2374,
+          "bounds": [
+            [
+              -31.2652,
+              -91.671,
+              1381.59
+            ],
+            [
+              29.9477,
+              -29.1794,
+              1404.74
+            ]
+          ]
+        },
+        {
+          "element": "FJ3171",
+          "file": "isa_BP3D_4.0_obj_99/FJ3171.obj",
+          "sha256": "4c4fe83547c2c85dc25dcf8ab69e5af9fabbe2c407178f1c055c1a790112419d",
+          "concept": "FMA9945",
+          "representation": "BP8303",
+          "triangles": 2248,
+          "bounds": [
+            [
+              -36.4227,
+              -65.2209,
+              1209.38
+            ],
+            [
+              35.0339,
+              -1.19243,
+              1269.08
+            ]
+          ]
+        },
+        {
+          "element": "FJ3172",
+          "file": "isa_BP3D_4.0_obj_99/FJ3172.obj",
+          "sha256": "ed4c3e573ab589fa648ced47cbed22d9d9380a17f0a114da642f813663c0816d",
+          "concept": "FMA12525",
+          "representation": "BP7979",
+          "triangles": 1820,
+          "bounds": [
+            [
+              -33.2293,
+              -90.0319,
+              1364.71
+            ],
+            [
+              31.9316,
+              -21.2664,
+              1391.84
+            ]
+          ]
+        },
+        {
+          "element": "FJ3173",
+          "file": "isa_BP3D_4.0_obj_99/FJ3173.obj",
+          "sha256": "231ec79a0e99f172536ab413c163dc072f7c00e86f1ed89e5de1a44c4c57a779",
+          "concept": "FMA9968",
+          "representation": "BP8840",
+          "triangles": 2574,
+          "bounds": [
+            [
+              -37.2263,
+              -66.9792,
+              1179.3
+            ],
+            [
+              36.3206,
+              -0.671493,
+              1241.8
+            ]
+          ]
+        },
+        {
+          "element": "FJ3174",
+          "file": "isa_BP3D_4.0_obj_99/FJ3174.obj",
+          "sha256": "90c43472657c170eca1a01760b3a40afb7c0577e8e18ead389816243f8dab1cc",
+          "concept": "FMA9991",
+          "representation": "BP9221",
+          "triangles": 2424,
+          "bounds": [
+            [
+              -33.6594,
+              -72.0276,
+              1153.75
+            ],
+            [
+              32.1527,
+              -0.931796,
+              1213.05
+            ]
+          ]
+        },
+        {
+          "element": "FJ3175",
+          "file": "isa_BP3D_4.0_obj_99/FJ3175.obj",
+          "sha256": "ecdb3e45ee8a4d435d2e56b4489e776ff9ab02ecfcea36b97139a190fa6f4b74",
+          "concept": "FMA10014",
+          "representation": "BP8178",
+          "triangles": 2586,
+          "bounds": [
+            [
+              -34.3948,
+              -77.6529,
+              1126.63
+            ],
+            [
+              32.998,
+              -6.15606,
+              1184.84
+            ]
+          ]
+        },
+        {
+          "element": "FJ3176",
+          "file": "isa_BP3D_4.0_obj_99/FJ3176.obj",
+          "sha256": "1e7cc23c8295b92c6fd899fe23698747bf6ed6e3f5d6faf36f042b6200d81b6c",
+          "concept": "FMA12519",
+          "representation": "BP8831",
+          "triangles": 2094,
+          "bounds": [
+            [
+              -41.3646,
+              -87.6442,
+              1462.21
+            ],
+            [
+              40.2307,
+              -40.5958,
+              1481.43
+            ]
+          ]
+        },
+        {
+          "element": "FJ3177",
+          "file": "isa_BP3D_4.0_obj_99/FJ3177.obj",
+          "sha256": "f7996e53c7b8ab44e38cb239dd3d37681c3ad409248213c4868946339fdeb9cb",
+          "concept": "FMA12520",
+          "representation": "BP8459",
+          "triangles": 2288,
+          "bounds": [
+            [
+              -25.9616,
+              -86.5391,
+              1433.17
+            ],
+            [
+              24.5742,
+              -36.6709,
+              1478.35
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA7574",
+      "representation": "BP8085",
+      "zh": "肋骨",
+      "en": "rib",
+      "key": "rib",
+      "side": "group",
+      "region": "躯干",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3225",
+          "file": "isa_BP3D_4.0_obj_99/FJ3225.obj",
+          "sha256": "a4474515be81af5e910c3a61da4adfbba646f06def095e9d84da79c9125e07e0",
+          "concept": "FMA8472",
+          "representation": "BP9155",
+          "triangles": 6826,
+          "bounds": [
+            [
+              15.5623,
+              -117.715,
+              1022.96
+            ],
+            [
+              122.349,
+              -11.3545,
+              1158.99
+            ]
+          ]
+        },
+        {
+          "element": "FJ3226",
+          "file": "isa_BP3D_4.0_obj_99/FJ3226.obj",
+          "sha256": "cddd6daee1d3b37dc84396c248ad0453bdfb209393830ff59f89c23c6ac25d7f",
+          "concept": "FMA8532",
+          "representation": "BP9097",
+          "triangles": 4866,
+          "bounds": [
+            [
+              16.279,
+              -96.0117,
+              1008.06
+            ],
+            [
+              110.054,
+              -17.9614,
+              1121.74
+            ]
+          ]
+        },
+        {
+          "element": "FJ3227",
+          "file": "isa_BP3D_4.0_obj_99/FJ3227.obj",
+          "sha256": "eb3a33c153323c7d37498e46a8c899357e0ea8834b094f47fb7d39f60af22b07",
+          "concept": "FMA8534",
+          "representation": "BP9061",
+          "triangles": 2818,
+          "bounds": [
+            [
+              16.8903,
+              -66.0698,
+              1011.33
+            ],
+            [
+              85.2211,
+              -28.0149,
+              1089.16
+            ]
+          ]
+        },
+        {
+          "element": "FJ3228",
+          "file": "isa_BP3D_4.0_obj_99/FJ3228.obj",
+          "sha256": "06fcc4eb9401d9b51aa74da542472f2e802972e195884139b6120de081b100e3",
+          "concept": "FMA7987",
+          "representation": "BP8800",
+          "triangles": 3276,
+          "bounds": [
+            [
+              13.8004,
+              -130.42,
+              1310.07
+            ],
+            [
+              68.4546,
+              -64.417,
+              1370.48
+            ]
+          ]
+        },
+        {
+          "element": "FJ3229",
+          "file": "isa_BP3D_4.0_obj_99/FJ3229.obj",
+          "sha256": "7395bf5d26a1566fcde38d41760d524f35984b6ed079d1f9c191820ad12c3dc8",
+          "concept": "FMA8012",
+          "representation": "BP8996",
+          "triangles": 5594,
+          "bounds": [
+            [
+              14.7349,
+              -167.127,
+              1273.51
+            ],
+            [
+              95.661,
+              -50.6468,
+              1359.03
+            ]
+          ]
+        },
+        {
+          "element": "FJ3230",
+          "file": "isa_BP3D_4.0_obj_99/FJ3230.obj",
+          "sha256": "21aec4af885d5c16c930fd2cbc4477c93d9532340ded44af6dbd987afb5cd983",
+          "concept": "FMA8039",
+          "representation": "BP8357",
+          "triangles": 7254,
+          "bounds": [
+            [
+              12.7243,
+              -179.257,
+              1243.84
+            ],
+            [
+              107.633,
+              -36.8579,
+              1335.98
+            ]
+          ]
+        },
+        {
+          "element": "FJ3231",
+          "file": "isa_BP3D_4.0_obj_99/FJ3231.obj",
+          "sha256": "a62be970d4b6d1d7b9cb976709809572ee9187f2eae102ef1e15e1312cc65af2",
+          "concept": "FMA8148",
+          "representation": "BP8081",
+          "triangles": 8850,
+          "bounds": [
+            [
+              12.9057,
+              -192.195,
+              1211.1
+            ],
+            [
+              116.281,
+              -23.1919,
+              1315.35
+            ]
+          ]
+        },
+        {
+          "element": "FJ3232",
+          "file": "isa_BP3D_4.0_obj_99/FJ3232.obj",
+          "sha256": "79109c7b5b37b22875c0cd2289e0f1a9f4beb9110c1ea0a0eb412134a3dadf45",
+          "concept": "FMA8093",
+          "representation": "BP8479",
+          "triangles": 9710,
+          "bounds": [
+            [
+              14.0045,
+              -197.688,
+              1172.17
+            ],
+            [
+              125.768,
+              -12.7227,
+              1291.32
+            ]
+          ]
+        },
+        {
+          "element": "FJ3233",
+          "file": "isa_BP3D_4.0_obj_99/FJ3233.obj",
+          "sha256": "18ddcbf7b7dd6305e1f81e31d043eae9d91aec59494cc6521e790227557da38f",
+          "concept": "FMA8202",
+          "representation": "BP9041",
+          "triangles": 10264,
+          "bounds": [
+            [
+              12.7754,
+              -193.495,
+              1137.9
+            ],
+            [
+              133.054,
+              -3.6444,
+              1266.83
+            ]
+          ]
+        },
+        {
+          "element": "FJ3234",
+          "file": "isa_BP3D_4.0_obj_99/FJ3234.obj",
+          "sha256": "b4d0f8501401734d893a595a1177d5820d3e240d9a4354f75629ecd2fe567bdf",
+          "concept": "FMA8256",
+          "representation": "BP9230",
+          "triangles": 10032,
+          "bounds": [
+            [
+              12.3825,
+              -180.208,
+              1105.19
+            ],
+            [
+              135.778,
+              -4.49795,
+              1240.25
+            ]
+          ]
+        },
+        {
+          "element": "FJ3235",
+          "file": "isa_BP3D_4.0_obj_99/FJ3235.obj",
+          "sha256": "d8a98f365513bce1e8ec39c03c08caa7336834dcd8fee4ec27e5653a8a430cf8",
+          "concept": "FMA8310",
+          "representation": "BP8708",
+          "triangles": 8336,
+          "bounds": [
+            [
+              12.3704,
+              -162.675,
+              1074.65
+            ],
+            [
+              131.638,
+              -4.56957,
+              1211.32
+            ]
+          ]
+        },
+        {
+          "element": "FJ3236",
+          "file": "isa_BP3D_4.0_obj_99/FJ3236.obj",
+          "sha256": "928099a31843ca35aeb23a6b3178a15d14141dae09f8aea35f44de09aa6501d2",
+          "concept": "FMA8391",
+          "representation": "BP8438",
+          "triangles": 7576,
+          "bounds": [
+            [
+              14.5582,
+              -135.602,
+              1050.09
+            ],
+            [
+              127.783,
+              -7.52766,
+              1185.36
+            ]
+          ]
+        },
+        {
+          "element": "FJ3330",
+          "file": "isa_BP3D_4.0_obj_99/FJ3330.obj",
+          "sha256": "872bd03fae32deb848b3b7d017f4ca13126178202af0bcc50b4037ed450b0506",
+          "concept": "FMA8445",
+          "representation": "BP8407",
+          "triangles": 6820,
+          "bounds": [
+            [
+              -123.648,
+              -117.687,
+              1022.98
+            ],
+            [
+              -16.8729,
+              -11.3593,
+              1158.98
+            ]
+          ]
+        },
+        {
+          "element": "FJ3331",
+          "file": "isa_BP3D_4.0_obj_99/FJ3331.obj",
+          "sha256": "1a5c95ff93289cfff1f4a9384e181dc61cc4ec92c4f96943994354803d68ac0d",
+          "concept": "FMA8531",
+          "representation": "BP8951",
+          "triangles": 4866,
+          "bounds": [
+            [
+              -111.353,
+              -96.0183,
+              1008.08
+            ],
+            [
+              -17.5963,
+              -17.962,
+              1121.73
+            ]
+          ]
+        },
+        {
+          "element": "FJ3332",
+          "file": "isa_BP3D_4.0_obj_99/FJ3332.obj",
+          "sha256": "e21989baa411409bea7a0640c27b434d0b766dc14cf1e43460a6790d6060311e",
+          "concept": "FMA8533",
+          "representation": "BP9236",
+          "triangles": 2818,
+          "bounds": [
+            [
+              -86.5332,
+              -66.0973,
+              1011.34
+            ],
+            [
+              -18.2125,
+              -27.9922,
+              1089.17
+            ]
+          ]
+        },
+        {
+          "element": "FJ3334",
+          "file": "isa_BP3D_4.0_obj_99/FJ3334.obj",
+          "sha256": "b3254e2f14c2a1fc1d50f0bf6c7e9e129660f25041bf718b25d65207d0449546",
+          "concept": "FMA7857",
+          "representation": "BP8341",
+          "triangles": 3276,
+          "bounds": [
+            [
+              -69.7641,
+              -130.424,
+              1310.07
+            ],
+            [
+              -15.1109,
+              -64.4146,
+              1370.48
+            ]
+          ]
+        },
+        {
+          "element": "FJ3336",
+          "file": "isa_BP3D_4.0_obj_99/FJ3336.obj",
+          "sha256": "cfa4f94f9073bb985b6e6148e731c9c3d02dea45357f7e39224fcb306a320b16",
+          "concept": "FMA7882",
+          "representation": "BP9279",
+          "triangles": 5594,
+          "bounds": [
+            [
+              -96.9721,
+              -167.157,
+              1273.55
+            ],
+            [
+              -16.0495,
+              -50.6529,
+              1359.03
+            ]
+          ]
+        },
+        {
+          "element": "FJ3338",
+          "file": "isa_BP3D_4.0_obj_99/FJ3338.obj",
+          "sha256": "307c6b2ea36344564e890da33a1e0de509c9cf2f5e4006980353b19cd7474a01",
+          "concept": "FMA7909",
+          "representation": "BP8969",
+          "triangles": 7254,
+          "bounds": [
+            [
+              -108.947,
+              -179.268,
+              1243.82
+            ],
+            [
+              -14.024,
+              -36.829,
+              1335.97
+            ]
+          ]
+        },
+        {
+          "element": "FJ3340",
+          "file": "isa_BP3D_4.0_obj_99/FJ3340.obj",
+          "sha256": "5c56efeebfecbf2f113ae297309cf9641a324f7833375edfcc571528a4f36c71",
+          "concept": "FMA7957",
+          "representation": "BP9092",
+          "triangles": 8832,
+          "bounds": [
+            [
+              -117.593,
+              -192.192,
+              1211.1
+            ],
+            [
+              -15.0119,
+              -23.1945,
+              1315.35
+            ]
+          ]
+        },
+        {
+          "element": "FJ3342",
+          "file": "isa_BP3D_4.0_obj_99/FJ3342.obj",
+          "sha256": "90561ea398eefa882c9bb8ba7353900eeeb4b82ea63e126481f5eed2e03eb421",
+          "concept": "FMA8066",
+          "representation": "BP8792",
+          "triangles": 9710,
+          "bounds": [
+            [
+              -127.079,
+              -197.651,
+              1172.16
+            ],
+            [
+              -15.3142,
+              -12.7276,
+              1291.32
+            ]
+          ]
+        },
+        {
+          "element": "FJ3344",
+          "file": "isa_BP3D_4.0_obj_99/FJ3344.obj",
+          "sha256": "7837a7af4e1d0d88f5641d586b46eec12f187777a2a1a68091b8ac712fe9fd52",
+          "concept": "FMA8175",
+          "representation": "BP8881",
+          "triangles": 10246,
+          "bounds": [
+            [
+              -134.349,
+              -193.505,
+              1137.91
+            ],
+            [
+              -14.8373,
+              -3.64141,
+              1265.7
+            ]
+          ]
+        },
+        {
+          "element": "FJ3346",
+          "file": "isa_BP3D_4.0_obj_99/FJ3346.obj",
+          "sha256": "3c1ce1c3cd41eff22f3afeb17f5fb99c19ab258410933e4a3eec66d51dc8bdc1",
+          "concept": "FMA8229",
+          "representation": "BP8211",
+          "triangles": 10032,
+          "bounds": [
+            [
+              -137.085,
+              -180.203,
+              1105.19
+            ],
+            [
+              -13.6897,
+              -4.48691,
+              1240.27
+            ]
+          ]
+        },
+        {
+          "element": "FJ3347",
+          "file": "isa_BP3D_4.0_obj_99/FJ3347.obj",
+          "sha256": "25a1f06af1cd2c5fb2d199c4752d0574ff13f78f7ee3cf4bf8d7284fbcf9363d",
+          "concept": "FMA8283",
+          "representation": "BP9073",
+          "triangles": 8336,
+          "bounds": [
+            [
+              -132.968,
+              -162.678,
+              1074.66
+            ],
+            [
+              -13.6765,
+              -4.56449,
+              1211.33
+            ]
+          ]
+        },
+        {
+          "element": "FJ3348",
+          "file": "isa_BP3D_4.0_obj_99/FJ3348.obj",
+          "sha256": "2a06dd17b40f68da73cbd79ab7b8a3b08a072bdd56c6db556b989fbbabe03e96",
+          "concept": "FMA8364",
+          "representation": "BP9181",
+          "triangles": 7576,
+          "bounds": [
+            [
+              -129.098,
+              -135.632,
+              1050.09
+            ],
+            [
+              -15.8646,
+              -7.52907,
+              1185.37
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA7486",
+      "representation": "BP8562",
+      "zh": "胸骨柄",
+      "en": "manubrium",
+      "key": "manubrium",
+      "side": "group",
+      "region": "躯干",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3290",
+          "file": "isa_BP3D_4.0_obj_99/FJ3290.obj",
+          "sha256": "fd9f0dcab9fdae1597cde487da73ef343c419b1e4370bb629467fe1c4634885d",
+          "concept": "FMA7486",
+          "representation": "BP8562",
+          "triangles": 2546,
+          "bounds": [
+            [
+              -27.4497,
+              -178.588,
+              1280.27
+            ],
+            [
+              27.4497,
+              -130.801,
+              1325.25
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA7487",
+      "representation": "BP8989",
+      "zh": "胸骨体",
+      "en": "body of sternum",
+      "key": "body-of-sternum",
+      "side": "group",
+      "region": "躯干",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3178",
+          "file": "isa_BP3D_4.0_obj_99/FJ3178.obj",
+          "sha256": "7ad309b437d13f6702b40cc33e263612c4fa106c61ea7ce7e11a281e09cf1d1e",
+          "concept": "FMA7487",
+          "representation": "BP8989",
+          "triangles": 4646,
+          "bounds": [
+            [
+              -23.6149,
+              -213.832,
+              1179.65
+            ],
+            [
+              23.9556,
+              -165.166,
+              1289.64
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA7488",
+      "representation": "BP7865",
+      "zh": "剑突",
+      "en": "xiphoid process",
+      "key": "xiphoid-process",
+      "side": "group",
+      "region": "躯干",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3153",
+          "file": "isa_BP3D_4.0_obj_99/FJ3153.obj",
+          "sha256": "a14b503062f37e2d255ba6acc0d2d03cb591183c87424d08fc735c2588a1322c",
+          "concept": "FMA7488",
+          "representation": "BP7865",
+          "triangles": 922,
+          "bounds": [
+            [
+              -10.3378,
+              -213.353,
+              1164.02
+            ],
+            [
+              10.6039,
+              -198.509,
+              1184.5
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA16202",
+      "representation": "BP9174",
+      "zh": "骶骨",
+      "en": "sacrum",
+      "key": "sacrum",
+      "side": "group",
+      "region": "躯干",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3393",
+          "file": "isa_BP3D_4.0_obj_99/FJ3393.obj",
+          "sha256": "5390914955b434b01c0328929479926c45ef65b7cf251ba71b200d7c3322a47d",
+          "concept": "FMA16202",
+          "representation": "BP9174",
+          "triangles": 9922,
+          "bounds": [
+            [
+              -59.5912,
+              -81.3964,
+              782.837
+            ],
+            [
+              58.2029,
+              7.25375,
+              927.2
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA23889",
+      "representation": "BP7883",
+      "zh": "腕骨",
+      "en": "carpal bone",
+      "key": "carpal-bone",
+      "side": "group",
+      "region": "手部",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3257",
+          "file": "isa_BP3D_4.0_obj_99/FJ3257.obj",
+          "sha256": "e5093870cfa51c828d3481d9be5d68dc86c04770c5ef1b73b70210568a81cd46",
+          "concept": "FMA24447",
+          "representation": "BP7959",
+          "triangles": 402,
+          "bounds": [
+            [
+              248.61,
+              -127.351,
+              782.164
+            ],
+            [
+              264.288,
+              -110.573,
+              804.588
+            ]
+          ]
+        },
+        {
+          "element": "FJ3261",
+          "file": "isa_BP3D_4.0_obj_99/FJ3261.obj",
+          "sha256": "1dc44ef2bd7cd760f8b96df1780439a0e7b5c34036ed3822fbfd69dae4a3bcb1",
+          "concept": "FMA24449",
+          "representation": "BP8883",
+          "triangles": 452,
+          "bounds": [
+            [
+              236.597,
+              -133.982,
+              781.256
+            ],
+            [
+              251.57,
+              -111.322,
+              800.631
+            ]
+          ]
+        },
+        {
+          "element": "FJ3268",
+          "file": "isa_BP3D_4.0_obj_99/FJ3268.obj",
+          "sha256": "9290624ca408a188a86f7ad5e3019f863badeb20817e748d7e3314e404646f60",
+          "concept": "FMA24438",
+          "representation": "BP8493",
+          "triangles": 314,
+          "bounds": [
+            [
+              236.339,
+              -127.131,
+              797.222
+            ],
+            [
+              252.883,
+              -110.628,
+              809.888
+            ]
+          ]
+        },
+        {
+          "element": "FJ3276",
+          "file": "isa_BP3D_4.0_obj_99/FJ3276.obj",
+          "sha256": "1e680aa00db47f30263a9d96a89dd7fa5f1b639f0454e59211c7db6e1441bec0",
+          "concept": "FMA24442",
+          "representation": "BP8957",
+          "triangles": 210,
+          "bounds": [
+            [
+              231.838,
+              -137.589,
+              789.725
+            ],
+            [
+              240.03,
+              -127.031,
+              801.277
+            ]
+          ]
+        },
+        {
+          "element": "FJ3278",
+          "file": "isa_BP3D_4.0_obj_99/FJ3278.obj",
+          "sha256": "85dbd9512ae865eb4830fd8ed0b6a6b7179fbc27dd929f30e8d728e792e4e8bb",
+          "concept": "FMA24436",
+          "representation": "BP8122",
+          "triangles": 312,
+          "bounds": [
+            [
+              249.452,
+              -126.444,
+              796.22
+            ],
+            [
+              272.977,
+              -111.527,
+              811.682
+            ]
+          ]
+        },
+        {
+          "element": "FJ3283",
+          "file": "isa_BP3D_4.0_obj_99/FJ3283.obj",
+          "sha256": "ed2802e23014d8f62769f3a32ca57a53fa514f3f87c20606c4d2d5ea722d035d",
+          "concept": "FMA24444",
+          "representation": "BP9024",
+          "triangles": 356,
+          "bounds": [
+            [
+              264.781,
+              -134.554,
+              785.747
+            ],
+            [
+              281.795,
+              -117.71,
+              805.793
+            ]
+          ]
+        },
+        {
+          "element": "FJ3284",
+          "file": "isa_BP3D_4.0_obj_99/FJ3284.obj",
+          "sha256": "8ddc328588797ef90b1f23826fbb14118ed8f592ba137c6967bd1dede1dfe2ca",
+          "concept": "FMA24445",
+          "representation": "BP9272",
+          "triangles": 398,
+          "bounds": [
+            [
+              262.253,
+              -128.45,
+              782.722
+            ],
+            [
+              273.289,
+              -113.645,
+              795.27
+            ]
+          ]
+        },
+        {
+          "element": "FJ3285",
+          "file": "isa_BP3D_4.0_obj_99/FJ3285.obj",
+          "sha256": "0f301cc5ff14acde90fb9a3cefb01e849a8a48bb5ef122728e1c9ce295a3efcd",
+          "concept": "FMA24440",
+          "representation": "BP8583",
+          "triangles": 304,
+          "bounds": [
+            [
+              231.821,
+              -129.807,
+              788.949
+            ],
+            [
+              242.731,
+              -114.425,
+              802.52
+            ]
+          ]
+        },
+        {
+          "element": "FJ3361",
+          "file": "isa_BP3D_4.0_obj_99/FJ3361.obj",
+          "sha256": "7e1138150e1b490383de620f0635fe7f8bc2d00d408ff8f308c0fbd07903fa3d",
+          "concept": "FMA24446",
+          "representation": "BP8528",
+          "triangles": 428,
+          "bounds": [
+            [
+              -264.482,
+              -127.492,
+              782.191
+            ],
+            [
+              -248.401,
+              -110.534,
+              804.597
+            ]
+          ]
+        },
+        {
+          "element": "FJ3367",
+          "file": "isa_BP3D_4.0_obj_99/FJ3367.obj",
+          "sha256": "c97c99aa9f06724f6abdec33c0c555b2a7618cf215c00cb91b84673ef816ef74",
+          "concept": "FMA24448",
+          "representation": "BP9266",
+          "triangles": 522,
+          "bounds": [
+            [
+              -251.928,
+              -133.931,
+              781.293
+            ],
+            [
+              -236.6,
+              -111.406,
+              800.653
+            ]
+          ]
+        },
+        {
+          "element": "FJ3374",
+          "file": "isa_BP3D_4.0_obj_99/FJ3374.obj",
+          "sha256": "67c12942e26e3e529b74db046411a52ad59b14b7a045dde33cf3a654c9194fc2",
+          "concept": "FMA24437",
+          "representation": "BP9284",
+          "triangles": 332,
+          "bounds": [
+            [
+              -252.724,
+              -126.924,
+              797.461
+            ],
+            [
+              -236.202,
+              -110.635,
+              809.82
+            ]
+          ]
+        },
+        {
+          "element": "FJ3382",
+          "file": "isa_BP3D_4.0_obj_99/FJ3382.obj",
+          "sha256": "5be66695e3fbbc4d11b4ffd5d499796f8d690413c232802c046fdf4959f150f2",
+          "concept": "FMA24441",
+          "representation": "BP8770",
+          "triangles": 190,
+          "bounds": [
+            [
+              -240.22,
+              -137.658,
+              789.675
+            ],
+            [
+              -231.956,
+              -127.249,
+              801.325
+            ]
+          ]
+        },
+        {
+          "element": "FJ3383",
+          "file": "isa_BP3D_4.0_obj_99/FJ3383.obj",
+          "sha256": "dc1ed5307ada2d3fc6f1e6cd91ab439c34383cf7ad943515ba652e2fa18bd383",
+          "concept": "FMA24435",
+          "representation": "BP8724",
+          "triangles": 322,
+          "bounds": [
+            [
+              -273.06,
+              -126.663,
+              796.354
+            ],
+            [
+              -249.332,
+              -111.574,
+              811.79
+            ]
+          ]
+        },
+        {
+          "element": "FJ3388",
+          "file": "isa_BP3D_4.0_obj_99/FJ3388.obj",
+          "sha256": "d3d640e0624f9f0a6215f37b01ba6ad673de2244b476f59f18503393116b915b",
+          "concept": "FMA24443",
+          "representation": "BP8566",
+          "triangles": 434,
+          "bounds": [
+            [
+              -281.722,
+              -134.576,
+              785.805
+            ],
+            [
+              -264.938,
+              -117.73,
+              805.733
+            ]
+          ]
+        },
+        {
+          "element": "FJ3389",
+          "file": "isa_BP3D_4.0_obj_99/FJ3389.obj",
+          "sha256": "299278c28081f8fe3a6e1b0b95ef4eab4d6b6a1c481bba08cb8f210d2baaf616",
+          "concept": "FMA23725",
+          "representation": "BP7880",
+          "triangles": 360,
+          "bounds": [
+            [
+              -273.261,
+              -128.388,
+              782.865
+            ],
+            [
+              -262.14,
+              -113.527,
+              795.311
+            ]
+          ]
+        },
+        {
+          "element": "FJ3390",
+          "file": "isa_BP3D_4.0_obj_99/FJ3390.obj",
+          "sha256": "1b2527c0c80f44afe54d35a7951c577ff8ffc271fe4ebcc0e4716e53475cf52c",
+          "concept": "FMA24439",
+          "representation": "BP8307",
+          "triangles": 170,
+          "bounds": [
+            [
+              -242.766,
+              -129.736,
+              788.769
+            ],
+            [
+              -232.157,
+              -114.631,
+              802.59
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA9612",
+      "representation": "BP8002",
+      "zh": "掌骨",
+      "en": "metacarpal bone",
+      "key": "metacarpal-bone",
+      "side": "group",
+      "region": "手部",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3240",
+          "file": "isa_BP3D_4.0_obj_99/FJ3240.obj",
+          "sha256": "2e9acad98e2333455002168c2019874474061afed06aa567a89fc02847aa4d2e",
+          "concept": "FMA24465",
+          "representation": "BP8887",
+          "triangles": 578,
+          "bounds": [
+            [
+              272.353,
+              -153.782,
+              760.295
+            ],
+            [
+              309.625,
+              -123.406,
+              797.407
+            ]
+          ]
+        },
+        {
+          "element": "FJ3243",
+          "file": "isa_BP3D_4.0_obj_99/FJ3243.obj",
+          "sha256": "5376c7c97b59ccc087ebe94e0a6425ead9b4caca200aed8cca4676efe7a6bbdf",
+          "concept": "FMA24467",
+          "representation": "BP8909",
+          "triangles": 774,
+          "bounds": [
+            [
+              261.841,
+              -142.433,
+              719.042
+            ],
+            [
+              292.613,
+              -117.117,
+              786.869
+            ]
+          ]
+        },
+        {
+          "element": "FJ3246",
+          "file": "isa_BP3D_4.0_obj_99/FJ3246.obj",
+          "sha256": "472794f9761d3fa5f5374793ec26669be00ced37bcc735782dbaf63d85ae549c",
+          "concept": "FMA24469",
+          "representation": "BP8863",
+          "triangles": 708,
+          "bounds": [
+            [
+              252.36,
+              -142.813,
+              720.649
+            ],
+            [
+              272.252,
+              -112.41,
+              785.025
+            ]
+          ]
+        },
+        {
+          "element": "FJ3249",
+          "file": "isa_BP3D_4.0_obj_99/FJ3249.obj",
+          "sha256": "3a31f862f8790cb738e13d4499cbbb7e3959ebd34dcb36847c330d50272f5a71",
+          "concept": "FMA24471",
+          "representation": "BP9203",
+          "triangles": 528,
+          "bounds": [
+            [
+              241.356,
+              -141.911,
+              725.253
+            ],
+            [
+              253.774,
+              -115.898,
+              785.218
+            ]
+          ]
+        },
+        {
+          "element": "FJ3252",
+          "file": "isa_BP3D_4.0_obj_99/FJ3252.obj",
+          "sha256": "f8988e7a204ab0983546f1a35da6905e0e6c46c036dbb821a427ba055a62dd22",
+          "concept": "FMA24473",
+          "representation": "BP8000",
+          "triangles": 500,
+          "bounds": [
+            [
+              225.27,
+              -144.42,
+              732.031
+            ],
+            [
+              245.394,
+              -120.224,
+              786.759
+            ]
+          ]
+        },
+        {
+          "element": "FJ3350",
+          "file": "isa_BP3D_4.0_obj_99/FJ3350.obj",
+          "sha256": "4962551f1c846eaba22c7eda7aafc1467a2cc6b533c7f87c6f48f8555087d080",
+          "concept": "FMA24464",
+          "representation": "BP8547",
+          "triangles": 566,
+          "bounds": [
+            [
+              -309.577,
+              -153.861,
+              760.281
+            ],
+            [
+              -272.236,
+              -123.627,
+              797.238
+            ]
+          ]
+        },
+        {
+          "element": "FJ3352",
+          "file": "isa_BP3D_4.0_obj_99/FJ3352.obj",
+          "sha256": "f4aa91d776740ec27dca5ce611d232290618b93428c7ea7fbd4db9529e1bdf7d",
+          "concept": "FMA24466",
+          "representation": "BP8219",
+          "triangles": 748,
+          "bounds": [
+            [
+              -292.687,
+              -142.787,
+              718.871
+            ],
+            [
+              -261.82,
+              -117.057,
+              786.869
+            ]
+          ]
+        },
+        {
+          "element": "FJ3354",
+          "file": "isa_BP3D_4.0_obj_99/FJ3354.obj",
+          "sha256": "df31a45f08bf2c32b5bc5d2642650d455b25d507c31b925812fd69440b9c6688",
+          "concept": "FMA24468",
+          "representation": "BP8629",
+          "triangles": 702,
+          "bounds": [
+            [
+              -272.346,
+              -142.733,
+              720.84
+            ],
+            [
+              -252.486,
+              -112.326,
+              785.262
+            ]
+          ]
+        },
+        {
+          "element": "FJ3356",
+          "file": "isa_BP3D_4.0_obj_99/FJ3356.obj",
+          "sha256": "a70fc50b37a88d783fb402913ef085f91b5631f153b96d3272e4b6cbac122c9d",
+          "concept": "FMA24470",
+          "representation": "BP8444",
+          "triangles": 536,
+          "bounds": [
+            [
+              -253.741,
+              -141.971,
+              725.279
+            ],
+            [
+              -241.426,
+              -115.917,
+              785.158
+            ]
+          ]
+        },
+        {
+          "element": "FJ3358",
+          "file": "isa_BP3D_4.0_obj_99/FJ3358.obj",
+          "sha256": "08c3ba537dd3930b92e6acdb6cce88d97e7f65afdbff80148295c45705e6ef0d",
+          "concept": "FMA24472",
+          "representation": "BP8925",
+          "triangles": 506,
+          "bounds": [
+            [
+              -245.314,
+              -144.52,
+              732.016
+            ],
+            [
+              -225.202,
+              -120.076,
+              786.919
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA23914",
+      "representation": "BP7900",
+      "zh": "指骨",
+      "en": "phalanx of finger",
+      "key": "phalanx-of-finger",
+      "side": "group",
+      "region": "手部",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3183",
+          "file": "isa_BP3D_4.0_obj_99/FJ3183.obj",
+          "sha256": "1f3fe98b78876fc3b0331005d926df5b4f24078e30d35e760c5915d884cbf889",
+          "concept": "FMA23953",
+          "representation": "BP8295",
+          "triangles": 328,
+          "bounds": [
+            [
+              301.261,
+              -186.711,
+              661.851
+            ],
+            [
+              311.254,
+              -169.614,
+              675.567
+            ]
+          ]
+        },
+        {
+          "element": "FJ3184",
+          "file": "isa_BP3D_4.0_obj_99/FJ3184.obj",
+          "sha256": "6e62cd66d68582aee20106697a7672e91dd93bef0c15f42fe29aac04e82fc706",
+          "concept": "FMA23959",
+          "representation": "BP8799",
+          "triangles": 198,
+          "bounds": [
+            [
+              218.894,
+              -182.284,
+              676.628
+            ],
+            [
+              227.155,
+              -168.42,
+              689.309
+            ]
+          ]
+        },
+        {
+          "element": "FJ3186",
+          "file": "isa_BP3D_4.0_obj_99/FJ3186.obj",
+          "sha256": "566c297476cebf1c7e3b7805948366bfb085a1cc7c41f5e727aaa6212e1cd499",
+          "concept": "FMA23955",
+          "representation": "BP8844",
+          "triangles": 266,
+          "bounds": [
+            [
+              271.361,
+              -195.089,
+              653.367
+            ],
+            [
+              280.854,
+              -178.084,
+              666.371
+            ]
+          ]
+        },
+        {
+          "element": "FJ3187",
+          "file": "isa_BP3D_4.0_obj_99/FJ3187.obj",
+          "sha256": "1e5700c0e02e7316cabd5bd890a0f635e48516ce7a953965034921685d791f91",
+          "concept": "FMA23957",
+          "representation": "BP9065",
+          "triangles": 196,
+          "bounds": [
+            [
+              245.3,
+              -194.36,
+              664.812
+            ],
+            [
+              253.646,
+              -178.756,
+              673.899
+            ]
+          ]
+        },
+        {
+          "element": "FJ3188",
+          "file": "isa_BP3D_4.0_obj_99/FJ3188.obj",
+          "sha256": "3fb52944869244bd6913f43646abd838a31c099a3d18f633186b9d056d01df66",
+          "concept": "FMA23951",
+          "representation": "BP9118",
+          "triangles": 270,
+          "bounds": [
+            [
+              310.838,
+              -173.273,
+              719.243
+            ],
+            [
+              323.935,
+              -157.241,
+              742.231
+            ]
+          ]
+        },
+        {
+          "element": "FJ3193",
+          "file": "isa_BP3D_4.0_obj_99/FJ3193.obj",
+          "sha256": "62de82c07b0a015b34d0cfd3bd08458feb8cd4d96df80abd047088e07758f151",
+          "concept": "FMA24460",
+          "representation": "BP8939",
+          "triangles": 210,
+          "bounds": [
+            [
+              -311.368,
+              -186.73,
+              661.846
+            ],
+            [
+              -301.425,
+              -169.647,
+              675.689
+            ]
+          ]
+        },
+        {
+          "element": "FJ3194",
+          "file": "isa_BP3D_4.0_obj_99/FJ3194.obj",
+          "sha256": "79900fdead8e0110f152612320dcde582b4b34f18251ba3586ac0c7a29c1c84c",
+          "concept": "FMA24463",
+          "representation": "BP8637",
+          "triangles": 188,
+          "bounds": [
+            [
+              -227.203,
+              -181.873,
+              676.749
+            ],
+            [
+              -218.895,
+              -168.171,
+              689.277
+            ]
+          ]
+        },
+        {
+          "element": "FJ3196",
+          "file": "isa_BP3D_4.0_obj_99/FJ3196.obj",
+          "sha256": "163ccc6127cecc4a550920839702dbdb981b8ba15905c44900b325eba125e30d",
+          "concept": "FMA24461",
+          "representation": "BP8483",
+          "triangles": 174,
+          "bounds": [
+            [
+              -280.912,
+              -195.428,
+              653.067
+            ],
+            [
+              -271.365,
+              -178.205,
+              666.531
+            ]
+          ]
+        },
+        {
+          "element": "FJ3197",
+          "file": "isa_BP3D_4.0_obj_99/FJ3197.obj",
+          "sha256": "1614b9bda5da8464453b2a4736e650740ee4bd5ac89d588f440d6f977b354ab7",
+          "concept": "FMA24462",
+          "representation": "BP7961",
+          "triangles": 112,
+          "bounds": [
+            [
+              -253.614,
+              -194.38,
+              664.869
+            ],
+            [
+              -245.281,
+              -178.717,
+              674.008
+            ]
+          ]
+        },
+        {
+          "element": "FJ3198",
+          "file": "isa_BP3D_4.0_obj_99/FJ3198.obj",
+          "sha256": "ebbb2cf2df40d9990140ccd6775e1741b5aee39944d3005ceb2527b3dfa2efda",
+          "concept": "FMA24459",
+          "representation": "BP8436",
+          "triangles": 240,
+          "bounds": [
+            [
+              -323.914,
+              -173.358,
+              719.139
+            ],
+            [
+              -310.263,
+              -157.135,
+              742.166
+            ]
+          ]
+        },
+        {
+          "element": "FJ3291",
+          "file": "isa_BP3D_4.0_obj_99/FJ3291.obj",
+          "sha256": "af72b83d7a904f0ffc49c6867b34e9005bab3ec6ed1e5254ec637c18a44fdc5d",
+          "concept": "FMA23942",
+          "representation": "BP8611",
+          "triangles": 340,
+          "bounds": [
+            [
+              242.782,
+              -180.547,
+              669.821
+            ],
+            [
+              254.532,
+              -156.794,
+              693.684
+            ]
+          ]
+        },
+        {
+          "element": "FJ3292",
+          "file": "isa_BP3D_4.0_obj_99/FJ3292.obj",
+          "sha256": "64058b055c83706e2e77bd0d7bb20b517529a8d3d9b54eb95bd8a0b99829a3c8",
+          "concept": "FMA24457",
+          "representation": "BP8451",
+          "triangles": 316,
+          "bounds": [
+            [
+              -254.293,
+              -180.567,
+              669.704
+            ],
+            [
+              -242.763,
+              -156.536,
+              693.604
+            ]
+          ]
+        },
+        {
+          "element": "FJ3296",
+          "file": "isa_BP3D_4.0_obj_99/FJ3296.obj",
+          "sha256": "c69429d1355f21845bd87066f7f0b0394a29b9eff353ec46f67a90f24c169c60",
+          "concept": "FMA23938",
+          "representation": "BP9063",
+          "triangles": 306,
+          "bounds": [
+            [
+              294.389,
+              -172.057,
+              670.975
+            ],
+            [
+              309.001,
+              -151.256,
+              691.453
+            ]
+          ]
+        },
+        {
+          "element": "FJ3297",
+          "file": "isa_BP3D_4.0_obj_99/FJ3297.obj",
+          "sha256": "05b373402e564b8f73f2b34a3dc9ddca99aea83055d1e5187e2a00a27974722c",
+          "concept": "FMA23944",
+          "representation": "BP8595",
+          "triangles": 254,
+          "bounds": [
+            [
+              218.921,
+              -171.479,
+              687.466
+            ],
+            [
+              230.299,
+              -154.912,
+              707.061
+            ]
+          ]
+        },
+        {
+          "element": "FJ3299",
+          "file": "isa_BP3D_4.0_obj_99/FJ3299.obj",
+          "sha256": "5f5feccc55cd4a9b182e7832986dcd71946c2fb69b60e470d5d16db2f0576357",
+          "concept": "FMA23940",
+          "representation": "BP8456",
+          "triangles": 384,
+          "bounds": [
+            [
+              266.517,
+              -180.876,
+              662.409
+            ],
+            [
+              280.205,
+              -157.858,
+              687.767
+            ]
+          ]
+        },
+        {
+          "element": "FJ3303",
+          "file": "isa_BP3D_4.0_obj_99/FJ3303.obj",
+          "sha256": "15754e7bd49a2b0f6692744e843cfa6b691a08f1de5e66a214afada14f34bbdd",
+          "concept": "FMA24455",
+          "representation": "BP8523",
+          "triangles": 264,
+          "bounds": [
+            [
+              -309.0,
+              -172.083,
+              671.006
+            ],
+            [
+              -294.4,
+              -151.309,
+              691.476
+            ]
+          ]
+        },
+        {
+          "element": "FJ3304",
+          "file": "isa_BP3D_4.0_obj_99/FJ3304.obj",
+          "sha256": "6783739186cd6135d7474011cf0172832c8c505ae41be029562a37918b783f4e",
+          "concept": "FMA24458",
+          "representation": "BP8491",
+          "triangles": 208,
+          "bounds": [
+            [
+              -230.545,
+              -171.439,
+              687.57
+            ],
+            [
+              -218.935,
+              -154.823,
+              707.155
+            ]
+          ]
+        },
+        {
+          "element": "FJ3306",
+          "file": "isa_BP3D_4.0_obj_99/FJ3306.obj",
+          "sha256": "2390004c122206a327f6ff2b843615b53c4176ab497b7e4013a7fd8a73491d41",
+          "concept": "FMA24456",
+          "representation": "BP9150",
+          "triangles": 342,
+          "bounds": [
+            [
+              -280.202,
+              -180.934,
+              662.457
+            ],
+            [
+              -266.588,
+              -157.799,
+              687.807
+            ]
+          ]
+        },
+        {
+          "element": "FJ3313",
+          "file": "isa_BP3D_4.0_obj_99/FJ3313.obj",
+          "sha256": "5027f1ded788224ae23371f34be232be7ed9d9051d7347e78a4622b78fbfd84b",
+          "concept": "FMA71915",
+          "representation": "BP8328",
+          "triangles": 392,
+          "bounds": [
+            [
+              280.814,
+              -157.057,
+              685.721
+            ],
+            [
+              302.81,
+              -134.089,
+              723.356
+            ]
+          ]
+        },
+        {
+          "element": "FJ3314",
+          "file": "isa_BP3D_4.0_obj_99/FJ3314.obj",
+          "sha256": "91148e3346fc7c27380be4e8b3aa45734de1f4f35c9df6270cb74d229ca75445",
+          "concept": "FMA66791",
+          "representation": "BP8710",
+          "triangles": 274,
+          "bounds": [
+            [
+              222.227,
+              -159.461,
+              703.385
+            ],
+            [
+              236.294,
+              -138.668,
+              735.79
+            ]
+          ]
+        },
+        {
+          "element": "FJ3316",
+          "file": "isa_BP3D_4.0_obj_99/FJ3316.obj",
+          "sha256": "9c1869539bed73001aedbe029fd3c5e9144a13274e638b0e5857636dbbb4d4bd",
+          "concept": "FMA71908",
+          "representation": "BP8864",
+          "triangles": 460,
+          "bounds": [
+            [
+              259.201,
+              -164.096,
+              684.299
+            ],
+            [
+              277.38,
+              -135.192,
+              724.966
+            ]
+          ]
+        },
+        {
+          "element": "FJ3317",
+          "file": "isa_BP3D_4.0_obj_99/FJ3317.obj",
+          "sha256": "aeb95eb359271b3edb7d7e33fb70788f7c85a76775bdf6e98063edb4999a0b66",
+          "concept": "FMA71916",
+          "representation": "BP7936",
+          "triangles": 376,
+          "bounds": [
+            [
+              240.492,
+              -161.93,
+              690.052
+            ],
+            [
+              253.886,
+              -135.709,
+              728.958
+            ]
+          ]
+        },
+        {
+          "element": "FJ3318",
+          "file": "isa_BP3D_4.0_obj_99/FJ3318.obj",
+          "sha256": "6d31da1efe221311dc7f22a958255cea315d7df8cef5437ea2d0710a724dac98",
+          "concept": "FMA65470",
+          "representation": "BP7897",
+          "triangles": 346,
+          "bounds": [
+            [
+              298.694,
+              -164.753,
+              735.529
+            ],
+            [
+              318.619,
+              -142.629,
+              767.168
+            ]
+          ]
+        },
+        {
+          "element": "FJ3322",
+          "file": "isa_BP3D_4.0_obj_99/FJ3322.obj",
+          "sha256": "b39e05498bbcd894405ccc30e6cd40cde8e163f74d26058a2075b9cb2e33080a",
+          "concept": "FMA24451",
+          "representation": "BP8914",
+          "triangles": 386,
+          "bounds": [
+            [
+              -302.765,
+              -156.758,
+              685.819
+            ],
+            [
+              -280.952,
+              -134.093,
+              723.197
+            ]
+          ]
+        },
+        {
+          "element": "FJ3323",
+          "file": "isa_BP3D_4.0_obj_99/FJ3323.obj",
+          "sha256": "24709a39b161c57062b2d921c8ad5efa7c0df31b7fc512ab99a9ec4ae9f0a2be",
+          "concept": "FMA24454",
+          "representation": "BP8100",
+          "triangles": 314,
+          "bounds": [
+            [
+              -236.329,
+              -159.523,
+              703.356
+            ],
+            [
+              -222.152,
+              -138.721,
+              735.956
+            ]
+          ]
+        },
+        {
+          "element": "FJ3325",
+          "file": "isa_BP3D_4.0_obj_99/FJ3325.obj",
+          "sha256": "ea22ee8af884157235e7c163cb5606203cb5397f06ff7f5ee9af36ad336050a6",
+          "concept": "FMA24452",
+          "representation": "BP9025",
+          "triangles": 458,
+          "bounds": [
+            [
+              -277.414,
+              -164.201,
+              684.281
+            ],
+            [
+              -259.208,
+              -135.112,
+              724.861
+            ]
+          ]
+        },
+        {
+          "element": "FJ3326",
+          "file": "isa_BP3D_4.0_obj_99/FJ3326.obj",
+          "sha256": "c242d4c99a97f555d681741d9c1d60dcc2c338ca35a46bf18ca51b3b1f310829",
+          "concept": "FMA24453",
+          "representation": "BP8330",
+          "triangles": 376,
+          "bounds": [
+            [
+              -253.824,
+              -161.977,
+              689.968
+            ],
+            [
+              -240.591,
+              -135.658,
+              728.932
+            ]
+          ]
+        },
+        {
+          "element": "FJ3327",
+          "file": "isa_BP3D_4.0_obj_99/FJ3327.obj",
+          "sha256": "1e0ec95aea3ec2ae4050cbdf4cbf576603d8900d5dc1646250d1c62b65fe6ad6",
+          "concept": "FMA24450",
+          "representation": "BP8017",
+          "triangles": 318,
+          "bounds": [
+            [
+              -318.809,
+              -164.883,
+              735.607
+            ],
+            [
+              -298.649,
+              -142.653,
+              767.198
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24491",
+      "representation": "BP8035",
+      "zh": "跗骨",
+      "en": "tarsal bone",
+      "key": "tarsal-bone",
+      "side": "group",
+      "region": "足部",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3256",
+          "file": "isa_BP3D_4.0_obj_99/FJ3256.obj",
+          "sha256": "a0c180d356dd7c86a1e6286070bf200fff94b3f6b50a1157e2db111c19e866a7",
+          "concept": "FMA24498",
+          "representation": "BP8533",
+          "triangles": 1288,
+          "bounds": [
+            [
+              45.01,
+              -94.1418,
+              -68.4172
+            ],
+            [
+              100.768,
+              -24.2068,
+              -19.0712
+            ]
+          ]
+        },
+        {
+          "element": "FJ3258",
+          "file": "isa_BP3D_4.0_obj_99/FJ3258.obj",
+          "sha256": "9622434ddb2fca15c92cd45f63678bd6b8e025b708b1cb6970e2a54e3471b708",
+          "concept": "FMA24529",
+          "representation": "BP8538",
+          "triangles": 886,
+          "bounds": [
+            [
+              81.965,
+              -116.685,
+              -51.5223
+            ],
+            [
+              115.134,
+              -83.163,
+              -21.853
+            ]
+          ]
+        },
+        {
+          "element": "FJ3264",
+          "file": "isa_BP3D_4.0_obj_99/FJ3264.obj",
+          "sha256": "c47a9d4cb7f1babac7c47ff7c6079980d432fcb5c80d4ac6aa073e2f5f55f806",
+          "concept": "FMA24524",
+          "representation": "BP8520",
+          "triangles": 466,
+          "bounds": [
+            [
+              82.0136,
+              -130.33,
+              -34.4288
+            ],
+            [
+              101.955,
+              -109.632,
+              -11.3104
+            ]
+          ]
+        },
+        {
+          "element": "FJ3267",
+          "file": "isa_BP3D_4.0_obj_99/FJ3267.obj",
+          "sha256": "57262d53b1de495c6689aeb130b5bdf548aa798bc58e9a63e8d9b687190a9097",
+          "concept": "FMA24526",
+          "representation": "BP8347",
+          "triangles": 680,
+          "bounds": [
+            [
+              87.226,
+              -125.146,
+              -40.6271
+            ],
+            [
+              112.885,
+              -100.898,
+              -14.8154
+            ]
+          ]
+        },
+        {
+          "element": "FJ3271",
+          "file": "isa_BP3D_4.0_obj_99/FJ3271.obj",
+          "sha256": "cd966dfb9c9d340fe9e16adf4339f3519669c8bb6e1aa1f0ca20474ee223db92",
+          "concept": "FMA24522",
+          "representation": "BP8774",
+          "triangles": 996,
+          "bounds": [
+            [
+              66.0426,
+              -140.519,
+              -45.1444
+            ],
+            [
+              94.1094,
+              -112.061,
+              -14.1921
+            ]
+          ]
+        },
+        {
+          "element": "FJ3280",
+          "file": "isa_BP3D_4.0_obj_99/FJ3280.obj",
+          "sha256": "5bcb46b17a6a643adf640059649a1ab53a246a832cc833827a44232f8980f70f",
+          "concept": "FMA24483",
+          "representation": "BP9187",
+          "triangles": 1356,
+          "bounds": [
+            [
+              49.6354,
+              -105.677,
+              -31.3056
+            ],
+            [
+              90.1784,
+              -48.814,
+              3.09811
+            ]
+          ]
+        },
+        {
+          "element": "FJ3307",
+          "file": "isa_BP3D_4.0_obj_99/FJ3307.obj",
+          "sha256": "6c530e2f65e2441be6dc744d08ed6434bda1c30b9390ffaa297d4a2d7fd24547",
+          "concept": "FMA24501",
+          "representation": "BP8599",
+          "triangles": 744,
+          "bounds": [
+            [
+              57.9296,
+              -121.097,
+              -30.9742
+            ],
+            [
+              96.6438,
+              -94.276,
+              -6.29711
+            ]
+          ]
+        },
+        {
+          "element": "FJ3308",
+          "file": "isa_BP3D_4.0_obj_99/FJ3308.obj",
+          "sha256": "9b544dea80ebc5d16ba04b8e79cc605d45e21de72ba69b87bd2609c9ff9964fd",
+          "concept": "FMA24500",
+          "representation": "BP9133",
+          "triangles": 716,
+          "bounds": [
+            [
+              -96.754,
+              -120.993,
+              -30.7763
+            ],
+            [
+              -58.1896,
+              -94.329,
+              -6.1558
+            ]
+          ]
+        },
+        {
+          "element": "FJ3360",
+          "file": "isa_BP3D_4.0_obj_99/FJ3360.obj",
+          "sha256": "907ad52a08977b560a5f4e1cbfa76b558a40cf7812e8f86d3eb268344691e43d",
+          "concept": "FMA24497",
+          "representation": "BP9040",
+          "triangles": 1262,
+          "bounds": [
+            [
+              -100.781,
+              -94.1485,
+              -68.4907
+            ],
+            [
+              -44.8758,
+              -24.0051,
+              -19.1547
+            ]
+          ]
+        },
+        {
+          "element": "FJ3364",
+          "file": "isa_BP3D_4.0_obj_99/FJ3364.obj",
+          "sha256": "e1cf0f5c94e416afa98429a347a41eb83e929286c9bad512c98e6193b344d76b",
+          "concept": "FMA24528",
+          "representation": "BP8873",
+          "triangles": 932,
+          "bounds": [
+            [
+              -115.085,
+              -116.768,
+              -51.1216
+            ],
+            [
+              -82.3665,
+              -83.7327,
+              -22.0883
+            ]
+          ]
+        },
+        {
+          "element": "FJ3370",
+          "file": "isa_BP3D_4.0_obj_99/FJ3370.obj",
+          "sha256": "908719783b038cab31792beed0d45e36f45a8d32c9efeaca9a17d482392cf2c2",
+          "concept": "FMA24523",
+          "representation": "BP9110",
+          "triangles": 450,
+          "bounds": [
+            [
+              -102.007,
+              -130.534,
+              -34.4366
+            ],
+            [
+              -81.8595,
+              -109.585,
+              -11.3854
+            ]
+          ]
+        },
+        {
+          "element": "FJ3373",
+          "file": "isa_BP3D_4.0_obj_99/FJ3373.obj",
+          "sha256": "8556490856b9f2d9a49f3f2d2e9ff1345962627781901447ee410a24a315c6f3",
+          "concept": "FMA24525",
+          "representation": "BP8730",
+          "triangles": 626,
+          "bounds": [
+            [
+              -112.875,
+              -125.232,
+              -40.5644
+            ],
+            [
+              -87.1983,
+              -100.838,
+              -14.8562
+            ]
+          ]
+        },
+        {
+          "element": "FJ3377",
+          "file": "isa_BP3D_4.0_obj_99/FJ3377.obj",
+          "sha256": "66134f5f7465d484db48783a649cf26123e8f4defa4f97183f0fc8e14b44799a",
+          "concept": "FMA24521",
+          "representation": "BP8830",
+          "triangles": 952,
+          "bounds": [
+            [
+              -94.1276,
+              -140.507,
+              -45.2732
+            ],
+            [
+              -66.0044,
+              -111.982,
+              -14.2296
+            ]
+          ]
+        },
+        {
+          "element": "FJ3385",
+          "file": "isa_BP3D_4.0_obj_99/FJ3385.obj",
+          "sha256": "e6abb00bcb2dabd8057d59e2d643e232d719bcf5c6a45d3ed31486ec2d4089c0",
+          "concept": "FMA24482",
+          "representation": "BP8033",
+          "triangles": 1380,
+          "bounds": [
+            [
+              -90.1136,
+              -105.569,
+              -31.1561
+            ],
+            [
+              -49.6273,
+              -48.754,
+              3.11093
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24492",
+      "representation": "BP7914",
+      "zh": "跖骨",
+      "en": "metatarsal bone",
+      "key": "metatarsal-bone",
+      "side": "group",
+      "region": "足部",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3241",
+          "file": "isa_BP3D_4.0_obj_99/FJ3241.obj",
+          "sha256": "4d4def837e2afdec9c1fb9f5af65c29baf8af3cb861641ea582c144a80377ab1",
+          "concept": "FMA24508",
+          "representation": "BP8160",
+          "triangles": 1172,
+          "bounds": [
+            [
+              74.837,
+              -192.241,
+              -65.3757
+            ],
+            [
+              104.378,
+              -129.971,
+              -22.1406
+            ]
+          ]
+        },
+        {
+          "element": "FJ3244",
+          "file": "isa_BP3D_4.0_obj_99/FJ3244.obj",
+          "sha256": "88d28aabf75d183a4d8645b5d1b33380d77edce8c3dba9e3243a4b8f98938062",
+          "concept": "FMA24510",
+          "representation": "BP8915",
+          "triangles": 774,
+          "bounds": [
+            [
+              90.5894,
+              -187.371,
+              -66.1637
+            ],
+            [
+              121.348,
+              -122.489,
+              -18.3069
+            ]
+          ]
+        },
+        {
+          "element": "FJ3247",
+          "file": "isa_BP3D_4.0_obj_99/FJ3247.obj",
+          "sha256": "38d552d13cab8d4ee20aed8fc10cdf98fcd7496579f8f3368b49cf17156faaeb",
+          "concept": "FMA24512",
+          "representation": "BP8967",
+          "triangles": 742,
+          "bounds": [
+            [
+              98.3199,
+              -180.795,
+              -66.5048
+            ],
+            [
+              133.61,
+              -118.141,
+              -23.6681
+            ]
+          ]
+        },
+        {
+          "element": "FJ3250",
+          "file": "isa_BP3D_4.0_obj_99/FJ3250.obj",
+          "sha256": "ee341842eb0a4613e5778ce8803a1f8ce4e2757202d07b0decaa41bfd2eb406f",
+          "concept": "FMA24514",
+          "representation": "BP8511",
+          "triangles": 772,
+          "bounds": [
+            [
+              101.773,
+              -169.425,
+              -67.3905
+            ],
+            [
+              142.638,
+              -106.966,
+              -32.0211
+            ]
+          ]
+        },
+        {
+          "element": "FJ3253",
+          "file": "isa_BP3D_4.0_obj_99/FJ3253.obj",
+          "sha256": "888853ba3541bad4089df26f8b99d578b5d1c3b6b65167ce92709ee1deace8a2",
+          "concept": "FMA24516",
+          "representation": "BP9237",
+          "triangles": 864,
+          "bounds": [
+            [
+              106.437,
+              -155.086,
+              -69.814
+            ],
+            [
+              152.375,
+              -89.2924,
+              -39.7727
+            ]
+          ]
+        },
+        {
+          "element": "FJ3351",
+          "file": "isa_BP3D_4.0_obj_99/FJ3351.obj",
+          "sha256": "09e28d10b82466dbb48636fd78bba411849079a17a3e3e764d03eb3aaa2988b0",
+          "concept": "FMA24507",
+          "representation": "BP8230",
+          "triangles": 1122,
+          "bounds": [
+            [
+              -104.365,
+              -192.182,
+              -65.3292
+            ],
+            [
+              -74.8137,
+              -129.944,
+              -22.1202
+            ]
+          ]
+        },
+        {
+          "element": "FJ3353",
+          "file": "isa_BP3D_4.0_obj_99/FJ3353.obj",
+          "sha256": "533241ae747e3189ad0a9f1025b6e0ca435953204f6607a03aedf2288d5b0002",
+          "concept": "FMA24509",
+          "representation": "BP8627",
+          "triangles": 752,
+          "bounds": [
+            [
+              -121.273,
+              -187.406,
+              -66.3178
+            ],
+            [
+              -90.6566,
+              -122.448,
+              -18.3247
+            ]
+          ]
+        },
+        {
+          "element": "FJ3355",
+          "file": "isa_BP3D_4.0_obj_99/FJ3355.obj",
+          "sha256": "f396f0373c00c6717fe8e80b17dbe286d5cd7e0792d9e2ed63868f84d8dfb8bd",
+          "concept": "FMA24511",
+          "representation": "BP8802",
+          "triangles": 700,
+          "bounds": [
+            [
+              -133.596,
+              -180.857,
+              -66.3774
+            ],
+            [
+              -98.3222,
+              -118.361,
+              -23.6725
+            ]
+          ]
+        },
+        {
+          "element": "FJ3357",
+          "file": "isa_BP3D_4.0_obj_99/FJ3357.obj",
+          "sha256": "a6c267a9f394049b6f6254e7013d45dc46171a9fa0e771a0b87f8484876d0eb0",
+          "concept": "FMA24513",
+          "representation": "BP9130",
+          "triangles": 674,
+          "bounds": [
+            [
+              -142.67,
+              -169.684,
+              -67.3439
+            ],
+            [
+              -101.867,
+              -106.976,
+              -31.9585
+            ]
+          ]
+        },
+        {
+          "element": "FJ3359",
+          "file": "isa_BP3D_4.0_obj_99/FJ3359.obj",
+          "sha256": "92cc9757f7af23db447229aa915ebbf8469bc6a0dd6e79040260fc5cf30ef5a3",
+          "concept": "FMA24515",
+          "representation": "BP7912",
+          "triangles": 794,
+          "bounds": [
+            [
+              -152.331,
+              -155.078,
+              -69.8196
+            ],
+            [
+              -106.458,
+              -89.3821,
+              -39.8794
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA24493",
+      "representation": "BP7751",
+      "zh": "趾骨",
+      "en": "phalanx of toe",
+      "key": "phalanx-of-toe",
+      "side": "group",
+      "region": "足部",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3179",
+          "file": "isa_BP3D_4.0_obj_99/FJ3179.obj",
+          "sha256": "ee99a117f62caf264c34b8617483f26ea9f9ad5dc2d5be0ff98dbe1b7b184ce6",
+          "concept": "FMA32653",
+          "representation": "BP8108",
+          "triangles": 240,
+          "bounds": [
+            [
+              132.153,
+              -234.017,
+              -70.2268
+            ],
+            [
+              143.397,
+              -220.864,
+              -63.0226
+            ]
+          ]
+        },
+        {
+          "element": "FJ3180",
+          "file": "isa_BP3D_4.0_obj_99/FJ3180.obj",
+          "sha256": "e26693c87ee7623471d3298a9e2978349c81c760a009656d430b0c0c2a3b9923",
+          "concept": "FMA32655",
+          "representation": "BP7955",
+          "triangles": 336,
+          "bounds": [
+            [
+              145.842,
+              -223.651,
+              -70.2613
+            ],
+            [
+              154.841,
+              -212.314,
+              -64.3681
+            ]
+          ]
+        },
+        {
+          "element": "FJ3181",
+          "file": "isa_BP3D_4.0_obj_99/FJ3181.obj",
+          "sha256": "f8583fc244ebba1cd60f679c7cedace902cd7ef7f10e0ac296ec11a4fe9fca8f",
+          "concept": "FMA32657",
+          "representation": "BP8789",
+          "triangles": 226,
+          "bounds": [
+            [
+              155.212,
+              -206.553,
+              -70.3093
+            ],
+            [
+              164.075,
+              -195.431,
+              -63.4546
+            ]
+          ]
+        },
+        {
+          "element": "FJ3182",
+          "file": "isa_BP3D_4.0_obj_99/FJ3182.obj",
+          "sha256": "078d5a5a504ac381f8346418508b2124142b8524bc509bfe2db88f5bae4a2e15",
+          "concept": "FMA32651",
+          "representation": "BP9247",
+          "triangles": 378,
+          "bounds": [
+            [
+              102.504,
+              -235.919,
+              -70.0065
+            ],
+            [
+              125.056,
+              -210.725,
+              -59.0411
+            ]
+          ]
+        },
+        {
+          "element": "FJ3185",
+          "file": "isa_BP3D_4.0_obj_99/FJ3185.obj",
+          "sha256": "18caaff0a65c8c3639d9e354674a3f8e46f2c6cabeb24e1c8052e2aa434baff6",
+          "concept": "FMA32659",
+          "representation": "BP8818",
+          "triangles": 220,
+          "bounds": [
+            [
+              161.261,
+              -186.545,
+              -70.4799
+            ],
+            [
+              169.358,
+              -176.16,
+              -65.129
+            ]
+          ]
+        },
+        {
+          "element": "FJ3189",
+          "file": "isa_BP3D_4.0_obj_99/FJ3189.obj",
+          "sha256": "09a498f2776cbac83d83139fbe0a7bb3b09eeadaf4a4812087f43cc75d5afcc3",
+          "concept": "FMA32652",
+          "representation": "BP8472",
+          "triangles": 200,
+          "bounds": [
+            [
+              -143.346,
+              -234.096,
+              -70.2885
+            ],
+            [
+              -132.348,
+              -221.012,
+              -63.0534
+            ]
+          ]
+        },
+        {
+          "element": "FJ3190",
+          "file": "isa_BP3D_4.0_obj_99/FJ3190.obj",
+          "sha256": "329f869e0b660ca42df523b586e71a22d9e1035e5bd608ec25a2f181c5c80612",
+          "concept": "FMA32654",
+          "representation": "BP9005",
+          "triangles": 260,
+          "bounds": [
+            [
+              -154.825,
+              -223.666,
+              -70.1976
+            ],
+            [
+              -145.891,
+              -212.259,
+              -64.3866
+            ]
+          ]
+        },
+        {
+          "element": "FJ3191",
+          "file": "isa_BP3D_4.0_obj_99/FJ3191.obj",
+          "sha256": "1ccfd43854c779078cf1f498aca4b3272a5c031b63cc7df85573e551a1a09bb0",
+          "concept": "FMA32656",
+          "representation": "BP9261",
+          "triangles": 244,
+          "bounds": [
+            [
+              -164.127,
+              -206.535,
+              -70.3923
+            ],
+            [
+              -155.335,
+              -195.368,
+              -63.396
+            ]
+          ]
+        },
+        {
+          "element": "FJ3192",
+          "file": "isa_BP3D_4.0_obj_99/FJ3192.obj",
+          "sha256": "f50e48844b2c47fd5826d294c727a9b6e2abdd05eb32e96e877c17e289c09241",
+          "concept": "FMA32650",
+          "representation": "BP9282",
+          "triangles": 440,
+          "bounds": [
+            [
+              -125.119,
+              -236.044,
+              -69.8979
+            ],
+            [
+              -102.398,
+              -210.782,
+              -59.0054
+            ]
+          ]
+        },
+        {
+          "element": "FJ3195",
+          "file": "isa_BP3D_4.0_obj_99/FJ3195.obj",
+          "sha256": "82603177beb84d70ad0862e44826265829de324e3f6214911dddca3f9ac12978",
+          "concept": "FMA32658",
+          "representation": "BP8695",
+          "triangles": 210,
+          "bounds": [
+            [
+              -169.327,
+              -186.579,
+              -70.3538
+            ],
+            [
+              -161.169,
+              -176.2,
+              -65.1419
+            ]
+          ]
+        },
+        {
+          "element": "FJ3293",
+          "file": "isa_BP3D_4.0_obj_99/FJ3293.obj",
+          "sha256": "26ac7f3c209580f1fb2bddd84b8e73ac96104f0e3c16944f043dcdacad8bd824",
+          "concept": "FMA32643",
+          "representation": "BP7873",
+          "triangles": 324,
+          "bounds": [
+            [
+              125.127,
+              -224.629,
+              -67.9536
+            ],
+            [
+              139.212,
+              -207.529,
+              -59.3413
+            ]
+          ]
+        },
+        {
+          "element": "FJ3294",
+          "file": "isa_BP3D_4.0_obj_99/FJ3294.obj",
+          "sha256": "fa620df1a692433f1c20f4166a0d897eca8204f3c71ed4fca75a63f24970a661",
+          "concept": "FMA32645",
+          "representation": "BP7748",
+          "triangles": 294,
+          "bounds": [
+            [
+              138.915,
+              -215.852,
+              -68.9836
+            ],
+            [
+              151.811,
+              -198.911,
+              -61.1089
+            ]
+          ]
+        },
+        {
+          "element": "FJ3295",
+          "file": "isa_BP3D_4.0_obj_99/FJ3295.obj",
+          "sha256": "553a80eea3b7de0e04f182ffa384d92f1f3dbccaee9412eafd18bba793d18097",
+          "concept": "FMA32647",
+          "representation": "BP9004",
+          "triangles": 284,
+          "bounds": [
+            [
+              149.044,
+              -198.779,
+              -69.7919
+            ],
+            [
+              161.39,
+              -185.433,
+              -61.9695
+            ]
+          ]
+        },
+        {
+          "element": "FJ3298",
+          "file": "isa_BP3D_4.0_obj_99/FJ3298.obj",
+          "sha256": "7f026d887e4bfb606a18872eef79edb36cd4fadea2a0f2a286a6ed474bd45fd5",
+          "concept": "FMA230988",
+          "representation": "BP9035",
+          "triangles": 226,
+          "bounds": [
+            [
+              158.1,
+              -178.954,
+              -70.0543
+            ],
+            [
+              166.674,
+              -171.552,
+              -63.7796
+            ]
+          ]
+        },
+        {
+          "element": "FJ3300",
+          "file": "isa_BP3D_4.0_obj_99/FJ3300.obj",
+          "sha256": "461b404830114d801ddb80ec63c5c02e60ed8acabd156a7545b92d061a386ebe",
+          "concept": "FMA32642",
+          "representation": "BP8488",
+          "triangles": 264,
+          "bounds": [
+            [
+              -139.355,
+              -224.688,
+              -68.0103
+            ],
+            [
+              -125.237,
+              -207.648,
+              -59.4039
+            ]
+          ]
+        },
+        {
+          "element": "FJ3301",
+          "file": "isa_BP3D_4.0_obj_99/FJ3301.obj",
+          "sha256": "8415d62f01f8c8321b2bc05743b6aba6bede09030c4c43fb6c62ef8d30c0c31d",
+          "concept": "FMA32644",
+          "representation": "BP9047",
+          "triangles": 292,
+          "bounds": [
+            [
+              -151.726,
+              -215.745,
+              -68.8311
+            ],
+            [
+              -138.889,
+              -198.867,
+              -60.9144
+            ]
+          ]
+        },
+        {
+          "element": "FJ3302",
+          "file": "isa_BP3D_4.0_obj_99/FJ3302.obj",
+          "sha256": "5ddeb59d6f36b4fcb99882df49f52817865adf180e8548c6dd74cb2c098c3b74",
+          "concept": "FMA32646",
+          "representation": "BP8576",
+          "triangles": 350,
+          "bounds": [
+            [
+              -161.342,
+              -198.806,
+              -69.8888
+            ],
+            [
+              -149.071,
+              -185.435,
+              -61.9355
+            ]
+          ]
+        },
+        {
+          "element": "FJ3305",
+          "file": "isa_BP3D_4.0_obj_99/FJ3305.obj",
+          "sha256": "750e0d8f32eae9eacbfe79925bc7dc816d85b34c2a0a3434f769eed07412d71e",
+          "concept": "FMA230986",
+          "representation": "BP9234",
+          "triangles": 136,
+          "bounds": [
+            [
+              -166.69,
+              -178.818,
+              -70.0904
+            ],
+            [
+              -158.08,
+              -171.45,
+              -63.7391
+            ]
+          ]
+        },
+        {
+          "element": "FJ3310",
+          "file": "isa_BP3D_4.0_obj_99/FJ3310.obj",
+          "sha256": "c51c39a9bc6de7a64d3975034acd0b8b5b13be8721ccbfb9e050b7e3a9db20dc",
+          "concept": "FMA43253",
+          "representation": "BP8785",
+          "triangles": 486,
+          "bounds": [
+            [
+              -117.196,
+              -219.289,
+              -68.6391
+            ],
+            [
+              -86.6596,
+              -186.07,
+              -51.4087
+            ]
+          ]
+        },
+        {
+          "element": "FJ3311",
+          "file": "isa_BP3D_4.0_obj_99/FJ3311.obj",
+          "sha256": "a84e5ff08977765f272e37f92f9a84809a970917229331834de52086e14d93e7",
+          "concept": "FMA32637",
+          "representation": "BP8837",
+          "triangles": 408,
+          "bounds": [
+            [
+              125.132,
+              -202.834,
+              -67.6983
+            ],
+            [
+              145.808,
+              -174.617,
+              -55.9134
+            ]
+          ]
+        },
+        {
+          "element": "FJ3312",
+          "file": "isa_BP3D_4.0_obj_99/FJ3312.obj",
+          "sha256": "cd16b13d39c3c3053d0987a3d999890538f353be9a69fe1a0145bab39508f5c7",
+          "concept": "FMA32639",
+          "representation": "BP8346",
+          "triangles": 438,
+          "bounds": [
+            [
+              134.309,
+              -188.425,
+              -69.7053
+            ],
+            [
+              155.9,
+              -164.428,
+              -56.5251
+            ]
+          ]
+        },
+        {
+          "element": "FJ3315",
+          "file": "isa_BP3D_4.0_obj_99/FJ3315.obj",
+          "sha256": "2acf3f2351a9690603cb82d9f202a77801edc125707d7b1f58bb2c918f1d7daa",
+          "concept": "FMA32641",
+          "representation": "BP8594",
+          "triangles": 396,
+          "bounds": [
+            [
+              142.938,
+              -174.019,
+              -69.8092
+            ],
+            [
+              164.79,
+              -148.775,
+              -59.9871
+            ]
+          ]
+        },
+        {
+          "element": "FJ3319",
+          "file": "isa_BP3D_4.0_obj_99/FJ3319.obj",
+          "sha256": "5231e3422a3d687be9bc2b20bfcf5b416ec133675ecc9c3c3220bdad4bdaa649",
+          "concept": "FMA32634",
+          "representation": "BP9196",
+          "triangles": 414,
+          "bounds": [
+            [
+              -133.565,
+              -211.68,
+              -66.8736
+            ],
+            [
+              -111.346,
+              -183.555,
+              -54.5464
+            ]
+          ]
+        },
+        {
+          "element": "FJ3320",
+          "file": "isa_BP3D_4.0_obj_99/FJ3320.obj",
+          "sha256": "81d2ad02704389e43185b6f9f12d3898eea6d58d080fecbc8d95dd06098c4f09",
+          "concept": "FMA32636",
+          "representation": "BP8762",
+          "triangles": 422,
+          "bounds": [
+            [
+              -145.902,
+              -202.841,
+              -67.645
+            ],
+            [
+              -125.076,
+              -174.436,
+              -56.2044
+            ]
+          ]
+        },
+        {
+          "element": "FJ3321",
+          "file": "isa_BP3D_4.0_obj_99/FJ3321.obj",
+          "sha256": "0fb13429d5c9c77bbbe7afe986ac0ae665506eb21bad2379e40818fb9d2ebf68",
+          "concept": "FMA32638",
+          "representation": "BP8281",
+          "triangles": 438,
+          "bounds": [
+            [
+              -155.93,
+              -188.428,
+              -69.741
+            ],
+            [
+              -134.339,
+              -164.379,
+              -56.4986
+            ]
+          ]
+        },
+        {
+          "element": "FJ3324",
+          "file": "isa_BP3D_4.0_obj_99/FJ3324.obj",
+          "sha256": "95d10f3341ec1ce25ebe3a85e1320e7f819d2a13f61dfa8c9b020b592487e7cc",
+          "concept": "FMA32640",
+          "representation": "BP8417",
+          "triangles": 406,
+          "bounds": [
+            [
+              -164.837,
+              -174.084,
+              -69.8932
+            ],
+            [
+              -142.885,
+              -148.711,
+              -60.0473
+            ]
+          ]
+        },
+        {
+          "element": "FJ3328",
+          "file": "isa_BP3D_4.0_obj_99/FJ3328.obj",
+          "sha256": "398c36bd83674e7fc242eeb0948061a933e880def331f6c29e239ddcb8f59189",
+          "concept": "FMA32635",
+          "representation": "BP9088",
+          "triangles": 380,
+          "bounds": [
+            [
+              111.449,
+              -211.624,
+              -66.8401
+            ],
+            [
+              133.493,
+              -183.485,
+              -54.4701
+            ]
+          ]
+        },
+        {
+          "element": "FJ3329",
+          "file": "isa_BP3D_4.0_obj_99/FJ3329.obj",
+          "sha256": "3c93663f05b71fef6cebd1f7be3ec65e3e854e19c731d7e447e37b53117bf084",
+          "concept": "FMA43254",
+          "representation": "BP8653",
+          "triangles": 516,
+          "bounds": [
+            [
+              86.7033,
+              -219.271,
+              -68.4152
+            ],
+            [
+              117.082,
+              -186.036,
+              -51.5522
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA13322",
+      "representation": "BP9271",
+      "zh": "右锁骨",
+      "en": "right clavicle",
+      "key": "clavicle",
+      "side": "right",
+      "region": "肩带",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3362",
+          "file": "isa_BP3D_4.0_obj_99/FJ3362.obj",
+          "sha256": "2193009a90b96600c3fc2263e42b4b9c138204403e74a938acb240893463c0ea",
+          "concept": "FMA13322",
+          "representation": "BP9271",
+          "triangles": 1146,
+          "bounds": [
+            [
+              -145.277,
+              -146.948,
+              1308.62
+            ],
+            [
+              -9.66165,
+              -54.4125,
+              1355.44
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA13323",
+      "representation": "BP8841",
+      "zh": "左锁骨",
+      "en": "left clavicle",
+      "key": "clavicle",
+      "side": "left",
+      "region": "肩带",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3237",
+          "file": "isa_BP3D_4.0_obj_99/FJ3237.obj",
+          "sha256": "a9559c1f35bcbc65a48924a30528144946e1eb7b342e67e969e7f2a3db0f327d",
+          "concept": "FMA13323",
+          "representation": "BP8841",
+          "triangles": 1176,
+          "bounds": [
+            [
+              8.37873,
+              -147.078,
+              1308.53
+            ],
+            [
+              143.942,
+              -54.3875,
+              1355.18
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA13395",
+      "representation": "BP9101",
+      "zh": "右肩胛骨",
+      "en": "right scapula",
+      "key": "scapula",
+      "side": "right",
+      "region": "肩带",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3384",
+          "file": "isa_BP3D_4.0_obj_99/FJ3384.obj",
+          "sha256": "08014176403e58447e7f86b4fabb54a73748e098ffb33daf7a0b804c49ec1ffc",
+          "concept": "FMA13395",
+          "representation": "BP9101",
+          "triangles": 26172,
+          "bounds": [
+            [
+              -166.464,
+              -102.856,
+              1183.96
+            ],
+            [
+              -57.0538,
+              5.08275,
+              1349.86
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA13396",
+      "representation": "BP9121",
+      "zh": "左肩胛骨",
+      "en": "left scapula",
+      "key": "scapula",
+      "side": "left",
+      "region": "肩带",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3279",
+          "file": "isa_BP3D_4.0_obj_99/FJ3279.obj",
+          "sha256": "b283897f55658f79e4836696759d81c00abe28297f4503c28f75ee9a8a9beb79",
+          "concept": "FMA13396",
+          "representation": "BP9121",
+          "triangles": 28106,
+          "bounds": [
+            [
+              57.0614,
+              -102.845,
+              1183.95
+            ],
+            [
+              166.464,
+              5.0764,
+              1349.86
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA23130",
+      "representation": "BP9206",
+      "zh": "右肱骨",
+      "en": "right humerus",
+      "key": "humerus",
+      "side": "right",
+      "region": "上肢",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3368",
+          "file": "isa_BP3D_4.0_obj_99/FJ3368.obj",
+          "sha256": "7cb62a309c0b5adf510513e1e3c32bcee0c1e8a91446e5ed729f16c195288e32",
+          "concept": "FMA23130",
+          "representation": "BP9206",
+          "triangles": 3784,
+          "bounds": [
+            [
+              -240.841,
+              -100.219,
+              1029.2
+            ],
+            [
+              -140.09,
+              -51.0391,
+              1336.54
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA23131",
+      "representation": "BP9191",
+      "zh": "左肱骨",
+      "en": "left humerus",
+      "key": "humerus",
+      "side": "left",
+      "region": "上肢",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3262",
+          "file": "isa_BP3D_4.0_obj_99/FJ3262.obj",
+          "sha256": "531b1494af8a64b4ba651544fc2f61af71150c0f88f1210b266f2f758ae0880c",
+          "concept": "FMA23131",
+          "representation": "BP9191",
+          "triangles": 3844,
+          "bounds": [
+            [
+              140.073,
+              -100.229,
+              1029.21
+            ],
+            [
+              240.76,
+              -51.0559,
+              1336.52
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA23464",
+      "representation": "BP8464",
+      "zh": "右桡骨",
+      "en": "right radius",
+      "key": "radius",
+      "side": "right",
+      "region": "上肢",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3349",
+          "file": "isa_BP3D_4.0_obj_99/FJ3349.obj",
+          "sha256": "d3458b34bb7a3160dab00283885bb2371ce1500ac33e9d0a0ea0dad2e1e2b65b",
+          "concept": "FMA23464",
+          "representation": "BP8464",
+          "triangles": 672,
+          "bounds": [
+            [
+              -279.535,
+              -126.908,
+              805.835
+            ],
+            [
+              -219.833,
+              -61.1026,
+              1035.05
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA23465",
+      "representation": "BP9059",
+      "zh": "左桡骨",
+      "en": "left radius",
+      "key": "radius",
+      "side": "left",
+      "region": "上肢",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3277",
+          "file": "isa_BP3D_4.0_obj_99/FJ3277.obj",
+          "sha256": "953d12e4add2557ea32b762f84ce14a386de9e31b01851dead5fe3613efdd946",
+          "concept": "FMA23465",
+          "representation": "BP9059",
+          "triangles": 632,
+          "bounds": [
+            [
+              219.836,
+              -127.252,
+              806.163
+            ],
+            [
+              279.143,
+              -61.4693,
+              1035.01
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA23467",
+      "representation": "BP8233",
+      "zh": "右尺骨",
+      "en": "right ulna",
+      "key": "ulna",
+      "side": "right",
+      "region": "上肢",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3391",
+          "file": "isa_BP3D_4.0_obj_99/FJ3391.obj",
+          "sha256": "9bb74a6d35da93b4fc7a7ebb21b228290348d318bbf8772c74a196d84c8e439d",
+          "concept": "FMA23467",
+          "representation": "BP8233",
+          "triangles": 834,
+          "bounds": [
+            [
+              -247.179,
+              -123.494,
+              805.173
+            ],
+            [
+              -196.881,
+              -44.7992,
+              1052.45
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA23468",
+      "representation": "BP9070",
+      "zh": "左尺骨",
+      "en": "left ulna",
+      "key": "ulna",
+      "side": "left",
+      "region": "上肢",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3286",
+          "file": "isa_BP3D_4.0_obj_99/FJ3286.obj",
+          "sha256": "53c8bf73fc78c6c780722a33c2101892a550704648956e897add4e141ff3536c",
+          "concept": "FMA23468",
+          "representation": "BP9070",
+          "triangles": 824,
+          "bounds": [
+            [
+              196.892,
+              -123.279,
+              805.016
+            ],
+            [
+              247.12,
+              -44.5523,
+              1052.47
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA16586",
+      "representation": "BP8768",
+      "zh": "右髋骨",
+      "en": "right hip bone",
+      "key": "hip-bone",
+      "side": "right",
+      "region": "骨盆",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3152",
+          "file": "isa_BP3D_4.0_obj_99/FJ3152.obj",
+          "sha256": "00d8a475c88eb095eae690abaf09afada3b40c2350e20596b7b9ed438df12fcb",
+          "concept": "FMA16586",
+          "representation": "BP8768",
+          "triangles": 2374,
+          "bounds": [
+            [
+              -144.872,
+              -139.019,
+              752.153
+            ],
+            [
+              -2.7903,
+              -1.11878,
+              957.869
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA16587",
+      "representation": "BP8950",
+      "zh": "左髋骨",
+      "en": "left hip bone",
+      "key": "hip-bone",
+      "side": "left",
+      "region": "骨盆",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3288",
+          "file": "isa_BP3D_4.0_obj_99/FJ3288.obj",
+          "sha256": "27a4c06745034cacda0118bbec67506d41849282c6bee7d103a69c723ddcecc8",
+          "concept": "FMA16587",
+          "representation": "BP8950",
+          "triangles": 2332,
+          "bounds": [
+            [
+              2.75031,
+              -139.095,
+              751.951
+            ],
+            [
+              144.754,
+              -1.31494,
+              958.09
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA54736",
+      "representation": "BP8414",
+      "zh": "下鼻甲",
+      "en": "inferior nasal concha",
+      "key": "inferior-nasal-concha",
+      "side": "group",
+      "region": "头颈",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3263",
+          "file": "isa_BP3D_4.0_obj_99/FJ3263.obj",
+          "sha256": "eba01cebd67ce1a8eda1694c090fb1120216adcc6478c81babbc6053f03e605f",
+          "concept": "FMA54738",
+          "representation": "BP9034",
+          "triangles": 738,
+          "bounds": [
+            [
+              4.59121,
+              -169.48,
+              1482.66
+            ],
+            [
+              15.9399,
+              -133.951,
+              1498.05
+            ]
+          ]
+        },
+        {
+          "element": "FJ3369",
+          "file": "isa_BP3D_4.0_obj_99/FJ3369.obj",
+          "sha256": "523538d3ba0fdfa8424e17448358a300c77b3b2025aaf56f7c0fde66fe702758",
+          "concept": "FMA54737",
+          "representation": "BP8413",
+          "triangles": 714,
+          "bounds": [
+            [
+              -16.5321,
+              -166.327,
+              1478.52
+            ],
+            [
+              -6.68817,
+              -129.961,
+              1498.48
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "FMA45096",
+      "representation": "BP8273",
+      "zh": "足部籽骨",
+      "en": "sesamoid bone of foot",
+      "key": "foot-sesamoid",
+      "side": "group",
+      "region": "足部",
+      "layer": "bone",
+      "sources": [
+        {
+          "element": "FJ3266",
+          "file": "isa_BP3D_4.0_obj_99/FJ3266.obj",
+          "sha256": "d50d5ac6c6ed963809f466ca194c91bdac59df0f58a35a9dabeb6bb48ef174dc",
+          "concept": "FMA45098",
+          "representation": "BP8272",
+          "triangles": 100,
+          "bounds": [
+            [
+              87.4948,
+              -184.752,
+              -67.9974
+            ],
+            [
+              94.2792,
+              -175.536,
+              -61.5728
+            ]
+          ]
+        },
+        {
+          "element": "FJ3270",
+          "file": "isa_BP3D_4.0_obj_99/FJ3270.obj",
+          "sha256": "234fa633aee7825717eacfb0e98c4f31155fa2d622b96b6f4dd37fb821747837",
+          "concept": "FMA45098",
+          "representation": "BP8272",
+          "triangles": 144,
+          "bounds": [
+            [
+              94.6944,
+              -183.496,
+              -69.2931
+            ],
+            [
+              103.166,
+              -170.643,
+              -61.925
+            ]
+          ]
+        },
+        {
+          "element": "FJ3372",
+          "file": "isa_BP3D_4.0_obj_99/FJ3372.obj",
+          "sha256": "7e26554089ac5384b11f389b9b2b470f68be84497110f0d28b7903a7e1723c19",
+          "concept": "FMA45097",
+          "representation": "BP8756",
+          "triangles": 80,
+          "bounds": [
+            [
+              -94.1604,
+              -184.779,
+              -67.7893
+            ],
+            [
+              -87.0611,
+              -175.493,
+              -61.5882
+            ]
+          ]
+        },
+        {
+          "element": "FJ3376",
+          "file": "isa_BP3D_4.0_obj_99/FJ3376.obj",
+          "sha256": "1f2b6678ca9af9a1d7348334cd672b371a2e650aa72d8a7711190f227d296e31",
+          "concept": "FMA45097",
+          "representation": "BP8756",
+          "triangles": 158,
+          "bounds": [
+            [
+              -103.008,
+              -183.56,
+              -69.2641
+            ],
+            [
+              -94.7786,
+              -170.738,
+              -61.7233
+            ]
+          ]
+        }
+      ],
+      "review": "pending"
+    }
+  ]
+}

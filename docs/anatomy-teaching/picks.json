@@ -1,0 +1,1847 @@
+[
+  {
+    "id": "SPL95",
+    "name": "股骨",
+    "preset": "custom",
+    "pixels390": 16446,
+    "pixels1366": 29807,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL95",
+      "SPL95"
+    ]
+  },
+  {
+    "id": "SPL96",
+    "name": "胫骨",
+    "preset": "custom",
+    "pixels390": 14562,
+    "pixels1366": 26399,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL96",
+      "SPL96"
+    ]
+  },
+  {
+    "id": "SPL97",
+    "name": "腓骨",
+    "preset": "custom",
+    "pixels390": 3354,
+    "pixels1366": 6096,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL97",
+      "SPL97"
+    ]
+  },
+  {
+    "id": "SPL98",
+    "name": "髌骨",
+    "preset": "custom",
+    "pixels390": 7152,
+    "pixels1366": 13006,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL98",
+      "SPL98"
+    ]
+  },
+  {
+    "id": "SPL83",
+    "name": "股骨关节软骨",
+    "preset": "condyle",
+    "pixels390": 18373,
+    "pixels1366": 33362,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL83",
+      "SPL83"
+    ]
+  },
+  {
+    "id": "SPL84",
+    "name": "胫骨外侧关节软骨",
+    "preset": "plateau",
+    "pixels390": 4400,
+    "pixels1366": 7971,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL84",
+      "SPL84"
+    ]
+  },
+  {
+    "id": "SPL85",
+    "name": "胫骨内侧关节软骨",
+    "preset": "plateau",
+    "pixels390": 1797,
+    "pixels1366": 3239,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL85",
+      "SPL85"
+    ]
+  },
+  {
+    "id": "SPL86",
+    "name": "髌骨关节软骨",
+    "preset": "custom",
+    "pixels390": 5970,
+    "pixels1366": 10854,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL86",
+      "SPL86"
+    ]
+  },
+  {
+    "id": "SPL81",
+    "name": "外侧半月板",
+    "preset": "plateau",
+    "pixels390": 2413,
+    "pixels1366": 4393,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL81",
+      "SPL81"
+    ]
+  },
+  {
+    "id": "SPL82",
+    "name": "内侧半月板",
+    "preset": "plateau",
+    "pixels390": 3447,
+    "pixels1366": 6267,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL82",
+      "SPL82"
+    ]
+  },
+  {
+    "id": "SPL31",
+    "name": "前交叉韧带",
+    "preset": "front",
+    "pixels390": 1115,
+    "pixels1366": 2005,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL31",
+      "SPL31"
+    ]
+  },
+  {
+    "id": "SPL32",
+    "name": "后交叉韧带",
+    "preset": "front",
+    "pixels390": 980,
+    "pixels1366": 1779,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL32",
+      "SPL32"
+    ]
+  },
+  {
+    "id": "SPL33",
+    "name": "腓侧副韧带",
+    "preset": "lateral",
+    "pixels390": 2015,
+    "pixels1366": 3667,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL33",
+      "SPL33"
+    ]
+  },
+  {
+    "id": "SPL34",
+    "name": "胫侧副韧带",
+    "preset": "medial",
+    "pixels390": 4515,
+    "pixels1366": 8207,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL34",
+      "SPL34"
+    ]
+  },
+  {
+    "id": "SPL35",
+    "name": "髌韧带",
+    "preset": "custom",
+    "pixels390": 10287,
+    "pixels1366": 18654,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL35",
+      "SPL35"
+    ]
+  },
+  {
+    "id": "SPL9",
+    "name": "髌下脂肪体",
+    "preset": "custom",
+    "pixels390": 15010,
+    "pixels1366": 27236,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL9",
+      "SPL9"
+    ]
+  },
+  {
+    "id": "SPL41",
+    "name": "大收肌腱",
+    "preset": "custom",
+    "pixels390": 1286,
+    "pixels1366": 2330,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL41",
+      "SPL41"
+    ]
+  },
+  {
+    "id": "SPL42",
+    "name": "股二头肌腱",
+    "preset": "custom",
+    "pixels390": 6281,
+    "pixels1366": 11342,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL42",
+      "SPL42"
+    ]
+  },
+  {
+    "id": "SPL43",
+    "name": "髂胫束",
+    "preset": "custom",
+    "pixels390": 4016,
+    "pixels1366": 7266,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL43",
+      "SPL43"
+    ]
+  },
+  {
+    "id": "SPL44",
+    "name": "腘肌腱",
+    "preset": "custom",
+    "pixels390": 1628,
+    "pixels1366": 2959,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL44",
+      "SPL44"
+    ]
+  },
+  {
+    "id": "SPL46",
+    "name": "比目鱼肌腱",
+    "preset": "custom",
+    "pixels390": 2290,
+    "pixels1366": 4160,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL46",
+      "SPL46"
+    ]
+  },
+  {
+    "id": "SPL47",
+    "name": "半腱肌腱",
+    "preset": "custom",
+    "pixels390": 3091,
+    "pixels1366": 5628,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL47",
+      "SPL47"
+    ]
+  },
+  {
+    "id": "SPL48",
+    "name": "股薄肌腱",
+    "preset": "custom",
+    "pixels390": 2088,
+    "pixels1366": 3797,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL48",
+      "SPL48"
+    ]
+  },
+  {
+    "id": "SPL12",
+    "name": "股外侧肌",
+    "preset": "custom",
+    "pixels390": 2582,
+    "pixels1366": 4644,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL12",
+      "SPL12"
+    ]
+  },
+  {
+    "id": "SPL13",
+    "name": "股内侧肌",
+    "preset": "custom",
+    "pixels390": 8390,
+    "pixels1366": 15127,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL13",
+      "SPL13"
+    ]
+  },
+  {
+    "id": "SPL15",
+    "name": "股二头肌",
+    "preset": "custom",
+    "pixels390": 6299,
+    "pixels1366": 11383,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL15",
+      "SPL15"
+    ]
+  },
+  {
+    "id": "SPL16",
+    "name": "半膜肌",
+    "preset": "custom",
+    "pixels390": 12905,
+    "pixels1366": 23338,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL16",
+      "SPL16"
+    ]
+  },
+  {
+    "id": "SPL17",
+    "name": "半腱肌",
+    "preset": "custom",
+    "pixels390": 935,
+    "pixels1366": 1703,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL17",
+      "SPL17"
+    ]
+  },
+  {
+    "id": "SPL18",
+    "name": "股薄肌",
+    "preset": "custom",
+    "pixels390": 1016,
+    "pixels1366": 1848,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL18",
+      "SPL18"
+    ]
+  },
+  {
+    "id": "SPL19",
+    "name": "缝匠肌",
+    "preset": "custom",
+    "pixels390": 10653,
+    "pixels1366": 19310,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL19",
+      "SPL19"
+    ]
+  },
+  {
+    "id": "SPL20",
+    "name": "腓肠肌内侧头",
+    "preset": "custom",
+    "pixels390": 12883,
+    "pixels1366": 23318,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL20",
+      "SPL20"
+    ]
+  },
+  {
+    "id": "SPL21",
+    "name": "腓肠肌外侧头",
+    "preset": "custom",
+    "pixels390": 12808,
+    "pixels1366": 23208,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL21",
+      "SPL21"
+    ]
+  },
+  {
+    "id": "SPL22",
+    "name": "腘肌",
+    "preset": "custom",
+    "pixels390": 5684,
+    "pixels1366": 10272,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL22",
+      "SPL22"
+    ]
+  },
+  {
+    "id": "SPL23",
+    "name": "比目鱼肌",
+    "preset": "custom",
+    "pixels390": 4045,
+    "pixels1366": 7311,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL23",
+      "SPL23"
+    ]
+  },
+  {
+    "id": "SPL24",
+    "name": "胫骨前肌",
+    "preset": "custom",
+    "pixels390": 1038,
+    "pixels1366": 1863,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL24",
+      "SPL24"
+    ]
+  },
+  {
+    "id": "SPL25",
+    "name": "趾长伸肌",
+    "preset": "custom",
+    "pixels390": 1029,
+    "pixels1366": 1864,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL25",
+      "SPL25"
+    ]
+  },
+  {
+    "id": "SPL26",
+    "name": "腓骨长肌",
+    "preset": "custom",
+    "pixels390": 1586,
+    "pixels1366": 2857,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL26",
+      "SPL26"
+    ]
+  },
+  {
+    "id": "SPL71",
+    "name": "腘动脉",
+    "preset": "back",
+    "pixels390": 4284,
+    "pixels1366": 7774,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL71",
+      "SPL71"
+    ]
+  },
+  {
+    "id": "SPL72",
+    "name": "腘静脉",
+    "preset": "back",
+    "pixels390": 6110,
+    "pixels1366": 11103,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL72",
+      "SPL72"
+    ]
+  },
+  {
+    "id": "SPL73",
+    "name": "膝上内侧动脉",
+    "preset": "back",
+    "pixels390": 141,
+    "pixels1366": 256,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL73",
+      "SPL73"
+    ]
+  },
+  {
+    "id": "SPL74",
+    "name": "膝上外侧动脉",
+    "preset": "back",
+    "pixels390": 636,
+    "pixels1366": 1156,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL74",
+      "SPL74"
+    ]
+  },
+  {
+    "id": "SPL75",
+    "name": "膝中动脉",
+    "preset": "back",
+    "pixels390": 189,
+    "pixels1366": 338,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL75",
+      "SPL75"
+    ]
+  },
+  {
+    "id": "SPL77",
+    "name": "大隐静脉",
+    "preset": "back",
+    "pixels390": 1803,
+    "pixels1366": 3286,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL77",
+      "SPL77"
+    ]
+  },
+  {
+    "id": "SPL78",
+    "name": "小隐静脉",
+    "preset": "back",
+    "pixels390": 566,
+    "pixels1366": 1046,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL78",
+      "SPL78"
+    ]
+  },
+  {
+    "id": "SPL61",
+    "name": "腓总神经",
+    "preset": "back",
+    "pixels390": 2387,
+    "pixels1366": 4336,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL61",
+      "SPL61"
+    ]
+  },
+  {
+    "id": "SPL62",
+    "name": "胫神经",
+    "preset": "back",
+    "pixels390": 2875,
+    "pixels1366": 5233,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL62",
+      "SPL62"
+    ]
+  },
+  {
+    "id": "SPL63",
+    "name": "胫神经肌支",
+    "preset": "back",
+    "pixels390": 438,
+    "pixels1366": 785,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL63",
+      "SPL63"
+    ]
+  },
+  {
+    "id": "SPL64",
+    "name": "腓肠内侧皮神经",
+    "preset": "back",
+    "pixels390": 334,
+    "pixels1366": 583,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "SPL64",
+      "SPL64"
+    ]
+  },
+  {
+    "id": "EDQT",
+    "name": "股四头肌腱",
+    "preset": "whole",
+    "pixels390": 3594,
+    "pixels1366": 6521,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDQT",
+      "EDQT"
+    ]
+  },
+  {
+    "id": "EDVI",
+    "name": "股中间肌下段",
+    "preset": "extensor",
+    "pixels390": 1832,
+    "pixels1366": 3338,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDVI",
+      "EDVI"
+    ]
+  },
+  {
+    "id": "EDAG",
+    "name": "膝关节肌",
+    "preset": "recess",
+    "pixels390": 930,
+    "pixels1366": 1685,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDAG",
+      "EDAG"
+    ]
+  },
+  {
+    "id": "EDIT",
+    "name": "髂胫束膝段延续",
+    "preset": "lateral",
+    "pixels390": 7581,
+    "pixels1366": 13765,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDIT",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "EDMR",
+    "name": "髌内侧支持带",
+    "preset": "whole",
+    "pixels390": 10091,
+    "pixels1366": 18310,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDMR",
+      "EDMR"
+    ]
+  },
+  {
+    "id": "EDLR",
+    "name": "髌外侧支持带",
+    "preset": "whole",
+    "pixels390": 4113,
+    "pixels1366": 7472,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDLR",
+      "EDLR"
+    ]
+  },
+  {
+    "id": "EDSF",
+    "name": "髌上脂肪体",
+    "preset": "recess",
+    "pixels390": 1018,
+    "pixels1366": 1848,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDSF",
+      "EDSF"
+    ]
+  },
+  {
+    "id": "EDST",
+    "name": "缝匠肌腱",
+    "preset": "medial",
+    "pixels390": 956,
+    "pixels1366": 1734,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDST",
+      "EDST"
+    ]
+  },
+  {
+    "id": "EDSM",
+    "name": "半膜肌腱",
+    "preset": "posterior",
+    "pixels390": 648,
+    "pixels1366": 1176,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDSM",
+      "EDSM"
+    ]
+  },
+  {
+    "id": "EDOP",
+    "name": "腘斜韧带",
+    "preset": "posterior",
+    "pixels390": 3294,
+    "pixels1366": 5987,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDOP",
+      "EDOP"
+    ]
+  },
+  {
+    "id": "EDAR",
+    "name": "腘弓状韧带",
+    "preset": "posterior",
+    "pixels390": 942,
+    "pixels1366": 1717,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDAR",
+      "EDAR"
+    ]
+  },
+  {
+    "id": "EDFH",
+    "name": "腓骨头后韧带",
+    "preset": "posterior",
+    "pixels390": 224,
+    "pixels1366": 409,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDFH",
+      "EDFH"
+    ]
+  },
+  {
+    "id": "EDPL",
+    "name": "跖肌近段",
+    "preset": "posterior",
+    "pixels390": 2112,
+    "pixels1366": 3829,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDPL",
+      "EDPL"
+    ]
+  },
+  {
+    "id": "EDIM",
+    "name": "小腿骨间膜近段",
+    "preset": "posterior",
+    "pixels390": 29,
+    "pixels1366": 61,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDIM",
+      "EDIM"
+    ]
+  },
+  {
+    "id": "EDTR",
+    "name": "膝横韧带",
+    "preset": "plateau",
+    "pixels390": 177,
+    "pixels1366": 323,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDTR",
+      "EDTR"
+    ]
+  },
+  {
+    "id": "EDWR",
+    "name": "板股后韧带",
+    "preset": "cross",
+    "pixels390": 465,
+    "pixels1366": 843,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDWR",
+      "EDWR"
+    ]
+  },
+  {
+    "id": "EDSP",
+    "name": "髌上囊",
+    "preset": "recess",
+    "pixels390": 1649,
+    "pixels1366": 2981,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDSP",
+      "EDSP"
+    ]
+  },
+  {
+    "id": "EDPP",
+    "name": "髌前皮下囊",
+    "preset": "bursae",
+    "pixels390": 2924,
+    "pixels1366": 5299,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDPP",
+      "EDPP"
+    ]
+  },
+  {
+    "id": "EDIP",
+    "name": "髌下皮下囊",
+    "preset": "bursae",
+    "pixels390": 1124,
+    "pixels1366": 2043,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDIP",
+      "EDIP"
+    ]
+  },
+  {
+    "id": "EDDI",
+    "name": "髌下深囊",
+    "preset": "deepBursa",
+    "pixels390": 778,
+    "pixels1366": 1410,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDDI",
+      "EDDI"
+    ]
+  },
+  {
+    "id": "EDAN",
+    "name": "鹅足囊",
+    "preset": "medBursa",
+    "pixels390": 934,
+    "pixels1366": 1709,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDAN",
+      "EDAN"
+    ]
+  },
+  {
+    "id": "EDSB",
+    "name": "半膜肌腱下囊",
+    "preset": "medBursa",
+    "pixels390": 188,
+    "pixels1366": 336,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDSB",
+      "EDSB"
+    ]
+  },
+  {
+    "id": "EDIB",
+    "name": "髂胫束下囊",
+    "preset": "latBursa",
+    "pixels390": 898,
+    "pixels1366": 1626,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDIB",
+      "EDIB"
+    ]
+  },
+  {
+    "id": "EDFB",
+    "name": "腓侧副韧带下囊",
+    "preset": "latBursa",
+    "pixels390": 563,
+    "pixels1366": 1026,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDFB",
+      "EDFB"
+    ]
+  },
+  {
+    "id": "EDBB",
+    "name": "股二头肌腱下囊",
+    "preset": "latBursa",
+    "pixels390": 487,
+    "pixels1366": 898,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDBB",
+      "EDBB"
+    ]
+  },
+  {
+    "id": "EDGM",
+    "name": "腓肠肌内侧头腱下囊",
+    "preset": "postBursa",
+    "pixels390": 955,
+    "pixels1366": 1722,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDGM",
+      "EDGM"
+    ]
+  },
+  {
+    "id": "EDGL",
+    "name": "腓肠肌外侧头腱下囊",
+    "preset": "postBursa",
+    "pixels390": 829,
+    "pixels1366": 1509,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDGL",
+      "EDGL"
+    ]
+  },
+  {
+    "id": "EDPR",
+    "name": "腘肌下隐窝",
+    "preset": "latBursa",
+    "pixels390": 429,
+    "pixels1366": 778,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDPR",
+      "EDPR"
+    ]
+  },
+  {
+    "id": "EDCA",
+    "name": "膝关节囊纤维层",
+    "preset": "capsule",
+    "pixels390": 23595,
+    "pixels1366": 42863,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDCA",
+      "EDCA"
+    ]
+  },
+  {
+    "id": "EDSY",
+    "name": "滑膜内外侧部",
+    "preset": "synovial",
+    "pixels390": 9555,
+    "pixels1366": 17335,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDSY",
+      "EDSY"
+    ]
+  },
+  {
+    "id": "EDIF",
+    "name": "髌下滑膜襞",
+    "preset": "plicae",
+    "pixels390": 24,
+    "pixels1366": 44,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDIF",
+      "EDIF"
+    ]
+  },
+  {
+    "id": "EDAM",
+    "name": "内侧翼状襞",
+    "preset": "plicae",
+    "pixels390": 1017,
+    "pixels1366": 1843,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDAM",
+      "EDAM"
+    ]
+  },
+  {
+    "id": "EDAL",
+    "name": "外侧翼状襞",
+    "preset": "plicae",
+    "pixels390": 948,
+    "pixels1366": 1711,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDAL",
+      "EDAL"
+    ]
+  },
+  {
+    "id": "EDIA",
+    "name": "膝下内侧动脉",
+    "preset": "arteries",
+    "pixels390": 290,
+    "pixels1366": 515,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDIA",
+      "EDIA"
+    ]
+  },
+  {
+    "id": "EDIL",
+    "name": "膝下外侧动脉",
+    "preset": "arteries",
+    "pixels390": 202,
+    "pixels1366": 359,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDIL",
+      "EDIL"
+    ]
+  },
+  {
+    "id": "EDMC",
+    "name": "胫侧副韧带浅层",
+    "preset": "collateral",
+    "pixels390": 4847,
+    "pixels1366": 8793,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDMC",
+      "EDMC"
+    ]
+  },
+  {
+    "id": "EDMD",
+    "name": "胫侧副韧带深层",
+    "preset": "deepMcl",
+    "pixels390": 2017,
+    "pixels1366": 3661,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDMD",
+      "EDMD"
+    ]
+  },
+  {
+    "id": "EDPO",
+    "name": "后斜韧带",
+    "preset": "deepMcl",
+    "pixels390": 1823,
+    "pixels1366": 3311,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDPO",
+      "EDPO"
+    ]
+  },
+  {
+    "id": "EDSN",
+    "name": "隐神经膝段",
+    "preset": "saphenous",
+    "pixels390": 980,
+    "pixels1366": 1787,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDSN",
+      "EDSN"
+    ]
+  },
+  {
+    "id": "EDIN",
+    "name": "隐神经髌下支",
+    "preset": "saphenous",
+    "pixels390": 397,
+    "pixels1366": 724,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDIN",
+      "EDIN"
+    ]
+  },
+  {
+    "id": "EDDG",
+    "name": "膝降动脉关节支",
+    "preset": "saphenous",
+    "pixels390": 448,
+    "pixels1366": 814,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDDG",
+      "EDDG"
+    ]
+  },
+  {
+    "id": "EDDS",
+    "name": "膝降动脉隐支",
+    "preset": "saphenous",
+    "pixels390": 365,
+    "pixels1366": 661,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "EDDS",
+      "EDDS"
+    ]
+  },
+  {
+    "id": "LM36",
+    "name": "股骨内上髁",
+    "preset": "landmark",
+    "pixels390": 18222,
+    "pixels1366": 33054,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM36",
+      "LM36"
+    ]
+  },
+  {
+    "id": "LM37",
+    "name": "股骨外上髁",
+    "preset": "landmark",
+    "pixels390": 18222,
+    "pixels1366": 33054,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM37",
+      "LM37"
+    ]
+  },
+  {
+    "id": "LM38",
+    "name": "收肌结节区",
+    "preset": "landmark",
+    "pixels390": 18222,
+    "pixels1366": 33054,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM38",
+      "LM38"
+    ]
+  },
+  {
+    "id": "LM39",
+    "name": "股骨内侧髁",
+    "preset": "landmark",
+    "pixels390": 23262,
+    "pixels1366": 42201,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM39",
+      "LM39"
+    ]
+  },
+  {
+    "id": "LM40",
+    "name": "股骨外侧髁",
+    "preset": "landmark",
+    "pixels390": 23262,
+    "pixels1366": 42201,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM40",
+      "LM40"
+    ]
+  },
+  {
+    "id": "LM41",
+    "name": "股骨腘面",
+    "preset": "landmark",
+    "pixels390": 23262,
+    "pixels1366": 42202,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM41",
+      "LM41"
+    ]
+  },
+  {
+    "id": "LM42",
+    "name": "股骨髁间窝",
+    "preset": "landmark",
+    "pixels390": 23262,
+    "pixels1366": 42202,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM42",
+      "LM42"
+    ]
+  },
+  {
+    "id": "LM43",
+    "name": "腘肌腱股骨附着区",
+    "preset": "landmark",
+    "pixels390": 18222,
+    "pixels1366": 33054,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM43",
+      "LM43"
+    ]
+  },
+  {
+    "id": "LM44",
+    "name": "关节囊股骨附着区",
+    "preset": "landmark",
+    "pixels390": 23262,
+    "pixels1366": 42202,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM44",
+      "LM44"
+    ]
+  },
+  {
+    "id": "LM45",
+    "name": "胫骨内侧髁",
+    "preset": "landmark",
+    "pixels390": 10846,
+    "pixels1366": 19619,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM45",
+      "LM45"
+    ]
+  },
+  {
+    "id": "LM46",
+    "name": "胫骨外侧髁",
+    "preset": "landmark",
+    "pixels390": 10846,
+    "pixels1366": 19619,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM46",
+      "LM46"
+    ]
+  },
+  {
+    "id": "LM47",
+    "name": "胫骨粗隆",
+    "preset": "landmark",
+    "pixels390": 14562,
+    "pixels1366": 26399,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM47",
+      "LM47"
+    ]
+  },
+  {
+    "id": "LM48",
+    "name": "Gerdy 结节区",
+    "preset": "landmark",
+    "pixels390": 14562,
+    "pixels1366": 26399,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM48",
+      "LM48"
+    ]
+  },
+  {
+    "id": "LM49",
+    "name": "髁间隆起",
+    "preset": "landmark",
+    "pixels390": 18994,
+    "pixels1366": 34471,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM49",
+      "LM49"
+    ]
+  },
+  {
+    "id": "LM50",
+    "name": "胫骨内侧上关节面",
+    "preset": "landmark",
+    "pixels390": 18994,
+    "pixels1366": 34471,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM50",
+      "LM50"
+    ]
+  },
+  {
+    "id": "LM51",
+    "name": "胫骨外侧上关节面",
+    "preset": "landmark",
+    "pixels390": 18994,
+    "pixels1366": 34471,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM51",
+      "LM51"
+    ]
+  },
+  {
+    "id": "LM52",
+    "name": "前交叉韧带胫骨附着区",
+    "preset": "landmark",
+    "pixels390": 18994,
+    "pixels1366": 34471,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM52",
+      "LM52"
+    ]
+  },
+  {
+    "id": "LM53",
+    "name": "后交叉韧带胫骨附着区",
+    "preset": "landmark",
+    "pixels390": 14562,
+    "pixels1366": 26399,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM53",
+      "LM53"
+    ]
+  },
+  {
+    "id": "LM54",
+    "name": "关节囊胫骨附着区",
+    "preset": "landmark",
+    "pixels390": 14562,
+    "pixels1366": 26399,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM54",
+      "LM54"
+    ]
+  },
+  {
+    "id": "LM55",
+    "name": "腓骨头",
+    "preset": "landmark",
+    "pixels390": 3354,
+    "pixels1366": 6096,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM55",
+      "LM55"
+    ]
+  },
+  {
+    "id": "LM56",
+    "name": "腓骨颈",
+    "preset": "landmark",
+    "pixels390": 3354,
+    "pixels1366": 6096,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM56",
+      "LM56"
+    ]
+  },
+  {
+    "id": "LM57",
+    "name": "髌骨底",
+    "preset": "landmark",
+    "pixels390": 7152,
+    "pixels1366": 13006,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM57",
+      "LM57"
+    ]
+  },
+  {
+    "id": "LM58",
+    "name": "髌骨尖",
+    "preset": "landmark",
+    "pixels390": 7152,
+    "pixels1366": 13006,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM58",
+      "LM58"
+    ]
+  },
+  {
+    "id": "LM59",
+    "name": "髌骨后关节面",
+    "preset": "landmark",
+    "pixels390": 7151,
+    "pixels1366": 13006,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM59",
+      "LM59"
+    ]
+  },
+  {
+    "id": "LM60",
+    "name": "股骨内侧髁关节面",
+    "preset": "landmark",
+    "pixels390": 18407,
+    "pixels1366": 33424,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM60",
+      "LM60"
+    ]
+  },
+  {
+    "id": "LM61",
+    "name": "股骨外侧髁关节面",
+    "preset": "landmark",
+    "pixels390": 18407,
+    "pixels1366": 33424,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM61",
+      "LM61"
+    ]
+  },
+  {
+    "id": "LM62",
+    "name": "内侧半月板前角附着区",
+    "preset": "landmark",
+    "pixels390": 18994,
+    "pixels1366": 34471,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM62",
+      "LM62"
+    ]
+  },
+  {
+    "id": "LM63",
+    "name": "内侧半月板后角附着区",
+    "preset": "landmark",
+    "pixels390": 18994,
+    "pixels1366": 34471,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM63",
+      "LM63"
+    ]
+  },
+  {
+    "id": "LM64",
+    "name": "外侧半月板前角附着区",
+    "preset": "landmark",
+    "pixels390": 18994,
+    "pixels1366": 34471,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM64",
+      "LM64"
+    ]
+  },
+  {
+    "id": "LM65",
+    "name": "外侧半月板后角附着区",
+    "preset": "landmark",
+    "pixels390": 18994,
+    "pixels1366": 34471,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM65",
+      "LM65"
+    ]
+  },
+  {
+    "id": "LM66",
+    "name": "半膜肌腱止点沟区",
+    "preset": "landmark",
+    "pixels390": 14562,
+    "pixels1366": 26399,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM66",
+      "LM66"
+    ]
+  },
+  {
+    "id": "LM67",
+    "name": "滑膜胫骨附着区示例",
+    "preset": "landmark",
+    "pixels390": 18994,
+    "pixels1366": 34471,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM67",
+      "LM67"
+    ]
+  },
+  {
+    "id": "LM68",
+    "name": "腓骨头尖",
+    "preset": "landmark",
+    "pixels390": 3738,
+    "pixels1366": 6801,
+    "labels": [
+      true,
+      true
+    ],
+    "picked": [
+      "LM68",
+      "LM68"
+    ]
+  }
+]

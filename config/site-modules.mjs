@@ -22,7 +22,7 @@ export const SITE_BRAND = Object.freeze({
 });
 
 // `routes` mirrors the existing vercel.json rewrite sources for the section.
-// The registry describes routing; it does not generate vercel.json.
+// A staticIndex section uses a directory index in dist, without a production rewrite.
 export const MODULES = Object.freeze([
   {id: 'home', label: '首页', href: '/', workspace: '工作台', routes: ['/']},
   {id: 'clinical', label: '临床', workspace: '临床', href: '/clinical', routes: ['/clinical', '/clinical/']},
@@ -33,6 +33,7 @@ export const MODULES = Object.freeze([
   {id: 'classification', label: '疾病分型', href: '/classification', hub: 'clinical',
     routes: ['/classification', '/classification/', '/classification/:path*']},
   {id: 'ecg', label: '心电图', href: '/ecg', hub: 'clinical', routes: ['/ecg', '/ecg/', '/ecg/:path*']},
+  {id: 'anatomy', label: '骨科解剖', href: '/anatomy', hub: 'study', staticIndex: true, routes: ['/anatomy', '/anatomy/']},
   {id: 'labs', label: '检验解读', href: '/labs', hub: 'clinical', routes: ['/labs', '/labs/']},
   {id: 'pathway', label: '临床路径', href: '/pathway', hub: 'clinical', routes: ['/pathway', '/pathway/']},
   {id: 'duty', label: '值班资料', href: '/duty', hub: 'clinical', routes: ['/duty', '/duty/', '/duty/orders', '/duty/orders/']},
@@ -96,6 +97,7 @@ export const NAV_SURFACES = Object.freeze([
   {file: 'home.html', variant: 'workstation', active: 'home', generatedFrom: 'index.html'},
   {file: 'classification.html', variant: 'site', active: 'classification'},
   {file: 'ecg.html', variant: 'site', active: 'ecg'},
+  {file: 'anatomy.html', variant: 'site', active: 'anatomy'},
   {file: 'labs.html', variant: 'site', active: 'labs'},
   {file: 'pathway.html', variant: 'site', active: 'pathway'},
   {file: 'duty.html', variant: 'site', active: 'duty'},

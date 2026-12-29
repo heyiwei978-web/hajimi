@@ -1,0 +1,67 @@
+const assert = require('node:assert/strict');
+const {test, before, after} = require('node:test');
+const {startSite, stopSite, pageFor} = require('./site-fixture.cjs');
+let base;
+before(async () => { ({base} = await startSite()); });
+after(stopSite);
+
+test('学习 → 骨科解剖 → 全髋置换，触屏目录、字幕、暂停和拖动', async () => {
+  const {page, context, errors} = await pageFor(390, {hasTouch: true, isMobile: true});
+  try {
+    const files = [];
+    page.on('request', r => files.push(new URL(r.url()).pathname));
+    await page.goto(base + '/study');
+    await page.locator('a[href="/anatomy"]').tap();
+    const link = page.locator('.ana-movie[href="/anatomy?procedure=tha"]');
+    await link.waitFor();
+    assert.ok(!files.some(f => /anatomy-(procedure|player|stage)-/.test(f)));
+    await link.tap();
+    await page.waitForURL('**/anatomy?procedure=tha');
+    await page.locator('#movieCanvas[data-frame]').waitFor({timeout: 60000});
+    assert.equal(await page.locator('#movieStatus').textContent(), '');
+    assert.equal(await page.locator('#endTime').textContent(), '02:27');
+    assert.equal(await page.locator('#movieSteps button').count(), 24);
+    assert.ok(await page.evaluate(() => document.querySelector('#procedure').scrollWidth <= innerWidth));
+    await page.locator('#playMovie').tap();
+    await page.waitForFunction(() => document.querySelector('#movieTime').valueAsNumber > .05);
+    await page.locator('#playMovie').tap();
+    assert.equal(await page.locator('#playMovie').getAttribute('aria-label'), '播放');
+    await page.locator('#openShots').tap();
+    await page.locator('#movieSteps button').nth(13).tap();
+    assert.equal(await page.locator('#movieCanvas').getAttribute('data-frame'), '植入金属臼杯');
+    await page.locator('#nextShot').tap();
+    assert.equal(await page.locator('#caption').textContent(), '装入内衬，与人工股骨头配合活动');
+    await page.locator('#prevShot').tap();
+    assert.equal(await page.locator('#shotCount').textContent(), '14 / 24');
+    await page.locator('#movieTime').fill('147');
+    assert.equal(await page.locator('#shotCount').textContent(), '24 / 24');
+    assert.equal(await page.locator('#playMovie').getAttribute('aria-label'), '重播');
+    await page.locator('#movieInfo').tap();
+    assert.equal(await page.locator('#movieNotes[open] li').count(), 5);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('直接打开手术链接，WebGL 或骨肌模型不可用时仍可逐镜阅读，退出返回解剖页', async () => {
+  for (const mode of ['webgl', 'source']) {
+    const {page, context, errors} = await pageFor(1366);
+    try {
+      const files = [];
+      page.on('request', r => files.push(new URL(r.url()).pathname));
+      if (mode === 'source') await page.route('**/anatomy-um-context-*.glb.pack.gz', r => r.abort());
+      else await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+      await page.goto(base + '/anatomy?procedure=tha');
+      await page.locator('#movieCanvas[hidden]').waitFor({state: 'attached'});
+      assert.match(await page.locator('#movieStatus').textContent(), /文字分镜/);
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('#shotCount').textContent(), '02 / 24');
+      await page.locator('#movieSteps button').nth(4).click();
+      assert.match(await page.locator('#movieStatus').textContent(), /股神经.*股动脉.*股静脉/);
+      assert.ok(!files.some(f => f.includes('anatomy-spl-')));
+      if (mode === 'webgl') assert.ok(!files.some(f => f.includes('.glb')));
+      await page.locator('#exitMovie').click();
+      await page.waitForURL(base + '/anatomy');
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});

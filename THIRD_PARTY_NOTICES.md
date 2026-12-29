@@ -87,3 +87,41 @@ applicable law or agreed to in writing, software distributed under the License
 is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
 KIND, either express or implied.
 
+
+## BodyParts3D 3.0
+
+BodyParts3D, Copyright© The Database Center for Life Science, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The [official 20110915 archive](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/) supplies the separate detailed knee scenes and comparison renders. See the [version-specific license](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html#Sec3), [atomic source files and changes](content/anatomy/detail/manifest.json) and [visual comparison](docs/anatomy-detail.md). Changes include vertex merging, coordinate transformation, muscle decimation, per-bone ambient visibility, GLB export, lighting, framing, color and projection. The archive does not endorse this preview.
+
+## BodyParts3D 4.0
+
+BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+
+The [official IS-A archive](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) supplies the anatomy meshes. See the [license](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) and [correction of older OBJ headers](https://dbarchive.biosciencedbc.jp/update_histories/180). Changes include structure selection, vertex merging, simplification, axis and unit conversion, GLB export, shading, highlighting and 2D projection. The screenshots in docs/anatomy-preview use these derivatives. See the [source manifest](content/anatomy/manifest.json) and [conversion notes](docs/anatomy-preview.md).
+
+## Three.js 0.180.0
+
+Only the anatomy viewer loads the self-hosted modules from https://github.com/mrdoob/three.js/tree/r180, including OrbitControls, GLTFLoader and BufferGeometryUtils.
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
