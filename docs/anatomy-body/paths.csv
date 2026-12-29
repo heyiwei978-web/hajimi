@@ -112,8 +112,8 @@ FMA23069,upper,左胸肩峰动脉肩峰支,acromial branch of left thoraco-acrom
 FMA23068,upper,右胸肩峰动脉肩峰支,acromial branch of right thoraco-acromial artery,0.0,待医学审核
 FMA22683,upper,左旋肱前动脉,left anterior circumflex humeral artery,0.0,待医学审核
 FMA22682,upper,右旋肱前动脉,right anterior circumflex humeral artery,0.0,待医学审核
-FMA77955,upper,左旋肱前静脉,left anterior circumflex humeral vein,0.0,待医学审核
-FMA77954,upper,右旋肱前静脉,right anterior circumflex humeral vein,0.0,待医学审核
+FMA77955,upper,左旋肱前静脉,left anterior circumflex humeral vein,0.89999,待医学审核
+FMA77954,upper,右旋肱前静脉,right anterior circumflex humeral vein,0.94,待医学审核
 FMA22656,upper,左腋动脉,left axillary artery,0.0,待医学审核
 FMA22655,upper,右腋动脉,right axillary artery,0.0,待医学审核
 FMA13331,upper,左腋静脉,left axillary vein,0.0,待医学审核
