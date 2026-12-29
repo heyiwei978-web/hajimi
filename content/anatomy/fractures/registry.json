@@ -1,0 +1,1818 @@
+{
+  "schema": 1,
+  "base": "7477880a56c0248da9be7526601611e561cae655",
+  "target": "feat/anatomy-knee",
+  "scope": "通用三维教学示意，非患者模型，全部待医学审核。结构齐全仅指区域有骨、肌、血管神经与体表教学模型，独立层缺口见 gaps。空镜号表示尚未制作。 parts 记录盘点时的相关结构，renderedParts 记录该版实际加载的结构，含仅作投影的表面。",
+  "items": [
+    {
+      "queue": 1,
+      "id": "fx-femoral-neck-cannulated-screw",
+      "zh": "股骨颈骨折 · 闭合复位空心钉内固定",
+      "en": "Femoral neck fracture · closed reduction and cannulated screws",
+      "region": "髋部",
+      "side": "右",
+      "disease": "股骨颈骨折",
+      "status": "待医学审核",
+      "shotCount": 22,
+      "duration": 74.7,
+      "pr": "https://github.com/heyiwei978-web/hajimi/pull/264",
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "UM19",
+        "ARCF",
+        "SKTH"
+      ],
+      "gaps": "近端皮肤范围和脂肪厚度为教学重建，旋股血管为组合示意，缺少独立头颈血供分支。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Garden 名称及移位主体",
+          "shots": [
+            1,
+            2
+          ],
+          "detail": "01–02　Garden 分类名称、移位形态、程度与血供位置示意。"
+        },
+        {
+          "subject": "牵引与旋转对位",
+          "shots": [
+            2,
+            7,
+            8
+          ],
+          "detail": "02、07–08　仰卧牵引、旋转与对位的顺序和幅度。"
+        },
+        {
+          "subject": "体位、外侧入路及层次",
+          "shots": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "detail": "03–06　外侧小切口范围、层次与肌间隙；入路与闭合复位在此分段讲解，先后顺序待核。"
+        },
+        {
+          "subject": "临时固定及导针先后",
+          "shots": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "detail": "09–12　克氏针临时固定、导针先后及针尖位置。"
+        },
+        {
+          "subject": "钉数与倒三角布局",
+          "shots": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "detail": "09–18　三枚导针和螺钉的倒三角布局、规格与数量。"
+        },
+        {
+          "subject": "入点、角度和深度",
+          "shots": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "detail": "13–18　扩孔、测深、螺纹长度和入点、方向、深度、退针方式。平底钉尾只在外周接触斜面，需复核间隙。"
+        },
+        {
+          "subject": "透视投照及判读",
+          "shots": [
+            7,
+            8,
+            12,
+            19
+          ],
+          "detail": "07–08、12、19　正侧投影、对位与复核判定。"
+        },
+        {
+          "subject": "关闭次序",
+          "shots": [
+            20,
+            21,
+            22
+          ],
+          "detail": "20–22　肌层回位、筋膜与皮肤关闭顺序及完成态。"
+        }
+      ],
+      "checks": {
+        "ci": "草稿 #264 提交 933af366 的 Vercel success。目标分支不触发主干 CI，未标完成。",
+        "geometry": {
+          "sampleCount": 2056,
+          "pairSamples": 109147,
+          "hz": 24,
+          "extraActionTimes": 151,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 9463,
+          "baseline": 4112,
+          "requiredObserved": 70,
+          "forbiddenHits": 0,
+          "scope": "仅限采样可见网格的异实体表面。详见 geometry/report.json 和 contacts.csv。"
+        },
+        "desktopFps": 59.986,
+        "mobileFps": 59.999,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          45.6,
+          33.7
+        ],
+        "screenshots": [
+          54,
+          54
+        ],
+        "bytes": 13887,
+        "sharedBytes": 96738,
+        "newModelBytes": 0,
+        "modelTransfer": 4494388,
+        "transfer": 6059746,
+        "evidence": "docs/anatomy-fractures/fx-femoral-neck-cannulated-screw/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.7 秒，MP4 留有首尾画面，共 76.1 秒、2283 帧。整段解码通过。"
+      },
+      "blockers": [
+        "独立医学审核待完成，重点为切口与复位先后、克氏针兼导针、钉布局和斜面贴合。",
+        "Node 22 全仓单测及 Windows 浏览器复制用例有既有失败，分支不运行主干 CI，未标记完成。"
+      ],
+      "approved": false,
+      "quality": "教学预览。尚未达到全仓门禁及独立医学审核，桌面帧率略低于目标。",
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "scalpel",
+        "forceps",
+        "separator",
+        "hook",
+        "needle-holder",
+        "traction",
+        "k-wire",
+        "guide",
+        "drill",
+        "gauge",
+        "driver",
+        "cannulated",
+        "projection"
+      ],
+      "renderNotes": [
+        "局部五种软组织用独立几何。植入镜骨块透明度降至 0.34，骨盆 0.27、股骨头软骨 0.62，显示骨内器械。",
+        "血肿 0.67，骨膜翻边 0.87，旋股血管 0.92。程序化金属反射与三点光，PCF 软阴影，接触遮蔽。",
+        "近景为切口深度压缩的局部放大示意，未模拟完整肢体通过肌间隙的连续通道。"
+      ],
+      "preview": "/anatomy?procedure=fx-femoral-neck-cannulated-screw",
+      "renderedParts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "ARCF",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM34",
+        "UM35",
+        "SKTH"
+      ]
+    },
+    {
+      "queue": 2,
+      "id": "fx-intertrochanteric-pfna",
+      "zh": "股骨粗隆间骨折 · PFNA 内固定",
+      "en": "Intertrochanteric fracture · proximal femoral nail antirotation",
+      "region": "髋部",
+      "side": "右",
+      "disease": "股骨粗隆间骨折",
+      "status": "待医学审核",
+      "shotCount": 22,
+      "duration": 74.75,
+      "pr": "https://github.com/heyiwei978-web/hajimi/pull/268",
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "UM19",
+        "UM44",
+        "UM45",
+        "UM48",
+        "SKTH"
+      ],
+      "gaps": "未分割髓腔内壁，近端表皮需教学窗。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "分型及后内侧骨块",
+          "shots": [
+            1
+          ],
+          "detail": "01　AO/OTA 名称、移位外观及后内侧骨块是否符合拟演示形态。"
+        },
+        {
+          "subject": "牵引及复位",
+          "shots": [
+            2,
+            7
+          ],
+          "detail": "02、07　仰卧牵引与对位顺序、内翻短缩及旋转纠正手法。"
+        },
+        {
+          "subject": "入口与层次",
+          "shots": [
+            3,
+            4,
+            5,
+            6,
+            8
+          ],
+          "detail": "03–06、08　大转子上方小切口、肌层保护关系及进钉点。分层与复位的教学次序待核。"
+        },
+        {
+          "subject": "开口与扩髓",
+          "shots": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "detail": "08–11　开口和导针的先后、扩髓与否、扩髓级次、通道及钻入范围。"
+        },
+        {
+          "subject": "主钉规格与深度",
+          "shots": [
+            12
+          ],
+          "detail": "12　主钉规格、长度、进给方式、尾端位置和主导针退出时机。"
+        },
+        {
+          "subject": "颈部导针及螺旋刀片位置",
+          "shots": [
+            13,
+            14
+          ],
+          "detail": "13–14　颈部导针的方向与深度、螺旋刀片长度和位置、加压方式及程度。"
+        },
+        {
+          "subject": "远端锁定及尾帽",
+          "shots": [
+            15,
+            16,
+            17,
+            18
+          ],
+          "detail": "15–18　远端瞄准、导针和扩孔先后、锁定方式、螺钉数量长度及尾帽。"
+        },
+        {
+          "subject": "透视投照与判定",
+          "shots": [
+            7,
+            9,
+            13,
+            15,
+            19,
+            20,
+            21,
+            22
+          ],
+          "detail": "07、09、13、15、19–22　正侧投影、颈干关系及复位和锁定判读，关闭层次与终态。"
+        }
+      ],
+      "checks": {
+        "ci": "草稿 #268 提交 9a64cdf7 的 Vercel success。目标分支不触发主干 CI，未标完成。",
+        "geometry": {
+          "sampleCount": 2005,
+          "pairSamples": 111751,
+          "hz": 24,
+          "extraActionTimes": 145,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 6515,
+          "baseline": 4010,
+          "requiredObserved": 37,
+          "forbiddenRules": 38,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.987,
+        "mobileFps": 60,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          48.4,
+          25.3
+        ],
+        "screenshots": [
+          54,
+          54
+        ],
+        "bytes": 13850,
+        "sharedBytes": 40912,
+        "netChange": 54762,
+        "newModelBytes": 0,
+        "modelTransfer": 4494388,
+        "transfer": 6101565,
+        "evidence": "docs/anatomy-fractures/fx-intertrochanteric-pfna/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.75 秒。MP4 原始录屏含首尾就绪画面，76.167 秒、2285 帧，整段解码通过。",
+        "videoCheck": "桌面教学版 2243 帧，30 fps。操作区 850×515、−65 dB 阈值未检出持续 0.8 秒的静止。",
+        "tha": {
+          "fps": [
+            59.223,
+            59.558
+          ],
+          "gap": [
+            196.4,
+            129.2
+          ],
+          "pixels": [
+            3,
+            5
+          ],
+          "identical": [
+            30,
+            37
+          ],
+          "evidence": "docs/anatomy-fractures/fx-intertrochanteric-pfna/tha-regression/"
+        }
+      },
+      "blockers": [
+        "独立医学审核待完成，重点为后内侧骨块、大转子开口、颈部刀片及远端锁定。",
+        "主干 CI 不触发，见基线已有的 Windows 用例失败。"
+      ],
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "scalpel",
+        "forceps",
+        "separator",
+        "hook",
+        "needle-holder",
+        "traction",
+        "projection",
+        "opening-bit",
+        "canal-wire",
+        "ream-small",
+        "ream-large",
+        "nail-driver",
+        "mallet",
+        "pfna",
+        "aiming-arm",
+        "helical-blade",
+        "far-screw",
+        "end-cap"
+      ],
+      "approved": false,
+      "preview": "/anatomy?procedure=fx-intertrochanteric-pfna",
+      "renderNotes": [
+        "小切口单独放大，深度压缩，局部肌间隙与骨面显露未延伸为连续穿过肢体的手术通道。没有模拟远端锁孔的另一个皮窗。",
+        "主钉、刀片和远端锁定孔按同一空间坐标构造。完整髓腔内壁及钻除骨体积不在原来的骨模型中。",
+        "冷银钢、暖灰钛与偏金刀片区分器械和内固定。实际参数见 instruments.json。"
+      ],
+      "renderedParts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM34",
+        "UM35",
+        "SKTH"
+      ]
+    },
+    {
+      "queue": 3,
+      "id": "fx-femoral-shaft-imn",
+      "zh": "股骨干骨折 · 顺行髓内钉内固定",
+      "en": "Femoral shaft fracture · antegrade intramedullary nail",
+      "region": "大腿",
+      "side": "右",
+      "disease": "股骨干骨折",
+      "status": "待医学审核",
+      "shotCount": 22,
+      "duration": 74.75,
+      "pr": "https://github.com/heyiwei978-web/hajimi/pull/273",
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM33",
+        "UM42",
+        "UM19",
+        "SKTH"
+      ],
+      "gaps": "未分割髓腔内壁，通道及远端孔对位仅能示意。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Winquist 名称与移位",
+          "shots": [
+            1
+          ],
+          "detail": "01　Winquist 名称及中段骨折形态，成角、短缩与旋转的方向、程度及分解次序。"
+        },
+        {
+          "subject": "入路及进钉点",
+          "shots": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ],
+          "detail": "02–06、08　体位、近端小切口层次、大转子尖进钉点和保护范围。"
+        },
+        {
+          "subject": "牵引、旋转及对位",
+          "shots": [
+            2,
+            7
+          ],
+          "detail": "02、07　牵引、纠正旋转与恢复长度的先后，复位与切口镜头的讲解次序。"
+        },
+        {
+          "subject": "辅助复位",
+          "shots": [
+            7
+          ],
+          "detail": "07　辅助钳是否需要、夹持位置、受压程度与软组织保护。"
+        },
+        {
+          "subject": "扩髓与否及规格",
+          "shots": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "detail": "08–11　开口次序、过线导针位置、是否扩髓、扩髓级次与范围。"
+        },
+        {
+          "subject": "主钉长度及位置",
+          "shots": [
+            12,
+            18
+          ],
+          "detail": "12、18　主钉长度、前弓、置入深度、敲击和导针退出次序、尾帽位置。"
+        },
+        {
+          "subject": "近远端锁定数与方式",
+          "shots": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "detail": "13–17　近远端锁定数、瞄准方式、导针和钻孔顺序、旋入方向与深度。"
+        },
+        {
+          "subject": "正圆与旋转判定",
+          "shots": [
+            7,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22
+          ],
+          "detail": "07、15–17、19–22　远端孔正圆投影、正侧位复核与旋转对位判定，关闭顺序及终态。"
+        }
+      ],
+      "checks": {
+        "ci": "草稿 #273 提交 4bfb117d 的 Vercel success。目标分支不触发主干 CI，未标完成。",
+        "geometry": {
+          "sampleCount": 1998,
+          "pairSamples": 96203,
+          "hz": 24,
+          "extraActionTimes": 132,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 5532,
+          "baseline": 3996,
+          "requiredObserved": 37,
+          "forbiddenRules": 42,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.959,
+        "mobileFps": 60,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          51.6,
+          25.3
+        ],
+        "screenshots": [
+          74,
+          74
+        ],
+        "bytes": 15238,
+        "sharedBytes": 21073,
+        "netChange": 36311,
+        "newModelBytes": 0,
+        "modelTransfer": 4494388,
+        "transfer": 6124970,
+        "evidence": "docs/anatomy-fractures/fx-femoral-shaft-imn/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.75 秒。MP4 原始录屏含首尾就绪画面，76.167 秒、2285 帧，整段解码通过。",
+        "tha": {
+          "fps": [
+            59.158,
+            59.22
+          ],
+          "gap": [
+            203.3,
+            162.8
+          ],
+          "pixels": [
+            1,
+            1
+          ],
+          "identical": [
+            32,
+            39
+          ],
+          "evidence": "docs/anatomy-fractures/fx-femoral-shaft-imn/tha-regression/"
+        },
+        "videoCheck": "桌面教学预览 2,243 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
+      },
+      "blockers": [
+        "医学审核待完成，需核对进钉点、是否扩髓、导针和锁定顺序、方向、长度及旋转判定。",
+        "图谱草稿不触发主干 CI，已有 Windows 失败见基线。"
+      ],
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "scalpel",
+        "forceps",
+        "separator",
+        "hook",
+        "needle-holder",
+        "projection",
+        "shaft-imn",
+        "pointed-clamp",
+        "proximal-jig",
+        "locking-bolt",
+        "traction",
+        "opening-bit",
+        "canal-wire",
+        "ream-small",
+        "ream-large",
+        "nail-driver",
+        "mallet",
+        "end-cap"
+      ],
+      "approved": false,
+      "preview": "/anatomy?procedure=fx-femoral-shaft-imn",
+      "renderNotes": [
+        "髓腔弓形轨道按标本皮质估计。导针、开口钻后两级扩髓及主钉共用坐标；曲线随行未模拟真实植入物刚度。",
+        "尖头钳接触远段后轻度受压。辅助钳和远端锁定不含完整肢体软组织通道。",
+        "近端局部窗口与前例一致，器械材料沿用钢色和色环，侧孔投照对准实孔轴。"
+      ],
+      "renderedParts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM34",
+        "UM35",
+        "SKTH"
+      ]
+    },
+    {
+      "queue": 4,
+      "id": "fx-tibial-plateau-plate",
+      "zh": "胫骨平台骨折 · 切开复位钢板内固定",
+      "en": "Tibial plateau fracture · open reduction and plate fixation",
+      "region": "膝部",
+      "side": "右",
+      "disease": "胫骨平台骨折",
+      "status": "待医学审核",
+      "shotCount": 22,
+      "duration": 74.95,
+      "pr": "https://github.com/heyiwei978-web/hajimi/pull/275",
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM2",
+        "UM3",
+        "UM7",
+        "UM8",
+        "UM19",
+        "SKKN"
+      ],
+      "gaps": "右侧半月板合并，髂胫束及关节囊缺独立分割，不拼接左膝标本。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Schatzker 名称及劈裂塌陷形态",
+          "shots": [
+            1
+          ],
+          "detail": "01　Schatzker 名称与外侧劈裂塌陷形态、骨块边界及移位。"
+        },
+        {
+          "subject": "入路和半月板关系",
+          "shots": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            19,
+            20,
+            21
+          ],
+          "detail": "02–07、19–21　体位、前外侧切口、髂胫束与肌束关系、关节囊及半月板保护、关闭顺序。"
+        },
+        {
+          "subject": "抬升与对位",
+          "shots": [
+            8,
+            11
+          ],
+          "detail": "08、11　抬升通道、顶棒角度、关节面恢复与劈裂块钳夹方向及压力。"
+        },
+        {
+          "subject": "植骨与否",
+          "shots": [
+            8,
+            9
+          ],
+          "detail": "08–09　骨缺损范围、是否植骨、材料与颗粒填充时机。"
+        },
+        {
+          "subject": "临时固定",
+          "shots": [
+            10,
+            11,
+            12,
+            13,
+            17
+          ],
+          "detail": "10–13、17　临时克氏针、复位钳、钢板暂固定及撤除先后与深度。"
+        },
+        {
+          "subject": "钢板弧度与位置",
+          "shots": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "detail": "12–17　外侧钢板弧度、高度与骨面贴合关系。"
+        },
+        {
+          "subject": "排钉数量、方向与深度",
+          "shots": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "detail": "13–17　近端排钉与远侧固定数量、导针与测深次序、方向、长度和对侧皮质关系。"
+        },
+        {
+          "subject": "关节面及透视判定",
+          "shots": [
+            8,
+            10,
+            11,
+            18,
+            22
+          ],
+          "detail": "08、10–11、18、22　关节面高度与平整度、正侧透视钉位及终态判定。"
+        }
+      ],
+      "checks": {
+        "ci": "草稿 #275 提交 a8f511b5 的 Vercel success。目标分支不触发主干 CI，未标完成。",
+        "geometry": {
+          "sampleCount": 2096,
+          "pairSamples": 169709,
+          "hz": 24,
+          "extraActionTimes": 222,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 10393,
+          "baseline": 0,
+          "requiredObserved": 62,
+          "forbiddenRules": 62,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.977,
+        "mobileFps": 59.999,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          53.9,
+          22.6
+        ],
+        "screenshots": [
+          93,
+          93
+        ],
+        "bytes": 14743,
+        "sharedBytes": 54915,
+        "netChange": 69658,
+        "newModelBytes": 0,
+        "modelTransfer": 4494388,
+        "transfer": 6180959,
+        "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.95 秒。MP4 原始录屏含首尾就绪画面，76.367 秒、2291 帧，整段解码通过。",
+        "tha": {
+          "fps": [
+            59.126,
+            59.396
+          ],
+          "gap": [
+            193.4,
+            153.9
+          ],
+          "pixels": [
+            1,
+            2
+          ],
+          "identical": [
+            33,
+            38
+          ],
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/tha-after-seek/"
+        },
+        "videoCheck": "桌面教学预览 2,249 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。",
+        "preSeekTHA": {
+          "fps": [
+            59.353,
+            59.482
+          ],
+          "gap": [
+            171.2,
+            162.8
+          ],
+          "pixels": [
+            1,
+            2
+          ],
+          "identical": [
+            33,
+            40
+          ],
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/tha-regression/"
+        },
+        "afterSeek": {
+          "fps": [
+            59.973,
+            60
+          ],
+          "maxIntervalMs": [
+            49.6,
+            23.3
+          ],
+          "bytes": 6181249,
+          "screenshots": [
+            93,
+            93
+          ],
+          "maxPixelsOver8": [
+            32,
+            11
+          ],
+          "identical": [
+            18,
+            28
+          ],
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/after-seek/"
+        }
+      },
+      "blockers": [
+        "8 项待医学审核。植骨与否、关节面位置和排钉方向需人工核对。",
+        "现有 Windows 测试差异和主干专属 CI 未闭合。"
+      ],
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "scalpel",
+        "forceps",
+        "separator",
+        "hook",
+        "needle-holder",
+        "projection",
+        "elevator",
+        "graft-tube",
+        "locking-plate",
+        "locking-screw",
+        "plate-chuck",
+        "plate-temp",
+        "k-wire",
+        "pointed-clamp",
+        "guide",
+        "drill",
+        "gauge",
+        "driver"
+      ],
+      "approved": false,
+      "preview": "/anatomy?procedure=fx-tibial-plateau-plate",
+      "renderNotes": [
+        "保留原关节面外轮廓，外侧劈裂块和塌陷块独立。局部窗压缩深度，UM8 为半月板位置示意，UM7 仅用于最后双向投影。",
+        "第 8–13 镜另测 120 Hz 共 2,682 姿态。颗粒作为合并网格，未检查粒间自交。钢板按单一骨面塑形，未模拟永久钻道或骨刀另开窗。",
+        "离线测试发现手动拖至终点时微小浮点误差导致按钮不显示重播。共享播放器已修正，390 和 1366 两种宽度逐一拖验前四例。"
+      ],
+      "renderedParts": [
+        "UM1",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM7",
+        "UM8",
+        "SKKN"
+      ]
+    },
+    {
+      "queue": 5,
+      "id": "fx-ankle-orif",
+      "zh": "踝关节骨折 · 切开复位内固定",
+      "en": "Ankle fracture · open reduction and internal fixation",
+      "region": "踝部",
+      "side": "右",
+      "disease": "双踝骨折",
+      "status": "待医学审核",
+      "shotCount": 22,
+      "duration": 74.75,
+      "pr": "https://github.com/heyiwei978-web/hajimi/pull/276",
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM2",
+        "UM3",
+        "UM34",
+        "SKFT",
+        "NRSF",
+        "LGTTN",
+        "LGTTC",
+        "LGTTA",
+        "LGTTP"
+      ],
+      "gaps": "神经及三角韧带为教学补充，内外侧入路须分开。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "分型名称及踝穴改变",
+          "shots": [
+            1,
+            2
+          ],
+          "detail": "01–02　双踝骨折形态、距骨移位与踝穴增宽方向，Lauge-Hansen、Weber 名称及与示意的关系。"
+        },
+        {
+          "subject": "两侧入路与危险区",
+          "shots": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detail": "02–06　体位、双侧切口与筋膜范围、腓浅神经保护及三角韧带位置。"
+        },
+        {
+          "subject": "复位次序及长度旋转",
+          "shots": [
+            7,
+            8,
+            9
+          ],
+          "detail": "07–09　先外后内的顺序、腓骨长度与旋转、钳尖受力、内踝对位、临时针位置和距骨回纳过程。"
+        },
+        {
+          "subject": "外踝钢板与拉力钉",
+          "shots": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "detail": "10–15　腓骨外侧板型与贴合、临时固定、拉力钉光杆和螺纹分区、锁定孔数量、轴线角度及深度。"
+        },
+        {
+          "subject": "内踝固定方式",
+          "shots": [
+            9,
+            16,
+            17
+          ],
+          "detail": "09、16–17　内踝双针转空心钉的选择、枚数、钉距、方向、长度、退针时机及关节面关系。"
+        },
+        {
+          "subject": "下胫腓联合处理",
+          "shots": [
+            18,
+            19
+          ],
+          "detail": "18–19　下胫腓联合评估方式和是否另行固定，未展示联合螺钉不代表处理结论。"
+        },
+        {
+          "subject": "踝穴位与正侧位判读",
+          "shots": [
+            7,
+            9,
+            11,
+            15,
+            16,
+            17,
+            18,
+            19,
+            22
+          ],
+          "detail": "07、09、11、15–19、22　正位、踝穴位、侧位投照方向，踝穴、距骨与内固定位置的判读标准。"
+        },
+        {
+          "subject": "关闭",
+          "shots": [
+            20,
+            21,
+            22
+          ],
+          "detail": "20–22　两处切口的深层、皮下与皮缘关闭方式和顺序，终态展示。"
+        }
+      ],
+      "checks": {
+        "ci": "草稿 #276 提交 d974e396 的 Vercel success。目标分支不触发主干 CI，未标完成。",
+        "geometry": {
+          "sampleCount": 2145,
+          "pairSamples": 275049,
+          "hz": 24,
+          "extraActionTimes": 274,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 12843,
+          "baseline": 0,
+          "requiredObserved": 69,
+          "forbiddenRules": 101,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.973,
+        "mobileFps": 59.946,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          49.4,
+          90.4
+        ],
+        "screenshots": [
+          132,
+          132
+        ],
+        "bytes": 18095,
+        "sharedBytes": 11140,
+        "netChange": 29235,
+        "newModelBytes": 0,
+        "modelTransfer": 4991816,
+        "transfer": 6694089,
+        "evidence": "docs/anatomy-fractures/fx-ankle-orif/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.75 秒。MP4 原始录屏含首尾就绪画面，76.167 秒、2285 帧，整段解码通过。",
+        "tha": {
+          "fps": [
+            59.407,
+            59.504
+          ],
+          "gap": [
+            169.9,
+            148
+          ],
+          "pixels": [
+            1,
+            2
+          ],
+          "identical": [
+            33,
+            38
+          ],
+          "evidence": "docs/anatomy-fractures/fx-ankle-orif/tha-regression/"
+        },
+        "videoCheck": "桌面教学预览 2,243 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
+      },
+      "blockers": [
+        "8 项待医学审核，特别是双侧处理顺序、螺钉布局和是否另行固定下胫腓联合。",
+        "Windows 基线的一项临时目录复制和六项浏览器换行差异未处理，主干 CI 未触发。"
+      ],
+      "renderedParts": [
+        "UM2",
+        "UM3",
+        "UM34",
+        "UM35",
+        "SKFT",
+        "NRSF",
+        "LGTTN",
+        "LGTTC",
+        "LGTTA",
+        "LGTTP",
+        "UM36"
+      ],
+      "approved": false,
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "scalpel",
+        "forceps",
+        "separator",
+        "hook",
+        "needle-holder",
+        "projection",
+        "fibula-plate",
+        "lag-screw",
+        "medial-set",
+        "pointed-clamp",
+        "k-wire",
+        "guide",
+        "drill",
+        "gauge",
+        "driver",
+        "cannulated",
+        "plate-chuck",
+        "plate-temp",
+        "locking-screw"
+      ],
+      "preview": "/anatomy?procedure=fx-ankle-orif",
+      "renderNotes": [
+        "双踝切口分别显露真实断面，独立临时针位保留至内踝逐钉。腓浅神经和三角韧带仅第 2 镜定位，双端随动不计算张力。",
+        "调整了外侧骨膜、复位钳、距骨运动和内踝第二孔测深尺。1、2、7、8、16、17 镜另测 120 Hz 共 2,778 姿态。",
+        "已修复切换双侧窗口时的倍率跳变，按单镜时长要求修订后完整重录。"
+      ]
+    },
+    {
+      "queue": 6,
+      "id": "fx-distal-radius-plate",
+      "zh": "桡骨远端骨折 · 掌侧锁定钢板内固定",
+      "en": "Distal radius fracture · volar locking plate",
+      "region": "腕部",
+      "side": "右",
+      "disease": "桡骨远端骨折",
+      "status": "半成品-待结构",
+      "shotCount": 21,
+      "duration": 73.99,
+      "pr": "https://github.com/heyiwei978-web/hajimi/pull/277",
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA23464",
+        "FMA23467",
+        "FMA23889"
+      ],
+      "gaps": "右桡骨 672 面，腕骨组合。缺正中神经、桡动脉、桡侧腕屈肌、旋前方肌及体表。补掌侧暴露、保护、覆盖和缝合。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "AO 名称与背侧成角",
+          "shots": [
+            1,
+            2,
+            3
+          ],
+          "detail": "01–03　AO 分型名称、背侧移位和餐叉样成角方向，骨折是否累及关节面。"
+        },
+        {
+          "subject": "Henry 入路和保护结构",
+          "shots": [
+            4
+          ],
+          "detail": "04　掌侧 Henry 入路及正中神经、桡动脉、桡侧腕屈肌与旋前方肌关系。缺少结构，需补分层显露和保护镜。"
+        },
+        {
+          "subject": "复位及临时固定",
+          "shots": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            17
+          ],
+          "detail": "05–09、17　牵引、掌屈尺偏和骨块复位的方向与次序，临时克氏针进出路径及关节面恢复。"
+        },
+        {
+          "subject": "钢板位置",
+          "shots": [
+            10,
+            14,
+            15,
+            16
+          ],
+          "detail": "10、14–16　掌侧钢板贴合、远端边界、暂固定点、近端孔位及与肌腱走行的关系。"
+        },
+        {
+          "subject": "排钉布局及长度",
+          "shots": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "detail": "11–16　远端排钉及近端锁定的枚数、孔位顺序、测深与长度选择。"
+        },
+        {
+          "subject": "方向与背侧皮质关系",
+          "shots": [
+            11,
+            12,
+            13,
+            20
+          ],
+          "detail": "11–13、20　远端螺钉与关节面、背侧皮质之间的实际关系及所需投照，不能用示意模型判定。"
+        },
+        {
+          "subject": "测量线与透视判定",
+          "shots": [
+            9,
+            18,
+            19,
+            20
+          ],
+          "detail": "09、18–20　正侧位投照、掌倾角和尺偏角的标志点、参考轴及复位判定。"
+        },
+        {
+          "subject": "覆盖与关闭",
+          "shots": [
+            21
+          ],
+          "detail": "21　旋前方肌能否覆盖、缝合边界和分层关闭顺序。缺少相应组织，需于终态前补镜。"
+        }
+      ],
+      "checks": {
+        "ci": "草稿 #277 提交 8a2453a8 的 Vercel success。目标分支不触发主干 CI，未标完成。",
+        "geometry": {
+          "sampleCount": 1970,
+          "pairSamples": 120255,
+          "hz": 24,
+          "extraActionTimes": 154,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 7245,
+          "baseline": 3940,
+          "requiredObserved": 23,
+          "forbiddenRules": 82,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.89,
+        "mobileFps": 60,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          93.9,
+          21.4
+        ],
+        "screenshots": [
+          100,
+          100
+        ],
+        "bytes": 16979,
+        "sharedBytes": 12173,
+        "netChange": 29152,
+        "newModelBytes": 0,
+        "modelTransfer": 837568,
+        "transfer": 2550055,
+        "evidence": "docs/anatomy-fractures/fx-distal-radius-plate/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "73.99 秒。MP4 原始录屏含首尾就绪画面，75.4 秒、2262 帧，整段解码通过。",
+        "tha": {
+          "fps": [
+            59.493,
+            59.655
+          ],
+          "gap": [
+            136.4,
+            118
+          ],
+          "pixels": [
+            2,
+            0
+          ],
+          "identical": [
+            24,
+            40
+          ],
+          "evidence": "docs/anatomy-fractures/fx-distal-radius-plate/tha-regression/"
+        },
+        "videoCheck": "桌面教学预览 2,220 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
+      },
+      "blockers": [
+        "缺正中神经、桡动脉、桡侧腕屈肌、旋前方肌和体表，未做掌侧分层和覆盖关闭。需同源组织和入路审定。",
+        "桡骨 672 面，螺钉方向、钉长和透视线不可用于临床判断，待独立医学审核。",
+        "主干 CI 不触发，基线存在 Windows 失败。"
+      ],
+      "renderedParts": [
+        "FMA23464",
+        "FMA23467",
+        "FMA23889",
+        "FMA9612",
+        "FMA23914"
+      ],
+      "approved": false,
+      "missingShots": [
+        "04 扩展为掌侧入路逐层显露、桡动脉和正中神经保护及旋前方肌处理。",
+        "21 前补旋前方肌覆盖、深层与皮缘关闭。"
+      ],
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "projection",
+        "volar-plate",
+        "reduction-wire",
+        "k-wire",
+        "plate-chuck",
+        "guide",
+        "drill",
+        "gauge",
+        "driver",
+        "plate-temp",
+        "locking-screw"
+      ],
+      "preview": "/anatomy?procedure=fx-distal-radius-plate",
+      "renderNotes": [
+        "沿用 BP3D4 同源右侧骨面，腕掌与远端同动。餐叉样和关节轮廓采自骨面，不虚构关节内骨折线或体表。",
+        "掌侧板、临时针与三爪夹头已核对，参考线随同一相机投影。腕掌和掌指原有 68 对相交面逐时点核对面号。"
+      ]
+    },
+    {
+      "queue": 7,
+      "id": "fx-proximal-humerus-plate",
+      "zh": "肱骨近端骨折 · 锁定钢板内固定",
+      "en": "Proximal humerus fracture · locking plate fixation",
+      "region": "肩部",
+      "side": "右",
+      "disease": "肱骨近端骨折",
+      "status": "半成品-待结构",
+      "shotCount": 22,
+      "duration": 74.93,
+      "pr": "https://github.com/heyiwei978-web/hajimi/pull/278",
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA23130",
+        "FMA13395",
+        "FMA13322"
+      ],
+      "gaps": "右肱骨 1600 面。缺三角肌、胸大肌、头静脉、腋神经及肱二头肌长头腱。补间隙、保护及关闭。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Neer 名称与骨折形态",
+          "shots": [
+            1,
+            2
+          ],
+          "detail": "01–02　Neer 两部分、三部分名称及所示外科颈和大结节断面、后上移位与骨干偏移方向。"
+        },
+        {
+          "subject": "血供和腋神经",
+          "shots": [
+            2,
+            3
+          ],
+          "detail": "02–03　头部血供与外科颈周围腋神经的风险区域。缺实际血管神经模型，不能由骨面推断。"
+        },
+        {
+          "subject": "入路与软组织保护",
+          "shots": [
+            3,
+            22
+          ],
+          "detail": "03、22　三角肌胸大肌间隙、头静脉牵开保护、结节间沟与肱二头肌长头腱、肩袖止点和关闭层次。"
+        },
+        {
+          "subject": "牵引与复位顺序",
+          "shots": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            19
+          ],
+          "detail": "04–09、19　牵引方向、撬拨支点、头颈对位与结节复位顺序，临时针位置、角度、深度和撤针时点。"
+        },
+        {
+          "subject": "钢板高度与板孔",
+          "shots": [
+            10,
+            16,
+            17,
+            18,
+            22
+          ],
+          "detail": "10、16–18、22　钢板与大结节、结节间沟和肩峰的空间关系，板型、高度、远端锁定孔布局与长度。"
+        },
+        {
+          "subject": "头内钉布局",
+          "shots": [
+            11,
+            12,
+            13,
+            14,
+            20,
+            21
+          ],
+          "detail": "11–14、20–21　各头内孔的导针、钻深、螺钉数目、发散方向、长度以及钉尖与关节面关系。"
+        },
+        {
+          "subject": "大结节缝线",
+          "shots": [
+            7,
+            8,
+            15
+          ],
+          "detail": "07–08、15　经骨与肌腱止点选择、结节缝线走向、牵引方向、钢板缝线孔位置及结扎顺序。"
+        },
+        {
+          "subject": "投照与复核",
+          "shots": [
+            6,
+            9,
+            11,
+            12,
+            13,
+            14,
+            20,
+            21
+          ],
+          "detail": "06、09、11–14、20–21　正位和轴位投照与体位、复位判定及关节内穿出所需的复核方向，示意图不得作结论。"
+        }
+      ],
+      "checks": {
+        "ci": "内容提交 aaee7b60 的 Vercel pending。目标分支不触发主干 CI，未标完成。",
+        "geometry": {
+          "sampleCount": 2065,
+          "pairSamples": 132308,
+          "hz": 24,
+          "extraActionTimes": 224,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 13928,
+          "baseline": 0,
+          "requiredObserved": 38,
+          "forbiddenRules": 94,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.932,
+        "mobileFps": 60,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          50.6,
+          23.1
+        ],
+        "screenshots": [
+          121,
+          121
+        ],
+        "bytes": 17083,
+        "sharedBytes": 19773,
+        "netChange": 36856,
+        "newModelBytes": 0,
+        "modelTransfer": 837568,
+        "transfer": 2570889,
+        "evidence": "docs/anatomy-fractures/fx-proximal-humerus-plate/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.93 秒。MP4 原始录屏含首尾就绪画面，76.333 秒、2290 帧，整段解码通过。",
+        "tha": {
+          "fps": [
+            59.267,
+            59.526
+          ],
+          "gap": [
+            185.2,
+            142.7
+          ],
+          "pixels": [
+            2,
+            1
+          ],
+          "identical": [
+            34,
+            38
+          ],
+          "evidence": "docs/anatomy-fractures/fx-proximal-humerus-plate/tha-regression/"
+        },
+        "videoCheck": "桌面教学预览 2,248 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
+      },
+      "blockers": [
+        "缺肩袖、肌间隙、头静脉、长头腱及神经血管，不能演示真实入路、缝线力学、肩袖固定或关闭。",
+        "经骨与肌腱止点选择、钢板高度、多方向锁钉和关节判读待审。",
+        "主干 CI 未触发，基线存在 Windows 失败。"
+      ],
+      "renderedParts": [
+        "FMA23130",
+        "FMA13395",
+        "FMA13322"
+      ],
+      "approved": false,
+      "missingShots": [
+        "02–03 补血供与腋神经、头静脉和长头腱保护，扩展为分层显露。",
+        "07–08、15 补肩袖止点及其与经骨牵引、板孔缝线的关系。",
+        "22 前补分层关闭和皮缘缝合。"
+      ],
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "projection",
+        "proximal-humerus-plate",
+        "fracture-lever",
+        "tuberosity-suture",
+        "reduction-wire",
+        "k-wire",
+        "plate-chuck",
+        "guide",
+        "drill",
+        "gauge",
+        "driver",
+        "plate-temp",
+        "locking-screw"
+      ],
+      "preview": "/anatomy?procedure=fx-proximal-humerus-plate",
+      "renderNotes": [
+        "三块独立刚体，扁头撬拨和经骨蓝色缝线随动。缝线双孔和外侧钢板贴合面单独核算。",
+        "调整第四孔后避开断缘，斜断床通道内一面单列。修复血肿靠近干段时穿入及穿线接缝短暂重叠。"
+      ]
+    },
+    {
+      "queue": 8,
+      "id": "fx-clavicle-plate",
+      "zh": "锁骨骨折 · 切开复位钢板内固定",
+      "en": "Clavicle fracture · open reduction and plate fixation",
+      "region": "肩带",
+      "side": "右",
+      "disease": "锁骨骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA13322",
+        "FMA13395"
+      ],
+      "gaps": "右锁骨 1146 面。缺颈阔肌、锁骨下束和胸膜顶。补浅层、深面危险区与关闭。",
+      "review": "pending",
+      "reviewCount": 7,
+      "reviewItems": [
+        {
+          "subject": "Robinson 名称与移位",
+          "shots": []
+        },
+        {
+          "subject": "手术指征措辞",
+          "shots": []
+        },
+        {
+          "subject": "入路与深面保护",
+          "shots": []
+        },
+        {
+          "subject": "复位及临时固定",
+          "shots": []
+        },
+        {
+          "subject": "钢板方位与贴合",
+          "shots": []
+        },
+        {
+          "subject": "螺钉数量、方向与钻孔深度",
+          "shots": []
+        },
+        {
+          "subject": "正位与头倾位判读",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 9,
+      "id": "fx-forearm-both-bone-plate",
+      "zh": "尺桡骨双骨折 · 切开复位钢板内固定",
+      "en": "Both-bone forearm fracture · open reduction and plate fixation",
+      "region": "前臂",
+      "side": "右",
+      "disease": "尺桡骨双骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA23464",
+        "FMA23467",
+        "FMA23130",
+        "FMA23889"
+      ],
+      "gaps": "右尺骨 834 面、桡骨 672 面。缺骨间膜、骨间神经和两侧肌间隙。补双切口、保护与关闭。",
+      "review": "pending",
+      "reviewCount": 7,
+      "reviewItems": [
+        {
+          "subject": "双骨移位与旋转示意",
+          "shots": []
+        },
+        {
+          "subject": "两处入路及间隙",
+          "shots": []
+        },
+        {
+          "subject": "复位顺序与桡骨弓",
+          "shots": []
+        },
+        {
+          "subject": "压缩方式",
+          "shots": []
+        },
+        {
+          "subject": "两钢板布局",
+          "shots": []
+        },
+        {
+          "subject": "孔位、钉数、方向深度",
+          "shots": []
+        },
+        {
+          "subject": "肘腕力线与活动范围",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 10,
+      "id": "fx-patella-tension-band",
+      "zh": "髌骨骨折 · 张力带钢丝内固定",
+      "en": "Patella fracture · tension band wiring",
+      "region": "膝部",
+      "side": "右",
+      "disease": "髌骨骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM2",
+        "UM4",
+        "UM6",
+        "UM13",
+        "UM14",
+        "SKKN"
+      ],
+      "gaps": "右髌骨 7380 面，缺独立髌支持带，不混用左膝。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "分型、移位与伸膝链",
+          "shots": []
+        },
+        {
+          "subject": "入路与关节面探查",
+          "shots": []
+        },
+        {
+          "subject": "复位及维持",
+          "shots": []
+        },
+        {
+          "subject": "克氏针平行布局和深度",
+          "shots": []
+        },
+        {
+          "subject": "钢丝路径与加压",
+          "shots": []
+        },
+        {
+          "subject": "折尾及埋入",
+          "shots": []
+        },
+        {
+          "subject": "屈伸与透视判读",
+          "shots": []
+        },
+        {
+          "subject": "支持带与术后活动措辞",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 11,
+      "id": "fx-calcaneus-plate",
+      "zh": "跟骨骨折 · 切开复位钢板内固定",
+      "en": "Calcaneal fracture · open reduction and plate fixation",
+      "region": "后足",
+      "side": "右",
+      "disease": "跟骨骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM35",
+        "UM34",
+        "UM67",
+        "SKFT",
+        "TNPL",
+        "TNPB",
+        "NRSU"
+      ],
+      "gaps": "跟骨 5672 面，缺后关节面独立软骨、完整皮瓣神经分支，腓骨肌腱只覆盖外踝以下。皮瓣精度待核。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Sanders 名称及塌陷",
+          "shots": []
+        },
+        {
+          "subject": "测量线与形态",
+          "shots": []
+        },
+        {
+          "subject": "外侧皮瓣和危险区",
+          "shots": []
+        },
+        {
+          "subject": "复位顺序及抬升",
+          "shots": []
+        },
+        {
+          "subject": "植骨与否",
+          "shots": []
+        },
+        {
+          "subject": "钢板与支撑排钉",
+          "shots": []
+        },
+        {
+          "subject": "载距突方向与深度",
+          "shots": []
+        },
+        {
+          "subject": "侧轴位投照与判定",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 12,
+      "id": "fx-pelvis-external-fixator",
+      "zh": "骨盆骨折 · 外固定支架固定",
+      "en": "Pelvic ring injury · external fixation",
+      "region": "骨盆",
+      "side": "双侧",
+      "disease": "骨盆环骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA16586",
+        "FMA16587",
+        "FMA16202"
+      ],
+      "gaps": "两侧髋骨及骶骨各 1600 面，缺同标本双侧组织、股外侧皮神经及针道皮肤。补小切口、避让及包扎。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "分型与损伤剪影",
+          "shots": []
+        },
+        {
+          "subject": "急诊和适应证措辞",
+          "shots": []
+        },
+        {
+          "subject": "入路与避让",
+          "shots": []
+        },
+        {
+          "subject": "合拢及容积示意",
+          "shots": []
+        },
+        {
+          "subject": "针数、方向和深度",
+          "shots": []
+        },
+        {
+          "subject": "夹具及连接顺序",
+          "shots": []
+        },
+        {
+          "subject": "正位与入口出口位判读",
+          "shots": []
+        },
+        {
+          "subject": "临时固定及后续治疗措辞",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    }
+  ],
+  "materials": "content/anatomy/fractures/instruments.json",
+  "tests": {
+    "unit": "Node 22 外置资源基线 532/533，首轮 553/554，均仅临时目录复制异常。后续新增线尾用例，22/22 定向通过。",
+    "browser": "基线与首例 144/150，6 项已有 Windows 复制换行差异。另测首例 2/2。",
+    "tha": "基线 59.159/59.407 fps，扩展后 59.202/59.407，调整进度文字后并行测试时 57.670/59.482。24 镜双端，详见 docs/anatomy-fractures/tha/。",
+    "midUnit": "第五例镜头过渡修正后、秒数微调前全仓复测 619/620。仍为 clinical-new-disease.test.js 退出 3221226505。"
+  },
+  "progress": [
+    "2026-12-30 02:16:25 UTC+8 · 完成 0，待医学审核 2，半成品 0，未开始 9。当前第 3 例 股骨干骨折。#258 Vercel success，#264 Vercel success，#268 Vercel success。均为图谱草稿，无主干 CI。1 号 59.986/59.999 fps、分镜 13887 B，2 号 59.987/60 fps、分镜 13850 B，新增模型 0 B。第 3 例末轮复验 59.959/60 fps、15,238 B，构建净增 36,311 B，无新增模型，89 项图谱测试通过。全髋 59.158/59.22 fps。工作树含本例分镜、登记、几何与截图待提交，无其他改动。"
+  ]
+}

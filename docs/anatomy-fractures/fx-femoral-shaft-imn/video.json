@@ -1,0 +1,66 @@
+{
+  "id": "fx-femoral-shaft-imn",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "股骨干骨折 · 顺行髓内钉内固定",
+    "url": "/assets/anatomy-procedure-fx-femoral-shaft-imn-4e8b27264a51bf42.json",
+    "sha256": "4e8b27264a51bf42690dd3a18108e9583347ec12707d07135597b44708754a28",
+    "shots": 22,
+    "duration": 74.75
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T18:14:32.113Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2285,
+          "seconds": 76.167,
+          "bytes": 27035456,
+          "sha256": "5ac8cb7e640f1dfeecc4480baeff49d2c098082d106b402824edf5a2310f0f9f"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2285,
+          "seconds": 76.167,
+          "bytes": 17113853,
+          "sha256": "024798737a2b2c885d311d328a8aa9bb3c52906746fa3fad13b9ae9eca16b165"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 22,
+      "elapsedMs": 74768.7
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T18:16:02.997Z"
+}

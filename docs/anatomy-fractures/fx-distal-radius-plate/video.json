@@ -1,0 +1,66 @@
+{
+  "id": "fx-distal-radius-plate",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "桡骨远端骨折 · 掌侧锁定钢板内固定",
+    "url": "/assets/anatomy-procedure-fx-distal-radius-plate-4874334489e434ff.json",
+    "sha256": "4874334489e434ffad68424b4ef394278165246ce7ad1b112b1b1311876494be",
+    "shots": 21,
+    "duration": 73.99
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T19:29:31.635Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2262,
+          "seconds": 75.4,
+          "bytes": 25448956,
+          "sha256": "554e65f8af9ed6dab69d111219e3986261705b7f0ae234b3e5310260b04f9bc5"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2262,
+          "seconds": 75.4,
+          "bytes": 17278009,
+          "sha256": "0e792916fb9d50b2079342d0ebd5700ad01c262a24197aa5e495a1c4b71b2fae"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 21,
+      "elapsedMs": 74000.1
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T19:31:01.965Z"
+}
