@@ -7,6 +7,28 @@ import {build,outsideRepo} from '../scripts/build-book-index.mjs';
 import {cleanText,passages} from '../scripts/book-passages.mjs';
 import {SHARDS,shard,terms} from '../api/_book-terms.js';
 import {createBookSearch} from '../api/_book-search.js';
+import {extractAnswer} from '../api/_book-answer.js';
+
+test('book index: retain decimal dimensions and flag fragments and merged tables for review',async()=>{
+  for (const prefix of ['', '<!-- page: 4 -->\n']) {
+    const limit = prefix ? 1450 : 1200;
+    for (const start of [900,limit-1,limit-2,limit-3,limit-4,limit-5,limit-6]) {
+      const text='纸'.repeat(start)+'3.5 cm'+'环'.repeat(600);
+      const {chunks}=passages(prefix+text,'markdown');
+      assert.ok(chunks.some(c=>c.text.includes('3.5 cm')));
+      assert.equal(chunks.map(c=>c.text).join(''),text);
+      assert.ok(chunks.every(c=>c.reviewOnly && c.text.length<=1450));
+    }
+  }
+  const {chunks}=passages('<table><tr><th colspan="2">折纸</th><th>长度</th></tr>'+
+    '<tr><td rowspan="2">星</td><td>蓝</td><td>3.5 cm</td></tr>'+
+    '<tr><td>红</td><td>7 cm</td></tr></table>','markdown');
+  assert.match(chunks[0].text,/折纸 \|  \| 长度/);
+  assert.match(chunks[0].text,/\n \| 红 \| 7 cm/);
+  assert.ok(chunks[0].reviewOnly);
+  const result=await extractAnswer('折纸',chunks,{}, {env:{}});
+  assert.equal(result.items.length,0);
+});
 
 test('book index: page markers, estimates, Markdown/HTML tables, formulae and source glyphs',()=>{
   const md = ['# 星星试验册','<!-- page: 7 -->','## 手工组','| 颜色 | 数量 |','| --- | --- |',

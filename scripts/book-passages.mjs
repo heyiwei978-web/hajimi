@@ -22,20 +22,45 @@ function cell(value) {
 
 function tableRows(raw) {
   const rows = [];
+  const occupied = [];
   for (const [,row] of raw.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
-    const fields = Array.from(row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi), m => cell(m[1]));
+    const fields = [];
+    // 合并区域只保留空位，不推测或复制数值。限制异常 OCR 属性的影响。
+    for (const [,attrs,value] of row.matchAll(/<t[dh]\b([^>]*)>([\s\S]*?)<\/t[dh]>/gi)) {
+      const width = Math.min(128,Number(attrs.match(/\bcolspan\s*=\s*["']?(\d+)/i)?.[1]) || 1);
+      const height = Number(attrs.match(/\browspan\s*=\s*["']?(\d+)/i)?.[1]) || 1;
+      while (occupied[fields.length]>0) fields.push('');
+      for (let i=0;i<width;i++) {
+        occupied[fields.length] = height;
+        fields.push(i===0 ? cell(value) : '');
+      }
+    }
+    for (let i=0;i<occupied.length;i++) if (occupied[i]>0) occupied[i]--;
     if (fields.some(Boolean)) rows.push(fields.join(' | '));
   }
   if (rows.length) return rows;
   return raw.split(/\r?\n/).map(t => t.trim()).filter(t => t && !/^[\s|:-]+$/.test(t)).map(cell);
 }
 
+function cutPoint(text,limit) {
+  // 英文句点可能是小数点。强制切段时向前避开数字、范围及其单位。
+  const floor = Math.floor(limit*0.55);
+  for (let i=limit-1;i>=floor;i--) {
+    if (/[。！？；\n]/.test(text[i]) || (text[i]==='.' && /\s/.test(text[i+1]) && !/\d/.test(text[i-1]))) return i+1;
+  }
+  const window = text.slice(floor,limit+64);
+  const measures = /[<>≤≥±+−-]?[0-9０-９]+(?:[.,．:/～~–—×±−-][0-9０-９]+)*[ \t]*(?:[a-zA-Zμµ°℃%％²³/]+|毫米|厘米|千克|毫升|小时|分钟|毫克)?/gu;
+  for (const match of window.matchAll(measures)) {
+    const start=floor+match.index;
+    if (start<limit && start+match[0].length>limit) return start;
+  }
+  return /[\uD800-\uDBFF]/.test(text[limit-1]) ? limit-1 : limit;
+}
+
 function* pieces(value, limit) {
   let rest = value;
   while (rest.length > limit) {
-    const cut = rest.slice(0,limit).search(/[。！？；\n.][^。！？；\n.]*$/);
-    let n = cut >= limit * 0.55 ? cut + 1 : limit;
-    if (/[\uD800-\uDBFF]/.test(rest[n-1])) n--;
+    const n = cutPoint(rest,limit);
     yield rest.slice(0,n).trim();
     rest = rest.slice(n).trim();
   }
@@ -57,7 +82,7 @@ function markdownPages(data) {
         pages.push(current);
         position = 0;
       }
-      current.blocks.push({...block,content});
+      current.blocks.push({...block,content,split:split && block.content.length>1200});
       position += content.length;
     }
   }
@@ -126,25 +151,27 @@ export function passages(data, format) {
   const pdf = format === 'mineru';
   const pages = pdf ? minerPages(data) : markdownPages(data);
   const chunks = [], issues = [], path = [];
-  let buffer = [], length = 0, start, end, kind, pendingTitle;
+  let buffer = [], length = 0, start, end, kind, pendingTitle, reviewOnly=false;
   function flush() {
     const text = buffer.join('\n').trim();
     if (text) {
       const printed = start.printed && end.printed && start.printed-end.printed === start.number-end.number;
       chunks.push({section:path.filter(Boolean), start:start.number, end:end.number,
         pageKind:pdf ? 'pdf' : start.estimate ? 'estimate' : 'marked',
-        ...(printed ? {printed:[start.printed,end.printed]} : {}), kind, text});
+        ...(printed ? {printed:[start.printed,end.printed]} : {}), ...(reviewOnly ? {reviewOnly:true} : {}), kind, text});
     }
     buffer = [];
     length = 0;
   }
-  function add(text,page,type) {
+  function add(text,page,type,needsReview=false) {
+    const review = needsReview || text.length>MAX;
     for (const part of pieces(text,MAX)) {
-      if (kind !== type || length+part.length+1 > MAX || length >= TARGET ||
+      if (kind !== type || reviewOnly!==review || length+part.length+1 > MAX || length >= TARGET ||
           (start && (page.number-start.number > 2 || page.number < end.number || page.estimate !== start.estimate))) flush();
       if (!buffer.length) start = page;
       end = page;
       kind = type;
+      reviewOnly = review;
       buffer.push(part);
       length += part.length+1;
     }
@@ -179,11 +206,13 @@ export function passages(data, format) {
         const header = [caps,rows.shift()].filter(Boolean).join('\n');
         if (header.length > 600) warn('表头过长，续段保留前 600 字');
         let group = header;
-        const repeat = header.slice(0,600);
+        const repeat = header.length>600 ? header.slice(0,cutPoint(header,600)) : header;
+        const review = header.length>600 || rows.some(row=>row.length>MAX-repeat.length-1) ||
+          /\b(?:row|col)span\s*=\s*["']?(?!1\b)\d/i.test(block.content || '');
         for (const row of rows) {
           for (const part of pieces(row,MAX-repeat.length-1)) {
             if (group.length+part.length+1>MAX) {
-              add(group,pg,'table');
+              add(group,pg,'table',review);
               flush();
               group = repeat;
             }
@@ -191,7 +220,7 @@ export function passages(data, format) {
           }
         }
         if (group) {
-          add(group,pg,'table');
+          add(group,pg,'table',review);
           flush();
           readable = true;
           pendingTitle = null;
@@ -204,7 +233,7 @@ export function passages(data, format) {
       if (!text) continue;
       readable = true;
       pendingTitle = null;
-      add(text,pg,block.type === 'ref_text' || block.type === 'index' ? 'reference' : 'text');
+      add(text,pg,block.type === 'ref_text' || block.type === 'index' ? 'reference' : 'text',block.split);
     }
     if (!readable) warn('无可检索正文或图注');
   }

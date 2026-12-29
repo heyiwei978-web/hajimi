@@ -80,13 +80,14 @@
     el('List').replaceChildren();
     el('Results').hidden=false;
     el('Sources').hidden=!rows.length;
-    el('AI').hidden=!rows.some(r=>!['heading','reference'].includes(r.kind));
+    el('AI').hidden=!rows.some(r=>!r.reviewOnly && !['heading','reference'].includes(r.kind));
     const targets = new Map();
     for (const [i,row] of rows.entries()) {
       const [book,path,pages] = citation(row);
       const details = node('details');
       const summary = node('summary');
       const label = [pages,row.kind==='table' ? '表格' : '',row.expanded.length ? '含形近字匹配' : ''].filter(Boolean);
+      if (row.reviewOnly) label.push(row.kind==='table' ? '合并单元格或长行，请核对原表' : '长段分块，请核对上下文');
       summary.append(node('strong','['+(i+1)+'] '+book),node('span',path),node('span',label.join(' · '),'bs-meta'));
       details.append(summary,node('div',row.text,'bs-copy'));
       el('List').append(details);
@@ -103,10 +104,13 @@
       return;
     }
     if (!data.items) {
-      area.append(node('p','展开下方出处查阅原文。使用 AI 会向已配置的服务发送问题和命中片段，可能产生费用。','ml-hero-lead'));
+      const hint = el('AI').hidden ? '请展开下方出处并核对原书。本次结果没有可直接摘录的段落。' :
+        '展开下方出处查阅原文。使用 AI 会向已配置的服务发送问题和命中片段，可能产生费用。';
+      area.append(node('p',hint,'ml-hero-lead'));
       return;
     }
     area.append(node('p','AI 选句与归类可能有误。不同来源分别列出，点击出处核对上下文。','ml-hero-lead'));
+    if (data.rows.some(r=>r.reviewOnly)) area.append(node('p','标记为需核对的段落和表格未参与 AI 摘录。','ml-hero-lead'));
     for (const topic of ['适应症','禁忌症','手术方案','其他要点']) {
       const items = data.items.filter(item=>item.topic===topic);
       if (!items.length && !data.missing.includes(topic)) continue;

@@ -84,7 +84,8 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     if (!answer) return {rows};
     if (confirmAI!==true) throw new ContentError(400,'请先确认发送检索片段及 AI 调用费用');
     const result = await extractAnswer(question,rows,req,{env,fetchImpl,quota,timeoutMs});
-    return {rows,...result,message:result.items.length ? '' : EMPTY_RESULT};
+    const empty = rows.some(row=>row.reviewOnly) ? '未找到可直接摘录的答案，请核对标记的原文。' : EMPTY_RESULT;
+    return {rows,...result,message:result.items.length ? '' : empty};
   }
   return {list,query,part,commit};
 }

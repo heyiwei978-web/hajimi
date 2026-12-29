@@ -17,7 +17,7 @@ function evidence(row) {
 }
 
 export async function extractAnswer(question,rows,req,{env,fetchImpl,quota,timeoutMs=AI_TIMEOUT_MS}) {
-  const sources = rows.filter(row=>!['reference','heading'].includes(row.kind)).map(evidence);
+  const sources = rows.filter(row=>!row.reviewOnly && !['reference','heading'].includes(row.kind)).map(evidence);
   if (!sources.length) return {items:[],missing:[]};
   const config = aiConfig(env);
   if (!config) throw new ContentError(503,'尚未配置 AI 接口，仍可查阅原文');
