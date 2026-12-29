@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {createExposure} from './anatomy-exposure.mjs';
 import {instrument} from './anatomy-instruments.mjs';
 import {finish, lights, motionFinish} from './anatomy-studio.mjs';
 import {procedureSurfaces} from './anatomy-viewer.mjs';
@@ -621,6 +622,10 @@ export async function createStage(board, model, canvas, svg, signal, ui) {
   }
   const sources = await procedureSurfaces(model, ids, signal, ui.progress);
   const {scene, pose, nodes} = assembly(board, sources);
+  const atlas = new T.Group();
+  atlas.add(...scene.children);
+  scene.add(atlas);
+  let exposure;
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 1, 4800);
   scene.add(camera);
   const shadows = lights(renderer, camera);
@@ -658,10 +663,30 @@ export async function createStage(board, model, canvas, svg, signal, ui) {
       renderer.setPixelRatio(ratio);
       renderer.setSize(w, h, false);
     }
-    const names = pose(shot, fraction, trial, playing && tier >= 2);
-    if (ui.tools.textContent !== names) ui.tools.textContent = names;
+    const age = fraction*shot.seconds;
     const [x,y,z,v,u,azimuth,elevation] = cameraFrame(board.shots, board.shots.indexOf(shot), fraction);
     const {yaw,pitch,scale} = view(azimuth,elevation);
+    const active = shot.exposure !== undefined;
+    const clock = shot.exposure+age;
+    const reveal = active && clock < .44;
+    atlas.visible = !active || reveal;
+    if (exposure) exposure.root.visible = active && !reveal;
+    let labels = shot.labels;
+    let names = '';
+    if (atlas.visible) {
+      names = reveal ? pose(board.shots[5],1) : pose(shot,fraction,trial,playing && tier >= 2);
+    }
+    if (active) {
+      if (!exposure) {
+        exposure = createExposure(board,sources,nodes.get('diseased').surfaces[0].mesh.geometry);
+        scene.add(exposure.root);
+      }
+      exposure.root.visible = !reveal;
+      const frame = exposure.update(clock,playing && tier>=2,yaw===azimuth && pitch===elevation);
+      names = frame.tools;
+      labels = frame.labels;
+    }
+    if (ui.tools.textContent !== names) ui.tools.textContent = names;
     const span = Math.max(v,u*h/w)/scale;
     camera.top = span/2;
     camera.bottom = -span/2;
@@ -671,13 +696,26 @@ export async function createStage(board, model, canvas, svg, signal, ui) {
     const focus = vec([x,y,z]);
     camera.position.setFromSphericalCoords(1600, (90-pitch)*rad, yaw*rad).add(focus);
     camera.lookAt(focus);
+    if (active) {
+      const tilt = blend(36,50,smooth(clamp((w/h-.66)/.68)));
+      camera.rotateZ(tilt*rad*smooth(clamp(clock/.82))*(1-smooth(clamp((clock-7)/.86))));
+    }
     camera.updateMatrixWorld();
     renderer.render(scene, camera);
-    const age = fraction*shot.seconds;
+    // Establish the intact skin over the preceding atlas view before the
+    // blade arrives. No crossfade, opacity track or clipping during cutting.
+    if (reveal) {
+      atlas.visible = false;
+      exposure.root.visible = true;
+      renderer.setScissorTest(true);
+      renderer.setScissor(0,0,w*smooth(clock/.44),h);
+      renderer.render(scene,camera);
+      renderer.setScissorTest(false);
+    }
     const phase = 1-(1-clamp((age-.32)/.3))**3;
     const exit = playing ? 1-smooth(clamp((age-shot.seconds+.19)/.19)) : 1;
     svg.setAttribute('opacity', phase*(shot === board.shots.at(-1) ? 1 : exit));
-    annotate(shot.labels, w, h, phase);
+    annotate(labels, w, h, phase);
     canvas.dataset.frame = shot.title;
   }
   return {draw};

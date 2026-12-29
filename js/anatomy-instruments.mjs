@@ -54,7 +54,7 @@ function plate(points, thickness, bevel, slots = []) {
 }
 
 const rounded = x => Math.sign(x)*Math.pow(Math.abs(x), .46);
-function ribbon(path, side, width, depth) {
+export function ribbon(path, side, width, depth) {
   const curve = new T.CatmullRomCurve3(path.map(p => new T.Vector3(...p)));
   const samples = curve.getPoints(40);
   const cross = new T.Vector3(...side);

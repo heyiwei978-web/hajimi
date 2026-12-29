@@ -17,18 +17,28 @@ test('学习 → 骨科解剖 → 全髋置换，触屏目录、字幕、暂停�
     await page.locator('a[href="/anatomy"]').tap();
     const link = page.locator('.ana-movie[href="/anatomy?procedure=tha"]');
     await link.waitFor();
-    assert.ok(!files.some(f => /anatomy-(procedure|player|stage|instruments|studio)-/.test(f)));
+    assert.ok(!files.some(f => /anatomy-(procedure|player|stage|instruments|studio|tissue|exposure)-/.test(f)));
     await link.tap();
     await page.waitForURL('**/anatomy?procedure=tha');
     await page.locator('#movieCanvas[data-frame]').waitFor({timeout: 60000});
     assert.equal(await page.locator('#movieStatus').textContent(), '');
-    assert.equal(await page.locator('#endTime').textContent(), '01:29');
+    assert.equal(await page.locator('#endTime').textContent(), '01:32');
     assert.equal(await page.locator('#movieSteps button').count(), 24);
     assert.ok(await page.evaluate(() => document.querySelector('#procedure').scrollWidth <= innerWidth));
     await page.locator('#playMovie').tap();
     await page.waitForFunction(() => document.querySelector('#movieTime').valueAsNumber > .05);
     await page.locator('#playMovie').tap();
     assert.equal(await page.locator('#playMovie').getAttribute('aria-label'), '播放');
+    for (const [second,title,label] of [
+      ['22.2','显露切口','切口'],['26','脂肪与深筋膜','深筋膜'],
+      ['27.35','脂肪与深筋膜','肌间隙'],['30.7','牵开与显露','内侧血管神经 · 投影'],
+      ['33.2','切开关节囊','关节液'],['35.2','切开关节囊','股骨头'],
+      ['24.45','显露切口','皮下脂肪']
+    ]) {
+      await page.locator('#movieTime').fill(second);
+      assert.equal(await page.locator('#shotTitle').textContent(),title);
+      assert.ok((await page.locator('#movieLabels text[visibility="visible"]').allTextContents()).includes(label));
+    }
     await page.locator('#openShots').tap();
     await page.locator('#movieSteps button').nth(13).tap();
     assert.equal(await page.locator('#movieCanvas').getAttribute('data-frame'), '植入金属臼杯');
@@ -59,7 +69,7 @@ test('学习 → 骨科解剖 → 全髋置换，触屏目录、字幕、暂停�
     assert.equal(await page.locator('#shotCount').textContent(),'15 / 24');
     await page.locator('#playMovie').tap();
     await page.waitForFunction(() => document.querySelector('#shotCount').textContent==='16 / 24');
-    await page.locator('#movieTime').fill('89');
+    await page.locator('#movieTime').fill('92.75');
     assert.equal(await page.locator('#shotCount').textContent(), '24 / 24');
     assert.equal(await page.locator('#playMovie').getAttribute('aria-label'), '重播');
     await page.locator('#movieInfo').tap();
