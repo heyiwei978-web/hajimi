@@ -1,0 +1,317 @@
+{
+  "id": "fx-femoral-neck-cannulated-screw",
+  "review": "pending",
+  "signedOff": false,
+  "scope": "可见教学网格的离散三角面接触检查。模型、分型、动作和允许接触仍待医学审核。",
+  "duration": 74.7,
+  "shots": 22,
+  "hz": 24,
+  "extraActionTimes": 151,
+  "sampling": "每镜从起点按固定间隔取样，另加中点、交界两侧、接触规则边界、动作时刻与末帧。重合时刻只计一次。",
+  "sampleCount": 2056,
+  "shotSamples": {
+    "1": 148,
+    "2": 73,
+    "3": 93,
+    "4": 88,
+    "5": 100,
+    "6": 93,
+    "7": 81,
+    "8": 111,
+    "9": 81,
+    "10": 81,
+    "11": 81,
+    "12": 61,
+    "13": 147,
+    "14": 103,
+    "15": 83,
+    "16": 83,
+    "17": 83,
+    "18": 88,
+    "19": 73,
+    "20": 102,
+    "21": 121,
+    "22": 82
+  },
+  "maxStepSeconds": 0.041666667,
+  "pairSamples": 109147,
+  "reusedPairSamples": 73445,
+  "assemblies": 56,
+  "members": 172,
+  "zeroAreaMembers": 29,
+  "excluded": "按 partOf 组装，保留面号并排除零面积三角形。无角色的两条发光轮廓标记单列。",
+  "skipped": [
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.083333333,
+      "last": 5.75,
+      "samples": 118
+    },
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.083333333,
+      "last": 5.75,
+      "samples": 118
+    }
+  ],
+  "coverageFailures": [],
+  "missingCoreCategories": [],
+  "contactCheckPassed": true,
+  "counts": {
+    "expected": 9463,
+    "baseline": 4112,
+    "unclassified": 0,
+    "abnormal": 0
+  },
+  "categories": {
+    "bone-bone": {
+      "pairSamples": 1065,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-fragment": {
+      "pairSamples": 4822,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-instrument": {
+      "pairSamples": 4456,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-other": {
+      "pairSamples": 57,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-suture": {
+      "pairSamples": 930,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-tissue": {
+      "pairSamples": 8974,
+      "baselineEvents": 2056,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-fragment": {
+      "pairSamples": 2056,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-instrument": {
+      "pairSamples": 8202,
+      "baselineEvents": 0,
+      "expectedEvents": 4528,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-other": {
+      "pairSamples": 114,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-suture": {
+      "pairSamples": 1860,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-tissue": {
+      "pairSamples": 14398,
+      "baselineEvents": 2056,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-bone": {
+      "pairSamples": 5679,
+      "baselineEvents": 0,
+      "expectedEvents": 3593,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-implant": {
+      "pairSamples": 1727,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-instrument": {
+      "pairSamples": 3429,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-suture": {
+      "pairSamples": 2790,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-tissue": {
+      "pairSamples": 5238,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-instrument": {
+      "pairSamples": 4544,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-other": {
+      "pairSamples": 228,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-suture": {
+      "pairSamples": 888,
+      "baselineEvents": 0,
+      "expectedEvents": 58,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-tissue": {
+      "pairSamples": 10682,
+      "baselineEvents": 0,
+      "expectedEvents": 360,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "other-tissue": {
+      "pairSamples": 57,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "suture-suture": {
+      "pairSamples": 2361,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "suture-tissue": {
+      "pairSamples": 5580,
+      "baselineEvents": 0,
+      "expectedEvents": 924,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "tissue-tissue": {
+      "pairSamples": 19010,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    }
+  },
+  "counting": "pairSamples 为对象对在全部姿态中的检查组次。事件按时刻、对象对及规则类别计数。三角面对数另列。",
+  "references": [
+    {
+      "a": "cartilage",
+      "b": "head",
+      "trianglePairs": 21,
+      "samples": 2056,
+      "identicalEverySample": true,
+      "facePairsSha256": "24cf7d2b7c9ef38f6e08fa31910a2530f27bb0b3a87010b8192d81b1c2085d84",
+      "explanation": "UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。"
+    },
+    {
+      "a": "cartilage",
+      "b": "pelvis",
+      "trianglePairs": 1474,
+      "samples": 2056,
+      "identicalEverySample": true,
+      "facePairsSha256": "ca54fe6029cceb249ba004b79d5d8dfa1d8b0c0c1381ec9c1908664bfc8d840a",
+      "explanation": "UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。"
+    }
+  ],
+  "requiredAndObserved": 70,
+  "forbidden": 15,
+  "reviewRules": 68,
+  "classification": {
+    "baseline": "原始 UM 接触，按顶点对应和面号逐对核验。",
+    "expected": "按阶段、器械工作端、组织条带或植入通道限制的教学接触，原因和时间逐行列在 contacts.csv。待医学审核。",
+    "unclassified": "实体对未登记，须检查。",
+    "abnormal": "禁碰、越过窗口、超出允许面区或基线面发生变化。"
+  },
+  "pairDetails": {
+    "file": "contacts.csv",
+    "rows": 199,
+    "note": "按镜号、实体对、规则与分类汇总。第一次和最后一次检出不能代表连续接触。规则序号按 known 后接 review，从零起。"
+  },
+  "method": "检查器按实际 GLB、校正数据、变形顶点和 Three.js 世界矩阵采样。使用包围盒筛选和 libigl / CGAL 表面三角形精检。",
+  "limitations": [
+    "只检查已建模且同一姿态可见的不同实体。切口是局部放大示意，未覆盖导针穿越整肢软组织。",
+    "未判断完全包埋、同一实体内部、自交、两次采样之间的运动及着色器裁剪。",
+    "针、钻、钉的指定面区允许预期接触。几何结果不能证明轨迹、深度、功能或医疗安全。"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "libigl": "2.6.1",
+    "numpy": "2.2.6",
+    "node": "v26.13.1",
+    "threeRevision": "180"
+  },
+  "inputs": {
+    "boardSha256": "c5d140f344cfc3a986044bd5b9fc9811a9dd2d9cecbdc1ec59a0ed2e6377338b",
+    "poseSha256": "0f6f8da804b3160b8c1d45b8c4b4739904f210e781bdd1ce68e308c3278ac67c",
+    "overlaySha256": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03",
+    "modulesSha256": {
+      "anatomy-fracture-bone.mjs": "b84c2efa3ea0ae8f95125caabef3bfc18214163e178805544ee2023af7031db8",
+      "anatomy-fracture-window.mjs": "87904b8db61e6c54c743bb6fc840e1c5e9d4866214eb672f4b425b42a6305843",
+      "anatomy-fracture-rig.mjs": "a69e6b88452097fa0432d8ba8448a391c33596251957e3c2d7c787cdc90028c9",
+      "anatomy-fracture-screws.mjs": "d69a5d14ee584cadec3c4a90672069bbd00973a02f822a95d69ffaa74c55ab25",
+      "anatomy-instruments.mjs": "340ed5bf4df5535825ac9ce8c1148c9264b5d337c1791e125d74029318b986c1",
+      "anatomy-transport.mjs": "e09c69d7eb26518c25f2bb3f9359e6ffc6c2b4361e5a8bb6f2588d99951fdf97"
+    },
+    "policies": [
+      {
+        "name": "fx-femoral-neck-cannulated-screw-known.json",
+        "sha256": "22f06b410bf0e065d77c978c6cf68040f4a21f1a8f0619c305e1aecbbc3ec0b4",
+        "count": 17,
+        "changed": []
+      },
+      {
+        "name": "fx-femoral-neck-cannulated-screw-review.json",
+        "sha256": "ce43b1021f7c9d58afe2ec856e8d53548ec8bff2807bca6d6fe3d1a7abe126c7",
+        "count": 68,
+        "changed": []
+      }
+    ],
+    "sampleStreamSha256": "1072d6484d58d3ec87871775a50b74cc8e90fd376c6fbee05e8725c537ae692c"
+  },
+  "rerun": "按 scripts/anatomy/fractures/README.txt 使用同名分镜、known 和 review 两份规则，24 Hz 加动作边界，开启 --all-faces。"
+}

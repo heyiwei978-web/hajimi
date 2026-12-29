@@ -544,7 +544,7 @@ function annotations(svg, nodes, camera) {
 
 // Interaction holds the chosen orbit and magnification, while the target
 // continues to follow the operation. Only an explicit reset rejoins the cut.
-function navigation(canvas, reset, refresh) {
+export function navigation(canvas, reset, refresh) {
   const contacts = new Map();
   let manual, home, last;
   function apply(yaw, pitch) {
