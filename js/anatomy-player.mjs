@@ -6,10 +6,15 @@ export function timeline(shots) {
     duration += shot.seconds;
     return start;
   });
+  // Range controls step by .01 s. Remove only floating-point accumulation
+  // at that boundary so a seek to the last tick also offers replay.
+  const end = Math.round(duration * 100) / 100;
+  if (Math.abs(duration - end) < 1e-9) duration = end;
   function frame(elapsed) {
     const time = Math.min(duration, Math.max(0, elapsed));
     const index = starts.findLastIndex(start => time >= start);
-    return {time, index, fraction: (time - starts[index]) / shots[index].seconds};
+    const fraction = time === duration ? 1 : (time - starts[index]) / shots[index].seconds;
+    return {time, index, fraction};
   }
   return {starts, duration, frame};
 }
