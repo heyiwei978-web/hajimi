@@ -22,5 +22,11 @@
   "calcaneal-fracture",
   "pelvic-fracture",
   "shoulder-dislocation",
-  "achilles-tendon-rupture"
+  "achilles-tendon-rupture",
+  "carpal-tunnel-syndrome",
+  "hallux-valgus",
+  "scoliosis",
+  "thoracolumbar-fracture",
+  "acetabular-fracture",
+  "humeral-shaft-fracture"
 ]

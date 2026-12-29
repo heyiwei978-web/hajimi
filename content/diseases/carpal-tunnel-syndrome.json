@@ -1,0 +1,33 @@
+{
+  "id": "carpal-tunnel-syndrome",
+  "name": "腕管综合征",
+  "english": "Carpal Tunnel Syndrome",
+  "category": "手外科",
+  "site": "腕",
+  "aliases": [
+    "CTS"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "腕管综合征"
+}

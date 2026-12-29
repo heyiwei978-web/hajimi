@@ -1,0 +1,34 @@
+{
+  "id": "thoracolumbar-fracture",
+  "name": "胸腰椎骨折",
+  "english": "Thoracolumbar Spine Fracture",
+  "category": "骨折",
+  "site": "脊柱",
+  "aliases": [
+    "胸腰段脊柱骨折",
+    "Thoracolumbar Fracture"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "胸腰椎骨折"
+}
