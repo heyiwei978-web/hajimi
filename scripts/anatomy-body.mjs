@@ -158,6 +158,25 @@ export function publishRegional(emit, reference) {
       if (alpha !== 100) p.alpha = alpha;
     }
   }
+  for (const prefix of ['','comparison/']) {
+    const file = prefix + 'course-flags.json';
+    if (!existsSync(new URL(file, root))) continue;
+    const byId = new Map(index.parts.map(p => [p.id,p]));
+    for (const [key, course] of Object.entries(JSON.parse(read(file)))) {
+      const p = byId.get(key);
+      if (!p || !['vessel','nerve'].includes(p.layer) || (p.stage === 'comparison') !== !!prefix) {
+        throw new Error('Invalid route note ' + key);
+      }
+      for (const variant of ['source','display']) {
+        const links = course[variant];
+        if (!Array.isArray(links) || links.length !== 2 || links.some((ids,i) =>
+          !Array.isArray(ids) || new Set(ids).size !== ids.length || ids.some(id =>
+            byId.get(id)?.layer !== (i ? 'muscle' : 'bone') ||
+            (byId.get(id).stage === 'comparison') !== !!prefix))) throw new Error('Invalid contact ' + key);
+      }
+      p.course = course;
+    }
+  }
   if (existsSync(new URL('review-notes.json', root))) {
     const cautions = JSON.parse(read('review-notes.json'));
     for (const p of index.parts) {

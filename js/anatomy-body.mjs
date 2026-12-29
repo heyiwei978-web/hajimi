@@ -39,7 +39,7 @@ const companionPresets = [
   ['trunk3','胸腹与背部',['wall3','dorsal3','chest3','pelvis3','spine3','thorax3','shoulder3','humerus3']],
   ['lungs3','肺叶与气道',['lungs3']],
   ['viscera3','胸腹脏器',['lungs3','viscera3']],
-  ['chest3','胸廓与肺叶',['lungs3','thorax3','spine3','chest3','shoulder3']]
+  ['chest3','胸廓与肺叶',['lungs3','thorax3','spine3','chest3','shoulder3','humerus3']]
 ];
 const tissue = {
   combined: p => !['skin','organ'].includes(p.layer),
@@ -339,7 +339,15 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     } else if (['vessel','nerve'].includes(p.layer)) {
       if (p.routeShiftMm && mode === 'display') {
         notes.push('静脉展示面局部让位，最大位移约 ' + p.routeShiftMm.toFixed(2) + ' mm，可切换源面。交会和连续性待复核。');
-      } else notes.push('按源面显示，交会、分支及连续性待复核。');
+      } else notes.push(peer(p) ? '按基准面显示，边界待复核。' : '按源面显示，交会、分支及连续性待复核。');
+      const nearby = p.course?.[mode];
+      if (nearby) {
+        const [bones,muscles] = nearby;
+        const names = ids => ids.slice(0,3).map(id => byId.get(id).zh).join('、') +
+          (ids.length > 3 ? '等 ' + ids.length + ' 项' : '');
+        if (bones.length) notes.push('与骨面相交（' + names(bones) + '），请核对分支与骨孔。');
+        if (muscles.length) notes.push('与肌肉表面相交（' + names(muscles) + '），请核对入肌或穿插。');
+      }
     }
     notes.push(peer(p) ? 'BodyParts3D 3.0 · 与 4.0 分开显示。部分网页基准面已简化，位置和形态待医学审核。' :
       'BodyParts3D 4.0 · 独立坐标，不与左右腿教学模型叠加。');
