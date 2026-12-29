@@ -1379,7 +1379,7 @@
         }
       ],
       "checks": {
-        "ci": "内容提交 aaee7b60 的 Vercel pending。目标分支不触发主干 CI，未标完成。",
+        "ci": "草稿 #278 提交 aaee7b60 的 Vercel pending。目标分支不触发主干 CI，未标完成。",
         "geometry": {
           "sampleCount": 2065,
           "pairSamples": 132308,
@@ -1482,9 +1482,9 @@
       "region": "肩带",
       "side": "右",
       "disease": "锁骨骨折",
-      "status": "未开始",
-      "shotCount": 0,
-      "duration": 0,
+      "status": "半成品-待结构",
+      "shotCount": 20,
+      "duration": 73.45,
       "pr": null,
       "dependency": "只有骨骼",
       "dataset": "BP3D4",
@@ -1497,43 +1497,180 @@
       "reviewCount": 7,
       "reviewItems": [
         {
-          "subject": "Robinson 名称与移位",
-          "shots": []
+          "subject": "Robinson 名称与形态",
+          "shots": [
+            1,
+            5,
+            6,
+            7
+          ],
+          "detail": "01、05–07　Robinson 分型名称、骨折位置、短缩和成角方向、楔块归属与两侧断缘形态。"
         },
         {
-          "subject": "手术指征措辞",
-          "shots": []
+          "subject": "手术指征表述",
+          "shots": [
+            1,
+            3,
+            9,
+            20
+          ],
+          "detail": "01、03、09、20　本次为上方置板路径示意，是否适用手术、时机、方案与病例背景须独立审定。"
         },
         {
           "subject": "入路与深面保护",
-          "shots": []
+          "shots": [
+            2,
+            3,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            20
+          ],
+          "detail": "02–03、11–16、20　锁骨下血管、臂丛和胸膜顶风险区，浅层切开、颈阔肌与筋膜、骨膜剥离限度、钻进保护及关闭次序。"
         },
         {
-          "subject": "复位及临时固定",
-          "shots": []
+          "subject": "双钳与楔块复位",
+          "shots": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "detail": "04–10　双钳夹持与退出、长度旋转恢复、楔块回纳顺序、是否需要独立拉力螺钉及临时针位置。"
         },
         {
-          "subject": "钢板方位与贴合",
-          "shots": []
+          "subject": "钢板方位和长度",
+          "shots": [
+            9,
+            10,
+            17,
+            18,
+            19,
+            20
+          ],
+          "detail": "09–10、17–20　上方板型、扭转贴合和跨接范围，以及与两端关节的关系。"
         },
         {
-          "subject": "螺钉数量、方向与钻孔深度",
-          "shots": []
+          "subject": "钻进和螺钉",
+          "shots": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "detail": "11–16　两侧各孔数量、位置、方向、深度控制、下方皮质关系和选择何种固定方式。"
         },
         {
-          "subject": "正位与头倾位判读",
-          "shots": []
+          "subject": "正位与头倾位",
+          "shots": [
+            8,
+            17,
+            18,
+            19
+          ],
+          "detail": "08、17–19　正位、头倾位投照角度、透视标志点、对位与螺钉判读所需视图。"
         }
       ],
       "checks": {
-        "ci": "未触发",
-        "geometry": null,
-        "desktopFps": null,
-        "mobileFps": null,
-        "bytes": null,
-        "evidence": null
+        "ci": "等待草稿检查",
+        "geometry": {
+          "sampleCount": 1969,
+          "pairSamples": 94656,
+          "hz": 24,
+          "extraActionTimes": 168,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 5085,
+          "baseline": 0,
+          "requiredObserved": 19,
+          "forbiddenRules": 109,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.932,
+        "mobileFps": 59.999,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          87,
+          26.7
+        ],
+        "screenshots": [
+          108,
+          108
+        ],
+        "bytes": 17743,
+        "sharedBytes": 5082,
+        "netChange": 22825,
+        "newModelBytes": 0,
+        "modelTransfer": 837568,
+        "transfer": 2576964,
+        "evidence": "docs/anatomy-fractures/fx-clavicle-plate/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "73.45 秒。MP4 原始录屏含首尾就绪画面，74.867 秒、2246 帧，整段解码通过。",
+        "tha": {
+          "fps": [
+            59.267,
+            59.493
+          ],
+          "gap": [
+            185.5,
+            148.2
+          ],
+          "pixels": [
+            5,
+            1
+          ],
+          "identical": [
+            29,
+            41
+          ],
+          "evidence": "docs/anatomy-fractures/fx-clavicle-plate/tha-regression/"
+        },
+        "videoCheck": "桌面教学预览 2,204 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
       },
-      "blockers": []
+      "blockers": [
+        "缺颈阔肌、筋膜、锁骨下束、臂丛和胸膜顶，无法演示切开、深面保护及关闭。",
+        "分型、楔形块处理、独立拉力钉取舍、两侧孔位与投照判定待审。",
+        "主干 CI 未触发，基线存在 Windows 失败。"
+      ],
+      "renderedParts": [
+        "FMA13322",
+        "FMA13395",
+        "FMA23130"
+      ],
+      "approved": false,
+      "missingShots": [
+        "02–03 补锁骨下血管神经、胸膜顶关系及上方切口、颈阔肌、筋膜与骨膜显露。",
+        "11–16 补深面防护，20 前补深浅层及皮缘关闭。"
+      ],
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "projection",
+        "clavicle-plate",
+        "pointed-clamp",
+        "k-wire",
+        "plate-chuck",
+        "guide",
+        "drill",
+        "gauge",
+        "driver",
+        "plate-temp",
+        "locking-screw"
+      ],
+      "preview": "/anatomy?procedure=fx-clavicle-plate",
+      "renderNotes": [
+        "三块独立骨片、肩带随动、双钳持续夹持，上方板两侧共六个钻进通道。",
+        "修正血肿穿入、双钳标签及测深跟拍。原胸骨柄与锁骨相交未纳入。双钳退化面已列号并验证有效表面覆盖。"
+      ]
     },
     {
       "queue": 9,

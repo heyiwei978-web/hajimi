@@ -1,0 +1,1433 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "锁骨中段移位",
+      "why": "overview",
+      "time": 0.25,
+      "caption": "内侧端上翘与短缩示意，Robinson 分型待核",
+      "tools": "右肩带 · 锁骨全长",
+      "sha256": "01fdbd0b4174cf27efda0fda5c1da0db21d98bfd7a22b26d6b03f7b4d0785951",
+      "file": "desktop/01-000.25-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "锁骨中段移位",
+      "why": "shaft",
+      "time": 1.38,
+      "caption": "内侧端上翘与短缩示意，Robinson 分型待核",
+      "tools": "锁骨中段与楔形骨块",
+      "sha256": "4303c14170de67b5f77b4edcf30a364ac0bfdd14879ca3a4c715769443a2d564",
+      "file": "desktop/01-001.38-shaft.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "锁骨中段移位",
+      "why": "trace",
+      "time": 1.84,
+      "caption": "内侧端上翘与短缩示意，Robinson 分型待核",
+      "tools": "锁骨中段与楔形骨块",
+      "sha256": "d563c0fa7fe2f029884ad1b88fab03083f4af7be8e652922713b3e2e5be041f5",
+      "file": "desktop/01-001.84-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "锁骨中段移位",
+      "why": "trace",
+      "time": 2.03,
+      "caption": "内侧端上翘与短缩示意，Robinson 分型待核",
+      "tools": "锁骨中段与楔形骨块",
+      "sha256": "ee56f81340569aa9f147923983152deb888b8f137530edebfcd0302c0d6fcbde",
+      "file": "desktop/01-002.03-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "锁骨中段移位",
+      "why": "mid",
+      "time": 2.83,
+      "caption": "内侧端上翘与短缩示意，Robinson 分型待核",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "10f6906e9dc5296bd58d759b786213ff06770d7b5090e15b3658e1d29e648996",
+      "file": "desktop/01-002.83-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "锁骨中段移位",
+      "why": "opening",
+      "time": 3.05,
+      "caption": "内侧端上翘与短缩示意，Robinson 分型待核",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "60cd24f892088ae0ed59f3104ef3ea501e2d52ba5621e1e4c40aa62fa205b64b",
+      "file": "desktop/01-003.05-opening.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "锁骨中段移位",
+      "why": "key",
+      "time": 3.84,
+      "caption": "内侧端上翘与短缩示意，Robinson 分型待核",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "f74943fffd7c7f402c0e13957eab00056c6be3866deb44d43b383d0ec74d5a33",
+      "file": "desktop/01-003.84-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "锁骨中段移位",
+      "why": "shortening",
+      "time": 4.98,
+      "caption": "内侧端上翘与短缩示意，Robinson 分型待核",
+      "tools": "短缩与成角示意",
+      "sha256": "3abef29fab75e3f72a545b02de505477ef9ad54b2ad88d68094e6738099e3f8e",
+      "file": "desktop/01-004.98-shortening.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "锁骨中段移位",
+      "why": "displacement",
+      "time": 5.09,
+      "caption": "内侧端上翘与短缩示意，Robinson 分型待核",
+      "tools": "短缩与成角示意",
+      "sha256": "d555bc72b9cf6fe6bac3d8f32f80409e00109cb417e030d181d0a0aa9fb7046f",
+      "file": "desktop/01-005.09-displacement.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "深面危险区",
+      "why": "margin",
+      "time": 7,
+      "caption": "锁骨下血管、臂丛和胸膜顶的位置待核",
+      "tools": "黄带沿骨缘 · 不代表实际解剖走行",
+      "sha256": "26baac2fa20ed7ac75d0cf7ae3e2d54b9ef9389d1f29a48717773f9b7f48273b",
+      "file": "desktop/02-007.00-margin.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "深面危险区",
+      "why": "mid",
+      "time": 7.45,
+      "caption": "锁骨下血管、臂丛和胸膜顶的位置待核",
+      "tools": "黄带沿骨缘 · 不代表实际解剖走行",
+      "sha256": "7644289df98a6c4bdedd76fd04de8f01cebd0e4ee7674efc1efae40c0f0fdc4c",
+      "file": "desktop/02-007.45-mid.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "深面危险区",
+      "why": "key",
+      "time": 8.09,
+      "caption": "锁骨下血管、臂丛和胸膜顶的位置待核",
+      "tools": "黄带沿骨缘 · 不代表实际解剖走行",
+      "sha256": "61cc52aab6e3536621f51bd62f3426738722c4f6555aae9ef590c4fcc59e614e",
+      "file": "desktop/02-008.09-key.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "上方入路定位",
+      "why": "before",
+      "time": 9.36,
+      "caption": "切口、颈阔肌和筋膜分层待补，骨膜剥离范围待核",
+      "tools": "仅示上面骨性轮廓 · 不涉及手术指征",
+      "sha256": "814f8e88629336b14c76b8ea04a3a7ce640a6e3bfe533af42745fd145e53b77d",
+      "file": "desktop/03-009.36-before.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "上方入路定位",
+      "why": "mid",
+      "time": 10.94,
+      "caption": "切口、颈阔肌和筋膜分层待补，骨膜剥离范围待核",
+      "tools": "仅示上面骨性轮廓 · 不涉及手术指征",
+      "sha256": "a688851421d4b134d58707a7e66a4bdfd02cfafc4cd03a3d0865ec84c3d63e4c",
+      "file": "desktop/03-010.94-mid.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "上方入路定位",
+      "why": "after",
+      "time": 12.52,
+      "caption": "切口、颈阔肌和筋膜分层待补，骨膜剥离范围待核",
+      "tools": "仅示上面骨性轮廓 · 不涉及手术指征",
+      "sha256": "b67b8752caf3ce9b98e9362e9bc771709d79e653cb1da79798fe0259c7dbc052",
+      "file": "desktop/03-012.52-after.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "双钳分侧夹持",
+      "why": "approach",
+      "time": 13.34,
+      "caption": "肩峰端和胸骨端依次夹持，钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "cc0c647757b47a8887eb9e4055f816d9bcc71f11a2adffdea0d9b6e27d6899d0",
+      "file": "desktop/04-013.34-approach.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "双钳分侧夹持",
+      "why": "open",
+      "time": 14.16,
+      "caption": "肩峰端和胸骨端依次夹持，钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "4ca047a2c107df7d9d93265255c5528f1e15d87239749d1aca6029c3068050ae",
+      "file": "desktop/04-014.16-open.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "双钳分侧夹持",
+      "why": "mid",
+      "time": 14.49,
+      "caption": "肩峰端和胸骨端依次夹持，钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "d45a87df2b48a670f8d42319743792478a2a9bb2cd111b282007b9ffb95ab019",
+      "file": "desktop/04-014.49-mid.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "双钳分侧夹持",
+      "why": "first",
+      "time": 14.87,
+      "caption": "肩峰端和胸骨端依次夹持，钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "e21bb177a862c693a40f8f3e81cf8259513b27750ebb3d2c54a9fd763f4eb1dc",
+      "file": "desktop/04-014.87-first.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "双钳分侧夹持",
+      "why": "key",
+      "time": 15.15,
+      "caption": "肩峰端和胸骨端依次夹持，钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "6f5f746974c199d6307a340ff5d96d957c028076abc1f7885485dc8c1d58b759",
+      "file": "desktop/04-015.15-key.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "双钳分侧夹持",
+      "why": "grip",
+      "time": 15.22,
+      "caption": "肩峰端和胸骨端依次夹持，钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "7722efec6cd31fb4490af62b77adc027f6f3082884bf75b60ce88405063933a9",
+      "file": "desktop/04-015.22-grip.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "双钳分侧夹持",
+      "why": "pressure",
+      "time": 15.85,
+      "caption": "肩峰端和胸骨端依次夹持，钳尖位置待核",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "d999b44b86ddd1af75f488d591dbc7e7e755ebcc5f6b4b02d205c8e07bfb38d8",
+      "file": "desktop/04-015.85-pressure.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "牵引恢复长度",
+      "why": "short",
+      "time": 17.18,
+      "caption": "对照两端骨性标志，长度和张力均为示意",
+      "tools": "标志点间连线 · 仅示变化",
+      "sha256": "5a9af9d1aa47d55d13cdb53955ec23d67a244e6b33608c9072f60f4a2a63f876",
+      "file": "desktop/05-017.18-short.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "牵引恢复长度",
+      "why": "mid",
+      "time": 18.17,
+      "caption": "对照两端骨性标志，长度和张力均为示意",
+      "tools": "标志点间连线 · 仅示变化",
+      "sha256": "8249ea4ded2c3d455eeb097d3f8678b82f428893d800af63fb9a97c56e9c9609",
+      "file": "desktop/05-018.17-mid.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "牵引恢复长度",
+      "why": "restore",
+      "time": 18.84,
+      "caption": "对照两端骨性标志，长度和张力均为示意",
+      "tools": "标志点间连线 · 仅示变化",
+      "sha256": "a3735ff0abf5afc3a55746734a2533c02257c58d142b9f2b4b0cff0e868d353d",
+      "file": "desktop/05-018.84-restore.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "牵引恢复长度",
+      "why": "length",
+      "time": 19.74,
+      "caption": "对照两端骨性标志，长度和张力均为示意",
+      "tools": "标志点间连线 · 仅示变化",
+      "sha256": "838402b50e2ca30da6e6e8d6580836146cdd3c632db7d2de7f288deed268487e",
+      "file": "desktop/05-019.74-length.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "成角纠正与对合",
+      "why": "turn",
+      "time": 21.07,
+      "caption": "双钳带动两侧断端，成角逐渐纠正",
+      "tools": "复位钳 · 维持长度与方向",
+      "sha256": "14bd267b1459ee878be63a3e92a742d4d99294a238203f1d756f6589d08607ba",
+      "file": "desktop/06-021.07-turn.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "成角纠正与对合",
+      "why": "mid",
+      "time": 21.89,
+      "caption": "双钳带动两侧断端，成角逐渐纠正",
+      "tools": "复位钳 · 维持长度与方向",
+      "sha256": "2f4f9bed26cb3ea62ed34f9facaac26f749736e2300aac29d54bbcaee1904259",
+      "file": "desktop/06-021.89-mid.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "成角纠正与对合",
+      "why": "key",
+      "time": 22.56,
+      "caption": "双钳带动两侧断端，成角逐渐纠正",
+      "tools": "复位钳 · 维持长度与方向",
+      "sha256": "5de9db07000b44c0fb7c849b1a4d88935bfcd9e3efa29897e0c848f1ba539c3b",
+      "file": "desktop/06-022.56-key.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "成角纠正与对合",
+      "why": "match",
+      "time": 22.6,
+      "caption": "双钳带动两侧断端，成角逐渐纠正",
+      "tools": "复位钳 · 维持长度与方向",
+      "sha256": "5c907b2ff3a3db6d0130d44a78c2c5f21040f6117eaa007df2f59ac6dcdfeca0",
+      "file": "desktop/06-022.60-match.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "成角纠正与对合",
+      "why": "settle",
+      "time": 23.31,
+      "caption": "双钳带动两侧断端，成角逐渐纠正",
+      "tools": "复位钳 · 维持长度与方向",
+      "sha256": "06ac59517b472ee0e147c80fb5b49c29220ce91945fe8fe7c82968af94c4b2ba",
+      "file": "desktop/06-023.31-settle.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "楔形骨块回纳",
+      "why": "wedge",
+      "time": 24.42,
+      "caption": "对照断面轮廓，碎骨块逐步回纳",
+      "tools": "双钳维持 · 楔块独立复位示意",
+      "sha256": "e9f84f3837188d48ca1392742dd3cccc7f44f244529c0f09413b1fb37c2a55f6",
+      "file": "desktop/07-024.42-wedge.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "楔形骨块回纳",
+      "why": "engage",
+      "time": 25.35,
+      "caption": "对照断面轮廓，碎骨块逐步回纳",
+      "tools": "双钳维持 · 楔块独立复位示意",
+      "sha256": "853f3a4a6f00a6e751a81bbf4ba136ac71ec42f010bbc5b431f92beac4700274",
+      "file": "desktop/07-025.35-engage.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "楔形骨块回纳",
+      "why": "mid",
+      "time": 25.61,
+      "caption": "对照断面轮廓，碎骨块逐步回纳",
+      "tools": "双钳维持 · 楔块独立复位示意",
+      "sha256": "e9b2020fdfb7edc35a14fbcbe20996e83b5c87a85a0e0b17a32e8e3813ec6c62",
+      "file": "desktop/07-025.61-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "楔形骨块回纳",
+      "why": "key",
+      "time": 26.27,
+      "caption": "对照断面轮廓，碎骨块逐步回纳",
+      "tools": "双钳维持 · 楔块独立复位示意",
+      "sha256": "522d88a9a2ef8a7cef153d34fe19d1e6cb26f94b95a41c67ea89e16bbd1da8c1",
+      "file": "desktop/07-026.27-key.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "楔形骨块回纳",
+      "why": "reduce",
+      "time": 26.79,
+      "caption": "对照断面轮廓，碎骨块逐步回纳",
+      "tools": "双钳维持 · 楔块独立复位示意",
+      "sha256": "fa904f05c05848e49b7bd8e4e8daaa0535cf42dec0fa3edd2ef6f11e937d79bf",
+      "file": "desktop/07-026.79-reduce.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "双钳暂固定",
+      "why": "mid",
+      "time": 29.11,
+      "caption": "观察两侧锁骨的连续性和暂固定状态",
+      "tools": "复位钳留置 · 碎骨固定方式待核",
+      "sha256": "006acf16e8f14d6773deafc6addad599cab307d514f8a6417ae70608119046e5",
+      "file": "desktop/08-029.11-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "双钳暂固定",
+      "why": "key",
+      "time": 29.71,
+      "caption": "观察两侧锁骨的连续性和暂固定状态",
+      "tools": "复位钳留置 · 碎骨固定方式待核",
+      "sha256": "b06db1c1a757f0b2960916a0469603f706972dc9bfef2d4493572acad2f01342",
+      "file": "desktop/08-029.71-key.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "上方钢板贴合",
+      "why": "carry",
+      "time": 31.54,
+      "caption": "上方置板示意，板型和桥接范围待医学审核",
+      "tools": "锁骨上方钢板 · 随形贴合",
+      "sha256": "1957c74d287725462e5cc8be13323d528604f901b4f768d53c307fd331900462",
+      "file": "desktop/09-031.54-carry.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "上方钢板贴合",
+      "why": "fit",
+      "time": 32.47,
+      "caption": "上方置板示意，板型和桥接范围待医学审核",
+      "tools": "锁骨上方钢板 · 随形贴合",
+      "sha256": "a0622ca1ac2bc518d47e448beef89fd8d03cee775353bcfb8caf50ad645eb509",
+      "file": "desktop/09-032.47-fit.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "上方钢板贴合",
+      "why": "mid",
+      "time": 32.7,
+      "caption": "上方置板示意，板型和桥接范围待医学审核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "53f116e76b809e03c3c909b97930a96ec73a1bc3526523aadae916c0bdd436a7",
+      "file": "desktop/09-032.70-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "上方钢板贴合",
+      "why": "pin",
+      "time": 33.16,
+      "caption": "上方置板示意，板型和桥接范围待医学审核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "f4ae6fb757a4202921d6b5006410dab8bff3453c4a60f0a164386b49b54c5d17",
+      "file": "desktop/09-033.16-pin.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "上方钢板贴合",
+      "why": "key",
+      "time": 33.39,
+      "caption": "上方置板示意，板型和桥接范围待医学审核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "c0e9ecb0bd653b40f698efebb990e1bbdfedd2c04ac37b96ecf9067665540bc8",
+      "file": "desktop/09-033.39-key.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "上方钢板贴合",
+      "why": "seated",
+      "time": 34.16,
+      "caption": "上方置板示意，板型和桥接范围待医学审核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "3fe4d3df955970077c25a89460560297fd61724526887809c9105cfd945af297",
+      "file": "desktop/09-034.16-seated.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "双钳依次退出",
+      "why": "first",
+      "time": 35.17,
+      "caption": "保留末孔临时针，双钳松开后退场",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "3ecc9d3bb54e550ca4fb0ac7d745fc83c02aa2827034f09d127e5424454506ae",
+      "file": "desktop/10-035.17-first.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "双钳依次退出",
+      "why": "second",
+      "time": 35.91,
+      "caption": "保留末孔临时针，双钳松开后退场",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "9dd50c4d7fbec73ea99514224b0c412ba3762ec39abe142e09937e66dd5a9252",
+      "file": "desktop/10-035.91-second.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "双钳依次退出",
+      "why": "mid",
+      "time": 36.17,
+      "caption": "保留末孔临时针，双钳松开后退场",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "638140dd88fda9ac426f34b05a63b942033ae392afc7a3b277338cb9224068b6",
+      "file": "desktop/10-036.17-mid.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "双钳依次退出",
+      "why": "key",
+      "time": 36.73,
+      "caption": "保留末孔临时针，双钳松开后退场",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "302366a4e2f6dc2c62b9e7baeeac119e73655d40c66575489abe2c9f78203f7c",
+      "file": "desktop/10-036.73-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "双钳依次退出",
+      "why": "retreat",
+      "time": 36.95,
+      "caption": "保留末孔临时针，双钳松开后退场",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "a2378ddcb4ed23fb32341a29d2d8c3a530c2cf3b4cf8059028b49a8864406671",
+      "file": "desktop/10-036.95-retreat.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "肩峰侧 · 第一孔",
+      "why": "wire",
+      "time": 38.16,
+      "caption": "先导针和限深钻孔，再对照测深尺旋入",
+      "tools": "肩峰侧锁定 · 第1孔 · 旋转进针",
+      "sha256": "af449354e3750904b43e64211d5ebaeef7b2b50df155afad596e31829e3ece5f",
+      "file": "desktop/11-038.16-wire.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "肩峰侧 · 第一孔",
+      "why": "drill",
+      "time": 38.96,
+      "caption": "先导针和限深钻孔，再对照测深尺旋入",
+      "tools": "第1孔 · 空心钻沿针限深钻入示意",
+      "sha256": "88a2d039e855229c3505c6ecbf70e65e5516dc3e0103df1d3af9079d7d51994d",
+      "file": "desktop/11-038.96-drill.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "肩峰侧 · 第一孔",
+      "why": "measure",
+      "time": 39.65,
+      "caption": "先导针和限深钻孔，再对照测深尺旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "cba6100de934b1cfd1fffdd9f9bdcb7bbef20920f4561a6b8f942d12ead00860",
+      "file": "desktop/11-039.65-measure.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "肩峰侧 · 第一孔",
+      "why": "mid",
+      "time": 39.69,
+      "caption": "先导针和限深钻孔，再对照测深尺旋入",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "bc39a16f66ebcb21d47073e33d5665be8659b6ba3e104cd963e3dd79a9451329",
+      "file": "desktop/11-039.69-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "肩峰侧 · 第一孔",
+      "why": "drive-in",
+      "time": 40.24,
+      "caption": "先导针和限深钻孔，再对照测深尺旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "08e81be8ad893a62cd8f3b4662e6a413a74c838fb246931f6aa3d926e56c7131",
+      "file": "desktop/11-040.24-drive-in.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "肩峰侧 · 第一孔",
+      "why": "key",
+      "time": 40.39,
+      "caption": "先导针和限深钻孔，再对照测深尺旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "a7132f987d8b17f8ae303848633ace5442a5c4321f7f9a326edc1f06d4c3f9db",
+      "file": "desktop/11-040.39-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "肩峰侧 · 第一孔",
+      "why": "turn",
+      "time": 40.65,
+      "caption": "先导针和限深钻孔，再对照测深尺旋入",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "94b1524de95d016f65ea093051be122f82a7d5a2f8a41c01c2ff52d2108af30b",
+      "file": "desktop/11-040.65-turn.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "肩峰侧 · 第一孔",
+      "why": "seated",
+      "time": 41.3,
+      "caption": "先导针和限深钻孔，再对照测深尺旋入",
+      "tools": "第1孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "e30026578f3515c5dbc413f0d6d45dda0c54f6c2e31a0f6d444b16597bdfe4c3",
+      "file": "desktop/11-041.30-seated.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "肩峰侧 · 第二孔",
+      "why": "wire",
+      "time": 42.09,
+      "caption": "观察下方皮质与导针、钻尖的相对位置",
+      "tools": "肩峰侧锁定 · 第2孔 · 旋转进针",
+      "sha256": "0eb7169c9659febc321c3f4685803fb5ff13ccfa0014c40047da477ddc88fec4",
+      "file": "desktop/12-042.09-wire.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "肩峰侧 · 第二孔",
+      "why": "drill",
+      "time": 42.88,
+      "caption": "观察下方皮质与导针、钻尖的相对位置",
+      "tools": "第2孔 · 空心钻沿针限深钻入示意",
+      "sha256": "0bea9d266a126933d5cb1caf0ed546d2c4040ed853979d75f6f4404209110072",
+      "file": "desktop/12-042.88-drill.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "肩峰侧 · 第二孔",
+      "why": "measure",
+      "time": 43.57,
+      "caption": "观察下方皮质与导针、钻尖的相对位置",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "722294d07b800904cbfae12d2669fb44f5d24e4ff29c52372b66081b9184cce6",
+      "file": "desktop/12-043.57-measure.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "肩峰侧 · 第二孔",
+      "why": "mid",
+      "time": 43.61,
+      "caption": "观察下方皮质与导针、钻尖的相对位置",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "5eca2416f8cf192b91a4d8c5403c6bb2fc83d7de93c21910ea55d28d67286a4d",
+      "file": "desktop/12-043.61-mid.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "肩峰侧 · 第二孔",
+      "why": "drive-in",
+      "time": 44.16,
+      "caption": "观察下方皮质与导针、钻尖的相对位置",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "41ac407e59417e25663b1eb4a2f252ec1983188fb4c3d994b35c1c15cb4a65ea",
+      "file": "desktop/12-044.16-drive-in.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "肩峰侧 · 第二孔",
+      "why": "key",
+      "time": 44.32,
+      "caption": "观察下方皮质与导针、钻尖的相对位置",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "cca47bf2d4112489c231df9550f232a7c7ff71550820a444a546498c72fa26e8",
+      "file": "desktop/12-044.32-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "肩峰侧 · 第二孔",
+      "why": "turn",
+      "time": 44.57,
+      "caption": "观察下方皮质与导针、钻尖的相对位置",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "e38d14f395c6be05621e0d8eb0a503d99d18c0ecd497c1c8a461213fced32dda",
+      "file": "desktop/12-044.57-turn.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "肩峰侧 · 第二孔",
+      "why": "seated",
+      "time": 45.22,
+      "caption": "观察下方皮质与导针、钻尖的相对位置",
+      "tools": "第2孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "8dea26bcc5eeb645ed47859d6907c72dd986d0290dc11bee4e4aaedfceabfc24",
+      "file": "desktop/12-045.22-seated.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "肩峰侧 · 第三孔",
+      "why": "wire",
+      "time": 46,
+      "caption": "外侧第三孔锁定，长度和深度仍待核",
+      "tools": "肩峰侧锁定 · 第3孔 · 旋转进针",
+      "sha256": "df8cb55c3a231a248f7306585224690e675e54176802e47932d3a5d823044a55",
+      "file": "desktop/13-046.00-wire.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "肩峰侧 · 第三孔",
+      "why": "drill",
+      "time": 46.79,
+      "caption": "外侧第三孔锁定，长度和深度仍待核",
+      "tools": "第3孔 · 空心钻沿针限深钻入示意",
+      "sha256": "4f0f4f8b6aa78282847d87bce78f48df1673a669e865101729be1f547e479bc5",
+      "file": "desktop/13-046.79-drill.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "肩峰侧 · 第三孔",
+      "why": "measure",
+      "time": 47.46,
+      "caption": "外侧第三孔锁定，长度和深度仍待核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "670ebb050118f75dc96c1465aacac1126801207bdbfcddbcd95eb5a5bafb2050",
+      "file": "desktop/13-047.46-measure.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "肩峰侧 · 第三孔",
+      "why": "mid",
+      "time": 47.5,
+      "caption": "外侧第三孔锁定，长度和深度仍待核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "581ceb088bc35138a5091aa0ad4726145791420727f4fb18e94713b979071b69",
+      "file": "desktop/13-047.50-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "肩峰侧 · 第三孔",
+      "why": "drive-in",
+      "time": 48.04,
+      "caption": "外侧第三孔锁定，长度和深度仍待核",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "fa07d5c821b10cec2abed08485562b55d3b14a0a5724a84605334205952d0fab",
+      "file": "desktop/13-048.04-drive-in.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "肩峰侧 · 第三孔",
+      "why": "key",
+      "time": 48.19,
+      "caption": "外侧第三孔锁定，长度和深度仍待核",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "f717aefce74d9c8fd35cf254758f32b609ebd152a83d92fd8718b2d5170df6d0",
+      "file": "desktop/13-048.19-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "肩峰侧 · 第三孔",
+      "why": "turn",
+      "time": 48.45,
+      "caption": "外侧第三孔锁定，长度和深度仍待核",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "43fb07b8dc50a0a7fae7c3c8284e3a2c53f7253accd0ebc23d4d1bc66c3b86d3",
+      "file": "desktop/13-048.45-turn.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "肩峰侧 · 第三孔",
+      "why": "seated",
+      "time": 49.08,
+      "caption": "外侧第三孔锁定，长度和深度仍待核",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "80a07d90dfe5a8b691dfff5b1d6feac57cd599e0dc29579ec68774d0e59ffd29",
+      "file": "desktop/13-049.08-seated.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "胸骨侧 · 第一孔",
+      "why": "wire",
+      "time": 49.86,
+      "caption": "转向内侧首孔，留意楔形骨块和深面",
+      "tools": "胸骨侧锁定 · 第4孔 · 旋转进针",
+      "sha256": "209c70d2ba53a39cbdc3c3ac291a79e85ac137f18cbbeff3cccab9a736cce7bd",
+      "file": "desktop/14-049.86-wire.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "胸骨侧 · 第一孔",
+      "why": "drill",
+      "time": 50.66,
+      "caption": "转向内侧首孔，留意楔形骨块和深面",
+      "tools": "第4孔 · 空心钻沿针限深钻入示意",
+      "sha256": "288ae725b172bf9b0cfc328d9ed2cf19f3b9b005b215ed80ce82ff38c0de7881",
+      "file": "desktop/14-050.66-drill.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "胸骨侧 · 第一孔",
+      "why": "measure",
+      "time": 51.35,
+      "caption": "转向内侧首孔，留意楔形骨块和深面",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "186166d5c56f3d737778d0ffa5a38e56dd257cffa4357025bace7563452bc8f6",
+      "file": "desktop/14-051.35-measure.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "胸骨侧 · 第一孔",
+      "why": "mid",
+      "time": 51.39,
+      "caption": "转向内侧首孔，留意楔形骨块和深面",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "26190781a1f7c63c4254f7750492d94658b662923b6554d3ca0190b9bf873ed2",
+      "file": "desktop/14-051.39-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "胸骨侧 · 第一孔",
+      "why": "drive-in",
+      "time": 51.93,
+      "caption": "转向内侧首孔，留意楔形骨块和深面",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "0c68e2b3fd60c7c68c118f6b7b979ddc544ab6486f8543e1c5316bcb8b3fb032",
+      "file": "desktop/14-051.93-drive-in.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "胸骨侧 · 第一孔",
+      "why": "key",
+      "time": 52.09,
+      "caption": "转向内侧首孔，留意楔形骨块和深面",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "33b3457a0325a81594f63375ddef35f07cf390699db42b08db1067524edbce69",
+      "file": "desktop/14-052.09-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "胸骨侧 · 第一孔",
+      "why": "turn",
+      "time": 52.34,
+      "caption": "转向内侧首孔，留意楔形骨块和深面",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "f8c0f41e162ae3436d7d4c463ae12e20376d7d0eb35bc98b9cd76ad1ef9a7ee0",
+      "file": "desktop/14-052.34-turn.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "胸骨侧 · 第一孔",
+      "why": "seated",
+      "time": 52.99,
+      "caption": "转向内侧首孔，留意楔形骨块和深面",
+      "tools": "第4孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "6a110e61bd95bc769609e059371638ef6fea5722954e0fcebf7fe4537ea4e950",
+      "file": "desktop/14-052.99-seated.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "胸骨侧 · 第二孔",
+      "why": "wire",
+      "time": 53.77,
+      "caption": "沿孔道导向与测深，透视位置仅作示意",
+      "tools": "胸骨侧锁定 · 第5孔 · 旋转进针",
+      "sha256": "868a2815ce25c9c5b530334da936d43de8bed031f4cc525facbbe4bb8e203e92",
+      "file": "desktop/15-053.77-wire.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "胸骨侧 · 第二孔",
+      "why": "drill",
+      "time": 54.56,
+      "caption": "沿孔道导向与测深，透视位置仅作示意",
+      "tools": "第5孔 · 空心钻沿针限深钻入示意",
+      "sha256": "c8f088c0cec69e48c590b3cff12df94ce08b75579e3e218a03b052c6ddc2aab5",
+      "file": "desktop/15-054.56-drill.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "胸骨侧 · 第二孔",
+      "why": "measure",
+      "time": 55.23,
+      "caption": "沿孔道导向与测深，透视位置仅作示意",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "285bd527c500571b1a7f889ee51ae5a7f143dabdf1296c7245cda40fff9f80f6",
+      "file": "desktop/15-055.23-measure.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "胸骨侧 · 第二孔",
+      "why": "mid",
+      "time": 55.27,
+      "caption": "沿孔道导向与测深，透视位置仅作示意",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "18e6d4ab28f30546815d8060617a4da887260909244423f5b1206b8df5862a48",
+      "file": "desktop/15-055.27-mid.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "胸骨侧 · 第二孔",
+      "why": "drive-in",
+      "time": 55.81,
+      "caption": "沿孔道导向与测深，透视位置仅作示意",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "c9cc1c57c1bc8fb3c201dc35a7c41e7ed026d4887e71b9a68f980a24ecb0313d",
+      "file": "desktop/15-055.81-drive-in.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "胸骨侧 · 第二孔",
+      "why": "key",
+      "time": 55.96,
+      "caption": "沿孔道导向与测深，透视位置仅作示意",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "7f1047eb816b95acb93479bc0050944bdb9c04536c02a6d472b30abdea83089a",
+      "file": "desktop/15-055.96-key.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "胸骨侧 · 第二孔",
+      "why": "turn",
+      "time": 56.22,
+      "caption": "沿孔道导向与测深，透视位置仅作示意",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "b8fb9f78df1c820cdfe0c69059d61aaddd35548452dee834d63578458eeaf3e6",
+      "file": "desktop/15-056.22-turn.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "胸骨侧 · 第二孔",
+      "why": "seated",
+      "time": 56.85,
+      "caption": "沿孔道导向与测深，透视位置仅作示意",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "53459267ad3d9c77527f89b703a88031da4840592aabb13739c8a53055a564dc",
+      "file": "desktop/15-056.85-seated.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "胸骨侧 · 第三孔",
+      "why": "retrieve",
+      "time": 57.36,
+      "caption": "撤临时针后重建导向，完成末孔锁定",
+      "tools": "拔除临时克氏针 · 更换导针",
+      "sha256": "5f81538ffd6d70dee2215cccf117d5a9029a77592805451938b7fc2743397274",
+      "file": "desktop/16-057.36-retrieve.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "胸骨侧 · 第三孔",
+      "why": "wire",
+      "time": 57.94,
+      "caption": "撤临时针后重建导向，完成末孔锁定",
+      "tools": "胸骨侧锁定 · 第6孔 · 旋转进针",
+      "sha256": "043bbad76dc40a9192561d68abe903896a85d335ac165f0b38f817d3de4bdb9f",
+      "file": "desktop/16-057.94-wire.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "胸骨侧 · 第三孔",
+      "why": "drill",
+      "time": 58.69,
+      "caption": "撤临时针后重建导向，完成末孔锁定",
+      "tools": "第6孔 · 空心钻沿针限深钻入示意",
+      "sha256": "73c8806244bb162641e049823c8c02168b537d7e3e49fa55d5c58b6608d0cecf",
+      "file": "desktop/16-058.69-drill.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "胸骨侧 · 第三孔",
+      "why": "mid",
+      "time": 59.22,
+      "caption": "撤临时针后重建导向，完成末孔锁定",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "79aed92b641f74c3093f0a523800954a2e3bdb3fec0015fc7179d54e939e3e1d",
+      "file": "desktop/16-059.22-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "胸骨侧 · 第三孔",
+      "why": "measure",
+      "time": 59.34,
+      "caption": "撤临时针后重建导向，完成末孔锁定",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "01e9df09bc5b9514efabfd150d746841860b8244a2d7f00021fa18656c2e439e",
+      "file": "desktop/16-059.34-measure.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "胸骨侧 · 第三孔",
+      "why": "drive-in",
+      "time": 59.9,
+      "caption": "撤临时针后重建导向，完成末孔锁定",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "89fa81f1b0f9f3e0a9e5d9eb98aaf8740bb3594051a9fe25aa498e0054d184fa",
+      "file": "desktop/16-059.90-drive-in.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "胸骨侧 · 第三孔",
+      "why": "key",
+      "time": 59.95,
+      "caption": "撤临时针后重建导向，完成末孔锁定",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "2055355c9aad337283ca0a59f2bc272754b610bbbdb36cc2af651a179d036181",
+      "file": "desktop/16-059.95-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "胸骨侧 · 第三孔",
+      "why": "turn",
+      "time": 60.29,
+      "caption": "撤临时针后重建导向，完成末孔锁定",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "86558481a0e3a2ff11e224aa7e8d8e4e572a658bdeee9e8795c920126759676d",
+      "file": "desktop/16-060.29-turn.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "胸骨侧 · 第三孔",
+      "why": "seated",
+      "time": 60.91,
+      "caption": "撤临时针后重建导向，完成末孔锁定",
+      "tools": "第6孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "10ffd1a637152e19066038c599cfcf7618481338e6c380e6eb3d0cb3dd3585fc",
+      "file": "desktop/16-060.91-seated.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "锁骨正位",
+      "why": "mid",
+      "time": 62.65,
+      "caption": "正位观察长度、成角与固定位置",
+      "tools": "正位投照示意 · 复位标准待核",
+      "sha256": "71fe937964fca9bd19f7a6d1ffe2c7dc3f39b80e5751b8858d6e704bdc6a7ee9",
+      "file": "desktop/17-062.65-mid.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "锁骨正位",
+      "why": "key",
+      "time": 63.15,
+      "caption": "正位观察长度、成角与固定位置",
+      "tools": "正位投照示意 · 复位标准待核",
+      "sha256": "1295bd8f9438de4740543fe4f9a6c181770a2ea701fddbc5c12db6c9e08b42da",
+      "file": "desktop/17-063.15-key.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "锁骨头倾位",
+      "why": "mid",
+      "time": 65.48,
+      "caption": "切换头倾投照，核对钢板和下方皮质",
+      "tools": "头倾投照 · 角度待医学审核",
+      "sha256": "e5c5c8d8a5692aa9fdb65bea13a6642e92518ad786196c2e32cb6e9de8639306",
+      "file": "desktop/18-065.48-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "锁骨头倾位",
+      "why": "key",
+      "time": 65.99,
+      "caption": "切换头倾投照，核对钢板和下方皮质",
+      "tools": "头倾投照 · 角度待医学审核",
+      "sha256": "84f6708aee3823bfdeb70ac41fc8d306072213eead52e5a700effc174a57dae0",
+      "file": "desktop/18-065.99-key.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "双窗复核",
+      "why": "mid",
+      "time": 68.3,
+      "caption": "同步比对两侧内固定，钉长与复位判读待核",
+      "tools": "锁骨正位与头倾位 · 同一模型",
+      "sha256": "cebd8627f91796aa4fe6cf531914316c9652ab4c22b85611317274477bbdc0d6",
+      "file": "desktop/19-068.30-mid.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "双窗复核",
+      "why": "key",
+      "time": 68.79,
+      "caption": "同步比对两侧内固定，钉长与复位判读待核",
+      "tools": "锁骨正位与头倾位 · 同一模型",
+      "sha256": "5eb1ac1a8448ed69005dbb0189d53777f02e0b1f8d5de180219bc2527828400d",
+      "file": "desktop/19-068.79-key.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "双窗复核",
+      "why": "pair",
+      "time": 69.04,
+      "caption": "同步比对两侧内固定，钉长与复位判读待核",
+      "tools": "锁骨正位与头倾位 · 同一模型",
+      "sha256": "5c5c98c7b6fd2c42fb801d60bf6fec14d61024c4d634db5f8a8826093e5067d3",
+      "file": "desktop/19-069.04-pair.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "肩带骨性终态",
+      "why": "before",
+      "time": 69.81,
+      "caption": "颈阔肌、筋膜及皮缘关闭待补，固定效果待核",
+      "tools": "右肩带 · 骨性示意",
+      "sha256": "0797278e8fc42eca208d21ef5f17ae4077b473ee718a58efdfa81e39327524d4",
+      "file": "desktop/20-069.81-before.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "肩带骨性终态",
+      "why": "mid",
+      "time": 71.57,
+      "caption": "颈阔肌、筋膜及皮缘关闭待补，固定效果待核",
+      "tools": "右肩带 · 骨性示意",
+      "sha256": "60968a3bc510a60820c46570076d25cadbbce876a352f3d42b2cd0c2013ac1d1",
+      "file": "desktop/20-071.57-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "肩带骨性终态",
+      "why": "after",
+      "time": 73.32,
+      "caption": "颈阔肌、筋膜及皮缘关闭待补，固定效果待核",
+      "tools": "右肩带 · 骨性示意",
+      "sha256": "b230ab4b9e90533bfdee2d0c0776a0ae516e8dfe9296c0928821f433fa3bef5e",
+      "file": "desktop/20-073.32-after.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 73457.4,
+    "writes": 4404,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 7.5,
+        "time": 0,
+        "title": "锁骨中段移位"
+      },
+      {
+        "shot": 2,
+        "ms": 5662.1,
+        "time": 5.65,
+        "title": "深面危险区"
+      },
+      {
+        "shot": 3,
+        "ms": 9258.3,
+        "time": 9.25,
+        "title": "上方入路定位"
+      },
+      {
+        "shot": 4,
+        "ms": 12660.1,
+        "time": 12.65,
+        "title": "双钳分侧夹持"
+      },
+      {
+        "shot": 5,
+        "ms": 16342.2,
+        "time": 16.34,
+        "title": "牵引恢复长度"
+      },
+      {
+        "shot": 6,
+        "ms": 20027.3,
+        "time": 20.02,
+        "title": "成角纠正与对合"
+      },
+      {
+        "shot": 7,
+        "ms": 23775.1,
+        "time": 23.77,
+        "title": "楔形骨块回纳"
+      },
+      {
+        "shot": 8,
+        "ms": 27459.3,
+        "time": 27.45,
+        "title": "双钳暂固定"
+      },
+      {
+        "shot": 9,
+        "ms": 30775.5,
+        "time": 30.77,
+        "title": "上方钢板贴合"
+      },
+      {
+        "shot": 10,
+        "ms": 34625.4,
+        "time": 34.62,
+        "title": "双钳依次退出"
+      },
+      {
+        "shot": 11,
+        "ms": 37724.1,
+        "time": 37.72,
+        "title": "肩峰侧 · 第一孔"
+      },
+      {
+        "shot": 12,
+        "ms": 41657.6,
+        "time": 41.65,
+        "title": "肩峰侧 · 第二孔"
+      },
+      {
+        "shot": 13,
+        "ms": 45574,
+        "time": 45.57,
+        "title": "肩峰侧 · 第三孔"
+      },
+      {
+        "shot": 14,
+        "ms": 49440.9,
+        "time": 49.44,
+        "title": "胸骨侧 · 第一孔"
+      },
+      {
+        "shot": 15,
+        "ms": 53357.5,
+        "time": 53.35,
+        "title": "胸骨侧 · 第二孔"
+      },
+      {
+        "shot": 16,
+        "ms": 57207,
+        "time": 57.2,
+        "title": "胸骨侧 · 第三孔"
+      },
+      {
+        "shot": 17,
+        "ms": 61257.8,
+        "time": 61.25,
+        "title": "锁骨正位"
+      },
+      {
+        "shot": 18,
+        "ms": 64058.7,
+        "time": 64.05,
+        "title": "锁骨头倾位"
+      },
+      {
+        "shot": 19,
+        "ms": 66924.1,
+        "time": 66.92,
+        "title": "双窗复核"
+      },
+      {
+        "shot": 20,
+        "ms": 69691.5,
+        "time": 69.69,
+        "title": "肩带骨性终态"
+      }
+    ],
+    "controlEnd": 73.45,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4403,
+    "fps": 59.932,
+    "target": 60,
+    "metTarget": false,
+    "effectiveFps": 59.94,
+    "firstFrameMs": 7.5,
+    "maxGapMs": 87,
+    "p95GapMs": 17.3,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.65,
+        "seconds": 5.65,
+        "title": "锁骨中段移位",
+        "frames": 339,
+        "fps": 60,
+        "maxGapMs": 19.6
+      },
+      {
+        "number": 2,
+        "start": 5.65,
+        "end": 9.24,
+        "seconds": 3.59,
+        "title": "深面危险区",
+        "frames": 212,
+        "fps": 59.053,
+        "maxGapMs": 87
+      },
+      {
+        "number": 3,
+        "start": 9.24,
+        "end": 12.64,
+        "seconds": 3.4,
+        "title": "上方入路定位",
+        "frames": 204,
+        "fps": 60,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 4,
+        "start": 12.64,
+        "end": 16.33,
+        "seconds": 3.69,
+        "title": "双钳分侧夹持",
+        "frames": 221,
+        "fps": 59.892,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 5,
+        "start": 16.33,
+        "end": 20.02,
+        "seconds": 3.69,
+        "title": "牵引恢复长度",
+        "frames": 221,
+        "fps": 59.892,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 6,
+        "start": 20.02,
+        "end": 23.76,
+        "seconds": 3.74,
+        "title": "成角纠正与对合",
+        "frames": 225,
+        "fps": 60.16,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 7,
+        "start": 23.76,
+        "end": 27.45,
+        "seconds": 3.69,
+        "title": "楔形骨块回纳",
+        "frames": 221,
+        "fps": 59.892,
+        "maxGapMs": 18.6
+      },
+      {
+        "number": 8,
+        "start": 27.45,
+        "end": 30.77,
+        "seconds": 3.32,
+        "title": "双钳暂固定",
+        "frames": 198,
+        "fps": 59.639,
+        "maxGapMs": 51.2
+      },
+      {
+        "number": 9,
+        "start": 30.77,
+        "end": 34.62,
+        "seconds": 3.85,
+        "title": "上方钢板贴合",
+        "frames": 231,
+        "fps": 60,
+        "maxGapMs": 20.9
+      },
+      {
+        "number": 10,
+        "start": 34.62,
+        "end": 37.72,
+        "seconds": 3.1,
+        "title": "双钳依次退出",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 19.4
+      },
+      {
+        "number": 11,
+        "start": 37.72,
+        "end": 41.65,
+        "seconds": 3.93,
+        "title": "肩峰侧 · 第一孔",
+        "frames": 236,
+        "fps": 60.051,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 12,
+        "start": 41.65,
+        "end": 45.57,
+        "seconds": 3.92,
+        "title": "肩峰侧 · 第二孔",
+        "frames": 235,
+        "fps": 59.949,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 13,
+        "start": 45.57,
+        "end": 49.43,
+        "seconds": 3.86,
+        "title": "肩峰侧 · 第三孔",
+        "frames": 232,
+        "fps": 60.104,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 14,
+        "start": 49.43,
+        "end": 53.34,
+        "seconds": 3.91,
+        "title": "胸骨侧 · 第一孔",
+        "frames": 235,
+        "fps": 60.102,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 15,
+        "start": 53.34,
+        "end": 57.2,
+        "seconds": 3.86,
+        "title": "胸骨侧 · 第二孔",
+        "frames": 231,
+        "fps": 59.845,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 16,
+        "start": 57.2,
+        "end": 61.24,
+        "seconds": 4.04,
+        "title": "胸骨侧 · 第三孔",
+        "frames": 243,
+        "fps": 60.149,
+        "maxGapMs": 24.9
+      },
+      {
+        "number": 17,
+        "start": 61.24,
+        "end": 64.05,
+        "seconds": 2.81,
+        "title": "锁骨正位",
+        "frames": 168,
+        "fps": 59.786,
+        "maxGapMs": 17.5
+      },
+      {
+        "number": 18,
+        "start": 64.05,
+        "end": 66.91,
+        "seconds": 2.86,
+        "title": "锁骨头倾位",
+        "frames": 172,
+        "fps": 60.14,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 19,
+        "start": 66.91,
+        "end": 69.68,
+        "seconds": 2.77,
+        "title": "双窗复核",
+        "frames": 166,
+        "fps": 59.928,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 20,
+        "start": 69.68,
+        "end": 73.45,
+        "seconds": 3.77,
+        "title": "肩带骨性终态",
+        "frames": 227,
+        "fps": 60.212,
+        "maxGapMs": 17.4
+      }
+    ]
+  }
+}
