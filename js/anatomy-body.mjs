@@ -1,6 +1,7 @@
 // Independent BP3D 4.0 study. No UM, SPL or surgical transforms enter this scene.
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(globalThis.location?.search);
+const neckRoot = new Set(['FMA7486','FMA13322','FMA13323','FMA7987','FMA7857','FMA8012','FMA7882']);
 const presets = [
   ['pelvis', '骨盆', p => p.region === 'pelvis'],
   ['hips', '双髋', p => p.stage === 'lower' && (p.region === 'pelvis' || p.joint === 'hip' || p.layer === 'vessel' && p.bounds[1][1] > .7)],
@@ -16,20 +17,24 @@ const presets = [
   ['hands', '双手与成组血管', p => p.region === 'hand'],
   ['lefthand', '左手', p => p.region === 'hand' && p.side === 'left'],
   ['righthand', '右手', p => p.region === 'hand' && p.side === 'right'],
-  ['head', '头颈', p => p.stage === 'head' || p.joint === 'cervical'],
+  ['head', '头颈', p => p.stage === 'head' || p.joint === 'cervical' || neckRoot.has(p.id)],
+  ['skull', '颅骨与恒牙', p => p.region === 'skull'],
+  ['orbit', '眼眶与神经', p => p.region === 'orbit'],
+  ['neck', '颈部与咽喉', p => ['neck','throat'].includes(p.region) || p.joint === 'cervical' || neckRoot.has(p.id)],
+  ['cranial', '头颈血管与神经', p => p.stage === 'head' && ['nerve','vessel'].includes(p.layer)],
   ['organs', '胸腹内脏', p => p.layer === 'organ' || p.region === 'thorax' && p.layer === 'bone'],
   ['all', '全身组合', () => true]
 ];
 const tissue = {
   combined: p => !['skin','organ'].includes(p.layer),
-  bone: p => p.layer === 'bone',
+  bone: p => p.layer === 'bone' || p.layer === 'dental',
   superficial: p => p.depth === 'superficial' || p.layer === 'bone',
   deep: p => p.depth === 'deep' || p.layer === 'bone',
   routes: p => ['vessel','nerve','bone'].includes(p.layer),
   organ: p => p.layer === 'organ'
 };
 const matches = {
-  bone: p => p.layer === 'bone',
+  bone: p => p.layer === 'bone' || p.layer === 'dental',
   superficial: p => p.depth === 'superficial',
   deep: p => p.depth === 'deep',
   routes: p => ['vessel','nerve'].includes(p.layer),
@@ -140,15 +145,15 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   $('wholeAtlas').setAttribute('aria-pressed','true');
   const response = await fetch(config.url);
   if (!response.ok) throw new Error('No catalogue');
-  const {parts, packs, joints = []} = await response.json();
+  const {parts, packs, joints = [], alternatives = []} = await response.json();
   const byId = new Map(parts.map(p => [p.id, p]));
   // Long forearm muscles and vessels reach the hand. Include their original
   // surfaces with a small wrist margin and frame the hand, not the full arm.
   const wristLimit = Math.max(...parts.filter(p => p.region === 'hand' && p.layer === 'bone')
     .map(p => p.bounds[1][1])) + .02;
   const regions = presets.filter(([id,,test]) => {
-    if (['trunk','spine','thorax','upper','leftarm','rightarm','head','organs'].includes(id)) {
-      const stage = ({spine:'trunk', thorax:'trunk', leftarm:'upper', rightarm:'upper'})[id] || id;
+    if (['trunk','spine','thorax','upper','leftarm','rightarm','head','neck','organs'].includes(id)) {
+      const stage = ({spine:'trunk', thorax:'trunk', leftarm:'upper', rightarm:'upper', neck:'head'})[id] || id;
       if (!parts.some(p => p.stage === stage)) return false;
     }
     return parts.some(test);
@@ -168,11 +173,13 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   const events = $('stageStatus'), info = $('modelInfo'), canvas = $('volume');
   const panel = canvas.closest('.ana-screen'), stage = panel.parentElement;
   const filter = $('filter'), orient = $('angle'), dialog = $('theatre');
-  const labels = {...layerNames, cartilage:'软骨与椎间盘', organ:'内脏', tendon:'肌腱', membrane:'膜', fascia:'筋膜'};
+  const labels = {...layerNames, cartilage:'软骨与椎间盘', dental:'恒牙', soft:'局部软组织', organ:'内脏', tendon:'肌腱', membrane:'膜', fascia:'筋膜'};
   const state = {atlas:true, solo:false, opacity:new Map(), hidden:new Set(), labels:true, highlight:null,
     selected:null, reveal:false, pierce:false, teaching:false};
   const color = (layer, id) => {
     const p = byId.get(id);
+    if (layer === 'dental') return p?.color || 0xf5e6ce;
+    if (layer === 'soft') return p?.color || 0xc48677;
     if (layer === 'organ') return p?.color || 0xbb6962;
     return (state.atlas ? atlasPalette : palette)[p?.vein ? 'vein' : layer] ?? 0xadc7c6;
   };
@@ -180,7 +187,21 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   let scene, controller, local, box, regional = [], active = [], layers = new Set();
   let running = false, visible = false, depthLimit, requestedAngle = 'front';
   let canFetch = config.ready || ['127.0.0.1','localhost','[::1]'].includes(location.hostname);
-  const show = p => active.includes(p) && !state.hidden.has(p.id) && (!state.solo || state.selected === p.id);
+  // Some source tendons and their muscles share almost the same surface.
+  // Preserve explicit hides when comparing either structure in the directory.
+  let suppressed = new Set();
+  function resolveSurfaces() {
+    suppressed = new Set();
+    for (const pair of alternatives) {
+      if (pair.every(k => active.includes(byId.get(k)) && !state.hidden.has(k))) {
+        suppressed.add(state.selected === pair[1] ? pair[0] : pair[1]);
+      }
+    }
+  }
+  const style = () => scene.style(suppressed.size ?
+    {...state, hidden:new Set([...state.hidden,...suppressed])} : state);
+  const show = p => active.includes(p) && !state.hidden.has(p.id) && !suppressed.has(p.id) &&
+    (!state.solo || state.selected === p.id);
   const pressed = (id, value) => $(id).setAttribute('aria-pressed', String(value));
   const areaName = () => area.selectedOptions[0].textContent;
   for (const [id,name] of regions) area.add(new Option(name,id));
@@ -202,11 +223,19 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   $('finishNote').textContent = '教学材质 · 肌肉纹理按形状主轴示意 · 待医学审核';
   $('orientation').textContent = '分区图谱';
   $('membrane').textContent = '膜';
-  $('cartilage').textContent = '软骨与椎间盘';
+  $('cartilage').textContent = '软骨';
   $('focusKnee').textContent = '聚焦所选结构';
   $('textOnly').querySelector('div').hidden = true;
+  for (const layer of ['dental','soft']) {
+    if (!parts.some(p => p.layer === layer)) continue;
+    const button = document.createElement('button');
+    button.id = layer;
+    button.textContent = labels[layer];
+    button.hidden = true;
+    $('layers').append(button);
+  }
   const buttons = [...$('layers').querySelectorAll('button')];
-  const search = new Map(parts.map(p => [p.id, [p.zh,p.en,p.id,p.representation,p.aliases,...p.elements].join(' ').toLowerCase()]));
+  const search = new Map(parts.map(p => [p.id, [p.zh,p.en,p.id,p.representation,p.aliases,...(p.otherRepresentations || []),...p.elements].join(' ').toLowerCase()]));
   for (const g of joints) {
     for (const k of [...g.proximal,...g.distal,...g.context]) {
       search.set(k, search.get(k) + ' ' + g.zh + ' ' + g.id);
@@ -253,11 +282,16 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       (p.depth === 'deep' ? ' · 深组' : p.depth === 'superficial' ? ' · 浅组' : '') +
       (show(p) ? '' : ' · 未显示');
     $('fma').textContent = p.id;
-    $('representation').textContent = p.representation;
+    $('representation').textContent = [p.representation,...(p.otherRepresentations || [])].join(' / ');
     $('elements').textContent = p.elements.join(' · ');
     const notes = [];
+    const pair = alternatives.find(ids => ids.includes(p.id));
+    if (pair) notes.push('与' + byId.get(pair.find(k => k !== p.id)).zh + '有重合面，点选目录可分别查看。');
     if (grouping.has(area.value)) notes.push('骨组含邻近参照骨，未设置运动轴。可缩小查看整块骨。');
-    if (p.held) notes.push('已隔离位置或侧别冲突的源片段。');
+    if (p.held) notes.push('重复、位置异常或待核实的源片段已隔离。');
+    if (p.otherRepresentations?.length) notes.push('索引与源文件的 BP 编号不同，二者均列出。');
+    if (p.stage === 'head' && p.layer === 'vessel') notes.push('颈部血管有缺段，迷走神经未收录。');
+    if (p.layer === 'dental') notes.push('按来源保留 28 颗恒牙，未收录第三磨牙。');
     if (p.region === 'hand' && p.side === 'both') notes.push('双侧血管共用一个源编号，合并显示。');
     if (p.stage === 'upper' && p.layer === 'bone') notes.push('臂丛主要分支未收录，手部肌腱不作独立止点标注。');
     if (p.region === 'pelvis' && p.aliases) notes.push('髂骨、坐骨、耻骨与髋臼位于同一髋骨网格，不能单独剥离。');
@@ -284,6 +318,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   }
 
   function draw() {
+    resolveSurfaces();
     const enabled = visible && !running;
     $('orientation').hidden = $('textOnly').hidden = visible;
     $('partTools').hidden = $('focusKnee').hidden = !enabled;
@@ -307,7 +342,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     $('marker').hidden = true;
     list();
     detail();
-    if (enabled) scene.style(state);
+    if (enabled) style();
   }
 
   function resetAngle(angle) {
@@ -318,7 +353,9 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
 
   function adjustSelection() {
     if (!active.some(p => p.id === state.selected)) {
-      state.selected = (active.find(p => p.id === 'FMA16586') || active[0]).id;
+      const first = ({head:'FMA52734',skull:'FMA52734',neck:'FMA13408',orbit:'FMA50875',
+        cranial:'FMA3941',trunk:'FMA7486',thorax:'FMA7486',upper:'FMA23130'})[area.value] || 'FMA16586';
+      state.selected = (active.find(p => p.id === first) || active[0]).id;
       state.highlight = null;
       state.solo = false;
     }
@@ -408,6 +445,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     depthLimit = ['superficial','deep'].includes(name) ? name : null;
     state.hidden.clear();
     state.opacity.clear();
+    for (const p of regional) if (p.alpha) state.opacity.set(p.id,p.alpha);
     if (name === 'routes') {
       for (const p of regional) if (p.layer === 'bone') state.opacity.set(p.id,20);
     }
@@ -423,6 +461,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       const test = matches[option.value];
       option.hidden = test ? !regional.some(test) : false;
     }
+    $('cartilage').textContent = regional.some(p => p.layer === 'cartilage' && p.region === 'spine') ? '软骨与椎间盘' : '软骨';
+    depth.querySelector('[value="bone"]').textContent = regional.some(p => p.layer === 'dental') ? '骨与恒牙' : '骨性结构';
     setDepth(name || (area.value === 'organs' ? 'organ' : grouping.has(area.value) ? 'bone' : 'combined'));
     state.selected = part?.id || null;
     if (part) {
@@ -441,6 +481,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     if (p.layer === 'skin') return 'all';
     if (p.region === 'hand') return p.side === 'both' ? 'hands' : p.side + 'hand';
     if (p.stage === 'upper' && ['left','right'].includes(p.side)) return p.side + 'arm';
+    if (p.region === 'orbit') return 'orbit';
+    if (p.region === 'skull') return 'skull';
     if (p.region === 'pelvis') return 'pelvis';
     if (p.region === 'leg') return p.side + 'leg';
     return p.stage;
@@ -522,7 +564,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   $('alpha').oninput = () => {
     state.opacity.set(state.selected,Number($('alpha').value));
     $('alphaValue').textContent = $('alpha').value + '%';
-    scene.style(state);
+    style();
   };
   $('hidePart').onclick = () => {
     state.reveal = state.solo = false;

@@ -875,6 +875,17 @@ test('分区模型无网络时保留双语目录，不影响右腿教学或全�
     assert.equal(await page.textContent('#partName'),'左跟骨');
     assert.equal(await page.textContent('#partEnglish'),'left calcaneus');
     assert.equal(await page.locator('#bodyRegion').inputValue(),'leftleg');
+    if (model.parts.some(p => p.id === 'FMA54159')) {
+      await page.selectOption('#bodyRegion','orbit');
+      const tag = id => page.locator('[data-id="' + id + '"] span').textContent();
+      assert.equal(await tag('FMA54159'),'未显示');
+      await page.click('[data-id="FMA54159"]');
+      assert.equal(await tag('FMA49048'),'未显示');
+      assert.equal(await tag('FMA54159'),'已选');
+      assert.match(await page.textContent('#scope'),/重合面/);
+      await page.click('[data-id="FMA49048"]');
+      assert.equal(await tag('FMA54159'),'未显示');
+    }
     await page.click('[data-view="body"]');
     await page.locator('[data-view="body"][aria-pressed="true"]').waitFor();
     assert.deepEqual(errors,[]);

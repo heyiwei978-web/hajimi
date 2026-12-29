@@ -5,7 +5,7 @@ const root = new URL('../content/anatomy/body/', import.meta.url);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const valid = value => /^[a-f0-9]{64}$/.test(value);
-const layerNames = new Set(['bone', 'muscle', 'vessel', 'nerve', 'tendon', 'ligament', 'fascia', 'membrane', 'skin', 'organ', 'cartilage']);
+const layerNames = new Set(['bone', 'muscle', 'vessel', 'nerve', 'tendon', 'ligament', 'fascia', 'membrane', 'skin', 'organ', 'cartilage', 'dental', 'soft']);
 
 export function regionalIndex(data, reference) {
   if (data.dataset !== reference.dataset || data.tree !== 'IS-A' || data.review !== 'pending' ||
@@ -30,7 +30,8 @@ export function regionalIndex(data, reference) {
     names.add(zh);
     for (const s of sources) inventory.add(s.element);
     return {id, en, zh, representation, layer, side, region, stage, bounds, depth, joint,
-      vein, direction, aliases, shapeFlags, volumeRatio, held: sources.some(s => s.held),
+      vein, direction, aliases, shapeFlags, volumeRatio, held: sources.some(s => s.held || s.isolatedFaces),
+      otherRepresentations:[...new Set(sources.map(s => s.representation).filter(k => k && k !== representation))],
       elements: sources.filter(s => !s.held).map(s => s.element)};
   });
   const seen = new Set(), keys = new Set();
@@ -107,6 +108,31 @@ export function publishRegional(emit, reference) {
   const index = regionalIndex(manifest, reference);
   if (existsSync(new URL('joints.json', root))) {
     index.joints = regionalJoints(JSON.parse(read('joints.json')),index.parts);
+  }
+  if (existsSync(new URL('surface-colors.json', root))) {
+    const colors = JSON.parse(read('surface-colors.json'));
+    for (const p of index.parts) {
+      if (!Object.hasOwn(colors,p.id)) continue;
+      const [hex,alpha] = colors[p.id];
+      if (!/^[0-9a-f]{6}$/.test(hex) || !Number.isInteger(alpha) || alpha < 1 || alpha > 100 ||
+          !['soft','organ','dental'].includes(p.layer)) throw new Error('Invalid tissue tone ' + p.id);
+      p.color = parseInt(hex,16);
+      if (alpha !== 100) p.alpha = alpha;
+    }
+  }
+  if (existsSync(new URL('alternatives.json', root))) {
+    const byId = new Map(index.parts.map(p => [p.id,p]));
+    const paired = new Set();
+    index.alternatives = JSON.parse(read('alternatives.json')).filter(pair => {
+      const [a,b] = pair.map(k => byId.get(k));
+      if (!a && !b) return false;
+      if (pair.length !== 2 || !a || !b || a.layer !== 'muscle' || b.layer !== 'tendon' ||
+          a.region !== b.region || a.side !== b.side || pair.some(k => paired.has(k))) {
+        throw new Error('Invalid comparison surfaces');
+      }
+      pair.forEach(k => paired.add(k));
+      return true;
+    });
   }
   const url = emit('body-catalog.json', JSON.stringify(index));
   const module = emit('body-study.js', read('../../../js/anatomy-body.mjs'));

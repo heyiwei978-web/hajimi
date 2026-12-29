@@ -19,6 +19,15 @@ ARCHIVE = "isa_BP3D_4.0_obj_99.zip"
 HOLD = json.loads((ROOT / "hold.json").read_text(encoding="utf-8"))
 
 
+# The official OBJ headers and file-ID index use a different BP snapshot
+# for these exact entries. Require both IDs, the release, concept, and name.
+REPRESENTATIONS = {
+    "FJ1654": ("FMA50029", "BP8702", "BP7599"),
+    "FJ1660": ("FMA50369", "BP8974", "BP7603"),
+    "FJ1694": ("FMA50369", "BP8974", "BP7603"),
+}
+
+
 def digest(blob):
     return hashlib.sha256(blob).hexdigest()
 
@@ -73,7 +82,10 @@ def load(source, archive, regions):
                     if fields.get("Concept ID") and fields["Concept ID"] != k:
                         raise ValueError("Unresolved OBJ concept " + fj)
                     if fields.get("Representation ID") and fields["Representation ID"] != record["representation"]:
-                        raise ValueError("Unresolved representation " + fj)
+                        if (REPRESENTATIONS.get(fj) != (k, record["representation"], fields["Representation ID"])
+                                or version != "4.0" or fields.get("Concept ID") != k
+                                or fields.get("English name", "").casefold() != record["en"].casefold()):
+                            raise ValueError("Unresolved representation " + fj)
                     obj = trimesh.load(io.BytesIO(data), file_type="obj", force="mesh",
                                        skip_materials=True, process=False)
                     n = len(obj.faces)
@@ -93,8 +105,26 @@ def load(source, archive, regions):
                     if fj in HOLD:
                         if HOLD[fj]["id"] != k:
                             raise ValueError("Hold changed: " + fj)
+                        twin = HOLD[fj].get("duplicateOf")
+                        if twin:
+                            if twin not in chosen or twin in HOLD:
+                                raise ValueError("Missing identical geometry " + twin)
+                            other = z.read(ARCHIVE[:-4] + "/" + twin + ".obj")
+                            if other.split(b"\nv ", 1)[1] != data.split(b"\nv ", 1)[1]:
+                                raise ValueError("Duplicate changed " + fj)
                         sources[-1]["held"] = HOLD[fj]["reason"]
                         continue
+                    if fj == "FJ1595":
+                        # The pinned right sternocleidomastoid has isolated
+                        # specks in the opposite half. Check there are no
+                        # edges to the main surface before holding them out.
+                        other = obj.vertices[:,0] > 50.
+                        n = other[obj.faces].sum(1)
+                        if k != "FMA13408" or not np.isin(n, [0,3]).all() or not 0 < (n == 3).sum() < 25:
+                            raise ValueError("Recheck sternocleidomastoid islands")
+                        sources[-1]["isolatedFaces"] = int((n == 3).sum())
+                        obj.update_faces(n == 0)
+                        obj.remove_unreferenced_vertices()
                     x = obj.bounds[:, 0]
                     if (record["side"] == "right" and x[0] > 0) or (record["side"] == "left" and x[1] < 0):
                         raise ValueError("Contralateral element: " + fj)
