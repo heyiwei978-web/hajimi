@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {backupBlobs, verifyBackup, safeRelative, EXCLUDED_PREFIXES, LARGE_BINARY_EXCLUDED_PREFIXES} from '../scripts/backup-blob.mjs';
 import {restoreBlobs} from '../scripts/restore-blob.mjs';
 
@@ -45,6 +46,7 @@ test('完整下载（跨分页）、跳过限流计数器与大 PDF 分片、生
     assert.equal(fs.readFileSync(path.join(dir, 'files/cms/content.json'), 'utf8'), '{"cases":[]}');
     assert.ok([...EXCLUDED_PREFIXES, ...LARGE_BINARY_EXCLUDED_PREFIXES].every(prefix => !manifest.files.some(f => f.pathname.startsWith(prefix))));
     assert.deepEqual(verifyBackup(dir).problems, []);
+    assert.deepEqual(verifyBackup(dir, {forUpload: true}).problems, []);
     assert.ok(!JSON.stringify(manifest).includes('tok'), 'token is never written');
   } finally { fs.rmSync(dir, {recursive: true, force: true}); }
 });
@@ -68,7 +70,42 @@ test('不安全的路径不会写到备份目录之外', async () => {
     const manifest = await backupBlobs({sdk: fakeBlob({'../escape.json': 'x', 'ok.json': '{}'}), token: 'tok', outDir: dir});
     assert.deepEqual(manifest.files.map(f => f.pathname), ['ok.json']);
     assert.equal(manifest.skipped.length, 1);
+    assert.deepEqual(verifyBackup(dir).problems, [], '保留旧备份的本地校验和恢复能力');
+    assert.ok(verifyBackup(dir, {forUpload: true}).problems.includes('skipped paths'));
     assert.ok(!fs.existsSync(path.join(dir, '..', 'escape.json')));
+  } finally { fs.rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('空清单、只有排除项或总字节为零的备份不得上传', async () => {
+  for (const entries of [{}, {'personal-materials/chunks/a/0000.bin': 'example'}, {'empty.json': ''}]) {
+    const dir = temp();
+    try {
+      await backupBlobs({sdk: fakeBlob(entries), token: 'tok', outDir: dir});
+      assert.ok(verifyBackup(dir, {forUpload: true}).problems.includes('empty backup'));
+    } finally { fs.rmSync(dir, {recursive: true, force: true}); }
+  }
+});
+
+test('分页缺失游标或下载长度不符时终止，不能把残缺数据当成功', async () => {
+  const dir = temp();
+  try {
+    const sdk = fakeBlob({'example.json': 'ok'});
+    sdk.list = async () => ({blobs: [], hasMore: true});
+    await assert.rejects(backupBlobs({sdk, token: 'tok', outDir: dir}), /cursor/);
+    sdk.list = async () => ({blobs: [{pathname: 'example.json', size: 50}], hasMore: false});
+    await assert.rejects(backupBlobs({sdk, token: 'tok', outDir: dir}), /size/);
+    assert.equal(fs.existsSync(path.join(dir, 'manifest.json')), false);
+  } finally { fs.rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('重复路径和错误的总字节数都不能通过上传检查', async () => {
+  const dir = temp();
+  try {
+    const manifest = await backupBlobs({sdk: fakeBlob({'a.json': '{}'}), token: 'tok', outDir: dir});
+    manifest.files.push(manifest.files[0]);
+    manifest.count++;
+    fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest));
+    assert.deepEqual(verifyBackup(dir, {forUpload: true}).problems, ['duplicate paths', 'total size mismatch']);
   } finally { fs.rmSync(dir, {recursive: true, force: true}); }
 });
 
@@ -110,4 +147,29 @@ test('备份工作流：只读权限、加密后再上传、令牌不出现在�
   assert.match(yml, /rm -rf "\$RUNNER_TEMP\/backup"/, 'plaintext copy is removed before upload');
   assert.doesNotMatch(yml, /echo[^\n]*\$\{?(BLOB_READ_WRITE_TOKEN|BACKUP_PASSPHRASE)/);
   assert.doesNotMatch(yml, /path:[^\n]*backup\/?$/m, 'only the encrypted output is uploaded');
+  assert.match(yml, /schedule:\s+- cron: '17 19 \* \* 6'/);
+  assert.match(yml, /workflow_dispatch:/);
+  assert.match(yml, /set -euo pipefail[\s\S]*tar -C/);
+  assert.match(yml, /if: always\(\)[\s\S]*rm -rf "\$RUNNER_TEMP\/backup"[\s\S]*uses: actions\/upload-artifact/);
+  assert.match(yml, /if: failure\(\)[\s\S]*GITHUB_STEP_SUMMARY/);
+});
+
+// 只执行无网络的配置检查，显式构造环境，不继承本机变量。
+test('备份预检逐项提示缺失或过短的配置，输出不包含值', {skip: process.platform === 'win32'}, () => {
+  const yml = fs.readFileSync(new URL('../.github/workflows/blob-backup.yml', import.meta.url), 'utf8');
+  const script = yml.match(/- name: Check secrets\n[\s\S]*?run: \|\n((?:          .*\n)+)/)[1];
+  const token = 'test-only-value', pass = 'x'.repeat(20);
+  for (const [value, phrase, tokenError, phraseError] of [
+    ['', '', true, true], ['  ', pass, true, false], [token, ' '.repeat(20), false, true],
+    [token, pass.slice(1), false, true], [token, pass + '\n', false, true], [token, pass, false, false]
+  ]) {
+    const result = spawnSync('bash', ['-c', script], {encoding: 'utf8', env: {
+      BLOB_READ_WRITE_TOKEN: value, BACKUP_PASSPHRASE: phrase, GITHUB_STEP_SUMMARY: '/dev/null'
+    }});
+    const output = result.stdout + result.stderr;
+    assert.equal(result.status, tokenError || phraseError ? 1 : 0);
+    assert.equal(output.includes('BLOB_READ_WRITE_TOKEN'), tokenError);
+    assert.equal(output.includes('BACKUP_PASSPHRASE'), phraseError);
+    assert.doesNotMatch(output, /test-only-value|x{19}/);
+  }
 });

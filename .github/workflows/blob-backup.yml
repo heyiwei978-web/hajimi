@@ -1,7 +1,7 @@
 name: Offsite data backup
 
 # 每周把 Vercel Blob 中的站点数据（后台内容及历史、值班资料、AI 病历案例、私人图库、登录与错误记录）
-# 完整下载、校验、加密后存为本仓库的 Actions 构件，保留 90 天。说明与恢复步骤见 docs/backup.md。
+# 按 docs/backup.md 的范围下载、校验和加密。保留 90 天，不触发其他维护任务。
 # 需要在 GitHub 仓库 Settings → Secrets and variables → Actions 中设置：
 #   BLOB_READ_WRITE_TOKEN  与 Vercel 项目中同名环境变量的值相同
 #   BACKUP_PASSPHRASE      加密口令（至少 20 个字符），另行离线保存；丢失后备份无法解密
@@ -19,22 +19,29 @@ concurrency:
 
 jobs:
   backup:
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Check secrets
+        id: preflight
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
         run: |
-          if [ -z "$BLOB_READ_WRITE_TOKEN" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
-            echo "::error::请先在仓库 Secrets 中设置 BLOB_READ_WRITE_TOKEN 和 BACKUP_PASSPHRASE（见 docs/backup.md）"
-            exit 1
+          failed=0
+          if [[ -z "${BLOB_READ_WRITE_TOKEN//[[:space:]]/}" ]]; then
+            echo "::error::未收到 BLOB_READ_WRITE_TOKEN，请检查仓库 Actions Secrets 和访问范围。"
+            failed=1
           fi
-          if [ ${#BACKUP_PASSPHRASE} -lt 20 ]; then
-            echo "::error::BACKUP_PASSPHRASE 至少需要 20 个字符"
-            exit 1
+          if [[ -z "${BACKUP_PASSPHRASE//[[:space:]]/}" ]]; then
+            echo "::error::未收到 BACKUP_PASSPHRASE，请检查仓库 Actions Secrets 和访问范围。"
+            failed=1
+          elif (( ${#BACKUP_PASSPHRASE} < 20 )) || [[ "$BACKUP_PASSPHRASE" == *$'\n'* || "$BACKUP_PASSPHRASE" == *$'\r'* ]]; then
+            echo "::error::BACKUP_PASSPHRASE 需要至少 20 个字符，不能包含换行。"
+            failed=1
           fi
+          exit "$failed"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -44,6 +51,7 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Download and verify
+        id: download
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: node scripts/backup-blob.mjs "$RUNNER_TEMP/backup"
@@ -52,38 +60,43 @@ jobs:
         env:
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
         run: |
+          set -euo pipefail
           stamp=$(date -u +%Y%m%d-%H%M%S)
-          mkdir -p "$RUNNER_TEMP/out"
-          tar -C "$RUNNER_TEMP/backup" -czf - . \
+          mkdir "$RUNNER_TEMP/out"
+          tar -C "$RUNNER_TEMP/backup" -czf - . 2>/dev/null \
             | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:BACKUP_PASSPHRASE \
-            -out "$RUNNER_TEMP/out/hajimi-blob-$stamp.tar.gz.enc"
-          rm -rf "$RUNNER_TEMP/backup"
-          (cd "$RUNNER_TEMP/out" && sha256sum "hajimi-blob-$stamp.tar.gz.enc" > "hajimi-blob-$stamp.sha256")
+              -out "$RUNNER_TEMP/out/hajimi-blob-$stamp.tar.gz.enc"
+          cd "$RUNNER_TEMP/out"
+          test -s "hajimi-blob-$stamp.tar.gz.enc"
+          sha256sum "hajimi-blob-$stamp.tar.gz.enc" > "hajimi-blob-$stamp.sha256"
+          sha256sum -c "hajimi-blob-$stamp.sha256"
           echo "name=hajimi-blob-$stamp" >> "$GITHUB_OUTPUT"
+      - name: Remove runner plaintext
+        id: erase
+        if: always()
+        run: |
+          : "${RUNNER_TEMP:?}"
+          rm -rf "$RUNNER_TEMP/backup" 2>/dev/null
       - uses: actions/upload-artifact@v4
+        id: upload
         with:
           name: ${{ steps.pack.outputs.name }}
-          path: ${{ runner.temp }}/out/
+          path: |
+            ${{ runner.temp }}/out/${{ steps.pack.outputs.name }}.tar.gz.enc
+            ${{ runner.temp }}/out/${{ steps.pack.outputs.name }}.sha256
           retention-days: 90
           if-no-files-found: error
-
-  # 备份成功后，清理超过 1 天未更新的限流状态文件（scripts/cleanup-rate-state.mjs，优化方案 P0-5）。
-  # 只处理 security/login-rate/、security/note-rate/、monitoring/rate/ 三个前缀，单次最多删除 5000 个；
-  # 这些是临时计数，本来就不进入备份。网站接口本身不具备列出或删除 Blob 的能力。
-  cleanup-rate-state:
-    needs: backup
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-      - name: Install dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Delete stale rate-limit state
-        env:
-          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-        run: node scripts/cleanup-rate-state.mjs --apply
+      - name: Report backup failure
+        if: failure()
+        run: |
+          case failure in
+            "${{ steps.preflight.outcome }}") reason="配置预检失败。按上方提示核对仓库 Actions Secrets，勿粘贴值。" ;;
+            "${{ steps.download.outcome }}") reason="下载或完整性检查失败。核对存储权限、分页、数据量和异常跳过项。" ;;
+            "${{ steps.pack.outcome }}") reason="打包、加密或密文校验失败。检查运行器磁盘及工具状态。" ;;
+            "${{ steps.erase.outcome }}") reason="运行器临时明文移除失败，已阻止上传。" ;;
+            "${{ steps.upload.outcome }}") reason="加密构件上传失败。检查 Actions 存储额度与上传日志。" ;;
+            *) reason="准备运行环境失败。检查检出、Node 和依赖安装步骤。" ;;
+          esac
+          echo "::error::异地备份失败。$reason"
+          echo "### 异地备份失败" >> "$GITHUB_STEP_SUMMARY"
+          echo "$reason 请保留上次可用副本，参见 docs/backup.md。" >> "$GITHUB_STEP_SUMMARY"

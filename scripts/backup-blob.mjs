@@ -1,7 +1,7 @@
-// 异地备份：把 Vercel Blob 中的站点数据完整下载到本地目录（2026-11-18）。
+// 异地备份：下载排除清单以外的站点数据（2026-11-18）。
 // 由 .github/workflows/blob-backup.yml 定时运行，下载后加密打包，存为 GitHub Actions 构件。
 // 用法见 docs/backup.md：
-//   node scripts/backup-blob.mjs <输出目录>        下载全部数据并生成 manifest.json
+//   node scripts/backup-blob.mjs <输出目录>        下载并生成 manifest.json
 //   node scripts/backup-blob.mjs --verify <目录>   按 manifest.json 校验每个文件的大小和 SHA-256
 // 令牌只从环境变量 BLOB_READ_WRITE_TOKEN 读取，不打印、不写入备份。
 import fs from 'node:fs';
@@ -39,14 +39,18 @@ export async function backupBlobs({sdk, token, outDir, now = () => new Date(), l
   let cursor;
   do {
     const page = await sdk.list({token, cursor, limit: 1000});
-    for (const item of page.blobs || []) {
+    if (typeof page.hasMore !== 'boolean' || (page.hasMore && (!page.cursor || page.cursor === cursor))) {
+      throw new Error('Invalid pagination cursor');
+    }
+    for (const item of page.blobs) {
       const pathname = item.pathname;
       if (ALL_EXCLUDED_PREFIXES.some(prefix => String(pathname).startsWith(prefix))) continue;
       const relative = safeRelative(pathname);
       if (!relative) { skipped.push({pathname: String(pathname).slice(0, 200), reason: 'unsafe pathname'}); continue; }
       let body = await readBody(await sdk.get(pathname, {access: 'private', token, useCache: false}).catch(() => null));
       if (!body) body = await readBody(await sdk.get(pathname, {access: 'public', token, useCache: false}).catch(() => null));
-      if (!body) throw new Error('Could not download blob: ' + relative);
+      if (!body) throw new Error('Could not download blob');
+      if (body.length !== item.size) throw new Error('Downloaded size mismatch');
       const target = path.join(filesDir, ...relative.split('/'));
       fs.mkdirSync(path.dirname(target), {recursive: true});
       fs.writeFileSync(target, body);
@@ -63,9 +67,14 @@ export async function backupBlobs({sdk, token, outDir, now = () => new Date(), l
 }
 
 // 校验备份完整：manifest 里的每个文件都存在且大小、哈希一致，且没有多余文件。
-export function verifyBackup(dir) {
+export function verifyBackup(dir, {forUpload = false} = {}) {
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
   const problems = [];
+  // 仅阻止发布不完整的新备份，已存在的历史副本仍可按原规则核验和恢复。
+  if (forUpload) {
+    if (!manifest.files.length || !manifest.totalBytes) problems.push('empty backup');
+    if (manifest.skipped.length) problems.push('skipped paths');
+  }
   const expected = new Set();
   for (const file of manifest.files) {
     const relative = safeRelative(file.pathname);
@@ -81,6 +90,8 @@ export function verifyBackup(dir) {
   const filesDir = path.join(dir, 'files');
   if (fs.existsSync(filesDir)) for (const extra of walk(filesDir).filter(name => !expected.has(name))) problems.push('unexpected: ' + extra);
   if (manifest.count !== manifest.files.length) problems.push('count mismatch');
+  if (forUpload && expected.size !== manifest.files.length) problems.push('duplicate paths');
+  if (forUpload && manifest.totalBytes !== manifest.files.reduce((sum, file) => sum + file.size, 0)) problems.push('total size mismatch');
   return {manifest, problems};
 }
 
@@ -91,12 +102,24 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; }
     else console.log(`备份校验通过：${manifest.count} 个文件，${manifest.totalBytes} 字节，创建于 ${manifest.createdAt}`);
   } else {
-    const outDir = args[0] || 'backup';
-    if (fs.existsSync(outDir) && fs.readdirSync(outDir).length) throw new Error('Output directory must be empty: ' + outDir);
-    const sdk = await import('@vercel/blob');
-    const manifest = await backupBlobs({sdk, token: process.env.BLOB_READ_WRITE_TOKEN?.trim(), outDir, log: message => console.log(message)});
-    const {problems} = verifyBackup(outDir);
-    if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; }
-    else console.log(`备份完成：${manifest.count} 个文件，${manifest.totalBytes} 字节${manifest.skipped.length ? `，跳过 ${manifest.skipped.length} 个异常路径` : ''}`);
+    try {
+      const outDir = args[0] || 'backup';
+      if (fs.existsSync(outDir) && fs.readdirSync(outDir).length) throw new Error('Output directory must be empty');
+      const sdk = await import('@vercel/blob');
+      await backupBlobs({sdk, token: process.env.BLOB_READ_WRITE_TOKEN?.trim(), outDir, log: message => console.log(message)});
+      const {manifest, problems} = verifyBackup(outDir, {forUpload: true});
+      if (problems.length) {
+        if (problems.includes('empty backup')) console.error('备份为空，请核对存储目标和排除范围。');
+        if (problems.includes('skipped paths')) console.error('存在异常跳过的路径，请核对源数据。');
+        console.error('备份完整性检查未通过，已阻止上传。');
+        process.exitCode = 1;
+      } else {
+        console.log('备份校验通过，共 %d 个文件，%d 字节。', manifest.count, manifest.totalBytes);
+      }
+    } catch {
+      // 公开的 Actions 日志只给固定提示，避免暴露 SDK 错误中的路径或私有 URL。
+      console.error('备份读取失败，请检查输出目录、存储权限、分页和下载完整性。');
+      process.exitCode = 1;
+    }
   }
 }
