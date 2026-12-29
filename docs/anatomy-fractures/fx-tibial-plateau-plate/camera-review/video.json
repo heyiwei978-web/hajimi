@@ -1,0 +1,66 @@
+{
+  "id": "fx-tibial-plateau-plate",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "胫骨平台骨折 · 切开复位钢板内固定",
+    "url": "/assets/anatomy-procedure-fx-tibial-plateau-plate-7dcaec158559506a.json",
+    "sha256": "7dcaec158559506af9a90d94f13c36778d73cb8ab94492b3a32796aa0656036e",
+    "shots": 22,
+    "duration": 74.95
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T22:12:20.866Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2290,
+          "seconds": 76.333,
+          "bytes": 28435111,
+          "sha256": "0901f290b6b9c0d37d96840ade4771302923864bd34dbc2a9bd3f56397c400a5"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2290,
+          "seconds": 76.333,
+          "bytes": 23131473,
+          "sha256": "3430c113a1bbf8bf46f0c8304fefcd3aa79e32e829ed91c6dec0de5579b85587"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 22,
+      "elapsedMs": 74964.1
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T22:13:55.850Z"
+}

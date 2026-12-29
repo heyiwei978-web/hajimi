@@ -72,7 +72,7 @@ function windows(board,clock,stages) {
     const first=clock.elapsed(s,0),last=clock.elapsed(s,1);
     // Preserve the foot or adjacent knee at rest. Transitions into and
     // out of the operative site still take their normal eased course.
-    if (board.fx.heel || board.fx.nail?.path) {
+    if (board.fx.heel || board.fx.nail?.path || board.fx.elevation) {
       return [first===0?-.4:first,last===clock.end?last+.42:last];
     }
     return [first,last];

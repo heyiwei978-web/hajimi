@@ -925,6 +925,44 @@
             28
           ],
           "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/after-seek/"
+        },
+        "endpointReview": {
+          "sampleCount": 2096,
+          "pairSamples": 169760,
+          "counts": {
+            "expected": 10393,
+            "baseline": 0,
+            "unclassified": 0,
+            "abnormal": 0
+          },
+          "hz": 24,
+          "extraSamples": 3742,
+          "extraPairs": 138748,
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/endpoint-review/"
+        },
+        "cameraReview": {
+          "shots": [
+            1,
+            22
+          ],
+          "note": "第 1 和第 22 镜暂停时保留股骨、髌骨和半月板的既定透明度，术中显露时序不变。姿态复核见 endpoint-review。",
+          "fps": [
+            59.959,
+            59.997
+          ],
+          "maxIntervalMs": [
+            51,
+            33.2
+          ],
+          "screenshots": [
+            22,
+            22
+          ],
+          "videoFrames": 2249,
+          "cameraSamplingHz": 120,
+          "comparison": "镜号、取景中心单步位移前后峰值、二阶差分前后峰值，均为当前取景高度百分比。",
+          "comparisonRows": [],
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/camera-review/"
         }
       },
       "blockers": [

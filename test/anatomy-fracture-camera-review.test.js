@@ -79,3 +79,7 @@ function checkEndpoints(id,parts) {
 test('shaft nailing keeps the adjacent knee in the paused reference and final frames',()=>{
   checkEndpoints('fx-femoral-shaft-imn',['UM2','UM3','UM4']);
 });
+
+test('plateau fixation retains the femur, patella and meniscus at both ends',()=>{
+  checkEndpoints('fx-tibial-plateau-plate',['UM1','UM4','UM8']);
+});
