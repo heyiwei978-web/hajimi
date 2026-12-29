@@ -24,3 +24,18 @@ test('the player keeps sub-centisecond edit points, including the opening shot',
   assert.equal(frame(.1624).index,0);
   assert.equal(frame(.1625).index,1);
 });
+
+test('each authored shot respects the surgical phase duration, even for paired incisions',()=>{
+  const root=new URL('../content/anatomy/fractures/',import.meta.url);
+  const closing=['closeCapsule','closeDeep','closeSkin','final'];
+  const check=['locked','confirm','mortise'];
+  for (const file of readdirSync(root).filter(n=>n.startsWith('fx-') && n.endsWith('.json'))) {
+    const {shots}=JSON.parse(readFileSync(new URL(file,root),'utf8'));
+    for (const [i,s] of shots.entries()) {
+      if (s.stage==='position') continue;
+      const [lo,hi]=s.stage==='break' ? [4,6] : s.window || closing.includes(s.stage) ? [3,4]
+        : check.includes(s.stage) || s.timing==='projection' ? [2,3] : [3,5];
+      assert.ok(s.seconds>=lo && s.seconds<=hi,file+' #'+(i+1)+' '+s.stage+' '+s.seconds+'s');
+    }
+  }
+});
