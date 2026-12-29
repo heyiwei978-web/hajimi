@@ -17,7 +17,6 @@ from convert import rows
 ROOT = BASE / "content/anatomy/body"
 REFERENCE = json.loads((ROOT.parent / "manifest.json").read_text(encoding="utf-8"))
 ARCHIVE = "isa_BP3D_4.0_obj_99.zip"
-HOLD = json.loads((ROOT / "hold.json").read_text(encoding="utf-8"))
 ISLANDS = ROOT / "fragment-review.json"
 
 
@@ -40,6 +39,9 @@ def table(region, root=ROOT):
 
 
 def load(source, archive, regions):
+    # A real build must still supply the source hold list. Imports for
+    # geometry tests on the code-only branch do not require medical data.
+    held = json.loads((ROOT / "hold.json").read_text(encoding="utf-8"))
     inputs = {name: archive if name == ARCHIVE else source/name for name in REFERENCE["inputs"]}
     for name, path in inputs.items():
         with path.open("rb") as handle:
@@ -105,17 +107,17 @@ def load(source, archive, regions):
                                         concept=fields.get("Concept ID") or None,
                                         representation=fields.get("Representation ID") or None,
                                         triangles=n, bounds=obj.bounds.tolist()))
-                    if fj in HOLD:
-                        if HOLD[fj]["id"] != k:
+                    if fj in held:
+                        if held[fj]["id"] != k:
                             raise ValueError("Hold changed: " + fj)
-                        twin = HOLD[fj].get("duplicateOf")
+                        twin = held[fj].get("duplicateOf")
                         if twin:
-                            if twin not in chosen or twin in HOLD:
+                            if twin not in chosen or twin in held:
                                 raise ValueError("Missing identical geometry " + twin)
                             other = z.read(ARCHIVE[:-4] + "/" + twin + ".obj")
                             if other.split(b"\nv ", 1)[1] != data.split(b"\nv ", 1)[1]:
                                 raise ValueError("Duplicate changed " + fj)
-                        sources[-1]["held"] = HOLD[fj]["reason"]
+                        sources[-1]["held"] = held[fj]["reason"]
                         continue
                     if fj in isolates:
                         rule = isolates[fj]
