@@ -1,0 +1,22 @@
+版本,ID,中文,源英文,层,区域,核对情况,审核
+BodyParts3D 4.0,FMA7260,右心室前乳头肌,anterior papillary muscle of right ventricle,organ,heart,命名依右心室，左心室乳头肌按自己的源名分组,待医学审核
+BodyParts3D 4.0,FMA7265,左心室外侧乳头肌前外侧头（源名）,anterolateral head of lateral papillary muscle of left ventricle,organ,heart,源名细分到左心室乳头肌的一头，未假定与右侧同一分组,待医学审核
+BodyParts3D 4.0,FMA68227,左下舌段支气管树,inferior lingular bronchial tree,organ,airway,下舌段原名无侧别，依分组及源坐标暂记左，未推断对侧同名段,待医学审核
+BodyParts3D 4.0,FMA46288,左颈长肌下斜部,inferior oblique part of left longus colli,muscle,neck,只检出左侧独立下斜部，未镜像成右侧,待医学审核
+BodyParts3D 4.0,FMA258850,右中间腱（原名未注明所属肌）,right intermediate tendon,tendon,neck,中间腱没有单独指明所属肌，不与左二腹肌片段强配,待医学审核
+BodyParts3D 4.0,FMA4758,右胸廓内静脉,right internal thoracic vein,vessel,thorax,只有右侧独立条目，另见不分侧的上位概念，未补左侧,待医学审核
+BodyParts3D 4.0,FMA7264,左心室外侧乳头肌（源名）,lateral papillary muscle of left ventricle,organ,heart,按左心室源名收录，未假定与右侧同一分组,待医学审核
+BodyParts3D 4.0,FMA68215,右外侧段支气管树,lateral segmental bronchial tree,organ,airway,外侧段原名无侧别，依分组及源坐标暂记右，未推断对侧同名段,待医学审核
+BodyParts3D 4.0,FMA7396,左主支气管,left main bronchus,organ,airway,左主支气管与右主支气管固有段的源名范围不同，不能直接等同,待医学审核
+BodyParts3D 4.0,FMA68418,右主支气管（固有段）,right main bronchus proper,organ,airway,右主支气管固有段与左主支气管的源名范围不同，不能直接等同,待医学审核
+BodyParts3D 4.0,FMA85112,右中指内侧指掌侧固有动脉,medial proper palmar digital artery of right middle finger,vessel,hand,中指同名动脉只检出右侧和通用概念，未镜像,待医学审核
+BodyParts3D 4.0,FMA23052,右环指内侧指掌侧固有动脉,medial proper palmar digital artery of right ring finger,vessel,hand,环指同名动脉只检出右侧和通用概念，未镜像,待医学审核
+BodyParts3D 4.0,FMA68214,右内侧段支气管树,medial segmental bronchial tree,organ,airway,内侧段原名无侧别，依分组及源坐标暂记右，未推断对侧同名段,待医学审核
+BodyParts3D 4.0,FMA7261,右心室后乳头肌,posterior papillary muscle of right ventricle,organ,heart,命名依右心室，左心室乳头肌按自己的源名分组,待医学审核
+BodyParts3D 4.0,FMA7262,右心室隔侧乳头肌,septal papillary muscle of right ventricle,organ,heart,命名依右心室，左心室乳头肌按自己的源名分组,待医学审核
+BodyParts3D 4.0,FMA72940,左终纹,left stria terminalis,organ,core,另有上位概念终纹的未标侧别余项 FMA61974，未改称右侧,待医学审核
+BodyParts3D 4.0,FMA68226,左上舌段支气管树,superior lingular bronchial tree,organ,airway,上舌段原名无侧别，依分组及源坐标暂记左，未推断对侧同名段,待医学审核
+BodyParts3D 4.0,FMA46284,左颈长肌上斜部,superior oblique part of left longus colli,muscle,neck,只检出左侧独立上斜部，未镜像成右侧,待医学审核
+BodyParts3D 4.0,FMA54159,右上睑提肌腱,tendon of right levator palpebrae superioris,tendon,orbit,右侧有独立肌腱，通用名称不能用作左侧,待医学审核
+BodyParts3D 4.0,FMA46286,左颈长肌垂直中间部,vertical intermediate part of left longus colli,muscle,neck,只检出左侧独立垂直中间部，未镜像成右侧,待医学审核
+BodyParts3D 3.0,BP3-FMA7383,右肺中叶,middle lobe of lung,organ,lungs3,中叶英文原名未标侧别，按源坐标和肺叶分组记右侧，未补对侧,待医学审核
