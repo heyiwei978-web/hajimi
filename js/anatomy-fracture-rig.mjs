@@ -11,6 +11,8 @@ import {elevationSystem} from './anatomy-fracture-elevation.mjs';
 import {plateSystem} from './anatomy-fracture-plate.mjs';
 import {ankleSystem} from './anatomy-fracture-ankle.mjs';
 import {temporarySystem} from './anatomy-fracture-temporary.mjs';
+import {leverSystem} from './anatomy-fracture-lever.mjs';
+import {sutureSystem} from './anatomy-fracture-suture.mjs';
 
 const rad = Math.PI/180;
 const mix = (a,b,x) => a+(b-a)*x;
@@ -281,6 +283,15 @@ export function fractureRig(board,sources) {
   const plateStart = shots.findIndex(s=>s.stage==='plate');
   const plateEnd = shots.findLastIndex(s=>s.stage==='plateHole');
   const temporary = fx.temporary && temporarySystem(fx.temporary);
+  const lever = fx.lever && leverSystem(fx.lever,nodes);
+  if (lever) scene.add(lever.root);
+  const suture = fx.suture && sutureSystem(fx.suture,nodes,fx.plate);
+  const [passAt,tensionAt,tieAt] = ['suturePass','suturePull','sutureTie'].map(k=>shots.findIndex(s=>s.stage===k));
+  if (suture) {
+    if (!(passAt>=0 && passAt<tensionAt && tensionAt<plateStart && plateStart<tieAt && tieAt<plateEnd &&
+      shots[tieAt-1].stage==='plateHole')) throw new Error('Invalid sequence for plate sutures');
+    scene.add(suture.root);
+  }
   const pinAt = shots.findIndex(s=>s.stage==='tempPin');
   const pullAt = shots.findIndex(s=>s.stage==='tempPull');
   if (temporary) {
@@ -327,7 +338,10 @@ export function fractureRig(board,sources) {
     if (cue) info.tools = cue[1];
     if (plate) {
       const phase = i<plateStart?'idle':i>plateEnd?'locked':shot.stage;
-      const live = plate.update(phase,fraction,shot);
+      // Keep a partially fitted plate and its temporary wire unchanged
+      // during a separate soft fixation action between the screw rows.
+      const live = phase==='sutureTie' ? plate.update('plateHole',1,shots[i-1]) :
+        plate.update(phase,fraction,shot);
       if (i>=plateStart && i<=plateEnd) info = live;
       else if (phase==='locked' && !shot.window && !ankle && !info.tools) info.tools=live.tools;
     }
@@ -335,6 +349,15 @@ export function fractureRig(board,sources) {
       const active=i===pinAt || i===pullAt;
       const phase=active ? shot.stage : i>pinAt && i<pullAt ? 'hold' : 'idle';
       const live=temporary.update(phase,fraction);
+      if (active) info=live;
+    }
+    if (lever) info=lever.update(shot.stage==='lever',fraction) || info;
+    if (suture) {
+      const active=i===passAt || i===tensionAt || i===tieAt;
+      const phase=active ? shot.stage : i<passAt ? 'idle' :
+        i<tensionAt ? 'threaded' : i<tieAt ? 'hold' : 'locked';
+      nodes.get(fx.suture.anchor).group.updateWorldMatrix(true,false);
+      const live=suture.update(phase,fraction);
       if (active) info=live;
     }
     if (ankle) {

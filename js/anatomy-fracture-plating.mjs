@@ -27,16 +27,33 @@ export function plateFrame(spec) {
   const y=z.clone().cross(x);
   if(x.lengthSq()<.99 || z.lengthSq()<.99) throw new Error('Invalid plate frame');
   const q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));
-  const holes=spec.holes.map(({face,end,threadStart})=>{
+  const holes=spec.holes.map(({face,end,threadStart,axis})=>{
     const p=point(face);
     const foot=[p.dot(x)/scale,p.dot(y)/scale],start=p.dot(z)/scale;
-    const length=end/scale-start;
+    // The tip plane is specified in the shared plate frame. Each angled
+    // bore has a rigid orthonormal frame and its own true axial length.
+    const inward=axis?point(axis).normalize():z;
+    const direction=axis?new T.Vector3(inward.dot(x),inward.dot(y),inward.dot(z)):null;
+    if(direction && !(direction.z>0)) throw new Error('Plate axis must point inward');
+    const tilt=direction?new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),direction):null;
+    const length=(end/scale-start)/(direction?.z??1);
     const lag=threadStart!==undefined;
-    const smooth=lag?threadStart/scale-start:0;
+    const smooth=lag?(threadStart/scale-start)/(direction?.z??1):0;
     if(lag && !(smooth>3 && smooth<length-2.5)) throw new Error('Invalid lag thread segment');
-    return {foot,start,length,lag,smooth,at:t=>p.clone().addScaledVector(z,t*scale)};
+    return {foot,start,length,lag,smooth,inward,direction,tilt,lip:tilt?3.96:lip,
+      at:t=>p.clone().addScaledVector(inward,t*scale)};
   });
-  return {x,y,z,q,holes,scale};
+  const eyelets=(spec.eyelets||[]).map(({face,back,radius})=>{
+    const p=point(face);
+    return {foot:[p.dot(x)/scale,p.dot(y)/scale],start:p.dot(z)/scale,
+      back:back/scale,bore:radius/scale,lip:(radius+.7)/scale};
+  }).sort((a,b)=>a.foot[1]-b.foot[1]);
+  if(eyelets.length) {
+    const [a,b]=eyelets;
+    if(eyelets.length!==2 || a.foot[0]!==b.foot[0] || a.start!==b.start || a.lip!==b.lip ||
+      eyelets.some(e=>!(e.bore>0 && e.back-e.start>.98))) throw new Error('Invalid paired suture ports');
+  }
+  return {x,y,z,q,holes,eyelets,scale};
 }
 
 // The same projected construction accepts another closed outline, winding
@@ -63,6 +80,16 @@ const profiles={
     [-256.33,-781.83],[-254.84,-796],[-253.36,-809.32],[-254.09,-812.74],[-256.5,-814.07],
     [-259.32,-813.46],[-260.69,-810.52],[-262.39,-796.25],[-263.85,-781.67],[-265.49,-768.25],
     [-268.45,-761],[-272.52,-756.37],[-273.77,-753.35]
+  ],
+  // FMA23130, lateral view in (Z,-Y), with a posterior suture flange.
+  'humerus-lateral':[
+    [65.17,-1324.12],[68.37,-1325.6],[74.7,-1326.93],[80.09,-1326.09],
+    [85.1,-1323.68],[87.33,-1320.54],[87.79,-1316.96],[87.31,-1312.36],
+    [87.28,-1305.52],[86.26,-1299.1],[84.09,-1290.89],[83.46,-1276.85],
+    [82.02,-1258.04],[79.61,-1241.16],[78.32,-1237.62],[75.2,-1236.04],
+    [71.94,-1237.09],[70.18,-1240.6],[72.17,-1258],[73.62,-1274.75],
+    [72.41,-1288.23],[69.27,-1298.2],[66.09,-1305.66],[64.27,-1310.26],
+    [63.98,-1315.57],[64.16,-1321.3]
   ]
 };
 function footprint(spec) {
@@ -224,9 +251,10 @@ function triangulate(points,outline,rings) {
 export function plateGeometry(spec,source,frame=plateFrame(spec)) {
   const outline=footprint(spec);
   const {height,overlap,lo,hi}=projection(source,frame,outline);
-  const {holes}=frame;
+  const {holes,eyelets}=frame;
+  const ports=holes.concat(eyelets);
   const uv=outline.slice();
-  const rings=holes.map(({foot})=>Array.from({length:count},(_,i)=>{
+  const rings=ports.map(({foot,lip})=>Array.from({length:count},(_,i)=>{
     uv.push(circle(foot,lip,i*tau/count));
     return uv.length-1;
   }));
@@ -234,7 +262,7 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
     for(let u=lo[0]+(row%2)*.44;u<hi[0];u+=.88) {
       const p=[u,lo[1]+row*.76];
       if(!contains(outline,p)) continue;
-      if(holes.some(({foot:h})=>Math.hypot(p[0]-h[0],p[1]-h[1])<lip+.54)) continue;
+      if(ports.some(({foot:h,lip})=>Math.hypot(p[0]-h[0],p[1]-h[1])<lip+.54)) continue;
       if(outline.some(q=>(p[0]-q[0])**2+(p[1]-q[1])**2<.72**2)) continue;
       uv.push(p);
     }
@@ -255,13 +283,31 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
     const gap=overlap(tri.map(i=>[...uv[i],heights[i]]));
     for(const i of tri) relief[i]=Math.max(relief[i],gap);
   }
-  const clearance=['fibula-lateral','radius-volar'].includes(spec.layout)?.146:.063;
-  const bottom=heights.map((z,i)=>z-relief[i]-clearance);
+  const clearance={'fibula-lateral':.146,'radius-volar':.146,'humerus-lateral':.19}[spec.layout]??.063;
+  const bottom=heights.map((z,i)=>{
+    let back=z-relief[i]-clearance;
+    // Each eyelet has a shallow transverse tunnel exiting the posterior
+    // edge. Its back wall never advances into bone on the curved flange.
+    for(const e of eyelets) {
+      const distance=Math.max(uv[i][0]-e.foot[0],Math.abs(uv[i][1]-e.foot[1]));
+      back-=Math.max(0,back-e.back)*(1-ease((distance-e.lip)/1.41));
+    }
+    return back;
+  });
   const exterior=bottom.map((z,i)=>{
     let face=z-(spec.thickness || 2.93);
     for(const h of holes) {
-      const d=Math.hypot(uv[i][0]-h.foot[0],uv[i][1]-h.foot[1]);
-      if(d<lip+2.42) face=h.start+(face-h.start)*ease((d-lip)/2.42);
+      const dx=uv[i][0]-h.foot[0],dy=uv[i][1]-h.foot[1],d=Math.hypot(dx,dy);
+      if(d<h.lip+2.42) {
+        const n=h.direction;
+        const plane=n?h.start-(dx*n.x+dy*n.y)/n.z:h.start;
+        face=plane+(face-plane)*ease((d-h.lip)/2.42);
+      }
+    }
+    if(eyelets.length) {
+      const [a,b]=eyelets;
+      const d=Math.hypot(uv[i][0]-a.foot[0],Math.max(a.foot[1]-uv[i][1],uv[i][1]-b.foot[1],0));
+      face=a.start+(face-a.start)*ease((d-a.lip)/1.27);
     }
     return face;
   });
@@ -288,19 +334,39 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
   bridge(last,inner.slice(0,outline.length));
   const details=[];
   rings.forEach((loop,k)=>{
-    const {foot,start,lag}=holes[k];
-    const levels=loop.map(i=>bottom[i]-start);
-    if(Math.min(...levels)<2.725) throw new Error('Shallow locking seat '+k);
+    const {foot,start,lag,direction,tilt,bore,back}=ports[k];
     let prior=loop.map(i=>outer[i]);
     function ring(z,r) {
       const row=loop.map((_,i)=>{
         const a=tau*i/count;
-        const p=circle(foot,typeof r==='function'?r(a):r,a);
+        const radius=typeof r==='function'?r(a):r;
+        if(tilt) {
+          const p=new T.Vector3(radius*Math.cos(a),radius*Math.sin(a),z).applyQuaternion(tilt);
+          return put([foot[0]+p.x,foot[1]+p.y],start+p.z);
+        }
+        const p=circle(foot,radius,a);
         return put(p,typeof z==='function'?z(p,i):z+start);
       });
       bridge(prior,row,true);
       prior=row;
     }
+    if(bore) {
+      ring(.09,bore+.43);
+      ring(.28,bore+.09);
+      ring(.49,bore);
+      ring(back-start-.49,bore);
+      ring(back-start-.28,bore+.09);
+      ring(back-start-.09,bore+.43);
+      bridge(prior,loop.map(i=>inner[i]),true);
+      return;
+    }
+    const levels=loop.map(i=>{
+      const dz=bottom[i]-start;
+      if(!direction) return dz;
+      return dz*direction.z+(uv[i][0]-foot[0])*direction.x+(uv[i][1]-foot[1])*direction.y;
+    });
+    if(Math.min(...levels)<2.725) throw new Error('Shallow locking seat '+k);
+    if(tilt) ring(0,lip);
     ring(.12,3.015);
     ring(.34,2.885);
     // The female pitch and the leading edge of the screw use the same
@@ -312,10 +378,21 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
     }
     ring(2.32,lag?cupRadius(2.32):2.49);
     ring(2.52,2.235);
-    ring((p,i)=>Math.max(start+2.585,Math.min(height(p)-.44,bottom[loop[i]]-.33)),2.205);
-    ring((p,i)=>Math.max(start+2.645,Math.min(height(p)-.215,bottom[loop[i]]-.155)),2.49);
+    ring(tilt?2.585:(p,i)=>Math.max(start+2.585,Math.min(height(p)-.44,bottom[loop[i]]-.33)),2.205);
+    ring(tilt?2.645:(p,i)=>Math.max(start+2.645,Math.min(height(p)-.215,bottom[loop[i]]-.155)),2.49);
     bridge(prior,loop.map(i=>inner[i]),true);
-    details.push({entry:height(foot),seat:start,innerMin:Math.min(...levels),innerMax:Math.max(...levels)});
+    let entry=height(foot);
+    if(direction) {
+      let lo=0,hi=holes[k].length;
+      for(let j=0;j<32;j++) {
+        const d=(lo+hi)*.5;
+        const hit=height([foot[0]+direction.x*d,foot[1]+direction.y*d]);
+        if(start+direction.z*d<hit) lo=d;
+        else hi=d;
+      }
+      entry=start+hi;
+    }
+    details.push({entry,seat:start,innerMin:Math.min(...levels),innerMax:Math.max(...levels)});
   });
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
@@ -323,6 +400,12 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
   geometry.computeVertexNormals();
   geometry.userData={innerOffset:outer.length,footprintSize:uv.length,
     minGap:clearance*frame.scale,maxVertexGap:(clearance+Math.max(...relief))*frame.scale,details};
+  if(eyelets.length) {
+    // Keep the two deliberate suture tunnels separate from the seating
+    // relief when reporting fit, but include them in the full maximum.
+    geometry.userData.maxSeatGap=geometry.userData.maxVertexGap;
+    geometry.userData.maxVertexGap=Math.max(...bottom.map((z,i)=>heights[i]-z))*frame.scale;
+  }
   return geometry;
 }
 

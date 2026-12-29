@@ -386,6 +386,27 @@
       "module": "js/anatomy-fracture-temporary.mjs",
       "action": "沿针道钻入、三爪张开脱离、留针，钢板落定后夹持撤针",
       "first": "fx-distal-radius-plate"
+    },
+    {
+      "id": "proximal-humerus-plate",
+      "name": "肱骨近端外侧锁定钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "曲面贴合、头部多轴锁孔与双缝线孔、远端暂定位后锁定",
+      "first": "fx-proximal-humerus-plate"
+    },
+    {
+      "id": "fracture-lever",
+      "name": "扁头撬拨器",
+      "module": "js/anatomy-fracture-lever.mjs",
+      "action": "薄刃经骨折间隙贴近头颈块，绕工作端撬动后退出",
+      "first": "fx-proximal-humerus-plate"
+    },
+    {
+      "id": "tuberosity-suture",
+      "name": "弧形缝针与结节牵引线",
+      "module": "js/anatomy-fracture-suture.mjs",
+      "action": "经骨穿线、牵引复位、双股穿过钢板孔收结留置",
+      "first": "fx-proximal-humerus-plate"
     }
   ],
   "byProcedure": {
@@ -604,6 +625,55 @@
         "chuck": [
           0.28,
           0.9
+        ]
+      }
+    },
+    "fx-proximal-humerus-plate": {
+      "notes": [
+        "肱骨头内各孔以独立发散轴投影，银灰钢板与浅金螺钉区分。",
+        "撬拨器用亮刃、银色套环和带槽握柄，蓝色缝线便于从浅色骨面区分针线与骨块。",
+        "结节仅以经骨缝线和板孔作示意，未建肩袖肌腱附着点。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "temporaryWire": [
+          0.22,
+          0.95
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "leverTip": [
+          0.22,
+          0.95
+        ],
+        "leverCollar": [
+          0.28,
+          0.9
+        ],
+        "leverHandle": [
+          0.48,
+          0.28
+        ],
+        "needle": [
+          0.28,
+          0.9
+        ],
+        "suture": [
+          0.48,
+          0
         ]
       }
     }

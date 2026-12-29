@@ -206,6 +206,7 @@ function installLane(container,h,i,kit) {
   const k=i+1;
   base.name='plate-channel-'+k;
   base.position.set(...h.foot,h.start);
+  if(h.tilt) base.quaternion.copy(h.tilt);
   container.add(base);
   const {part,add}=kit;
   const group=(id,contact,role)=>part(base,id+'-'+k,i,contact,role);
@@ -318,6 +319,13 @@ function operate(l,t) {
 }
 
 function captions(source,holes) {
+  if(source==='FMA23130') return {
+    center:holes[2],name:'肱骨近端外侧锁定钢板',fitting:'大结节外侧 · 解剖型锁定钢板贴合',
+    row:i=>i<4?'肱骨头多方向锁定':'骨干锁定',
+    locked:()=>({tools:'肱骨近端钢板 · 多方向锁定与骨干固定示意',labels:[
+      label('肱骨头内锁定钉',holes[0].at(holes[0].length*.79),'right',.31,gold),
+      label('外侧锁定钢板',holes[4].at(0),'left',.64)]})
+  };
   if(source==='FMA23464') return {
     center:holes[1],name:'桡骨掌侧锁定钢板',fitting:'桡骨掌侧锁定钢板 · 随形贴合',
     row:i=>i<3?'远端排钉':'近端锁定',
@@ -375,7 +383,9 @@ export function plateSystem(spec,source) {
     let info={tools:'',labels:[],focus:center.at(0).toArray()};
     place(body,stage==='plate'?arrive(t,.48,159):0);
     if(stage==='plate') {
-      const labels=[label(text.name,center.at(body.position.z),'left',.31,gold)];
+      const anchor=center.tilt?center.at(0).addScaledVector(frame.z,body.position.z*frame.scale):
+        center.at(body.position.z);
+      const labels=[label(text.name,anchor,'left',.31,gold)];
       if(t>.5) {
         const z=pin.advance(span(t,.5,1),tip);
         labels.push(label('临时克氏针',pivot.at(z),'right',.69));
