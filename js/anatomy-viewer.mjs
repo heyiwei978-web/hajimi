@@ -403,7 +403,7 @@ function makeSection(data) {
   return {sheet, mask, paint, pick, update};
 }
 
-export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor, byId) {
+export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor, byId, onProject) {
   const renderer = new WebGLRenderer({canvas, alpha: true, antialias: true});
   const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
   const scene = new Scene();
@@ -515,8 +515,14 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
 
   const cover = edgeCoverage(renderer, camera);
   let refineEdges = false, polished = false;
+  function projectPosition(position) {
+    const {x,y,z} = new Vector3().fromArray(position).project(camera);
+    if (Math.max(Math.abs(x),Math.abs(y),Math.abs(z)) <= 1) return [(x+1)/2,(1-y)/2];
+  }
+
   function drawScene() {
     renderer.render(scene, camera);
+    if (model?.regional && onProject) onProject(projectPosition);
     if (refineEdges) cover(polished);
     if (drawStroke && marked?.visible && marked.userData.pickable && marked.material.opacity > 0) stroke(renderMask);
   }

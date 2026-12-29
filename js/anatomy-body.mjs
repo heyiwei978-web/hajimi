@@ -496,6 +496,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     $('pierce').hidden = !enabled || !layers.has('bone') || layers.size === 1 || state.solo;
     pressed('pierce', state.pierce);
     $('marker').hidden = true;
+    $('contactDot').hidden = true;
     list();
     detail();
     if (enabled) style();
@@ -566,7 +567,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
           events.textContent = '三维环境已中断，请刷新。';
           draw();
         }, (id,u,v) => marker(state.labels && id, byId.get(id)?.zh, u,v),
-        () => { orient.value = requestedAngle = 'free'; }, color, byId);
+        () => { orient.value = requestedAngle = 'free'; }, color, byId, projectSample);
       }
       if (reset || !box) {
         const group = grouping.get(area.value);
@@ -626,6 +627,21 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   const keyFor = row => row[0] + '~' + row[1];
   const caption = row => byId.get(row[0]).zh + ' × ' + byId.get(row[1]).zh;
 
+  // A projection of a tested triangle intersection can lie behind
+  // a nearer surface. Keep the visible-surface name label separate.
+  function projectSample(project) {
+    const dot = $('contactDot');
+    const site = contact?.[5][Number(contactSite.value)-1];
+    const visiblePair = site?.length === 10 && !running && visible && state.labels &&
+      mode === 'display' && regional.every(p => show(p) && state.opacity.get(p.id) !== 0);
+    const point = visiblePair && project(site.slice(7).map(i => i/1000000));
+    dot.hidden = !point;
+    if (point) {
+      dot.style.left = (100*point[0]) + '%';
+      dot.style.top = (100*point[1]) + '%';
+    }
+  }
+
   function siteFrame() {
     const site = contact?.[5][Number(contactSite.value)-1];
     return site ? crossingFrame(site) : frame(regional);
@@ -637,7 +653,10 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     const number = Number(contactSite.value);
     const where = number ? '局部 ' + number + ' 含 ' + sites[number-1][0] + ' 对。' : '';
     $('contactText').textContent = caption(contact) + ' · ' + (comparison() ? '基准面 ' : '源面 ') +
-      before + '、展示面 ' + after + ' 对三角面交会。' + where + '按展示面取景，非穿入深度。';
+      before + '、展示面 ' + after + ' 对三角面交会。' + where +
+      (sites[number-1]?.length === 8 ? '本组仅有退化面记录，未证实交点。' :
+        mode === 'display' && sites[number-1]?.length === 10 ?
+          '白环标一处交会投影，可能被遮挡。随标注开关。' : '按展示面取景，非穿入深度。');
     const link = new URLSearchParams({atlas:'whole',contact:a+'~'+b,patch:String(number)});
     if (mode === 'source') link.set('source','bp');
     $('contactLink').href = '/anatomy?' + link;

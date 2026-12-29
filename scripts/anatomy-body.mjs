@@ -145,7 +145,7 @@ export function regionalCatalog(reference) {
 // This is navigation metadata only. Bind it to both complete pack inventories
 // so a stale location can never silently focus a different surface revision.
 export function checkCrossings(data, index) {
-  if (data.version !== 1 || data.index !== sha(JSON.stringify(index.packs.map(p => p.sha256))) ||
+  if (![1,2].includes(data.version) || data.index !== sha(JSON.stringify(index.packs.map(p => p.sha256))) ||
       !Array.isArray(data.pairs) || !data.pairs.length) throw new Error('Wrong crossing catalogue');
   const known = new Map(index.parts.map(p => [p.id,p]));
   const seen = new Set();
@@ -168,11 +168,16 @@ export function checkCrossings(data, index) {
     seen.add(id);
     let total = 0;
     for (const box of sites) {
-      if (!Array.isArray(box) || box.length !== 7 || !box.every(Number.isSafeInteger) || box[0] < 1 ||
+      const degenerate = data.version === 2 && box?.length === 8 && box[7] === 0;
+      if (!Array.isArray(box) || (!degenerate && box.length !== (data.version === 2 ? 10 : 7)) ||
+          !box.every(Number.isSafeInteger) || box[0] < 1 ||
           box[0] > after) throw new Error('Invalid triangle count ' + id);
       total += box[0];
       for (let i=0;i<3;i++) {
         const lo = box[i+1], hi = box[i+4];
+        if (data.version === 2 && !degenerate && (box[7+i] < 100*lo || box[7+i] > 100*hi)) {
+          throw new Error('Invalid review point ' + id);
+        }
         if (lo > hi || [x,y].some(part => lo < part.bounds[0][i]*10000 - 25 ||
             hi > part.bounds[1][i]*10000 + 25)) throw new Error('Crossing outside objects ' + id);
       }

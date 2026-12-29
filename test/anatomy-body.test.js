@@ -303,6 +303,15 @@ test('contact navigation is tied to its object inventory and cannot cross subjec
   const byId = new Map(index.parts.map(p => [p.id,p]));
   assert.equal(checkCrossings(data,index),data);
   assert.equal(crossingGroup(row,byId),'4.0 动脉与静脉');
+  const withSample = suffix => ({...data,version:2,pairs:[row.with(5,[[...box,...suffix]])]});
+  for (const suffix of [[12000,13500,17000],[0]]) {
+    const versioned = withSample(suffix);
+    assert.equal(checkCrossings(versioned,index),versioned);
+  }
+  for (const bad of [[],[1],[12000,13500],[12000,12999,17000],[11999,13500,17000],
+    [12000,13500,17001],[12000,13500,15000.5],[null]]) {
+    assert.throws(() => checkCrossings(withSample(bad),index));
+  }
   assert.deepEqual(crossingFrame(box),{center:[.0135,.0145,.0155],width:.024,height:.024});
   for (const [i,v] of [[0,'unknown'],[1,a.id],[2,0],[3,-1],[4,6],[5,[]],[5,[[5,0,0,0,1,5,9999]]],
     [5,[[5,0,4,0,1,3,0]]],[5,[[5,1,1,1,1,.1,1]]]]) {

@@ -74,6 +74,7 @@
 }
 #pierce{bottom:14px;left:12px}
 [data-regional] #pierce{bottom:8px;left:8px}
+#contactDot{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:26px;height:26px;color:var(--ds-surface);filter:drop-shadow(0 0 1px var(--ds-ink)) drop-shadow(0 1px 1px var(--ds-ink))}
 #marker{inset:0;pointer-events:none;color:var(--ds-blue-100)}
 #marker circle{fill:var(--ds-blue)}
 #marker polyline{filter:drop-shadow(0 1px 1px var(--ds-ink))}

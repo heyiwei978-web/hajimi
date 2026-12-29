@@ -12,6 +12,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+import igl
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
@@ -22,7 +23,85 @@ from atlas_review import DEST, exported
 from atlas_source import ROOT
 
 
-def patches(a, b, pair):
+def point_errors(points, left, right):
+    q = np.asarray(points, dtype=float).reshape((-1, 3))
+    f = np.array([[0, 1, 2]], dtype=np.int64)
+    distances = [igl.point_mesh_squared_distance(q, triangle, f)[0] for triangle in (left, right)]
+    return np.sqrt(np.maximum(*distances))
+
+
+def sample_point(left, right):
+    """Return a witness on both triangles, including shared vertices and flat overlaps."""
+    candidates = [*left, *right]
+    for a, b in ((left, right), (right, left)):
+        normal = np.cross(b[1] - b[0], b[2] - b[0])
+        offsets = (a - b[0]) @ normal
+        for i in range(3):
+            start, end = offsets[i-1], offsets[i]
+            if start*end < 0:
+                candidates.append(a[i-1] + (a[i] - a[i-1]) * (start/(start-end)))
+    points = np.asarray(candidates)
+    keep = points[point_errors(points, left, right) < 1e-7]
+    if not len(keep):
+        # Coplanar triangles can overlap while every vertex lies outside
+        # the opposite triangle. Try crossings of edge interiors as well.
+        edges = []
+        for i in range(3):
+            u = left[i] - left[i-1]
+            for j in range(3):
+                v = right[j] - right[j-1]
+                s, t = np.linalg.lstsq(np.column_stack([u, -v]),
+                                       right[j-1] - left[i-1], rcond=None)[0]
+                if 0 <= s <= 1 and 0 <= t <= 1:
+                    edges.append(left[i-1]+s*u)
+        if not edges:
+            return None
+        keep = np.asarray(edges)[point_errors(edges, left, right) < 1e-7]
+    if not len(keep):
+        return None
+    # Both triangles are convex, so the mean also belongs to both.
+    center = keep.mean(axis=0)
+    if point_errors([center], left, right)[0] >= 1e-7:
+        return None
+    quantized = np.rint(1000*center).astype(np.int64)
+    err = point_errors([quantized/1000], left, right)[0]
+    if not np.isfinite(err) or err > .00087:
+        raise ValueError("Sample does not lie on both display faces")
+    return quantized.tolist(), float(err)
+
+
+def witnesses(a, b, ia, ib, labels, low, high, lo, hi):
+    d = np.linalg.norm((lo+hi) - (low+high)[labels], axis=1)
+    order = np.lexsort((ib, ia, d, labels))
+    def zero_faces(obj, faces):
+        ids, keys = np.unique(faces, return_inverse=True)
+        points = obj.v[obj.f[ids]]
+        cross = np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
+        return (cross == 0).all(1)[keys]
+
+    invalid = zero_faces(a, ia) | zero_faces(b, ib)
+    degenerate = np.bincount(labels[invalid], minlength=len(low))
+    total = np.bincount(labels, minlength=len(low))
+    results = [None] * len(low)
+    for j in order:
+        i = labels[j]
+        if results[i] is not None:
+            continue
+        u, v = int(ia[j]), int(ib[j])
+        if invalid[j]:
+            if degenerate[i] == total[i]:
+                # Keep the detector's count, not an invented marker on a line.
+                results[i] = ([], None, u, v, int(degenerate[i]))
+            continue
+        result = sample_point(a.v[a.f[u]], b.v[b.f[v]])
+        if result is not None:
+            results[i] = (*result, u, v, int(degenerate[i]))
+    if any(point is None for point in results):
+        raise ValueError("Missing intersection sample")
+    return results
+
+
+def patches(a, b, pair, *, samples=None):
     ia, ib = pair
     if not len(ia) or len(ia) != len(ib):
         raise ValueError("Expected a non-empty intersection")
@@ -49,7 +128,13 @@ def patches(a, b, pair):
     groups = [[int(c), *box.tolist()] for c, box in zip(np.bincount(labels), boxes)]
     if len(groups) != count or sum(g[0] for g in groups) != n:
         raise ValueError("Incomplete component graph")
-    return sorted(groups, key=lambda g: (-g[0], *g[1:]))
+    order = sorted(range(count), key=lambda i: (-groups[i][0], *groups[i][1:]))
+    if samples is not None:
+        details = witnesses(a, b, ia, ib, labels, low, high, lo, hi)
+        for i in order:
+            samples.append(details[i])
+            groups[i].extend(details[i][0] or [0])
+    return [groups[i] for i in order]
 
 
 def cases(folder, companion):
@@ -82,6 +167,8 @@ def study(folder, source, models, variant, output):
     rows = []
     columns = [["版本", "分组", "结构A", "名称A", "分区A", "结构B", "名称B", "分区B",
                 "原面数对", "展示面数对", "局部组数", "审核链接", "限制"]]
+    locations = [["版本", "A", "B", "局部", "A面从0起", "B面从0起", "X mm", "Y mm", "Z mm",
+                  "量化后距两面最大 mm", "退化面相关数对", "审核链接", "说明"]]
     seen = set()
     kinds = [*KINDS, "管道-骨骼", "体表", "盆底补充", "器官与腔隙"]
     tally = Counter()
@@ -99,8 +186,16 @@ def study(folder, source, models, variant, output):
         pair = intersect(x, y)
         if pair is None or len(pair[0]) != after:
             raise ValueError(f"Changed display triangles {a}, {b}, {after}")
-        groups = patches(x, y, pair)
+        samples = []
+        groups = patches(x, y, pair, samples=samples)
         url = "/anatomy?atlas=whole&contact=" + a + "~" + b
+        for i, (point, error, u, v, degenerate) in enumerate(samples, 1):
+            xyz = [n/1000 for n in point] if point else ["", "", ""]
+            text = ("单个展示面交会投影，非测量或诊疗定位。" if point else
+                    "仅退化面记录，保留原检测结果，未证实实际交点。")
+            locations.append([variant, a, b, i, u, v, *xyz,
+                              round(error, 9) if point else "", degenerate,
+                              url + "&patch=" + str(i), text + "待医学审核"])
         rows.append([a, b, kind, before, after, groups])
         columns.append([variant, kinds[kind], a, parts[a]["zh"], parts[a]["region"],
                         b, parts[b]["zh"], parts[b]["region"], before, after, len(groups), url, note])
@@ -108,6 +203,7 @@ def study(folder, source, models, variant, output):
         if len(rows) % 250 == 0:
             print(variant, len(rows), "pairs", flush=True)
     write_rows(output / "crossings.csv", columns)
+    write_rows(output / "crossing-samples.csv", locations)
     hashes = [v["sha256"] for v in json.loads((source/"manifest.json").read_text(encoding="utf8"))["models"]]
     print(variant, len(rows), tally, sum(len(row[-1]) for row in rows), "patches", flush=True)
     return hashes, rows
@@ -130,7 +226,7 @@ def main():
         rows.extend(r)
     fingerprint = sha256(json.dumps(hashes, separators=(",", ":")).encode("ascii")).hexdigest()
     lines = [json.dumps(r, separators=(",", ":")) for r in rows]
-    args.catalog.write_text('{"version":1,"index":"' + fingerprint + '","pairs":[\n' +
+    args.catalog.write_text('{"version":2,"index":"' + fingerprint + '","pairs":[\n' +
                             ",\n".join(lines) + '\n]}\n', encoding="utf8", newline="\n")
     print("Index", fingerprint, "pairs", len(rows), "bytes", args.catalog.stat().st_size, flush=True)
 
