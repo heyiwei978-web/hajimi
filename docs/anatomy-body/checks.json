@@ -9,32 +9,32 @@
   "method": "AABB + libigl/CGAL triangle intersections on float32 GLB coordinates",
   "pairs": {
     "肌肉-肌肉": {
-      "tested": 6903,
-      "before": 265,
-      "after": 0,
-      "trianglesBefore": 40757,
-      "trianglesAfter": 0
+      "tested": 19110,
+      "before": 643,
+      "after": 44,
+      "trianglesBefore": 278391,
+      "trianglesAfter": 66840
     },
     "肌肉-骨骼": {
-      "tested": 7670,
-      "before": 356,
-      "after": 0,
-      "trianglesBefore": 35873,
-      "trianglesAfter": 0
+      "tested": 23520,
+      "before": 1015,
+      "after": 115,
+      "trianglesBefore": 253739,
+      "trianglesAfter": 106530
     },
     "肌肉-血管神经": {
-      "tested": 7788,
-      "before": 188,
-      "after": 0,
-      "trianglesBefore": 26158,
-      "trianglesAfter": 0
+      "tested": 21364,
+      "before": 267,
+      "after": 7,
+      "trianglesBefore": 141952,
+      "trianglesAfter": 90846
     },
     "管-管": {
-      "tested": 2145,
-      "before": 97,
-      "after": 97,
-      "trianglesBefore": 13988,
-      "trianglesAfter": 13988
+      "tested": 5886,
+      "before": 180,
+      "after": 180,
+      "trianglesBefore": 30303,
+      "trianglesAfter": 30303
     }
   },
   "byIntroduction": {
@@ -55,6 +55,24 @@
         "before": 97,
         "after": 97
       }
+    },
+    "trunk": {
+      "肌肉-肌肉": {
+        "before": 378,
+        "after": 44
+      },
+      "肌肉-骨骼": {
+        "before": 659,
+        "after": 115
+      },
+      "肌肉-血管神经": {
+        "before": 79,
+        "after": 7
+      },
+      "管-管": {
+        "before": 83,
+        "after": 83
+      }
     }
   },
   "attachments": {
@@ -62,8 +80,20 @@
     "over2mm": 0,
     "unknown": 0
   },
-  "names": 257,
-  "vesselsAndNerves": 66,
+  "names": 471,
+  "vesselsAndNerves": 109,
   "over10mm": [],
-  "rejected": {}
+  "rejected": {
+    "FMA22742": "自交增加",
+    "FMA23083": "体积变化过大",
+    "FMA23089": "体积变化过大",
+    "FMA71307": "体积变化过大",
+    "FMA71442": "主要连通分量受损",
+    "FMA71443": "主要连通分量受损",
+    "FMA77179": "体积变化过大",
+    "FMA81752": "体积变化过大",
+    "FMA81753": "体积变化过大",
+    "FMA9757": "体积变化过大",
+    "FMA9758": "体积变化过大"
+  }
 }

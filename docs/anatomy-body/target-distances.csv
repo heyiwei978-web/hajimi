@@ -1,0 +1,151 @@
+肌肉ID,肌肉,目标ID,目标,检查范围,源面最近 mm,展示面最近 mm,观察,审核状态,范围依据
+FMA13337,左腹外斜肌,FMA8093,左第5肋骨,肋骨起区,0.0,0.061488,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13337,左腹外斜肌,FMA8202,左第6肋骨,肋骨起区,0.0,0.058396,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13337,左腹外斜肌,FMA8256,左第7肋骨,肋骨起区,0.0,0.058865,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13337,左腹外斜肌,FMA8310,左第8肋骨,肋骨起区,0.0,0.056539,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13337,左腹外斜肌,FMA8391,左第9肋骨,肋骨起区,0.284269,0.284269,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13337,左腹外斜肌,FMA8472,左第10肋骨,肋骨起区,0.0,0.058096,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13337,左腹外斜肌,FMA8532,左第11肋骨,肋骨起区,0.0,0.055778,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13337,左腹外斜肌,FMA8534,左第12肋骨,肋骨起区,0.0,0.056632,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13337,左腹外斜肌,FMA16587,左髋骨,髂嵴与腱膜止区,0.0,0.056123,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13337,左腹外斜肌,FMA11336,腹白线,髂嵴与腱膜止区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13382,左大菱形肌,FMA9187,第2胸椎,棘突及韧带起区,0.549426,0.549426,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13382,左大菱形肌,FMA9209,第3胸椎,棘突及韧带起区,0.254032,0.254032,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13382,左大菱形肌,FMA9248,第4胸椎,棘突及韧带起区,0.509994,0.509998,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13382,左大菱形肌,FMA9922,第5胸椎,棘突及韧带起区,8.593538,8.593538,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13384,左小菱形肌,FMA12525,第7颈椎,棘突及韧带起区,0.0,0.05827,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13384,左小菱形肌,FMA9165,第1胸椎,棘突及韧带起区,7.998635,7.998635,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13382,左大菱形肌,FMA13396,左肩胛骨,肩胛骨内侧缘区,0.0,0.056576,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13384,左小菱形肌,FMA13396,左肩胛骨,肩胛骨内侧缘区,0.0,0.059757,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA32541,左肩胛提肌,FMA12519,第1颈椎（寰椎）,横突区,1.355929,1.355929,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA32541,左肩胛提肌,FMA12520,第2颈椎（枢椎）,横突区,1.9282,2.518072,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA32541,左肩胛提肌,FMA12521,第3颈椎,横突区,0.0,0.057629,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA32541,左肩胛提肌,FMA12522,第4颈椎,横突区,0.0,0.053005,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA32541,左肩胛提肌,FMA13396,左肩胛骨,肩胛骨上角区,0.0,0.061329,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA33587,左斜方肌降部,FMA13323,左锁骨,锁骨外侧区,0.0,0.060792,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33585,左斜方肌横部,FMA13396,左肩胛骨,肩峰与肩胛冈区,0.0,0.060435,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA13396,左肩胛骨,肩胛冈区,0.0,0.060121,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA9248,第4胸椎,棘突及韧带起区（仅核对相邻范围）,1.432948,1.503855,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA9922,第5胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.051358,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA9945,第6胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.054484,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA9968,第7胸椎,棘突及韧带起区（仅核对相邻范围）,0.541999,0.541999,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA9991,第8胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.056668,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA10014,第9胸椎,棘突及韧带起区（仅核对相邻范围）,0.827858,0.827858,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA10037,第10胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.063677,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA10059,第11胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.060352,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33583,左斜方肌升部,FMA10081,第12胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.233954,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA13376,左胸小肌,FMA8039,左第3肋骨,肋骨起区,0.0,0.059862,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+FMA13376,左胸小肌,FMA8148,左第4肋骨,肋骨起区,0.0,0.061645,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+FMA13376,左胸小肌,FMA8093,左第5肋骨,肋骨起区,0.0,0.061516,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+FMA13376,左胸小肌,FMA13396,左肩胛骨,喙突区,0.0,0.060543,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+FMA9756,双侧肋间外肌群,FMA7987,左第1肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.057229,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8012,左第2肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.059313,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8039,左第3肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.060876,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8148,左第4肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.058082,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8093,左第5肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.060368,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8202,左第6肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.057972,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8256,左第7肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.060592,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8310,左第8肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.060036,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8391,左第9肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.058427,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8472,左第10肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.058752,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8532,左第11肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.062465,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8534,左第12肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,22.650186,22.650788,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA7987,左第1肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,50.23366,50.23366,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8012,左第2肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,25.639623,25.639623,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8039,左第3肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8148,左第4肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8093,左第5肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8202,左第6肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8256,左第7肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8310,左第8肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8391,左第9肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8472,左第10肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8532,左第11肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8534,左第12肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA7987,左第1肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,50.285726,50.285726,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8012,左第2肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,23.077738,23.077738,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8039,左第3肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8148,左第4肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8093,左第5肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8202,左第6肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8256,左第7肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8310,左第8肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8391,左第9肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8472,左第10肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8532,左第11肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8534,左第12肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,19.514264,19.514264,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA13336,右腹外斜肌,FMA8066,右第5肋骨,肋骨起区,0.0,0.060655,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13336,右腹外斜肌,FMA8175,右第6肋骨,肋骨起区,0.0,0.061649,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13336,右腹外斜肌,FMA8229,右第7肋骨,肋骨起区,0.0,0.06085,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13336,右腹外斜肌,FMA8283,右第8肋骨,肋骨起区,0.0,0.060352,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13336,右腹外斜肌,FMA8364,右第9肋骨,肋骨起区,0.0,0.059771,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13336,右腹外斜肌,FMA8445,右第10肋骨,肋骨起区,0.0,0.062218,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13336,右腹外斜肌,FMA8531,右第11肋骨,肋骨起区,0.0,0.05867,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13336,右腹外斜肌,FMA8533,右第12肋骨,肋骨起区,0.0,0.058688,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13336,右腹外斜肌,FMA16586,右髋骨,髂嵴与腱膜止区,0.0,0.059298,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13336,右腹外斜肌,FMA11336,腹白线,髂嵴与腱膜止区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+FMA13381,右大菱形肌,FMA9187,第2胸椎,棘突及韧带起区,0.0,0.058068,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13381,右大菱形肌,FMA9209,第3胸椎,棘突及韧带起区,0.0,0.060538,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13381,右大菱形肌,FMA9248,第4胸椎,棘突及韧带起区,0.0,0.060088,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13381,右大菱形肌,FMA9922,第5胸椎,棘突及韧带起区,8.748877,8.748877,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13383,右小菱形肌,FMA12525,第7颈椎,棘突及韧带起区,0.0,0.053919,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13383,右小菱形肌,FMA9165,第1胸椎,棘突及韧带起区,7.217342,7.217342,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13381,右大菱形肌,FMA13395,右肩胛骨,肩胛骨内侧缘区,0.0,0.057608,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA13383,右小菱形肌,FMA13395,右肩胛骨,肩胛骨内侧缘区,0.0,0.060155,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+FMA32540,右肩胛提肌,FMA12519,第1颈椎（寰椎）,横突区,0.405641,0.469294,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA32540,右肩胛提肌,FMA12520,第2颈椎（枢椎）,横突区,0.980723,1.252027,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA32540,右肩胛提肌,FMA12521,第3颈椎,横突区,0.0,0.054633,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA32540,右肩胛提肌,FMA12522,第4颈椎,横突区,0.0,0.053927,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA32540,右肩胛提肌,FMA13395,右肩胛骨,肩胛骨上角区,0.0,0.060031,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle
+FMA33586,右斜方肌降部,FMA13322,右锁骨,锁骨外侧区,0.0,0.053672,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33584,右斜方肌横部,FMA13395,右肩胛骨,肩峰与肩胛冈区,0.0,0.061175,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA13395,右肩胛骨,肩胛冈区,0.0,0.059669,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA9248,第4胸椎,棘突及韧带起区（仅核对相邻范围）,1.832475,1.838378,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA9922,第5胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.057243,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA9945,第6胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.053898,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA9968,第7胸椎,棘突及韧带起区（仅核对相邻范围）,0.745698,0.745698,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA9991,第8胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.058674,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA10014,第9胸椎,棘突及韧带起区（仅核对相邻范围）,0.95846,0.95846,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA10037,第10胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.061779,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA10059,第11胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.061382,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA33581,右斜方肌升部,FMA10081,第12胸椎,棘突及韧带起区（仅核对相邻范围）,0.0,0.243196,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+FMA13375,右胸小肌,FMA7909,右第3肋骨,肋骨起区,0.0,0.060622,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+FMA13375,右胸小肌,FMA7957,右第4肋骨,肋骨起区,0.0,0.061004,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+FMA13375,右胸小肌,FMA8066,右第5肋骨,肋骨起区,0.0,0.060705,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+FMA13375,右胸小肌,FMA13395,右肩胛骨,喙突区,0.0,0.060474,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+FMA9756,双侧肋间外肌群,FMA7857,右第1肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.058413,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA7882,右第2肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.056665,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA7909,右第3肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.060117,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA7957,右第4肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.059898,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8066,右第5肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.060509,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8175,右第6肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.059306,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8229,右第7肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.060124,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8283,右第8肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.060149,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8364,右第9肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.059308,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8445,右第10肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.057429,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8531,右第11肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.060967,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9756,双侧肋间外肌群,FMA8533,右第12肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,21.619424,22.353641,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA7857,右第1肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,49.59362,49.59362,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA7882,右第2肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,24.851236,24.851236,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA7909,右第3肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA7957,右第4肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8066,右第5肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8175,右第6肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8229,右第7肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8283,右第8肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8364,右第9肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8445,右第10肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8531,右第11肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9757,双侧肋间内肌群,FMA8533,右第12肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA7857,右第1肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,49.688413,49.688413,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA7882,右第2肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,22.354335,22.354335,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA7909,右第3肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA7957,右第4肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8066,右第5肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8175,右第6肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8229,右第7肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8283,右第8肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8364,右第9肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8445,右第10肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8531,右第11肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles
+FMA9758,双侧肋间最内肌群,FMA8533,右第12肋骨,整组邻近肋骨筛查（不代表该层各间隙均有独立肌束）,18.476406,18.476406,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/intercostal-muscles

@@ -65,3 +65,46 @@ FMA44884,lower,左足底静脉弓,plantar venous arch of left foot,0.0,待医学
 FMA44883,lower,右足底静脉弓,plantar venous arch of right foot,0.0,待医学审核
 FMA44882,lower,左足背静脉弓,dorsal venous arch of left foot,0.0,待医学审核
 FMA44881,lower,右足背静脉弓,dorsal venous arch of right foot,0.0,待医学审核
+FMA87217,trunk,胸主动脉降段,descending thoracic aorta,0.0,待医学审核
+FMA3789,trunk,腹主动脉,abdominal aorta,0.0,待医学审核
+FMA5011,trunk,副半奇静脉,accessory hemiazygos vein,0.0,待医学审核
+FMA3768,trunk,主动脉弓,arch of aorta,0.0,待医学审核
+FMA3736,trunk,升主动脉,ascending aorta,0.0,待医学审核
+FMA4838,trunk,奇静脉,azygos vein,0.0,待医学审核
+FMA3932,trunk,头臂干,brachiocephalic artery,0.0,待医学审核
+FMA4944,trunk,半奇静脉,hemiazygos vein,0.0,待医学审核
+FMA10951,trunk,下腔静脉,inferior vena cava,0.0,待医学审核
+FMA4720,trunk,上腔静脉,superior vena cava,0.0,待医学审核
+FMA4088,trunk,左最上肋间动脉,left superior intercostal artery,0.0,待医学审核
+FMA5042,trunk,右最上肋间动脉,right superior intercostal artery,0.0,待医学审核
+FMA4083,trunk,左腹壁上动脉,left superior epigastric artery,0.0,待医学审核
+FMA3988,trunk,右腹壁上动脉,right superior epigastric artery,0.0,待医学审核
+FMA4068,trunk,左胸廓内动脉,left internal thoracic artery,0.0,待医学审核
+FMA3969,trunk,右胸廓内动脉,right internal thoracic artery,0.0,待医学审核
+FMA22676,trunk,左胸外侧动脉,left lateral thoracic artery,0.0,待医学审核
+FMA22675,trunk,右胸外侧动脉,right lateral thoracic artery,0.0,待医学审核
+FMA66243,trunk,左第1肋间后动脉,left first posterior intercostal artery,0.0,待医学审核
+FMA66242,trunk,右第1肋间后动脉,right first posterior intercostal artery,0.0,待医学审核
+FMA4112,trunk,左第2肋间后动脉,left second posterior intercostal artery,0.0,待医学审核
+FMA5041,trunk,右第2肋间后动脉,right second posterior intercostal artery,0.0,待医学审核
+FMA4654,trunk,左肋下动脉,left subcostal artery,0.0,待医学审核
+FMA4634,trunk,右肋下动脉,right subcostal artery,0.0,待医学审核
+FMA4077,trunk,左肌膈动脉,left musculophrenic artery,0.0,待医学审核
+FMA10692,trunk,右肌膈动脉,right musculophrenic artery,0.0,待医学审核
+FMA4797,trunk,左上肋间静脉,left superior intercostal vein,0.0,待医学审核
+FMA4877,trunk,右上肋间静脉,right superior intercostal vein,0.0,待医学审核
+FMA4758,trunk,右胸廓内静脉,right internal thoracic vein,0.0,待医学审核
+FMA4951,trunk,左肋下静脉,left subcostal vein,0.0,待医学审核
+FMA4844,trunk,右肋下静脉,right subcostal vein,0.0,待医学审核
+FMA4786,trunk,左肌膈静脉,left musculophrenic vein,0.0,待医学审核
+FMA4772,trunk,右肌膈静脉,right musculophrenic vein,0.0,待医学审核
+FMA4694,trunk,左锁骨下动脉,left subclavian artery,0.0,待医学审核
+FMA3953,trunk,右锁骨下动脉,right subclavian artery,0.0,待医学审核
+FMA4761,trunk,左头臂静脉,left brachiocephalic vein,0.0,待医学审核
+FMA4751,trunk,右头臂静脉,right brachiocephalic vein,0.0,待医学审核
+FMA4763,trunk,左锁骨下静脉,left subclavian vein,0.0,待医学审核
+FMA4755,trunk,右锁骨下静脉,right subclavian vein,0.0,待医学审核
+FMA4785,trunk,左腹壁上静脉,left superior epigastric vein,0.0,待医学审核
+FMA4771,trunk,右腹壁上静脉,right superior epigastric vein,0.0,待医学审核
+FMA63822,trunk,双侧肋间后动脉群,posterior intercostal arteries,0.0,待医学审核
+FMA70839,trunk,双侧肋间前静脉群,set of anterior intercostal veins,0.0,待医学审核

@@ -60,3 +60,21 @@
 - [双侧跟腱端部](attachments.csv)按[跟腱资料](https://www.ncbi.nlm.nih.gov/books/NBK499917/)选择目标，骨面交叉也记录为 0 mm。未标出其他精确端点的肌腹不作止点合格声明。
 - 小趾对跖肌取[中文解剖资料](https://www.kenhub.cn/library/jie-pou-xue/xia-zhi-jie-pou-xue)的用法，[变异与命名](https://www.imaios.cn/en/e-anatomy/anatomical-structures/opponens-digiti-minimi-muscle-of-foot-14224284)待审核。小收肌[名称参照](https://www.imaios.cn/cn/e-anatomy/anatomical-structures/adductor-minimus-14257024)。
 - 全部数据维持 pending。沿用 [4.0 官方下载页](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)与[许可](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)，隔离项见 [hold.json](../../content/anatomy/body/hold.json)。
+
+## 2　躯干与脊柱
+
+**躯干与骨盆**　[正面](trunk/1440-front.jpg) · [侧面](trunk/1440-lateral.jpg) · [背面](trunk/1440-back.jpg) · [斜 45°](trunk/1440-quarter.jpg) · [手机](trunk/390-page.jpg)
+
+**脊柱**　[正面](spine/1440-front.jpg) · [侧面](spine/1440-lateral.jpg) · [背面](spine/1440-back.jpg) · [斜 45°](spine/1440-quarter.jpg) · [手机](spine/390-page.jpg)
+
+**胸廓与肩带**　[正面](thorax/1440-front.jpg) · [侧面](thorax/1440-lateral.jpg) · [背面](thorax/1440-back.jpg) · [斜 45°](thorax/1440-quarter.jpg) · [手机](thorax/390-page.jpg)
+
+**深组与骨面**　[正面](trunk-deep/1440-front.jpg) · [侧面](trunk-deep/1440-lateral.jpg) · [背面](trunk-deep/1440-back.jpg) · [斜 45°](trunk-deep/1440-quarter.jpg) · [手机](trunk-deep/390-page.jpg)
+
+01:10　**部分完成**。[躯干表](../../content/anatomy/body/trunk.tsv)新增 214 个结构，命名 214/214。含 24 个椎骨、23 个椎间盘记录（1 个未标节段）、24 根肋骨、14 个肋软骨、胸骨三部分、双侧肩带、78 个肌肉条目、1 个筋膜条目及 43 条血管。累计 471 项。新增区域 47 包共 23,546,332 字节。跨区修整使下肢分包净增 27,301 字节，全套共 78 包 31,887,517 字节。最初缺失的同一来源版本字段仅在两个索引和有完整头信息的同组元素共同支持时才纳入，详见清单中的 headerVersion 和 concept。其余缺项与命名存疑见[登记表](../../content/anatomy/body/gaps.tsv)。
+
+- 累计四类为 643→44、1,015→115、267→7、180→180。躯干及其跨区交界为 378→44、659→115、79→7、83→83。第二轮解决了聚合网格重合边问题，相比初次试算，前三类从 66、129、25 下降至 44、115、7。11 处直接减面尝试未通过体积、连通性或自交检查。保留原面，待修。血管未移动。
+- 重新加载全部导出 GLB，四类逐对和交叉三角形数量与报告相符。运行 `python scripts/anatomy/atlas_review.py "<输出目录>" --surfaces` 复核，再用 `node scripts/anatomy/atlas_verify.mjs "<输出目录>"` 核对哈希、解码和本地包读回。后者生成上传清单，无上传动作。执行站点构建后可用 `node scripts/anatomy/atlas_review_server.mjs --package "<输出目录>" "<本地预览目录>"` 打包仅限回环地址的审阅副本。
+- [解剖范围依据](../../content/anatomy/body/target-references.json)与[关联表](../../content/anatomy/body/targets.tsv)用于[整块表面距离](target-distances.csv)。腹壁、背部、胸壁 150 组中，源面 16 组、展示面 17 组大于 2 mm，新增 1 组为左肩胛提肌与枢椎，1.9282→2.518072 mm。仅为相邻范围筛查，交叉记 0，不等于逐束止点合格。肋间整组没有逐间隙标识，不把 12 组大间距解释为 12 束肌腱悬空。
+- 明确椎骨、胸壁、腹壁的参考范围见[脊柱](https://www.ncbi.nlm.nih.gov/books/NBK525969/)、[胸廓](https://www.kenhub.cn/library/jie-pou-xue/xiong-kuo)与各行来源。数据未经过医学审核。
+- Chrome 在 1440、390、320 像素视窗分区加载，浅深组可切换，1440 与 390 像素留四视图。此阶段解剖单测 39/39。

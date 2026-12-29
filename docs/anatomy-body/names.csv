@@ -256,3 +256,217 @@ FMA44884,左足底静脉弓,plantar venous arch of left foot,left,vessel,leg,,FJ
 FMA44883,右足底静脉弓,plantar venous arch of right foot,right,vessel,leg,,FJ2129,待医学审核
 FMA44882,左足背静脉弓,dorsal venous arch of left foot,left,vessel,leg,,FJ2059 FJ2060,待医学审核
 FMA44881,右足背静脉弓,dorsal venous arch of right foot,right,vessel,leg,,FJ2061 FJ2062,待医学审核
+FMA12519,第1颈椎（寰椎）,atlas,midline,bone,spine,cervical,FJ3176,待医学审核
+FMA12520,第2颈椎（枢椎）,axis,midline,bone,spine,cervical,FJ3177,待医学审核
+FMA12521,第3颈椎,third cervical vertebra,midline,bone,spine,cervical,FJ3161,待医学审核
+FMA12522,第4颈椎,fourth cervical vertebra,midline,bone,spine,cervical,FJ3164,待医学审核
+FMA12523,第5颈椎,fifth cervical vertebra,midline,bone,spine,cervical,FJ3167,待医学审核
+FMA12524,第6颈椎,sixth cervical vertebra,midline,bone,spine,cervical,FJ3170,待医学审核
+FMA12525,第7颈椎,seventh cervical vertebra,midline,bone,spine,cervical,FJ3172,待医学审核
+FMA9165,第1胸椎,first thoracic vertebra,midline,bone,spine,thoracic,FJ3158,待医学审核
+FMA9187,第2胸椎,second thoracic vertebra,midline,bone,spine,thoracic,FJ3160,待医学审核
+FMA9209,第3胸椎,third thoracic vertebra,midline,bone,spine,thoracic,FJ3163,待医学审核
+FMA9248,第4胸椎,fourth thoracic vertebra,midline,bone,spine,thoracic,FJ3166,待医学审核
+FMA9922,第5胸椎,fifth thoracic vertebra,midline,bone,spine,thoracic,FJ3169,待医学审核
+FMA9945,第6胸椎,sixth thoracic vertebra,midline,bone,spine,thoracic,FJ3171,待医学审核
+FMA9968,第7胸椎,seventh thoracic vertebra,midline,bone,spine,thoracic,FJ3173,待医学审核
+FMA9991,第8胸椎,eighth thoracic vertebra,midline,bone,spine,thoracic,FJ3174,待医学审核
+FMA10014,第9胸椎,ninth thoracic vertebra,midline,bone,spine,thoracic,FJ3175,待医学审核
+FMA10037,第10胸椎,tenth thoracic vertebra,midline,bone,spine,thoracic,FJ3154,待医学审核
+FMA10059,第11胸椎,eleventh thoracic vertebra,midline,bone,spine,thoracic,FJ3155,待医学审核
+FMA10081,第12胸椎,twelfth thoracic vertebra,midline,bone,spine,thoracic,FJ3156,待医学审核
+FMA13072,第1腰椎,first lumbar vertebra,midline,bone,spine,lumbar,FJ3157,待医学审核
+FMA13073,第2腰椎,second lumbar vertebra,midline,bone,spine,lumbar,FJ3159,待医学审核
+FMA13074,第3腰椎,third lumbar vertebra,midline,bone,spine,lumbar,FJ3162,待医学审核
+FMA13075,第4腰椎,fourth lumbar vertebra,midline,bone,spine,lumbar,FJ3165,待医学审核
+FMA13076,第5腰椎,fifth lumbar vertebra,midline,bone,spine,lumbar,FJ3168,待医学审核
+FMA25058,C2 椎间盘（源编号）,intervertebral disk of axis,midline,cartilage,spine,cervical,FJ3202,待医学审核
+FMA13896,C3 椎间盘（源编号）,intervertebral disk of third cervical vertebra,midline,cartilage,spine,cervical,FJ3213,待医学审核
+FMA13897,C4 椎间盘（源编号）,intervertebral disk of fourth cervical vertebra,midline,cartilage,spine,cervical,FJ3218,待医学审核
+FMA13898,C5 椎间盘（源编号）,intervertebral disk of fifth cervical vertebra,midline,cartilage,spine,cervical,FJ3219,待医学审核
+FMA13899,C6 椎间盘（源编号）,intervertebral disk of sixth cervical vertebra,midline,cartilage,spine,cervical,FJ3220,待医学审核
+FMA13900,C7 椎间盘（源编号）,intervertebral disk of seventh cervical vertebra,midline,cartilage,spine,cervical,FJ3221,待医学审核
+FMA10458,T1 椎间盘（源编号）,intervertebral disk of first thoracic vertebra,midline,cartilage,spine,thoracic,FJ3222,待医学审核
+FMA13495,T2 椎间盘（源编号）,intervertebral disk of second thoracic vertebra,midline,cartilage,spine,thoracic,FJ3223,待医学审核
+FMA13500,T3 椎间盘（源编号）,intervertebral disk of third thoracic vertebra,midline,cartilage,spine,thoracic,FJ3224,待医学审核
+FMA13501,T4 椎间盘（源编号）,intervertebral disk of fourth thoracic vertebra,midline,cartilage,spine,thoracic,FJ3203,待医学审核
+FMA13502,T5 椎间盘（源编号）,intervertebral disk of fifth thoracic vertebra,midline,cartilage,spine,thoracic,FJ3204,待医学审核
+FMA13503,T6 椎间盘（源编号）,intervertebral disk of sixth thoracic vertebra,midline,cartilage,spine,thoracic,FJ3205,待医学审核
+FMA13504,T7 椎间盘（源编号）,intervertebral disk of seventh thoracic vertebra,midline,cartilage,spine,thoracic,FJ3206,待医学审核
+FMA13505,T8 椎间盘（源编号）,intervertebral disk of eighth thoracic vertebra,midline,cartilage,spine,thoracic,FJ3207,待医学审核
+FMA13506,T9 椎间盘（源编号）,intervertebral disk of ninth thoracic vertebra,midline,cartilage,spine,thoracic,FJ3208,待医学审核
+FMA13507,T10 椎间盘（源编号）,intervertebral disk of tenth thoracic vertebra,midline,cartilage,spine,thoracic,FJ3209,待医学审核
+FMA13508,T11 椎间盘（源编号）,intervertebral disk of eleventh thoracic vertebra,midline,cartilage,spine,thoracic,FJ3210,待医学审核
+FMA16033,L1 椎间盘（源编号）,intervertebral disk of first lumbar vertebra,midline,cartilage,spine,lumbar,FJ3212,待医学审核
+FMA16034,L2 椎间盘（源编号）,intervertebral disk of second lumbar vertebra,midline,cartilage,spine,lumbar,FJ3214,待医学审核
+FMA16035,L3 椎间盘（源编号）,intervertebral disk of third lumbar vertebra,midline,cartilage,spine,lumbar,FJ3215,待医学审核
+FMA16036,L4 椎间盘（源编号）,intervertebral disk of fourth lumbar vertebra,midline,cartilage,spine,lumbar,FJ3216,待医学审核
+FMA16037,L5 椎间盘（源编号）,intervertebral disk of fifth lumbar vertebra,midline,cartilage,spine,lumbar,FJ3217,待医学审核
+FMA10446,椎间盘（节段未标）,intervertebral disk,midline,cartilage,spine,spine,FJ3211,待医学审核
+FMA7488,剑突,xiphoid process,midline,bone,thorax,sternum,FJ3153,待医学审核
+FMA7487,胸骨体,body of sternum,midline,bone,thorax,sternum,FJ3178,待医学审核
+FMA7486,胸骨柄,manubrium,midline,bone,thorax,sternum,FJ3290,待医学审核
+FMA7987,左第1肋骨,left first rib,left,bone,thorax,ribs,FJ3228,待医学审核
+FMA7857,右第1肋骨,right first rib,right,bone,thorax,ribs,FJ3334,待医学审核
+FMA8012,左第2肋骨,left second rib,left,bone,thorax,ribs,FJ3229,待医学审核
+FMA7882,右第2肋骨,right second rib,right,bone,thorax,ribs,FJ3336,待医学审核
+FMA8039,左第3肋骨,left third rib,left,bone,thorax,ribs,FJ3230,待医学审核
+FMA7909,右第3肋骨,right third rib,right,bone,thorax,ribs,FJ3338,待医学审核
+FMA8148,左第4肋骨,left fourth rib,left,bone,thorax,ribs,FJ3231,待医学审核
+FMA7957,右第4肋骨,right fourth rib,right,bone,thorax,ribs,FJ3340,待医学审核
+FMA8093,左第5肋骨,left fifth rib,left,bone,thorax,ribs,FJ3232,待医学审核
+FMA8066,右第5肋骨,right fifth rib,right,bone,thorax,ribs,FJ3342,待医学审核
+FMA8202,左第6肋骨,left sixth rib,left,bone,thorax,ribs,FJ3233,待医学审核
+FMA8175,右第6肋骨,right sixth rib,right,bone,thorax,ribs,FJ3344,待医学审核
+FMA8256,左第7肋骨,left seventh rib,left,bone,thorax,ribs,FJ3234,待医学审核
+FMA8229,右第7肋骨,right seventh rib,right,bone,thorax,ribs,FJ3346,待医学审核
+FMA8310,左第8肋骨,left eighth rib,left,bone,thorax,ribs,FJ3235,待医学审核
+FMA8283,右第8肋骨,right eighth rib,right,bone,thorax,ribs,FJ3347,待医学审核
+FMA8391,左第9肋骨,left ninth rib,left,bone,thorax,ribs,FJ3236,待医学审核
+FMA8364,右第9肋骨,right ninth rib,right,bone,thorax,ribs,FJ3348,待医学审核
+FMA8472,左第10肋骨,left tenth rib,left,bone,thorax,ribs,FJ3225,待医学审核
+FMA8445,右第10肋骨,right tenth rib,right,bone,thorax,ribs,FJ3330,待医学审核
+FMA8532,左第11肋骨,left eleventh rib,left,bone,thorax,ribs,FJ3226,待医学审核
+FMA8531,右第11肋骨,right eleventh rib,right,bone,thorax,ribs,FJ3331,待医学审核
+FMA8534,左第12肋骨,left twelfth rib,left,bone,thorax,ribs,FJ3227,待医学审核
+FMA8533,右第12肋骨,right twelfth rib,right,bone,thorax,ribs,FJ3332,待医学审核
+FMA8005,左第1肋软骨,left first costal cartilage,left,cartilage,thorax,ribs,FJ3239,待医学审核
+FMA7875,右第1肋软骨,right first costal cartilage,right,cartilage,thorax,ribs,FJ3333,待医学审核
+FMA8031,左第2肋软骨,left second costal cartilage,left,cartilage,thorax,ribs,FJ3242,待医学审核
+FMA7886,右第2肋软骨,right second costal cartilage,right,cartilage,thorax,ribs,FJ3335,待医学审核
+FMA8058,左第3肋软骨,left third costal cartilage,left,cartilage,thorax,ribs,FJ3245,待医学审核
+FMA7913,右第3肋软骨,right third costal cartilage,right,cartilage,thorax,ribs,FJ3337,待医学审核
+FMA8167,左第4肋软骨,left fourth costal cartilage,left,cartilage,thorax,ribs,FJ3248,待医学审核
+FMA7976,右第4肋软骨,right fourth costal cartilage,right,cartilage,thorax,ribs,FJ3339,待医学审核
+FMA8112,左第5肋软骨,left fifth costal cartilage,left,cartilage,thorax,ribs,FJ3251,待医学审核
+FMA8070,右第5肋软骨,right fifth costal cartilage,right,cartilage,thorax,ribs,FJ3341,待医学审核
+FMA8221,左第6肋软骨,left sixth costal cartilage,left,cartilage,thorax,ribs,FJ3254,待医学审核
+FMA8194,右第6肋软骨,right sixth costal cartilage,right,cartilage,thorax,ribs,FJ3343,待医学审核
+FMA8275,左第7肋软骨,left seventh costal cartilage,left,cartilage,thorax,ribs,FJ3255,待医学审核
+FMA8248,右第7肋软骨,right seventh costal cartilage,right,cartilage,thorax,ribs,FJ3345,待医学审核
+FMA13323,左锁骨,left clavicle,left,bone,shoulder,shoulder,FJ3237,待医学审核
+FMA13322,右锁骨,right clavicle,right,bone,shoulder,shoulder,FJ3362,待医学审核
+FMA13396,左肩胛骨,left scapula,left,bone,shoulder,shoulder,FJ3279,待医学审核
+FMA13395,右肩胛骨,right scapula,right,bone,shoulder,shoulder,FJ3384,待医学审核
+FMA11336,腹白线,linea alba,midline,fascia,abdomen,abdomen,FJ1448,待医学审核
+FMA13337,左腹外斜肌,left external oblique,left,muscle,abdomen,abdomen,FJ1452M,待医学审核
+FMA13336,右腹外斜肌,right external oblique,right,muscle,abdomen,abdomen,FJ1452,待医学审核
+FMA13295,膈肌,diaphragm,midline,muscle,thorax,thorax,FJ3131,待医学审核
+FMA45875,左胸大肌腹部,abdominal part of left pectoralis major,left,muscle,thorax,shoulder,FJ1446M,待医学审核
+FMA45874,右胸大肌腹部,abdominal part of right pectoralis major,right,muscle,thorax,shoulder,FJ1446,待医学审核
+FMA34691,左胸大肌锁骨部,clavicular part of left pectoralis major,left,muscle,thorax,shoulder,FJ1447M,待医学审核
+FMA34690,右胸大肌锁骨部,clavicular part of right pectoralis major,right,muscle,thorax,shoulder,FJ1447,待医学审核
+FMA79980,左胸大肌胸肋部,sternocostal part of left pectoralis major,left,muscle,thorax,shoulder,FJ1464M,待医学审核
+FMA79979,右胸大肌胸肋部,sternocostal part of right pectoralis major,right,muscle,thorax,shoulder,FJ1464,待医学审核
+FMA13376,左胸小肌,left pectoralis minor,left,muscle,thorax,shoulder,FJ1456M,待医学审核
+FMA13375,右胸小肌,right pectoralis minor,right,muscle,thorax,shoulder,FJ1456,待医学审核
+FMA13399,左前锯肌,left serratus anterior,left,muscle,thorax,shoulder,FJ1459M,待医学审核
+FMA13398,右前锯肌,right serratus anterior,right,muscle,thorax,shoulder,FJ1459,待医学审核
+FMA13411,左锁骨下肌,left subclavius,left,muscle,thorax,shoulder,FJ1460M,待医学审核
+FMA13412,右锁骨下肌,right subclavius,right,muscle,thorax,shoulder,FJ1460,待医学审核
+FMA9762,左胸横肌,left transversus thoracis,left,muscle,thorax,thorax,FJ1461M,待医学审核
+FMA9761,右胸横肌,right transversus thoracis,right,muscle,thorax,thorax,FJ1461,待医学审核
+FMA74078,左短肋提肌群,set of left levatores costarum breves,left,muscle,thorax,thorax,FJ1462M,待医学审核
+FMA74077,右短肋提肌群,set of right levatores costarum breves,right,muscle,thorax,thorax,FJ1462,待医学审核
+FMA74076,左长肋提肌群,set of left levatores costarum longi,left,muscle,thorax,thorax,FJ1463M,待医学审核
+FMA74075,右长肋提肌群,set of right levatores costarum longi,right,muscle,thorax,thorax,FJ1463,待医学审核
+FMA9756,双侧肋间外肌群,external intercostal muscle,both,muscle,thorax,ribs,FJ1451 FJ1451M,待医学审核
+FMA9757,双侧肋间内肌群,internal intercostal muscle,both,muscle,thorax,ribs,FJ1455 FJ1455M,待医学审核
+FMA9758,双侧肋间最内肌群,innermost intercostal muscle,both,muscle,thorax,ribs,FJ1454 FJ1454M,待医学审核
+FMA33583,左斜方肌升部,ascending part of left trapezius,left,muscle,back,shoulder,FJ1520M,待医学审核
+FMA33581,右斜方肌升部,ascending part of right trapezius,right,muscle,back,shoulder,FJ1520,待医学审核
+FMA33587,左斜方肌降部,descending part of left trapezius,left,muscle,back,shoulder,FJ1521M,待医学审核
+FMA33586,右斜方肌降部,descending part of right trapezius,right,muscle,back,shoulder,FJ1521,待医学审核
+FMA33585,左斜方肌横部,transverse part of left trapezius,left,muscle,back,shoulder,FJ1554M,待医学审核
+FMA33584,右斜方肌横部,transverse part of right trapezius,right,muscle,back,shoulder,FJ1554,待医学审核
+FMA23090,左腰回旋肌,left lumbar rotator,left,muscle,back,spine,FJ1522M,待医学审核
+FMA23089,右腰回旋肌,right lumbar rotator,right,muscle,back,spine,FJ1522,待医学审核
+FMA81753,左颈回旋肌,left cervical rotator,left,muscle,back,cervical,FJ1524M,待医学审核
+FMA81752,右颈回旋肌,right cervical rotator,right,muscle,back,cervical,FJ1524,待医学审核
+FMA22745,左颈髂肋肌,left iliocostalis cervicis,left,muscle,back,cervical,FJ1526M,待医学审核
+FMA22744,右颈髂肋肌,right iliocostalis cervicis,right,muscle,back,cervical,FJ1526,待医学审核
+FMA22741,左腰髂肋肌,left iliocostalis lumborum,left,muscle,back,spine,FJ1527M,待医学审核
+FMA22740,右腰髂肋肌,right iliocostalis lumborum,right,muscle,back,spine,FJ1527,待医学审核
+FMA22743,左胸髂肋肌,left iliocostalis thoracis,left,muscle,back,spine,FJ1528M,待医学审核
+FMA22742,右胸髂肋肌,right iliocostalis thoracis,right,muscle,back,spine,FJ1528,待医学审核
+FMA32541,左肩胛提肌,left levator scapulae,left,muscle,back,shoulder,FJ1532M,待医学审核
+FMA32540,右肩胛提肌,right levator scapulae,right,muscle,back,shoulder,FJ1532,待医学审核
+FMA22756,左头最长肌,left longissimus capitis,left,muscle,back,cervical,FJ1533M,待医学审核
+FMA22754,右头最长肌,right longissimus capitis,right,muscle,back,cervical,FJ1533,待医学审核
+FMA22758,左颈最长肌,left longissimus cervicis,left,muscle,back,cervical,FJ1534M,待医学审核
+FMA22757,右颈最长肌,right longissimus cervicis,right,muscle,back,cervical,FJ1534,待医学审核
+FMA22753,左胸最长肌,left longissimus thoracis,left,muscle,back,spine,FJ1535M,待医学审核
+FMA22751,右胸最长肌,right longissimus thoracis,right,muscle,back,spine,FJ1535,待医学审核
+FMA13382,左大菱形肌,left rhomboid major,left,muscle,back,shoulder,FJ1536M,待医学审核
+FMA13381,右大菱形肌,right rhomboid major,right,muscle,back,shoulder,FJ1536,待医学审核
+FMA13384,左小菱形肌,left rhomboid minor,left,muscle,back,shoulder,FJ1537M,待医学审核
+FMA13383,右小菱形肌,right rhomboid minor,right,muscle,back,shoulder,FJ1537,待医学审核
+FMA22877,左头半棘肌,left semispinalis capitis,left,muscle,back,cervical,FJ1538M,待医学审核
+FMA22876,右头半棘肌,right semispinalis capitis,right,muscle,back,cervical,FJ1538,待医学审核
+FMA22875,左颈半棘肌,left semispinalis cervicis,left,muscle,back,cervical,FJ1539M,待医学审核
+FMA22874,右颈半棘肌,right semispinalis cervicis,right,muscle,back,cervical,FJ1539,待医学审核
+FMA22873,左胸半棘肌,left semispinalis thoracis,left,muscle,back,spine,FJ1540M,待医学审核
+FMA22872,右胸半棘肌,right semispinalis thoracis,right,muscle,back,spine,FJ1540,待医学审核
+FMA13406,左下后锯肌,left serratus posterior inferior,left,muscle,back,spine,FJ1541M,待医学审核
+FMA13405,右下后锯肌,right serratus posterior inferior,right,muscle,back,spine,FJ1541,待医学审核
+FMA13404,左上后锯肌,left serratus posterior superior,left,muscle,back,spine,FJ1542M,待医学审核
+FMA13403,右上后锯肌,right serratus posterior superior,right,muscle,back,spine,FJ1542,待医学审核
+FMA22780,左胸棘肌,left spinalis thoracis,left,muscle,back,spine,FJ1544M,待医学审核
+FMA22779,右胸棘肌,right spinalis thoracis,right,muscle,back,spine,FJ1544,待医学审核
+FMA22729,左头夹肌,left splenius capitis,left,muscle,back,cervical,FJ1545M,待医学审核
+FMA22728,右头夹肌,right splenius capitis,right,muscle,back,cervical,FJ1545,待医学审核
+FMA22727,左颈夹肌,left splenius cervicis,left,muscle,back,cervical,FJ1546M,待医学审核
+FMA22726,右颈夹肌,right splenius cervicis,right,muscle,back,cervical,FJ1546,待医学审核
+FMA22891,左胸棘间肌,left interspinalis thoracis,left,muscle,back,spine,FJ1551M,待医学审核
+FMA22890,右胸棘间肌,right interspinalis thoracis,right,muscle,back,spine,FJ1551,待医学审核
+FMA23083,双侧胸回旋肌群,thoracic rotator,both,muscle,back,spine,FJ1525 FJ1525M,待医学审核
+FMA22850,双侧腰外侧横突间肌群,lateral lumbar intertransversarius,both,muscle,back,spine,FJ1547 FJ1547M,待医学审核
+FMA22851,双侧腰内侧横突间肌群,medial lumbar intertransversarius,both,muscle,back,spine,FJ1548 FJ1548M,待医学审核
+FMA71442,双侧颈前横突间肌群,set of anterior cervical intertransversarii,both,muscle,back,cervical,FJ1549 FJ1549M,待医学审核
+FMA71307,双侧腰棘间肌群,set of interspinales lumborum,both,muscle,back,spine,FJ1550 FJ1550M,待医学审核
+FMA71309,双侧颈棘间肌群,set of interspinales cervicis,both,muscle,back,cervical,FJ1552 FJ1552M,待医学审核
+FMA71443,双侧颈后横突间肌群,set of posterior cervical intertransversarii,both,muscle,back,cervical,FJ1553 FJ1553M,待医学审核
+FMA77179,双侧棘肌（节段未标）,spinalis,both,muscle,back,spine,FJ1543 FJ1543M,待医学审核
+FMA87217,胸主动脉降段,descending thoracic aorta,midline,vessel,thorax,,FJ1931,待医学审核
+FMA3789,腹主动脉,abdominal aorta,midline,vessel,abdomen,,FJ1932,待医学审核
+FMA5011,副半奇静脉,accessory hemiazygos vein,midline,vessel,thorax,,FJ1981,待医学审核
+FMA3768,主动脉弓,arch of aorta,midline,vessel,thorax,,FJ3411,待医学审核
+FMA3736,升主动脉,ascending aorta,midline,vessel,thorax,,FJ3413,待医学审核
+FMA4838,奇静脉,azygos vein,midline,vessel,thorax,,FJ3416,待医学审核
+FMA3932,头臂干,brachiocephalic artery,midline,vessel,thorax,,FJ3417,待医学审核
+FMA4944,半奇静脉,hemiazygos vein,midline,vessel,thorax,,FJ3434,待医学审核
+FMA10951,下腔静脉,inferior vena cava,midline,vessel,abdomen,,FJ3441 FJ3659,待医学审核
+FMA4720,上腔静脉,superior vena cava,midline,vessel,thorax,,FJ3645,待医学审核
+FMA4088,左最上肋间动脉,left superior intercostal artery,left,vessel,thorax,,FJ1970,待医学审核
+FMA5042,右最上肋间动脉,right superior intercostal artery,right,vessel,thorax,,FJ1935,待医学审核
+FMA4083,左腹壁上动脉,left superior epigastric artery,left,vessel,abdomen,,FJ1971,待医学审核
+FMA3988,右腹壁上动脉,right superior epigastric artery,right,vessel,abdomen,,FJ1936,待医学审核
+FMA4068,左胸廓内动脉,left internal thoracic artery,left,vessel,thorax,,FJ1972,待医学审核
+FMA3969,右胸廓内动脉,right internal thoracic artery,right,vessel,thorax,,FJ1937,待医学审核
+FMA22676,左胸外侧动脉,left lateral thoracic artery,left,vessel,thorax,,FJ1976,待医学审核
+FMA22675,右胸外侧动脉,right lateral thoracic artery,right,vessel,thorax,,FJ1938,待医学审核
+FMA66243,左第1肋间后动脉,left first posterior intercostal artery,left,vessel,thorax,,FJ1973,待医学审核
+FMA66242,右第1肋间后动脉,right first posterior intercostal artery,right,vessel,thorax,,FJ1939,待医学审核
+FMA4112,左第2肋间后动脉,left second posterior intercostal artery,left,vessel,thorax,,FJ1974,待医学审核
+FMA5041,右第2肋间后动脉,right second posterior intercostal artery,right,vessel,thorax,,FJ1950,待医学审核
+FMA4654,左肋下动脉,left subcostal artery,left,vessel,thorax,,FJ1977,待医学审核
+FMA4634,右肋下动脉,right subcostal artery,right,vessel,thorax,,FJ1967,待医学审核
+FMA4077,左肌膈动脉,left musculophrenic artery,left,vessel,thorax,,FJ1979,待医学审核
+FMA10692,右肌膈动脉,right musculophrenic artery,right,vessel,thorax,,FJ1969,待医学审核
+FMA4797,左上肋间静脉,left superior intercostal vein,left,vessel,thorax,,FJ1986,待医学审核
+FMA4877,右上肋间静脉,right superior intercostal vein,right,vessel,thorax,,FJ1991,待医学审核
+FMA4758,右胸廓内静脉,right internal thoracic vein,right,vessel,thorax,,FJ1993,待医学审核
+FMA4951,左肋下静脉,left subcostal vein,left,vessel,thorax,,FJ1987,待医学审核
+FMA4844,右肋下静脉,right subcostal vein,right,vessel,thorax,,FJ1995,待医学审核
+FMA4786,左肌膈静脉,left musculophrenic vein,left,vessel,thorax,,FJ1988,待医学审核
+FMA4772,右肌膈静脉,right musculophrenic vein,right,vessel,thorax,,FJ1996,待医学审核
+FMA4694,左锁骨下动脉,left subclavian artery,left,vessel,thorax,,FJ3479,待医学审核
+FMA3953,右锁骨下动脉,right subclavian artery,right,vessel,thorax,,FJ3579,待医学审核
+FMA4761,左头臂静脉,left brachiocephalic vein,left,vessel,thorax,,FJ3482,待医学审核
+FMA4751,右头臂静脉,right brachiocephalic vein,right,vessel,thorax,,FJ3583,待医学审核
+FMA4763,左锁骨下静脉,left subclavian vein,left,vessel,thorax,,FJ3486,待医学审核
+FMA4755,右锁骨下静脉,right subclavian vein,right,vessel,thorax,,FJ3587,待医学审核
+FMA4785,左腹壁上静脉,left superior epigastric vein,left,vessel,abdomen,,FJ3530,待医学审核
+FMA4771,右腹壁上静脉,right superior epigastric vein,right,vessel,abdomen,,FJ3615,待医学审核
+FMA63822,双侧肋间后动脉群,posterior intercostal arteries,both,vessel,thorax,,FJ1961 FJ1975,待医学审核
+FMA70839,双侧肋间前静脉群,set of anterior intercostal veins,both,vessel,thorax,,FJ1985 FJ1994,待医学审核
