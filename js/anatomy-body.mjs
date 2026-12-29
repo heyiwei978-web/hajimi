@@ -17,18 +17,24 @@ const presets = [
   ['hands', '双手与成组血管', p => p.region === 'hand'],
   ['lefthand', '左手', p => p.region === 'hand' && p.side === 'left'],
   ['righthand', '右手', p => p.region === 'hand' && p.side === 'right'],
-  ['head', '头颈', p => p.stage === 'head' || p.joint === 'cervical' || neckRoot.has(p.id)],
+  ['head', '头颈', p => p.stage === 'head' || p.stage === 'neuro' || p.joint === 'cervical' || neckRoot.has(p.id)],
   ['skull', '颅骨与恒牙', p => p.region === 'skull'],
-  ['orbit', '眼眶与神经', p => p.region === 'orbit'],
+  ['orbit', '眼眶与神经', p => ['orbit','ocular'].includes(p.region)],
+  ['brain', '脑与脑室', p => p.stage === 'neuro' && p.layer === 'organ'],
+  ['cortex', '大脑表面', p => p.region === 'cortex'],
+  ['core', '大脑深部与间脑', p => p.region === 'core'],
+  ['brainstem', '脑干与小脑', p => p.region === 'brainstem'],
+  ['ventricles', '脑室系统', p => p.region === 'ventricles'],
   ['neck', '颈部与咽喉', p => ['neck','throat'].includes(p.region) || p.joint === 'cervical' || neckRoot.has(p.id)],
   ['cranial', '头颈血管与神经', p => p.stage === 'head' && ['nerve','vessel'].includes(p.layer)],
-  ['organs', '胸腹内脏', p => p.layer === 'organ' || p.region === 'thorax' && p.layer === 'bone'],
+  ['organs', '胸腹内脏', p => p.stage === 'organs' && p.layer === 'organ' || p.region === 'thorax' && p.layer === 'bone'],
   ['heart', '心脏', p => p.region === 'heart'],
   ['valves', '心瓣膜', p => p.region === 'heart' && p.joint === 'valve'],
   ['airway', '气管与支气管树', p => p.region === 'airway'],
   ['liver', '肝与胆囊', p => p.region === 'liver'],
   ['gut', '消化道与胰脾', p => p.region === 'gut'],
   ['renal', '泌尿系统与肾上腺', p => p.region === 'renal'],
+  ['surface', '体表与骨架', p => ['skin','bone','dental'].includes(p.layer)],
   ['all', '全身组合', () => true]
 ];
 const companionPresets = [
@@ -56,7 +62,7 @@ const matches = {
   routes: p => ['vessel','nerve'].includes(p.layer),
   organ: p => p.layer === 'organ'
 };
-const stageName = {lower: '骨盆与下肢', trunk: '躯干', upper: '上肢', head: '头颈', organs: '内脏', comparison: '3.0 对照'};
+const stageName = {lower: '骨盆与下肢', trunk: '躯干', upper: '上肢', head: '头颈', organs: '内脏', neuro: '颅脑与眼部', surface: '体表', comparison: '3.0 对照'};
 const nav = {spl: '', leg: '?atlas=leg', leftleg: '?atlas=leftleg', context: '?atlas=long',
   body: '?atlas=skeleton', right: '?structure=FMA24486', left: '?structure=FMA24487'};
 const metric = bytes => (bytes / 1e6).toFixed(2) + ' MB';
@@ -170,7 +176,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   const peer = p => p.stage === 'comparison';
   const main = parts.filter(p => !peer(p));
   const regions = presets.filter(([id,,test]) => {
-    if (['trunk','spine','thorax','upper','leftarm','rightarm','head','neck','organs'].includes(id)) {
+    if (['trunk','spine','thorax','upper','leftarm','rightarm','head','neck','organs','surface'].includes(id)) {
       const stage = ({spine:'trunk', thorax:'trunk', leftarm:'upper', rightarm:'upper', neck:'head'})[id] || id;
       if (!main.some(p => p.stage === stage)) return false;
     }
@@ -201,6 +207,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     selected:null, reveal:false, pierce:false, teaching:false};
   const color = (layer, id) => {
     const p = byId.get(id);
+    if (layer === 'skin') return p?.color || 0x71b8b2;
     if (layer === 'dental') return p?.color || 0xf5e6ce;
     if (layer === 'soft') return p?.color || 0xc48677;
     if (layer === 'organ') return p?.color || 0xbb6962;
@@ -240,6 +247,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   $('fine').textContent = '展示面';
   $('lite').textContent = '源面';
   $('filter').placeholder = '全身搜索 · 中文、英文或 ID';
+  // Match exact regional opacities even for thin translucent surfaces.
+  $('alpha').step = '1';
   $('footAngles').hidden = $('surfaces').hidden = true;
   $('sides').label = '侧面';
   orient.querySelector('[value="lateral"]').textContent = '右侧观';
@@ -303,13 +312,19 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     const p = byId.get(state.selected);
     $('partName').textContent = $('textName').textContent = p.zh;
     $('partEnglish').textContent = $('textEnglish').textContent = p.en;
-    $('detailType').textContent = stageName[p.stage] + ' / ' + labels[p.layer] +
+    $('detailType').textContent = stageName[p.stage] + ' / ' + (p.stage === 'neuro' && p.layer === 'organ' ? '脑与脑室' : labels[p.layer]) +
       (p.depth === 'deep' ? ' · 深组' : p.depth === 'superficial' ? ' · 浅组' : '') +
       (show(p) ? '' : ' · 未显示');
     $('fma').textContent = p.id;
     $('representation').textContent = [p.representation,...(p.otherRepresentations || [])].join(' / ');
     $('elements').textContent = p.elements.join(' · ');
     const notes = p.reviewNote ? [p.reviewNote] : [];
+    if (p.layer === 'skin') notes.push('整体体表示意，半透明显示。没有分区切割，不代表与各深层结构精确贴合。');
+    if (p.stage === 'neuro' && p.layer === 'organ') {
+      if (area.value === 'core') notes.push('本视图默认将两侧大脑白质设为半透明，可逐项调节。');
+      notes.push('按来源显示脑组织和腔隙，交会与边界待核。');
+      if (p.region === 'ventricles') notes.push('腔隙及相关结构按原分割显示，不能判断脑脊液通行。');
+    }
     const pair = alternatives.find(ids => ids.includes(p.id));
     if (pair) notes.push('与' + byId.get(pair.find(k => k !== p.id)).zh + '有重合面，点选目录可分别查看。');
     if (grouping.has(area.value)) notes.push('骨组含邻近参照骨，未设置运动轴。可缩小查看整块骨。');
@@ -398,7 +413,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   function adjustSelection() {
     if (!active.some(p => p.id === state.selected)) {
       const first = ({head:'FMA52734',skull:'FMA52734',neck:'FMA13408',orbit:'FMA50875',
-        organs:'FMA13884',heart:'FMA13884',airway:'FMA7394',renal:'FMA7204',gut:'FMA7148',
+        surface:'FMA7163',brain:'FMA67944',core:'FMA86464',cortex:'FMA72661',brainstem:'FMA67943',
+        ventricles:'FMA78454',organs:'FMA13884',heart:'FMA13884',airway:'FMA7394',renal:'FMA7204',gut:'FMA7148',
         face3:'BP3-FMA46841',jaw3:'BP3-FMA49001',wall3:'BP3-FMA13377',dorsal3:'BP3-FMA13358',
         trunk3:'BP3-FMA13377',lungs3:'BP3-FMA7333',viscera3:'BP3-FMA7197',
         chest3:'BP3-FMA7486',cranial:'FMA3941',trunk:'FMA7486',thorax:'FMA7486',upper:'FMA23130'})[area.value] || 'FMA16586';
@@ -493,6 +509,9 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     state.hidden.clear();
     state.opacity.clear();
     for (const p of regional) if (p.alpha) state.opacity.set(p.id,p.alpha);
+    if (area.value === 'core') {
+      for (const id of ['FMA260791','FMA260794']) state.opacity.set(id,16);
+    }
     if (name === 'routes') {
       for (const p of regional) if (p.layer === 'bone') state.opacity.set(p.id,20);
     }
@@ -509,9 +528,18 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       const test = matches[option.value];
       option.hidden = test ? !regional.some(test) : option.value === 'combined' && !regional.some(tissue.combined);
     }
+    const organLabel = regional.some(p => p.stage === 'neuro') ?
+      (regional.some(p => p.stage === 'organs') ? '内脏与脑' : '脑与脑室') : '内脏';
+    labels.organ = organLabel;
+    $('organ').textContent = organLabel;
+    depth.querySelector('[value="organ"]').textContent = organLabel;
     $('cartilage').textContent = regional.some(p => p.layer === 'cartilage' && ['spine','spine3'].includes(p.region)) ? '软骨与椎间盘' : '软骨';
     depth.querySelector('[value="bone"]').textContent = regional.some(p => p.layer === 'dental') ? '骨与恒牙' : '骨性结构';
     setDepth(name || (area.value === 'organs' ? 'organ' : grouping.has(area.value) ? 'bone' : 'combined'));
+    if (area.value === 'surface' && (!name || name === 'combined')) {
+      layers.add('skin');
+      depth.value = 'custom';
+    }
     state.selected = part?.id || null;
     if (part) {
       if (!layers.has(part.layer) || (part.depth && depthLimit && part.depth !== depthLimit)) {
@@ -528,11 +556,11 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   function where(p) {
     if (peer(p)) return ({skull3:'face3',face3:'face3',jaw3:'jaw3',wall3:'wall3',
       lungs3:'lungs3',viscera3:'viscera3',dorsal3:'dorsal3'})[p.region] || 'trunk3';
-    if (p.layer === 'skin') return 'all';
+    if (p.layer === 'skin') return 'surface';
     if (p.layer === 'organ') return p.region;
     if (p.region === 'hand') return p.side === 'both' ? 'hands' : p.side + 'hand';
     if (p.stage === 'upper' && ['left','right'].includes(p.side)) return p.side + 'arm';
-    if (p.region === 'orbit') return 'orbit';
+    if (p.region === 'orbit' || p.region === 'ocular') return 'orbit';
     if (p.region === 'skull') return 'skull';
     if (p.region === 'pelvis') return 'pelvis';
     if (p.region === 'leg') return p.side + 'leg';

@@ -58,6 +58,8 @@ def check_organs(parts, raw, models, dest, distance, root=ROOT):
         note = "源面交叉，不区分贴合或穿插"
         if s == t == "heart" and any("cavity of" in parts[k]["en"] for k in (a,b)):
             note = "含腔隙铸型，不作独立组织边界解释"
+        elif "ventricles" in (s,t):
+            note = "含脑室或管腔相关面，交会不代表管腔相通"
         elif s == t == "lungs3":
             note = "肺叶或气道表面交会，分界与连续性待复核"
         elif s == t == "airway":
@@ -71,6 +73,10 @@ def check_organs(parts, raw, models, dest, distance, root=ROOT):
     seen = set()
     for row in table("organ-adjacencies",root):
         a,b = row["source"],row["target"]
+        if a not in parts or b not in parts:
+            if root==ROOT and not any(p["stage"]=="neuro" for p in parts.values()) and row["reference"] in ("brainstem","ventricles"):
+                continue
+            raise ValueError("Missing organ reference "+a+" "+b)
         pair = tuple(sorted((a,b)))
         if pair in seen or a == b or {parts[a]["side"],parts[b]["side"]} == {"left","right"}:
             raise ValueError("Unexpected organ reference")

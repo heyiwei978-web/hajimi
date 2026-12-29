@@ -9,6 +9,7 @@ from collections import defaultdict
 
 import numpy as np
 import trimesh
+from trimesh.graph import connected_component_labels
 
 from atlas_geometry import BASE, mesh
 from convert import rows
@@ -17,6 +18,7 @@ ROOT = BASE / "content/anatomy/body"
 REFERENCE = json.loads((ROOT.parent / "manifest.json").read_text(encoding="utf-8"))
 ARCHIVE = "isa_BP3D_4.0_obj_99.zip"
 HOLD = json.loads((ROOT / "hold.json").read_text(encoding="utf-8"))
+ISLANDS = ROOT / "fragment-review.json"
 
 
 # The official OBJ headers and file-ID index use a different BP snapshot
@@ -48,6 +50,7 @@ def load(source, archive, regions):
     for k, _, fj in rows(inputs["isa_element_parts.txt"]):
         elements[k].append(fj)
     meshes, parts, used = {}, {}, set()
+    isolates = json.loads(ISLANDS.read_text(encoding="utf8")) if ISLANDS.exists() else {}
     deferred = defaultdict(set)
     with zipfile.ZipFile(archive) as z:
         for region in regions:
@@ -114,6 +117,20 @@ def load(source, archive, regions):
                                 raise ValueError("Duplicate changed " + fj)
                         sources[-1]["held"] = HOLD[fj]["reason"]
                         continue
+                    if fj in isolates:
+                        rule = isolates[fj]
+                        labels = connected_component_labels(obj.face_adjacency,node_count=len(obj.faces))
+                        keep = labels == np.bincount(labels).argmax()
+                        if (rule["id"]!=k or rule["review"]!="pending" or
+                                int(keep.sum())!=rule["largestFaces"] or int((~keep).sum())!=rule["otherFaces"] or
+                                obj.area_faces[~keep].sum()>.001*obj.area):
+                            raise ValueError("Isolated source fragments changed "+fj)
+                        sources[-1]["isolatedFaces"] = int((~keep).sum())
+                        sources[-1]["isolatedAreaMm2"] = round(float(obj.area_faces[~keep].sum()),6)
+                        obj.update_faces(keep)
+                        obj.remove_unreferenced_vertices()
+                        if not obj.is_volume:
+                            raise ValueError("Invalid principal component "+fj)
                     if fj == "FJ1595":
                         # The pinned right sternocleidomastoid has isolated
                         # specks in the opposite half. Check there are no

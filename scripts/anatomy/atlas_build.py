@@ -17,7 +17,7 @@ from atlas_mutual import refine_mutual
 from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
 
-STAGES = ("lower", "trunk", "upper", "head", "organs")
+STAGES = ("lower", "trunk", "upper", "head", "organs", "surface", "neuro")
 EVIDENCE = BASE / "docs/anatomy-body"
 
 

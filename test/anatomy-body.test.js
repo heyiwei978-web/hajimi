@@ -222,3 +222,29 @@ test('optional 3.0 companion keeps its source digest and identity space separate
     assert.throws(() => companionIndex(copy,reference,limb));
   }
 });
+
+test('the anatomical body outline and cranial layers are separately addressed and versioned', () => {
+  if (!existsSync(file)) return;
+  const data = JSON.parse(readFileSync(file));
+  const primary = regionalIndex(data,reference);
+  if (!primary.parts.some(p => p.stage === 'surface')) return;
+  const shell = primary.parts.find(p => p.id === 'FMA7163');
+  assert.equal(shell.layer,'skin');
+  assert.deepEqual(shell.elements,['FJ2810']);
+  assert.ok(primary.packs.filter(p => p.layer === 'skin').every(p => p.parts.length === 1));
+  if (!primary.parts.some(p => p.stage === 'neuro')) return;
+  const groups = new Map(primary.parts.map(p => [p.id,p]));
+  assert.equal(groups.get('FMA61974').side,'unspecified');
+  assert.deepEqual(groups.get('FMA61974').elements,['FJ1825']);
+  assert.deepEqual(groups.get('FMA72940').elements,['FJ1778']);
+  assert.equal(groups.get('FMA78467').layer,'organ');
+  assert.deepEqual(groups.get('FMA78467').elements,['FJ1738']);
+  assert.equal(groups.has('FMA73461'),false);
+  assert.equal(groups.has('FMA73462'),false);
+  for (const pack of primary.packs) {
+    assert.equal(new Set(pack.parts.map(id => groups.get(id).stage)).size,1);
+  }
+  const copy = structuredClone(data);
+  copy.parts[0].side = 'unspecified';
+  assert.throws(() => regionalIndex(copy,reference));
+});

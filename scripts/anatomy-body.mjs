@@ -26,7 +26,8 @@ export function regionalIndex(data, reference) {
       /^FMA\d+$/.test(id) && stage !== 'comparison' && !/3$/.test(region);
     if (!nameValid || !en || !zh || !representation || byId.has(id) || names.has(zh) ||
         review !== 'pending' || !layerNames.has(layer) || !stage || !region ||
-        !['left','right','midline','both'].includes(side) ||
+        (!['left','right','midline','both'].includes(side) &&
+          !(side === 'unspecified' && id === 'FMA61974' && stage === 'neuro' && sources[0]?.element === 'FJ1825')) ||
         (side === 'left' && !zh.startsWith('左')) || (side === 'right' && !zh.startsWith('右')) ||
         !sources.some(s => !s.held) || sources.some(s => !valid(s.sha256) || inventory.has(s.element)) ||
         bounds.length !== 2 || bounds.some(v => v.length !== 3 || v.some(n => !Number.isFinite(n))) ||
@@ -153,7 +154,7 @@ export function publishRegional(emit, reference) {
       if (!Object.hasOwn(colors,p.id)) continue;
       const [hex,alpha] = colors[p.id];
       if (!/^[0-9a-f]{6}$/.test(hex) || !Number.isInteger(alpha) || alpha < 1 || alpha > 100 ||
-          !['soft','organ','dental'].includes(p.layer)) throw new Error('Invalid tissue tone ' + p.id);
+          !['soft','organ','dental','skin'].includes(p.layer)) throw new Error('Invalid tissue tone ' + p.id);
       p.color = parseInt(hex,16);
       if (alpha !== 100) p.alpha = alpha;
     }
