@@ -1,0 +1,119 @@
+{
+  "baseBytes": 42239633,
+  "candidateBytes": 42764302,
+  "difference": 524669,
+  "sharedModules": [
+    {
+      "file": "anatomy-fracture-ankle-7c47c04e7e400f6c.js",
+      "bytes": 3010
+    },
+    {
+      "file": "anatomy-fracture-band-46e4566229eb3493.js",
+      "bytes": 9790
+    },
+    {
+      "file": "anatomy-fracture-bone-81272a388587e362.js",
+      "bytes": 12371
+    },
+    {
+      "file": "anatomy-fracture-capsule-686584621b3c4f27.js",
+      "bytes": 8394
+    },
+    {
+      "file": "anatomy-fracture-clamp-ccf9c18a35bf0319.js",
+      "bytes": 5853
+    },
+    {
+      "file": "anatomy-fracture-elevation-a346bdccb3629864.js",
+      "bytes": 7516
+    },
+    {
+      "file": "anatomy-fracture-film-fba143bfbc2ea673.js",
+      "bytes": 7408
+    },
+    {
+      "file": "anatomy-fracture-flap-9d13f2838f29c7a9.js",
+      "bytes": 14587
+    },
+    {
+      "file": "anatomy-fracture-heel-461d657cf7550da5.js",
+      "bytes": 4033
+    },
+    {
+      "file": "anatomy-fracture-imn-f4e587a779203bb9.js",
+      "bytes": 3651
+    },
+    {
+      "file": "anatomy-fracture-labels-3a005503a32dd996.js",
+      "bytes": 15352
+    },
+    {
+      "file": "anatomy-fracture-lever-d3bcc29342048713.js",
+      "bytes": 3054
+    },
+    {
+      "file": "anatomy-fracture-library-a478ebc71e0f1780.css",
+      "bytes": 1968
+    },
+    {
+      "file": "anatomy-fracture-nail-6591030bad2712f1.js",
+      "bytes": 33081
+    },
+    {
+      "file": "anatomy-fracture-patella-8d8d545261ea3463.js",
+      "bytes": 4680
+    },
+    {
+      "file": "anatomy-fracture-patella-pin-26a07e6691ce27aa.js",
+      "bytes": 16509
+    },
+    {
+      "file": "anatomy-fracture-plate-f26808aa5ebf3231.js",
+      "bytes": 23634
+    },
+    {
+      "file": "anatomy-fracture-plating-fcfc4b56f53f8bde.js",
+      "bytes": 24803
+    },
+    {
+      "file": "anatomy-fracture-pocket-43101c11c55e37e3.js",
+      "bytes": 6139
+    },
+    {
+      "file": "anatomy-fracture-ream-490b9b95bf8bba55.js",
+      "bytes": 18321
+    },
+    {
+      "file": "anatomy-fracture-rig-b64f492fd529c613.js",
+      "bytes": 24416
+    },
+    {
+      "file": "anatomy-fracture-screws-faa6c3b498d5c1e0.js",
+      "bytes": 21334
+    },
+    {
+      "file": "anatomy-fracture-stage-5757240dca0ce9a2.js",
+      "bytes": 10479
+    },
+    {
+      "file": "anatomy-fracture-suture-758c3b50487e63af.js",
+      "bytes": 11030
+    },
+    {
+      "file": "anatomy-fracture-temporary-15858b018baf6188.js",
+      "bytes": 6165
+    },
+    {
+      "file": "anatomy-fracture-window-34178fe23d8a325b.js",
+      "bytes": 33949
+    }
+  ],
+  "sharedBytes": 331527,
+  "procedure": {
+    "file": "anatomy-procedure-fx-calcaneus-plate-22e9a0b712eaa177.json",
+    "bytes": 22568
+  },
+  "procedureAllBytes": 191496,
+  "existingModuleDelta": 1646,
+  "additionalModelBytes": 0
+}

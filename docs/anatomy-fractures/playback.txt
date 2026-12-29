@@ -1,0 +1,27 @@
+骨折动画 | 回归与复验方法
+
+在仓库内按项目原有锁文件和 Node 22 环境运行。验证脚本只读取已有构建，不发布站点。命令中的输出位置为示例，须选择空的新目录。完整测量使用本机 Chrome 的 WebGL 2 和桌面显卡，模拟手机指触及竖屏，设备像素比为 1。视口是 1366×884 和 390×844。保留页面内标题、逐镜字幕、目录、待审角标与演示时钟。
+
+npm run build:local
+node scripts/anatomy/verification/capture.cjs --id tha --dist dist --out ../evidence/tha
+node scripts/anatomy/verification/capture.cjs --id fx-femoral-neck-cannulated-screw --dist dist --out ../evidence/neck
+
+用 --chrome 指定本地浏览器。查看 summary.json 后按 desktop.json、mobile.json 的镜号定位。--mode shots 只截取画面，--shot 1,3 --fractions 0.05,0.5,0.95 可定点复看，--mode fps 在一倍速实播时不截图。测量分母为首末两次渲染完成之间的实时时间，分子为两者间的提交间隔数。此值不等同屏幕真实刷新率，最大间隔不能单独证明场景在动。相机轨迹测试和录屏供交叉核对。默认在显卡性能较弱时关闭阴影或降低像素比，暂停时停止连续渲染。
+
+录屏独立运行，脚本使用 Windows 本地 Playwright 视频编码器和已有 FFmpeg，不联网安装。将 --browsers、--chrome、--ffmpeg 后的值换为三个可用路径。--check 只测环境，正式录制时去掉。可用 --view desktop 或 --view both。WebM 和 H.264 文件均逐帧解码核验，无音频。视频首尾有就绪与重播画面，时长以分镜为准。
+
+node scripts/anatomy/verification/record.cjs --id fx-femoral-neck-cannulated-screw --dist dist --out ../evidence/video --chrome CHROME --browsers PW_CACHE --ffmpeg FFMPEG --check
+
+测试与几何
+npm run lint
+npm run audit:quality:check
+npm test
+npm run test:browser
+node --test test/anatomy-fracture*.test.js
+逐三角面复查详见 scripts/anatomy/fractures/README.txt。设备性能和采样结果均非临床验证。
+
+全髋对照
+tha-before.json 是 7477880a 基线。tha/summary.json 和 tha/compare.json 记录扩展后的实测以及两端全部 114 张图的对照。各端选存 46 张原始 JPEG，覆盖 24 镜和显露分段。每张检查解码 RGB 在同一像素的绝对差，记录最大通道差大于 8 的像素数和每通道平均绝对差，文件哈希完全相同则省略差异项。回归测试使用含首例分镜的构建，公共分支本身暂不显示没有数据文件的入口。分镜、原 GLB 和接触修饰文件未编辑。
+
+边界
+植入物与骨的接触按通道、工作端和时间分别登记。C 臂图是同一组当前世界变换的教学正交投影，保留骨、植入物、低对比体表和少量固定噪声，不能读取临床尺度。切口放大镜与骨视角之间采用 0.68 秒缓动窗口过渡，窗口沿器械入点定位并压缩局部深度，不能模拟完整肢体的力学或逐体素切割。对皮肤、筋膜、肌层、血供及钉帽座面仍须独立医学复核。

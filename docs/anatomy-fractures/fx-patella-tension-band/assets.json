@@ -1,0 +1,111 @@
+{
+  "baseBytes": 42239633,
+  "candidateBytes": 42716244,
+  "difference": 476611,
+  "sharedModules": [
+    {
+      "file": "anatomy-fracture-ankle-7c47c04e7e400f6c.js",
+      "bytes": 3010
+    },
+    {
+      "file": "anatomy-fracture-band-cdac84febdca418e.js",
+      "bytes": 9790
+    },
+    {
+      "file": "anatomy-fracture-bone-083a004388e7f5fb.js",
+      "bytes": 12371
+    },
+    {
+      "file": "anatomy-fracture-capsule-686584621b3c4f27.js",
+      "bytes": 8394
+    },
+    {
+      "file": "anatomy-fracture-clamp-1f321f8ac8797b7a.js",
+      "bytes": 5853
+    },
+    {
+      "file": "anatomy-fracture-elevation-d25232d0432dde2d.js",
+      "bytes": 7410
+    },
+    {
+      "file": "anatomy-fracture-film-ffd9baaff15d990d.js",
+      "bytes": 7408
+    },
+    {
+      "file": "anatomy-fracture-imn-f4e587a779203bb9.js",
+      "bytes": 3651
+    },
+    {
+      "file": "anatomy-fracture-labels-04152c9e2f1b5f4b.js",
+      "bytes": 14796
+    },
+    {
+      "file": "anatomy-fracture-lever-e5d8869c9e152b6c.js",
+      "bytes": 3047
+    },
+    {
+      "file": "anatomy-fracture-library-a478ebc71e0f1780.css",
+      "bytes": 1968
+    },
+    {
+      "file": "anatomy-fracture-nail-6591030bad2712f1.js",
+      "bytes": 33081
+    },
+    {
+      "file": "anatomy-fracture-patella-7e26f4f318e92a78.js",
+      "bytes": 4680
+    },
+    {
+      "file": "anatomy-fracture-patella-pin-26a07e6691ce27aa.js",
+      "bytes": 16509
+    },
+    {
+      "file": "anatomy-fracture-plate-183fc029ecca0a1b.js",
+      "bytes": 21276
+    },
+    {
+      "file": "anatomy-fracture-plating-294ed81a4e73bc04.js",
+      "bytes": 22718
+    },
+    {
+      "file": "anatomy-fracture-pocket-cb90139212e4d953.js",
+      "bytes": 6074
+    },
+    {
+      "file": "anatomy-fracture-ream-490b9b95bf8bba55.js",
+      "bytes": 18321
+    },
+    {
+      "file": "anatomy-fracture-rig-e93b75e83333086b.js",
+      "bytes": 23392
+    },
+    {
+      "file": "anatomy-fracture-screws-faa6c3b498d5c1e0.js",
+      "bytes": 21334
+    },
+    {
+      "file": "anatomy-fracture-stage-24b1ff72f0418e7f.js",
+      "bytes": 9894
+    },
+    {
+      "file": "anatomy-fracture-suture-758c3b50487e63af.js",
+      "bytes": 11030
+    },
+    {
+      "file": "anatomy-fracture-temporary-15858b018baf6188.js",
+      "bytes": 6165
+    },
+    {
+      "file": "anatomy-fracture-window-1d5a14588f092eca.js",
+      "bytes": 33865
+    }
+  ],
+  "sharedBytes": 306037,
+  "procedure": {
+    "file": "anatomy-procedure-fx-patella-tension-band-a3573d5f397efb0e.json",
+    "bytes": 20831
+  },
+  "procedureAllBytes": 168928,
+  "existingModuleDelta": 1646,
+  "additionalModelBytes": 0
+}

@@ -1,0 +1,766 @@
+{
+  "sourceRevision": "7477880a56c0248da9be7526601611e561cae655",
+  "sourceSha256": {
+    "content/anatomy/context/contact.bin.gz": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03",
+    "content/anatomy/context/manifest.json": "b5e16453100c9eb7cf20d64c347c642058203bba5dbfa74ab1ee01aa699298ef",
+    "content/anatomy/context/context.glb.gz": "64aa2b17682d6c102c0922aa9ee29f6e93d14ddc6a16ebe766a1f87fbe0673fa",
+    "content/anatomy/context/leg.json": "e127cba023c8d37701ec0b64a79251d3e7a95ba88f76428883c5bd5a00f52804",
+    "content/anatomy/context/leg.glb.gz": "a13df15008d3e8181dfe96bdb3307804d6e481257d7f38ff4a27eafe98bd9bcf",
+    "content/anatomy/context/limb.json": "5362411157e234fbf3c8b98d941b7de7db5e608b04c73d3f0b0c3e128ddba045",
+    "content/anatomy/context/support.glb.gz": "6f646e89524b29b1c971fec5d2469cb675fc4f854cc1d4dea8540fa4e542b7d5",
+    "content/anatomy/context/routes.glb.gz": "935370a6305a1aee5d8a87f00c61b6594407b80c146d2ec2022e7ba4f0519ece",
+    "content/anatomy/context/skin.json": "0f9fcd9e9849cef7b200012ee08ce07657a4da1082fd3bc8cd9977fa9a8b0919",
+    "content/anatomy/context/skin.glb.gz": "7573a3bc20f28c86a8d6918ead35fc741b8fcd66b4109dbd2734a0a201e3a67c",
+    "js/anatomy-transport.mjs": "e09c69d7eb26518c25f2bb3f9359e6ffc6c2b4361e5a8bb6f2588d99951fdf97",
+    "docs/anatomy-contact/attachments.csv": "4848ab55622212ea2f015d7a6bae080ed2bf0f9dd4281c3c0e72954db7a3c015"
+  },
+  "groupCounts": {
+    "tip": 45,
+    "whole": 4,
+    "root": 24
+  },
+  "units": "mm in the teaching meshes. Engineering tolerances only.",
+  "algorithm": "CGAL face contacts and closest vertex/triangle or edge/edge separation",
+  "maximumTeachingGaps": {
+    "tip": 0.0022077336548823323,
+    "whole": 0.03161271735788123,
+    "root": 0
+  },
+  "maximumAbsoluteCsvDifference": 0.0000049539501726370005,
+  "limits": "A minimum surface gap cannot certify a whole insertion or its anatomical accuracy.",
+  "records": [
+    {
+      "a": "TNTA",
+      "b": "UM38",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.5444007035816804,
+      "teaching": 0.00195523554378767
+    },
+    {
+      "a": "TNTA",
+      "b": "MT1",
+      "index": "2",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.5071695305566265,
+      "teaching": 0.0022077336548823323
+    },
+    {
+      "a": "TNTP",
+      "b": "UM36",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.6330970486376469,
+      "teaching": 0.0020882371904005805
+    },
+    {
+      "a": "TNPL",
+      "b": "MT1",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.3769342653340788,
+      "teaching": 0.0019726653507949406
+    },
+    {
+      "a": "TNPB",
+      "b": "MT5",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.6161865775983243,
+      "teaching": 0.002117598727688237
+    },
+    {
+      "a": "TNFT",
+      "b": "MT5",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.5430636917579453,
+      "teaching": 0.0020020225387071097
+    },
+    {
+      "a": "TNEH",
+      "b": "PH13",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.5022035936610126,
+      "teaching": 0.002039791789154222
+    },
+    {
+      "a": "TNFH",
+      "b": "PH13",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.3624622537995509,
+      "teaching": 0.002031011825546072
+    },
+    {
+      "a": "TNED",
+      "b": "PH22",
+      "index": "2",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.3517570537103898,
+      "teaching": 0.002039123745125681
+    },
+    {
+      "a": "TNED",
+      "b": "PH23",
+      "index": "3",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.2339552978247048,
+      "teaching": 0.0016111616978206204
+    },
+    {
+      "a": "TNED",
+      "b": "PH23",
+      "index": "4",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.2951573531252345,
+      "teaching": 0.0017246680358043462
+    },
+    {
+      "a": "TNED",
+      "b": "PH32",
+      "index": "5",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.3388061178498773,
+      "teaching": 0.0021189990162484977
+    },
+    {
+      "a": "TNED",
+      "b": "PH33",
+      "index": "6",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.3473266187600335,
+      "teaching": 0.0020860835038453342
+    },
+    {
+      "a": "TNED",
+      "b": "PH33",
+      "index": "7",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.35351046008001197,
+      "teaching": 0.0020999062305148866
+    },
+    {
+      "a": "TNED",
+      "b": "PH42",
+      "index": "8",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.36941490078221256,
+      "teaching": 0.0021359904611379012
+    },
+    {
+      "a": "TNED",
+      "b": "PH43",
+      "index": "9",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.45477978384553663,
+      "teaching": 0.0020197938386761795
+    },
+    {
+      "a": "TNED",
+      "b": "PH43",
+      "index": "10",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.45457050666940957,
+      "teaching": 0.0019055150456612276
+    },
+    {
+      "a": "TNED",
+      "b": "PH52",
+      "index": "11",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.33987660768964634,
+      "teaching": 0.002131379213729138
+    },
+    {
+      "a": "TNED",
+      "b": "PH53",
+      "index": "12",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.5397712778280114,
+      "teaching": 0.002086896729877624
+    },
+    {
+      "a": "TNED",
+      "b": "PH53",
+      "index": "13",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.5330629761451507,
+      "teaching": 0.002057676457645327
+    },
+    {
+      "a": "TNFD",
+      "b": "PH23",
+      "index": "2",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.3195568289043975,
+      "teaching": 0.002067542394106341
+    },
+    {
+      "a": "TNFD",
+      "b": "PH33",
+      "index": "3",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.3284576501948889,
+      "teaching": 0.0019592702633316065
+    },
+    {
+      "a": "TNFD",
+      "b": "PH43",
+      "index": "4",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.33270402153639145,
+      "teaching": 0.0019496708932991338
+    },
+    {
+      "a": "TNFD",
+      "b": "PH53",
+      "index": "5",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.37424218035875645,
+      "teaching": 0.0021840867122598765
+    },
+    {
+      "a": "TNFB",
+      "b": "PH22",
+      "index": "2",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": true,
+      "original": 0.27736504604982737,
+      "teaching": 0.0019236586908972177
+    },
+    {
+      "a": "TNFB",
+      "b": "PH22",
+      "index": "3",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.24318293491885243,
+      "teaching": 0.002141860850766274
+    },
+    {
+      "a": "TNFB",
+      "b": "PH32",
+      "index": "5",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": true,
+      "original": 0.4078175722164558,
+      "teaching": 0.002041289661938924
+    },
+    {
+      "a": "TNFB",
+      "b": "PH32",
+      "index": "6",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.1291726481208175,
+      "teaching": 0.0015420345254161115
+    },
+    {
+      "a": "TNFB",
+      "b": "PH42",
+      "index": "8",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.34909821678103087,
+      "teaching": 0.0020658079596036134
+    },
+    {
+      "a": "TNFB",
+      "b": "PH42",
+      "index": "9",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": true,
+      "original": 0.26094080533787084,
+      "teaching": 0.0020619540755634825
+    },
+    {
+      "a": "TNFB",
+      "b": "PH52",
+      "index": "11",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.19735177082629146,
+      "teaching": 0.002066330986146583
+    },
+    {
+      "a": "TNFB",
+      "b": "PH52",
+      "index": "12",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.1448556995882252,
+      "teaching": 0.0015071030300110272
+    },
+    {
+      "a": "TNHB",
+      "b": "PH11",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.36780059404732396,
+      "teaching": 0.002075316113350884
+    },
+    {
+      "a": "TNHF",
+      "b": "SE1",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.6470644723580417,
+      "teaching": 0.0020709939414072474
+    },
+    {
+      "a": "TNHF",
+      "b": "SE2",
+      "index": "2",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.8127136996575032,
+      "teaching": 0.0019190590712464327
+    },
+    {
+      "a": "TNAH",
+      "b": "PH11",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.4369117732696454,
+      "teaching": 0.0020671767174925476
+    },
+    {
+      "a": "TNAM",
+      "b": "PH51",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.49464024335091095,
+      "teaching": 0.0020999239756769417
+    },
+    {
+      "a": "TNBF",
+      "b": "UM3",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": true,
+      "original": 0.8164172720166405,
+      "teaching": 0.0019382419130168395
+    },
+    {
+      "a": "TNBF",
+      "b": "UM3",
+      "index": "2",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.6549779317216053,
+      "teaching": 0.0020987119968323507
+    },
+    {
+      "a": "TNSM",
+      "b": "UM2",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 1.272427315026732,
+      "teaching": 0.0020729676464675798
+    },
+    {
+      "a": "TNPO",
+      "b": "UM1",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.41533555974425673,
+      "teaching": 0.0020292153845239374
+    },
+    {
+      "a": "TNSA",
+      "b": "UM2",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 1.1113847224380236,
+      "teaching": 0.002039015247315368
+    },
+    {
+      "a": "TNGR",
+      "b": "UM2",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.5370413758055956,
+      "teaching": 0.0021489253259543736
+    },
+    {
+      "a": "TNST",
+      "b": "UM2",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": true,
+      "original": 0.5651687081544686,
+      "teaching": 0.0019543071400052077
+    },
+    {
+      "a": "TNTC",
+      "b": "UM38",
+      "index": "1",
+      "region": "tip",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.43184926517844335,
+      "teaching": 0.0020882619378162007
+    },
+    {
+      "a": "UM13",
+      "b": "UM4",
+      "index": "整体",
+      "region": "whole",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0.03161271735788123
+    },
+    {
+      "a": "UM13",
+      "b": "UM2",
+      "index": "整体",
+      "region": "whole",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0.6475994536950277,
+      "teaching": 0.00234154564778359
+    },
+    {
+      "a": "UM14",
+      "b": "UM4",
+      "index": "整体",
+      "region": "whole",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0.02787029420880653
+    },
+    {
+      "a": "UM67",
+      "b": "UM35",
+      "index": "整体",
+      "region": "whole",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0.010097245454925735
+    },
+    {
+      "a": "TNAH",
+      "b": "UM63",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNAM",
+      "b": "UM62",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNBF",
+      "b": "UM15",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNBF",
+      "b": "UM16",
+      "index": "2",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNEB",
+      "b": "UM64",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNEB",
+      "b": "UM64",
+      "index": "2",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNEB",
+      "b": "UM64",
+      "index": "3",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNED",
+      "b": "UM32",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNEH",
+      "b": "UM59",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNFB",
+      "b": "UM65",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNFB",
+      "b": "UM65",
+      "index": "4",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNFB",
+      "b": "UM65",
+      "index": "7",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNFB",
+      "b": "UM65",
+      "index": "10",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNFD",
+      "b": "UM61",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNFH",
+      "b": "UM60",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNGR",
+      "b": "UM22",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNHB",
+      "b": "UM64",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNPL",
+      "b": "UM31",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNPO",
+      "b": "UM28",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNSA",
+      "b": "UM23",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNSM",
+      "b": "UM24",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNST",
+      "b": "UM25",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNTA",
+      "b": "UM30",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    },
+    {
+      "a": "TNTP",
+      "b": "UM58",
+      "index": "1",
+      "region": "root",
+      "review": "待医学审核",
+      "sampled": false,
+      "original": 0,
+      "teaching": 0
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "elapsedSeconds": 3.644
+}
