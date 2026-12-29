@@ -85,6 +85,13 @@ async function start() {
     quick.set(group,button);
     el('quick').append(button);
   }
+  // Blurring a search field can scroll a link or button out from under the
+  // pointer before mouseup. Leave keyboard focus and native select menus alone.
+  document.addEventListener('mousedown', event => {
+    if (event.button === 0 && document.activeElement === el('query') && event.target.closest('a,button')) {
+      event.preventDefault();
+    }
+  });
   el('query').oninput = filter;
   el('reset').onclick = () => reset('');
   for (const [key,step] of [['prev',-1],['next',1]]) el(key).onclick = () => {

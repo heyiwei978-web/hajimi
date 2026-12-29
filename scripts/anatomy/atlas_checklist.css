@@ -7,8 +7,8 @@ button:disabled { cursor: default; opacity: .48; }
 button:enabled:hover, a.action:hover { background: #e0f3ee; color: var(--teal); }
 a { color: #00645f; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid #d27223; outline-offset: 3px; }
-.skip { position: absolute; left: 12px; top: -120px; background: white; padding: 12px; }
-.skip:focus { top: 10px; }
+.skip-link { position: absolute; left: 12px; top: -120px; background: white; padding: 12px; }
+.skip-link:focus { top: 10px; }
 .wrap { width: min(1180px,94%); margin-inline: auto; }
 header { background: #163f42; color: white; }
 .mast,.mast > div,.identity,.heading,.line,.pages,#quick { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
