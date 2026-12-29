@@ -1,10 +1,12 @@
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {PACK, SHARDS, SCHEMA, normalize, shard, terms, variants} from './_book-terms.js';
+import {markResults} from './_book-matches.js';
 
 export const BOOK_PREFIX = 'personal-books/v1/';
 export const EMPTY_RESULT = '所查书籍未提及';
 const hashPattern = /^[a-f0-9]{64}$/;
+const fieldWeight = {title:1.25,section:1.65,text:1};
 
 function check(ok) {
   if (!ok) throw new Error('私有索引不可用');
@@ -37,41 +39,60 @@ function queryPlan(raw) {
   };
 }
 
-function candidates(catalog, plan, dictionaries, bookId) {
+function candidates(catalog, plan, dictionaries, selected, chapterKeys) {
   const total = catalog.books.reduce((n,b) => n+b.count,0);
   const lists = plan.words.map(word => {
     const hits = new Map();
+    let frequency=0;
     for (const key of word.keys) {
       for (const [id,dict] of dictionaries.get(shard(key))) {
         const postings = Object.hasOwn(dict,key) && dict[key];
         if (!postings) continue;
-        for (const code of postings) {
-          const n = Math.floor(code/4);
-          if (!hits.has(id)) hits.set(id,new Map());
-          const perBook = hits.get(id);
-          if (!perBook.has(n)) perBook.set(n,{flags:code%4,variant:key!==word.term});
-        }
+        frequency+=postings.length;
+        if (!selected.has(id)) continue;
+        if (!hits.has(id)) hits.set(id,[]);
+        hits.get(id).push({postings,variant:key!==word.term});
       }
     }
-    const frequency = [...hits.values()].reduce((n,map) => n+map.size,0);
-    const weight = Math.min(6,1+Math.log((total+1)/(frequency+1))) * (word.important ? 1.35 : 1);
+    const weight = Math.min(6,1+Math.log((total+1)/(Math.min(total,frequency)+1))) * (word.important ? 1.35 : 1);
     return {...word,hits,weight};
   });
   const exact = lists.filter(w => w.exact).length;
   const main = lists.filter(w => w.important).length;
   const groups = [];
-  for (const {id} of catalog.books) {
-    if (bookId && bookId!==id) continue;
+  for (const {id,title} of selected.values()) {
+    const titles=terms(title);
+    // 使用旧分片保留的章节位做预筛。单个字、英文子串仍由后面的完整路径检查处理。
+    let allowed;
+    for (const key of chapterKeys) {
+      const dict=dictionaries.get(shard(key)).find(([book])=>book===id)?.[1];
+      const next=new Set();
+      for (const code of dict?.[key] || []) {
+        const n=Math.floor(code/4);
+        if ((code&2) && (!allowed || allowed.has(n))) next.add(n);
+      }
+      allowed=next;
+      if (!allowed.size) break;
+    }
+    if (allowed && !allowed.size) continue;
     const ranks = new Map();
     for (const item of lists) {
-      for (const [index,hit] of item.hits.get(id) || []) {
-        const rank = ranks.get(index) || {id,index,score:0,count:0,core:0,exact:0,variants:[]};
-        rank.count++;
-        if (item.important) rank.core++;
-        if (item.exact) rank.exact++;
-        if (hit.variant) rank.variants.push(item.term);
-        rank.score += item.weight * (hit.variant ? 0.84 : 1) * ([0,1,1.6,2.25][hit.flags]);
-        ranks.set(index,rank);
+      const titleBoost=item.keys.some(key=>titles.has(key)) ? fieldWeight.title : 0;
+      for (const {postings,variant} of item.hits.get(id) || []) {
+        for (const code of postings) {
+          const index=Math.floor(code/4);
+          if (allowed && !allowed.has(index)) continue;
+          const rank=ranks.get(index) || {id,index,score:0,count:0,core:0,exact:0};
+          // 同一词先处理精确命中，再处理形近字，重复命中不叠加。
+          if (rank.last===item.term) continue;
+          rank.last=item.term;
+          rank.count++;
+          if (item.important) rank.core++;
+          if (item.exact) rank.exact++;
+          const fields=titleBoost+((code&2) ? fieldWeight.section : 0)+((code&1) ? fieldWeight.text : 0);
+          rank.score += item.weight * (variant ? 0.84 : 1) * fields;
+          ranks.set(index,rank);
+        }
       }
     }
     const rows = [...ranks.values()].filter(r => r.exact===exact &&
@@ -94,19 +115,21 @@ function select(rows,plan) {
       (key==='时机' && /早期手术|尽早手术|延迟手术|手术时间|手术延迟|小时内/.test(body)));
     const score = rank.score * (matchType ? 1.6 : 1) * (intent ? 1.6 : 1) * (phrase ? 1.45 : 1) * (chunk.kind==='reference' ? 0.32 :
       chunk.kind==='heading' ? 0.26 : chunk.text.length<55 ? 0.64 : 1);
-    pool.push({score,bookId:book.id,title:book.title,volume:book.volume,...chunk,expanded:rank.variants});
+    pool.push({score,bookId:book.id,title:book.title,volume:book.volume,...chunk});
   }
   pool.sort((a,b) => b.score-a.score || a.id.localeCompare(b.id));
-  const books = new Set(), chapters = new Set(), first = [], more = [];
+  const books = new Map(), chapters = new Map(), more = [];
   for (const {score,...row} of pool) {
     if (score<pool[0].score*0.32) break;
-    const chapter = row.bookId+'|'+row.section.slice(0,2).join('/');
-    if (chapters.has(chapter)) continue;
-    chapters.add(chapter);
-    (books.has(row.bookId) ? more : first).push(row);
-    books.add(row.bookId);
+    const chapter = JSON.stringify([row.bookId,...row.section.slice(0,2)]);
+    const count=chapters.get(chapter) || 0;
+    if (count>=2) continue;
+    chapters.set(chapter,count+1);
+    if (books.has(row.bookId)) more.push(row);
+    else books.set(row.bookId,[row]);
   }
-  return [...first,...more].slice(0,Math.max(10,first.length));
+  for (const row of more.slice(0,Math.max(0,10-books.size))) books.get(row.bookId).push(row);
+  return markResults([...books.values()].flat(),plan.words);
 }
 
 export function createBookSearch(read,{now=Date.now,ttl=60000,cacheLimit=36*1024*1024}={}) {
@@ -161,23 +184,40 @@ export function createBookSearch(read,{now=Date.now,ttl=60000,cacheLimit=36*1024
     finally { inflight.delete(hash); }
   }
 
-  async function search(question,bookId='') {
+  async function search(question,bookId='',{bookIds=[],chapter=''}={}) {
     const cat = await catalog();
     const plan = queryPlan(question);
     if (!plan.words.length) return [];
+    const selected = new Map(cat.books.filter(b=>(!bookId || b.id===bookId) &&
+      (!bookIds.length || bookIds.includes(b.id))).map(b=>[b.id,b]));
+    if (!selected.size) return [];
+    const path = s=>normalize(s).trim().replace(/\s*›\s*/g,' › ');
+    const filter=path(chapter);
+    const chapterKeys=[...terms(filter)].filter(t=>/^\p{Script=Han}{2}$/u.test(t)).slice(0,3);
     const keys = new Set(plan.words.flatMap(w => w.keys.map(shard)));
+    for (const key of chapterKeys) keys.add(shard(key));
     const dicts = new Map();
     await Promise.all([...keys].map(async n => dicts.set(n,await load(cat.shards[n],true))));
-    const groups = candidates(cat,plan,dicts,bookId);
+    const groups = candidates(cat,plan,dicts,selected,chapterKeys);
     const best = Math.max(0,...groups.map(rows => rows[0].score));
-    const pending = groups.filter(rows => rows[0].score>=best*0.3).flatMap(rows => rows.slice(0,bookId ? 32 : 8));
-    const books = new Map(cat.books.map(b => [b.id,b]));
-    const rows = await Promise.all(pending.map(async rank => {
-      const book = books.get(rank.id);
-      const part = await load(book.parts[Math.floor(rank.index/PACK)],false);
-      const chunk = part[rank.index%PACK];
-      check(chunk && chunk.id.startsWith(book.id+'-') && chunk.text.length<=1500);
-      return {book,chunk,rank};
+    // 指定章节时先核对路径，再截断结果，避免排名靠后的目标章节被丢弃。
+    const pending = filter ? groups.flat() : groups.filter(rows => rows[0].score>=best*0.3)
+      .flatMap(rows => rows.slice(0,selected.size===1 ? 32 : 8));
+    const parts=new Map();
+    for (const rank of pending) {
+      const hash=selected.get(rank.id).parts[Math.floor(rank.index/PACK)];
+      if (!parts.has(hash)) parts.set(hash,[]);
+      parts.get(hash).push(rank);
+    }
+    const rows=[];
+    await Promise.all([...parts].map(async ([hash,ranks])=>{
+      const part=await load(hash,false);
+      for (const rank of ranks) {
+        const book=selected.get(rank.id);
+        const chunk=part[rank.index%PACK];
+        check(chunk && chunk.id.startsWith(book.id+'-') && chunk.text.length<=1500);
+        if (!filter || path(chunk.section.join(' › ')).includes(filter)) rows.push({book,chunk,rank});
+      }
     }));
     return select(rows,plan);
   }
