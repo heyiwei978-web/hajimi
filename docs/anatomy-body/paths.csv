@@ -239,3 +239,76 @@ FMA22905,upper,右拇主要动脉,right arteria princeps pollicis,0.0,待医学�
 FMA70800,upper,双侧掌背动脉群,set of dorsal metacarpal arteries,0.0,待医学审核
 FMA22923,upper,双侧指掌侧总静脉,common palmar digital vein,0.0,待医学审核
 FMA70801,upper,双侧指背动脉群（仅手部）,set of dorsal digital arteries,0.0,待医学审核
+FMA52677,head,左筛前神经,left anterior ethmoidal nerve,0.0,待医学审核
+FMA52676,head,右筛前神经,right anterior ethmoidal nerve,0.0,待医学审核
+FMA53550,head,左睫状神经节,left ciliary ganglion,0.0,待医学审核
+FMA53549,head,右睫状神经节,right ciliary ganglion,0.0,待医学审核
+FMA52640,head,左额神经,left frontal nerve,0.0,待医学审核
+FMA52639,head,右额神经,right frontal nerve,0.0,待医学审核
+FMA52577,head,左动眼神经下支,inferior branch of left oculomotor nerve,0.0,待医学审核
+FMA52576,head,右动眼神经下支,inferior branch of right oculomotor nerve,0.0,待医学审核
+FMA52699,head,左滑车下神经,left infratrochlear nerve,0.0,待医学审核
+FMA52698,head,右滑车下神经,right infratrochlear nerve,0.0,待医学审核
+FMA52630,head,左泪腺神经,left lacrimal nerve,0.0,待医学审核
+FMA52629,head,右泪腺神经,right lacrimal nerve,0.0,待医学审核
+FMA52670,head,左鼻睫神经,left nasociliary nerve,0.0,待医学审核
+FMA52669,head,右鼻睫神经,right nasociliary nerve,0.0,待医学审核
+FMA52674,head,左鼻睫神经与睫状神经节交通支,communicating branch of left nasociliary nerve with left ciliary ganglion,0.0,待医学审核
+FMA52673,head,右鼻睫神经与睫状神经节交通支,communicating branch of right nasociliary nerve with right ciliary ganglion,0.0,待医学审核
+FMA52623,head,左眼神经,left ophthalmic nerve,0.0,待医学审核
+FMA52622,head,右眼神经,right ophthalmic nerve,0.0,待医学审核
+FMA50878,head,左视神经,left optic nerve,0.0,待医学审核
+FMA50875,head,右视神经,right optic nerve,0.0,待医学审核
+FMA52716,head,左筛后神经,left posterior ethmoidal nerve,0.0,待医学审核
+FMA52715,head,右筛后神经,right posterior ethmoidal nerve,0.0,待医学审核
+FMA82735,head,左睫状长神经,left long ciliary nerve,0.0,待医学审核
+FMA82734,head,右睫状长神经,right long ciliary nerve,0.0,待医学审核
+FMA52575,head,左动眼神经上支,superior branch of left oculomotor nerve,0.0,待医学审核
+FMA52574,head,右动眼神经上支,superior branch of right oculomotor nerve,0.0,待医学审核
+FMA52657,head,左眶上神经,left supra-orbital nerve,0.0,待医学审核
+FMA52656,head,右眶上神经,right supra-orbital nerve,0.0,待医学审核
+FMA52644,head,左滑车上神经,left supratrochlear nerve,0.0,待医学审核
+FMA52643,head,右滑车上神经,right supratrochlear nerve,0.0,待医学审核
+FMA50882,head,左滑车神经,left trochlear nerve,0.0,待医学审核
+FMA50881,head,右滑车神经,right trochlear nerve,0.0,待医学审核
+FMA7041,head,双侧睫状短神经,short ciliary nerve,0.0,待医学审核
+FMA4058,head,左颈总动脉,left common carotid artery,0.0,待医学审核
+FMA3941,head,右颈总动脉,right common carotid artery,0.0,待医学审核
+FMA4762,head,左颈内静脉,left internal jugular vein,0.0,待医学审核
+FMA4754,head,右颈内静脉,right internal jugular vein,0.0,待医学审核
+FMA4062,head,左颈内动脉,left internal carotid artery,0.0,待医学审核
+FMA3949,head,右颈内动脉,right internal carotid artery,0.0,待医学审核
+FMA4066,head,左椎动脉,left vertebral artery,0.0,待医学审核
+FMA3958,head,右椎动脉,right vertebral artery,0.0,待医学审核
+FMA10680,head,左甲状腺下动脉,left inferior thyroid artery,0.0,待医学审核
+FMA10697,head,右甲状腺下动脉,right inferior thyroid artery,0.0,待医学审核
+FMA4086,head,左肋颈干,left costocervical trunk,0.0,待医学审核
+FMA5039,head,右肋颈干,right costocervical trunk,0.0,待医学审核
+FMA4134,head,左颈深动脉,left deep cervical artery,0.0,待医学审核
+FMA10660,head,右颈深动脉,right deep cervical artery,0.0,待医学审核
+FMA4084,head,左甲状颈干,left thyrocervical trunk,0.0,待医学审核
+FMA3992,head,右甲状颈干,right thyrocervical trunk,0.0,待医学审核
+FMA10683,head,左颈浅动脉,left superficial cervical artery,0.0,待医学审核
+FMA10700,head,右颈浅动脉,right superficial cervical artery,0.0,待医学审核
+FMA10682,head,左颈横动脉,left transverse cervical artery,0.0,待医学审核
+FMA10699,head,右颈横动脉,right transverse cervical artery,0.0,待医学审核
+FMA49870,head,左眼动脉,left ophthalmic artery,0.0,待医学审核
+FMA49869,head,右眼动脉,right ophthalmic artery,0.0,待医学审核
+FMA50030,head,左大脑前动脉,left anterior cerebral artery,0.0,待医学审核
+FMA50029,head,右大脑前动脉,right anterior cerebral artery,0.0,待医学审核
+FMA50169,head,前交通动脉,anterior communicating artery,0.0,待医学审核
+FMA50367,head,左大脑中动脉蝶骨段,sphenoid part of left middle cerebral artery,0.0,待医学审核
+FMA50366,head,右大脑中动脉蝶骨段,sphenoid part of right middle cerebral artery,0.0,待医学审核
+FMA50370,head,左大脑中动脉岛叶段,insular part of left middle cerebral artery,0.0,待医学审核
+FMA50369,head,右大脑中动脉岛叶段,insular part of right middle cerebral artery,0.0,待医学审核
+FMA50542,head,基底动脉,basilar artery,0.0,待医学审核
+FMA50086,head,左后交通动脉,left posterior communicating artery,0.0,待医学审核
+FMA50085,head,右后交通动脉,right posterior communicating artery,0.0,待医学审核
+FMA50642,head,左大脑后动脉交通后段,postcommunicating part of left posterior cerebral artery,0.0,待医学审核
+FMA50641,head,右大脑后动脉交通后段,postcommunicating part of right posterior cerebral artery,0.0,待医学审核
+FMA50640,head,左大脑后动脉交通前段,precommunicating part of left posterior cerebral artery,0.0,待医学审核
+FMA50639,head,右大脑后动脉交通前段,precommunicating part of right posterior cerebral artery,0.0,待医学审核
+FMA50575,head,左小脑上动脉,left superior cerebellar artery,0.0,待医学审核
+FMA50574,head,右小脑上动脉,right superior cerebellar artery,0.0,待医学审核
+FMA50520,head,左小脑后下动脉,left posterior inferior cerebellar artery,0.0,待医学审核
+FMA50519,head,右小脑后下动脉,right posterior inferior cerebellar artery,0.0,待医学审核

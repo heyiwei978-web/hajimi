@@ -19,5 +19,13 @@
   "inteross": "https://www.kenhub.com/en/library/anatomy/palmar-interossei-muscles",
   "dorsalinteross": "https://www.kenhub.com/en/library/anatomy/dorsal-interossei-muscles-of-the-hand",
   "wristroute": "https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb",
-  "teres": "https://www.kenhub.com/en/library/anatomy/teres-major-muscle"
+  "teres": "https://www.kenhub.com/en/library/anatomy/teres-major-muscle",
+  "neck": "https://www.kenhub.com/en/library/anatomy/muscles-of-the-neck-an-overview",
+  "subocc": "https://www.kenhub.com/en/library/anatomy/suboccipital-muscles",
+  "scalenes": "https://www.kenhub.com/en/library/anatomy/scalene-muscles",
+  "antneck": "https://www.kenhub.com/en/library/anatomy/anterior-neck-muscles",
+  "digastric": "https://www.kenhub.com/en/library/anatomy/digastric-muscle",
+  "carotid": "https://www.ncbi.nlm.nih.gov/books/NBK27421/",
+  "vertebral": "https://www.ncbi.nlm.nih.gov/books/NBK541083/",
+  "jugular": "https://www.ncbi.nlm.nih.gov/books/NBK532885/"
 }

@@ -761,3 +761,295 @@ FMA22905,右拇主要动脉,right arteria princeps pollicis,right,vessel,hand,fi
 FMA70800,双侧掌背动脉群,set of dorsal metacarpal arteries,both,vessel,hand,finger,FJ2347 FJ2348,待医学审核
 FMA22923,双侧指掌侧总静脉,common palmar digital vein,both,vessel,hand,finger,FJ2322 FJ2352,待医学审核
 FMA70801,双侧指背动脉群（仅手部）,set of dorsal digital arteries,both,vessel,hand,finger,FJ2093 FJ2197 FJ2318 FJ2346,待医学审核
+FMA52740,筛骨,ethmoid,midline,bone,skull,skull,FJ3199,待医学审核
+FMA52734,额骨,frontal bone,midline,bone,skull,skull,FJ3200,待医学审核
+FMA52748,下颌骨,mandible,midline,bone,skull,mandible,FJ3289,待医学审核
+FMA52735,枕骨,occipital bone,midline,bone,skull,skull,FJ3309,待医学审核
+FMA52736,蝶骨,sphenoid bone,midline,bone,skull,skull,FJ3394,待医学审核
+FMA9710,犁骨,vomer,midline,bone,skull,skull,FJ3395,待医学审核
+FMA52749,舌骨,hyoid bone,midline,bone,neck,cervical,FJ2772 FJ3201,待医学审核
+FMA54738,左下鼻甲,left inferior nasal concha,left,bone,skull,skull,FJ3263,待医学审核
+FMA54737,右下鼻甲,right inferior nasal concha,right,bone,skull,skull,FJ3369,待医学审核
+FMA53646,左泪骨,left lacrimal bone,left,bone,skull,skull,FJ3265,待医学审核
+FMA53645,右泪骨,right lacrimal bone,right,bone,skull,skull,FJ3371,待医学审核
+FMA53650,左上颌骨,left maxilla,left,bone,skull,skull,FJ3269,待医学审核
+FMA53649,右上颌骨,right maxilla,right,bone,skull,skull,FJ3375,待医学审核
+FMA53648,左鼻骨,left nasal bone,left,bone,skull,skull,FJ3272,待医学审核
+FMA53647,右鼻骨,right nasal bone,right,bone,skull,skull,FJ3378,待医学审核
+FMA53656,左腭骨,left palatine bone,left,bone,skull,skull,FJ3273,待医学审核
+FMA53655,右腭骨,right palatine bone,right,bone,skull,skull,FJ3379,待医学审核
+FMA52789,左顶骨,left parietal bone,left,bone,skull,skull,FJ3274,待医学审核
+FMA52788,右顶骨,right parietal bone,right,bone,skull,skull,FJ3380,待医学审核
+FMA52739,左颞骨,left temporal bone,left,bone,skull,skull,FJ3281,待医学审核
+FMA52738,右颞骨,right temporal bone,right,bone,skull,skull,FJ3386,待医学审核
+FMA52893,左颧骨,left zygomatic bone,left,bone,skull,skull,FJ3287,待医学审核
+FMA52892,右颧骨,right zygomatic bone,right,bone,skull,skull,FJ3392,待医学审核
+FMA55682,左上颌中切牙（恒牙）,left upper central secondary incisor tooth,left,dental,skull,teeth,FJ1265,待医学审核
+FMA55681,右上颌中切牙（恒牙）,right upper central secondary incisor tooth,right,dental,skull,teeth,FJ1279,待医学审核
+FMA55683,左上颌侧切牙（恒牙）,left upper lateral secondary incisor tooth,left,dental,skull,teeth,FJ1266,待医学审核
+FMA55680,右上颌侧切牙（恒牙）,right upper lateral secondary incisor tooth,right,dental,skull,teeth,FJ1280,待医学审核
+FMA55799,左上颌尖牙（恒牙）,left upper secondary canine tooth,left,dental,skull,teeth,FJ1267,待医学审核
+FMA55798,右上颌尖牙（恒牙）,right upper secondary canine tooth,right,dental,skull,teeth,FJ1281,待医学审核
+FMA55690,左上颌第1前磨牙（恒牙）,left upper first secondary premolar tooth,left,dental,skull,teeth,FJ1262,待医学审核
+FMA55689,右上颌第1前磨牙（恒牙）,right upper first secondary premolar tooth,right,dental,skull,teeth,FJ1277,待医学审核
+FMA55691,左上颌第2前磨牙（恒牙）,left upper second secondary premolar tooth,left,dental,skull,teeth,FJ1264,待医学审核
+FMA55688,右上颌第2前磨牙（恒牙）,right upper second secondary premolar tooth,right,dental,skull,teeth,FJ1278,待医学审核
+FMA55699,左上颌第1磨牙（恒牙）,left upper first secondary molar tooth,left,dental,skull,teeth,FJ1261,待医学审核
+FMA55698,右上颌第1磨牙（恒牙）,right upper first secondary molar tooth,right,dental,skull,teeth,FJ1276,待医学审核
+FMA55700,左上颌第2磨牙（恒牙）,left upper second secondary molar tooth,left,dental,skull,teeth,FJ1263,待医学审核
+FMA55697,右上颌第2磨牙（恒牙）,right upper second secondary molar tooth,right,dental,skull,teeth,FJ1275,待医学审核
+FMA57143,左下颌中切牙（恒牙）,left lower central secondary incisor tooth,left,dental,skull,teeth,FJ1258,待医学审核
+FMA57142,右下颌中切牙（恒牙）,right lower central secondary incisor tooth,right,dental,skull,teeth,FJ1272,待医学审核
+FMA57141,左下颌侧切牙（恒牙）,left lower lateral secondary incisor tooth,left,dental,skull,teeth,FJ1259,待医学审核
+FMA57140,右下颌侧切牙（恒牙）,right lower lateral secondary incisor tooth,right,dental,skull,teeth,FJ1273,待医学审核
+FMA55687,左下颌尖牙（恒牙）,left lower secondary canine tooth,left,dental,skull,teeth,FJ1260,待医学审核
+FMA55686,右下颌尖牙（恒牙）,right lower secondary canine tooth,right,dental,skull,teeth,FJ1274,待医学审核
+FMA55693,左下颌第1前磨牙（恒牙）,left lower first secondary premolar tooth,left,dental,skull,teeth,FJ1255,待医学审核
+FMA55694,右下颌第1前磨牙（恒牙）,right lower first secondary premolar tooth,right,dental,skull,teeth,FJ1269,待医学审核
+FMA55692,左下颌第2前磨牙（恒牙）,left lower second secondary premolar tooth,left,dental,skull,teeth,FJ1257,待医学审核
+FMA55695,右下颌第2前磨牙（恒牙）,right lower second secondary premolar tooth,right,dental,skull,teeth,FJ1271,待医学审核
+FMA55704,左下颌第1磨牙（恒牙）,left lower first secondary molar tooth,left,dental,skull,teeth,FJ1254,待医学审核
+FMA55705,右下颌第1磨牙（恒牙）,right lower first secondary molar tooth,right,dental,skull,teeth,FJ1268,待医学审核
+FMA55703,左下颌第2磨牙（恒牙）,left lower second secondary molar tooth,left,dental,skull,teeth,FJ1256,待医学审核
+FMA55706,右下颌第2磨牙（恒牙）,right lower second secondary molar tooth,right,dental,skull,teeth,FJ1270,待医学审核
+FMA59763,上颌牙龈,gingiva of upper jaw,midline,soft,face,,FJ1252,待医学审核
+FMA59764,下颌牙龈,gingiva of lower jaw,midline,soft,face,,FJ1253,待医学审核
+FMA59816,唇,lip,midline,soft,face,,FJ2814,待医学审核
+FMA52781,双侧外耳,external ear,both,soft,face,,FJ2811,待医学审核
+FMA52677,左筛前神经,left anterior ethmoidal nerve,left,nerve,orbit,,FJ1283,待医学审核
+FMA52676,右筛前神经,right anterior ethmoidal nerve,right,nerve,orbit,,FJ1333,待医学审核
+FMA53550,左睫状神经节,left ciliary ganglion,left,nerve,orbit,,FJ1288,待医学审核
+FMA53549,右睫状神经节,right ciliary ganglion,right,nerve,orbit,,FJ1339,待医学审核
+FMA52640,左额神经,left frontal nerve,left,nerve,orbit,,FJ1290,待医学审核
+FMA52639,右额神经,right frontal nerve,right,nerve,orbit,,FJ1341,待医学审核
+FMA52577,左动眼神经下支,inferior branch of left oculomotor nerve,left,nerve,orbit,,FJ1293,待医学审核
+FMA52576,右动眼神经下支,inferior branch of right oculomotor nerve,right,nerve,orbit,,FJ1344,待医学审核
+FMA52699,左滑车下神经,left infratrochlear nerve,left,nerve,orbit,,FJ1296,待医学审核
+FMA52698,右滑车下神经,right infratrochlear nerve,right,nerve,orbit,,FJ1347,待医学审核
+FMA52630,左泪腺神经,left lacrimal nerve,left,nerve,orbit,,FJ1300,待医学审核
+FMA52629,右泪腺神经,right lacrimal nerve,right,nerve,orbit,,FJ1351,待医学审核
+FMA52670,左鼻睫神经,left nasociliary nerve,left,nerve,orbit,,FJ1310,待医学审核
+FMA52669,右鼻睫神经,right nasociliary nerve,right,nerve,orbit,,FJ1361,待医学审核
+FMA52674,左鼻睫神经与睫状神经节交通支,communicating branch of left nasociliary nerve with left ciliary ganglion,left,nerve,orbit,,FJ1311,待医学审核
+FMA52673,右鼻睫神经与睫状神经节交通支,communicating branch of right nasociliary nerve with right ciliary ganglion,right,nerve,orbit,,FJ1362,待医学审核
+FMA52623,左眼神经,left ophthalmic nerve,left,nerve,orbit,,FJ1312,待医学审核
+FMA52622,右眼神经,right ophthalmic nerve,right,nerve,orbit,,FJ1363,待医学审核
+FMA50878,左视神经,left optic nerve,left,nerve,orbit,,FJ1313 FJ1772,待医学审核
+FMA50875,右视神经,right optic nerve,right,nerve,orbit,,FJ1364 FJ1819,待医学审核
+FMA52716,左筛后神经,left posterior ethmoidal nerve,left,nerve,orbit,,FJ1315,待医学审核
+FMA52715,右筛后神经,right posterior ethmoidal nerve,right,nerve,orbit,,FJ1366,待医学审核
+FMA82735,左睫状长神经,left long ciliary nerve,left,nerve,orbit,,FJ1318,待医学审核
+FMA82734,右睫状长神经,right long ciliary nerve,right,nerve,orbit,,FJ1369,待医学审核
+FMA52575,左动眼神经上支,superior branch of left oculomotor nerve,left,nerve,orbit,,FJ1321,待医学审核
+FMA52574,右动眼神经上支,superior branch of right oculomotor nerve,right,nerve,orbit,,FJ1372,待医学审核
+FMA52657,左眶上神经,left supra-orbital nerve,left,nerve,orbit,,FJ1325,待医学审核
+FMA52656,右眶上神经,right supra-orbital nerve,right,nerve,orbit,,FJ1376,待医学审核
+FMA52644,左滑车上神经,left supratrochlear nerve,left,nerve,orbit,,FJ1326,待医学审核
+FMA52643,右滑车上神经,right supratrochlear nerve,right,nerve,orbit,,FJ1377,待医学审核
+FMA50882,左滑车神经,left trochlear nerve,left,nerve,orbit,,FJ1330,待医学审核
+FMA50881,右滑车神经,right trochlear nerve,right,nerve,orbit,,FJ1381,待医学审核
+FMA7041,双侧睫状短神经,short ciliary nerve,both,nerve,orbit,,FJ1319 FJ1370,待医学审核
+FMA49051,左眼下斜肌,left inferior oblique,left,muscle,orbit,orbit,FJ1294,待医学审核
+FMA49050,右眼下斜肌,right inferior oblique,right,muscle,orbit,orbit,FJ1345,待医学审核
+FMA49047,左眼下直肌,left inferior rectus,left,muscle,orbit,orbit,FJ1295,待医学审核
+FMA49046,右眼下直肌,right inferior rectus,right,muscle,orbit,orbit,FJ1346,待医学审核
+FMA49055,左眼外直肌,left lateral rectus,left,muscle,orbit,orbit,FJ1304,待医学审核
+FMA49054,右眼外直肌,right lateral rectus,right,muscle,orbit,orbit,FJ1355,待医学审核
+FMA49049,左上睑提肌,left levator palpebrae superioris,left,muscle,orbit,orbit,FJ1306,待医学审核
+FMA49048,右上睑提肌,right levator palpebrae superioris,right,muscle,orbit,orbit,FJ1357,待医学审核
+FMA49057,左眼内直肌,left medial rectus,left,muscle,orbit,orbit,FJ1308,待医学审核
+FMA49056,右眼内直肌,right medial rectus,right,muscle,orbit,orbit,FJ1359,待医学审核
+FMA49053,左眼上斜肌,left superior oblique,left,muscle,orbit,orbit,FJ1322,待医学审核
+FMA49052,右眼上斜肌,right superior oblique,right,muscle,orbit,orbit,FJ1373,待医学审核
+FMA49045,左眼上直肌,left superior rectus,left,muscle,orbit,orbit,FJ1323,待医学审核
+FMA49044,右眼上直肌,right superior rectus,right,muscle,orbit,orbit,FJ1374,待医学审核
+FMA49145,左外直肌节制韧带,check ligament of left lateral rectus,left,ligament,orbit,orbit,FJ1284,待医学审核
+FMA49144,右外直肌节制韧带,check ligament of right lateral rectus,right,ligament,orbit,orbit,FJ1334,待医学审核
+FMA49148,左内直肌节制韧带,check ligament of left medial rectus,left,ligament,orbit,orbit,FJ1292,待医学审核
+FMA49147,右内直肌节制韧带,check ligament of right medial rectus,right,ligament,orbit,orbit,FJ1335,待医学审核
+FMA49073,左总腱环,left common tendinous ring,left,tendon,orbit,orbit,FJ1291,待医学审核
+FMA49072,右总腱环,right common tendinous ring,right,tendon,orbit,orbit,FJ1342,待医学审核
+FMA54159,右上睑提肌腱,tendon of right levator palpebrae superioris,right,tendon,orbit,orbit,FJ1343,待医学审核
+FMA58840,左晶状体悬韧带,suspensory ligament of left lens,left,ligament,orbit,orbit,FJ1320,待医学审核
+FMA58839,右晶状体悬韧带,suspensory ligament of right lens,right,ligament,orbit,orbit,FJ1371,待医学审核
+FMA49068,左眼上斜肌滑车,trochlea of left superior oblique,left,soft,orbit,orbit,FJ1329,待医学审核
+FMA49067,右眼上斜肌滑车,trochlea of right superior oblique,right,soft,orbit,orbit,FJ1380,待医学审核
+FMA58300,左脉络膜,left choroid,left,soft,orbit,orbit,FJ1285 FJ1286,待医学审核
+FMA58299,右脉络膜,right choroid,right,soft,orbit,orbit,FJ1336 FJ1337,待医学审核
+FMA58484,左睫状冠,left corona ciliaris,left,soft,orbit,orbit,FJ1287,待医学审核
+FMA58483,右睫状冠,right corona ciliaris,right,soft,orbit,orbit,FJ1338,待医学审核
+FMA58240,左角膜,left cornea,left,soft,orbit,orbit,FJ1289,待医学审核
+FMA58239,右角膜,right cornea,right,soft,orbit,orbit,FJ1340,待医学审核
+FMA58237,左虹膜,left iris,left,soft,orbit,orbit,FJ1297,待医学审核
+FMA58236,右虹膜,right iris,right,soft,orbit,orbit,FJ1348,待医学审核
+FMA59583,左泪小管,left lacrimal canaliculus,left,soft,orbit,orbit,FJ1298,待医学审核
+FMA59582,右泪小管,right lacrimal canaliculus,right,soft,orbit,orbit,FJ1349,待医学审核
+FMA59103,左泪腺,left lacrimal gland,left,soft,orbit,orbit,FJ1299,待医学审核
+FMA59102,右泪腺,right lacrimal gland,right,soft,orbit,orbit,FJ1350,待医学审核
+FMA59556,左鼻泪管,left nasolacrimal duct,left,soft,orbit,orbit,FJ1302,待医学审核
+FMA59555,右鼻泪管,right nasolacrimal duct,right,soft,orbit,orbit,FJ1353,待医学审核
+FMA58243,左晶状体,left lens,left,soft,orbit,orbit,FJ1305,待医学审核
+FMA58242,右晶状体,right lens,right,soft,orbit,orbit,FJ1356,待医学审核
+FMA59546,左泪囊,left lacrimal sac,left,soft,orbit,orbit,FJ1309,待医学审核
+FMA59545,右泪囊,right lacrimal sac,right,soft,orbit,orbit,FJ1360,待医学审核
+FMA58608,左视网膜视部,optic part of left retina,left,soft,orbit,orbit,FJ1316,待医学审核
+FMA58607,右视网膜视部,optic part of right retina,right,soft,orbit,orbit,FJ1367,待医学审核
+FMA58272,左巩膜,left sclera,left,soft,orbit,orbit,FJ1317,待医学审核
+FMA58271,右巩膜,right sclera,right,soft,orbit,orbit,FJ1368,待医学审核
+FMA59092,左上睑板,tarsal plate of left upper eyelid,left,soft,orbit,orbit,FJ1324,待医学审核
+FMA59091,右上睑板,tarsal plate of right upper eyelid,right,soft,orbit,orbit,FJ1375,待医学审核
+FMA59090,左下睑板,tarsal plate of left lower eyelid,left,soft,orbit,orbit,FJ1328,待医学审核
+FMA59089,右下睑板,tarsal plate of right lower eyelid,right,soft,orbit,orbit,FJ1379,待医学审核
+FMA58829,左玻璃体,left vitreous body,left,soft,orbit,orbit,FJ1331,待医学审核
+FMA58828,右玻璃体,right vitreous body,right,soft,orbit,orbit,FJ1382,待医学审核
+FMA46293,左二腹肌,left digastric,left,muscle,neck,cervical,FJ1555 FJ1560 FJ1578,待医学审核
+FMA46292,右二腹肌,right digastric,right,muscle,neck,cervical,FJ1556 FJ1579,待医学审核
+FMA46327,左颏舌骨肌,left geniohyoid,left,muscle,neck,cervical,FJ1559,待医学审核
+FMA46326,右颏舌骨肌,right geniohyoid,right,muscle,neck,cervical,FJ1580,待医学审核
+FMA46310,左头长肌,left longus capitis,left,muscle,neck,cervical,FJ1561,待医学审核
+FMA46309,右头长肌,right longus capitis,right,muscle,neck,cervical,FJ1582,待医学审核
+FMA46322,左下颌舌骨肌,left mylohyoid,left,muscle,neck,cervical,FJ1562,待医学审核
+FMA46321,右下颌舌骨肌,right mylohyoid,right,muscle,neck,cervical,FJ1583,待医学审核
+FMA32537,左头下斜肌,left obliquus capitis inferior,left,muscle,neck,cervical,FJ1563,待医学审核
+FMA32536,右头下斜肌,right obliquus capitis inferior,right,muscle,neck,cervical,FJ1584,待医学审核
+FMA32535,左头上斜肌,left obliquus capitis superior,left,muscle,neck,cervical,FJ1564,待医学审核
+FMA32534,右头上斜肌,right obliquus capitis superior,right,muscle,neck,cervical,FJ1585,待医学审核
+FMA13349,左肩胛舌骨肌,left omohyoid,left,muscle,neck,cervical,FJ1565,待医学审核
+FMA13348,右肩胛舌骨肌,right omohyoid,right,muscle,neck,cervical,FJ1586,待医学审核
+FMA45740,左颈阔肌,left platysma,left,muscle,neck,cervical,FJ1558,待医学审核
+FMA45739,右颈阔肌,right platysma,right,muscle,neck,cervical,FJ1587,待医学审核
+FMA46314,左头前直肌,left rectus capitis anterior,left,muscle,neck,cervical,FJ1566,待医学审核
+FMA46313,右头前直肌,right rectus capitis anterior,right,muscle,neck,cervical,FJ1588,待医学审核
+FMA32531,左头后大直肌,left rectus capitis posterior major,left,muscle,neck,cervical,FJ1567,待医学审核
+FMA32530,右头后大直肌,right rectus capitis posterior major,right,muscle,neck,cervical,FJ1589,待医学审核
+FMA32533,左头后小直肌,left rectus capitis posterior minor,left,muscle,neck,cervical,FJ1568,待医学审核
+FMA32532,右头后小直肌,right rectus capitis posterior minor,right,muscle,neck,cervical,FJ1590,待医学审核
+FMA46318,左头侧直肌,left rectus capitis lateralis,left,muscle,neck,cervical,FJ1569,待医学审核
+FMA46317,右头侧直肌,right rectus capitis lateralis,right,muscle,neck,cervical,FJ1591,待医学审核
+FMA13393,左前斜角肌,left scalenus anterior,left,muscle,neck,cervical,FJ1570,待医学审核
+FMA13392,右前斜角肌,right scalenus anterior,right,muscle,neck,cervical,FJ1592,待医学审核
+FMA13391,左中斜角肌,left scalenus medius,left,muscle,neck,cervical,FJ1571,待医学审核
+FMA13390,右中斜角肌,right scalenus medius,right,muscle,neck,cervical,FJ1593,待医学审核
+FMA13389,左后斜角肌,left scalenus posterior,left,muscle,neck,cervical,FJ1572,待医学审核
+FMA13388,右后斜角肌,right scalenus posterior,right,muscle,neck,cervical,FJ1594,待医学审核
+FMA13409,左胸锁乳突肌,left sternocleidomastoid,left,muscle,neck,cervical,FJ1573,待医学审核
+FMA13408,右胸锁乳突肌,right sternocleidomastoid,right,muscle,neck,cervical,FJ1595,待医学审核
+FMA13347,左胸骨舌骨肌,left sternohyoid,left,muscle,neck,cervical,FJ1574,待医学审核
+FMA13346,右胸骨舌骨肌,right sternohyoid,right,muscle,neck,cervical,FJ1596,待医学审核
+FMA13351,左胸骨甲状肌,left sternothyroid,left,muscle,neck,cervical,FJ1575,待医学审核
+FMA13350,右胸骨甲状肌,right sternothyroid,right,muscle,neck,cervical,FJ1597,待医学审核
+FMA45827,左茎突舌骨肌,left stylohyoid,left,muscle,neck,cervical,FJ1576,待医学审核
+FMA45826,右茎突舌骨肌,right stylohyoid,right,muscle,neck,cervical,FJ1598,待医学审核
+FMA13353,左甲状舌骨肌,left thyrohyoid,left,muscle,neck,cervical,FJ1577,待医学审核
+FMA13352,右甲状舌骨肌,right thyrohyoid,right,muscle,neck,cervical,FJ1599,待医学审核
+FMA46288,左颈长肌下斜部,inferior oblique part of left longus colli,left,muscle,neck,cervical,FJ1557,待医学审核
+FMA46284,左颈长肌上斜部,superior oblique part of left longus colli,left,muscle,neck,cervical,FJ1600,待医学审核
+FMA46286,左颈长肌垂直中间部,vertical intermediate part of left longus colli,left,muscle,neck,cervical,FJ1601,待医学审核
+FMA258850,右中间腱（原名未注明所属肌）,right intermediate tendon,right,tendon,neck,cervical,FJ1581,待医学审核
+FMA46702,左颏舌肌,left genioglossus,left,muscle,throat,pharynx,FJ2738,待医学审核
+FMA46698,右颏舌肌,right genioglossus,right,muscle,throat,pharynx,FJ2750,待医学审核
+FMA46704,左舌骨舌肌,left hyoglossus,left,muscle,throat,pharynx,FJ2739,待医学审核
+FMA46703,右舌骨舌肌,right hyoglossus,right,muscle,throat,pharynx,FJ2751,待医学审核
+FMA46636,左咽下缩肌,left inferior pharyngeal constrictor,left,muscle,throat,pharynx,FJ2740,待医学审核
+FMA46635,右咽下缩肌,right inferior pharyngeal constrictor,right,muscle,throat,pharynx,FJ2752,待医学审核
+FMA46729,左腭帆提肌,left levator veli palatini,left,muscle,throat,pharynx,FJ2741,待医学审核
+FMA46728,右腭帆提肌,right levator veli palatini,right,muscle,throat,pharynx,FJ2753,待医学审核
+FMA46672,左腭咽肌,left palatopharyngeus,left,muscle,throat,pharynx,FJ2743,待医学审核
+FMA46671,右腭咽肌,right palatopharyngeus,right,muscle,throat,pharynx,FJ2755,待医学审核
+FMA46670,左咽鼓管咽肌,left salpingopharyngeus,left,muscle,throat,pharynx,FJ2745,待医学审核
+FMA46669,右咽鼓管咽肌,right salpingopharyngeus,right,muscle,throat,pharynx,FJ2757,待医学审核
+FMA46668,左茎突咽肌,left stylopharyngeus,left,muscle,throat,pharynx,FJ2746,待医学审核
+FMA46667,右茎突咽肌,right stylopharyngeus,right,muscle,throat,pharynx,FJ2758,待医学审核
+FMA46632,左咽上缩肌,left superior pharyngeal constrictor,left,muscle,throat,pharynx,FJ2747,待医学审核
+FMA46631,右咽上缩肌,right superior pharyngeal constrictor,right,muscle,throat,pharynx,FJ2759,待医学审核
+FMA46732,左腭帆张肌,left tensor veli palatini,left,muscle,throat,pharynx,FJ2748,待医学审核
+FMA46731,右腭帆张肌,right tensor veli palatini,right,muscle,throat,pharynx,FJ2760,待医学审核
+FMA46733,悬雍垂肌,uvular muscle,midline,muscle,throat,pharynx,FJ2762,待医学审核
+FMA46605,左杓会厌肌,left aryepiglotticus,left,muscle,throat,larynx,FJ2774,待医学审核
+FMA46604,右杓会厌肌,right aryepiglotticus,right,muscle,throat,larynx,FJ2791,待医学审核
+FMA46581,左环杓侧肌,left lateral crico-arytenoid,left,muscle,throat,larynx,FJ2778,待医学审核
+FMA46580,右环杓侧肌,right lateral crico-arytenoid,right,muscle,throat,larynx,FJ2796,待医学审核
+FMA46585,左杓斜肌,left oblique arytenoid,left,muscle,throat,larynx,FJ2780,待医学审核
+FMA46584,右杓斜肌,right oblique arytenoid,right,muscle,throat,larynx,FJ2798,待医学审核
+FMA46614,左环甲肌斜部,oblique part of left cricothyroid,left,muscle,throat,larynx,FJ2781,待医学审核
+FMA46613,右环甲肌斜部,oblique part of right cricothyroid,right,muscle,throat,larynx,FJ2799,待医学审核
+FMA46578,左环杓后肌,left posterior crico-arytenoid,left,muscle,throat,larynx,FJ2782,待医学审核
+FMA46577,右环杓后肌,right posterior crico-arytenoid,right,muscle,throat,larynx,FJ2800,待医学审核
+FMA46612,左环甲肌直部,straight part of left cricothyroid,left,muscle,throat,larynx,FJ2783,待医学审核
+FMA46611,右环甲肌直部,straight part of right cricothyroid,right,muscle,throat,larynx,FJ2801,待医学审核
+FMA46590,左甲杓肌,left thyro-arytenoid,left,muscle,throat,larynx,FJ2784 FJ2785,待医学审核
+FMA46589,右甲杓肌,right thyro-arytenoid,right,muscle,throat,larynx,FJ2802 FJ2803,待医学审核
+FMA46593,左声带肌,left vocalis,left,muscle,throat,larynx,FJ2788,待医学审核
+FMA46592,右声带肌,right vocalis,right,muscle,throat,larynx,FJ2806,待医学审核
+FMA46582,杓横肌,transverse arytenoid,midline,muscle,throat,larynx,FJ2809,待医学审核
+FMA72311,左茎突舌骨韧带,left stylohyoid ligament,left,ligament,throat,pharynx,FJ2763,待医学审核
+FMA72309,右茎突舌骨韧带,right stylohyoid ligament,right,ligament,throat,pharynx,FJ2764,待医学审核
+FMA55227,舌骨会厌韧带,hyo-epiglottic ligament,midline,ligament,throat,larynx,FJ2771,待医学审核
+FMA55237,环甲正中韧带,median cricothyroid ligament,midline,ligament,throat,larynx,FJ2789,待医学审核
+FMA55138,甲状舌骨正中韧带,median thyrohyoid ligament,midline,ligament,throat,larynx,FJ2790,待医学审核
+FMA55141,左甲状舌骨外侧韧带,left lateral thyrohyoid ligament,left,ligament,throat,larynx,FJ2779,待医学审核
+FMA55140,右甲状舌骨外侧韧带,right lateral thyrohyoid ligament,right,ligament,throat,larynx,FJ2797,待医学审核
+FMA55246,左声韧带,left vocal ligament,left,ligament,throat,larynx,FJ2787,待医学审核
+FMA55245,右声韧带,right vocal ligament,right,ligament,throat,larynx,FJ2805,待医学审核
+FMA55230,甲状会厌韧带,thyro-epiglottic ligament,midline,ligament,throat,larynx,FJ2807,待医学审核
+FMA55252,左弹性圆锥,left conus elasticus,left,membrane,throat,larynx,FJ2777,待医学审核
+FMA55251,右弹性圆锥,right conus elasticus,right,membrane,throat,larynx,FJ2794,待医学审核
+FMA55134,左甲状舌骨膜,left thyrohyoid membrane,left,membrane,throat,larynx,FJ2786,待医学审核
+FMA55133,右甲状舌骨膜,right thyrohyoid membrane,right,membrane,throat,larynx,FJ2804,待医学审核
+FMA55077,咽缝,pharyngeal raphe,midline,fascia,throat,pharynx,FJ2749,待医学审核
+FMA55620,左翼下颌缝,left pterygomandibular raphe,left,fascia,throat,pharynx,FJ2744,待医学审核
+FMA55619,右翼下颌缝,right pterygomandibular raphe,right,fascia,throat,pharynx,FJ2756,待医学审核
+FMA54640,舌,tongue,midline,soft,throat,pharynx,FJ2761,待医学审核
+FMA59805,左舌下腺,left sublingual gland,left,soft,throat,pharynx,FJ2765,待医学审核
+FMA59804,右舌下腺,right sublingual gland,right,soft,throat,pharynx,FJ2767,待医学审核
+FMA59803,左下颌下腺,left submandibular gland,left,soft,throat,pharynx,FJ2766,待医学审核
+FMA59802,右下颌下腺,right submandibular gland,right,soft,throat,pharynx,FJ2768,待医学审核
+FMA9615,环状软骨,cricoid cartilage,midline,cartilage,throat,larynx,FJ2440 FJ2769,待医学审核
+FMA55130,会厌,epiglottis,midline,soft,throat,larynx,FJ2770,待医学审核
+FMA55114,左杓状软骨,left arytenoid cartilage,left,cartilage,throat,larynx,FJ2775,待医学审核
+FMA55113,右杓状软骨,right arytenoid cartilage,right,cartilage,throat,larynx,FJ2792,待医学审核
+FMA55116,左小角软骨,left corniculate cartilage,left,cartilage,throat,larynx,FJ2776,待医学审核
+FMA55115,右小角软骨,right corniculate cartilage,right,cartilage,throat,larynx,FJ2793,待医学审核
+FMA55118,左楔状软骨,left cuneiform cartilage,left,cartilage,throat,larynx,FJ2773,待医学审核
+FMA55117,右楔状软骨,right cuneiform cartilage,right,cartilage,throat,larynx,FJ2795,待医学审核
+FMA55099,甲状软骨,thyroid cartilage,midline,cartilage,throat,larynx,FJ2808,待医学审核
+FMA4058,左颈总动脉,left common carotid artery,left,vessel,neck,,FJ3483,待医学审核
+FMA3941,右颈总动脉,right common carotid artery,right,vessel,neck,,FJ3564,待医学审核
+FMA4762,左颈内静脉,left internal jugular vein,left,vessel,neck,,FJ3485,待医学审核
+FMA4754,右颈内静脉,right internal jugular vein,right,vessel,neck,,FJ3585,待医学审核
+FMA4062,左颈内动脉,left internal carotid artery,left,vessel,neck,,FJ1682M,待医学审核
+FMA3949,右颈内动脉,right internal carotid artery,right,vessel,neck,,FJ1682,待医学审核
+FMA4066,左椎动脉,left vertebral artery,left,vessel,neck,,FJ1725M,待医学审核
+FMA3958,右椎动脉,right vertebral artery,right,vessel,neck,,FJ1725,待医学审核
+FMA10680,左甲状腺下动脉,left inferior thyroid artery,left,vessel,neck,,FJ2210,待医学审核
+FMA10697,右甲状腺下动脉,right inferior thyroid artery,right,vessel,neck,,FJ2209,待医学审核
+FMA4086,左肋颈干,left costocervical trunk,left,vessel,neck,,FJ2224,待医学审核
+FMA5039,右肋颈干,right costocervical trunk,right,vessel,neck,,FJ2276,待医学审核
+FMA4134,左颈深动脉,left deep cervical artery,left,vessel,neck,,FJ2226,待医学审核
+FMA10660,右颈深动脉,right deep cervical artery,right,vessel,neck,,FJ2278,待医学审核
+FMA4084,左甲状颈干,left thyrocervical trunk,left,vessel,neck,,FJ2255,待医学审核
+FMA3992,右甲状颈干,right thyrocervical trunk,right,vessel,neck,,FJ2307,待医学审核
+FMA10683,左颈浅动脉,left superficial cervical artery,left,vessel,neck,,FJ2256,待医学审核
+FMA10700,右颈浅动脉,right superficial cervical artery,right,vessel,neck,,FJ2308,待医学审核
+FMA10682,左颈横动脉,left transverse cervical artery,left,vessel,neck,,FJ2257,待医学审核
+FMA10699,右颈横动脉,right transverse cervical artery,right,vessel,neck,,FJ2309,待医学审核
+FMA49870,左眼动脉,left ophthalmic artery,left,vessel,orbit,,FJ1695M,待医学审核
+FMA49869,右眼动脉,right ophthalmic artery,right,vessel,orbit,,FJ1695,待医学审核
+FMA50030,左大脑前动脉,left anterior cerebral artery,left,vessel,cranial,,FJ1654M,待医学审核
+FMA50029,右大脑前动脉,right anterior cerebral artery,right,vessel,cranial,,FJ1654,待医学审核
+FMA50169,前交通动脉,anterior communicating artery,midline,vessel,cranial,,FJ1655,待医学审核
+FMA50367,左大脑中动脉蝶骨段,sphenoid part of left middle cerebral artery,left,vessel,cranial,,FJ1692M,待医学审核
+FMA50366,右大脑中动脉蝶骨段,sphenoid part of right middle cerebral artery,right,vessel,cranial,,FJ1692,待医学审核
+FMA50370,左大脑中动脉岛叶段,insular part of left middle cerebral artery,left,vessel,cranial,,FJ1660M FJ1694M,待医学审核
+FMA50369,右大脑中动脉岛叶段,insular part of right middle cerebral artery,right,vessel,cranial,,FJ1660 FJ1694,待医学审核
+FMA50542,基底动脉,basilar artery,midline,vessel,cranial,,FJ1672 FJ1844,待医学审核
+FMA50086,左后交通动脉,left posterior communicating artery,left,vessel,cranial,,FJ1713M,待医学审核
+FMA50085,右后交通动脉,right posterior communicating artery,right,vessel,cranial,,FJ1713,待医学审核
+FMA50642,左大脑后动脉交通后段,postcommunicating part of left posterior cerebral artery,left,vessel,cranial,,FJ1714M,待医学审核
+FMA50641,右大脑后动脉交通后段,postcommunicating part of right posterior cerebral artery,right,vessel,cranial,,FJ1714,待医学审核
+FMA50640,左大脑后动脉交通前段,precommunicating part of left posterior cerebral artery,left,vessel,cranial,,FJ1723M,待医学审核
+FMA50639,右大脑后动脉交通前段,precommunicating part of right posterior cerebral artery,right,vessel,cranial,,FJ1723,待医学审核
+FMA50575,左小脑上动脉,left superior cerebellar artery,left,vessel,cranial,,FJ1726M,待医学审核
+FMA50574,右小脑上动脉,right superior cerebellar artery,right,vessel,cranial,,FJ1726,待医学审核
+FMA50520,左小脑后下动脉,left posterior inferior cerebellar artery,left,vessel,cranial,,FJ1700M FJ1701M FJ1702M FJ1703M FJ1704M FJ1705M FJ1706M FJ1707M FJ1708M FJ1709M FJ1710M FJ1711M FJ1715M,待医学审核
+FMA50519,右小脑后下动脉,right posterior inferior cerebellar artery,right,vessel,cranial,,FJ1700 FJ1701 FJ1702 FJ1703 FJ1704 FJ1705 FJ1706 FJ1707 FJ1708 FJ1709 FJ1710 FJ1711 FJ1715,待医学审核

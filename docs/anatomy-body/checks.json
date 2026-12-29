@@ -9,32 +9,32 @@
   "method": "AABB + libigl/CGAL triangle intersections on float32 GLB coordinates",
   "pairs": {
     "肌肉-肌肉": {
-      "tested": 42486,
-      "before": 931,
-      "after": 81,
-      "trianglesBefore": 323202,
-      "trianglesAfter": 73446
+      "tested": 73920,
+      "before": 1207,
+      "after": 123,
+      "trianglesBefore": 389293,
+      "trianglesAfter": 87226
     },
     "肌肉-骨骼": {
-      "tested": 52560,
-      "before": 1344,
-      "after": 142,
-      "trianglesBefore": 283197,
-      "trianglesAfter": 109549
+      "tested": 78155,
+      "before": 1511,
+      "after": 169,
+      "trianglesBefore": 302440,
+      "trianglesAfter": 112615
     },
     "肌肉-血管神经": {
-      "tested": 70080,
-      "before": 701,
-      "after": 14,
-      "trianglesBefore": 198358,
-      "trianglesAfter": 92722
+      "tested": 120505,
+      "before": 797,
+      "after": 30,
+      "trianglesBefore": 207259,
+      "trianglesAfter": 95181
     },
     "管-管": {
-      "tested": 28680,
-      "before": 477,
-      "after": 477,
-      "trianglesBefore": 66767,
-      "trianglesAfter": 66767
+      "tested": 48828,
+      "before": 591,
+      "after": 591,
+      "trianglesBefore": 73831,
+      "trianglesAfter": 73831
     }
   },
   "byIntroduction": {
@@ -59,11 +59,11 @@
     "trunk": {
       "肌肉-肌肉": {
         "before": 378,
-        "after": 44
+        "after": 48
       },
       "肌肉-骨骼": {
         "before": 659,
-        "after": 115
+        "after": 124
       },
       "肌肉-血管神经": {
         "before": 79,
@@ -91,20 +91,37 @@
         "before": 297,
         "after": 297
       }
+    },
+    "head": {
+      "肌肉-肌肉": {
+        "before": 276,
+        "after": 38
+      },
+      "肌肉-骨骼": {
+        "before": 167,
+        "after": 18
+      },
+      "肌肉-血管神经": {
+        "before": 96,
+        "after": 16
+      },
+      "管-管": {
+        "before": 114,
+        "after": 114
+      }
     }
   },
   "attachments": {
     "samples": 8,
     "over2mm": 0,
-    "unknown": 0
+    "unknown": 4
   },
-  "names": 762,
-  "vesselsAndNerves": 240,
+  "names": 1054,
+  "vesselsAndNerves": 313,
   "over10mm": [],
   "rejected": {
     "FMA9757": "体积变化过大",
     "FMA9758": "体积变化过大",
-    "FMA22742": "自交增加",
     "FMA32547": "主要连通分量受损",
     "FMA32548": "主要连通分量受损",
     "FMA23083": "体积变化过大",
@@ -112,11 +129,24 @@
     "FMA34685": "自交增加",
     "FMA38501": "主要连通分量受损",
     "FMA38502": "主要连通分量受损",
-    "FMA81752": "体积变化过大",
     "FMA81753": "体积变化过大",
     "FMA23089": "体积变化过大",
     "FMA71307": "体积变化过大",
+    "FMA71443": "主要连通分量受损",
+    "FMA13346": "体积变化过大",
+    "FMA13347": "体积变化过大",
+    "FMA13350": "体积变化过大",
+    "FMA22742": "自交增加",
+    "FMA22876": "体积变化过大",
+    "FMA22877": "体积变化过大",
+    "FMA46326": "主要连通分量受损",
+    "FMA46327": "主要连通分量受损",
+    "FMA46585": "主要连通分量受损",
+    "FMA46635": "体积变化过大",
+    "FMA46636": "体积变化过大",
+    "FMA46698": "主要连通分量受损",
     "FMA71442": "主要连通分量受损",
-    "FMA71443": "主要连通分量受损"
+    "FMA81752": "体积变化过大",
+    "FMA46589": "自交增加"
   }
 }

@@ -103,3 +103,23 @@
 - [动脉衔接](connections.csv)从双侧锁骨下、腋、肱至桡、尺及主要掌弓共 12 处，均有交叉，每段为单一网格分量，不能证明管腔畅通。依据见[上肢脉管与神经](https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb)及[臂丛分支](https://www.ncbi.nlm.nih.gov/books/NBK526056/)。未收录臂丛主要分支，另见[缺项与冲突片段](../../content/anatomy/body/gaps.tsv)。
 - [整面距离](target-distances.csv)新增 256 组，含胸肩跨区。11 项原始间距已大于 2 mm，展示面仍大于 2 mm。包括两侧肱二头肌短头、尺侧腕屈肌尺头的共腱区域，不为单个肌头强加独立肌腱。累计 406 项中 27→28 高于阈值。手部肌腱未独立分割，参考[指屈肌与鞘](https://www.ncbi.nlm.nih.gov/books/NBK546607/)、[上肢骨骼中文名](https://www.kenhub.cn/videos/shang-zhi-de-zhu-yao-gu-ge)、[掌心动脉](https://www.imaios.cn/cn/e-anatomy/anatomical-structures/arteriae-metacarpeae-palmares-116839052)。
 - [关节分组](../../content/anatomy/body/joints.json)预留双侧髋、肩、肘、腕共 8 个独立键。近、远及邻近骨用于检索和取景，旋转轴和中心保持空值。核对稳定 ID、左右、类型、分组完整性与链接。40 项解剖单测、3 组数值回归和 1440、390、320 像素分区显示通过。
+
+## 4　头颈
+
+**头颈**　[正面](head/1440-front.jpg) · [侧面](head/1440-lateral.jpg) · [背面](head/1440-back.jpg) · [斜 45°](head/1440-quarter.jpg) · [手机](head/390-page.jpg)
+
+**颈部与咽喉**　[正面](neck/1440-front.jpg) · [侧面](neck/1440-lateral.jpg) · [背面](neck/1440-back.jpg) · [斜 45°](neck/1440-quarter.jpg) · [手机](neck/390-page.jpg)
+
+**眼眶与神经**　[正面](orbit/1440-front.jpg) · [侧面](orbit/1440-lateral.jpg) · [背面](orbit/1440-back.jpg) · [斜 45°](orbit/1440-quarter.jpg) · [手机](orbit/390-page.jpg)
+
+**颅骨与恒牙**　[正面](skull/1440-front.jpg) · [侧面](skull/1440-lateral.jpg) · [背面](skull/1440-back.jpg) · [斜 45°](skull/1440-quarter.jpg) · [手机](skull/390-page.jpg)
+
+**头颈血管与神经**　[正面](cranial/1440-front.jpg) · [侧面](cranial/1440-lateral.jpg) · [背面](cranial/1440-back.jpg) · [斜 45°](cranial/1440-quarter.jpg) · [手机](cranial/390-page.jpg)
+
+**四区组合**　[正面](all/1440-front.jpg) · [侧面](all/1440-lateral.jpg) · [背面](all/1440-back.jpg) · [斜 45°](all/1440-quarter.jpg) · [手机](all/390-page.jpg)
+
+01:50　**部分完成**。[头颈表](../../content/anatomy/body/head.tsv)新增 292 项，含颅骨 22 块、舌骨、28 颗恒牙、93 个肌肉记录、40 个软组织、40 条血管、33 个眶部神经及相关记录、16 个韧带、8 个软骨、4 个腱、4 个膜与 3 个筋膜相关记录。颈椎沿用阶段 2。累计 1,054/1,054 项双语命名，176 包 49,064,155 字节，头颈 10,746,083 字节，躯干与上肢交界净增 54,863 和 24,316 字节。三级视窗实测、40 项解剖单测通过。另见[深层](head-deep/1440-quarter.jpg)和[血管神经与透明骨](head-routes/1440-quarter.jpg)。
+
+- 按引入阶段，头颈及交界四类分别为 276→38、167→18、96→16、114→114。全模型 1,207→123、1,511→169、797→30、591→591。重新计算相邻肌面后，原躯干范围肌间余量 44→48，肌骨 115→124，列为优化优先项。原右腿和手术演示未改动。新分区血管神经均未移动。
+- [整面距离](target-distances.csv)新增 54 组，左、右肩胛舌骨肌至肩胛骨分别 4.49、5.22 mm，均为源面已有。累计 460 项中 29→30 高于 2 mm。总腱环两项、右上睑提肌腱和右中间腱缺逐束端点，[另表](attachments.csv)保留空值。右上睑提肌与腱局部表面重叠，默认显示肌肉，可在目录选择腱单独对照。源文件均保留。
+- [血管衔接](connections.csv)新增 12 组，左右颈总及颈内动脉表面间距 62.53、63.39 mm，左右锁骨下及椎动脉 50.15、50.93 mm。基底动脉有两块网格分量。颈外血管、迷走神经、面肌、部分咀嚼肌等见[缺项](../../content/anatomy/body/gaps.tsv)。不延伸管道，不以相交证明通畅。颅骨与头颈名称和范围参照[颅骨](https://www.kenhub.cn/library/jie-pou-xue/lu-gu)、[颈动脉](https://www.ncbi.nlm.nih.gov/books/NBK27421/)、[颈部解剖参考](https://www.ncbi.nlm.nih.gov/books/NBK470534/)。所有结构待医学审核。

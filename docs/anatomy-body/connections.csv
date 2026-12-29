@@ -11,3 +11,15 @@
 上肢动脉主干与掌弓邻域,FMA22691,右肱动脉,FMA22797,右尺动脉,0.0,0.0,127,127,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
 上肢动脉主干与掌弓邻域,FMA22733,右桡动脉,FMA22839,右掌深弓,0.0,0.0,105,105,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
 上肢动脉主干与掌弓邻域,FMA22797,右尺动脉,FMA22835,右掌浅弓,0.0,0.0,143,143,1,1,源面交会，未证实管腔连通，待医学审核,https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb
+颈部动静脉邻域,FMA3768,主动脉弓,FMA4058,左颈总动脉,0.0,0.0,30,30,1,1,源面交会，未证实管腔连通，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK27421/
+颈部动静脉邻域,FMA4058,左颈总动脉,FMA4062,左颈内动脉,62.529096,62.529096,0,0,1,1,可见分离，查漏段或标记，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK27421/
+颈部动静脉邻域,FMA4694,左锁骨下动脉,FMA4066,左椎动脉,50.14613,50.14613,0,0,1,1,可见分离，查漏段或标记，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK541083/
+颈部动静脉邻域,FMA4066,左椎动脉,FMA50542,基底动脉,0.0,0.0,96,96,1,2,源面交会，未证实管腔连通，有多个分量，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK541083/
+颈部动静脉邻域,FMA4761,左头臂静脉,FMA4762,左颈内静脉,0.0,0.0,82,82,1,1,源面交会，未证实管腔连通，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK532885/
+颈部动静脉邻域,FMA4761,左头臂静脉,FMA4763,左锁骨下静脉,0.0,0.0,57,57,1,1,源面交会，未证实管腔连通，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK532885/
+颈部动静脉邻域,FMA3932,头臂干,FMA3941,右颈总动脉,0.0,0.0,81,81,1,1,源面交会，未证实管腔连通，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK27421/
+颈部动静脉邻域,FMA3941,右颈总动脉,FMA3949,右颈内动脉,63.389785,63.389785,0,0,1,1,可见分离，查漏段或标记，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK27421/
+颈部动静脉邻域,FMA3953,右锁骨下动脉,FMA3958,右椎动脉,50.932891,50.932891,0,0,1,1,可见分离，查漏段或标记，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK541083/
+颈部动静脉邻域,FMA3958,右椎动脉,FMA50542,基底动脉,0.0,0.0,99,99,1,2,源面交会，未证实管腔连通，有多个分量，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK541083/
+颈部动静脉邻域,FMA4751,右头臂静脉,FMA4754,右颈内静脉,0.0,0.0,58,58,1,1,源面交会，未证实管腔连通，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK532885/
+颈部动静脉邻域,FMA4751,右头臂静脉,FMA4755,右锁骨下静脉,0.0,0.0,63,63,1,1,源面交会，未证实管腔连通，待医学审核,https://www.ncbi.nlm.nih.gov/books/NBK532885/
