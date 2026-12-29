@@ -10,7 +10,7 @@ import {
 } from '../api/_materials-store.js';
 import {createMaterialsHandler} from '../api/materials.js';
 import {createBookService} from '../api/_book-service.js';
-import {createBookFigures} from '../api/_book-figures.js';
+import {createBookFigures,parseFigurePack} from '../api/_book-figures.js';
 import {SHARDS} from '../api/_book-terms.js';
 import {gzipSync} from 'node:zlib';
 import {createContentHandler} from '../api/content.js';
@@ -343,7 +343,8 @@ const imagePack={bookId,images:[{page:1,webp:pixel},{page:2,webp:lossless}]};
 const packed=gzipSync(JSON.stringify(imagePack));
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const part=digest(packed);
-const packPath='personal-books/v1/'+part+'.gz';
+const packPath='personal-books/v1/figures/'+part+'.gz';
+const figureHeader={'x-book-figure':'1'};
 const figureQuery={action:'book-figure',bookId,part,page:'1',slot:'0'};
 const catalogWith=(book={},shard='b'.repeat(64))=>({
   schema:1,books:[{id:bookId,title:'纸环',volume:'甲',pages:2,count:1,parts:['a'.repeat(64)],figures:[part],...book}],
@@ -363,8 +364,8 @@ test('book figures: require receipts, preserve safe references, keep packs and c
   const handler=createMaterialsHandler({books});
   const post=(action,body,headers={})=>call(handler,cookie,{method:'POST',query:{action},body,headers});
   const receipts={};
-  async function put(value) {
-    const r=await post('book-part',gzipSync(JSON.stringify(value)),{'content-type':'application/octet-stream'});
+  async function put(value,headers={}) {
+    const r=await post('book-part',gzipSync(JSON.stringify(value)),{'content-type':'application/octet-stream',...headers});
     assert.equal(r.code,201);
     receipts[r.body.hash]=r.body.signature;
     return r.body.hash;
@@ -381,9 +382,12 @@ test('book figures: require receipts, preserve safe references, keep packs and c
     assert.equal((await post('book-catalog',{...commit,catalog:catalogWith({parts,figures},shard)})).code,400);
   }
   assert.equal((await post('book-catalog',commit)).code,409);
-  assert.equal(await put(imagePack),part);
+  assert.equal(await put(imagePack,figureHeader),part);
+  assert.deepEqual(backend.objects.get(packPath).body,packed);
+  assert.ok(!backend.objects.has('personal-books/v1/'+part+'.gz'));
   assert.equal((await call(handler,cookie,{query:figureQuery})).code,404);
-  const checked=await post('book-check',{hashes:[part]});
+  assert.deepEqual((await post('book-check',{hashes:[part]})).body,{receipts:{},missing:[part]});
+  const checked=await post('book-check',{hashes:[part]},figureHeader);
   assert.deepEqual(checked.body,{receipts:{[part]:receipts[part]},missing:[]});
   assert.equal((await post('book-catalog',commit)).code,201);
   assert.ok((await books.list()).objects.includes(part));
@@ -399,6 +403,63 @@ test('book figures: require receipts, preserve safe references, keep packs and c
   assert.equal((await post('book-catalog',{catalog:oldV1,revision:(await books.list()).revision})).code,201);
   assert.equal((await call(handler,cookie,{query:figureQuery})).code,404);
   assert.ok(!(await post('book-search',{question:'星球'})).body.rows[0].figures);
+});
+
+test('book figures: storage, receipts and prior catalog entries cannot cross part types',async t=>{
+  const cookie=auth(t);
+  const {backend}=fixture();
+  const books=createBookService({storage:backend});
+  const handler=createMaterialsHandler({books});
+  const post=(action,body,headers={})=>call(handler,cookie,{method:'POST',query:{action},body,headers});
+  const binary={'content-type':'application/octet-stream',...figureHeader};
+  const ordinary='personal-books/v1/'+part+'.gz';
+  backend.objects.set(ordinary,{body:packed});
+  assert.deepEqual((await post('book-check',{hashes:[part]},figureHeader)).body,{receipts:{},missing:[part]});
+  const textSig=(await post('book-check',{hashes:[part]})).body.receipts[part];
+  assert.equal(textSig,createHmac('sha256',process.env.HAJIMI_SESSION_SECRET).update('book-part/v1:'+part).digest('base64url'));
+  const figureSig=(await post('book-part',packed,binary)).body.signature;
+  assert.ok(figureSig && figureSig!==textSig);
+  const {hash,signature}=(await post('book-part',gzipSync('[]'),{'content-type':'application/octet-stream'})).body;
+  const asText=catalogWith({parts:[part],figures:[]},hash);
+  const asFigure=catalogWith({parts:[hash]},hash);
+  async function commit(catalog,sig) {
+    const {revision}=await books.list();
+    return (await post('book-catalog',{catalog,revision,receipts:{[hash]:signature,[part]:sig}})).code;
+  }
+  assert.equal(await commit(catalogWith({parts:[part]},hash),figureSig),400);
+  assert.equal(await commit(asText,figureSig),409);
+  assert.equal(await commit(asText,textSig),201);
+  assert.equal(await commit(asFigure,textSig),409);
+  assert.equal(await commit(asFigure,figureSig),201);
+  assert.equal(await commit(asFigure,undefined),201);
+  assert.equal(await commit(asText,figureSig),409);
+});
+
+test('book figures: reject malformed flags and packs before writing or reissuing a receipt',async t=>{
+  const cookie=auth(t);
+  const {backend}=fixture();
+  const handler=createMaterialsHandler({books:createBookService({storage:backend})});
+  const post=(action,body,headers)=>call(handler,cookie,{method:'POST',query:{action},body,headers});
+  const binary={'content-type':'application/octet-stream',...figureHeader};
+  for (const flag of ['0','1, 1',['1']]) {
+    assert.equal((await post('book-check',{hashes:[part]},{'x-book-figure':flag})).code,400);
+    assert.equal((await post('book-part',packed,{...binary,'x-book-figure':flag})).code,400);
+  }
+  assert.equal((await post('book-part',packed,{...binary,origin:'https://other.test'})).code,403);
+  assert.equal((await post('book-check',{hashes:['../figures']},figureHeader)).code,400);
+  assert.equal(backend.calls.length,0);
+  const animated=Buffer.from(pixel,'base64');
+  animated.write('ANMF',12);
+  for (const value of [[],{...imagePack,bookId:'bad'},{...imagePack,extra:true},
+    {bookId,images:Array(257).fill(imagePack.images[0])},{bookId,images:[{page:1,webp:pixel,url:'unsafe'}]},
+    {bookId,images:[{page:1,webp:animated.toString('base64')}]},{bookId,images:[{page:1,webp:'bad'}]}]) {
+    const bytes=gzipSync(JSON.stringify(value));
+    assert.equal((await post('book-part',bytes,binary)).code,400);
+    const hash=digest(bytes);
+    backend.objects.set('personal-books/v1/figures/'+hash+'.gz',{body:bytes});
+    assert.equal((await post('book-check',{hashes:[hash]},figureHeader)).code,422);
+  }
+  assert.ok(backend.calls.every(([kind,path,opts])=>kind==='get' && path.startsWith('personal-books/v1/figures/') && !opts.useCache));
 });
 
 test('book-figure: authorize before storage, coalesce parallel reads and recheck active catalog on hits',async t=>{
@@ -457,9 +518,10 @@ test('book-figure: invalid objects fail closed and failed reads do not poison th
   function read(body,hash=digest(body)) {
     backend.objects.set('personal-books/v1/catalog.json',{
       body:JSON.stringify(catalogWith({figures:[hash]})),etag:'"abc"'});
-    if (body) backend.objects.set('personal-books/v1/'+hash+'.gz',{body});
+    if (body) backend.objects.set('personal-books/v1/figures/'+hash+'.gz',{body});
     return call(handler,cookie,{query:{...figureQuery,part:hash}});
   }
+  backend.objects.set('personal-books/v1/'+part+'.gz',{body:packed});
   assert.equal((await read(null,part)).code,404);
   assert.equal((await read(gzipSync('tampered'),part)).code,422);
   for (const bytes of [Buffer.from('invalid'),gzipSync('not JSON'),gzipSync(Buffer.alloc(8*1024*1024+1))]) {
@@ -476,7 +538,7 @@ test('book-figure: packs exceeding the memory budget are evicted',async ()=>{
   let reads=0;
   const get=createBookFigures(async()=>({catalog:catalogWith()}),async()=>{
     reads++;
-    return Buffer.from(JSON.stringify(imagePack));
+    return parseFigurePack(Buffer.from(JSON.stringify(imagePack)));
   },{cacheLimit:1});
   for (let i=0;i<2;i++) await get({bookId,part,page:1,slot:0});
   assert.equal(reads,2);

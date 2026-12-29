@@ -16,7 +16,7 @@ export function figureRefs(book,figures) {
 }
 
 // 仅接受规范 base64 和单帧 WebP。检查容器长度、子块边界及图像帧签名。
-function decodeImage(encoded) {
+export function decodeImage(encoded) {
   if (typeof encoded!=='string') throw invalid();
   const buf=Buffer.from(encoded,'base64');
   if (buf.length<26 || buf.toString('base64')!==encoded || buf.toString('latin1',0,4)!=='RIFF' ||
@@ -44,20 +44,20 @@ function decodeImage(encoded) {
   return buf;
 }
 
-function parsePack(plain) {
+export function parseFigurePack(plain) {
   let pack;
   try { pack=JSON.parse(plain.toString('utf8')); }
   catch { throw invalid(); }
-  if (typeof pack?.bookId!=='string' || !/^[a-f0-9]{16}$/.test(pack.bookId) ||
+  if (typeof pack?.bookId!=='string' || !/^[a-f0-9]{16}$/.test(pack.bookId) || Object.keys(pack).length!==2 ||
       !Array.isArray(pack.images) || !pack.images.length || pack.images.length>maxImages) throw invalid();
   const images=pack.images.map(image=>{
-    if (!pageNumber(image?.page)) throw invalid();
+    if (!pageNumber(image?.page) || Object.keys(image).length!==2) throw invalid();
     return {page:image.page,bytes:decodeImage(image.webp)};
   });
   return {bookId:pack.bookId,images,size:plain.length};
 }
 
-export function createBookFigures(current,readPart,{cacheLimit=16*1024*1024}={}) {
+export function createBookFigures(current,readPack,{cacheLimit=16*1024*1024}={}) {
   let pendingCatalog,used=0;
   const cache=new Map(),inflight=new Map();
   async function load(part) {
@@ -69,9 +69,8 @@ export function createBookFigures(current,readPart,{cacheLimit=16*1024*1024}={})
     }
     if (inflight.has(part)) return inflight.get(part);
     const pending=(async()=>{
-      const plain=await readPart(part,{maxOutputLength:8*1024*1024});
-      if (!plain) throw missing();
-      const pack=parsePack(plain);
+      const pack=await readPack(part);
+      if (!pack) throw missing();
       cache.set(part,pack);
       used+=pack.size;
       while (used>cacheLimit || cache.size>32) {

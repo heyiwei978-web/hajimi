@@ -140,7 +140,11 @@ export function createMaterialsHandler({store = materialsStore, books = bookServ
         if (action === 'book-search' || action === 'book-answer') {
           return res.status(200).json(await books.query(req, action === 'book-answer'));
         }
-        if (action === 'book-check') return res.status(200).json(await books.check(req.body));
+        const figure = req.headers['x-book-figure'];
+        if ((action === 'book-part' || action === 'book-check') && figure !== undefined && figure !== '1') {
+          return res.status(400).json({error:'插图分片标识无效'});
+        }
+        if (action === 'book-check') return res.status(200).json(await books.check(req.body,figure === '1'));
         if (action === 'book-catalog') return res.status(201).json(await books.commit(req.body));
         if (isBinaryUpload) {
           const contentType = req.headers?.['content-type'] || '';
@@ -148,7 +152,7 @@ export function createMaterialsHandler({store = materialsStore, books = bookServ
             return res.status(415).json({error: '分片上传仅支持 application/octet-stream'});
           }
           if (action === 'book-part') {
-            return res.status(201).json(await books.part(await readBinaryBody(req, CHUNK_SIZE)));
+            return res.status(201).json(await books.part(await readBinaryBody(req, CHUNK_SIZE),figure === '1'));
           }
           const id = queryValue(req, 'id');
           const index = parseIntParam(queryValue(req, 'index'));
