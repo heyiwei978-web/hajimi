@@ -27,7 +27,14 @@ function publishViewer(emit) {
     .replace("from 'three'", "from '" + three + "'")
     .replace('three/addons/loaders/GLTFLoader.js', loader)
     .replace('three/addons/controls/OrbitControls.js', orbit));
+  const instruments = emit('instruments.js', read('../js/anatomy-instruments.mjs')
+    .replace("from 'three'", "from '" + three + "'"));
+  const studio = emit('studio.js', read('../js/anatomy-studio.mjs')
+    .replace('./anatomy-materials.mjs', surface)
+    .replace("from 'three'", "from '" + three + "'"));
   const stage = emit('stage.js', read('../js/anatomy-stage.mjs')
+    .replace('./anatomy-instruments.mjs', instruments)
+    .replace('./anatomy-studio.mjs', studio)
     .replace('./anatomy-viewer.mjs', viewer)
     .replace("from 'three'", "from '" + three + "'"));
   const player = emit('player.js', read('../js/anatomy-player.mjs').replace('./anatomy-stage.mjs', stage));

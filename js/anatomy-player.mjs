@@ -31,6 +31,13 @@ export async function start(url, model) {
   const scrub = $('movieTime');
   const play = $('playMovie');
   const status = $('movieStatus');
+  const rate = $('movieSpeed');
+  const stepping = $('stepMovie');
+  const trial = $('trialMovie');
+  let single = false;
+  let speed = +rate.value;
+  let compare = false;
+  let stepEnd = false;
   dialog.oncancel = event => {
     event.preventDefault();
     if (expanded()) menu(false);
@@ -105,17 +112,27 @@ export async function start(url, model) {
       $('shotCount').textContent = pad(index + 1) + ' / ' + pad(shots.length);
       $('shotTitle').textContent = shot.title;
       $('shotMode').textContent = (shot.note || board.mode) + ' · 非患者模型';
-      $('caption').textContent = shot.caption;
+      for (const part of [dialog.querySelector('.movie-heading'), $('caption')]) {
+        part.classList.remove('enter');
+        if (animation) requestAnimationFrame(() => part.classList.add('enter'));
+      }
+      trial.hidden = fallback || !shot.comparison;
+      compare = false;
+      trial.setAttribute('aria-pressed',compare);
+      trial.textContent = compare ? '试模 · 返回' : '试模对照';
       $('movieCanvas').setAttribute('aria-label', shot.action);
       $('prevShot').disabled = !index;
       $('nextShot').disabled = index === shots.length - 1;
       if (!mobile.matches || expanded()) reveal();
     }
+    const comma = shot.caption.indexOf('，');
+    const phrase = animation && comma > 0 && fraction < .33 ? shot.caption.slice(0,comma) : shot.caption;
+    if ($('caption').textContent !== phrase) $('caption').textContent = phrase;
     if (fallback) status.textContent = '三维画面不可用 · 文字分镜\n' + shot.action + '\n' + shot.labels.map(row => row[0]).join('  ·  ');
     scrub.value = time;
     $('nowTime').textContent = stamp(time);
     scrub.setAttribute('aria-valuetext', stamp(time) + ' ' + shot.title);
-    stage?.draw(shot, fraction);
+    stage?.draw(shot, fraction, Boolean(animation), compare);
   }
   function syncPlay() {
     play.setAttribute('aria-label', animation ? '暂停' : time === duration ? '重播' : '播放');
@@ -123,36 +140,66 @@ export async function start(url, model) {
   }
   function pause() {
     cancelAnimationFrame(animation);
+    const playing = Boolean(animation);
     animation = null;
+    if (playing) render(time);
     syncPlay();
   }
   function tick(now) {
-    render(Math.max(time, (now - origin) / 1000));
+    const target = Math.max(time, (now-origin)*speed/1000);
+    const boundary = starts[current+1];
+    if (single && target >= boundary) {
+      stepEnd = true;
+      render(boundary-.01);
+      pause();
+      return;
+    }
+    render(target);
     if (time === duration) pause();
     else animation = requestAnimationFrame(tick);
   }
   function seek(t) {
+    stepEnd = false;
     render(t);
-    origin = performance.now() - time * 1000;
+    origin = performance.now() - time * 1000 / speed;
     if (time === duration) pause();
     else syncPlay();
   }
   function jump(index) {
-    if (starts[index] != null) seek(starts[index]);
+    if (starts[index] == null) return;
+    // Scrub to the working pose for manual inspection.
+    seek(starts[index] + (animation || single ? 0 : shots[index].seconds*.5));
   }
   play.onclick = () => {
     if (animation) return pause();
     if (time === duration) seek(0);
-    origin = performance.now() - time * 1000;
+    if (stepEnd) seek(starts[current+1]);
+    origin = performance.now() - time * 1000 / speed;
     animation = requestAnimationFrame(tick);
     syncPlay();
+  };
+  rate.onchange = () => {
+    speed = +rate.value;
+    origin = performance.now() - time * 1000 / speed;
+  };
+  stepping.onclick = () => {
+    single = !single;
+    stepping.textContent = single ? '单步' : '连续';
+    stepping.setAttribute('aria-pressed',single);
+  };
+  trial.onclick = () => {
+    pause();
+    compare = !compare;
+    trial.textContent = compare ? '试模 · 返回' : '试模对照';
+    trial.setAttribute('aria-pressed',compare);
+    render(time);
   };
   $('prevShot').onclick = () => jump(current - 1);
   $('nextShot').onclick = () => jump(current + 1);
   scrub.oninput = () => seek(scrub.valueAsNumber);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   dialog.addEventListener('keydown', event => {
-    if (notes.open || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.target === rate || notes.open || event.altKey || event.metaKey || event.ctrlKey) return;
     if (expanded()) {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -170,10 +217,12 @@ export async function start(url, model) {
     }
   });
   function unavailable() {
-    stage = null;
     fallback = true;
+    controller.abort();
+    stage = null;
     $('movieCanvas').hidden = $('movieLabels').hidden = true;
-    dialog.querySelector('.movie-dissolve')?.remove();
+    $('movieTools').textContent = '';
+    trial.hidden = $('resetMovie').hidden = true;
     render(time);
   }
   play.disabled = true;
@@ -182,9 +231,13 @@ export async function start(url, model) {
   const timeout = setTimeout(() => controller.abort(), 30000);
   try {
     const {createStage} = await import('./anatomy-stage.mjs');
-    stage = await createStage(board, model, $('movieCanvas'), $('movieLabels'), controller.signal);
+    stage = await createStage(board, model, $('movieCanvas'), $('movieLabels'), controller.signal, {
+      reset: $('resetMovie'), tools: $('movieTools'),
+      refresh() { if (!animation && stage) render(time); },
+      progress(n,total) { if (!fallback) status.textContent = '正在载入三维模型 · ' + n + ' / ' + total; }
+    });
     $('movieCanvas').addEventListener('webglcontextlost', unavailable, {once: true});
-    new ResizeObserver(() => stage?.draw(shots[current], frame(time).fraction)).observe($('movieStage'));
+    new ResizeObserver(() => { if (stage && !animation) render(time); }).observe($('movieStage'));
     render(time);
     status.textContent = '';
   } catch {
