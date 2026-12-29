@@ -94,3 +94,89 @@ test('book index: incremental build, ranked multi-book search, OCR expansion, co
   await assert.rejects(corrupt.search('手绘图'));
   assert.throws(()=>outsideRepo(process.cwd()),/Git/);
 });
+
+test('existing book format: field scoring, chapter caps, filters before truncation, exact and fuzzy marks',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'book-filters-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const make=(name,volume,lines)=>{
+    const folder=join(root,'新增书籍',name+volume);
+    mkdirSync(folder,{recursive:true});
+    writeFileSync(join(folder,'merged.md'),lines.join('\n'));
+    writeFileSync(join(folder,'book.json'),JSON.stringify({title:name,volume}));
+  };
+  const many=Array.from({length:40},(_,i)=>['## 折纸第'+i+'节','折纸青蛙'+i+'号。']).flat();
+  make('手作册','上卷',['# 甲辑',...many,'## 藏品','折纸青蛙末页。']);
+  make('手作册','下卷',['# 乙辑','## 模型','折纸青蛙黄色。']);
+  make('折纸手册','甲卷',['# 笔记','折纸青蛙蓝色。']);
+  make('试验册','表格',['# 工具','## 形状',
+    ...Array.from({length:5},(_,i)=>'| 图样 |\n|---|\n| 纸鹤'+i+'号 |\n'),
+    '## 皖骨骨折标签','🌐皖 骨骨折与髌骨骨折。ＧａｒｄｅｎⅢ、Gardeners、术语手术指征。']);
+  build(root);
+  const db=createBookSearch(name=>readFileSync(join(root,'index',name)));
+  const books=await db.list();
+  const ids=books.filter(b=>b.title==='手作册').map(b=>b.id);
+  const upper=books.find(b=>b.volume==='上卷').id;
+  const all=await db.search('折纸');
+  assert.ok(all.findIndex(r=>r.title==='折纸手册')<all.findIndex(r=>r.volume==='下卷'));
+  assert.ok(all.findIndex(r=>r.volume==='上卷')<all.findIndex(r=>r.volume==='下卷'));
+  assert.deepEqual(all.find(r=>r.title==='折纸手册').marks.title,[[0,2,false]]);
+  const filtered=await db.search('折纸','',{bookIds:ids});
+  assert.deepEqual(new Set(filtered.map(r=>r.bookId)),new Set(ids));
+  assert.deepEqual(await db.search('折纸',upper,{bookIds:ids.filter(id=>id!==upper)}),[]);
+  const last=await db.search('折纸',upper,{chapter:'甲辑 › 藏品'});
+  assert.equal(last.length,1);
+  assert.deepEqual(last[0].section,['甲辑','藏品']);
+  assert.equal((await db.search('折纸','',{chapter:'藏'})).length,1);
+  assert.equal((await db.search('折纸','',{chapter:'没有这一章'})).length,0);
+  assert.equal((await db.search('纸鹤')).length,2);
+  const [row]=await db.search('髌骨骨折');
+  assert.ok(row.expanded.length);
+  const marked=(field,source)=>row.marks[field].map(([start,end,fuzzy])=>[source.slice(start,end),fuzzy]);
+  assert.ok(marked('text',row.text).some(([s,f])=>s.includes('皖 骨') && f));
+  assert.ok(marked('text',row.text).some(([s,f])=>s.includes('髌骨骨折') && !f));
+  assert.ok(marked('section',row.section.join(' › ')).some(([s,f])=>s.includes('皖骨') && f));
+  const [en]=await db.search('Garden III');
+  assert.equal(en.marks.text.map(([a,b])=>en.text.slice(a,b)).join(''),'ＧａｒｄｅｎⅢ');
+  const [alias]=await db.search('手术适应症');
+  assert.equal(alias.marks.text.map(([a,b])=>alias.text.slice(a,b)).join(''),'手术指征');
+});
+
+test('short queries: synonyms, title plus content, explicit chapter limits and paged filtering',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'book-short-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const folder=join(root,'新增书籍','纸星图册');
+  mkdirSync(folder,{recursive:true});
+  const labels=['手术指征','手术适应症','指征'];
+  const chapters=['第一章 图形','Chapter II Models'];
+  writeFileSync(join(folder,'merged.md'),[
+    ...labels.flatMap((s,i)=>['# 术语'+i,'腕管综合征的'+s+'。']),
+    '# 图签','髌骨骨折标签。',
+    '# 干扰项','腕管的相应证据。',
+    ...chapters.flatMap(s=>['# '+s,...['一','二','三','四'].flatMap(n=>['## '+n+'、步骤','纸鹤模型'+n+'。'])]),
+    ...Array.from({length:420},(_,i)=>['# Box 第'+i+'节','风筝标签'+i+'。']).flat(),
+    '# XYZ','风筝标签末页。'
+  ].join('\n'));
+  build(root);
+  const read=name=>readFileSync(join(root,'index',name));
+  const [book]=JSON.parse(read('catalog.json')).books;
+  const parts=new Set(book.parts.map(hash=>hash+'.gz'));
+  let reads=0;
+  const db=createBookSearch(name=>{if (parts.has(name)) reads++; return read(name);});
+  const matches=await db.search('腕管指征');
+  assert.equal(matches.length,3);
+  for (const row of matches) {
+    assert.deepEqual(row.expanded,[]);
+    assert.deepEqual(row.marks.text.map(([a,b])=>row.text.slice(a,b)),['腕管',row.text.includes('适应症')?'适应症':'指征']);
+  }
+  assert.equal((await db.search('腕管适应证')).length,3);
+  assert.deepEqual(await db.search('纸星'),[]);
+  const combined=await db.search('纸星 髌骨骨折');
+  assert.equal(combined.length,1);
+  assert.deepEqual(combined[0].marks.title,[[0,2,false]]);
+  const capped=await db.search('纸鹤');
+  for (const s of chapters) assert.equal(capped.filter(r=>r.section[0]===s).length,2);
+  reads=0;
+  assert.equal((await db.search('风筝','',{chapter:'box'})).length,10);
+  assert.ok(parts.size>=3 && reads<parts.size-1);
+  assert.equal((await db.search('风筝','',{chapter:'XYZ'})).length,1);
+});

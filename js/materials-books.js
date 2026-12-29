@@ -2,17 +2,110 @@
   'use strict';
   const el = name=>document.getElementById('bs'+name);
   const actions = new Set();
-  let catalog, epoch=0, retryAnswer=false;
+  let catalog, epoch=0, retryAnswer=false, searching, serial=0, autoTimer, historyTimer;
+  const localOnly=document.body.hasAttribute('data-local-books');
   const node = (tag,text,className)=>{
     const item = document.createElement(tag);
     if (text) item.textContent=text;
     if (className) item.className=className;
     return item;
   };
+  function button(text,onClick,cls='bs-link') {
+    const b=node('button',text,cls);
+    b.type='button';
+    b.addEventListener('click',onClick);
+    return b;
+  }
 
+  // 私人筛选和历史仅以密文保存在本浏览器。密钥只在管理员会话有效时取得。
+  const prefName='hajimi.books.v1';
+  const bytes=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
+  let key, history=[], writeVersion=0, cleared=0;
+  function storageError() {
+    el('Storage').textContent='此浏览器无法恢复或保存偏好，仍可在当前页面检索。';
+    el('Storage').hidden=false;
+  }
+  function resetVolume(id='') {
+    const book=el('Book').value;
+    const volumes=catalog.books.filter(b=>b.volume && (!book || book===b.title));
+    el('Volume').replaceChildren(new Option('全部卷次',''));
+    for (const v of volumes) el('Volume').add(new Option(book ? v.volume : title(v),v.id));
+    el('Volume').value=volumes.some(b=>b.id===id) ? id : '';
+    el('Volume').disabled=!volumes.length;
+  }
+  function filters() {
+    return {book:el('Book').value,volume:el('Volume').value,chapter:el('Chapter').value.trim()};
+  }
+  function applyFilters(saved={}) {
+    el('Book').value=catalog.books.some(b=>b.title===saved.book) ? saved.book : '';
+    resetVolume(saved.volume);
+    el('Chapter').value=typeof saved.chapter==='string' ? saved.chapter.slice(0,160) : '';
+  }
+  async function save() {
+    if (!key || !catalog) return;
+    const version=++writeVersion;
+    try {
+      const data=new TextEncoder().encode(JSON.stringify({filters:filters(),history,size:el('Size').value}));
+      const iv=crypto.getRandomValues(new Uint8Array(12));
+      const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);
+      if (version===writeVersion) localStorage.setItem(prefName,btoa(String.fromCharCode(...iv,...new Uint8Array(encrypted))));
+    } catch {
+      if (version===writeVersion) storageError();
+    }
+  }
+  async function restore(secret,generation) {
+    if (!secret) return;
+    const revision=cleared;
+    try {
+      const k=await crypto.subtle.importKey('raw',bytes(secret),'AES-GCM',false,['encrypt','decrypt']);
+      if (generation!==epoch) return;
+      key=k;
+      const encoded=localStorage.getItem(prefName);
+      if (!encoded) return;
+      const packed=bytes(encoded);
+      const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12));
+      if (generation!==epoch || revision!==cleared) return;
+      const saved=JSON.parse(new TextDecoder().decode(plain));
+      applyFilters(saved.filters);
+      history=saved.history.slice(0,8);
+      if (['18','20','22'].includes(saved.size)) {
+        el('Size').value=saved.size;
+        el('Results').dataset.size=saved.size;
+      }
+      showHistory();
+    } catch {
+      if (generation===epoch) storageError();
+    }
+  }
+  function showHistory() {
+    el('History').hidden=!history.length;
+    el('Recent').replaceChildren();
+    for (const entry of history) {
+      const b=button(entry.question,()=>{
+        if (el('Question').disabled) return;
+        applyFilters(entry);
+        el('Question').value=entry.question;
+        search(false);
+      },'bs-chip');
+      b.title=entry.question;
+      el('Recent').append(b);
+    }
+  }
+  function remember(question) {
+    history=[{question,...filters()},...history.filter(h=>h.question!==question)].slice(0,8);
+    showHistory();
+    save();
+  }
   function clearResults() {
+    clearTimeout(autoTimer);
+    clearTimeout(historyTimer);
+    serial++;
+    searching?.abort();
+    el('Import').disabled=false;
+    el('Form').setAttribute('aria-busy','false');
     el('Results').hidden=true;
     el('List').replaceChildren();
+    el('Jump').replaceChildren();
     el('Answer').replaceChildren();
     el('Retry').hidden=true;
     el('Status').textContent='';
@@ -21,13 +114,16 @@
   function lock(message,login=false) {
     epoch++;
     for (const controller of actions) controller.abort();
-    catalog=null;
+    catalog=key=null;
+    history=[];
+    writeVersion++;
+    showHistory();
     clearResults();
     el('Desk').hidden=true;
-    el('Book').replaceChildren();
-    el('Question').value='';
-    el('Files').value='';
+    for (const name of ['Book','Volume','Chapters']) el(name).replaceChildren();
+    for (const name of ['Chapter','Question','Files']) el(name).value='';
     el('Progress').textContent='';
+    el('Storage').hidden=true;
     el('Manage').open=false;
     el('Gate').hidden=false;
     el('GateMessage').textContent=message;
@@ -35,8 +131,43 @@
     el('Refresh').hidden=!message;
   }
 
-  async function request(action,body) {
+  async function readAnswer(response,onItem,generation) {
+    const reader=response.body.getReader();
+    const decoder=new TextDecoder();
+    let data,buffer='',ended=false;
+    try {
+      for (;;) {
+        const {done,value}=await reader.read();
+        if (generation!==epoch) throw new Error();
+        buffer+=decoder.decode(value,{stream:!done});
+        const lines=buffer.split('\n');
+        buffer=lines.pop();
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const event=JSON.parse(line);
+          if (ended || event.type==='error') throw new Error('AI 摘录中断，未完成的回答已撤回，请重试。');
+          if (event.type==='sources' && !data) {
+            data={rows:event.rows,items:[],missing:[]};
+          } else if (event.type==='item' && data) {
+            data.items.push(event.item);
+            onItem(data);
+          } else if (event.type==='done' && data) {
+            data.missing=event.missing;
+            ended=true;
+          } else throw new Error('摘录格式异常，请重试。');
+        }
+        if (done) break;
+      }
+      if (!ended || buffer.trim()) throw new Error('AI 摘录中断，请重试。');
+      return data;
+    } finally {
+      reader.releaseLock();
+    }
+  }
+
+  async function request(action,body,onItem) {
     const controller = new AbortController();
+    if (action==='book-search') searching=controller;
     const generation = epoch;
     const timer = setTimeout(()=>controller.abort(),action==='book-answer' ? 62000 : 25000);
     actions.add(controller);
@@ -48,7 +179,11 @@
         headers:body ? {'Content-Type':binary ? 'application/octet-stream' : 'application/json','X-Hajimi-Admin':'1'} : {},
         body:body ? (binary ? body : JSON.stringify(body)) : undefined
       });
+      if (generation!==epoch) throw new Error();
       if (response.status===401) lock('请登录管理员账户后访问私人藏书。',true);
+      if (onItem && response.ok && response.headers.get('content-type')?.includes('application/x-ndjson')) {
+        return await readAnswer(response,onItem,generation);
+      }
       const result = await response.json();
       if (generation!==epoch) throw new Error();
       if (!response.ok) throw new Error(result.error || '服务暂不可用，请重试');
@@ -58,16 +193,17 @@
       if (error instanceof TypeError || error instanceof SyntaxError) throw new Error('连接失败，请检查网络后重试');
       throw error;
     } finally {
+      if (searching===controller) searching=null;
       clearTimeout(timer);
       actions.delete(controller);
     }
   }
 
   function busy(value) {
-    for (const id of ['Question','Book','Submit','AI','Retry','Files','Import']) el(id).disabled=value;
+    for (const id of ['Question','Book','Chapter','Reset','Submit','Clear','AI','Retry','Files','Import']) el(id).disabled=value;
+    el('Volume').disabled=value || el('Volume').options.length<=1;
     el('Form').setAttribute('aria-busy',String(value));
   }
-
   const title = row=>[row.title,row.volume].filter(Boolean).join(' · ');
   const range = (from,to)=>from===to ? String(from) : from+'–'+to;
   function citation(row) {
@@ -76,92 +212,202 @@
     return [title(row),row.section.join(' › ') || '未标章节',printed+pages];
   }
 
+  function highlight(target,text,marks=[],from=0,to=text.length) {
+    let pos=from;
+    for (const [start,end,fuzzy] of marks) {
+      if (end<=pos || start>=to) continue;
+      if (start>pos) target.append(text.slice(pos,start));
+      const mark=node('mark',text.slice(Math.max(start,pos),Math.min(end,to)),fuzzy ? 'bs-fuzzy' : '');
+      if (fuzzy) mark.title='形近字模糊匹配，保留 OCR 原字';
+      target.append(mark);
+      pos=end;
+    }
+    if (pos<to) target.append(text.slice(pos,to));
+  }
+  function addSource(group,row,index,targets) {
+    const [book,path,pages]=citation(row);
+    const marks=row.marks || {};
+    const fuzzy=Object.values(marks).some(ranges=>ranges.some(m=>m[2]));
+    const details=node('details');
+    const summary=node('summary');
+    const heading=node('strong');
+    highlight(heading,path,marks.section);
+    const info=node('span',[(row.volume || ''),pages,row.kind==='table' ? '表格' : ''].filter(Boolean).join(' · '),'bs-meta');
+    const text=node('div','','bs-copy');
+    const preview=node('span','','bs-excerpt');
+    const start=Math.max(0,(marks.text?.[0]?.[0] || 0)-28);
+    const end=Math.min(row.text.length,start+116);
+    if (start>0) preview.append('…');
+    highlight(preview,row.text,marks.text,start,end);
+    if (end<row.text.length) preview.append('…');
+    summary.append(heading,info);
+    if (fuzzy) summary.append(node('span','形近字模糊匹配 · 保留原字','bs-warning'));
+    if (row.reviewOnly) summary.append(node('span',row.kind==='table' ? '合并单元格或长行，请核对原表' : '长段分块，请核对上下文','bs-warning'));
+    summary.append(preview);
+    details.append(summary,text);
+    details.addEventListener('toggle',()=>{
+      if (details.open && !text.hasChildNodes()) highlight(text,row.text,marks.text);
+    });
+    group.append(details);
+    targets.set(row.id,{details,summary,book,label:'['+index+'] '+[book,path,pages].join(' · ')});
+  }
   function showRows(rows) {
     el('List').replaceChildren();
+    el('Jump').replaceChildren();
     el('Results').hidden=false;
     el('Sources').hidden=!rows.length;
-    el('AI').hidden=!rows.some(r=>!r.reviewOnly && !['heading','reference'].includes(r.kind));
-    const targets = new Map();
-    for (const [i,row] of rows.entries()) {
-      const [book,path,pages] = citation(row);
-      const details = node('details');
-      const summary = node('summary');
-      const label = [pages,row.kind==='table' ? '表格' : '',row.expanded.length ? '含形近字匹配' : ''].filter(Boolean);
-      if (row.reviewOnly) label.push(row.kind==='table' ? '合并单元格或长行，请核对原表' : '长段分块，请核对上下文');
-      summary.append(node('strong','['+(i+1)+'] '+book),node('span',path),node('span',label.join(' · '),'bs-meta'));
-      details.append(summary,node('div',row.text,'bs-copy'));
-      el('List').append(details);
-      targets.set(row.id,{details,summary,label:'['+(i+1)+'] '+[book,path,pages].join(' · ')});
+    el('AI').hidden=localOnly || !rows.some(r=>!r.reviewOnly && !['heading','reference'].includes(r.kind));
+    const targets=new Map(), groups=new Map(), chapters=new Set();
+    for (const row of rows) {
+      if (!groups.has(row.title)) groups.set(row.title,[]);
+      groups.get(row.title).push(row);
+      for (const part of row.section) if (part && part.length<=160) chapters.add(part);
+    }
+    if (!el('Chapter').value) el('Chapters').replaceChildren(...[...chapters].map(s=>new Option(s,s)));
+    for (const [name,matches] of groups) {
+      const group=node('article','','bs-group');
+      const heading=node('h3');
+      heading.tabIndex=-1;
+      highlight(heading,name,matches[0].marks?.title);
+      const label=node('header');
+      label.append(heading,node('span',matches.length+' 处','bs-meta'));
+      group.append(label);
+      if (groups.size>1) el('Jump').append(button(name,()=>{
+        heading.focus({preventScroll:true});
+        group.scrollIntoView({block:'start'});
+      },'bs-chip'));
+      const ids=[...new Set(matches.map(r=>r.bookId))];
+      for (const id of ids) {
+        for (const row of matches.filter(r=>r.bookId===id)) addSource(group,row,targets.size+1,targets);
+      }
+      el('List').append(group);
     }
     return targets;
   }
-
-  function showAnswer(data,targets) {
-    const area = el('Answer');
+  function showAnswer(data,targets,partial=false) {
+    const area=el('Answer');
     area.replaceChildren();
+    el('AnswerTitle').textContent=partial ? '正在逐条核对出处…' : !data.rows.length ? '检索建议' : data.items ? '原文摘录' : '回答';
+    if (!data.rows.length) {
+      area.append(node('p','所查书籍未提及'),node('p','试试换一种说法、去掉分型，或只查病名。也可以放宽书卷与章节筛选。','ml-hero-lead'));
+      const q=el('Question').value.trim();
+      const shorter=q.replace(/\b(?:Garden|Sanders|AO|Neer|Pipkin)\s*[-\wⅠ-Ⅹⅰ-ⅹ/]*\s*型?/ig,' ')
+        .split(/手术|分型|适应[证症]|禁忌[证症]|指征|时机|诊断|治疗|[，,？?]/)[0].trim();
+      if (shorter && shorter!==q) area.append(button('只查“'+shorter+'”',()=>{el('Question').value=shorter;search(false);}));
+      if (Object.values(filters()).some(Boolean)) area.append(button('取消筛选并重查',()=>{applyFilters();save();search(false);}));
+      return;
+    }
     if (data.message) {
       area.append(node('p',data.message));
       return;
     }
     if (!data.items) {
-      const hint = el('AI').hidden ? '请展开下方出处并核对原书。本次结果没有可直接摘录的段落。' :
-        '展开下方出处查阅原文。使用 AI 会向已配置的服务发送问题和命中片段，可能产生费用。';
+      const hint = localOnly ? '点击下方出处展开原文。本机检索不会调用 AI。' :
+        el('AI').hidden ? '请展开出处核对原书，当前结果没有可直接摘录的段落。' :
+        '点击出处展开原文。使用 AI 整理会发送问题与可摘录的片段，可能产生费用。';
       area.append(node('p',hint,'ml-hero-lead'));
       return;
     }
-    area.append(node('p','AI 选句与归类可能有误。不同来源分别列出，点击出处核对上下文。','ml-hero-lead'));
+    area.append(node('p','不同来源并列展示。AI 选句或归类可能有误，请点击出处核对上下文。','ml-hero-lead'));
     if (data.rows.some(r=>r.reviewOnly)) area.append(node('p','标记为需核对的段落和表格未参与 AI 摘录。','ml-hero-lead'));
     for (const topic of ['适应症','禁忌症','手术方案','其他要点']) {
-      const items = data.items.filter(item=>item.topic===topic);
+      const items=data.items.filter(item=>item.topic===topic);
       if (!items.length && !data.missing.includes(topic)) continue;
       area.append(node('h3',topic));
       if (!items.length) area.append(node('p','所查书籍未提及'));
+      const books=new Map();
       for (const item of items) {
-        const target = targets.get(item.id);
-        const link = node('button',target.label,'bs-cite');
-        link.type='button';
-        link.addEventListener('click',()=>{
+        const target=targets.get(item.id);
+        if (!target) throw new Error('出处已更新，请重新检索。');
+        if (!books.has(target.book)) {
+          const section=node('section','','bs-quote');
+          section.append(node('h4',target.book));
+          books.set(target.book,section);
+          area.append(section);
+        }
+        const link=button(target.label,()=>{
           target.details.open=true;
           target.summary.focus({preventScroll:true});
           target.details.scrollIntoView({block:'start'});
-        });
-        area.append(node('p',item.text),link);
+        },'bs-cite');
+        books.get(target.book).append(node('p',item.text),link);
       }
     }
   }
 
-  async function search(ai) {
-    const question = el('Question').value.trim();
-    if (!question || !catalog?.books.length) return;
-    if (ai && !window.confirm('将向配置的 AI 服务发送问题及本次命中的私人藏书片段，可能按量计费。确认本次调用？')) return;
-    const generation = epoch;
+  async function search(ai,automatic=false,started=performance.now(),revision=cleared) {
+    const question=el('Question').value.trim();
+    if (!question || !catalog?.books.length || el('Question').disabled) return;
+    if (ai && !window.confirm('将向配置的 AI 服务发送问题及可摘录的私人藏书片段，可能按量计费。确认本次调用？')) return;
+    const generation=epoch;
     if (!ai) clearResults();
+    const ticket=serial;
+    const {book,volume,chapter}=filters();
+    const bookIds=book ? catalog.books.filter(b=>b.title===book).map(b=>b.id) : [];
+    const params={question,bookId:volume,bookIds,chapter,confirmAI:ai,stream:ai};
     retryAnswer=ai;
-    busy(true);
+    if (ai) busy(true);
+    else {
+      el('Import').disabled=true;
+      el('Form').setAttribute('aria-busy','true');
+    }
     el('Retry').hidden=true;
-    el('Status').textContent=ai ? '正在从原文选句，请稍候…' : '正在查找相关原文…';
+    el('Status').textContent=ai ? '正在从原文选句，请稍候…' : '正在检索…';
+    let targets;
     try {
-      const data = await request(ai ? 'book-answer' : 'book-search',{question,bookId:el('Book').value,confirmAI:ai});
-      const count = new Set(data.rows.map(r=>r.bookId)).size;
-      el('Status').textContent=count ? '共 '+count+' 份书卷，'+data.rows.length+' 处原文' : '本次检索未找到相关段落';
-      showAnswer(data,showRows(data.rows));
+      const data=await request(ai ? 'book-answer' : 'book-search',params,partial=>{
+        if (ticket!==serial) return;
+        targets ??= showRows(partial.rows);
+        showAnswer(partial,targets,true);
+        el('Status').textContent='已核对 '+partial.items.length+' 条摘录，仍在整理…';
+      });
+      if (ticket!==serial || generation!==epoch) return;
+      targets ??= showRows(data.rows);
+      showAnswer(data,targets);
+      const count=new Set(data.rows.map(r=>r.title)).size;
+      const label=count ? count+' 种书 · '+data.rows.length+' 处原文' : '未找到相关原文';
+      el('Status').textContent=label;
+      if (!ai) requestAnimationFrame(()=>{
+        if (ticket===serial && generation===epoch && !el('Question').disabled) {
+          el('Status').textContent=label+' · '+Math.round(performance.now()-started)+' ms';
+        }
+      });
+      if (!ai && revision===cleared) {
+        if (automatic) historyTimer=setTimeout(()=>remember(question),1200);
+        else remember(question);
+      }
+      if (!ai && !automatic && matchMedia('(max-width: 680px)').matches) {
+        el('Question').blur();
+        el('Results').scrollIntoView({block:'start'});
+      }
     } catch (error) {
-      if (generation!==epoch) return;
+      if (ticket!==serial || generation!==epoch) return;
+      if (ai) {
+        el('AnswerTitle').textContent='回答未完成';
+        el('Answer').replaceChildren(node('p','未完成的摘录已撤回，请核对下方原文或重试。','ml-hero-lead'));
+      }
       el('Status').textContent=error.message;
       el('Retry').hidden=false;
     } finally {
-      if (generation===epoch) busy(false);
+      if (generation===epoch && ticket===serial) busy(false);
     }
   }
 
   async function connect() {
-    const generation = epoch;
+    const generation=epoch;
     el('Refresh').disabled=true;
     try {
-      catalog=await request('books');
-      const n = catalog.books.length;
-      el('Book').replaceChildren(new Option('全部书卷（'+n+' 份）',''));
-      for (const row of catalog.books) el('Book').add(new Option(title(row),row.id));
+      const data=await request('books');
+      if (generation!==epoch) return;
+      const {preferences,...payload}=data;
+      catalog=payload;
+      const n=catalog.books.length;
+      const names=[...new Set(catalog.books.map(b=>b.title))];
+      el('Book').replaceChildren(new Option('全部书名（'+n+' 份）',''));
+      for (const name of names) el('Book').add(new Option(name,name));
+      applyFilters();
+      await restore(preferences,generation);
+      if (generation!==epoch) return;
       el('Gate').hidden=true;
       el('Desk').hidden=false;
       busy(false);
@@ -229,13 +475,43 @@
   }
 
   el('Form').addEventListener('submit',event=>{event.preventDefault();search(false);});
-  el('Question').addEventListener('input',clearResults);
-  el('Book').addEventListener('change',clearResults);
+  function typing(event) {
+    const started=performance.now(), revision=cleared;
+    clearResults();
+    if (!event.isComposing && el('Question').value.trim().length>=2) autoTimer=setTimeout(()=>search(false,true,started,revision),60);
+  }
+  el('Question').addEventListener('input',typing);
+  el('Question').addEventListener('compositionend',typing);
+  function filterChanged(event={}) {
+    typing(event);
+    if (!event.isComposing) save();
+  }
+  el('Book').addEventListener('change',()=>{resetVolume();filterChanged();});
+  el('Volume').addEventListener('change',filterChanged);
+  el('Chapter').addEventListener('input',filterChanged);
+  el('Chapter').addEventListener('compositionend',filterChanged);
+  el('Reset').addEventListener('click',()=>{applyFilters();filterChanged();});
+  function forgetHistory() {
+    clearTimeout(historyTimer);
+    history=[];
+    cleared++;
+    writeVersion++;
+    showHistory();
+  }
+  window.addEventListener('storage',event=>{
+    if (event.key===null || (event.key===prefName && event.newValue===null)) forgetHistory();
+  });
+  el('Clear').addEventListener('click',()=>{
+    if (!window.confirm('清空此浏览器中的检索历史？书卷筛选和阅读字号将保留。')) return;
+    forgetHistory();
+    try { localStorage.removeItem(prefName); } catch { storageError(); }
+    save();
+  });
   el('AI').addEventListener('click',()=>search(true));
   el('Retry').addEventListener('click',()=>search(retryAnswer));
   el('Refresh').addEventListener('click',connect);
   el('Import').addEventListener('click',upload);
-  el('Size').addEventListener('change',()=>{el('Results').dataset.size=el('Size').value;});
+  el('Size').addEventListener('change',()=>{el('Results').dataset.size=el('Size').value;save();});
   document.addEventListener('visibilitychange',async ()=>{
     if (document.hidden || !catalog) return;
     const generation=epoch;

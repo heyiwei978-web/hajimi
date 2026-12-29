@@ -20,20 +20,32 @@
 }
 
 .bs-main {
-  max-width: 960px;
+  max-width: 1000px;
   overflow-wrap: anywhere;
+  --bs-size: 18px;
 }
 
 .bs-main [hidden] {
   display: none;
 }
 
+.bs-main .ml-hero {
+  align-items: center;
+}
+
 .bs-form {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 12px;
-  margin-bottom: 14px;
+}
+
+.bs-filters {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
 }
 
 .bs-main .ml-field :is(select, input) {
@@ -41,19 +53,90 @@
   font-size: 16px;
 }
 
-.bs-main :is(.ml-btn, summary) {
+.bs-main .bs-query input {
+  min-height: 48px;
+  font-size: 18px;
+  border-color: var(--ds-blue);
+}
+
+.bs-main :is(.ml-btn, summary, .bs-link, .bs-chip) {
   min-height: 44px;
+}
+
+.bs-main .bs-form .ml-btn {
+  min-height: 48px;
+  padding-inline: 22px;
+  font-size: 16px;
+}
+
+.bs-search .ml-hero-actions:not(:empty) {
+  align-items: center;
+}
+
+.bs-search .ml-hero-lead:not(:empty) {
+  margin: 12px 0 0;
+}
+
+.bs-link,
+.bs-chip {
+  border: 0;
+  padding: 6px 10px;
+  color: var(--ds-blue-strong);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+}
+
+.bs-link:hover {
+  text-decoration: underline;
+}
+
+.bs-history {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ds-line);
+  color: var(--ds-muted);
+  font-size: 14px;
+}
+
+.bs-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.bs-chip {
+  flex: 0 0 auto;
+  max-width: min(28em, 90%);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  background: var(--ds-blue-50);
+  border-radius: 12px;
+}
+
+.bs-chip:hover {
+  color: var(--ds-surface);
+  background: var(--ds-blue-strong);
 }
 
 .bs-main summary {
   cursor: pointer;
   color: var(--ds-ink);
-  padding: 10px 0;
+  padding: 12px 0;
   line-height: 1.6;
 }
 
-.bs-main details {
-  scroll-margin-top: 100px;
+.bs-main :is(details, .bs-group) {
+  scroll-margin-top: 96px;
 }
 
 .bs-main details + details {
@@ -62,41 +145,136 @@
 
 .bs-main summary span {
   display: block;
-  margin: 4px 0 0 18px;
-  font-size: 15px;
-  color: var(--ds-muted);
+  margin-top: 4px;
 }
 
-.bs-main summary .bs-meta {
+.bs-main .bs-meta {
   color: var(--ds-blue-strong);
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.bs-main .bs-copy {
-  font-size: 18px;
-  line-height: 1.85;
+.bs-main .bs-warning {
+  color: var(--ml-danger);
+  font-size: 14px;
+}
+
+.bs-main [data-size="20"] {
+  --bs-size: 20px;
+}
+
+.bs-main [data-size="22"] {
+  --bs-size: 22px;
+}
+
+.bs-copy,
+.bs-excerpt {
+  font-size: var(--bs-size);
+  line-height: 1.8;
   white-space: pre-wrap;
 }
 
-.bs-main [data-size="20"] .bs-copy {
-  font-size: 20px;
+.bs-main .bs-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 8px;
+  color: var(--ds-text);
+  font-weight: 400;
+  white-space: normal;
 }
 
-.bs-main [data-size="22"] .bs-copy {
-  font-size: 22px;
+.bs-main details[open] .bs-excerpt {
+  display: none;
 }
 
 .bs-main details .bs-copy {
   padding: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   background: var(--ds-bg);
   border-radius: 10px;
+}
+
+.bs-main mark {
+  color: var(--ds-ink);
+  background: var(--ml-mark-bg);
+  border-radius: 3px;
+}
+
+.bs-main mark.bs-fuzzy {
+  color: var(--ds-blue-strong);
+  background: var(--ds-blue-50);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.bs-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.bs-legend mark {
+  padding: 3px 7px;
+}
+
+.bs-group {
+  margin-top: 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: 12px;
+}
+
+.bs-group header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--ds-bg);
+  border-radius: 12px 12px 0 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.bs-group header .bs-meta {
+  flex: none;
+}
+
+.bs-group h3,
+.bs-quote h4 {
+  margin: 0;
+  color: var(--ds-blue-strong);
+  font-size: var(--bs-size);
+  line-height: 1.5;
+}
+
+.bs-group details {
+  margin: 0 16px;
+}
+
+.bs-group summary strong {
+  font-size: var(--bs-size);
+}
+
+.bs-answer .ml-panel-head {
+  margin-bottom: 8px;
+}
+
+.bs-quote {
+  padding: 12px 0;
+  border-top: 1px solid var(--ds-line);
+}
+
+.bs-quote p {
+  margin: 8px 0;
 }
 
 .bs-cite {
   display: block;
   max-width: 100%;
   min-height: 44px;
-  margin-bottom: 20px;
   padding: 8px 12px;
   border: 0;
   border-left: 3px solid var(--ds-blue);
@@ -109,12 +287,84 @@
 }
 
 @media (max-width: 680px) {
-  .bs-form {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .bs-main .ml-hero {
+    gap: 6px;
+    padding: 14px;
+    position: relative;
   }
 
-  .bs-form label:first-child {
+  .bs-main .ml-hero-copy {
+    flex-basis: 100%;
+  }
+
+  .bs-main .ml-hero .ml-btn {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    padding-inline: 8px;
+    font-size: 14px;
+    width: auto;
+  }
+
+  .bs-main .ml-hero h1 {
+    padding-right: 102px;
+  }
+
+  #bsResults {
+    scroll-margin-top: 70px;
+  }
+
+  .bs-main .ml-kicker {
+    display: none;
+  }
+
+  .bs-main .ml-panel {
+    margin-top: 10px;
+    padding: 12px;
+  }
+
+  .bs-form,
+  .bs-filters {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .bs-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bs-filters .bs-chapter {
     grid-column: 1 / -1;
+    grid-row: 2;
+    margin-right: 80px;
+  }
+
+  .bs-filters .bs-link {
+    justify-self: end;
+    grid-area: 2 / 2;
+    max-width: 78px;
+  }
+
+  .bs-main .bs-form .ml-btn {
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+
+  .bs-history {
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .bs-history .bs-link {
+    padding-inline: 4px;
+  }
+
+  .bs-group details {
+    margin: 0 10px;
+  }
+
+  .bs-group header {
+    padding: 10px;
   }
 }
 

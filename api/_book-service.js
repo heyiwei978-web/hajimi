@@ -13,7 +13,7 @@ const privateWrite = {access:'private',addRandomSuffix:false};
 const objects = cat => cat ? [...new Set([...cat.shards,...cat.books.flatMap(b=>b.parts)])] : [];
 const conflict = () => new ContentError(409,'索引版本已变化，请刷新后重新选择文件夹');
 
-export function createBookService({storage=blob,env=process.env,fetchImpl=globalThis.fetch,quota=consumeNoteQuota,timeoutMs}={}) {
+export function createBookService({storage=blob,env=process.env,fetchImpl=globalThis.fetch,quota=consumeNoteQuota,timeoutMs,preferenceSeed}={}) {
   async function get(name) {
     const result = await storage.get(BOOK_PREFIX+name,{access:'private',useCache:false});
     if (result===null && name==='catalog.json') return null;
@@ -34,10 +34,14 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     });
   }
   let db = reader();
-  async function list() {
+  async function list(user) {
     const {revision,catalog} = await current();
     const books = catalog?.books.map(({id,title,volume,count,pages})=>({id,title,volume,count,pages})) || [];
-    return {books,revision,objects:objects(catalog)};
+    // 只在通过管理员认证后提供独立用途的浏览器加密密钥。会话签名密钥不离开服务端。
+    const seed = preferenceSeed || env.HAJIMI_SESSION_SECRET;
+    const preferences = user && seed ? createHmac('sha256',seed)
+      .update('books/browser-preferences/v1:'+user).digest('base64') : null;
+    return {books,revision,objects:objects(catalog),preferences};
   }
   // 会话密钥只在服务端使用。按用途区分签名，回执不能用作登录凭据。
   function receipt(hash) {
@@ -74,16 +78,20 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     db = reader();
     return {count:catalog.books.length};
   }
-  async function query(req,answer) {
-    const {question,bookId='',confirmAI} = req.body;
+  async function query(req,answer,onItem) {
+    const {question,bookId='',bookIds=[],chapter='',confirmAI} = req.body;
+    const validId = id=>typeof id==='string' && /^[a-f0-9]{16}$/.test(id);
     if (typeof question!=='string' || !question.trim() || question.length>180 || typeof bookId!=='string' ||
-        (bookId && !/^[a-f0-9]{16}$/.test(bookId))) throw new ContentError(400,'请检查问题和书卷筛选条件');
-    if (findIdentifier(question)) throw new ContentError(400,'请去除身份信息后重试');
-    const rows = await db.search(question,bookId);
+        (bookId && !validId(bookId)) || !Array.isArray(bookIds) || bookIds.length>100 ||
+        !bookIds.every(validId) || (bookId && bookIds.length && !bookIds.includes(bookId)) ||
+        typeof chapter!=='string' || chapter.length>160) throw new ContentError(400,'请检查问题和书卷筛选条件');
+    if (findIdentifier(question) || findIdentifier(chapter)) throw new ContentError(400,'请去除身份信息后重试');
+    const rows = await db.search(question,bookId,{bookIds,chapter:chapter.trim()});
     if (!rows.length) return {rows,message:EMPTY_RESULT};
     if (!answer) return {rows};
     if (confirmAI!==true) throw new ContentError(400,'请先确认发送检索片段及 AI 调用费用');
-    const result = await extractAnswer(question,rows,req,{env,fetchImpl,quota,timeoutMs});
+    const result = await extractAnswer(question,rows,req,{env,fetchImpl,quota,timeoutMs,
+      onItem:onItem ? item=>onItem(item,rows) : undefined});
     const empty = rows.some(row=>row.reviewOnly) ? '未找到可直接摘录的答案，请核对标记的原文。' : EMPTY_RESULT;
     return {rows,...result,message:result.items.length ? '' : empty};
   }

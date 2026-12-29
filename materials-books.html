@@ -38,34 +38,50 @@
       </div>
       <a class="ml-btn ml-btn-ghost" href="/materials/library">个人资料库</a>
     </section>
-    <section class="ml-panel">
+    <section class="ml-panel bs-search" aria-label="检索与筛选">
       <form id="bsForm" class="bs-form" autocomplete="off">
-        <label class="ml-field"><span>检索问题</span>
+        <label class="ml-field bs-query"><span class="ml-sr-only">检索问题</span>
           <input id="bsQuestion" type="search" required maxlength="180" placeholder="输入病名、分型或具体问题" spellcheck="false" enterkeyhint="search">
         </label>
-        <label class="ml-field"><span>书名与卷次</span><select id="bsBook"></select></label>
         <button id="bsSubmit" class="ml-btn ml-btn-primary" type="submit">检索原文</button>
+        <div class="bs-filters">
+          <label class="ml-field"><span>书名</span><select id="bsBook"></select></label>
+          <label class="ml-field"><span>卷次</span><select id="bsVolume"></select></label>
+          <label class="ml-field bs-chapter"><span>章节</span>
+            <input id="bsChapter" type="search" list="bsChapters" maxlength="160" placeholder="全部章节，可输入关键词" spellcheck="false" enterkeyhint="search">
+            <datalist id="bsChapters"></datalist>
+          </label>
+          <button id="bsReset" type="button" class="bs-link">重置筛选</button>
+        </div>
       </form>
+      <div id="bsHistory" class="bs-history" hidden>
+        <span>最近检索</span>
+        <div id="bsRecent" class="bs-chips"></div>
+        <button id="bsClear" type="button" class="bs-link">清空历史</button>
+      </div>
+      <p id="bsStorage" class="ml-hero-lead" role="status" hidden></p>
       <div class="ml-hero-actions">
         <p class="ml-hero-lead" role="status" id="bsStatus"></p>
         <button id="bsRetry" class="ml-btn ml-btn-ghost" type="button" hidden>重试</button>
       </div>
     </section>
     <section id="bsResults" hidden>
-      <div class="ml-panel">
+      <div class="ml-panel bs-answer">
         <div class="ml-panel-head">
-          <h2>回答</h2>
+          <h2 id="bsAnswerTitle">回答</h2>
           <button id="bsAI" type="button" class="ml-btn ml-btn-ghost">用 AI 整理原句</button>
         </div>
         <div id="bsAnswer" class="bs-copy" aria-live="polite"></div>
       </div>
-      <section id="bsSources" class="ml-panel">
+      <section id="bsSources" class="ml-panel bs-sources">
         <div class="ml-panel-head">
           <h2>原文与出处</h2>
           <label class="ml-field"><span>阅读字号</span><select id="bsSize">
             <option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option>
           </select></label>
         </div>
+        <div class="bs-legend"><mark>精确命中</mark><mark class="bs-fuzzy">形近字模糊匹配</mark></div>
+        <div id="bsJump" class="bs-chips" aria-label="按书定位"></div>
         <div id="bsList"></div>
       </section>
     </section>
