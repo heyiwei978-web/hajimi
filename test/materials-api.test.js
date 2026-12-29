@@ -359,9 +359,19 @@ test('private books: auth before storage, signed upload, empty result and strict
   }
   assert.equal((await post('book-search',{question:'星球'},{origin:'https://other.test'})).code,403);
   assert.equal((await post('book-search',{question:'星球'},{'x-hajimi-admin':''})).code,403);
+  const stream={question:'星球',confirmAI:true,stream:true};
+  assert.equal((await call(handler,'',{method:'POST',query:{action:'book-answer'},body:stream})).code,401);
+  assert.equal((await post('book-answer',stream,{origin:'https://other.test'})).code,403);
+  for (const filters of [{bookIds:['bad']},{chapter:'甲'.repeat(161)},{bookId:'0123456789abcdef',bookIds:['1111111111111111']}]) {
+    assert.equal((await post('book-search',{question:'星球',...filters})).code,400);
+  }
   assert.equal(backend.calls.length,0);
   const init=await call(handler,cookie,{query:{action:'books'}});
   assert.equal(init.body.books.length,0);
+  assert.equal(Buffer.from(init.body.preferences,'base64').length,32);
+  assert.notEqual(init.body.preferences,env.HAJIMI_SESSION_SECRET);
+  assert.notEqual((await books.list('other-user')).preferences,init.body.preferences);
+  assert.match(init.headers['cache-control'],/private, no-store/);
   const binary={'content-type':'application/octet-stream'};
   assert.equal((await post('book-part',Buffer.from('not gzip'),binary)).code,400);
   assert.equal((await post('book-part',Buffer.alloc(CHUNK_SIZE+1),binary)).code,413);
@@ -387,6 +397,8 @@ test('private books: auth before storage, signed upload, empty result and strict
   assert.equal(result.body.rows[0].text,text);
   assert.match(result.headers['cache-control'],/private, no-store/);
   assert.equal((await post('book-answer',{question:'云海'})).body.message,'所查书籍未提及');
+  assert.equal((await post('book-answer',{...stream,question:'云海'})).body.message,'所查书籍未提及');
+  assert.equal((await post('book-answer',{...stream,confirmAI:false})).code,400);
   assert.equal((await post('book-answer',{question:'星球'})).code,400);
   assert.equal(calls,0);
   const answer=await post('book-answer',body);

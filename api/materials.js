@@ -57,6 +57,33 @@ async function readBinaryBody(req, maxBytes) {
   throw new ContentError(400, '分片内容缺失');
 }
 
+async function streamBookAnswer(req,res,books) {
+  let started=false;
+  function send(event) {
+    if (res.destroyed || res.writableEnded) throw new Error('连接已关闭');
+    res.write(JSON.stringify(event)+'\n');
+  }
+  try {
+    const result = await books.query(req,true,(item,rows)=>{
+      if (!started) {
+        res.setHeader('Content-Type','application/x-ndjson; charset=utf-8');
+        res.setHeader('Cache-Control','private, no-store, no-transform');
+        started=true;
+        send({type:'sources',rows});
+      }
+      send({type:'item',item});
+    });
+    if (!started) return res.status(200).json(result);
+    send({type:'done',missing:result.missing});
+    res.end();
+  } catch (error) {
+    if (!started) throw error;
+    if (!res.destroyed && !res.writableEnded) {
+      res.end(JSON.stringify({type:'error',error:'摘录中断，已撤回未完成的回答，请重试。'})+'\n');
+    }
+  }
+}
+
 export function createMaterialsHandler({store = materialsStore, books = bookService} = {}) {
   return async function handler(req, res) {
     const action = queryValue(req, 'action');
@@ -75,7 +102,7 @@ export function createMaterialsHandler({store = materialsStore, books = bookServ
 
     try {
       if (req.method === 'GET') {
-        if (action === 'books') return res.status(200).json(await books.list());
+        if (action === 'books') return res.status(200).json(await books.list(user));
         if (action === 'chunk') {
           const id = queryValue(req, 'id');
           const index = parseIntParam(queryValue(req, 'index'));
@@ -99,6 +126,7 @@ export function createMaterialsHandler({store = materialsStore, books = bookServ
       }
 
       if (req.method === 'POST') {
+        if (action === 'book-answer' && req.body?.stream===true) return await streamBookAnswer(req,res,books);
         if (action === 'book-search' || action === 'book-answer') {
           return res.status(200).json(await books.query(req, action === 'book-answer'));
         }

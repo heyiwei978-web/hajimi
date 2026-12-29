@@ -9,6 +9,7 @@ const {chromium} = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 let server, browser, base, objects, priorEnv;
+let finishSelection;
 
 // Generates a minimal valid multi-page PDF with real Type1 Helvetica text streams
 // so pdfjs-dist extracts text, counts pages and renders every page onto <canvas>.
@@ -91,9 +92,19 @@ before(async () => {
     storage,env:{HAJIMI_SESSION_SECRET:process.env.HAJIMI_SESSION_SECRET,NOTE_AI_API_KEY:randomBytes(20).toString('hex')},
     quota:async()=>({allowed:true}),
     fetchImpl:async (url,options)=>{
-      const {sources}=JSON.parse(JSON.parse(options.body).messages[1].content);
-      const items=sources.map((s,i)=>({id:s.id,n:0,topic:'其他要点'}));
-      return Response.json({choices:[{message:{content:JSON.stringify({items})}}]});
+      const request=JSON.parse(options.body);
+      assert.equal(request.stream,true);
+      const {sources}=JSON.parse(request.messages[1].content);
+      const items=sources.map(s=>({id:s.id,n:0,topic:'其他要点'}));
+      const frame=(content,finish_reason=null)=>Buffer.from('data: '+JSON.stringify({choices:[{delta:{content},finish_reason}]})+'\n\n');
+      return new Response(new ReadableStream({start(controller){
+        controller.enqueue(frame('{"items":['+JSON.stringify(items[0])+','));
+        finishSelection=()=>{
+          controller.enqueue(frame(JSON.stringify(items.slice(1)).slice(1)+'}', 'stop'));
+          controller.enqueue(Buffer.from('data: [DONE]\n\n'));
+          controller.close();
+        };
+      }}),{headers:{'Content-Type':'text/event-stream'}});
     }
   });
   const routes = {
@@ -277,10 +288,11 @@ test('private book library: import, desktop and mobile search, citations, filter
   page.on('pageerror',err=>errors.push(err.message));
   page.on('dialog',dialog=>dialog.accept());
   try {
-    for (const name of ['纸星实验室','月亮手工课']) {
-      const dir=path.join(tmp,'新增书籍',name);
+    for (const [name,volume] of [['纸星实验室','上卷'],['纸星实验室','下卷'],['月亮手工课','']]) {
+      const dir=path.join(tmp,'新增书籍',name+volume);
       fs.mkdirSync(dir,{recursive:true});
-      fs.writeFileSync(path.join(dir,'merged.md'),'<!-- page: 7 -->\n# 模型展示\n## 折纸星球\n'+name+'用蓝色纸张做星球。');
+      fs.writeFileSync(path.join(dir,'book.json'),JSON.stringify({title:name,volume}));
+      fs.writeFileSync(path.join(dir,'merged.md'),'<!-- page: 7 -->\n# 模型展示\n## 折纸星球\n'+name+volume+'用蓝色纸张做星球。');
     }
     build(tmp);
     await page.goto(base+'/materials/books');
@@ -297,34 +309,70 @@ test('private book library: import, desktop and mobile search, citations, filter
     await page.locator('#bsManage summary').click();
     for (const width of [1280,390]) {
       await page.setViewportSize({width,height:844});
-      await page.locator('#bsBook').selectOption({index:0});
+      await page.locator('#bsReset').click();
       await page.locator('#bsQuestion').fill('折纸星球');
-      await page.locator('#bsSubmit').click();
-      await page.locator('#bsList summary').first().waitFor({state:'visible'});
-      assert.equal(await page.locator('#bsList summary').count(),2);
+      await page.locator('#bsList summary').first().waitFor({state:'visible',timeout:5000});
+      assert.equal(await page.locator('#bsList summary').count(),3);
+      assert.equal(await page.locator('.bs-group').count(),2);
+      assert.ok(await page.locator('.bs-excerpt mark').count()>=3);
       await page.locator('#bsAI').click();
-      await page.locator('.bs-cite').first().waitFor({state:'visible'});
-      assert.equal(await page.locator('.bs-cite').count(),2);
+      try {
+        await page.locator('.bs-cite').first().waitFor({state:'visible',timeout:5000});
+        assert.equal(await page.locator('.bs-cite').count(),1);
+        assert.match(await page.locator('#bsAnswerTitle').textContent(),/正在逐条/);
+      } finally { finishSelection?.(); }
+      await page.locator('#bsAnswerTitle').filter({hasText:'原文摘录'}).waitFor({timeout:5000});
+      assert.equal(await page.locator('.bs-cite').count(),3);
       assert.match(await page.locator('.bs-cite').first().textContent(),/标记页 7/);
       await page.locator('.bs-cite').last().click();
-      assert.match(await page.locator('#bsList details[open] .bs-copy').textContent(),/蓝色纸张/);
+      await page.locator('#bsList details[open] .bs-copy').filter({hasText:'蓝色纸张'}).waitFor();
+      assert.equal(page.url(),base+'/materials/books');
       await page.locator('#bsSize').selectOption('22');
       assert.equal(await page.locator('details[open] .bs-copy').evaluate(e=>getComputedStyle(e).fontSize),'22px');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       assert.equal(await page.evaluate(()=>[location.href,JSON.stringify(localStorage),JSON.stringify(sessionStorage)].join('').includes('星球')),false);
-      await page.locator('#bsBook').selectOption({index:1});
+      await page.locator('#bsBook').selectOption('纸星实验室');
+      await page.locator('#bsSubmit').click();
+      await page.locator('#bsList summary').nth(1).waitFor();
+      assert.equal(await page.locator('#bsList summary').count(),2);
+      await page.locator('#bsVolume').selectOption({label:'上卷'});
+      await page.locator('#bsChapter').fill('模型');
       await page.locator('#bsSubmit').click();
       await page.locator('#bsList summary').first().waitFor({state:'visible'});
       assert.equal(await page.locator('#bsList summary').count(),1);
+      assert.match(await page.locator('#bsList summary').textContent(),/上卷/);
+      await page.locator('#bsChapter').fill('拼图');
+      await page.locator('#bsSubmit').click();
+      await page.locator('#bsAnswer').filter({hasText:'换一种说法'}).waitFor();
+      await page.locator('#bsChapter').fill('模型');
       await page.locator('#bsQuestion').fill('泡泡机');
       await page.locator('#bsSubmit').click();
       await page.locator('#bsAnswer').filter({hasText:'所查书籍未提及'}).waitFor();
       assert.equal(await page.locator('#bsAI').isVisible(),false);
+      await page.reload();
+      await page.locator('#bsRecent button').filter({hasText:'泡泡机'}).waitFor({timeout:5000});
+      assert.equal(await page.locator('#bsBook').inputValue(),'纸星实验室');
+      assert.equal(await page.locator('#bsVolume option:checked').textContent(),'上卷');
+      assert.equal(await page.locator('#bsChapter').inputValue(),'模型');
+      assert.equal(await page.locator('#bsSize').inputValue(),'22');
+      await page.locator('#bsRecent button').filter({hasText:'折纸星球'}).click();
+      await page.locator('#bsAnswer').filter({hasText:'取消筛选'}).waitFor();
+      const sibling=await context.newPage();
+      await sibling.goto(base+'/materials/books');
+      await sibling.locator('#bsRecent button').first().waitFor();
+      await page.locator('#bsClear').click();
+      await sibling.locator('#bsHistory').waitFor({state:'hidden'});
+      await sibling.close();
+      await page.reload();
+      await page.locator('#bsDesk').waitFor({state:'visible'});
+      assert.equal(await page.locator('#bsRecent button').count(),0);
     }
     await context.clearCookies();
     await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
     await page.locator('#bsGate').waitFor({state:'visible'});
     assert.equal(await page.locator('#bsBook option').count(),0);
+    assert.equal(await page.locator('#bsVolume option').count(),0);
+    assert.equal(await page.locator('#bsChapter').inputValue(),'');
     assert.equal(await page.locator('#bsQuestion').inputValue(),'');
     assert.deepEqual(errors,[]);
   } finally {
