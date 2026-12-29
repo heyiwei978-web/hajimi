@@ -1,0 +1,69 @@
+{
+  "id": "fx-forearm-both-bone-plate",
+  "poseSha256": "ced89e4b0eee92c03fa4c4e9a8d20d0bb1ed5d063ca47f9689bfa988724e7b7d",
+  "sourceSha256": "0200c9c1231233afdf40c488b5dd0708978e2770445b5bd5b1b2e233d750719e",
+  "units": "scene ×1000",
+  "axis": [
+    0.0363041000545954,
+    0.9788321914720028,
+    -0.20141885030290088
+  ],
+  "pivot": [
+    -238.7,
+    816,
+    115.23
+  ],
+  "angles": [
+    0,
+    46,
+    -16,
+    0
+  ],
+  "range": [
+    -16,
+    46
+  ],
+  "frames": 100,
+  "maxError": 3.410605131648481e-13,
+  "step": 0.25,
+  "poses": 249,
+  "radius": 43.86671930503517,
+  "maxMotion": 0.09570231651057262,
+  "closest": {
+    "degrees": -16,
+    "pair": [
+      "FMA23889",
+      "uDist-cortex"
+    ],
+    "distance": 0.9404268632065373
+  },
+  "lowerBound": 0.8447245466959648,
+  "moving": [
+    "FMA23889",
+    "r-plate-body-contoured",
+    "r-plate-screw-1-cannulated",
+    "r-plate-screw-2-cannulated",
+    "r-plate-screw-3-cannulated",
+    "r-plate-screw-4-cannulated",
+    "rDist-bed",
+    "rDist-cortex",
+    "rDist-rim",
+    "rProx-bed",
+    "rProx-cortex",
+    "rProx-rim"
+  ],
+  "fixed": [
+    "FMA23130",
+    "u-plate-body-contoured",
+    "u-plate-screw-1-cannulated",
+    "u-plate-screw-2-cannulated",
+    "u-plate-screw-3-cannulated",
+    "u-plate-screw-4-cannulated",
+    "uDist-bed",
+    "uDist-cortex",
+    "uDist-rim",
+    "uProx-bed",
+    "uProx-cortex",
+    "uProx-rim"
+  ]
+}
