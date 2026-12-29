@@ -685,26 +685,11 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   // so a slow muscle request cannot join bones from another source or side.
   const loader = new GLTFLoader();
   const cache = new Map();
-  async function readBytes(asset, signal) {
-    const response = await fetch(asset.url, {signal});
-    if (!response.ok) throw new Error('GLB request failed');
-    let bytes = await response.arrayBuffer();
-    // Some static hosts already decode gzip on the wire.
-    if (new DataView(bytes).getUint16(0) === 0x1f8b) {
-      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-      bytes = await new Response(stream).arrayBuffer();
-    }
-    if (asset.glbBytes && bytes.byteLength !== asset.glbBytes) throw new Error('Unexpected GLB length');
-    signal.throwIfAborted();
-    return asset.packed ? reorder(new Uint8Array(bytes), true, asset.locality).buffer : bytes;
-  }
   const edges = new Map();
   async function getEdges(asset, signal) {
     if (edges.has(asset.url)) return edges.get(asset.url);
     const data = await readBytes(asset, signal);
-    const size = new DataView(data).getUint32(0, true);
-    const {parts, stepMm} = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, size)));
-    const decoded = {data, parts, stepMm, start: size+4};
+    const decoded = unpackOverlay(data);
     edges.set(asset.url, decoded);
     return decoded;
   }
@@ -898,4 +883,47 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     return camera.far < 20;
   }
   return {show, style, orient, zoom, resize, fit, surface, isSurface};
+}
+
+async function readBytes(asset, signal) {
+  const response = await fetch(asset.url, {signal});
+  if (!response.ok) throw new Error('GLB request failed');
+  let bytes = await response.arrayBuffer();
+  // Some static hosts already decode gzip on the wire.
+  if (new DataView(bytes).getUint16(0) === 0x1f8b) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    bytes = await new Response(stream).arrayBuffer();
+  }
+  if (asset.glbBytes && bytes.byteLength !== asset.glbBytes) throw new Error('Unexpected GLB length');
+  signal.throwIfAborted();
+  return asset.packed ? reorder(new Uint8Array(bytes), true, asset.locality).buffer : bytes;
+}
+
+function unpackOverlay(data) {
+  const size = new DataView(data).getUint32(0, true);
+  const {parts, stepMm} = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, size)));
+  const decoded = {data, parts, stepMm, start: size+4};
+  return decoded;
+}
+
+// A procedure owns its geometry. It can section or animate it without
+// invalidating the atlas cache or touching the original mesh buffers.
+export async function procedureSurfaces(model, ids, signal) {
+  const meshes = new Map();
+  const loader = new GLTFLoader();
+  const [contact, ...groups] = await Promise.all(['contact', 'context', 'extra', 'routes', 'skin'].map(async layer => {
+    const bytes = await readBytes(model[layer], signal);
+    return layer === 'contact' ? unpackOverlay(bytes) : (await loader.parseAsync(bytes, '')).scene;
+  }));
+  signal.throwIfAborted();
+  for (const group of groups) group.traverse(mesh => {
+    if (!mesh.isMesh || !ids.has(mesh.name)) return;
+    fitContact(mesh, contact);
+    const geometry = mesh.geometry;
+    if (!geometry.attributes.normal) geometry.computeVertexNormals();
+    geometry.scale(1000, 1000, 1000);
+    meshes.set(mesh.name, geometry);
+  });
+  if (meshes.size !== ids.size) throw new Error('Missing procedure surface');
+  return meshes;
 }
