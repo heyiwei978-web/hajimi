@@ -43,8 +43,15 @@
 
     function render() {
       const words = input.value.normalize('NFKC').trim().split(/\s+/).map(normalize).filter(Boolean);
-      const results = input.value.trim() && !words.length ? [] : rows.filter(({item, terms}) => (!select.value || item.category === select.value)
-        && words.every(word => terms.some(term => term.includes(word))));
+      // A registered short form such as RA should not also match every "fracture".
+      const shortForm = words.length === 1 && /^[a-z]{2,5}$/.test(words[0])
+        && rows.some(row => row.terms.includes(words[0]));
+      const results = rows.filter(({item, terms}) => {
+        if (select.value && item.category !== select.value) return false;
+        if (!words.length) return !input.value.trim();
+        if (shortForm) return terms.includes(words[0]);
+        return words.every(word => terms.some(term => term.includes(word)));
+      });
       const fragment = document.createDocumentFragment();
       for (const category of categories) {
         const matches = results.filter(({item}) => item.category === category);

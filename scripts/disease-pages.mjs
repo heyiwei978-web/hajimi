@@ -49,12 +49,16 @@ export function validateDisease(item, id) {
   assert.equal(available.size, 0, id + ' 缺少演示占位');
 }
 
+export function validateRegistry(ids, files) {
+  assert.ok(Array.isArray(ids) && ids.length && ids.every(id => label(id) && slug.test(id) && id !== 'index'), '病种登记值无效');
+  assert.equal(new Set(ids).size, ids.length, '病种 slug 重复');
+  assert.deepEqual(files.filter(file => file.endsWith('.json')).sort(),
+    ['index.json', ...ids.map(id => id + '.json')].sort(), '病种文件和登记表不一致');
+}
+
 export function readDiseases(directory = root) {
   const ids = read(new URL('index.json', directory));
-  assert.ok(Array.isArray(ids) && ids.every(id => label(id) && slug.test(id) && id !== 'index'), '病种登记值无效');
-  assert.equal(new Set(ids).size, ids.length, '病种 slug 重复');
-  assert.deepEqual(readdirSync(directory).filter(file => file.endsWith('.json')).sort(),
-    ['index.json', ...ids.map(id => id + '.json')].sort(), '病种文件和登记表不一致');
+  validateRegistry(ids, readdirSync(directory));
   return ids.map(id => {
     const item = read(new URL(id + '.json', directory));
     validateDisease(item, id);

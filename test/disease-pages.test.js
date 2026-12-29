@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readDiseases, validateDisease} from '../scripts/disease-pages.mjs';
+import {readDiseases, validateDisease, validateRegistry} from '../scripts/disease-pages.mjs';
+
+test('registry rejects duplicates, missing and unregistered data files or invalid paths', () => {
+  const files = ['index.json', 'example.json'];
+  validateRegistry(['example'], files);
+  assert.throws(() => validateRegistry(['example', 'example'], files), /重复/);
+  assert.throws(() => validateRegistry(['example', 'missing'], files), /不一致/);
+  assert.throws(() => validateRegistry(['example'], [...files, 'extra.json']), /不一致/);
+  assert.throws(() => validateRegistry(['../example'], files), /无效/);
+  assert.throws(() => validateRegistry([], ['index.json']), /无效/);
+});
 
 test('disease registry, file names and review states agree', () => {
   const entries = readDiseases();

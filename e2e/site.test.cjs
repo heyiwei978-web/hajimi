@@ -1840,6 +1840,52 @@ test('classification subtype search, comparison table and deep anchors work on p
  }
 });
 
+test('disease directory filters public metadata and opens pending skeletons on mobile', async () => {
+  const {page, context, errors} = await pageFor(390, {isMobile:true, hasTouch:true});
+  try {
+    await page.goto(base + '/clinical');
+    await page.locator('a[href="/diseases"]').click();
+    await page.locator('#dxCatalog').waitFor();
+    const links = page.locator('#dxGroups a');
+    const ids = JSON.parse(fs.readFileSync(path.join(root, 'content/diseases/index.json'), 'utf8'));
+    assert.deepEqual((await links.evaluateAll(rows => rows.map(row => row.pathname.split('/').pop()))).sort(), ids.sort());
+    await page.selectOption('#dxCategory', '关节');
+    for (const query of ['股骨头坏死', '股骨头缺血性坏死', ' ｏｎｆｈ ', 'Osteonecrosis', 'femoral-head']) {
+      await page.fill('#dxQuery', query);
+      assert.equal(await links.count(), 1);
+      assert.equal(await links.first().getAttribute('href'), '/diseases/femoral-head-necrosis');
+    }
+    await page.selectOption('#dxCategory', '骨折');
+    assert.ok(await page.locator('#dxEmpty').isVisible());
+    await page.click('.dx-reset');
+    await page.fill('#dxQuery', '---');
+    assert.equal(await links.count(), 0);
+    await page.fill('#dxQuery', 'ra');
+    assert.equal(await links.count(), 1);
+    assert.equal(await links.locator('strong').innerText(), '类风湿关节炎');
+    await page.fill('#dxQuery', 'KOA');
+    await links.first().click();
+    await page.locator('#dxDetail').waitFor();
+    assert.equal(await page.locator('#dxName').innerText(), '膝骨关节炎');
+    assert.equal(await page.locator('.dx-badge').innerText(), '骨架 · 内容待医学审核');
+    assert.equal(await page.locator('#dxSections section').count(), 7);
+    assert.equal(await page.locator('#demos [data-status="not-connected"]').count(), 2);
+    assert.equal(await page.locator('#imaging img').count(), 0);
+    const books = new URL(await page.locator('#dxBooks').getAttribute('href'), base);
+    assert.equal(books.pathname, '/materials/books');
+    assert.equal(books.searchParams.get('q'), '膝骨关节炎');
+    await page.locator('.dx-toc a[href="#references"]').click();
+    await page.reload();
+    await page.locator('.dx-toc [aria-current="location"][href="#references"]').waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.goto(base + '/diseases/unknown/path');
+    assert.match(await page.locator('#dxNotice').innerText(), /未找到/);
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
 test('homepage search opens shareable clinical results and reset restores department selection',async()=>{
   for(const width of [320,375,1440]){
     const {page,context,errors}=await pageFor(width);
