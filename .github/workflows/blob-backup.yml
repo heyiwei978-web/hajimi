@@ -88,15 +88,20 @@ jobs:
           if-no-files-found: error
       - name: Report backup failure
         if: failure()
+        env:
+          ERASE_RESULT: ${{ steps.erase.outcome }}
         run: |
           case failure in
             "${{ steps.preflight.outcome }}") reason="配置预检失败。按上方提示核对仓库 Actions Secrets，勿粘贴值。" ;;
             "${{ steps.download.outcome }}") reason="下载或完整性检查失败。核对存储权限、分页、数据量和异常跳过项。" ;;
             "${{ steps.pack.outcome }}") reason="打包、加密或密文校验失败。检查运行器磁盘及工具状态。" ;;
-            "${{ steps.erase.outcome }}") reason="运行器临时明文移除失败，已阻止上传。" ;;
+            "$ERASE_RESULT") reason="" ;;
             "${{ steps.upload.outcome }}") reason="加密构件上传失败。检查 Actions 存储额度与上传日志。" ;;
             *) reason="准备运行环境失败。检查检出、Node 和依赖安装步骤。" ;;
           esac
+          if [[ "$ERASE_RESULT" == failure ]]; then
+            reason+="运行器临时明文移除失败，已阻止上传。"
+          fi
           echo "::error::异地备份失败。$reason"
           echo "### 异地备份失败" >> "$GITHUB_STEP_SUMMARY"
           echo "$reason 请保留上次可用副本，参见 docs/backup.md。" >> "$GITHUB_STEP_SUMMARY"

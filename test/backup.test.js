@@ -173,3 +173,23 @@ test('备份预检逐项提示缺失或过短的配置，输出不包含值', {s
     assert.doesNotMatch(output, /test-only-value|x{19}/);
   }
 });
+
+test('失败摘要同时提示原始错误和临时明文移除失败', {skip: process.platform === 'win32'}, () => {
+  const yml = fs.readFileSync(new URL('../.github/workflows/blob-backup.yml', import.meta.url), 'utf8');
+  const script = yml.match(/- name: Report backup failure\n[\s\S]*?run: \|\n((?:          .*\n)+)/)[1];
+  const dir = temp();
+  try {
+    for (const [step, hint] of [['download', '下载或完整性'], ['pack', '打包、加密'], ['erase', '']]) {
+      const summary = path.join(dir, step);
+      const code = script.replace(/\$\{\{ steps\.(\w+)\.outcome \}\}/g, (_, id) => id === step ? 'failure' : 'skipped');
+      const result = spawnSync('bash', ['-e', '-c', code], {encoding: 'utf8', env: {
+        ERASE_RESULT: 'failure', GITHUB_STEP_SUMMARY: summary
+      }});
+      assert.equal(result.status, 0);
+      assert.match(result.stdout, /::error::/);
+      const report = fs.readFileSync(summary, 'utf8');
+      assert.ok(report.includes(hint));
+      assert.match(report, /临时明文移除失败/);
+    }
+  } finally { fs.rmSync(dir, {recursive: true, force: true}); }
+});
