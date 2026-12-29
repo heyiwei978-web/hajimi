@@ -11,8 +11,8 @@ const self = fileURLToPath(import.meta.url);
 const here = dirname(self);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = path => JSON.parse(readFileSync(path,'utf8'));
-const pattern = /^\/(?:anatomy\/index\.html|(?:styles|theme|anatomy)\.css|(?:error-report|anatomy)\.js|assets\/anatomy-[a-zA-Z0-9_.-]+\.(?:js|json|webp|glb|gz))$/;
-const types = {'.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
+const pattern = /^\/(?:review-list\.(?:html|css|js|json|csv)|anatomy\/index\.html|(?:styles|theme|anatomy)\.css|(?:error-report|anatomy)\.js|assets\/anatomy-[a-zA-Z0-9_.-]+\.(?:js|json|webp|glb|gz))$/;
+const types = {'.csv':'text/csv; charset=utf-8', '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.js':'application/javascript; charset=utf-8', '.json':'application/json; charset=utf-8',
   '.webp':'image/webp', '.gz':'application/gzip', '.glb':'model/gltf-binary'};
 
@@ -30,11 +30,26 @@ function portable(output, target) {
   const dist = join(root,'dist');
   const routes = ['/anatomy/index.html','/styles.css','/theme.css','/anatomy.css','/anatomy.js','/error-report.js',
     ...readdirSync(join(dist,'assets')).filter(file => file.startsWith('anatomy-')).map(file => '/assets/' + file)];
+  const extras = new Map();
+  const auditDir = join(root,'docs/anatomy-body');
+  const csv = join(auditDir,'review-list.csv');
+  const indexFile = join(auditDir,'review-list.json');
+  if (existsSync(indexFile)) {
+    const audit = json(indexFile);
+    if (audit.index !== summary.index || !audit.rows?.length) throw new Error('Incompatible review list');
+    for (const ext of ['html','css','js']) {
+      extras.set('/review-list.'+ext,join(here,'atlas_checklist.'+(ext==='js'?'mjs':ext)));
+    }
+    extras.set('/review-list.json',indexFile);
+    extras.set('/review-list.csv',csv);
+    routes.push(...extras.keys());
+  }
+  const staticPath = route => extras.get(route) || join(dist,route.slice(1));
   const files = {};
   let index;
   for (const route of routes) {
     if (!pattern.test(route)) throw new Error('Unexpected static file');
-    const raw = readFileSync(join(dist,route.slice(1)));
+    const raw = readFileSync(staticPath(route));
     files[route] = sha(raw);
     if (route.startsWith('/assets/anatomy-body-catalog-')) {
       const data = JSON.parse(raw);
@@ -48,7 +63,7 @@ function portable(output, target) {
   for (const route of routes) {
     const path = join(dir,'site',route.slice(1));
     mkdirSync(dirname(path), {recursive:true});
-    if (!existsSync(path)) copyFileSync(join(dist,route.slice(1)),path);
+    if (!existsSync(path)) copyFileSync(staticPath(route),path);
     if (sha(readFileSync(path)) !== files[route]) throw new Error('Static file mismatch');
   }
   function put(name, bytes) {
@@ -60,7 +75,9 @@ function portable(output, target) {
   put('review.mjs',readFileSync(self));
   put('review.json',JSON.stringify(contents,null,2)+'\n');
   put('打开全身图谱.cmd','@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\nnode.exe "%~dp0review.mjs" --open\r\nif errorlevel 1 pause\r\n');
+  if (extras.size) put('打开医学复核清单.cmd','@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\nnode.exe "%~dp0review.mjs" --open --list\r\nif errorlevel 1 pause\r\n');
   put('使用说明.txt','\ufeff双击“打开全身图谱.cmd”。需要本机 Node.js 22 或更新版本和支持 WebGL 2 的浏览器。\r\n' +
+    (extras.size ? '双击“打开医学复核清单.cmd”可按部位、分组筛查并打开相应结构。清单不会更改审核状态。\r\n' : '') +
     '若浏览器没有自动打开，可复制窗口中的地址。使用完按 Ctrl+C 或关闭窗口。\r\n' +
     '只提供解剖图谱、左腿镜像和原有演示。其他栏目不在本地包内。\r\n' +
     '顶部选择“全身分层”，在模型下方切换部位。点击结构可单显、调透明度、聚焦。展示面与源面可以切换。\r\n' +
@@ -146,7 +163,8 @@ if (process.argv[1] && resolve(process.argv[1]) === self) {
   } else {
     const site = reviewServer(here);
     site.listen(0,'127.0.0.1',() => {
-      const url = 'http://127.0.0.1:' + site.address().port + '/anatomy?atlas=whole';
+      const list = process.argv.includes('--list');
+      const url = 'http://127.0.0.1:' + site.address().port + (list ? '/review-list.html' : '/anatomy?atlas=whole');
       console.log('全身分层图谱 · 本地审核 · Ctrl+C 结束\n' + url);
       if (process.platform === 'win32' && process.argv.includes('--open')) {
         execFile('powershell.exe',['-NoProfile','-NonInteractive','-Command',
