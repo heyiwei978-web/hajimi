@@ -16,6 +16,7 @@ from atlas_thorax import fit_ribs
 from atlas_floor import fit_floor, other_contacts
 from atlas_fine import fit_edges
 from atlas_shoulder import fit_shoulders
+from atlas_scapular import fit_scapular
 from atlas_margin import fit_margins, fit_rib_margin
 from atlas_proximity import restore_proximity
 from atlas_mutual import refine_mutual
@@ -267,6 +268,7 @@ def build(source, archive, stages, output):
         fit_margins(parts, raw, models, EVIDENCE)
         fit_rib_margin(parts, raw, models, EVIDENCE)
         restore_proximity(parts, raw, models, EVIDENCE)
+        fit_scapular(parts, raw, models, EVIDENCE)
         other_contacts(parts, raw, models, EVIDENCE)
         before = scan(parts, raw, previous=before, changed=set(floor))
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
