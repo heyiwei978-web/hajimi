@@ -92,6 +92,25 @@ function switchSite(a,b) {
   return Boolean(a?.window)!==Boolean(b?.window) || a?.field!==b?.field;
 }
 
+// Follow a working tip, never an instantaneous switch of tools. The
+// envelope uses the absolute shot clock so a seek has the same framing.
+function trackingWeight(shots,current,t) {
+  if (current.stage==='drill' && current.index==='all') {
+    // Three guide channels. Release the lens before extraction and pick
+    // up the next axis only after the drill has approached the cortex.
+    const u=t*3-Math.min(2,Math.floor(t*3));
+    return ramp(u,.18,.4)*(1-ramp(u,.63,.85));
+  }
+  if (current.window && (current.stage==='closeSkin' || current.stage==='closeDeep') &&
+      shots.some(s=>s.stage==='drill' && s.index==='all')) {
+    // The three-port field changes the active suture twice. Fascia uses
+    // the middle part of the shot, skin uses the whole interval.
+    const u=current.stage==='closeSkin' ? t : (t-.2)/.65;
+    return ramp(Math.min(Math.abs(u-.36),Math.abs(u-.64)),.032,.125);
+  }
+  return 1;
+}
+
 export function shotFrame(shots,i,t,info) {
   const current = shots[i], prev = shots[i-1];
   // Opposite windows have different world bases, but the lens and its
@@ -117,7 +136,7 @@ export function shotFrame(shots,i,t,info) {
   if (info.focus && current.follow) {
     // Keep arrival and departure transforms identical to the authored
     // endpoints. The camera never chases a withdrawing tool off screen.
-    const action = current.follow*ramp(t,.05,.3)*(1-ramp(t,.72,1));
+    const action = current.follow*ramp(t,.05,.3)*(1-ramp(t,.72,1))*trackingWeight(shots,current,t);
     for (let k=0;k<3;k++) frame[k]+=(info.focus[k]-frame[k])*action;
   }
   if (current.travel) {

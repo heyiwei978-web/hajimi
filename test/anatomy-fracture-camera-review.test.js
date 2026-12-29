@@ -1,0 +1,56 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {loadSources} from '../scripts/anatomy/fractures/sources.mjs';
+import {fractureRig} from '../js/anatomy-fracture-rig.mjs';
+import {shotFrame} from '../js/anatomy-fracture-stage.mjs';
+
+const {sources}=await loadSources(fileURLToPath(new URL('../',import.meta.url)));
+
+// Probe the real focal point, including the exact frame on each side of
+// an exchange. A test using an empty info object would miss these jumps.
+function checkCase(id,probes) {
+  const board=JSON.parse(readFileSync(new URL('../content/anatomy/fractures/'+id+'.json',import.meta.url)));
+  const {shots}=board,rig=fractureRig(board,sources);
+  for(const [n,stage,maxStep,maxDelta,times] of probes) {
+    const shot=shots[n-1],steps=Math.ceil(shot.seconds*120);
+    const frame=t=>shotFrame(shots,n-1,t,rig.pose(shot,t,true));
+    assert.equal(shot.stage,stage);
+    const prior=shots[n-2],local=Boolean(shot.window)!==Boolean(prior.window);
+    assert.deepEqual(frame(0),local ? shot.camera : prior.to);
+    if (local) {
+      const outgoing=shotFrame(shots,n-2,1,rig.pose(prior,1,true));
+      assert.deepEqual(outgoing.map(x=>+x.toFixed(5)),prior.to);
+    }
+    let previous=frame(0),v0;
+    const samples=[];
+    for(let i=1;i<=steps;i++) {
+      const f=frame(i/steps);
+      const v=f.slice(0,3).map((x,k)=>x-previous[k]);
+      const step=Math.hypot(...v)*100/f[3];
+      assert.ok(step<maxStep,'camera step '+stage+' at '+i+' = '+step);
+      if(v0) {
+        const d=Math.hypot(...v.map((x,k)=>x-v0[k]))*100/f[3];
+        assert.ok(d<maxDelta,'camera second difference '+stage+' at '+i+' = '+d);
+      }
+      previous=f;
+      v0=v;
+      if(i%53===0) samples.push([i/steps,f]);
+    }
+    assert.deepEqual(previous.map(v=>+v.toFixed(5)),shot.to);
+    for(const t of times) {
+      const a=frame(t-1e-7),b=frame(t+1e-7);
+      assert.ok(Math.hypot(...a.map((x,j)=>x-b[j]))<.002);
+    }
+    for(const [t,coords] of samples.reverse()) assert.deepEqual(frame(t),coords);
+  }
+}
+
+test('the three hip channels release the camera on drill and suture exchange',()=>{
+  checkCase('fx-femoral-neck-cannulated-screw',[
+    [13,'drill',.18,.04,[1/3,2/3]],
+    [20,'closeDeep',.45,.21,[.434,.616]],
+    [21,'closeSkin',.82,.29,[.36,.64]]
+  ]);
+});

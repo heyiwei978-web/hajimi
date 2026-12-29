@@ -148,7 +148,54 @@
         "transfer": 6059746,
         "evidence": "docs/anatomy-fractures/fx-femoral-neck-cannulated-screw/",
         "record": "scripts/anatomy/verification/record.cjs",
-        "replay": "74.7 秒，MP4 留有首尾画面，共 76.1 秒、2283 帧。整段解码通过。"
+        "replay": "74.7 秒，MP4 留有首尾画面，共 76.1 秒、2283 帧。整段解码通过。",
+        "cameraReview": {
+          "shots": [
+            13,
+            20,
+            21
+          ],
+          "note": "第 13 镜三条导针换道时镜头跟随钻头急移，第 20、21 镜换缝合口时移动过快。改为工具到达工作区才跟随，交接平滑拉回操作中心。",
+          "fps": [
+            59.986,
+            58.312
+          ],
+          "maxIntervalMs": [
+            44.6,
+            123.4
+          ],
+          "screenshots": [
+            26,
+            26
+          ],
+          "videoFrames": 2241,
+          "cameraSamplingHz": 120,
+          "comparison": "镜号、取景中心单步位移前后峰值、二阶差分前后峰值，均为当前取景高度百分比。",
+          "comparisonRows": [
+            [
+              13,
+              1.3326,
+              0.1645,
+              1.3285,
+              0.0247
+            ],
+            [
+              20,
+              1.5751,
+              0.3979,
+              0.4122,
+              0.1682
+            ],
+            [
+              21,
+              2.2056,
+              0.7719,
+              0.7107,
+              0.2564
+            ]
+          ],
+          "evidence": "docs/anatomy-fractures/fx-femoral-neck-cannulated-screw/camera-review/"
+        }
       },
       "blockers": [
         "独立医学审核待完成，重点为切口与复位先后、克氏针兼导针、钉布局和斜面贴合。",

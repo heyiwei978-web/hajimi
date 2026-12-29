@@ -1,0 +1,645 @@
+{
+  "manifest": [
+    {
+      "shot": 13,
+      "title": "沿针空心钻扩孔",
+      "why": "p305",
+      "time": 42.16,
+      "caption": "依次扩孔与退出，骨屑和进深示意",
+      "tools": "空心钻 一 · 反转退出示意",
+      "sha256": "1b90f5c6cc58554e14115da058a0979188e594ec3aae0582e59c98110055934d",
+      "file": "mobile/13-042.16-p305.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "沿针空心钻扩孔",
+      "why": "p335",
+      "time": 42.31,
+      "caption": "依次扩孔与退出，骨屑和进深示意",
+      "tools": "空心钻 二 · 沿导针",
+      "sha256": "24d20416774925c1199f8446ab17d953f0d67b329de47f9c2f586c7852ea7149",
+      "file": "mobile/13-042.31-p335.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "沿针空心钻扩孔",
+      "why": "p360",
+      "time": 42.43,
+      "caption": "依次扩孔与退出，骨屑和进深示意",
+      "tools": "空心钻 二 · 沿导针",
+      "sha256": "e8604bb043f1c239e17bea9d4c574ab20266c56509a3e7d0ff536de68ff2f189",
+      "file": "mobile/13-042.43-p360.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "沿针空心钻扩孔",
+      "why": "mid",
+      "time": 43.13,
+      "caption": "依次扩孔与退出，骨屑和进深示意",
+      "tools": "空心钻 二 · 沿导针",
+      "sha256": "5b34b9296846114ebd0df03b6e1f5d8b16643730fb349b053cb51a53bf9d70d1",
+      "file": "mobile/13-043.13-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "沿针空心钻扩孔",
+      "why": "p610",
+      "time": 43.67,
+      "caption": "依次扩孔与退出，骨屑和进深示意",
+      "tools": "空心钻 二 · 反转退出示意",
+      "sha256": "f45469a193b37d25d88ab2eb0e190755661a0edcb12ba63b155fefdae56e32d6",
+      "file": "mobile/13-043.67-p610.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "沿针空心钻扩孔",
+      "why": "p640",
+      "time": 43.82,
+      "caption": "依次扩孔与退出，骨屑和进深示意",
+      "tools": "空心钻 二 · 反转退出示意",
+      "sha256": "9d17e57f59f514673f6619859a018fbd46bf88ec181336118b43a84bdae13213",
+      "file": "mobile/13-043.82-p640.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "沿针空心钻扩孔",
+      "why": "p667",
+      "time": 43.95,
+      "caption": "依次扩孔与退出，骨屑和进深示意",
+      "tools": "空心钻 三 · 沿导针",
+      "sha256": "90878eab5f406fbb2177c70ab1eafd146cf58e23fb394767df5788b3ffbe9ea0",
+      "file": "mobile/13-043.95-p667.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "沿针空心钻扩孔",
+      "why": "key",
+      "time": 44.02,
+      "caption": "依次扩孔与退出，骨屑和进深示意",
+      "tools": "空心钻 三 · 沿导针",
+      "sha256": "5862db3d25b39d84b27c5c37a761545242e0a214a2c25ae470dc004b5d6143e1",
+      "file": "mobile/13-044.02-key.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "回位与筋膜缝合",
+      "why": "before",
+      "time": 65.11,
+      "caption": "撤除牵开后肌层回位，筋膜缝合和脂肪靠拢示意",
+      "tools": "双拉钩",
+      "sha256": "154ae823186c6bb4910ccf6f1b911b62dfc990b5be50282aa1e704f50389ce73",
+      "file": "mobile/20-065.11-before.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "回位与筋膜缝合",
+      "why": "p305",
+      "time": 65.96,
+      "caption": "撤除牵开后肌层回位，筋膜缝合和脂肪靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "379d5214073244f2762cc4e5ec758218d1aa954a29f478757e8fdbda6df0e3b0",
+      "file": "mobile/20-065.96-p305.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "回位与筋膜缝合",
+      "why": "p335",
+      "time": 66.06,
+      "caption": "撤除牵开后肌层回位，筋膜缝合和脂肪靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "df4968b1bba82e137586461fc8d3769b2cae8bbab0379650caa864f7abc71e5e",
+      "file": "mobile/20-066.06-p335.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "回位与筋膜缝合",
+      "why": "p360",
+      "time": 66.13,
+      "caption": "撤除牵开后肌层回位，筋膜缝合和脂肪靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "47e8e8e68c2a4a3f159964b6b24465bd33abdf37ae035ac4f7e67d5882fb7421",
+      "file": "mobile/20-066.13-p360.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "回位与筋膜缝合",
+      "why": "mid",
+      "time": 66.58,
+      "caption": "撤除牵开后肌层回位，筋膜缝合和脂肪靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "826df6b657a90cc7e1dd6e352a07e338ea014a51336b3f9ed6dbdab6d745081b",
+      "file": "mobile/20-066.58-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "回位与筋膜缝合",
+      "why": "p610",
+      "time": 66.92,
+      "caption": "撤除牵开后肌层回位，筋膜缝合和脂肪靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "4fbf11de7a15bebe0333c22c5101df1098feed35b0dd2a7dff0aa1a817ce8794",
+      "file": "mobile/20-066.92-p610.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "回位与筋膜缝合",
+      "why": "p640",
+      "time": 67.02,
+      "caption": "撤除牵开后肌层回位，筋膜缝合和脂肪靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "8682e32853d2a244f61e5ab426ef540c26e02fdd0d3864bf896100585ad9a0bf",
+      "file": "mobile/20-067.02-p640.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "回位与筋膜缝合",
+      "why": "p667",
+      "time": 67.1,
+      "caption": "撤除牵开后肌层回位，筋膜缝合和脂肪靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "ae20b81e173d7ff5be3adfec37b87430d64e0f0bbb078a88b57852953b574ffb",
+      "file": "mobile/20-067.10-p667.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "回位与筋膜缝合",
+      "why": "after",
+      "time": 68.04,
+      "caption": "撤除牵开后肌层回位，筋膜缝合和脂肪靠拢示意",
+      "tools": "",
+      "sha256": "f157a2354f8cdbc7e5fb860edabdec85081c59cec4191b917bea906097806bc0",
+      "file": "mobile/20-068.04-after.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针缝合",
+      "why": "before",
+      "time": 68.26,
+      "caption": "逐针靠拢皮缘并打结，缝合示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "ea0f2b2d6861714a13bde91a121b351580063cc30bd95c88b0723ae590fd207b",
+      "file": "mobile/21-068.26-before.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针缝合",
+      "why": "p305",
+      "time": 69.14,
+      "caption": "逐针靠拢皮缘并打结，缝合示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "b8548709dc02239941264d7e56e3f111592c1e117d140d460692ab58e6e1910d",
+      "file": "mobile/21-069.14-p305.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针缝合",
+      "why": "p335",
+      "time": 69.24,
+      "caption": "逐针靠拢皮缘并打结，缝合示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "cde0601623e0a3e510db50ebdfdcb057f914c5b0d20cfe40cfc755161b999000",
+      "file": "mobile/21-069.24-p335.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针缝合",
+      "why": "p360",
+      "time": 69.32,
+      "caption": "逐针靠拢皮缘并打结，缝合示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "b209d627e8ccfb19e97493ecddcbbf3e43ff074d4875e89834848f4fc7f7d485",
+      "file": "mobile/21-069.32-p360.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针缝合",
+      "why": "mid",
+      "time": 69.78,
+      "caption": "逐针靠拢皮缘并打结，缝合示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "59cc848db162cadf70f07361171b727d013a88e2d7aa912581e093b088cf15f7",
+      "file": "mobile/21-069.78-mid.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针缝合",
+      "why": "p610",
+      "time": 70.13,
+      "caption": "逐针靠拢皮缘并打结，缝合示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "4ec5ffa795f211fdf0857b3258725fc2608a94e34b987be256b6e989123a9eb4",
+      "file": "mobile/21-070.13-p610.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针缝合",
+      "why": "p640",
+      "time": 70.23,
+      "caption": "逐针靠拢皮缘并打结，缝合示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "259b67bf8e2d891639db936a877e9ceb3145087a3df2204557f9b404fc4d9541",
+      "file": "mobile/21-070.23-p640.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针缝合",
+      "why": "p667",
+      "time": 70.32,
+      "caption": "逐针靠拢皮缘并打结，缝合示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "727797eb6436f44e74a13cd17e3d345b91e3594e7a80838b8a376e1223d1c372",
+      "file": "mobile/21-070.32-p667.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针缝合",
+      "why": "after",
+      "time": 71.29,
+      "caption": "逐针靠拢皮缘并打结，缝合示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "26682a6aebd66f6b3f83db97f8a43b07356d141ef84aa873d72d381804c6cd68",
+      "file": "mobile/21-071.29-after.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74715.6,
+    "writes": 4358,
+    "visibility": [
+      {
+        "ms": 0.1,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 14.3,
+        "time": 0.01,
+        "title": "定位与移位"
+      },
+      {
+        "shot": 2,
+        "ms": 5916.4,
+        "time": 5.91,
+        "title": "仰卧牵引体位"
+      },
+      {
+        "shot": 3,
+        "ms": 8923.1,
+        "time": 8.91,
+        "title": "外侧小切口"
+      },
+      {
+        "shot": 4,
+        "ms": 12080.1,
+        "time": 12.06,
+        "title": "分离皮下脂肪"
+      },
+      {
+        "shot": 5,
+        "ms": 15067.1,
+        "time": 15.06,
+        "title": "提起与切开筋膜"
+      },
+      {
+        "shot": 6,
+        "ms": 18067,
+        "time": 18.06,
+        "title": "钝性分离与牵开"
+      },
+      {
+        "shot": 7,
+        "ms": 21316.8,
+        "time": 21.31,
+        "title": "牵引纠正短缩"
+      },
+      {
+        "shot": 8,
+        "ms": 24516.6,
+        "time": 24.51,
+        "title": "旋转纠正与对位"
+      },
+      {
+        "shot": 9,
+        "ms": 29016.2,
+        "time": 29.01,
+        "title": "临时固定与下方导针"
+      },
+      {
+        "shot": 10,
+        "ms": 32065.6,
+        "time": 32.06,
+        "title": "上方前侧导针"
+      },
+      {
+        "shot": 11,
+        "ms": 35115.5,
+        "time": 35.11,
+        "title": "上方后侧导针"
+      },
+      {
+        "shot": 12,
+        "ms": 38165.7,
+        "time": 38.16,
+        "title": "导针双向复核"
+      },
+      {
+        "shot": 13,
+        "ms": 40666.3,
+        "time": 40.66,
+        "title": "沿针空心钻扩孔"
+      },
+      {
+        "shot": 14,
+        "ms": 45616.1,
+        "time": 45.61,
+        "title": "逐道测深"
+      },
+      {
+        "shot": 15,
+        "ms": 49215.2,
+        "time": 49.21,
+        "title": "下方空心钉"
+      },
+      {
+        "shot": 16,
+        "ms": 52465.6,
+        "time": 52.46,
+        "title": "上前方空心钉"
+      },
+      {
+        "shot": 17,
+        "ms": 55714.8,
+        "time": 55.71,
+        "title": "上后方空心钉"
+      },
+      {
+        "shot": 18,
+        "ms": 58966,
+        "time": 58.96,
+        "title": "依次退出导针"
+      },
+      {
+        "shot": 19,
+        "ms": 62065.5,
+        "time": 62.06,
+        "title": "正位与侧位复核"
+      },
+      {
+        "shot": 20,
+        "ms": 65018.1,
+        "time": 65.01,
+        "title": "回位与筋膜缝合"
+      },
+      {
+        "shot": 21,
+        "ms": 68165.1,
+        "time": 68.16,
+        "title": "皮缘逐针缝合"
+      },
+      {
+        "shot": 22,
+        "ms": 71416.1,
+        "time": 71.41,
+        "title": "髋部完成态"
+      }
+    ],
+    "controlEnd": 74.7,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4357,
+    "fps": 58.312,
+    "target": 30,
+    "metTarget": true,
+    "effectiveFps": 58.314,
+    "firstFrameMs": 14.3,
+    "maxGapMs": 123.4,
+    "p95GapMs": 20,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.9,
+        "seconds": 5.9,
+        "title": "定位与移位",
+        "frames": 354,
+        "fps": 60,
+        "maxGapMs": 19.7
+      },
+      {
+        "number": 2,
+        "start": 5.9,
+        "end": 8.9,
+        "seconds": 3,
+        "title": "仰卧牵引体位",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 3,
+        "start": 8.9,
+        "end": 12.05,
+        "seconds": 3.15,
+        "title": "外侧小切口",
+        "frames": 188,
+        "fps": 59.683,
+        "maxGapMs": 35.2
+      },
+      {
+        "number": 4,
+        "start": 12.05,
+        "end": 15.05,
+        "seconds": 3,
+        "title": "分离皮下脂肪",
+        "frames": 172,
+        "fps": 57.333,
+        "maxGapMs": 59.1
+      },
+      {
+        "number": 5,
+        "start": 15.05,
+        "end": 18.05,
+        "seconds": 3,
+        "title": "提起与切开筋膜",
+        "frames": 165,
+        "fps": 55,
+        "maxGapMs": 105.2
+      },
+      {
+        "number": 6,
+        "start": 18.05,
+        "end": 21.3,
+        "seconds": 3.25,
+        "title": "钝性分离与牵开",
+        "frames": 182,
+        "fps": 56,
+        "maxGapMs": 123.4
+      },
+      {
+        "number": 7,
+        "start": 21.3,
+        "end": 24.5,
+        "seconds": 3.2,
+        "title": "牵引纠正短缩",
+        "frames": 188,
+        "fps": 58.75,
+        "maxGapMs": 56.4
+      },
+      {
+        "number": 8,
+        "start": 24.5,
+        "end": 29,
+        "seconds": 4.5,
+        "title": "旋转纠正与对位",
+        "frames": 266,
+        "fps": 59.111,
+        "maxGapMs": 66.8
+      },
+      {
+        "number": 9,
+        "start": 29,
+        "end": 32.05,
+        "seconds": 3.05,
+        "title": "临时固定与下方导针",
+        "frames": 180,
+        "fps": 59.016,
+        "maxGapMs": 48
+      },
+      {
+        "number": 10,
+        "start": 32.05,
+        "end": 35.1,
+        "seconds": 3.05,
+        "title": "上方前侧导针",
+        "frames": 178,
+        "fps": 58.361,
+        "maxGapMs": 79.1
+      },
+      {
+        "number": 11,
+        "start": 35.1,
+        "end": 38.15,
+        "seconds": 3.05,
+        "title": "上方后侧导针",
+        "frames": 176,
+        "fps": 57.705,
+        "maxGapMs": 90.5
+      },
+      {
+        "number": 12,
+        "start": 38.15,
+        "end": 40.65,
+        "seconds": 2.5,
+        "title": "导针双向复核",
+        "frames": 145,
+        "fps": 58,
+        "maxGapMs": 69.2
+      },
+      {
+        "number": 13,
+        "start": 40.65,
+        "end": 45.6,
+        "seconds": 4.95,
+        "title": "沿针空心钻扩孔",
+        "frames": 292,
+        "fps": 58.99,
+        "maxGapMs": 44.7
+      },
+      {
+        "number": 14,
+        "start": 45.6,
+        "end": 49.2,
+        "seconds": 3.6,
+        "title": "逐道测深",
+        "frames": 215,
+        "fps": 59.722,
+        "maxGapMs": 42.9
+      },
+      {
+        "number": 15,
+        "start": 49.2,
+        "end": 52.45,
+        "seconds": 3.25,
+        "title": "下方空心钉",
+        "frames": 195,
+        "fps": 60,
+        "maxGapMs": 30.1
+      },
+      {
+        "number": 16,
+        "start": 52.45,
+        "end": 55.7,
+        "seconds": 3.25,
+        "title": "上前方空心钉",
+        "frames": 188,
+        "fps": 57.846,
+        "maxGapMs": 115.9
+      },
+      {
+        "number": 17,
+        "start": 55.7,
+        "end": 58.95,
+        "seconds": 3.25,
+        "title": "上后方空心钉",
+        "frames": 193,
+        "fps": 59.385,
+        "maxGapMs": 39.2
+      },
+      {
+        "number": 18,
+        "start": 58.95,
+        "end": 62.05,
+        "seconds": 3.1,
+        "title": "依次退出导针",
+        "frames": 183,
+        "fps": 59.032,
+        "maxGapMs": 89.5
+      },
+      {
+        "number": 19,
+        "start": 62.05,
+        "end": 65,
+        "seconds": 2.95,
+        "title": "正位与侧位复核",
+        "frames": 164,
+        "fps": 55.593,
+        "maxGapMs": 82.1
+      },
+      {
+        "number": 20,
+        "start": 65,
+        "end": 68.15,
+        "seconds": 3.15,
+        "title": "回位与筋膜缝合",
+        "frames": 166,
+        "fps": 52.698,
+        "maxGapMs": 65.7
+      },
+      {
+        "number": 21,
+        "start": 68.15,
+        "end": 71.4,
+        "seconds": 3.25,
+        "title": "皮缘逐针缝合",
+        "frames": 191,
+        "fps": 58.769,
+        "maxGapMs": 49.2
+      },
+      {
+        "number": 22,
+        "start": 71.4,
+        "end": 74.7,
+        "seconds": 3.3,
+        "title": "髋部完成态",
+        "frames": 196,
+        "fps": 59.394,
+        "maxGapMs": 56.9
+      }
+    ]
+  }
+}
