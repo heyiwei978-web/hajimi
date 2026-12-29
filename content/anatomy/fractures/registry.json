@@ -1086,7 +1086,7 @@
       "status": "半成品-待结构",
       "shotCount": 21,
       "duration": 73.99,
-      "pr": null,
+      "pr": "https://github.com/heyiwei978-web/hajimi/pull/277",
       "dependency": "只有骨骼",
       "dataset": "BP3D4",
       "parts": [
@@ -1177,7 +1177,7 @@
         }
       ],
       "checks": {
-        "ci": "等待草稿检查",
+        "ci": "内容提交 b61d8032 的 Vercel pending。目标分支不触发主干 CI，未标完成。",
         "geometry": {
           "sampleCount": 1970,
           "pairSamples": 120255,
