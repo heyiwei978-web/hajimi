@@ -11,8 +11,9 @@ const presets = [
   ['spine', '脊柱', p => p.region === 'spine' || p.id === 'FMA16202'],
   ['thorax', '胸廓与肩带', p => ['thorax','shoulder','spine'].includes(p.region)],
   ['upper', '肩带与双臂', p => p.stage === 'upper' || p.region === 'shoulder'],
-  ['leftarm', '左上肢', p => (p.stage === 'upper' || p.region === 'shoulder') && p.side !== 'right'],
-  ['rightarm', '右上肢', p => (p.stage === 'upper' || p.region === 'shoulder') && p.side !== 'left'],
+  ['leftarm', '左上肢', p => (p.stage === 'upper' || p.region === 'shoulder') && p.side === 'left'],
+  ['rightarm', '右上肢', p => (p.stage === 'upper' || p.region === 'shoulder') && p.side === 'right'],
+  ['hands', '双手与成组血管', p => p.region === 'hand'],
   ['lefthand', '左手', p => p.region === 'hand' && p.side === 'left'],
   ['righthand', '右手', p => p.region === 'hand' && p.side === 'right'],
   ['head', '头颈', p => p.stage === 'head' || p.joint === 'cervical'],
@@ -80,6 +81,24 @@ function frame(list) {
   return {center, width: Math.hypot(width, depth) * 1.08, height: height * 1.11};
 }
 
+// Limit the initial camera to the adjacent ends. This is only a framing
+// heuristic and never enters any mesh, measurement or motion transform.
+function groupFrame(group,byId) {
+  const joint = group.id.split('-')[0];
+  const slice = (id,lower,fraction) => {
+    const [lo,hi] = byId.get(id).bounds.map(v => v.slice());
+    const span = hi[1] - lo[1];
+    if (lower) hi[1] = lo[1] + span*fraction;
+    else lo[1] = hi[1] - span*fraction;
+    return {bounds:[lo,hi]};
+  };
+  const proximal = group.proximal.map(k => slice(k,true,
+    joint === 'hip' || joint === 'shoulder' ? 1 : .32));
+  const distal = group.distal.map(k => slice(k,false,joint === 'wrist' ? 1 : .35));
+  const context = group.context.map(k => slice(k,true,joint === 'wrist' ? .32 : 1));
+  return frame([...proximal,...distal,...context]);
+}
+
 function marker(id, name, u, v) {
   const mark = $('marker');
   mark.hidden = true;
@@ -121,7 +140,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   $('wholeAtlas').setAttribute('aria-pressed','true');
   const response = await fetch(config.url);
   if (!response.ok) throw new Error('No catalogue');
-  const {parts, packs} = await response.json();
+  const {parts, packs, joints = []} = await response.json();
   const byId = new Map(parts.map(p => [p.id, p]));
   const regions = presets.filter(([id,,test]) => {
     if (['trunk','spine','thorax','upper','leftarm','rightarm','head','organs'].includes(id)) {
@@ -130,6 +149,12 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     }
     return parts.some(test);
   });
+  const grouping = new Map();
+  for (const group of joints) {
+    const members = new Set([...group.proximal,...group.distal,...group.context]);
+    regions.push([group.id,group.zh + ' · 骨组',p => members.has(p.id)]);
+    grouping.set(group.id, group);
+  }
   const initial = byId.get(params.get('structure'));
   const area = $('bodyRegion'), depth = $('bodyDepth');
   const events = $('stageStatus'), info = $('modelInfo'), canvas = $('volume');
@@ -169,10 +194,16 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   $('finishNote').textContent = '教学材质 · 肌肉纹理按形状主轴示意 · 待医学审核';
   $('orientation').textContent = '分区图谱';
   $('membrane').textContent = '膜';
+  $('cartilage').textContent = '软骨与椎间盘';
   $('focusKnee').textContent = '聚焦所选结构';
   $('textOnly').querySelector('div').hidden = true;
   const buttons = [...$('layers').querySelectorAll('button')];
   const search = new Map(parts.map(p => [p.id, [p.zh,p.en,p.id,p.representation,p.aliases,...p.elements].join(' ').toLowerCase()]));
+  for (const g of joints) {
+    for (const k of [...g.proximal,...g.distal,...g.context]) {
+      search.set(k, search.get(k) + ' ' + g.zh + ' ' + g.id);
+    }
+  }
 
   function list() {
     const query = filter.value.trim().toLowerCase();
@@ -217,7 +248,10 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     $('representation').textContent = p.representation;
     $('elements').textContent = p.elements.join(' · ');
     const notes = [];
-    if (p.held) notes.push('已隔离侧别信息冲突的源片段。');
+    if (grouping.has(area.value)) notes.push('骨组含邻近参照骨，未设置运动轴。可缩小查看整块骨。');
+    if (p.held) notes.push('已隔离位置或侧别冲突的源片段。');
+    if (p.region === 'hand' && p.side === 'both') notes.push('双侧血管共用一个源编号，合并显示。');
+    if (p.stage === 'upper' && p.layer === 'bone') notes.push('臂丛主要分支未收录，手部肌腱不作独立止点标注。');
     if (p.region === 'pelvis' && p.aliases) notes.push('髂骨、坐骨、耻骨与髋臼位于同一髋骨网格，不能单独剥离。');
     if (p.layer === 'muscle') {
       if (mode === 'display') {
@@ -325,7 +359,10 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
         }, (id,u,v) => marker(state.labels && id, byId.get(id)?.zh, u,v),
         () => { orient.value = requestedAngle = 'free'; }, color, byId);
       }
-      if (reset || !box) box = frame(area.value === 'hips' ? regional.filter(p => p.region === 'pelvis') : regional);
+      if (reset || !box) {
+        const group = grouping.get(area.value);
+        box = group ? groupFrame(group,byId) : frame(area.value === 'hips' ? regional.filter(p => p.region === 'pelvis') : regional);
+      }
       const model = {...box, fine:true, regional:true, packs:required, ids};
       await scene.show(model,[...layers],signal,false,false);
       signal.throwIfAborted();
@@ -373,7 +410,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       const test = matches[option.value];
       option.hidden = test ? !regional.some(test) : false;
     }
-    setDepth(name || (area.value === 'organs' ? 'organ' : 'combined'));
+    setDepth(name || (area.value === 'organs' ? 'organ' : grouping.has(area.value) ? 'bone' : 'combined'));
     state.selected = part?.id || null;
     if (part) {
       if (!layers.has(part.layer) || (part.depth && depthLimit && part.depth !== depthLimit)) {
@@ -389,7 +426,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
 
   function where(p) {
     if (p.layer === 'skin') return 'all';
-    if (p.region === 'hand') return p.side + 'hand';
+    if (p.region === 'hand') return p.side === 'both' ? 'hands' : p.side + 'hand';
     if (p.stage === 'upper' && ['left','right'].includes(p.side)) return p.side + 'arm';
     if (p.region === 'pelvis') return 'pelvis';
     if (p.region === 'leg') return p.side + 'leg';

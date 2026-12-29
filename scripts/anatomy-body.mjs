@@ -65,6 +65,33 @@ export function regionalIndex(data, reference) {
   return {parts, packs, review: 'pending', credit: data.credit, license: data.license};
 }
 
+// Only bone selection groups. No joint pivots or movement assumptions.
+export function regionalJoints(data, parts) {
+  if (data.review !== 'pending' || !Array.isArray(data.groups)) throw new Error('Unreviewed grouping');
+  const byId = new Map(parts.map(p => [p.id,p]));
+  const ids = new Set();
+  const groups = [];
+  for (const group of data.groups) {
+    const {id, zh, proximal, distal, context, side, axis, pivot, review} = group;
+    const bones = [...proximal, ...distal, ...context];
+    if (!/^(hip|shoulder|elbow|wrist)-(left|right)$/.test(id) || ids.has(id) ||
+        id.split('-')[1] !== side || !zh?.startsWith(side === 'left' ? '左' : '右') ||
+        !proximal.length || !distal.length || new Set(bones).size !== bones.length ||
+        review !== 'pending' || axis !== null || pivot !== null) throw new Error('Invalid joint ' + id);
+    ids.add(id);
+    // Earlier phases can be reconstructed without subsequent stage anatomy.
+    if (!id.startsWith('hip-') && !parts.some(p => p.stage === 'upper')) continue;
+    if (bones.some(k => byId.get(k)?.side !== side || byId.get(k).layer !== 'bone')) {
+      throw new Error('Unconfirmed side or unknown bone ' + id);
+    }
+    groups.push({id,zh,side,proximal,distal,context});
+  }
+  if (groups.length !== (parts.some(p => p.stage === 'upper') ? 8 : 2)) {
+    throw new Error('Missing joint groups');
+  }
+  return groups;
+}
+
 export function publishRegional(emit, reference) {
   if (!existsSync(new URL('manifest.json', root))) return null;
   const manifest = JSON.parse(read('manifest.json'));
@@ -78,6 +105,9 @@ export function publishRegional(emit, reference) {
     })) throw new Error('Rebuild changed anatomy table ' + stage);
   }
   const index = regionalIndex(manifest, reference);
+  if (existsSync(new URL('joints.json', root))) {
+    index.joints = regionalJoints(JSON.parse(read('joints.json')),index.parts);
+  }
   const url = emit('body-catalog.json', JSON.stringify(index));
   const module = emit('body-study.js', read('../../../js/anatomy-body.mjs'));
   const verification = new URL('r2-verification.json', root);

@@ -108,6 +108,8 @@ def near_areas(parts, raw, models):
     seen = set()
     for item in table("targets"):
         a, b = item["source"], item["target"]
+        if a not in parts or b not in parts:
+            continue
         if (a,b) in seen or parts[a]["layer"] != "muscle" or parts[b]["layer"] not in ("bone","fascia"):
             raise ValueError("Unmapped reference")
         if {parts[a]["side"], parts[b]["side"]} == {"left","right"}:
@@ -147,3 +149,6 @@ if __name__ == "__main__":
         recheck(*content)
     if (ROOT / "targets.tsv").exists() and any(p["stage"] == "trunk" for p in content[0].values()):
         near_areas(*content)
+    if (ROOT / "connections.tsv").exists():
+        from atlas_routes import connections
+        connections(*content, DEST, distance)

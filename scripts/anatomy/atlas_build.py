@@ -9,7 +9,7 @@ import numpy as np
 
 from atlas_geometry import BASE, KINDS, TUBES, gap, mesh, report, write_json, write_rows
 from atlas_relax import counts, metrics, scan, self_count, sizes, solve
-from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load
+from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
 
 STAGES = ("lower", "trunk", "upper", "head", "organs")
@@ -206,6 +206,13 @@ def produce(parts, raw, models, output):
 def build(source, archive, stages, output):
     if output.resolve().is_relative_to(BASE.resolve()):
         raise ValueError("Keep model bytes outside the site checkout")
+    titles = defaultdict(list)
+    for stage in stages:
+        for p in table(stage):
+            titles[p["zh"]].append(p["id"])
+    duplicates = {zh: ids for zh, ids in titles.items() if not zh or len(ids) != 1}
+    if duplicates:
+        raise ValueError(f"Missing or duplicate regional names: {duplicates}")
     parts, raw = load(source, archive, stages)
     print("Pinned sources", len(parts), sum(len(m.faces) for m in raw.values()), flush=True)
     before = scan(parts, raw)

@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {existsSync, readFileSync} from 'node:fs';
 import {createAnatomyModelHandler} from '../api/anatomy-model.js';
 import {checkedBytes, openBundle} from '../js/anatomy-body.mjs';
-import {regionalIndex, publishRegional} from '../scripts/anatomy-body.mjs';
+import {regionalIndex, regionalJoints, publishRegional} from '../scripts/anatomy-body.mjs';
 
 const payload = Buffer.from('regional anatomy transport fixture');
 const sha256 = createHash('sha256').update(payload).digest('hex');
@@ -105,5 +105,35 @@ test('the optional BP3D expansion publishes labels and a controller, never the r
     const copy = structuredClone(manifest);
     bad(copy);
     assert.throws(() => regionalIndex(copy,reference));
+  }
+});
+
+const groupFile = new URL('../content/anatomy/body/joints.json',import.meta.url);
+test('joint membership keeps both sides and their source bones separate without introducing motion', () => {
+  if (!existsSync(groupFile) || !existsSync(file)) return;
+  const data = JSON.parse(readFileSync(groupFile));
+  const {parts} = JSON.parse(readFileSync(file));
+  const upper = parts.some(p => p.stage === 'upper');
+  const groups = regionalJoints(data,parts);
+  assert.equal(groups.length,upper ? 8 : 2);
+  for (const g of groups) {
+    const right = groups.find(h => h.id === g.id.split('-')[0] + '-right');
+    assert.equal(right.proximal.length,g.proximal.length);
+    assert.equal(right.distal.length,g.distal.length);
+    assert.equal(right.context.length,g.context.length);
+    assert.ok(!('axis' in g));
+    assert.ok(!('pivot' in g));
+  }
+  for (const mutate of [
+    g => { g[0].axis = [0,1,0]; },
+    g => { g[0].proximal = g[1].proximal; },
+    g => { g[0].context = g[0].distal; },
+    g => { g[0].distal = ['FMA0']; },
+    g => { g[0].review = 'approved'; },
+    g => { g.shift(); }
+  ]) {
+    const copy = structuredClone(data);
+    mutate(copy.groups);
+    assert.throws(() => regionalJoints(copy,parts));
   }
 });
