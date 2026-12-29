@@ -11,6 +11,7 @@ import {MODULES, SITE_BRAND} from '../config/site-modules.mjs';
 import {renderWorkspaceNav, writeBuiltNavigation} from './navigation-build.mjs';
 import {writeBuiltDepartmentPages} from './department-build.mjs';
 import {assetDigest, writeAssetVersions} from './asset-versions.mjs';
+import {writeDiseases} from './disease-pages.mjs';
 import {writeSiteSearch} from './site-search-build.mjs';
 import {copyPdfjsAssets, writePinyinRuntime} from './pdfjs-build.mjs';
 import {RECORD_TEMPLATES_ENABLED} from '../config/record-templates.mjs';
@@ -143,6 +144,7 @@ export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_
   publishLimbAtlas(directory,'upper',{assetBaseUrl});
   // Written before asset versioning so /search and /materials/library pick up content-hashed URLs.
   const search=writeSiteSearch(directory,manifest,clinical?.publication.published);
+  writeDiseases(directory);
   writePinyinRuntime(directory);
   const pdfjs=copyPdfjsAssets(directory);
   writeBuiltNavigation(directory,{recordsEnabled});

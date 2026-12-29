@@ -1,0 +1,147 @@
+.dx-main {
+  --dx-reading: 18px;
+  scroll-margin-top: 80px;
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 20px 0 64px;
+  color: var(--ds-text);
+  overflow-wrap: anywhere;
+}
+.dx-main[data-size="20"] { --dx-reading: 20px }
+.dx-main[data-size="22"] { --dx-reading: 22px }
+.dx-main :is(h1,h2,p,dl,dd,ul) { margin: 0 }
+.dx-main :is(h1,h2,strong) { color: var(--ds-ink); line-height: 1.4 }
+.dx-main h1 { font-size: clamp(28px, 3vw, 36px); letter-spacing: .015em }
+.dx-main h2 { font-size: calc(var(--dx-reading) + 2px) }
+.dx-main a { color: var(--ds-blue); text-decoration: none }
+.dx-main button { border: 0; cursor: pointer; color: var(--ds-blue-strong); background: none }
+.dx-main :is(button,a,select,input):focus-visible { outline: 2px solid var(--ds-blue); outline-offset: 2px }
+.dx-main svg { flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.dx-top,.dx-meta,.dx-caption,.dx-size,.dx-books,.dx-field,.dx-category {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dx-top { justify-content: space-between; margin-bottom: 18px }
+#dxBack { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600 }
+#dxBack:hover { text-decoration: underline }
+.dx-size { background: var(--ds-surface); padding: 3px; border: 1px solid var(--ds-line); border-radius: 12px; gap: 2px }
+.dx-size button { min-width: 42px; min-height: 36px; padding: 5px 10px; font-size: 14px; border-radius: 8px }
+.dx-size button[aria-pressed="true"],.dx-reset:hover { background: var(--ds-blue-50); font-weight: 700 }
+.dx-intro { position: relative }
+.dx-intro p,#dxCount,#dxEmpty p { color: var(--ds-muted); margin-top: 6px; font-size: 16px }
+.dx-search,#dxEmpty,#dxSections section,.dx-toc,#dxGroups ul {
+  border: 1px solid var(--ds-line);
+  border-radius: 16px;
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-xs);
+}
+.dx-search {
+  margin-top: 24px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto;
+  gap: 14px;
+  font-size: 16px;
+}
+.dx-field,.dx-category select {
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 10px;
+}
+.dx-field svg { color: var(--ds-blue) }
+.dx-field:focus-within { border-color: var(--ds-blue); box-shadow: var(--ds-ring) }
+.dx-field input { min-width: 0; flex: 1; border: none; color: var(--ds-ink); background: none; padding: 8px 0 }
+.dx-field input::placeholder { color: var(--ds-muted) }
+.dx-category { min-width: 0; font-weight: 600 }
+.dx-category select { flex: 1; font-weight: 400; cursor: pointer }
+.dx-reset { padding: 0 14px; border-radius: 10px; font-weight: 600 }
+#dxCount { margin: 22px 0 16px }
+#dxGroups { display: grid; gap: 28px }
+#dxGroups h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 12px }
+#dxGroups h2::before { content: ""; width: 4px; height: 1em; background: var(--ds-blue); border-radius: 3px }
+#dxGroups h2 span { font-size: 14px; font-weight: 400; color: var(--ds-muted) }
+#dxGroups ul { list-style: none; padding: 8px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px }
+#dxGroups a { display: block; position: relative; padding: 16px 38px 16px 16px; border-radius: 10px; height: 100% }
+#dxGroups a::after { content: "›"; font-size: 26px; position: absolute; right: 16px; top: 50%; transform: translateY(-50%) }
+#dxGroups a:hover,.dx-toc a:hover { background: var(--ds-blue-50) }
+#dxGroups strong { display: block; font-size: var(--dx-reading) }
+.dx-caption { color: var(--ds-muted); font-size: 14px; margin-top: 6px; flex-wrap: wrap; gap: 2px 12px }
+.dx-caption span + span { color: var(--ds-blue-strong) }
+#dxEmpty { padding: 48px 20px; text-align: center }
+#dxDetail .dx-intro { padding-right: 190px }
+.dx-meta { flex-wrap: wrap; margin-bottom: 10px; font-weight: 600; color: var(--ds-blue-strong) }
+.dx-badge { font-size: 14px; border-radius: 8px; padding: 4px 10px; background: var(--ds-blue-100) }
+#dxAliases,#dxEnglish { font-size: var(--dx-reading) }
+#dxAliases { color: var(--ds-text) }
+.dx-main .dx-books {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: fit-content;
+  min-height: 46px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: var(--ds-blue);
+  color: var(--ds-surface);
+  font-weight: 600;
+}
+.dx-main .dx-books:hover { background: var(--ds-blue-strong) }
+.dx-layout { margin-top: 24px; display: grid; align-items: start; grid-template-columns: 226px minmax(0,1fr); gap: 24px }
+.dx-toc {
+  position: sticky;
+  top: 92px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  padding: 10px;
+  z-index: 2;
+}
+.dx-toc a { padding: 10px 14px; font-size: 16px; color: var(--ds-text); border-radius: 10px; white-space: nowrap }
+.dx-toc a[aria-current] { background: var(--ds-blue-50); color: var(--ds-blue-strong); font-weight: 700 }
+#dxSections { display: grid; gap: 16px; font-size: var(--dx-reading) }
+#dxSections section { padding: 24px 28px; scroll-margin-top: 92px; break-inside: avoid }
+#dxSections section:target { border-color: var(--ds-line-strong); box-shadow: var(--ds-ring) }
+#dxSections h2 { margin-bottom: 10px }
+#dxSections p,.dx-fields dd { color: var(--ds-muted) }
+.dx-fields { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; padding-top: 14px }
+.dx-fields dt { font-size: .9em }
+.dx-operation { display: block; margin-bottom: 6px }
+.dx-imaging { border: 1px dashed var(--ds-line-strong); border-radius: 10px; padding: 24px 12px; text-align: center }
+.dx-imaging p { margin-top: 6px }
+@media (max-width: 1000px) {
+  #dxGroups ul,.dx-fields { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .dx-layout { grid-template-columns: 184px minmax(0,1fr); gap: 16px }
+}
+@media (max-width: 720px) {
+  .dx-main { width: calc(100% - 32px); padding: 12px 0 32px }
+  .dx-top { margin-bottom: 14px }
+  .dx-size button { padding-inline: 6px }
+  .dx-search { margin-top: 16px; padding: 12px; grid-template-columns: minmax(0,1fr) auto; gap: 10px }
+  .dx-field { grid-column: 1/-1; padding: 0 10px; gap: 8px }
+  .dx-field input::placeholder { font-size: 14px }
+  #dxGroups { gap: 22px }
+  #dxGroups ul { grid-template-columns: minmax(0,1fr); padding: 4px 8px }
+  #dxGroups li + li { border-top: 1px solid var(--ds-line) }
+  #dxGroups a { padding-left: 10px }
+  #dxDetail .dx-intro { padding-right: 0 }
+  .dx-meta { gap: 8px }
+  .dx-main .dx-books { position: static; margin-top: 14px }
+  .dx-layout { display: block; margin-top: 18px }
+  .dx-toc { top: 57px; flex-direction: row; overflow-x: auto; border-radius: 12px; padding: 4px }
+  .dx-toc a { padding-inline: 10px }
+  #dxSections { margin-top: 12px; gap: 12px }
+  #dxSections section { padding: 18px; scroll-margin-top: 128px }
+}
+@media print {
+  .dx-main { width: 100%; --dx-reading: 12pt }
+  .dx-main[data-size] { --dx-reading: 12pt }
+  .dx-top,.dx-search,.dx-main .dx-books,.dx-toc { display: none }
+  .dx-layout { display: block }
+  #dxDetail .dx-intro { padding-right: 0 }
+}
