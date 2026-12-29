@@ -12,9 +12,9 @@
       "region": "髋部",
       "side": "右",
       "disease": "股骨颈骨折",
-      "status": "未开始",
-      "shotCount": 0,
-      "duration": 0,
+      "status": "待医学审核",
+      "shotCount": 22,
+      "duration": 74.7,
       "pr": null,
       "dependency": "结构齐全",
       "dataset": "UM",
@@ -32,46 +32,152 @@
       "reviewItems": [
         {
           "subject": "Garden 名称及移位主体",
-          "shots": []
+          "shots": [
+            1,
+            2
+          ],
+          "detail": "01–02　Garden 分类名称、移位形态、程度与血供位置示意。"
         },
         {
           "subject": "牵引与旋转对位",
-          "shots": []
+          "shots": [
+            2,
+            7,
+            8
+          ],
+          "detail": "02、07–08　仰卧牵引、旋转与对位的顺序和幅度。"
         },
         {
           "subject": "体位、外侧入路及层次",
-          "shots": []
+          "shots": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "detail": "03–06　外侧小切口范围、层次与肌间隙；入路与闭合复位在此分段讲解，先后顺序待核。"
         },
         {
           "subject": "临时固定及导针先后",
-          "shots": []
+          "shots": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "detail": "09–12　克氏针临时固定、导针先后及针尖位置。"
         },
         {
           "subject": "钉数与倒三角布局",
-          "shots": []
+          "shots": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "detail": "09–18　三枚导针和螺钉的倒三角布局、规格与数量。"
         },
         {
           "subject": "入点、角度和深度",
-          "shots": []
+          "shots": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "detail": "13–18　扩孔、测深、螺纹长度和入点、方向、深度、退针方式。平底钉尾只在外周接触斜面，需复核间隙。"
         },
         {
           "subject": "透视投照及判读",
-          "shots": []
+          "shots": [
+            7,
+            8,
+            12,
+            19
+          ],
+          "detail": "07–08、12、19　正侧投影、对位与复核判定。"
         },
         {
           "subject": "关闭次序",
-          "shots": []
+          "shots": [
+            20,
+            21,
+            22
+          ],
+          "detail": "20–22　肌层回位、筋膜与皮肤关闭顺序及完成态。"
         }
       ],
       "checks": {
-        "ci": "未触发",
-        "geometry": null,
-        "desktopFps": null,
-        "mobileFps": null,
-        "bytes": null,
-        "evidence": null
+        "ci": "目标分支不触发主干 CI，待核对预览检查",
+        "geometry": {
+          "sampleCount": 2056,
+          "pairSamples": 109147,
+          "hz": 24,
+          "extraActionTimes": 151,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 9463,
+          "baseline": 4112,
+          "requiredObserved": 70,
+          "forbiddenHits": 0,
+          "scope": "仅限采样可见网格的异实体表面。详见 geometry/report.json 和 contacts.csv。"
+        },
+        "desktopFps": 59.986,
+        "mobileFps": 59.999,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          45.6,
+          33.7
+        ],
+        "screenshots": [
+          54,
+          54
+        ],
+        "bytes": 13887,
+        "sharedBytes": 96738,
+        "newModelBytes": 0,
+        "modelTransfer": 4494388,
+        "transfer": 6059746,
+        "evidence": "docs/anatomy-fractures/fx-femoral-neck-cannulated-screw/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.7 秒，MP4 留有首尾画面，共 76.1 秒、2283 帧。整段解码通过。"
       },
-      "blockers": []
+      "blockers": [
+        "独立医学审核待完成，重点为切口与复位先后、克氏针兼导针、钉布局和斜面贴合。",
+        "Node 22 全仓单测及 Windows 浏览器复制用例有既有失败，分支不运行主干 CI，未标记完成。"
+      ],
+      "approved": false,
+      "quality": "教学预览。尚未达到全仓门禁及独立医学审核，桌面帧率略低于目标。",
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "scalpel",
+        "forceps",
+        "separator",
+        "hook",
+        "needle-holder",
+        "traction",
+        "k-wire",
+        "guide",
+        "drill",
+        "gauge",
+        "driver",
+        "cannulated",
+        "projection"
+      ],
+      "renderNotes": [
+        "局部五种软组织用独立几何。植入镜骨块透明度降至 0.34，骨盆 0.27、股骨头软骨 0.62，显示骨内器械。",
+        "血肿 0.67，骨膜翻边 0.87，旋股血管 0.92。程序化金属反射与三点光，PCF 软阴影，接触遮蔽。",
+        "近景为切口深度压缩的局部放大示意，未模拟完整肢体通过肌间隙的连续通道。"
+      ],
+      "preview": "/anatomy?procedure=fx-femoral-neck-cannulated-screw"
     },
     {
       "queue": 2,
@@ -819,5 +925,11 @@
       },
       "blockers": []
     }
-  ]
+  ],
+  "materials": "content/anatomy/fractures/instruments.json",
+  "tests": {
+    "unit": "Node 22 外置资源基线 532/533，首轮 553/554，均仅临时目录复制异常。后续新增线尾用例，22/22 定向通过。",
+    "browser": "基线与首例 144/150，6 项已有 Windows 复制换行差异。另测首例 2/2。",
+    "tha": "基线 59.159/59.407 fps，扩展后 59.202/59.407，调整进度文字后并行测试时 57.670/59.482。24 镜双端，详见 docs/anatomy-fractures/tha/。"
+  }
 }
