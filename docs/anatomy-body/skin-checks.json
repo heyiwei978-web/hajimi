@@ -1,0 +1,22 @@
+{
+  "id": "FMA7163",
+  "components": 1,
+  "triangles": 203382,
+  "isVolume": true,
+  "selfIntersections": 0,
+  "sourceEqualsDisplay": true,
+  "screened": 1236,
+  "before": 165,
+  "after": 165,
+  "layers": {
+    "bone": 22,
+    "muscle": 60,
+    "tendon": 2,
+    "fascia": 2,
+    "vessel": 40,
+    "cartilage": 7,
+    "soft": 28,
+    "ligament": 4
+  },
+  "review": "pending"
+}

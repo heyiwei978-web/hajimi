@@ -37,7 +37,7 @@
 技术分支单独可用左腿镜像。全身分层入口只在相应的数据分支提供清单之后出现。以 Node 22、Python 3.12 和 `scripts/anatomy/requirements.txt` 中的版本为参考。分区管线需要 numpy、scipy、trimesh、libigl、rtree、networkx、fast-simplification、Pillow、manifold3d。无新增 npm 依赖。
 
 1. 将 BodyParts3D 4.0 官方 IS-A 的 `isa_parts_list_e.txt`、`isa_element_parts.txt` 和 `isa_BP3D_4.0_obj_99.zip` 放在同一源目录。与原始清单逐项核验 SHA-256 后才读取 OBJ。保留 FMA、BP、FJ 和每个文件的来源与摘要，源版本不一致即拒绝。
-2. 在仓库根运行 `python scripts/anatomy/atlas_build.py --source "<源目录>" --output "<仓库外的输出目录>" --through lower`。按工作副本已收录的范围选择 lower、trunk、upper、head 或 organs。可用 `--archive` 单独指定压缩包路径。
+2. 在仓库根运行 `python scripts/anatomy/atlas_build.py --source "<源目录>" --output "<仓库外的输出目录>" --through lower`。主版可按累积范围选择 lower、trunk、upper、head、organs、surface 或 neuro。可用 `--archive` 单独指定压缩包路径。
 3. 查看 `content/anatomy/body/manifest.json`、双语表、隔离记录和 `docs/anatomy-body/` 的重测结果。展示面把肌肉与固定骨面、管壁及较小肌肉的交界作局部布尔修整。仅在拷贝上尝试闭合、去自交、留出亚毫米间距。校验转换到米后的 float32 数据。拒绝体积严重变化、自交增加或主要连通分量明显受损的结果，保留未解问题。技术阈值不代表医学许可，不能通过减少交叉推断体积正确。
 4. GLB 原文与无损传输编码逐包往返核验，仓库外 `objects/` 中的文件按清单的 `key` 对应 R2。部署构建只输出目录和加载代码。运行时同源只读接口仅访问 `assets.wdyxzl.icu/anatomy/v1/` 下列入清单的对象，校验字节数与 SHA-256，不转发凭证、不跟随重定向。没有改 CSP、上传接口或生产配置。
 5. 打开 `/anatomy?atlas=whole`，用「本地包」选择本轮输出的 `.a3d` 即可逐区读取。仅使用与当前目录匹配的压缩字节，不读取文件内脚本或标签。分包缺失时目录仍能查阅，在线预览需遵守原有的登录限制。
@@ -190,3 +190,21 @@
 - [授权](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)与改编说明已同步到 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md)。范围与术语核对见[面部](https://www.kenhub.cn/library/jie-pou-xue/mian-bu)、[咀嚼肌](https://www.kenhub.com/en/library/anatomy/the-muscles-of-mastication)、[背部](https://www.kenhub.com/en/library/anatomy/overview-of-back-muscles)、[腹直肌](https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle)、[膈](https://www.kenhub.com/en/library/anatomy/diaphragm)、[肺](https://www.kenhub.com/en/library/anatomy/the-lung)及[逐项参考表](../../content/anatomy/body/comparison/target-references.json)。
 
 03:05　**第 7 轮 · 肋间肌与肋骨**。首版会让两组肋间肌与最上或最下肋骨的 10 个大间距增加，已放弃。保留相关端部，改在[核对后的 21 对交界](rib-interfaces.csv)修整展示面。肌骨 72→51，其他三类 31/14/586 不变。只更新两份肌肉展示包。与各自源面相比，两组肋间肌估算体积保留 91.63% 和 90.49%，自交从 0/10 降到 0/5。460 组邻域复查仍有 29 组超过 2 mm，无新增。逐个 GLB 复算、313 条路径重查、胸廓和全身等 4 组视图三档窗口通过。主版 51,767,841 字节，含独立对照共 128,614,174 字节，净增 133,262 字节。
+
+03:17　**第 8 轮 · 体表和颅脑**。补入 4.0 整体皮肤、脑与腔隙 96 项及双眼前房、泪湖 4 项。体表新增 1 包 1,483,547 字节，脑和眼部新增 18 包 3,053,570 字节。已核对此前所有 200 个主版 GLB 和传输包的摘要均未变化。主版 1,237 项、219 包、56,304,958 字节，含对照累计 1,513 项、356 包、133,151,291 字节。四类对数仍为 31/51/14/586。44 项解剖单测、10 组视图三档窗口、分层剥开、中脑水管检索与单显、GLB 复算均通过。
+
+**体表与骨架**　[正面](surface/1440-front.jpg) · [侧面](surface/1440-lateral.jpg) · [背面](surface/1440-back.jpg) · [斜 45°](surface/1440-quarter.jpg) · [手机](surface/390-page.jpg)
+
+**脑与脑室**　[正面](brain-organ/1440-front.jpg) · [侧面](brain-organ/1440-lateral.jpg) · [背面](brain-organ/1440-back.jpg) · [斜 45°](brain-organ/1440-quarter.jpg) · [手机](brain-organ/390-page.jpg)
+
+**大脑表面**　[正面](cortex-organ/1440-front.jpg) · [侧面](cortex-organ/1440-lateral.jpg) · [背面](cortex-organ/1440-back.jpg) · [斜 45°](cortex-organ/1440-quarter.jpg) · [手机](cortex-organ/390-page.jpg)
+
+**大脑深部与间脑**　[正面](core-organ/1440-front.jpg) · [侧面](core-organ/1440-lateral.jpg) · [背面](core-organ/1440-back.jpg) · [斜 45°](core-organ/1440-quarter.jpg) · [手机](core-organ/390-page.jpg)
+
+**脑干与小脑**　[正面](brainstem-organ/1440-front.jpg) · [侧面](brainstem-organ/1440-lateral.jpg) · [背面](brainstem-organ/1440-back.jpg) · [斜 45°](brainstem-organ/1440-quarter.jpg) · [手机](brainstem-organ/390-page.jpg)
+
+**脑室系统**　[正面](ventricles-organ/1440-front.jpg) · [侧面](ventricles-organ/1440-lateral.jpg) · [背面](ventricles-organ/1440-back.jpg) · [斜 45°](ventricles-organ/1440-quarter.jpg) · [手机](ventricles-organ/390-page.jpg)
+
+- 全身组合默认不加载体表和内脏类模型。体表与骨架视图默认用 24% 不透明度显示独立表面，可[剥开](surface/390-peeled.jpg)。[皮肤检查](skin-checks.json)确认 203,382 个三角面、单一闭合体、未检出自交。逐项与其余 1,236 个结构比较，源面及展示面均有 [165 项相交](skin-contacts.csv)，其中骨面 22 项。未按皮肤轮廓修改任何骨、肌肉或管道。该表面不能用于体表定位。
+- [全部器官层](organ-surfaces.csv)现有 173 项，9 项未闭合、41 项有自交，9 项包括同分量自交。[535 对交会](organ-contacts.csv)包含组织和腔隙铸型，均原样记录。新增 8 组[表面邻域](organ-adjacencies.csv)，均有交会。不能据此确认腔隙相通。源编号左右相反的上丘臂、小脑幕单侧片段未收录。通用终纹未推断侧别。来源不明或有瑕疵的表面单列[缺项](../../content/anatomy/body/gaps.tsv)和[隔离依据](../../content/anatomy/body/fragment-review.json)。
+- 命名与范围核对见[神经解剖](https://www.kenhub.cn/library/jie-pou-xue/shen-jing-jie-pou-xue)、[间脑](https://www.kenhub.cn/library/jie-pou-xue/jian-nao)、[大脑表面](https://www.kenhub.com/en/library/anatomy/topography-of-the-cerebral-hemispheres)、[脑干](https://www.kenhub.com/en/library/anatomy/the-brainstem)、[脑室](https://www.kenhub.com/en/library/anatomy/lateral-ventricles)、[泪器](https://www.kenhub.com/en/library/anatomy/lacrimal-apparatus)。脑和腔隙按区域归入可单独开关的器官层。大脑深部视图默认将双侧大脑白质调至 16% 不透明度。

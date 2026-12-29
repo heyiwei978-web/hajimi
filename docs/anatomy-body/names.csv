@@ -1135,3 +1135,104 @@ FMA15571,右输尿管,right ureter,right,organ,renal,urinary,FJ3146,待医学审
 FMA7205,左肾,left kidney,left,organ,renal,urinary,FJ3145,待医学审核
 FMA7204,右肾,right kidney,right,organ,renal,urinary,FJ3147,待医学审核
 FMA15900,膀胱,urinary bladder,midline,organ,renal,urinary,FJ3149,待医学审核
+FMA7163,全身体表（皮肤）,skin,both,skin,surface,,FJ2810,待医学审核
+FMA72669,右角回,right angular gyrus,right,organ,cortex,,FJ1733,待医学审核
+FMA72670,左角回,left angular gyrus,left,organ,cortex,,FJ1732,待医学审核
+FMA72717,右扣带回,right cingulate gyrus,right,organ,cortex,,FJ1740,待医学审核
+FMA72718,左扣带回,left cingulate gyrus,left,organ,cortex,,FJ1739,待医学审核
+FMA72657,右额下回,right inferior frontal gyrus,right,organ,cortex,,FJ1745,待医学审核
+FMA72658,左额下回,left inferior frontal gyrus,left,organ,cortex,,FJ1744,待医学审核
+FMA72687,右颞下回,right inferior temporal gyrus,right,organ,cortex,,FJ1747,待医学审核
+FMA72688,左颞下回,left inferior temporal gyrus,left,organ,cortex,,FJ1746,待医学审核
+FMA72977,右岛叶,right insula,right,organ,cortex,,FJ1749,待医学审核
+FMA72978,左岛叶,left insula,left,organ,cortex,,FJ1748,待医学审核
+FMA72689,右梭状回,right fusiform gyrus,right,organ,cortex,,FJ1784,待医学审核
+FMA72690,左梭状回,left fusiform gyrus,left,organ,cortex,,FJ1783,待医学审核
+FMA72705,右海马旁回,right parahippocampal gyrus,right,organ,cortex,,FJ1786,待医学审核
+FMA72706,左海马旁回,left parahippocampal gyrus,left,organ,cortex,,FJ1785,待医学审核
+FMA72655,右额中回,right middle frontal gyrus,right,organ,cortex,,FJ1788,待医学审核
+FMA72656,左额中回,left middle frontal gyrus,left,organ,cortex,,FJ1787,待医学审核
+FMA72685,右颞中回,right middle temporal gyrus,right,organ,cortex,,FJ1790,待医学审核
+FMA72686,左颞中回,left middle temporal gyrus,left,organ,cortex,,FJ1789,待医学审核
+FMA72975,右枕叶,right occipital lobe,right,organ,cortex,,FJ1792,待医学审核
+FMA72976,左枕叶,left occipital lobe,left,organ,cortex,,FJ1791,待医学审核
+FMA256194,眶回（源分组）,orbital gyrus,both,organ,cortex,,FJ1793 FJ1794,待医学审核
+FMA72665,右中央后回,right postcentral gyrus,right,organ,cortex,,FJ1798,待医学审核
+FMA72666,左中央后回,left postcentral gyrus,left,organ,cortex,,FJ1797,待医学审核
+FMA72661,右中央前回,right precentral gyrus,right,organ,cortex,,FJ1801,待医学审核
+FMA72662,左中央前回,left precentral gyrus,left,organ,cortex,,FJ1800,待医学审核
+FMA72653,右额上回,right superior frontal gyrus,right,organ,cortex,,FJ1834,待医学审核
+FMA72654,左额上回,left superior frontal gyrus,left,organ,cortex,,FJ1833,待医学审核
+FMA72671,右顶上小叶,right superior parietal lobule,right,organ,cortex,,FJ1836,待医学审核
+FMA72672,左顶上小叶,left superior parietal lobule,left,organ,cortex,,FJ1835,待医学审核
+FMA72800,右颞上回前部,anterior part of right superior temporal gyrus,right,organ,cortex,,FJ1838,待医学审核
+FMA72801,左颞上回前部,anterior part of left superior temporal gyrus,left,organ,cortex,,FJ1837,待医学审核
+FMA72804,右颞上回后部,posterior part of right superior temporal gyrus,right,organ,cortex,,FJ1840,待医学审核
+FMA72805,左颞上回后部,posterior part of left superior temporal gyrus,left,organ,cortex,,FJ1839,待医学审核
+FMA72667,右缘上回,right supramarginal gyrus,right,organ,cortex,,FJ1842,待医学审核
+FMA72668,左缘上回,left supramarginal gyrus,left,organ,cortex,,FJ1841,待医学审核
+FMA260791,右大脑半球白质,white matter of right cerebral hemisphere,right,organ,core,,FJ1806,待医学审核
+FMA260794,左大脑半球白质,white matter of left cerebral hemisphere,left,organ,core,,FJ1758,待医学审核
+FMA86464,胼胝体,corpus callosum,midline,organ,core,,FJ1742,待医学审核
+FMA61961,前连合,anterior commissure,midline,organ,core,,FJ1734,待医学审核
+FMA62072,后连合,posterior commissure,midline,organ,core,,FJ1799,待医学审核
+FMA72906,右内囊,right internal capsule,right,organ,core,,FJ1751,待医学审核
+FMA72907,左内囊,left internal capsule,left,organ,core,,FJ1750,待医学审核
+FMA61970,穹窿连合,commissure of fornix of forebrain,midline,organ,core,,FJ1741,待医学审核
+FMA72924,右穹窿,right fornix of forebrain,right,organ,core,,FJ1804,待医学审核
+FMA72925,左穹窿,left fornix of forebrain,left,organ,core,,FJ1756,待医学审核
+FMA72713,右海马,right hippocampus,right,organ,core,,FJ1807,待医学审核
+FMA72714,左海马,left hippocampus,left,organ,core,,FJ1759,待医学审核
+FMA72826,右尾状核,right caudate nucleus,right,organ,core,,FJ1802,待医学审核
+FMA72827,左尾状核,left caudate nucleus,left,organ,core,,FJ1754,待医学审核
+FMA72828,右壳核,right putamen,right,organ,core,,FJ1823,待医学审核
+FMA72829,左壳核,left putamen,left,organ,core,,FJ1776,待医学审核
+FMA72830,右苍白球,right globus pallidus,right,organ,core,,FJ1805,待医学审核
+FMA72831,左苍白球,left globus pallidus,left,organ,core,,FJ1757,待医学审核
+FMA72832,右杏仁体,right amygdala,right,organ,core,,FJ1829,待医学审核
+FMA72833,左杏仁体,left amygdala,left,organ,core,,FJ1753,待医学审核
+FMA61842,终脑隔（源名）,septum of telencephalon,midline,organ,core,,FJ1832,待医学审核
+FMA61974,终纹（未标侧别部分）,stria terminalis,unspecified,organ,core,,FJ1825,待医学审核
+FMA72940,左终纹,left stria terminalis,left,organ,core,,FJ1778,待医学审核
+FMA258714,右丘脑,right thalamus,right,organ,core,,FJ1827,待医学审核
+FMA258716,左丘脑,left thalamus,left,organ,core,,FJ1782,待医学审核
+FMA73413,右丘脑髓纹,right stria medullaris of thalamus,right,organ,core,,FJ1824,待医学审核
+FMA73414,左丘脑髓纹,left stria medullaris of thalamus,left,organ,core,,FJ1777,待医学审核
+FMA62032,缰（源名）,habenula,midline,organ,core,,FJ1743,待医学审核
+FMA62008,下丘脑,hypothalamus,midline,organ,core,,FJ1760 FJ1808,待医学审核
+FMA62327,灰结节,tuber cinereum,midline,organ,core,,FJ1780 FJ1828,待医学审核
+FMA74877,乳头体（源分组）,mammillary body,both,organ,core,,FJ1768 FJ1815,待医学审核
+FMA61975,终板（脑）,lamina terminalis,midline,organ,core,,FJ1764 FJ1812,待医学审核
+FMA62033,松果体,pineal body,midline,organ,core,,FJ1795,待医学审核
+FMA13889,垂体,pituitary gland,midline,organ,core,,FJ1796,待医学审核
+FMA73303,右外侧膝状体,right lateral geniculate body,right,organ,core,,FJ1813,待医学审核
+FMA73304,左外侧膝状体,left lateral geniculate body,left,organ,core,,FJ1766,待医学审核
+FMA73309,右内侧膝状体,right medial geniculate body,right,organ,core,,FJ1816,待医学审核
+FMA73310,左内侧膝状体,left medial geniculate body,left,organ,core,,FJ1816M,待医学审核
+FMA62045,视交叉,optic chiasm,midline,organ,core,,FJ1771 FJ1818,待医学审核
+FMA62382,右视束,right optic tract,right,organ,core,,FJ1820,待医学审核
+FMA67936,左视束,left optic tract,left,organ,core,,FJ1773,待医学审核
+FMA78449,右侧脑室,right lateral ventricle,right,organ,ventricles,,FJ1814,待医学审核
+FMA78450,左侧脑室,left lateral ventricle,left,organ,ventricles,,FJ1767,待医学审核
+FMA78454,第三脑室,third ventricle,midline,organ,ventricles,,FJ1730,待医学审核
+FMA78469,第四脑室,fourth ventricle,midline,organ,ventricles,,FJ1731,待医学审核
+FMA75351,室间孔（源分组）,interventricular foramen,both,organ,ventricles,,FJ1752,待医学审核
+FMA61934,大脑半球脉络丛（源分组）,choroid plexus of cerebral hemisphere,both,organ,ventricles,,FJ1755 FJ1803,待医学审核
+FMA78467,中脑水管,cerebral aqueduct,midline,organ,ventricles,,FJ1738,待医学审核
+FMA78497,脊髓中央管（局部）,central canal of spinal cord,midline,organ,ventricles,,FJ1737,待医学审核
+FMA67944,小脑,cerebellum,midline,organ,brainstem,,FJ1781 FJ1830,待医学审核
+FMA61993,中脑,midbrain,midline,organ,brainstem,,FJ1770 FJ1817,待医学审核
+FMA62394,大脑脚（中脑）,peduncle of midbrain,both,organ,brainstem,,FJ1774 FJ1821,待医学审核
+FMA83740,脚间窝,interpeduncular fossa,midline,organ,brainstem,,FJ1763 FJ1811,待医学审核
+FMA67943,脑桥,pons,midline,organ,brainstem,,FJ1775 FJ1822,待医学审核
+FMA62004,延髓,medulla oblongata,midline,organ,brainstem,,FJ1769 FJ1831,待医学审核
+FMA73463,右下丘臂,brachium of right inferior colliculus,right,organ,brainstem,,FJ1809,待医学审核
+FMA73464,左下丘臂,brachium of left inferior colliculus,left,organ,brainstem,,FJ1761,待医学审核
+FMA73434,右下丘,right inferior colliculus,right,organ,brainstem,,FJ1810,待医学审核
+FMA73435,左下丘,left inferior colliculus,left,organ,brainstem,,FJ1762,待医学审核
+FMA73422,右上丘,right superior colliculus,right,organ,brainstem,,FJ1826,待医学审核
+FMA73423,左上丘,left superior colliculus,left,organ,brainstem,,FJ1779,待医学审核
+FMA58081,右眼前房,anterior chamber of right eyeball,right,soft,ocular,orbit,FJ1332,待医学审核
+FMA58082,左眼前房,anterior chamber of left eyeball,left,soft,ocular,orbit,FJ1282,待医学审核
+FMA59541,右泪湖,right lacrimal lake,right,soft,ocular,orbit,FJ1352,待医学审核
+FMA59542,左泪湖,left lacrimal lake,left,soft,ocular,orbit,FJ1301,待医学审核

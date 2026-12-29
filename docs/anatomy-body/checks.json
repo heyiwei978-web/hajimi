@@ -127,6 +127,42 @@
         "before": 0,
         "after": 0
       }
+    },
+    "surface": {
+      "肌肉-肌肉": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-血管神经": {
+        "before": 0,
+        "after": 0
+      },
+      "管-管": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "neuro": {
+      "肌肉-肌肉": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 0,
+        "after": 0
+      },
+      "肌肉-血管神经": {
+        "before": 0,
+        "after": 0
+      },
+      "管-管": {
+        "before": 0,
+        "after": 0
+      }
     }
   },
   "attachments": {
@@ -134,7 +170,7 @@
     "over2mm": 0,
     "unknown": 4
   },
-  "names": 1136,
+  "names": 1237,
   "vesselsAndNerves": 313,
   "over10mm": [],
   "rejected": {

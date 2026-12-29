@@ -15,3 +15,11 @@ region	source	target	reference
 上消化道与小肠	FMA14965	FMA14966	digestive
 结肠	FMA14545	FMA14546	digestive
 结肠	FMA14546	FMA14547	digestive
+右侧脑室与室间孔	FMA78449	FMA75351	ventricles
+左侧脑室与室间孔	FMA78450	FMA75351	ventricles
+室间孔与第三脑室	FMA75351	FMA78454	ventricles
+第三脑室与中脑水管	FMA78454	FMA78467	ventricles
+中脑水管与第四脑室	FMA78467	FMA78469	ventricles
+第四脑室与脊髓中央管局部	FMA78469	FMA78497	ventricles
+中脑与脑桥	FMA61993	FMA67943	brainstem
+脑桥与延髓	FMA67943	FMA62004	brainstem

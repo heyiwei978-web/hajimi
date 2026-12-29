@@ -64049,6 +64049,5049 @@
           0.12824
         ]
       ]
+    },
+    {
+      "id": "FMA7163",
+      "representation": "BP9115",
+      "en": "skin",
+      "zh": "全身体表（皮肤）",
+      "side": "both",
+      "layer": "skin",
+      "region": "surface",
+      "aliases": "全身轮廓 体表 皮肤",
+      "sources": [
+        {
+          "element": "FJ2810",
+          "file": "isa_BP3D_4.0_obj_99/FJ2810.obj",
+          "sha256": "21406d8210a3e1e6127f1bcfb97d6ebdfa16cb831c1e04de1b04e0aa7efa1148",
+          "headerVersion": "4.0",
+          "concept": "FMA7163",
+          "representation": "BP9115",
+          "triangles": 203382,
+          "bounds": [
+            [
+              -334.119,
+              -246.783,
+              -78.1112
+            ],
+            [
+              332.825,
+              45.2476,
+              1641.36
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 203382,
+      "stage": "surface",
+      "bounds": [
+        [
+          -0.334119,
+          -0.0781112,
+          -0.0452476
+        ],
+        [
+          0.332825,
+          1.64136,
+          0.246783
+        ]
+      ]
+    },
+    {
+      "id": "FMA72669",
+      "representation": "BP10465",
+      "en": "right angular gyrus",
+      "zh": "右角回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1733",
+          "file": "isa_BP3D_4.0_obj_99/FJ1733.obj",
+          "sha256": "a05b8144ddc8c4979655ec52a3ad7c9986bfd94bfb5d8746d0cdcff716fb3308",
+          "headerVersion": "4.0",
+          "concept": "FMA72669",
+          "representation": "BP10465",
+          "triangles": 3554,
+          "bounds": [
+            [
+              -65.9613,
+              -44.7505,
+              1539.39
+            ],
+            [
+              -23.1652,
+              1.1586,
+              1602.78
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3554,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0659613,
+          1.53939,
+          -0.0011586
+        ],
+        [
+          -0.0231652,
+          1.60278,
+          0.0447505
+        ]
+      ]
+    },
+    {
+      "id": "FMA72670",
+      "representation": "BP10462",
+      "en": "left angular gyrus",
+      "zh": "左角回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1732",
+          "file": "isa_BP3D_4.0_obj_99/FJ1732.obj",
+          "sha256": "4537cefc68ec1778862fb80d8f5b6f9755ade54ff1707427819978b5e186e152",
+          "headerVersion": "4.0",
+          "concept": "FMA72670",
+          "representation": "BP10462",
+          "triangles": 3588,
+          "bounds": [
+            [
+              21.9721,
+              -44.554,
+              1539.29
+            ],
+            [
+              64.6114,
+              1.04246,
+              1602.66
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3588,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0219721,
+          1.53929,
+          -0.0010425
+        ],
+        [
+          0.0646114,
+          1.6026599,
+          0.044554
+        ]
+      ]
+    },
+    {
+      "id": "FMA72717",
+      "representation": "BP10488",
+      "en": "right cingulate gyrus",
+      "zh": "右扣带回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1740",
+          "file": "isa_BP3D_4.0_obj_99/FJ1740.obj",
+          "sha256": "d40b4f53cd1fa8d026353e51a13a6629b03191e37ae56933b868b0cb60d33ad3",
+          "headerVersion": "4.0",
+          "concept": "FMA72717",
+          "representation": "BP10488",
+          "triangles": 2346,
+          "bounds": [
+            [
+              -29.6157,
+              -142.106,
+              1530.61
+            ],
+            [
+              -1.45084,
+              -30.829,
+              1597.22
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2346,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0296157,
+          1.53061,
+          0.030829
+        ],
+        [
+          -0.0014508,
+          1.5972199,
+          0.142106
+        ]
+      ]
+    },
+    {
+      "id": "FMA72718",
+      "representation": "BP10471",
+      "en": "left cingulate gyrus",
+      "zh": "左扣带回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1739",
+          "file": "isa_BP3D_4.0_obj_99/FJ1739.obj",
+          "sha256": "41f4c05913a504739b6eba31b228d530504115d7f8983f3f6d21f67062908517",
+          "headerVersion": "4.0",
+          "concept": "FMA72718",
+          "representation": "BP10471",
+          "triangles": 2416,
+          "bounds": [
+            [
+              0.0412312,
+              -142.072,
+              1530.58
+            ],
+            [
+              28.3306,
+              -30.7274,
+              1597.23
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2416,
+      "stage": "neuro",
+      "bounds": [
+        [
+          4.12e-05,
+          1.53058,
+          0.0307274
+        ],
+        [
+          0.0283306,
+          1.59723,
+          0.142072
+        ]
+      ]
+    },
+    {
+      "id": "FMA72657",
+      "representation": "BP10442",
+      "en": "right inferior frontal gyrus",
+      "zh": "右额下回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1745",
+          "file": "isa_BP3D_4.0_obj_99/FJ1745.obj",
+          "sha256": "89a3f2ce0cbf26ffd48a71f5f2e35158aa86001a21edcb0183bc0cfdb860cd7b",
+          "headerVersion": "4.0",
+          "concept": "FMA72657",
+          "representation": "BP10442",
+          "triangles": 3292,
+          "bounds": [
+            [
+              -62.2117,
+              -152.971,
+              1546.48
+            ],
+            [
+              -27.2581,
+              -89.8858,
+              1607.06
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3292,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0622117,
+          1.5464799,
+          0.0898858
+        ],
+        [
+          -0.0272581,
+          1.60706,
+          0.152971
+        ]
+      ]
+    },
+    {
+      "id": "FMA72658",
+      "representation": "BP10475",
+      "en": "left inferior frontal gyrus",
+      "zh": "左额下回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1744",
+          "file": "isa_BP3D_4.0_obj_99/FJ1744.obj",
+          "sha256": "dc772b45368e695c69af11c01e6613b8f68f00471ac5d5227ae6217eb397f192",
+          "headerVersion": "4.0",
+          "concept": "FMA72658",
+          "representation": "BP10475",
+          "triangles": 3290,
+          "bounds": [
+            [
+              25.9424,
+              -152.928,
+              1546.9
+            ],
+            [
+              60.9161,
+              -89.6785,
+              1607.07
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3290,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0259424,
+          1.5469,
+          0.0896785
+        ],
+        [
+          0.0609161,
+          1.60707,
+          0.152928
+        ]
+      ]
+    },
+    {
+      "id": "FMA72687",
+      "representation": "BP10483",
+      "en": "right inferior temporal gyrus",
+      "zh": "右颞下回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1747",
+          "file": "isa_BP3D_4.0_obj_99/FJ1747.obj",
+          "sha256": "f44db02520594b5348464b3cdac5a1050e40d0a837072c793adb6f2ab915cc80",
+          "headerVersion": "4.0",
+          "concept": "FMA72687",
+          "representation": "BP10483",
+          "triangles": 2768,
+          "bounds": [
+            [
+              -61.1894,
+              -122.427,
+              1513.55
+            ],
+            [
+              -18.0979,
+              -26.5085,
+              1542.82
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2768,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0611894,
+          1.51355,
+          0.0265085
+        ],
+        [
+          -0.0180979,
+          1.54282,
+          0.122427
+        ]
+      ]
+    },
+    {
+      "id": "FMA72688",
+      "representation": "BP10437",
+      "en": "left inferior temporal gyrus",
+      "zh": "左颞下回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1746",
+          "file": "isa_BP3D_4.0_obj_99/FJ1746.obj",
+          "sha256": "0c5157c19a478c9135cf8e6ecaeec25858b1238d95dc0926df76e65f5e8abcee",
+          "headerVersion": "4.0",
+          "concept": "FMA72688",
+          "representation": "BP10437",
+          "triangles": 2732,
+          "bounds": [
+            [
+              16.9989,
+              -122.205,
+              1513.5
+            ],
+            [
+              60.6468,
+              -26.4603,
+              1542.84
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2732,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0169989,
+          1.5135,
+          0.0264603
+        ],
+        [
+          0.0606468,
+          1.54284,
+          0.122205
+        ]
+      ]
+    },
+    {
+      "id": "FMA72977",
+      "representation": "BP10476",
+      "en": "right insula",
+      "zh": "右岛叶",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "aliases": "脑岛",
+      "sources": [
+        {
+          "element": "FJ1749",
+          "file": "isa_BP3D_4.0_obj_99/FJ1749.obj",
+          "sha256": "351a4f3f7207c85b428692cce5b920f3f9adf09ec8ef9049d6e1bafa7a77183f",
+          "headerVersion": "4.0",
+          "concept": "FMA72977",
+          "representation": "BP10476",
+          "triangles": 2448,
+          "bounds": [
+            [
+              -45.5903,
+              -122.423,
+              1545.58
+            ],
+            [
+              -26.3446,
+              -70.6754,
+              1580.06
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2448,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0455903,
+          1.54558,
+          0.0706754
+        ],
+        [
+          -0.0263446,
+          1.58006,
+          0.122423
+        ]
+      ]
+    },
+    {
+      "id": "FMA72978",
+      "representation": "BP10486",
+      "en": "left insula",
+      "zh": "左岛叶",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "aliases": "脑岛",
+      "sources": [
+        {
+          "element": "FJ1748",
+          "file": "isa_BP3D_4.0_obj_99/FJ1748.obj",
+          "sha256": "31316a638691dc72c861753d901a5c5a3c9988b908560ba7d7554adb78af2ea4",
+          "headerVersion": "4.0",
+          "concept": "FMA72978",
+          "representation": "BP10486",
+          "triangles": 2448,
+          "bounds": [
+            [
+              25.0155,
+              -122.271,
+              1545.53
+            ],
+            [
+              44.2794,
+              -70.6417,
+              1580.1
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2448,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0250155,
+          1.54553,
+          0.0706417
+        ],
+        [
+          0.0442794,
+          1.5801001,
+          0.122271
+        ]
+      ]
+    },
+    {
+      "id": "FMA72689",
+      "representation": "BP10450",
+      "en": "right fusiform gyrus",
+      "zh": "右梭状回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1784",
+          "file": "isa_BP3D_4.0_obj_99/FJ1784.obj",
+          "sha256": "13086219b0356e6fc7ab5b93dfb6a47603435a91a75123fb7f2a33d365cc3c8b",
+          "headerVersion": "4.0",
+          "concept": "FMA72689",
+          "representation": "BP10450",
+          "triangles": 1626,
+          "bounds": [
+            [
+              -43.4271,
+              -110.484,
+              1515.61
+            ],
+            [
+              -11.8315,
+              -49.7002,
+              1542.27
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1626,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0434271,
+          1.51561,
+          0.0497002
+        ],
+        [
+          -0.0118315,
+          1.5422699,
+          0.110484
+        ]
+      ]
+    },
+    {
+      "id": "FMA72690",
+      "representation": "BP10449",
+      "en": "left fusiform gyrus",
+      "zh": "左梭状回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1783",
+          "file": "isa_BP3D_4.0_obj_99/FJ1783.obj",
+          "sha256": "d36fc4ab2c2f458860a68520cf072d411f5ae4797586b1fbfe2814807d34c26c",
+          "headerVersion": "4.0",
+          "concept": "FMA72690",
+          "representation": "BP10449",
+          "triangles": 1550,
+          "bounds": [
+            [
+              10.5379,
+              -110.613,
+              1515.75
+            ],
+            [
+              42.1819,
+              -49.6757,
+              1542.24
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1550,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0105379,
+          1.5157501,
+          0.0496757
+        ],
+        [
+          0.0421819,
+          1.54224,
+          0.110613
+        ]
+      ]
+    },
+    {
+      "id": "FMA72705",
+      "representation": "BP10447",
+      "en": "right parahippocampal gyrus",
+      "zh": "右海马旁回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1786",
+          "file": "isa_BP3D_4.0_obj_99/FJ1786.obj",
+          "sha256": "a42e6e2894ab64d8afd29513d5957c0a00d825ebcae42bf272f227de98d0ea7a",
+          "headerVersion": "4.0",
+          "concept": "FMA72705",
+          "representation": "BP10447",
+          "triangles": 882,
+          "bounds": [
+            [
+              -31.2721,
+              -100.797,
+              1521.77
+            ],
+            [
+              -10.1802,
+              -51.2669,
+              1543.69
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 882,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0312721,
+          1.52177,
+          0.0512669
+        ],
+        [
+          -0.0101802,
+          1.54369,
+          0.100797
+        ]
+      ]
+    },
+    {
+      "id": "FMA72706",
+      "representation": "BP10439",
+      "en": "left parahippocampal gyrus",
+      "zh": "左海马旁回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1785",
+          "file": "isa_BP3D_4.0_obj_99/FJ1785.obj",
+          "sha256": "89115b9f70f12065c7079422a84fbd245feb1fafe3d9b7f02bd6805873aa4cf6",
+          "headerVersion": "4.0",
+          "concept": "FMA72706",
+          "representation": "BP10439",
+          "triangles": 740,
+          "bounds": [
+            [
+              8.93218,
+              -100.708,
+              1521.64
+            ],
+            [
+              29.9186,
+              -51.2824,
+              1543.69
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 740,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0089322,
+          1.5216399,
+          0.0512824
+        ],
+        [
+          0.0299186,
+          1.54369,
+          0.100708
+        ]
+      ]
+    },
+    {
+      "id": "FMA72655",
+      "representation": "BP10461",
+      "en": "right middle frontal gyrus",
+      "zh": "右额中回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1788",
+          "file": "isa_BP3D_4.0_obj_99/FJ1788.obj",
+          "sha256": "8fb64808398c82d65a28aaea8b7dd191c0280fd62ed80093caea3310a67c898d",
+          "headerVersion": "4.0",
+          "concept": "FMA72655",
+          "representation": "BP10461",
+          "triangles": 3326,
+          "bounds": [
+            [
+              -50.5134,
+              -159.2,
+              1560.43
+            ],
+            [
+              -15.9333,
+              -73.8383,
+              1622.3
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3326,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0505134,
+          1.56043,
+          0.0738383
+        ],
+        [
+          -0.0159333,
+          1.6223,
+          0.1592
+        ]
+      ]
+    },
+    {
+      "id": "FMA72656",
+      "representation": "BP10463",
+      "en": "left middle frontal gyrus",
+      "zh": "左额中回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1787",
+          "file": "isa_BP3D_4.0_obj_99/FJ1787.obj",
+          "sha256": "43742fc07c001d385c05081f03457516a1a14fd85e18c75d88ef34a98e03a934",
+          "headerVersion": "4.0",
+          "concept": "FMA72656",
+          "representation": "BP10463",
+          "triangles": 3416,
+          "bounds": [
+            [
+              14.5999,
+              -159.172,
+              1560.42
+            ],
+            [
+              49.143,
+              -74.1993,
+              1622.39
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3416,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0145999,
+          1.56042,
+          0.0741993
+        ],
+        [
+          0.049143,
+          1.62239,
+          0.159172
+        ]
+      ]
+    },
+    {
+      "id": "FMA72685",
+      "representation": "BP10448",
+      "en": "right middle temporal gyrus",
+      "zh": "右颞中回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1790",
+          "file": "isa_BP3D_4.0_obj_99/FJ1790.obj",
+          "sha256": "1c77356b473ebf60bde2b5f41773e06af1479e1ebdfd31c0c3a9acb4d70b8e6a",
+          "headerVersion": "4.0",
+          "concept": "FMA72685",
+          "representation": "BP10448",
+          "triangles": 2754,
+          "bounds": [
+            [
+              -69.9404,
+              -124.952,
+              1522.44
+            ],
+            [
+              -34.3913,
+              -14.2936,
+              1555.7
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2754,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0699404,
+          1.52244,
+          0.0142936
+        ],
+        [
+          -0.0343913,
+          1.5556999,
+          0.124952
+        ]
+      ]
+    },
+    {
+      "id": "FMA72686",
+      "representation": "BP10446",
+      "en": "left middle temporal gyrus",
+      "zh": "左颞中回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1789",
+          "file": "isa_BP3D_4.0_obj_99/FJ1789.obj",
+          "sha256": "d93d41e60fca8985a86856ed1621abfa6ecc00f2f36e3741c8e7bd1c7860932c",
+          "headerVersion": "4.0",
+          "concept": "FMA72686",
+          "representation": "BP10446",
+          "triangles": 2710,
+          "bounds": [
+            [
+              33.121,
+              -124.954,
+              1522.26
+            ],
+            [
+              68.8934,
+              -13.9933,
+              1555.85
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2710,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.033121,
+          1.52226,
+          0.0139933
+        ],
+        [
+          0.0688934,
+          1.55585,
+          0.124954
+        ]
+      ]
+    },
+    {
+      "id": "FMA72975",
+      "representation": "BP10440",
+      "en": "right occipital lobe",
+      "zh": "右枕叶",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1792",
+          "file": "isa_BP3D_4.0_obj_99/FJ1792.obj",
+          "sha256": "d670075f23038c6f343086bf9c6a32a7806aebc5b3aa7ceb38e6ab898b193285",
+          "headerVersion": "4.0",
+          "concept": "FMA72975",
+          "representation": "BP10440",
+          "triangles": 4564,
+          "bounds": [
+            [
+              -44.8244,
+              -52.9515,
+              1517.74
+            ],
+            [
+              -1.55616,
+              10.2618,
+              1571.56
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4564,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0448244,
+          1.51774,
+          -0.0102618
+        ],
+        [
+          -0.0015562,
+          1.57156,
+          0.0529515
+        ]
+      ]
+    },
+    {
+      "id": "FMA72976",
+      "representation": "BP10477",
+      "en": "left occipital lobe",
+      "zh": "左枕叶",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1791",
+          "file": "isa_BP3D_4.0_obj_99/FJ1791.obj",
+          "sha256": "d0f0333e7cdc559fa4c90a2ef255ac4553b01c64f362aedbd9a04b6a232170b7",
+          "headerVersion": "4.0",
+          "concept": "FMA72976",
+          "representation": "BP10477",
+          "triangles": 4390,
+          "bounds": [
+            [
+              0.111047,
+              -52.9323,
+              1517.78
+            ],
+            [
+              43.527,
+              10.3293,
+              1571.53
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4390,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.000111,
+          1.5177799,
+          -0.0103293
+        ],
+        [
+          0.043527,
+          1.57153,
+          0.0529323
+        ]
+      ]
+    },
+    {
+      "id": "FMA256194",
+      "representation": "BP5675",
+      "en": "orbital gyrus",
+      "zh": "眶回（源分组）",
+      "side": "both",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1793",
+          "file": "isa_BP3D_4.0_obj_99/FJ1793.obj",
+          "sha256": "5d0e26a3fed836639135d530a8a382c2d0e63d1a7324a8603d28865fcf03b89f",
+          "headerVersion": "4.0",
+          "concept": "FMA256194",
+          "representation": "BP5675",
+          "triangles": 2750,
+          "bounds": [
+            [
+              0.741065,
+              -165.265,
+              1533.76
+            ],
+            [
+              41.0849,
+              -98.0674,
+              1563.93
+            ]
+          ]
+        },
+        {
+          "element": "FJ1794",
+          "file": "isa_BP3D_4.0_obj_99/FJ1794.obj",
+          "sha256": "aea326979e313cef51c75541b5aaa12aac4271c60678c89497f1964f45a0f957",
+          "headerVersion": "4.0",
+          "concept": "FMA256194",
+          "representation": "BP5675",
+          "triangles": 2568,
+          "bounds": [
+            [
+              -42.3143,
+              -165.258,
+              1534.05
+            ],
+            [
+              -2.11883,
+              -98.0043,
+              1563.91
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 5318,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0423143,
+          1.53376,
+          0.0980043
+        ],
+        [
+          0.0410849,
+          1.56393,
+          0.165265
+        ]
+      ]
+    },
+    {
+      "id": "FMA72665",
+      "representation": "BP10480",
+      "en": "right postcentral gyrus",
+      "zh": "右中央后回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1798",
+          "file": "isa_BP3D_4.0_obj_99/FJ1798.obj",
+          "sha256": "ff4824f90e5d1bc6a98cc4e0d5a88a32e578595224b602b69d6c60a0b219505f",
+          "headerVersion": "4.0",
+          "concept": "FMA72665",
+          "representation": "BP10480",
+          "triangles": 3604,
+          "bounds": [
+            [
+              -68.3975,
+              -87.7679,
+              1564.14
+            ],
+            [
+              -1.7481,
+              -24.2573,
+              1623.69
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3604,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0683975,
+          1.56414,
+          0.0242573
+        ],
+        [
+          -0.0017481,
+          1.62369,
+          0.0877679
+        ]
+      ]
+    },
+    {
+      "id": "FMA72666",
+      "representation": "BP10473",
+      "en": "left postcentral gyrus",
+      "zh": "左中央后回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1797",
+          "file": "isa_BP3D_4.0_obj_99/FJ1797.obj",
+          "sha256": "25f0ab9e7bed67976e01e78d3c7a1fbf4a67b3328e07b816eb9c2805b6269e2b",
+          "headerVersion": "4.0",
+          "concept": "FMA72666",
+          "representation": "BP10473",
+          "triangles": 3604,
+          "bounds": [
+            [
+              0.609649,
+              -87.9167,
+              1563.9
+            ],
+            [
+              67.1837,
+              -24.271,
+              1623.68
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3604,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0006096,
+          1.5639,
+          0.024271
+        ],
+        [
+          0.0671837,
+          1.62368,
+          0.0879167
+        ]
+      ]
+    },
+    {
+      "id": "FMA72661",
+      "representation": "BP10459",
+      "en": "right precentral gyrus",
+      "zh": "右中央前回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1801",
+          "file": "isa_BP3D_4.0_obj_99/FJ1801.obj",
+          "sha256": "d91524f60cb4c010f369b6d0f77379054e9406c78ec5d9b296367784719c2b40",
+          "headerVersion": "4.0",
+          "concept": "FMA72661",
+          "representation": "BP10459",
+          "triangles": 4042,
+          "bounds": [
+            [
+              -64.1509,
+              -104.658,
+              1560.55
+            ],
+            [
+              -1.62149,
+              -39.3459,
+              1626.55
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4042,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0641509,
+          1.56055,
+          0.0393459
+        ],
+        [
+          -0.0016215,
+          1.62655,
+          0.104658
+        ]
+      ]
+    },
+    {
+      "id": "FMA72662",
+      "representation": "BP10466",
+      "en": "left precentral gyrus",
+      "zh": "左中央前回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1800",
+          "file": "isa_BP3D_4.0_obj_99/FJ1800.obj",
+          "sha256": "db97d6698c7f383689b5a3a9eb526dd4588dd47752193e19c531cea295b11af9",
+          "headerVersion": "4.0",
+          "concept": "FMA72662",
+          "representation": "BP10466",
+          "triangles": 4042,
+          "bounds": [
+            [
+              0.594719,
+              -104.839,
+              1560.7
+            ],
+            [
+              62.8854,
+              -39.2726,
+              1626.69
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4042,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0005947,
+          1.5607001,
+          0.0392726
+        ],
+        [
+          0.0628854,
+          1.62669,
+          0.104839
+        ]
+      ]
+    },
+    {
+      "id": "FMA72653",
+      "representation": "BP10457",
+      "en": "right superior frontal gyrus",
+      "zh": "右额上回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1834",
+          "file": "isa_BP3D_4.0_obj_99/FJ1834.obj",
+          "sha256": "7ce0b8545632cbead9ed7e16fed4970b6d415030ae460901715f55ac076dc523",
+          "headerVersion": "4.0",
+          "concept": "FMA72653",
+          "representation": "BP10457",
+          "triangles": 6450,
+          "bounds": [
+            [
+              -33.1443,
+              -169.669,
+              1552.01
+            ],
+            [
+              -1.55451,
+              -53.7094,
+              1630.42
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 6450,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0331443,
+          1.5520101,
+          0.0537094
+        ],
+        [
+          -0.0015545,
+          1.63042,
+          0.169669
+        ]
+      ]
+    },
+    {
+      "id": "FMA72654",
+      "representation": "BP10453",
+      "en": "left superior frontal gyrus",
+      "zh": "左额上回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1833",
+          "file": "isa_BP3D_4.0_obj_99/FJ1833.obj",
+          "sha256": "4cc41ea2c014994cca6b7a1c2b59429e46c8bb737fc5cdcb2605fc554ea12330",
+          "headerVersion": "4.0",
+          "concept": "FMA72654",
+          "representation": "BP10453",
+          "triangles": 6452,
+          "bounds": [
+            [
+              0.190459,
+              -169.677,
+              1552.18
+            ],
+            [
+              31.7068,
+              -53.6994,
+              1630.46
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 6452,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0001905,
+          1.5521801,
+          0.0536994
+        ],
+        [
+          0.0317068,
+          1.63046,
+          0.169677
+        ]
+      ]
+    },
+    {
+      "id": "FMA72671",
+      "representation": "BP10460",
+      "en": "right superior parietal lobule",
+      "zh": "右顶上小叶",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1836",
+          "file": "isa_BP3D_4.0_obj_99/FJ1836.obj",
+          "sha256": "591f3289195a5db6bd48625d1dc67f39e78b62c7f0987c5eef9fa1fcbb755231",
+          "headerVersion": "4.0",
+          "concept": "FMA72671",
+          "representation": "BP10460",
+          "triangles": 5640,
+          "bounds": [
+            [
+              -37.5771,
+              -50.2329,
+              1549.61
+            ],
+            [
+              -1.44547,
+              6.4577,
+              1617.08
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 5640,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0375771,
+          1.54961,
+          -0.0064577
+        ],
+        [
+          -0.0014455,
+          1.61708,
+          0.0502329
+        ]
+      ]
+    },
+    {
+      "id": "FMA72672",
+      "representation": "BP10458",
+      "en": "left superior parietal lobule",
+      "zh": "左顶上小叶",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1835",
+          "file": "isa_BP3D_4.0_obj_99/FJ1835.obj",
+          "sha256": "2409e9a6981795d5106fec21b0d3a54ef6096241c0b0986b09ea56d2ed9a2a89",
+          "headerVersion": "4.0",
+          "concept": "FMA72672",
+          "representation": "BP10458",
+          "triangles": 5364,
+          "bounds": [
+            [
+              0.18333,
+              -50.2444,
+              1549.61
+            ],
+            [
+              36.0748,
+              6.30488,
+              1617.11
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 5364,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0001833,
+          1.54961,
+          -0.0063049
+        ],
+        [
+          0.0360748,
+          1.61711,
+          0.0502444
+        ]
+      ]
+    },
+    {
+      "id": "FMA72800",
+      "representation": "BP10484",
+      "en": "anterior part of right superior temporal gyrus",
+      "zh": "右颞上回前部",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1838",
+          "file": "isa_BP3D_4.0_obj_99/FJ1838.obj",
+          "sha256": "140a97c6fdb4887dc9eda8522c25cebadfe471dc2e00374987a237ccc8c3b03d",
+          "headerVersion": "4.0",
+          "concept": "FMA72800",
+          "representation": "BP10484",
+          "triangles": 1892,
+          "bounds": [
+            [
+              -63.6027,
+              -128.082,
+              1523.79
+            ],
+            [
+              -28.0005,
+              -54.2086,
+              1572.77
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1892,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0636027,
+          1.52379,
+          0.0542086
+        ],
+        [
+          -0.0280005,
+          1.57277,
+          0.128082
+        ]
+      ]
+    },
+    {
+      "id": "FMA72801",
+      "representation": "BP10464",
+      "en": "anterior part of left superior temporal gyrus",
+      "zh": "左颞上回前部",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1837",
+          "file": "isa_BP3D_4.0_obj_99/FJ1837.obj",
+          "sha256": "545443538e83fae19b207f9de72dab08867ef12f687181cf982b11c8daf7d656",
+          "headerVersion": "4.0",
+          "concept": "FMA72801",
+          "representation": "BP10464",
+          "triangles": 1804,
+          "bounds": [
+            [
+              26.6374,
+              -128.034,
+              1523.8
+            ],
+            [
+              62.4139,
+              -54.233,
+              1572.75
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1804,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0266374,
+          1.5238,
+          0.054233
+        ],
+        [
+          0.0624139,
+          1.57275,
+          0.128034
+        ]
+      ]
+    },
+    {
+      "id": "FMA72804",
+      "representation": "BP10433",
+      "en": "posterior part of right superior temporal gyrus",
+      "zh": "右颞上回后部",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1840",
+          "file": "isa_BP3D_4.0_obj_99/FJ1840.obj",
+          "sha256": "0d2fafffcf4ec3374d0d8c850aec8c4c0654ea6c98828d91efb825c98798d641",
+          "headerVersion": "4.0",
+          "concept": "FMA72804",
+          "representation": "BP10433",
+          "triangles": 2264,
+          "bounds": [
+            [
+              -71.1499,
+              -95.608,
+              1533.93
+            ],
+            [
+              -39.2986,
+              -21.7206,
+              1572.85
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2264,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0711499,
+          1.5339299,
+          0.0217206
+        ],
+        [
+          -0.0392986,
+          1.57285,
+          0.095608
+        ]
+      ]
+    },
+    {
+      "id": "FMA72805",
+      "representation": "BP10444",
+      "en": "posterior part of left superior temporal gyrus",
+      "zh": "左颞上回后部",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1839",
+          "file": "isa_BP3D_4.0_obj_99/FJ1839.obj",
+          "sha256": "f5f0c23532157ed7f0f1d91263b329627ba19ab56070947fe61cb49c64fbdd91",
+          "headerVersion": "4.0",
+          "concept": "FMA72805",
+          "representation": "BP10444",
+          "triangles": 2264,
+          "bounds": [
+            [
+              37.9849,
+              -95.583,
+              1533.9
+            ],
+            [
+              69.6987,
+              -21.8681,
+              1572.99
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2264,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0379849,
+          1.5339,
+          0.0218681
+        ],
+        [
+          0.0696987,
+          1.5729899,
+          0.095583
+        ]
+      ]
+    },
+    {
+      "id": "FMA72667",
+      "representation": "BP10469",
+      "en": "right supramarginal gyrus",
+      "zh": "右缘上回",
+      "side": "right",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1842",
+          "file": "isa_BP3D_4.0_obj_99/FJ1842.obj",
+          "sha256": "4d063d6b15ee4b03e5c20682501f79924b3118019ac90253b49e58458b62ef97",
+          "headerVersion": "4.0",
+          "concept": "FMA72667",
+          "representation": "BP10469",
+          "triangles": 2314,
+          "bounds": [
+            [
+              -69.7052,
+              -73.1259,
+              1561.37
+            ],
+            [
+              -24.3919,
+              -35.4275,
+              1602.45
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2314,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0697052,
+          1.56137,
+          0.0354275
+        ],
+        [
+          -0.0243919,
+          1.60245,
+          0.0731259
+        ]
+      ]
+    },
+    {
+      "id": "FMA72668",
+      "representation": "BP10438",
+      "en": "left supramarginal gyrus",
+      "zh": "左缘上回",
+      "side": "left",
+      "layer": "organ",
+      "region": "cortex",
+      "sources": [
+        {
+          "element": "FJ1841",
+          "file": "isa_BP3D_4.0_obj_99/FJ1841.obj",
+          "sha256": "a09176087518926f80b23942a87c4195a69028b119608955fc8392a9cf86ae48",
+          "headerVersion": "4.0",
+          "concept": "FMA72668",
+          "representation": "BP10438",
+          "triangles": 2344,
+          "bounds": [
+            [
+              23.1495,
+              -73.1168,
+              1561.24
+            ],
+            [
+              68.7863,
+              -35.4599,
+              1602.82
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2344,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0231495,
+          1.56124,
+          0.0354599
+        ],
+        [
+          0.0687863,
+          1.60282,
+          0.0731168
+        ]
+      ]
+    },
+    {
+      "id": "FMA260791",
+      "representation": "BP10430",
+      "en": "white matter of right cerebral hemisphere",
+      "zh": "右大脑半球白质",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1806",
+          "file": "isa_BP3D_4.0_obj_99/FJ1806.obj",
+          "sha256": "ad2d40aa50bcf73f63f0fcf9f8c009b7fa08fe2a1ae4c46d069492d49fd65616",
+          "headerVersion": "4.0",
+          "concept": "FMA260791",
+          "representation": "BP10430",
+          "triangles": 26512,
+          "bounds": [
+            [
+              -63.7937,
+              -162.539,
+              1521.92
+            ],
+            [
+              -4.4517,
+              0.628044,
+              1623.0
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 26512,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0637937,
+          1.52192,
+          -0.000628
+        ],
+        [
+          -0.0044517,
+          1.623,
+          0.162539
+        ]
+      ]
+    },
+    {
+      "id": "FMA260794",
+      "representation": "BP10423",
+      "en": "white matter of left cerebral hemisphere",
+      "zh": "左大脑半球白质",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1758",
+          "file": "isa_BP3D_4.0_obj_99/FJ1758.obj",
+          "sha256": "fbde9b2c250afa806f12787c622b556b1814bfdcb7f17eeda394285b2394b36a",
+          "headerVersion": "4.0",
+          "concept": "FMA260794",
+          "representation": "BP10423",
+          "triangles": 25542,
+          "bounds": [
+            [
+              2.96865,
+              -162.423,
+              1521.91
+            ],
+            [
+              62.458,
+              0.682724,
+              1622.94
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 25541,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0029687,
+          1.52191,
+          -0.0006827
+        ],
+        [
+          0.062458,
+          1.6229399,
+          0.162423
+        ]
+      ]
+    },
+    {
+      "id": "FMA86464",
+      "representation": "BP6576",
+      "en": "corpus callosum",
+      "zh": "胼胝体",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1742",
+          "file": "isa_BP3D_4.0_obj_99/FJ1742.obj",
+          "sha256": "1704c30206ad8e5c4db6ca947a153da94d653036e8619f45ab2b01d29e0344ea",
+          "headerVersion": "4.0",
+          "concept": "FMA86464",
+          "representation": "BP6576",
+          "triangles": 30232,
+          "bounds": [
+            [
+              -26.5615,
+              -131.056,
+              1544.41
+            ],
+            [
+              25.2447,
+              -39.4334,
+              1583.26
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 30232,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0265615,
+          1.54441,
+          0.0394334
+        ],
+        [
+          0.0252447,
+          1.5832601,
+          0.131056
+        ]
+      ]
+    },
+    {
+      "id": "FMA61961",
+      "representation": "BP6578",
+      "en": "anterior commissure",
+      "zh": "前连合",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "aliases": "前联合",
+      "sources": [
+        {
+          "element": "FJ1734",
+          "file": "isa_BP3D_4.0_obj_99/FJ1734.obj",
+          "sha256": "330dd52f3aea211a8ee6a8ffa9d97125d4939d81d4dcc0b4efa5e7ab0d9bfdf3",
+          "headerVersion": "4.0",
+          "concept": "FMA61961",
+          "representation": "BP6578",
+          "triangles": 812,
+          "bounds": [
+            [
+              -12.9177,
+              -105.617,
+              1551.63
+            ],
+            [
+              11.6198,
+              -100.958,
+              1554.21
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 812,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0129177,
+          1.55163,
+          0.100958
+        ],
+        [
+          0.0116198,
+          1.5542099,
+          0.105617
+        ]
+      ]
+    },
+    {
+      "id": "FMA62072",
+      "representation": "BP6553",
+      "en": "posterior commissure",
+      "zh": "后连合",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "aliases": "后联合",
+      "sources": [
+        {
+          "element": "FJ1799",
+          "file": "isa_BP3D_4.0_obj_99/FJ1799.obj",
+          "sha256": "d8f37003efa5955a44f0dccbcea44d273a8a2dee296fe24248d4401258156ec8",
+          "headerVersion": "4.0",
+          "concept": "FMA62072",
+          "representation": "BP6553",
+          "triangles": 834,
+          "bounds": [
+            [
+              -8.42585,
+              -76.1022,
+              1543.47
+            ],
+            [
+              6.9897,
+              -71.018,
+              1546.2
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 834,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0084259,
+          1.54347,
+          0.071018
+        ],
+        [
+          0.0069897,
+          1.5462,
+          0.0761022
+        ]
+      ]
+    },
+    {
+      "id": "FMA72906",
+      "representation": "BP10445",
+      "en": "right internal capsule",
+      "zh": "右内囊",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1751",
+          "file": "isa_BP3D_4.0_obj_99/FJ1751.obj",
+          "sha256": "7f9c246b70bf484e5613943c40def716f2caff35aa0f23dd0d4f7bdba99d1a5f",
+          "headerVersion": "4.0",
+          "concept": "FMA72906",
+          "representation": "BP10445",
+          "triangles": 10742,
+          "bounds": [
+            [
+              -31.0381,
+              -118.695,
+              1543.85
+            ],
+            [
+              -8.13108,
+              -64.5003,
+              1577.11
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 10742,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0310381,
+          1.5438499,
+          0.0645003
+        ],
+        [
+          -0.0081311,
+          1.5771101,
+          0.118695
+        ]
+      ]
+    },
+    {
+      "id": "FMA72907",
+      "representation": "BP10456",
+      "en": "left internal capsule",
+      "zh": "左内囊",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1750",
+          "file": "isa_BP3D_4.0_obj_99/FJ1750.obj",
+          "sha256": "7e80030302a9096b4a355c67f266465f7668f5cc6ff8d98a3c57fe99e6b7eab1",
+          "headerVersion": "4.0",
+          "concept": "FMA72907",
+          "representation": "BP10456",
+          "triangles": 10740,
+          "bounds": [
+            [
+              6.81658,
+              -118.68,
+              1543.86
+            ],
+            [
+              29.7142,
+              -64.511,
+              1577.11
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 10740,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0068166,
+          1.54386,
+          0.064511
+        ],
+        [
+          0.0297142,
+          1.5771101,
+          0.11868
+        ]
+      ]
+    },
+    {
+      "id": "FMA61970",
+      "representation": "BP6551",
+      "en": "commissure of fornix of forebrain",
+      "zh": "穹窿连合",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "aliases": "穹隆连合 穹窿联合",
+      "sources": [
+        {
+          "element": "FJ1741",
+          "file": "isa_BP3D_4.0_obj_99/FJ1741.obj",
+          "sha256": "5de06cf6cd18ebdf74447090abb5a323c4eaf428c38cf073ff10ad056561ad2f",
+          "headerVersion": "4.0",
+          "concept": "FMA61970",
+          "representation": "BP6551",
+          "triangles": 10632,
+          "bounds": [
+            [
+              -25.1861,
+              -87.9984,
+              1546.57
+            ],
+            [
+              23.8669,
+              -57.0496,
+              1566.88
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 10632,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0251861,
+          1.5465699,
+          0.0570496
+        ],
+        [
+          0.0238669,
+          1.56688,
+          0.0879984
+        ]
+      ]
+    },
+    {
+      "id": "FMA72924",
+      "representation": "BP10452",
+      "en": "right fornix of forebrain",
+      "zh": "右穹窿",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1804",
+          "file": "isa_BP3D_4.0_obj_99/FJ1804.obj",
+          "sha256": "b78cd38c7725ddfb6be2764700fe952dfbeaa9d9a3d4e67cf33345f4bf40cc74",
+          "headerVersion": "4.0",
+          "concept": "FMA72924",
+          "representation": "BP10452",
+          "triangles": 6748,
+          "bounds": [
+            [
+              -32.1224,
+              -102.748,
+              1535.29
+            ],
+            [
+              -0.659243,
+              -58.2628,
+              1567.4
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 6748,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0321224,
+          1.53529,
+          0.0582628
+        ],
+        [
+          -0.0006592,
+          1.5674,
+          0.102748
+        ]
+      ]
+    },
+    {
+      "id": "FMA72925",
+      "representation": "BP10472",
+      "en": "left fornix of forebrain",
+      "zh": "左穹窿",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1756",
+          "file": "isa_BP3D_4.0_obj_99/FJ1756.obj",
+          "sha256": "075d1f1ea350fa8944924ff1f6fd01b120cf31c139fedddd2a23cda9599e9f5e",
+          "headerVersion": "4.0",
+          "concept": "FMA72925",
+          "representation": "BP10472",
+          "triangles": 6764,
+          "bounds": [
+            [
+              -0.657221,
+              -102.75,
+              1535.3
+            ],
+            [
+              30.8131,
+              -58.2597,
+              1567.4
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 6764,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0006572,
+          1.5353,
+          0.0582597
+        ],
+        [
+          0.0308131,
+          1.5674,
+          0.10275
+        ]
+      ]
+    },
+    {
+      "id": "FMA72713",
+      "representation": "BP10432",
+      "en": "right hippocampus",
+      "zh": "右海马",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1807",
+          "file": "isa_BP3D_4.0_obj_99/FJ1807.obj",
+          "sha256": "f27a1d2b9a267a982da13e7b7b560516f86847121bbe46c65f670347c01f863a",
+          "headerVersion": "4.0",
+          "concept": "FMA72713",
+          "representation": "BP10432",
+          "triangles": 1020,
+          "bounds": [
+            [
+              -37.9061,
+              -102.368,
+              1529.27
+            ],
+            [
+              -17.9088,
+              -59.5233,
+              1551.24
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1020,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0379061,
+          1.5292701,
+          0.0595233
+        ],
+        [
+          -0.0179088,
+          1.55124,
+          0.102368
+        ]
+      ]
+    },
+    {
+      "id": "FMA72714",
+      "representation": "BP10455",
+      "en": "left hippocampus",
+      "zh": "左海马",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1759",
+          "file": "isa_BP3D_4.0_obj_99/FJ1759.obj",
+          "sha256": "369a85cd62a11ffa316605baafe7676e5954bf1e1291b98e05de3adc78f99a30",
+          "headerVersion": "4.0",
+          "concept": "FMA72714",
+          "representation": "BP10455",
+          "triangles": 980,
+          "bounds": [
+            [
+              16.6369,
+              -102.339,
+              1529.25
+            ],
+            [
+              36.6013,
+              -59.4461,
+              1551.24
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 980,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0166369,
+          1.52925,
+          0.0594461
+        ],
+        [
+          0.0366013,
+          1.55124,
+          0.102339
+        ]
+      ]
+    },
+    {
+      "id": "FMA72826",
+      "representation": "BP10425",
+      "en": "right caudate nucleus",
+      "zh": "右尾状核",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1802",
+          "file": "isa_BP3D_4.0_obj_99/FJ1802.obj",
+          "sha256": "737ac60af0555e24e114edb420e9f054abbb36811d3c7a685481b252f8c9aebb",
+          "headerVersion": "4.0",
+          "concept": "FMA72826",
+          "representation": "BP10425",
+          "triangles": 2570,
+          "bounds": [
+            [
+              -35.0094,
+              -123.932,
+              1540.27
+            ],
+            [
+              -3.20082,
+              -60.371,
+              1577.35
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2570,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0350094,
+          1.54027,
+          0.060371
+        ],
+        [
+          -0.0032008,
+          1.57735,
+          0.123932
+        ]
+      ]
+    },
+    {
+      "id": "FMA72827",
+      "representation": "BP10482",
+      "en": "left caudate nucleus",
+      "zh": "左尾状核",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1754",
+          "file": "isa_BP3D_4.0_obj_99/FJ1754.obj",
+          "sha256": "b0c34d99f7289767a24e4904073dff4d781fea10130abca9e77b2b82a4589a27",
+          "headerVersion": "4.0",
+          "concept": "FMA72827",
+          "representation": "BP10482",
+          "triangles": 2544,
+          "bounds": [
+            [
+              1.90331,
+              -123.942,
+              1540.26
+            ],
+            [
+              33.6849,
+              -60.3566,
+              1577.32
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2544,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0019033,
+          1.54026,
+          0.0603566
+        ],
+        [
+          0.0336849,
+          1.57732,
+          0.123942
+        ]
+      ]
+    },
+    {
+      "id": "FMA72828",
+      "representation": "BP10426",
+      "en": "right putamen",
+      "zh": "右壳核",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "aliases": "豆状核 壳",
+      "sources": [
+        {
+          "element": "FJ1823",
+          "file": "isa_BP3D_4.0_obj_99/FJ1823.obj",
+          "sha256": "e5f79c890ba2ff3258921d1389f664334c308af1a19a4e56c1f530de69993fbf",
+          "headerVersion": "4.0",
+          "concept": "FMA72828",
+          "representation": "BP10426",
+          "triangles": 7064,
+          "bounds": [
+            [
+              -35.7525,
+              -118.366,
+              1545.43
+            ],
+            [
+              -17.4745,
+              -75.5275,
+              1571.54
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 7064,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0357525,
+          1.5454299,
+          0.0755275
+        ],
+        [
+          -0.0174745,
+          1.57154,
+          0.118366
+        ]
+      ]
+    },
+    {
+      "id": "FMA72829",
+      "representation": "BP10474",
+      "en": "left putamen",
+      "zh": "左壳核",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "aliases": "豆状核 壳",
+      "sources": [
+        {
+          "element": "FJ1776",
+          "file": "isa_BP3D_4.0_obj_99/FJ1776.obj",
+          "sha256": "0d446c098023055ea89bd3a72b8fe83e28f952d7afab64f3e0c6cb0dd78a3e55",
+          "headerVersion": "4.0",
+          "concept": "FMA72829",
+          "representation": "BP10474",
+          "triangles": 7056,
+          "bounds": [
+            [
+              16.189,
+              -118.368,
+              1545.43
+            ],
+            [
+              34.4445,
+              -75.5268,
+              1571.54
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 7056,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.016189,
+          1.5454299,
+          0.0755268
+        ],
+        [
+          0.0344445,
+          1.57154,
+          0.118368
+        ]
+      ]
+    },
+    {
+      "id": "FMA72830",
+      "representation": "BP10481",
+      "en": "right globus pallidus",
+      "zh": "右苍白球",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1805",
+          "file": "isa_BP3D_4.0_obj_99/FJ1805.obj",
+          "sha256": "7622e95e31b89d73b3616dab466ac4643a4c1cd610110390c94fc53d890ef178",
+          "headerVersion": "4.0",
+          "concept": "FMA72830",
+          "representation": "BP10481",
+          "triangles": 5344,
+          "bounds": [
+            [
+              -30.3274,
+              -109.496,
+              1546.31
+            ],
+            [
+              -13.594,
+              -80.2248,
+              1563.61
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 5344,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0303274,
+          1.5463099,
+          0.0802248
+        ],
+        [
+          -0.013594,
+          1.56361,
+          0.109496
+        ]
+      ]
+    },
+    {
+      "id": "FMA72831",
+      "representation": "BP10485",
+      "en": "left globus pallidus",
+      "zh": "左苍白球",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1757",
+          "file": "isa_BP3D_4.0_obj_99/FJ1757.obj",
+          "sha256": "8922bf29439bf268dbc69602f93c07848a64d5afe0a70a3fc1dfa4d6aab7bed9",
+          "headerVersion": "4.0",
+          "concept": "FMA72831",
+          "representation": "BP10485",
+          "triangles": 7080,
+          "bounds": [
+            [
+              12.2833,
+              -109.502,
+              1546.31
+            ],
+            [
+              29.0216,
+              -80.2228,
+              1563.61
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 7080,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0122833,
+          1.5463099,
+          0.0802228
+        ],
+        [
+          0.0290216,
+          1.56361,
+          0.109502
+        ]
+      ]
+    },
+    {
+      "id": "FMA72832",
+      "representation": "BP10478",
+      "en": "right amygdala",
+      "zh": "右杏仁体",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "aliases": "杏仁核",
+      "sources": [
+        {
+          "element": "FJ1829",
+          "file": "isa_BP3D_4.0_obj_99/FJ1829.obj",
+          "sha256": "02f70fa879d3be956cefaf098f45facde10f677e4cf9bdc94c01d0f7ac986775",
+          "headerVersion": "4.0",
+          "concept": "FMA72832",
+          "representation": "BP10478",
+          "triangles": 384,
+          "bounds": [
+            [
+              -34.6276,
+              -107.512,
+              1531.93
+            ],
+            [
+              -17.582,
+              -89.1336,
+              1544.69
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 384,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0346276,
+          1.53193,
+          0.0891336
+        ],
+        [
+          -0.017582,
+          1.54469,
+          0.107512
+        ]
+      ]
+    },
+    {
+      "id": "FMA72833",
+      "representation": "BP10428",
+      "en": "left amygdala",
+      "zh": "左杏仁体",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "aliases": "杏仁核",
+      "sources": [
+        {
+          "element": "FJ1753",
+          "file": "isa_BP3D_4.0_obj_99/FJ1753.obj",
+          "sha256": "2fe251501ea53db9453426441d6c7b745f4480665fee3dde80b5da7df532b21f",
+          "headerVersion": "4.0",
+          "concept": "FMA72833",
+          "representation": "BP10428",
+          "triangles": 382,
+          "bounds": [
+            [
+              16.2479,
+              -107.591,
+              1531.99
+            ],
+            [
+              33.3858,
+              -89.2495,
+              1544.79
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 382,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0162479,
+          1.5319901,
+          0.0892495
+        ],
+        [
+          0.0333858,
+          1.54479,
+          0.107591
+        ]
+      ]
+    },
+    {
+      "id": "FMA61842",
+      "representation": "BP6580",
+      "en": "septum of telencephalon",
+      "zh": "终脑隔（源名）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1832",
+          "file": "isa_BP3D_4.0_obj_99/FJ1832.obj",
+          "sha256": "a1bc75fb2774d8ddb6489781bfc857e2ff7196dc8784bdac757075f0018101e5",
+          "headerVersion": "4.0",
+          "concept": "FMA61842",
+          "representation": "BP6580",
+          "triangles": 5704,
+          "bounds": [
+            [
+              -11.1188,
+              -121.874,
+              1551.85
+            ],
+            [
+              9.90874,
+              -59.3004,
+              1574.82
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 5704,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0111188,
+          1.55185,
+          0.0593004
+        ],
+        [
+          0.0099087,
+          1.57482,
+          0.121874
+        ]
+      ]
+    },
+    {
+      "id": "FMA61974",
+      "representation": "BP6563",
+      "en": "stria terminalis",
+      "zh": "终纹（未标侧别部分）",
+      "side": "unspecified",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1825",
+          "file": "isa_BP3D_4.0_obj_99/FJ1825.obj",
+          "sha256": "48ef6fa295b139c231ad84edb101c6a3f274c4effa9a60fa6f17d36e5ae453c9",
+          "headerVersion": "4.0",
+          "concept": "FMA61974",
+          "representation": "BP6563",
+          "triangles": 764,
+          "bounds": [
+            [
+              -28.8095,
+              -105.356,
+              1536.82
+            ],
+            [
+              26.2445,
+              -61.7454,
+              1567.62
+            ]
+          ],
+          "isolatedFaces": 12,
+          "isolatedAreaMm2": 0.008682
+        }
+      ],
+      "review": "pending",
+      "triangles": 748,
+      "stage": "neuro",
+      "separateElements": [
+        "FJ1778"
+      ],
+      "bounds": [
+        [
+          -0.0288095,
+          1.5368201,
+          0.0617454
+        ],
+        [
+          -0.0031217,
+          1.56762,
+          0.105356
+        ]
+      ]
+    },
+    {
+      "id": "FMA72940",
+      "representation": "BP10422",
+      "en": "left stria terminalis",
+      "zh": "左终纹",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1778",
+          "file": "isa_BP3D_4.0_obj_99/FJ1778.obj",
+          "sha256": "7e608349ed239f2e1cbc3c2d597917a633a769a9f8b4289a70bfa267e97fe7d9",
+          "headerVersion": "4.0",
+          "concept": "FMA72940",
+          "representation": "BP10422",
+          "triangles": 690,
+          "bounds": [
+            [
+              1.99262,
+              -105.111,
+              1537.08
+            ],
+            [
+              27.507,
+              -61.7037,
+              1567.66
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 690,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0019926,
+          1.53708,
+          0.0617037
+        ],
+        [
+          0.027507,
+          1.56766,
+          0.105111
+        ]
+      ]
+    },
+    {
+      "id": "FMA258714",
+      "representation": "BP10434",
+      "en": "right thalamus",
+      "zh": "右丘脑",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1827",
+          "file": "isa_BP3D_4.0_obj_99/FJ1827.obj",
+          "sha256": "514058548fbf4dac50c9175be6ee2b2b4f0478a034d33fea065d3b1a6071f5dd",
+          "headerVersion": "4.0",
+          "concept": "FMA258714",
+          "representation": "BP10434",
+          "triangles": 758,
+          "bounds": [
+            [
+              -24.6054,
+              -98.3669,
+              1542.13
+            ],
+            [
+              -1.24775,
+              -61.8705,
+              1565.72
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 758,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0246054,
+          1.54213,
+          0.0618705
+        ],
+        [
+          -0.0012478,
+          1.56572,
+          0.0983669
+        ]
+      ]
+    },
+    {
+      "id": "FMA258716",
+      "representation": "BP10487",
+      "en": "left thalamus",
+      "zh": "左丘脑",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1782",
+          "file": "isa_BP3D_4.0_obj_99/FJ1782.obj",
+          "sha256": "efcd98ce8934596d92efc304cdf75f01e2b63f5a5101f732b34143d5ae683e02",
+          "headerVersion": "4.0",
+          "concept": "FMA258716",
+          "representation": "BP10487",
+          "triangles": 1702,
+          "bounds": [
+            [
+              -0.0924688,
+              -98.3957,
+              1542.07
+            ],
+            [
+              23.3736,
+              -61.8068,
+              1565.75
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1702,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -9.25e-05,
+          1.54207,
+          0.0618068
+        ],
+        [
+          0.0233736,
+          1.56575,
+          0.0983957
+        ]
+      ]
+    },
+    {
+      "id": "FMA73413",
+      "representation": "BP10431",
+      "en": "right stria medullaris of thalamus",
+      "zh": "右丘脑髓纹",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1824",
+          "file": "isa_BP3D_4.0_obj_99/FJ1824.obj",
+          "sha256": "220767337474fd625e3219c0f0a6332be00a4b84654f623c10b286480712c675",
+          "headerVersion": "4.0",
+          "concept": "FMA73413",
+          "representation": "BP10431",
+          "triangles": 848,
+          "bounds": [
+            [
+              -4.46786,
+              -103.583,
+              1545.26
+            ],
+            [
+              -0.669333,
+              -66.7927,
+              1560.85
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 848,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0044679,
+          1.54526,
+          0.0667927
+        ],
+        [
+          -0.0006693,
+          1.56085,
+          0.103583
+        ]
+      ]
+    },
+    {
+      "id": "FMA73414",
+      "representation": "BP10435",
+      "en": "left stria medullaris of thalamus",
+      "zh": "左丘脑髓纹",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1777",
+          "file": "isa_BP3D_4.0_obj_99/FJ1777.obj",
+          "sha256": "f39bad8e9914487754418d640b177ecd243a01c4662242af8c7e37dd0f839e0e",
+          "headerVersion": "4.0",
+          "concept": "FMA73414",
+          "representation": "BP10435",
+          "triangles": 926,
+          "bounds": [
+            [
+              -0.664756,
+              -103.594,
+              1545.23
+            ],
+            [
+              3.17828,
+              -66.8421,
+              1560.9
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 926,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0006648,
+          1.54523,
+          0.0668421
+        ],
+        [
+          0.0031783,
+          1.5609,
+          0.103594
+        ]
+      ]
+    },
+    {
+      "id": "FMA62032",
+      "representation": "BP6549",
+      "en": "habenula",
+      "zh": "缰（源名）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1743",
+          "file": "isa_BP3D_4.0_obj_99/FJ1743.obj",
+          "sha256": "2efa3ca8a53e249b44020a4c1f5059f63274108c1f7a998e710987cb0a7f61d1",
+          "headerVersion": "4.0",
+          "concept": "FMA62032",
+          "representation": "BP6549",
+          "triangles": 384,
+          "bounds": [
+            [
+              -4.44394,
+              -72.1112,
+              1544.75
+            ],
+            [
+              3.12862,
+              -66.9468,
+              1548.89
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 384,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0044439,
+          1.54475,
+          0.0669468
+        ],
+        [
+          0.0031286,
+          1.54889,
+          0.0721112
+        ]
+      ]
+    },
+    {
+      "id": "FMA62008",
+      "representation": "BP6496",
+      "en": "hypothalamus",
+      "zh": "下丘脑",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1760",
+          "file": "isa_BP3D_4.0_obj_99/FJ1760.obj",
+          "sha256": "4288cd68179759194f45b7917cf629f97aadea8cc7576e13c47eae7c3ed1d793",
+          "headerVersion": "4.0",
+          "concept": "FMA62008",
+          "representation": "BP6496",
+          "triangles": 2050,
+          "bounds": [
+            [
+              -0.654917,
+              -110.177,
+              1532.23
+            ],
+            [
+              6.95987,
+              -92.2397,
+              1552.1
+            ]
+          ]
+        },
+        {
+          "element": "FJ1808",
+          "file": "isa_BP3D_4.0_obj_99/FJ1808.obj",
+          "sha256": "0a85c2ef38f10dcc87a2a115b0a75a892555702bc8b113a37c47b0ecd4051002",
+          "headerVersion": "4.0",
+          "concept": "FMA62008",
+          "representation": "BP6496",
+          "triangles": 2028,
+          "bounds": [
+            [
+              -8.26768,
+              -110.177,
+              1532.23
+            ],
+            [
+              -0.650617,
+              -92.2362,
+              1552.1
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 4078,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0082677,
+          1.53223,
+          0.0922362
+        ],
+        [
+          0.0069599,
+          1.5520999,
+          0.110177
+        ]
+      ]
+    },
+    {
+      "id": "FMA62327",
+      "representation": "BP6548",
+      "en": "tuber cinereum",
+      "zh": "灰结节",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1780",
+          "file": "isa_BP3D_4.0_obj_99/FJ1780.obj",
+          "sha256": "05e3d1d360f08e2fe37cc8e683d90cb6deb439638c4f32b980a03a7b3997e1ac",
+          "headerVersion": "4.0",
+          "concept": "FMA62327",
+          "representation": "BP6548",
+          "triangles": 804,
+          "bounds": [
+            [
+              -0.655663,
+              -103.682,
+              1532.13
+            ],
+            [
+              7.93961,
+              -94.1921,
+              1543.12
+            ]
+          ]
+        },
+        {
+          "element": "FJ1828",
+          "file": "isa_BP3D_4.0_obj_99/FJ1828.obj",
+          "sha256": "8ba08fda08c0c8305d333028a33b48a946430f7b60add5c58cf8b5ae23ab6c55",
+          "headerVersion": "4.0",
+          "concept": "FMA62327",
+          "representation": "BP6548",
+          "triangles": 802,
+          "bounds": [
+            [
+              -9.24961,
+              -103.746,
+              1532.12
+            ],
+            [
+              -0.644882,
+              -94.1626,
+              1543.11
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1602,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0092496,
+          1.53212,
+          0.0941626
+        ],
+        [
+          0.0079396,
+          1.54312,
+          0.103746
+        ]
+      ]
+    },
+    {
+      "id": "FMA74877",
+      "representation": "BP6596",
+      "en": "mammillary body",
+      "zh": "乳头体（源分组）",
+      "side": "both",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1768",
+          "file": "isa_BP3D_4.0_obj_99/FJ1768.obj",
+          "sha256": "9e99c8f2971125ea853aafb266322c119a410c2d73586eec87cf961cdb7bf157",
+          "headerVersion": "4.0",
+          "concept": "FMA74877",
+          "representation": "BP6596",
+          "triangles": 204,
+          "bounds": [
+            [
+              -0.526726,
+              -96.1957,
+              1538.34
+            ],
+            [
+              3.41663,
+              -91.6934,
+              1543.36
+            ]
+          ]
+        },
+        {
+          "element": "FJ1815",
+          "file": "isa_BP3D_4.0_obj_99/FJ1815.obj",
+          "sha256": "95ee17768c72c4339534281c0fe7cdee0722da4e41e0e1b57db163493d8188f1",
+          "headerVersion": "4.0",
+          "concept": "FMA74877",
+          "representation": "BP6596",
+          "triangles": 220,
+          "bounds": [
+            [
+              -4.72895,
+              -96.2443,
+              1538.32
+            ],
+            [
+              -0.777464,
+              -91.6854,
+              1543.34
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 424,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.004729,
+          1.5383199,
+          0.0916854
+        ],
+        [
+          0.0034166,
+          1.54336,
+          0.0962443
+        ]
+      ]
+    },
+    {
+      "id": "FMA61975",
+      "representation": "BP6558",
+      "en": "lamina terminalis",
+      "zh": "终板（脑）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1764",
+          "file": "isa_BP3D_4.0_obj_99/FJ1764.obj",
+          "sha256": "b5386d684a1073d5751bd38046bb37c6e96e3b2e9592ea9348022f33dd36ea32",
+          "headerVersion": "4.0",
+          "concept": "FMA61975",
+          "representation": "BP6558",
+          "triangles": 286,
+          "bounds": [
+            [
+              -0.656408,
+              -109.631,
+              1539.53
+            ],
+            [
+              0.749252,
+              -102.34,
+              1551.42
+            ]
+          ]
+        },
+        {
+          "element": "FJ1812",
+          "file": "isa_BP3D_4.0_obj_99/FJ1812.obj",
+          "sha256": "4935f6f9338966e23e7ffb4d8ea99092caea9fc46c85e2b6152d6162247c50bc",
+          "headerVersion": "4.0",
+          "concept": "FMA61975",
+          "representation": "BP6558",
+          "triangles": 278,
+          "bounds": [
+            [
+              -2.05909,
+              -109.644,
+              1539.54
+            ],
+            [
+              -0.653277,
+              -102.331,
+              1551.42
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 564,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0020591,
+          1.53953,
+          0.102331
+        ],
+        [
+          0.0007493,
+          1.55142,
+          0.109644
+        ]
+      ]
+    },
+    {
+      "id": "FMA62033",
+      "representation": "BP5525",
+      "en": "pineal body",
+      "zh": "松果体",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1795",
+          "file": "isa_BP3D_4.0_obj_99/FJ1795.obj",
+          "sha256": "ea0a1ffba00c2e526dd78089fce0e65bafcfdf0c6411582192580fa2f2bbae67",
+          "headerVersion": "4.0",
+          "concept": "FMA62033",
+          "representation": "BP5525",
+          "triangles": 580,
+          "bounds": [
+            [
+              -3.65071,
+              -70.5915,
+              1540.18
+            ],
+            [
+              2.61481,
+              -59.1672,
+              1547.89
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 580,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0036507,
+          1.54018,
+          0.0591672
+        ],
+        [
+          0.0026148,
+          1.5478899,
+          0.0705915
+        ]
+      ]
+    },
+    {
+      "id": "FMA13889",
+      "representation": "BP4630",
+      "en": "pituitary gland",
+      "zh": "垂体",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1796",
+          "file": "isa_BP3D_4.0_obj_99/FJ1796.obj",
+          "sha256": "f559f9b54f09801acd2d3b5e371cc95e0d1b30adc3d5d1d859f237c1098adf72",
+          "headerVersion": "4.0",
+          "concept": "FMA13889",
+          "representation": "BP4630",
+          "triangles": 1164,
+          "bounds": [
+            [
+              -6.7911,
+              -110.563,
+              1522.57
+            ],
+            [
+              5.51969,
+              -101.105,
+              1535.54
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1164,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0067911,
+          1.52257,
+          0.101105
+        ],
+        [
+          0.0055197,
+          1.53554,
+          0.110563
+        ]
+      ]
+    },
+    {
+      "id": "FMA73303",
+      "representation": "BP10429",
+      "en": "right lateral geniculate body",
+      "zh": "右外侧膝状体",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1813",
+          "file": "isa_BP3D_4.0_obj_99/FJ1813.obj",
+          "sha256": "8d2102405a283f9680237ff66afef7f115abbc34c22803bf24a943c0fc533c75",
+          "headerVersion": "4.0",
+          "concept": "FMA73303",
+          "representation": "BP10429",
+          "triangles": 604,
+          "bounds": [
+            [
+              -24.5251,
+              -80.7699,
+              1536.95
+            ],
+            [
+              -16.0539,
+              -69.0401,
+              1543.37
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 604,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0245251,
+          1.53695,
+          0.0690401
+        ],
+        [
+          -0.0160539,
+          1.54337,
+          0.0807699
+        ]
+      ]
+    },
+    {
+      "id": "FMA73304",
+      "representation": "BP10443",
+      "en": "left lateral geniculate body",
+      "zh": "左外侧膝状体",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1766",
+          "file": "isa_BP3D_4.0_obj_99/FJ1766.obj",
+          "sha256": "62cb28b5d950fd6461cfb808b74b70eb421b8e7ba42410d9a494e3b39489f1c6",
+          "headerVersion": "4.0",
+          "concept": "FMA73304",
+          "representation": "BP10443",
+          "triangles": 196,
+          "bounds": [
+            [
+              16.7671,
+              -81.6524,
+              1536.85
+            ],
+            [
+              25.199,
+              -70.2374,
+              1543.73
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 196,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0167671,
+          1.53685,
+          0.0702374
+        ],
+        [
+          0.025199,
+          1.54373,
+          0.0816524
+        ]
+      ]
+    },
+    {
+      "id": "FMA73309",
+      "representation": "BP7746",
+      "en": "right medial geniculate body",
+      "zh": "右内侧膝状体",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1816",
+          "file": "isa_BP3D_4.0_obj_99/FJ1816.obj",
+          "sha256": "ecdd8c0fb34e7a04ae3c68a211614fd40434a430eb5313ce190616ecd3328767",
+          "headerVersion": "4.0",
+          "concept": "FMA73309",
+          "representation": "BP7746",
+          "triangles": 198,
+          "bounds": [
+            [
+              -18.3172,
+              -78.1135,
+              1535.94
+            ],
+            [
+              -11.799,
+              -71.0444,
+              1543.6
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 198,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0183172,
+          1.5359401,
+          0.0710444
+        ],
+        [
+          -0.011799,
+          1.5436,
+          0.0781135
+        ]
+      ]
+    },
+    {
+      "id": "FMA73310",
+      "representation": "BP9165",
+      "en": "left medial geniculate body",
+      "zh": "左内侧膝状体",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1816M",
+          "file": "isa_BP3D_4.0_obj_99/FJ1816M.obj",
+          "sha256": "14a56fb5384fad000e45812efbd05b57abc708bc8ed6eb4f3f73877a7d1e07c0",
+          "headerVersion": "4.0",
+          "concept": "FMA73310",
+          "representation": "BP9165",
+          "triangles": 198,
+          "bounds": [
+            [
+              11.7989,
+              -78.1135,
+              1535.94
+            ],
+            [
+              18.3172,
+              -71.0444,
+              1543.6
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 198,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0117989,
+          1.5359401,
+          0.0710444
+        ],
+        [
+          0.0183172,
+          1.5436,
+          0.0781135
+        ]
+      ]
+    },
+    {
+      "id": "FMA62045",
+      "representation": "BP5710",
+      "en": "optic chiasm",
+      "zh": "视交叉",
+      "side": "midline",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1771",
+          "file": "isa_BP3D_4.0_obj_99/FJ1771.obj",
+          "sha256": "e49c53f7b63f56a95560ba00fc90c2dc174f671d951b78fec6aac9c9ca97cc9a",
+          "headerVersion": "4.0",
+          "concept": "FMA62045",
+          "representation": "BP5710",
+          "triangles": 898,
+          "bounds": [
+            [
+              -0.652896,
+              -110.431,
+              1535.91
+            ],
+            [
+              6.64236,
+              -100.112,
+              1544.01
+            ]
+          ]
+        },
+        {
+          "element": "FJ1818",
+          "file": "isa_BP3D_4.0_obj_99/FJ1818.obj",
+          "sha256": "093b5abd7766a40dd16c30d7321492079b6060d880499e0bc7138624f938648d",
+          "headerVersion": "4.0",
+          "concept": "FMA62045",
+          "representation": "BP5710",
+          "triangles": 890,
+          "bounds": [
+            [
+              -7.97858,
+              -110.423,
+              1535.92
+            ],
+            [
+              -0.655048,
+              -100.118,
+              1544.01
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1788,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0079786,
+          1.53591,
+          0.100112
+        ],
+        [
+          0.0066424,
+          1.54401,
+          0.110431
+        ]
+      ]
+    },
+    {
+      "id": "FMA62382",
+      "representation": "BP10467",
+      "en": "right optic tract",
+      "zh": "右视束",
+      "side": "right",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1820",
+          "file": "isa_BP3D_4.0_obj_99/FJ1820.obj",
+          "sha256": "0bb6540ef089328187bf0309226d0507d28fe5474525eef93f3d414de3e0ea83",
+          "headerVersion": "4.0",
+          "concept": "FMA62382",
+          "representation": "BP10467",
+          "triangles": 2332,
+          "bounds": [
+            [
+              -26.0716,
+              -107.443,
+              1535.98
+            ],
+            [
+              -1.27072,
+              -69.6285,
+              1544.0
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2332,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0260716,
+          1.53598,
+          0.0696285
+        ],
+        [
+          -0.0012707,
+          1.544,
+          0.107443
+        ]
+      ]
+    },
+    {
+      "id": "FMA67936",
+      "representation": "BP10451",
+      "en": "left optic tract",
+      "zh": "左视束",
+      "side": "left",
+      "layer": "organ",
+      "region": "core",
+      "sources": [
+        {
+          "element": "FJ1773",
+          "file": "isa_BP3D_4.0_obj_99/FJ1773.obj",
+          "sha256": "9eb11e19d793701161ae765f07462dce28f2dd030441f887773448406201b8c0",
+          "headerVersion": "4.0",
+          "concept": "FMA67936",
+          "representation": "BP10451",
+          "triangles": 2336,
+          "bounds": [
+            [
+              -0.0205644,
+              -107.439,
+              1536.0
+            ],
+            [
+              24.7615,
+              -69.6134,
+              1544.0
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 2336,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -2.06e-05,
+          1.536,
+          0.0696134
+        ],
+        [
+          0.0247615,
+          1.544,
+          0.107439
+        ]
+      ]
+    },
+    {
+      "id": "FMA78449",
+      "representation": "BP10436",
+      "en": "right lateral ventricle",
+      "zh": "右侧脑室",
+      "side": "right",
+      "layer": "organ",
+      "region": "ventricles",
+      "sources": [
+        {
+          "element": "FJ1814",
+          "file": "isa_BP3D_4.0_obj_99/FJ1814.obj",
+          "sha256": "1f4643cae26a08e6b05f164b90bd45ecc3852a84916b14f757b955ccde0a6e57",
+          "headerVersion": "4.0",
+          "concept": "FMA78449",
+          "representation": "BP10436",
+          "triangles": 18016,
+          "bounds": [
+            [
+              -39.4058,
+              -126.94,
+              1530.31
+            ],
+            [
+              -0.851348,
+              -17.6072,
+              1579.34
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 18016,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0394058,
+          1.53031,
+          0.0176072
+        ],
+        [
+          -0.0008513,
+          1.57934,
+          0.12694
+        ]
+      ]
+    },
+    {
+      "id": "FMA78450",
+      "representation": "BP10468",
+      "en": "left lateral ventricle",
+      "zh": "左侧脑室",
+      "side": "left",
+      "layer": "organ",
+      "region": "ventricles",
+      "sources": [
+        {
+          "element": "FJ1767",
+          "file": "isa_BP3D_4.0_obj_99/FJ1767.obj",
+          "sha256": "633e13c786487b99387d41b01022e13e9aa03d28287b6480af0b65ea61c67ba4",
+          "headerVersion": "4.0",
+          "concept": "FMA78450",
+          "representation": "BP10468",
+          "triangles": 17968,
+          "bounds": [
+            [
+              -0.447205,
+              -126.94,
+              1530.31
+            ],
+            [
+              38.0975,
+              -17.6094,
+              1579.34
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 17968,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0004472,
+          1.53031,
+          0.0176094
+        ],
+        [
+          0.0380975,
+          1.57934,
+          0.12694
+        ]
+      ]
+    },
+    {
+      "id": "FMA78454",
+      "representation": "BP5515",
+      "en": "third ventricle",
+      "zh": "第三脑室",
+      "side": "midline",
+      "layer": "organ",
+      "region": "ventricles",
+      "sources": [
+        {
+          "element": "FJ1730",
+          "file": "isa_BP3D_4.0_obj_99/FJ1730.obj",
+          "sha256": "bd2fca5cafed36a43d336373ca1e040334410a2be8ff4515926f6a510590c787",
+          "headerVersion": "4.0",
+          "concept": "FMA78454",
+          "representation": "BP5515",
+          "triangles": 3870,
+          "bounds": [
+            [
+              -4.5601,
+              -105.155,
+              1537.58
+            ],
+            [
+              3.20519,
+              -65.0499,
+              1560.69
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3870,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0045601,
+          1.53758,
+          0.0650499
+        ],
+        [
+          0.0032052,
+          1.56069,
+          0.105155
+        ]
+      ]
+    },
+    {
+      "id": "FMA78469",
+      "representation": "BP5514",
+      "en": "fourth ventricle",
+      "zh": "第四脑室",
+      "side": "midline",
+      "layer": "organ",
+      "region": "ventricles",
+      "sources": [
+        {
+          "element": "FJ1731",
+          "file": "isa_BP3D_4.0_obj_99/FJ1731.obj",
+          "sha256": "bf680f4ec6ec341c27269410859f42b9a8f90d994f7bec1c11165a811c881cd0",
+          "headerVersion": "4.0",
+          "concept": "FMA78469",
+          "representation": "BP5514",
+          "triangles": 6940,
+          "bounds": [
+            [
+              -14.7909,
+              -74.7731,
+              1491.11
+            ],
+            [
+              13.482,
+              -51.3202,
+              1528.84
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 6940,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0147909,
+          1.49111,
+          0.0513202
+        ],
+        [
+          0.013482,
+          1.5288399,
+          0.0747731
+        ]
+      ]
+    },
+    {
+      "id": "FMA75351",
+      "representation": "BP6671",
+      "en": "interventricular foramen",
+      "zh": "室间孔（源分组）",
+      "side": "both",
+      "layer": "organ",
+      "region": "ventricles",
+      "sources": [
+        {
+          "element": "FJ1752",
+          "file": "isa_BP3D_4.0_obj_99/FJ1752.obj",
+          "sha256": "cd7783c879df82773464e191da71af2ea8122638ae14bb9007e1f7c1103acca3",
+          "headerVersion": "4.0",
+          "concept": "FMA75351",
+          "representation": "BP6671",
+          "triangles": 1068,
+          "bounds": [
+            [
+              -6.99356,
+              -97.6477,
+              1555.89
+            ],
+            [
+              5.67812,
+              -92.4455,
+              1566.48
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 1068,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0069936,
+          1.55589,
+          0.0924455
+        ],
+        [
+          0.0056781,
+          1.56648,
+          0.0976477
+        ]
+      ]
+    },
+    {
+      "id": "FMA61934",
+      "representation": "BP5507",
+      "en": "choroid plexus of cerebral hemisphere",
+      "zh": "大脑半球脉络丛（源分组）",
+      "side": "both",
+      "layer": "organ",
+      "region": "ventricles",
+      "sources": [
+        {
+          "element": "FJ1755",
+          "file": "isa_BP3D_4.0_obj_99/FJ1755.obj",
+          "sha256": "5053ae46ffe2563af2adbf40901040f3a806ccd407f829a3c5353ed3ed2a7318",
+          "headerVersion": "4.0",
+          "concept": "FMA61934",
+          "representation": "BP5507",
+          "triangles": 4930,
+          "bounds": [
+            [
+              -0.656267,
+              -99.6545,
+              1534.89
+            ],
+            [
+              36.727,
+              -56.3247,
+              1568.79
+            ]
+          ]
+        },
+        {
+          "element": "FJ1803",
+          "file": "isa_BP3D_4.0_obj_99/FJ1803.obj",
+          "sha256": "b3426b5b44ccd04ac509c8f86edc8c194e78103a2023103db85261d54a755469",
+          "headerVersion": "4.0",
+          "concept": "FMA61934",
+          "representation": "BP5507",
+          "triangles": 4942,
+          "bounds": [
+            [
+              -38.0095,
+              -99.662,
+              1534.87
+            ],
+            [
+              -0.623219,
+              -56.2906,
+              1568.79
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 9872,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0380095,
+          1.53487,
+          0.0562906
+        ],
+        [
+          0.036727,
+          1.56879,
+          0.099662
+        ]
+      ]
+    },
+    {
+      "id": "FMA78467",
+      "representation": "BP5516",
+      "en": "cerebral aqueduct",
+      "zh": "中脑水管",
+      "side": "midline",
+      "layer": "organ",
+      "region": "ventricles",
+      "aliases": "大脑导水管",
+      "sources": [
+        {
+          "element": "FJ1738",
+          "file": "isa_BP3D_4.0_obj_99/FJ1738.obj",
+          "sha256": "7fa36f07bbeb0f0eedd655491546889419b5eda191306e2f3121d66d0bca6df4",
+          "headerVersion": "4.0",
+          "concept": "FMA78467",
+          "representation": "BP5516",
+          "triangles": 518,
+          "bounds": [
+            [
+              -2.17433,
+              -78.8331,
+              1528.74
+            ],
+            [
+              1.02308,
+              -72.3294,
+              1546.36
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 518,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0021743,
+          1.52874,
+          0.0723294
+        ],
+        [
+          0.0010231,
+          1.54636,
+          0.0788331
+        ]
+      ]
+    },
+    {
+      "id": "FMA78497",
+      "representation": "BP5511",
+      "en": "central canal of spinal cord",
+      "zh": "脊髓中央管（局部）",
+      "side": "midline",
+      "layer": "organ",
+      "region": "ventricles",
+      "sources": [
+        {
+          "element": "FJ1737",
+          "file": "isa_BP3D_4.0_obj_99/FJ1737.obj",
+          "sha256": "b8b6490cab337a238019e43b38949da0b020e1a1ac555e2db347ca1672b1a916",
+          "headerVersion": "4.0",
+          "concept": "FMA78497",
+          "representation": "BP5511",
+          "triangles": 728,
+          "bounds": [
+            [
+              -1.76275,
+              -64.9962,
+              1458.6
+            ],
+            [
+              0.456541,
+              -51.8654,
+              1494.19
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 728,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0017627,
+          1.4586,
+          0.0518654
+        ],
+        [
+          0.0004565,
+          1.49419,
+          0.0649962
+        ]
+      ]
+    },
+    {
+      "id": "FMA67944",
+      "representation": "BP5696",
+      "en": "cerebellum",
+      "zh": "小脑",
+      "side": "midline",
+      "layer": "organ",
+      "region": "brainstem",
+      "sources": [
+        {
+          "element": "FJ1781",
+          "file": "isa_BP3D_4.0_obj_99/FJ1781.obj",
+          "sha256": "a75bd5a0de01b0cfe15896cadfe81ffc7b67298a777a8ce41d6cc96fd40d38ad",
+          "headerVersion": "4.0",
+          "concept": "FMA67944",
+          "representation": "BP5696",
+          "triangles": 23818,
+          "bounds": [
+            [
+              -0.648386,
+              -68.4475,
+              1487.26
+            ],
+            [
+              52.6099,
+              -12.1743,
+              1540.51
+            ]
+          ]
+        },
+        {
+          "element": "FJ1830",
+          "file": "isa_BP3D_4.0_obj_99/FJ1830.obj",
+          "sha256": "9e914e586ce9b3c5b8cf7bdac5d1d32dbed041617282f45fc7577b6d01785e45",
+          "headerVersion": "4.0",
+          "concept": "FMA67944",
+          "representation": "BP5696",
+          "triangles": 23882,
+          "bounds": [
+            [
+              -53.9299,
+              -68.4661,
+              1487.24
+            ],
+            [
+              -0.650293,
+              -12.1786,
+              1540.5
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 47700,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0539299,
+          1.48724,
+          0.0121743
+        ],
+        [
+          0.0526099,
+          1.5405101,
+          0.0684661
+        ]
+      ]
+    },
+    {
+      "id": "FMA61993",
+      "representation": "BP5695",
+      "en": "midbrain",
+      "zh": "中脑",
+      "side": "midline",
+      "layer": "organ",
+      "region": "brainstem",
+      "aliases": "脑干",
+      "sources": [
+        {
+          "element": "FJ1770",
+          "file": "isa_BP3D_4.0_obj_99/FJ1770.obj",
+          "sha256": "4bc59d59ff795a6a29e3807c1bb7f8bf020e3fe5e722a78e5f9b98d53a2573ef",
+          "headerVersion": "4.0",
+          "concept": "FMA61993",
+          "representation": "BP5695",
+          "triangles": 6468,
+          "bounds": [
+            [
+              -0.656113,
+              -95.9259,
+              1528.49
+            ],
+            [
+              14.0111,
+              -66.5809,
+              1545.52
+            ]
+          ]
+        },
+        {
+          "element": "FJ1817",
+          "file": "isa_BP3D_4.0_obj_99/FJ1817.obj",
+          "sha256": "69cfe39127460c8fc94b92a602a027e63135b2635be12bd18d9aed646de581e9",
+          "headerVersion": "4.0",
+          "concept": "FMA61993",
+          "representation": "BP5695",
+          "triangles": 6440,
+          "bounds": [
+            [
+              -15.3222,
+              -95.9517,
+              1528.49
+            ],
+            [
+              -0.638148,
+              -66.5858,
+              1545.53
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 12908,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0153222,
+          1.5284899,
+          0.0665809
+        ],
+        [
+          0.0140111,
+          1.54553,
+          0.0959517
+        ]
+      ]
+    },
+    {
+      "id": "FMA62394",
+      "representation": "BP6560",
+      "en": "peduncle of midbrain",
+      "zh": "大脑脚（中脑）",
+      "side": "both",
+      "layer": "organ",
+      "region": "brainstem",
+      "sources": [
+        {
+          "element": "FJ1774",
+          "file": "isa_BP3D_4.0_obj_99/FJ1774.obj",
+          "sha256": "95cd28317eb0296c95ef12c2f1763e346ea5cdbade4b089df1e411c6002216cf",
+          "headerVersion": "4.0",
+          "concept": "FMA62394",
+          "representation": "BP6560",
+          "triangles": 5364,
+          "bounds": [
+            [
+              1.23989,
+              -99.2735,
+              1529.04
+            ],
+            [
+              20.6028,
+              -76.3102,
+              1545.79
+            ]
+          ]
+        },
+        {
+          "element": "FJ1821",
+          "file": "isa_BP3D_4.0_obj_99/FJ1821.obj",
+          "sha256": "374e87de2e4308730e54e7064d421b6204cdd84208946c3dd64d5936dea03014",
+          "headerVersion": "4.0",
+          "concept": "FMA62394",
+          "representation": "BP6560",
+          "triangles": 5374,
+          "bounds": [
+            [
+              -21.9219,
+              -99.2585,
+              1529.04
+            ],
+            [
+              -2.56642,
+              -76.306,
+              1545.78
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 10738,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0219219,
+          1.52904,
+          0.076306
+        ],
+        [
+          0.0206028,
+          1.54579,
+          0.0992735
+        ]
+      ]
+    },
+    {
+      "id": "FMA83740",
+      "representation": "BP6669",
+      "en": "interpeduncular fossa",
+      "zh": "脚间窝",
+      "side": "midline",
+      "layer": "organ",
+      "region": "brainstem",
+      "sources": [
+        {
+          "element": "FJ1763",
+          "file": "isa_BP3D_4.0_obj_99/FJ1763.obj",
+          "sha256": "2d519c7c0513bffe02e9aff7c833346cf01421277b3b44fe50d651860d7d58be",
+          "headerVersion": "4.0",
+          "concept": "FMA83740",
+          "representation": "BP6669",
+          "triangles": 58,
+          "bounds": [
+            [
+              -0.655663,
+              -94.389,
+              1542.18
+            ],
+            [
+              1.69102,
+              -92.0256,
+              1543.61
+            ]
+          ]
+        },
+        {
+          "element": "FJ1811",
+          "file": "isa_BP3D_4.0_obj_99/FJ1811.obj",
+          "sha256": "1320127da1d63c7d79982023912079972d4d141e4fd4957acf9941c4c72b96e1",
+          "headerVersion": "4.0",
+          "concept": "FMA83740",
+          "representation": "BP6669",
+          "triangles": 76,
+          "bounds": [
+            [
+              -3.03147,
+              -94.4495,
+              1542.22
+            ],
+            [
+              -0.646711,
+              -92.0194,
+              1543.62
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 134,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0030315,
+          1.5421799,
+          0.0920194
+        ],
+        [
+          0.001691,
+          1.54362,
+          0.0944495
+        ]
+      ]
+    },
+    {
+      "id": "FMA67943",
+      "representation": "BP6545",
+      "en": "pons",
+      "zh": "脑桥",
+      "side": "midline",
+      "layer": "organ",
+      "region": "brainstem",
+      "aliases": "脑干",
+      "sources": [
+        {
+          "element": "FJ1775",
+          "file": "isa_BP3D_4.0_obj_99/FJ1775.obj",
+          "sha256": "428218d7522052ef65ea81705137305449cc72eab36f2625d3a2c2cc45e93ede",
+          "headerVersion": "4.0",
+          "concept": "FMA67943",
+          "representation": "BP6545",
+          "triangles": 10304,
+          "bounds": [
+            [
+              -0.655189,
+              -96.9866,
+              1502.07
+            ],
+            [
+              20.4466,
+              -62.5806,
+              1530.69
+            ]
+          ]
+        },
+        {
+          "element": "FJ1822",
+          "file": "isa_BP3D_4.0_obj_99/FJ1822.obj",
+          "sha256": "e14c3166c6cf19ca5a44db5392fea6f44433c6450a6cae1ead3af30493738b54",
+          "headerVersion": "4.0",
+          "concept": "FMA67943",
+          "representation": "BP6545",
+          "triangles": 10346,
+          "bounds": [
+            [
+              -21.7505,
+              -96.9822,
+              1502.07
+            ],
+            [
+              -0.576263,
+              -62.5815,
+              1530.68
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 20648,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0217505,
+          1.50207,
+          0.0625806
+        ],
+        [
+          0.0204466,
+          1.53069,
+          0.0969866
+        ]
+      ]
+    },
+    {
+      "id": "FMA62004",
+      "representation": "BP5693",
+      "en": "medulla oblongata",
+      "zh": "延髓",
+      "side": "midline",
+      "layer": "organ",
+      "region": "brainstem",
+      "aliases": "脑干",
+      "sources": [
+        {
+          "element": "FJ1769",
+          "file": "isa_BP3D_4.0_obj_99/FJ1769.obj",
+          "sha256": "8568392e7bb39fd4af083b151cd3027eae9b6e59a35dc6b6e3ed8dbb93db63d9",
+          "headerVersion": "4.0",
+          "concept": "FMA62004",
+          "representation": "BP5693",
+          "triangles": 6036,
+          "bounds": [
+            [
+              -0.65468,
+              -84.4395,
+              1464.5
+            ],
+            [
+              12.7131,
+              -51.2396,
+              1505.78
+            ]
+          ]
+        },
+        {
+          "element": "FJ1831",
+          "file": "isa_BP3D_4.0_obj_99/FJ1831.obj",
+          "sha256": "838450c03566ef4791e50ceb2382604d2fd987a990155a16f50c5b5d8c1fa9ec",
+          "headerVersion": "4.0",
+          "concept": "FMA62004",
+          "representation": "BP5693",
+          "triangles": 6060,
+          "bounds": [
+            [
+              -14.0204,
+              -84.4381,
+              1464.5
+            ],
+            [
+              -0.632494,
+              -51.2391,
+              1505.78
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 12096,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0140204,
+          1.4645,
+          0.0512391
+        ],
+        [
+          0.0127131,
+          1.50578,
+          0.0844395
+        ]
+      ]
+    },
+    {
+      "id": "FMA73463",
+      "representation": "BP10454",
+      "en": "brachium of right inferior colliculus",
+      "zh": "右下丘臂",
+      "side": "right",
+      "layer": "organ",
+      "region": "brainstem",
+      "sources": [
+        {
+          "element": "FJ1809",
+          "file": "isa_BP3D_4.0_obj_99/FJ1809.obj",
+          "sha256": "d562b3a4d3115aa9a93aa3e229d75429dde9d165ca544ed9bdd02fc66c19a28d",
+          "headerVersion": "4.0",
+          "concept": "FMA73463",
+          "representation": "BP10454",
+          "triangles": 260,
+          "bounds": [
+            [
+              -15.4428,
+              -75.7981,
+              1532.16
+            ],
+            [
+              -3.66284,
+              -68.2535,
+              1543.23
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 260,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0154428,
+          1.53216,
+          0.0682535
+        ],
+        [
+          -0.0036628,
+          1.5432301,
+          0.0757981
+        ]
+      ]
+    },
+    {
+      "id": "FMA73464",
+      "representation": "BP10441",
+      "en": "brachium of left inferior colliculus",
+      "zh": "左下丘臂",
+      "side": "left",
+      "layer": "organ",
+      "region": "brainstem",
+      "sources": [
+        {
+          "element": "FJ1761",
+          "file": "isa_BP3D_4.0_obj_99/FJ1761.obj",
+          "sha256": "538d76a939c026d04bfa3d2942897ee9fcd6e1c97112d4c992616f1f260b82b6",
+          "headerVersion": "4.0",
+          "concept": "FMA73464",
+          "representation": "BP10441",
+          "triangles": 308,
+          "bounds": [
+            [
+              2.38239,
+              -75.7301,
+              1532.14
+            ],
+            [
+              14.1352,
+              -68.2684,
+              1543.23
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 308,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0023824,
+          1.53214,
+          0.0682684
+        ],
+        [
+          0.0141352,
+          1.5432301,
+          0.0757301
+        ]
+      ]
+    },
+    {
+      "id": "FMA73434",
+      "representation": "BP10427",
+      "en": "right inferior colliculus",
+      "zh": "右下丘",
+      "side": "right",
+      "layer": "organ",
+      "region": "brainstem",
+      "sources": [
+        {
+          "element": "FJ1810",
+          "file": "isa_BP3D_4.0_obj_99/FJ1810.obj",
+          "sha256": "99689195b189d8e29c474333d77d52e61d3013dfe1edbc7e232a668eda3bbc3b",
+          "headerVersion": "4.0",
+          "concept": "FMA73434",
+          "representation": "BP10427",
+          "triangles": 204,
+          "bounds": [
+            [
+              -8.71285,
+              -75.3417,
+              1528.86
+            ],
+            [
+              -0.922659,
+              -67.535,
+              1536.53
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 204,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0087128,
+          1.52886,
+          0.067535
+        ],
+        [
+          -0.0009227,
+          1.53653,
+          0.0753417
+        ]
+      ]
+    },
+    {
+      "id": "FMA73435",
+      "representation": "BP10479",
+      "en": "left inferior colliculus",
+      "zh": "左下丘",
+      "side": "left",
+      "layer": "organ",
+      "region": "brainstem",
+      "sources": [
+        {
+          "element": "FJ1762",
+          "file": "isa_BP3D_4.0_obj_99/FJ1762.obj",
+          "sha256": "f22a07b3ca8c0c503a167cafa5823adf24e4e2f4457bf0e7c88c4a4bb99956fa",
+          "headerVersion": "4.0",
+          "concept": "FMA73435",
+          "representation": "BP10479",
+          "triangles": 156,
+          "bounds": [
+            [
+              -0.302063,
+              -75.2808,
+              1528.82
+            ],
+            [
+              7.34689,
+              -67.4836,
+              1536.44
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 156,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0003021,
+          1.52882,
+          0.0674836
+        ],
+        [
+          0.0073469,
+          1.53644,
+          0.0752808
+        ]
+      ]
+    },
+    {
+      "id": "FMA73422",
+      "representation": "BP10470",
+      "en": "right superior colliculus",
+      "zh": "右上丘",
+      "side": "right",
+      "layer": "organ",
+      "region": "brainstem",
+      "sources": [
+        {
+          "element": "FJ1826",
+          "file": "isa_BP3D_4.0_obj_99/FJ1826.obj",
+          "sha256": "aa462f5ec3496db9d7c6fccc2a4e340a05a877858628049a25f9c288feeaec71",
+          "headerVersion": "4.0",
+          "concept": "FMA73422",
+          "representation": "BP10470",
+          "triangles": 176,
+          "bounds": [
+            [
+              -8.51769,
+              -74.2794,
+              1537.34
+            ],
+            [
+              -0.815126,
+              -68.259,
+              1543.31
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 176,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0085177,
+          1.53734,
+          0.068259
+        ],
+        [
+          -0.0008151,
+          1.54331,
+          0.0742794
+        ]
+      ]
+    },
+    {
+      "id": "FMA73423",
+      "representation": "BP10424",
+      "en": "left superior colliculus",
+      "zh": "左上丘",
+      "side": "left",
+      "layer": "organ",
+      "region": "brainstem",
+      "sources": [
+        {
+          "element": "FJ1779",
+          "file": "isa_BP3D_4.0_obj_99/FJ1779.obj",
+          "sha256": "52b569745cb6f3210c20c3c599991df5a27089257b2e3bee6e8ef4f83522d967",
+          "headerVersion": "4.0",
+          "concept": "FMA73423",
+          "representation": "BP10424",
+          "triangles": 180,
+          "bounds": [
+            [
+              -0.557623,
+              -74.2727,
+              1537.37
+            ],
+            [
+              7.20012,
+              -68.2338,
+              1543.37
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 180,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0005576,
+          1.53737,
+          0.0682338
+        ],
+        [
+          0.0072001,
+          1.54337,
+          0.0742727
+        ]
+      ]
+    },
+    {
+      "id": "FMA58081",
+      "representation": "BP6492",
+      "en": "anterior chamber of right eyeball",
+      "zh": "右眼前房",
+      "side": "right",
+      "layer": "soft",
+      "region": "ocular",
+      "joint": "orbit",
+      "sources": [
+        {
+          "element": "FJ1332",
+          "file": "isa_BP3D_4.0_obj_99/FJ1332.obj",
+          "sha256": "7e3d874a62eff83547f372411b12d40d1e40895f9eae949bc1b1bfdc4ed51a63",
+          "headerVersion": "4.0",
+          "concept": "FMA58081",
+          "representation": "BP6492",
+          "triangles": 3014,
+          "bounds": [
+            [
+              -37.4648,
+              -165.202,
+              1511.41
+            ],
+            [
+              -24.716,
+              -161.46,
+              1524.16
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3014,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0374648,
+          1.51141,
+          0.16146
+        ],
+        [
+          -0.024716,
+          1.52416,
+          0.165202
+        ]
+      ]
+    },
+    {
+      "id": "FMA58082",
+      "representation": "BP6493",
+      "en": "anterior chamber of left eyeball",
+      "zh": "左眼前房",
+      "side": "left",
+      "layer": "soft",
+      "region": "ocular",
+      "joint": "orbit",
+      "sources": [
+        {
+          "element": "FJ1282",
+          "file": "isa_BP3D_4.0_obj_99/FJ1282.obj",
+          "sha256": "0a22879a72f0b5929bcb901243891ecc55cbe2c101f70d66475a8ba7edbdd80e",
+          "headerVersion": "4.0",
+          "concept": "FMA58082",
+          "representation": "BP6493",
+          "triangles": 3064,
+          "bounds": [
+            [
+              23.4085,
+              -165.201,
+              1511.41
+            ],
+            [
+              36.1584,
+              -161.462,
+              1524.17
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 3064,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0234085,
+          1.51141,
+          0.161462
+        ],
+        [
+          0.0361584,
+          1.52417,
+          0.165201
+        ]
+      ]
+    },
+    {
+      "id": "FMA59541",
+      "representation": "BP6675",
+      "en": "right lacrimal lake",
+      "zh": "右泪湖",
+      "side": "right",
+      "layer": "soft",
+      "region": "ocular",
+      "joint": "orbit",
+      "sources": [
+        {
+          "element": "FJ1352",
+          "file": "isa_BP3D_4.0_obj_99/FJ1352.obj",
+          "sha256": "eb6278acf2ef6779a7dec1aa69589583d2d97a5ce72dbe1d32079b0cf1f9287d",
+          "headerVersion": "4.0",
+          "concept": "FMA59541",
+          "representation": "BP6675",
+          "triangles": 248,
+          "bounds": [
+            [
+              -20.4667,
+              -165.069,
+              1513.94
+            ],
+            [
+              -17.9714,
+              -163.174,
+              1516.75
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 248,
+      "stage": "neuro",
+      "bounds": [
+        [
+          -0.0204667,
+          1.51394,
+          0.163174
+        ],
+        [
+          -0.0179714,
+          1.51675,
+          0.165069
+        ]
+      ]
+    },
+    {
+      "id": "FMA59542",
+      "representation": "BP6676",
+      "en": "left lacrimal lake",
+      "zh": "左泪湖",
+      "side": "left",
+      "layer": "soft",
+      "region": "ocular",
+      "joint": "orbit",
+      "sources": [
+        {
+          "element": "FJ1301",
+          "file": "isa_BP3D_4.0_obj_99/FJ1301.obj",
+          "sha256": "63ae1b456865bc71fa16d4779359116994b78b5d0af172d8d56fcb59121468cd",
+          "headerVersion": "4.0",
+          "concept": "FMA59542",
+          "representation": "BP6676",
+          "triangles": 248,
+          "bounds": [
+            [
+              16.6581,
+              -165.084,
+              1513.94
+            ],
+            [
+              19.1687,
+              -163.181,
+              1516.74
+            ]
+          ]
+        }
+      ],
+      "review": "pending",
+      "triangles": 248,
+      "stage": "neuro",
+      "bounds": [
+        [
+          0.0166581,
+          1.51394,
+          0.163181
+        ],
+        [
+          0.0191687,
+          1.51674,
+          0.165084
+        ]
+      ]
     }
   ],
   "models": [
@@ -65170,6 +70213,322 @@
       "bytes": 399268,
       "sha256": "8e15dfa3860ded593ca81b1e3700185c450303ec5b45d7c91ca9147d335dcd49",
       "key": "anatomy/v1/8e15dfa3860ded593ca81b1e3700185c450303ec5b45d7c91ca9147d335dcd49.glb.pack.gz"
+    },
+    {
+      "id": "brainstem-both-organ-all-shared-FMA62394",
+      "region": "brainstem",
+      "side": "both",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA62394"
+      ],
+      "maxVertices": 5383,
+      "triangles": 10738,
+      "glbBytes": 129868,
+      "glbSha256": "b90a9e0bb42367136461aa1de7881b8dcc1651dbbeeed7ab9c6b2ae8e8257102",
+      "packed": true,
+      "locality": true,
+      "bytes": 63637,
+      "sha256": "f589819733deba77d5bc981e0ec54be37102ac7f541aeeb454cfe29d951633a0",
+      "key": "anatomy/v1/f589819733deba77d5bc981e0ec54be37102ac7f541aeeb454cfe29d951633a0.glb.pack.gz"
+    },
+    {
+      "id": "brainstem-left-organ-all-shared-FMA73423",
+      "region": "brainstem",
+      "side": "left",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA73423",
+        "FMA73435",
+        "FMA73464"
+      ],
+      "maxVertices": 156,
+      "triangles": 644,
+      "glbBytes": 9600,
+      "glbSha256": "55b411db96210756e9b109a20dd9c4d5e28db0f7848b142cf9f1f569c8731050",
+      "packed": true,
+      "locality": true,
+      "bytes": 5141,
+      "sha256": "04603c9cc63392b55a13a2a01c1f3fb87a82afe06c444230fd8273294e6bae9e",
+      "key": "anatomy/v1/04603c9cc63392b55a13a2a01c1f3fb87a82afe06c444230fd8273294e6bae9e.glb.pack.gz"
+    },
+    {
+      "id": "brainstem-midline-organ-all-shared-FMA61993",
+      "region": "brainstem",
+      "side": "midline",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA61993",
+        "FMA62004",
+        "FMA67943",
+        "FMA67944",
+        "FMA83740"
+      ],
+      "maxVertices": 23854,
+      "triangles": 93486,
+      "glbBytes": 1124928,
+      "glbSha256": "b240b7ada74d6a4cce7a046fc44f62f17c0b5e44f007091f509453e1a1d87536",
+      "packed": true,
+      "locality": true,
+      "bytes": 587819,
+      "sha256": "168624ab2eab334fa077de3a25138c0801ae66145f1f81bb0d0674dd0acea597",
+      "key": "anatomy/v1/168624ab2eab334fa077de3a25138c0801ae66145f1f81bb0d0674dd0acea597.glb.pack.gz"
+    },
+    {
+      "id": "brainstem-right-organ-all-shared-FMA73422",
+      "region": "brainstem",
+      "side": "right",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA73422",
+        "FMA73434",
+        "FMA73463"
+      ],
+      "maxVertices": 132,
+      "triangles": 640,
+      "glbBytes": 9564,
+      "glbSha256": "9269969dfbdfd9bcc2a5957f97e20f186997b024059b5905dde646b45fdab34e",
+      "packed": true,
+      "locality": true,
+      "bytes": 5057,
+      "sha256": "3f1f6aeb060129e07049d0dfaae7194e8bb7d29997376e9d467efcdbe2f570ba",
+      "key": "anatomy/v1/3f1f6aeb060129e07049d0dfaae7194e8bb7d29997376e9d467efcdbe2f570ba.glb.pack.gz"
+    },
+    {
+      "id": "core-both-organ-all-shared-FMA74877",
+      "region": "core",
+      "side": "both",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA74877"
+      ],
+      "maxVertices": 216,
+      "triangles": 424,
+      "glbBytes": 5976,
+      "glbSha256": "323679f114f22eb6806434f2b55f62d7ee3aee9998912732b96976c999753be0",
+      "packed": true,
+      "locality": true,
+      "bytes": 3387,
+      "sha256": "6b959d4ea9dd8a9e76a4926207ff790dcc1c9ecb10c8e00aa19d9760fd7f44ae",
+      "key": "anatomy/v1/6b959d4ea9dd8a9e76a4926207ff790dcc1c9ecb10c8e00aa19d9760fd7f44ae.glb.pack.gz"
+    },
+    {
+      "id": "core-left-organ-all-shared-FMA258716",
+      "region": "core",
+      "side": "left",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA258716",
+        "FMA260794",
+        "FMA67936",
+        "FMA72714",
+        "FMA72827",
+        "FMA72829",
+        "FMA72831",
+        "FMA72833",
+        "FMA72907",
+        "FMA72925",
+        "FMA72940",
+        "FMA73304",
+        "FMA73310",
+        "FMA73414"
+      ],
+      "maxVertices": 12759,
+      "triangles": 67135,
+      "glbBytes": 813064,
+      "glbSha256": "e58bbc84b38b1f22abc6507a178ffee0afe9b733a1592dc435a84e29f496cc0e",
+      "packed": true,
+      "locality": true,
+      "bytes": 429917,
+      "sha256": "ec715fea3ba107ba556e74159cb8cb4e4e387325faaa009bcce07a8c12240ae6",
+      "key": "anatomy/v1/ec715fea3ba107ba556e74159cb8cb4e4e387325faaa009bcce07a8c12240ae6.glb.pack.gz"
+    },
+    {
+      "id": "core-midline-organ-all-shared-FMA13889",
+      "region": "core",
+      "side": "midline",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA13889",
+        "FMA61842",
+        "FMA61961",
+        "FMA61970",
+        "FMA61975",
+        "FMA62008",
+        "FMA62032",
+        "FMA62033",
+        "FMA62045",
+        "FMA62072",
+        "FMA62327",
+        "FMA86464"
+      ],
+      "maxVertices": 15118,
+      "triangles": 58374,
+      "glbBytes": 707468,
+      "glbSha256": "084ace9c14bf1c7500683aff046150fbb8e16be1fa3a4f6916d1399884c5d3c8",
+      "packed": true,
+      "locality": true,
+      "bytes": 375511,
+      "sha256": "bab989740748aa17ad7d53b20f8a9aa5ffd32b59bdfc7000524a3f48c802adff",
+      "key": "anatomy/v1/bab989740748aa17ad7d53b20f8a9aa5ffd32b59bdfc7000524a3f48c802adff.glb.pack.gz"
+    },
+    {
+      "id": "core-right-organ-all-shared-FMA258714",
+      "region": "core",
+      "side": "right",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA258714",
+        "FMA260791",
+        "FMA62382",
+        "FMA72713",
+        "FMA72826",
+        "FMA72828",
+        "FMA72830",
+        "FMA72832",
+        "FMA72906",
+        "FMA72924",
+        "FMA73303",
+        "FMA73309",
+        "FMA73413"
+      ],
+      "maxVertices": 13240,
+      "triangles": 65124,
+      "glbBytes": 788372,
+      "glbSha256": "071fdf1142b7a590091e4663d652af35b5c5b09909eeddb8f212ae9e8e03b47d",
+      "packed": true,
+      "locality": true,
+      "bytes": 417277,
+      "sha256": "5b745c879d1537e2a309bbb49f4939c26fdd36dc4d79f8d19017c9da257cb648",
+      "key": "anatomy/v1/5b745c879d1537e2a309bbb49f4939c26fdd36dc4d79f8d19017c9da257cb648.glb.pack.gz"
+    },
+    {
+      "id": "core-unspecified-organ-all-shared-FMA61974",
+      "region": "core",
+      "side": "unspecified",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA61974"
+      ],
+      "maxVertices": 376,
+      "triangles": 748,
+      "glbBytes": 9840,
+      "glbSha256": "1e27973512bad2537cf083fd3af0b8cff128cff4a3432afe88cecfb49184f54f",
+      "packed": true,
+      "locality": true,
+      "bytes": 5355,
+      "sha256": "276569c4ccecb97a5267f07dc88e467925a9ff30f232df123dfa8e9993f607a6",
+      "key": "anatomy/v1/276569c4ccecb97a5267f07dc88e467925a9ff30f232df123dfa8e9993f607a6.glb.pack.gz"
+    },
+    {
+      "id": "cortex-both-organ-all-shared-FMA256194",
+      "region": "cortex",
+      "side": "both",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA256194"
+      ],
+      "maxVertices": 2667,
+      "triangles": 5318,
+      "glbBytes": 64752,
+      "glbSha256": "5b804d79f70a215c459c3763a9c7aee1bbf82d1924b5a9b1fe27f26aa0662673",
+      "packed": true,
+      "locality": true,
+      "bytes": 34167,
+      "sha256": "516e220d98c106729dce93467d077936de72b58d8671d5c28f1237c94696426c",
+      "key": "anatomy/v1/516e220d98c106729dce93467d077936de72b58d8671d5c28f1237c94696426c.glb.pack.gz"
+    },
+    {
+      "id": "cortex-left-organ-all-shared-FMA72654",
+      "region": "cortex",
+      "side": "left",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA72654",
+        "FMA72656",
+        "FMA72658",
+        "FMA72662",
+        "FMA72666",
+        "FMA72668",
+        "FMA72670",
+        "FMA72672",
+        "FMA72686",
+        "FMA72688",
+        "FMA72690",
+        "FMA72706",
+        "FMA72718",
+        "FMA72801",
+        "FMA72805",
+        "FMA72976",
+        "FMA72978"
+      ],
+      "maxVertices": 3230,
+      "triangles": 53154,
+      "glbBytes": 647072,
+      "glbSha256": "fb3ce02aa4d18f8565a16715ef8d258e14b2436eed271a34fb1e6f88b5e31428",
+      "packed": true,
+      "locality": true,
+      "bytes": 357812,
+      "sha256": "eb7348eea9c9264efcccfe77a7a2be6536ae925cff5a1ee2a2bbb442d9f39cbc",
+      "key": "anatomy/v1/eb7348eea9c9264efcccfe77a7a2be6536ae925cff5a1ee2a2bbb442d9f39cbc.glb.pack.gz"
+    },
+    {
+      "id": "cortex-right-organ-all-shared-FMA72653",
+      "region": "cortex",
+      "side": "right",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA72653",
+        "FMA72655",
+        "FMA72657",
+        "FMA72661",
+        "FMA72665",
+        "FMA72667",
+        "FMA72669",
+        "FMA72671",
+        "FMA72685",
+        "FMA72687",
+        "FMA72689",
+        "FMA72705",
+        "FMA72717",
+        "FMA72800",
+        "FMA72804",
+        "FMA72975",
+        "FMA72977"
+      ],
+      "maxVertices": 3229,
+      "triangles": 53766,
+      "glbBytes": 654444,
+      "glbSha256": "371605a42a4542d94db2de94a5d78fd61dd9ae5d08212e0f45285965b589dcc3",
+      "packed": true,
+      "locality": true,
+      "bytes": 361448,
+      "sha256": "b2a732bd55df269d09c1b57ef9aa7749d96636b71f98ddca47c2b6c689dd2344",
+      "key": "anatomy/v1/b2a732bd55df269d09c1b57ef9aa7749d96636b71f98ddca47c2b6c689dd2344.glb.pack.gz"
     },
     {
       "id": "cranial-left-vessel-all-shared-FMA50030",
@@ -67218,6 +72577,48 @@
       "key": "anatomy/v1/e4fefd7d801f67441ae9e9e3500095e4dce7c871699f1bcdb7b02ff741315642.glb.pack.gz"
     },
     {
+      "id": "ocular-left-soft-all-shared-FMA58082",
+      "region": "ocular",
+      "side": "left",
+      "layer": "soft",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA58082",
+        "FMA59542"
+      ],
+      "maxVertices": 1534,
+      "triangles": 3312,
+      "glbBytes": 41116,
+      "glbSha256": "7bce9b6dd9d2e612c62c2207fa97bf641995c1bc4b21badfc02413d50d7a0014",
+      "packed": true,
+      "locality": true,
+      "bytes": 19925,
+      "sha256": "f7a39550b8c7956c2f80b8b94ac2c115e21f64856c5f5a03a2f501cb5bb31513",
+      "key": "anatomy/v1/f7a39550b8c7956c2f80b8b94ac2c115e21f64856c5f5a03a2f501cb5bb31513.glb.pack.gz"
+    },
+    {
+      "id": "ocular-right-soft-all-shared-FMA58081",
+      "region": "ocular",
+      "side": "right",
+      "layer": "soft",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA58081",
+        "FMA59541"
+      ],
+      "maxVertices": 1509,
+      "triangles": 3262,
+      "glbBytes": 40520,
+      "glbSha256": "b3662917a2266e9b48577c02a7daa3edaf8e2a4518321a87b515914166f1548e",
+      "packed": true,
+      "locality": true,
+      "bytes": 19629,
+      "sha256": "a71946a0b02cab55bbdb36b23b6321bab07b551aa22d6ffbe0dc8b971b4e09d6",
+      "key": "anatomy/v1/a71946a0b02cab55bbdb36b23b6321bab07b551aa22d6ffbe0dc8b971b4e09d6.glb.pack.gz"
+    },
+    {
       "id": "orbit-both-nerve-all-shared-FMA7041",
       "region": "orbit",
       "side": "both",
@@ -68163,6 +73564,26 @@
       "bytes": 347711,
       "sha256": "043ff2cc8e991cc1c5ad43c73027ed7e57bf9b52f9fd906a516b4504f6a532f6",
       "key": "anatomy/v1/043ff2cc8e991cc1c5ad43c73027ed7e57bf9b52f9fd906a516b4504f6a532f6.glb.pack.gz"
+    },
+    {
+      "id": "surface-both-skin-all-shared-FMA7163",
+      "region": "surface",
+      "side": "both",
+      "layer": "skin",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA7163"
+      ],
+      "maxVertices": 101691,
+      "triangles": 203382,
+      "glbBytes": 3661728,
+      "glbSha256": "1aeeca0a742a3ad337e8084ce522e626ab3a62cf6093e66619abb7546ccebc0a",
+      "packed": true,
+      "locality": false,
+      "bytes": 1483547,
+      "sha256": "69f9286c1707a500df385d0107ac877bb6e08b46a2c6598e0e5f8c1f7f78ead5",
+      "key": "anatomy/v1/69f9286c1707a500df385d0107ac877bb6e08b46a2c6598e0e5f8c1f7f78ead5.glb.pack.gz"
     },
     {
       "id": "thorax-both-muscle-deep-display-FMA9757",
@@ -69377,6 +74798,90 @@
       "bytes": 3834,
       "sha256": "79619a0d3e2fe1614a6488b5617c40f8e2324a88cb9f4fe7d4580cabf1cc4b4d",
       "key": "anatomy/v1/79619a0d3e2fe1614a6488b5617c40f8e2324a88cb9f4fe7d4580cabf1cc4b4d.glb.pack.gz"
+    },
+    {
+      "id": "ventricles-both-organ-all-shared-FMA61934",
+      "region": "ventricles",
+      "side": "both",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA61934",
+        "FMA75351"
+      ],
+      "maxVertices": 4940,
+      "triangles": 10940,
+      "glbBytes": 132708,
+      "glbSha256": "8a1499eed486bc4b3e677b575a74a9c8628c8a8998f553bc86dd6cabffdb0ff5",
+      "packed": true,
+      "locality": true,
+      "bytes": 66116,
+      "sha256": "5476633cb58cd0803ffda7d9eddb803cc4f53873d75158bced19f596dd46f4cc",
+      "key": "anatomy/v1/5476633cb58cd0803ffda7d9eddb803cc4f53873d75158bced19f596dd46f4cc.glb.pack.gz"
+    },
+    {
+      "id": "ventricles-left-organ-all-shared-FMA78450",
+      "region": "ventricles",
+      "side": "left",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA78450"
+      ],
+      "maxVertices": 8986,
+      "triangles": 17968,
+      "glbBytes": 216488,
+      "glbSha256": "a3c8d991e9d9df5042fb67c68a13c8031dbd44256c050098fa9d3bf727af0e3b",
+      "packed": true,
+      "locality": true,
+      "bytes": 110831,
+      "sha256": "7b4cff4984e422ed15137391495bb59c325374c7e4b603278515543f69a1303d",
+      "key": "anatomy/v1/7b4cff4984e422ed15137391495bb59c325374c7e4b603278515543f69a1303d.glb.pack.gz"
+    },
+    {
+      "id": "ventricles-midline-organ-all-shared-FMA78454",
+      "region": "ventricles",
+      "side": "midline",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA78454",
+        "FMA78467",
+        "FMA78469",
+        "FMA78497"
+      ],
+      "maxVertices": 3472,
+      "triangles": 12056,
+      "glbBytes": 147060,
+      "glbSha256": "200844888688e3e40c0e5b9dcf1d3d3896f454a8646b7914e9468099c8383ae3",
+      "packed": true,
+      "locality": true,
+      "bytes": 79948,
+      "sha256": "1109cc3755552e818ec4188a17926c0776e59dfecb84f39f1bc79dbebe738727",
+      "key": "anatomy/v1/1109cc3755552e818ec4188a17926c0776e59dfecb84f39f1bc79dbebe738727.glb.pack.gz"
+    },
+    {
+      "id": "ventricles-right-organ-all-shared-FMA78449",
+      "region": "ventricles",
+      "side": "right",
+      "layer": "organ",
+      "depth": "all",
+      "version": "shared",
+      "parts": [
+        "FMA78449"
+      ],
+      "maxVertices": 9010,
+      "triangles": 18016,
+      "glbBytes": 217064,
+      "glbSha256": "9420ed64687d189e47e0f526546ce3e9b7e8e100dd41e7212088734e1eb0e9bb",
+      "packed": true,
+      "locality": true,
+      "bytes": 110593,
+      "sha256": "7f76fc7577df192686bb12046d1563aff292579c0ac062418f52c1803f5b8349",
+      "key": "anatomy/v1/7f76fc7577df192686bb12046d1563aff292579c0ac062418f52c1803f5b8349.glb.pack.gz"
     }
   ]
 }
