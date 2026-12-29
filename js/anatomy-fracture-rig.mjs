@@ -18,6 +18,9 @@ import {patellaPins} from './anatomy-fracture-patella-pin.mjs';
 import {tensionBand} from './anatomy-fracture-band.mjs';
 import {calcanealFlap} from './anatomy-fracture-flap.mjs';
 import {heelReduction} from './anatomy-fracture-heel.mjs';
+import {pelvicBelt,seatSacrum} from './anatomy-fracture-pelvis-belt.mjs';
+import {pelvicPins} from './anatomy-fracture-pelvis-pin.mjs';
+import {pelvicFrame} from './anatomy-fracture-pelvis-frame.mjs';
 
 const rad = Math.PI/180;
 const mix = (a,b,x) => a+(b-a)*x;
@@ -315,7 +318,9 @@ export function fractureRig(board,sources) {
     (b.parent ? nodes.get(b.parent).group : scene).add(group);
     nodes.set(b.id,{group});
     const kind = b.type || 'bone';
-    const mesh = painted(sideSurface(get(b.source),b.side),b.source,kind,kind,group,b.opacity ?? 1,b.source);
+    const copy = sideSurface(get(b.source),b.side);
+    if(fx.pelvis && b.source==='FMA16202') seatSacrum(copy,fx.pelvis.clearance);
+    const mesh = painted(copy,b.source,kind,kind,group,b.opacity ?? 1,b.source);
     const times = windows(board,clock,b.show);
     trackSurfaces.push({mesh,times,spec:b});
   }
@@ -355,6 +360,10 @@ export function fractureRig(board,sources) {
   const plates=(fx.plates || []).map(p=>stagedPlate(p,get(p.source),nodes,shots));
   const clamps = (fx.clamps || []).map(s=>reductionClamp(nodes.get(s.anchor).group,s));
   const heel=fx.heel && heelReduction(fx.heel,nodes,scene);
+  const belt=fx.pelvis && pelvicBelt(fx.pelvis.belt,clock);
+  const anchors=fx.pelvis && pelvicPins(fx.pelvis,shots);
+  const frame=fx.pelvis && pelvicFrame(fx.pelvis,shots);
+  if (belt) scene.add(belt.root,anchors.root,frame.root);
   const field = fx.window && fieldFor(fx.window,nodes);
   const fields = new Map(Object.entries(fx.windows || {}).map(([key,spec])=>{
     const site = fieldFor(spec,nodes);
@@ -402,16 +411,17 @@ export function fractureRig(board,sources) {
     const time = clock.elapsed(shot,fraction);
     const i = shots.indexOf(shot);
     if (i<0) throw new Error('Unknown fracture shot');
+    const ghost = Number(Boolean(shot.translucent));
+    const before = Number(Boolean(shots[i-1]?.translucent));
+    const clear = mix(before,ghost,ramp(fraction*shot.seconds,0,.72));
     for (const update of motion) update(time);
     for (const {mesh,times,spec} of trackSurfaces) {
       const veil=shot.contextFade,earlier=shots[i-1]?.contextFade;
       const contrast=veil?.parts.includes(spec.id) ? mix(1,veil.keep,ramp(fraction,veil.from,veil.to)) :
         earlier?.parts.includes(spec.id) ? mix(earlier.keep,1,ramp(fraction*shot.seconds,0,.7)) : 1;
-      alpha(mesh,contrast*(spec.opacity ?? 1)*exposure(times,time));
+      const opacity=spec.pinGhost ? mix(1,.34,clear) : (spec.opacity ?? 1);
+      alpha(mesh,contrast*opacity*exposure(times,time));
     }
-    const ghost = Number(Boolean(shot.translucent));
-    const before = Number(Boolean(shots[i-1]?.translucent));
-    const clear = mix(before,ghost,ramp(fraction*shot.seconds,0,.72));
     for (const {ink,spec,surfaces} of fragments) {
       const [from,to] = spec.trace || [1,2];
       const glow = ramp(time,from,to);
@@ -431,6 +441,13 @@ export function fractureRig(board,sources) {
     if (cue) info.tools = cue[1];
     for(const update of plates) info=update(shot,i,fraction) || info;
     if (heel) info=heel(shot,fraction,info);
+    if (belt) {
+      belt.update(time);
+      const pin=anchors.update(shot,fraction);
+      const bar=frame.update(shot,fraction);
+      if (shot.stage==='pelvicPin') info=pin;
+      if (shot.stage==='pelvicBar' || shot.stage==='pelvicLock') info=bar;
+    }
     if(exam) info=exam.update(shot.stage,fraction) || info;
     if(pins) {
       const drive=shot.stage==='pin' || shot.stage==='trim';

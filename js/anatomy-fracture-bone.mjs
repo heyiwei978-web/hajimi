@@ -280,5 +280,10 @@ export function buildFragments(parent,source,spec) {
     }
     ink.push(fractureInk(group,cut.loops[0],spec.stroke || .5));
   }
+  // A single separation can cross both pubic rami. Each rim needs its
+  // own line on each fragment, without bridging the obturator foramen.
+  if (spec.allLoops) for (const loop of cut.loops.slice(1)) {
+    for (const group of groups) ink.push(fractureInk(group,loop,spec.stroke || .5));
+  }
   return {cut,groups,surfaces,ink};
 }

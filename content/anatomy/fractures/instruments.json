@@ -505,6 +505,41 @@
       "module": "js/anatomy-fracture-plating.mjs",
       "action": "双镂空分支钢板沿暂固定针滑入，四个工作孔与已有钻测和锁定器械配合",
       "first": "fx-calcaneus-plate"
+    },
+    {
+      "id": "pelvis-binder",
+      "name": "骨盆带",
+      "module": "js/anatomy-fracture-pelvis-belt.mjs",
+      "action": "有翻边和编织色带的连续束带从后方合围大转子区，随髋骨旋回收紧。省略压力和体表。",
+      "first": "fx-pelvis-external-fixator"
+    },
+    {
+      "id": "iliac-pins",
+      "name": "髂嵴外固定针与夹头",
+      "module": "js/anatomy-fracture-pelvis-pin.mjs",
+      "action": "双侧四条独立轴线。螺纹同步旋进，接触后散出少量骨屑，松开夹头后沿轴退出。",
+      "first": "fx-pelvis-external-fixator"
+    },
+    {
+      "id": "pelvis-bar",
+      "name": "跨腹前方连接杆",
+      "module": "js/anatomy-fracture-pelvis-frame.mjs",
+      "action": "带端帽及标环的横杆从前方移入四个开口鞍座，沿实际杆轴合盖。",
+      "first": "fx-pelvis-external-fixator"
+    },
+    {
+      "id": "pin-coupler",
+      "name": "针杆夹和铰链",
+      "module": "js/anatomy-fracture-pelvis-frame.mjs",
+      "action": "分侧滑入开口套筒，夹盖绕实体销轴转动，夹头与螺栓共同锁紧。",
+      "first": "fx-pelvis-external-fixator"
+    },
+    {
+      "id": "hex-key",
+      "name": "内六角 T 形扳手",
+      "module": "js/anatomy-fracture-pelvis-frame.mjs",
+      "action": "四处六方头同步转动与螺距进给，逐枚锁紧后退出。",
+      "first": "fx-pelvis-external-fixator"
     }
   ],
   "byProcedure": {
@@ -969,6 +1004,52 @@
           0
         ],
         "needle": [
+          0.22,
+          0.95
+        ]
+      }
+    },
+    "fx-pelvis-external-fixator": {
+      "notes": [
+        "右侧髂骨及耻骨内侧块为两套刚体，上下支断面均显示描线与皮质边缘，后环只显示骨性分离。",
+        "支架采用银色夹头、暖灰鞍座、蓝灰非金属外观杆和金色锁栓。骨盆带边缝以顶点色和卷边轮廓表达。",
+        "投影用同一帧的骨、针及支架几何。髂嵴置针时左右骨面透明度同调至 0.34。",
+        "不借用异源肌肉、皮肤、神经或血管，标示软组织缺失。"
+      ],
+      "settings": {
+        "belt": [
+          0.74,
+          0
+        ],
+        "pin": [
+          0.22,
+          0.95
+        ],
+        "chuck": [
+          0.26,
+          0.88
+        ],
+        "jaw": [
+          0.28,
+          0.9
+        ],
+        "saddle": [
+          0.38,
+          0.85
+        ],
+        "bar": [
+          0.48,
+          0.28
+        ],
+        "bolt": [
+          0.28,
+          0.9
+        ],
+        "handle": [
+          0.48,
+          0.28
+        ],
+        "hex": [
           0.22,
           0.95
         ]
