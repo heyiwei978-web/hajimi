@@ -351,6 +351,27 @@
       "module": "js/anatomy-fracture-plate.mjs",
       "action": "保持板位，永久固定后按镜头顺序退出",
       "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "fibula-plate",
+      "name": "腓骨外侧钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "适配远端腓骨轮廓，临时固定后分孔装配",
+      "first": "fx-ankle-orif"
+    },
+    {
+      "id": "lag-screw",
+      "name": "拉力螺钉",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "中孔跨断面，光杆与远段螺纹分区",
+      "first": "fx-ankle-orif"
+    },
+    {
+      "id": "medial-set",
+      "name": "内踝双通道空心钉器械",
+      "module": "js/anatomy-fracture-ankle.mjs",
+      "action": "临时双针在外踝固定期间留置，再分别钻孔、测深、沿导针旋入和退出导针",
+      "first": "fx-ankle-orif"
     }
   ],
   "byProcedure": {
@@ -495,6 +516,43 @@
           0.25,
           0,
           0.4
+        ]
+      }
+    },
+    "fx-ankle-orif": {
+      "notes": [
+        "锁定钉使用浅金，拉力钉银色承压窝和光杆，方便与腓骨板分辨。",
+        "浅黄色示意腓浅神经，三角韧带在第 2 镜定位，不模拟张力与完整性。",
+        "内踝小号测深尺缩窄接触环，避免与内踝骨面相交。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ],
+        "nerve": [
+          0.4,
+          0
+        ],
+        "ligament": [
+          0.45,
+          0
         ]
       }
     }

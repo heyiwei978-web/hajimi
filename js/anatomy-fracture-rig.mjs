@@ -9,6 +9,7 @@ import {reductionClamp} from './anatomy-fracture-clamp.mjs';
 import {accessPortal,jointFinish} from './anatomy-fracture-pocket.mjs';
 import {elevationSystem} from './anatomy-fracture-elevation.mjs';
 import {plateSystem} from './anatomy-fracture-plate.mjs';
+import {ankleSystem} from './anatomy-fracture-ankle.mjs';
 
 const rad = Math.PI/180;
 const mix = (a,b,x) => a+(b-a)*x;
@@ -63,7 +64,8 @@ function flesh(parent, cut, spec, groups, clock) {
   const {n,at,loops} = cut;
   const surface = loops[0], size = surface.length;
   const {separation,healingStage,radius} = spec.effects;
-  const finish = clock.time(healingStage+':0.88'), start = clock.time(healingStage+':0.25');
+  const finish = clock.time(healingStage+':'+(spec.effects.fadeEnd ?? .88));
+  const start = clock.time(healingStage+':0.25');
   const group = new T.Group();
   group.name = 'clot-'+spec.ids[0];
   parent.add(group);
@@ -84,7 +86,8 @@ function flesh(parent, cut, spec, groups, clock) {
     groups[side].add(flap);
     const vertices = [], faces = [];
     const steps = Math.min(17,Math.floor(size*.22));
-    const index = surface.reduce((best,p,i)=>p.z>surface[best].z?i:best,0);
+    const direction = unit(spec.effects.lipDirection || [0,0,1]);
+    const index = surface.reduce((best,p,i)=>p.dot(direction)>surface[best].dot(direction)?i:best,0);
     const sign = side===1 ? 1 : -1;
     for (let j=0;j<=steps;j++) {
       const p = surface[(index+j+size-Math.floor(steps/2))%size];
@@ -177,6 +180,35 @@ function fieldFor(spec,nodes) {
   return {...field,mount};
 }
 
+// These landmarks are supplied by the same segmented specimen. Interpolate
+// their end frames during the orientation shot only. This visual cue does
+// not estimate soft-tissue strain or imply an intact ligament.
+function attachmentCue(mesh,spec,nodes) {
+  const distal = nodes.get(spec.anchor).group;
+  const coords = mesh.geometry.attributes.position;
+  const original = coords.clone();
+  const [from,to] = spec.heights;
+  const blend = Float32Array.from({length:coords.count},(_,i)=>ramp(-original.getY(i),-from,-to));
+  const relative = new T.Matrix4();
+  const prior = new T.Matrix4();
+  const a = new T.Vector3(), b = new T.Vector3();
+  return ()=>{
+    if (!mesh.visible) return;
+    relative.copy(mesh.matrixWorld).invert().multiply(distal.matrixWorld);
+    if (relative.equals(prior)) return;
+    prior.copy(relative);
+    for (let i=0;i<coords.count;i++) {
+      a.fromBufferAttribute(original,i);
+      b.copy(a).applyMatrix4(relative);
+      a.lerp(b,blend[i]);
+      coords.setXYZ(i,a.x,a.y,a.z);
+    }
+    coords.needsUpdate = true;
+    mesh.geometry.computeVertexNormals();
+    mesh.geometry.computeBoundingSphere();
+  };
+}
+
 export function fractureRig(board,sources) {
   const {fx,shots} = board;
   const clock = actionClock(shots);
@@ -227,9 +259,16 @@ export function fractureRig(board,sources) {
     const times = windows(board,clock,b.show);
     trackSurfaces.push({mesh,times,spec:b});
   }
+  const cues = trackSurfaces.filter(s=>s.spec.cue).map(s=>attachmentCue(s.mesh,s.spec.cue,nodes));
   const motion = fx.motions.map(m=>rigidMotion(nodes.get(m.id).group,m,clock));
   const clamps = (fx.clamps || []).map(s=>reductionClamp(nodes.get(s.anchor).group,s));
   const field = fx.window && fieldFor(fx.window,nodes);
+  const fields = new Map(Object.entries(fx.windows || {}).map(([key,spec])=>{
+    const site = fieldFor(spec,nodes);
+    site.mount.name = 'window-mount-'+key;
+    site.mount.visible = false;
+    return [key,site];
+  }));
   const screws = fx.screws && screwSystem(fx.screws);
   if (screws) scene.add(screws.root);
   const ream = fx.nail && reamingSystem(fx.nail);
@@ -240,6 +279,10 @@ export function fractureRig(board,sources) {
   const elevation = fx.elevation && elevationSystem(fx.elevation);
   const plateStart = shots.findIndex(s=>s.stage==='plate');
   const plateEnd = shots.findLastIndex(s=>s.stage==='plateHole');
+  const ankle = fx.ankle && ankleSystem(fx.ankle);
+  const ankleStart = shots.findIndex(s=>s.stage==='mediaPin');
+  const ankleEnd = shots.findLastIndex(s=>s.stage==='mediaScrew');
+  if (ankle) scene.add(ankle.root);
   if (plate) scene.add(plate.root);
   if (elevation) scene.add(elevation.root);
   const finishNail = shots.findLastIndex(s=>s.stage==='cap');
@@ -278,7 +321,13 @@ export function fractureRig(board,sources) {
       const phase = i<plateStart?'idle':i>plateEnd?'locked':shot.stage;
       const live = plate.update(phase,fraction,shot);
       if (i>=plateStart && i<=plateEnd) info = live;
-      else if (phase==='locked' && !shot.window) info.tools=live.tools;
+      else if (phase==='locked' && !shot.window && !ankle) info.tools=live.tools;
+    }
+    if (ankle) {
+      const active = shot.stage==='mediaPin' || shot.stage==='mediaScrew';
+      const phase = active ? shot.stage : i<ankleStart ? 'idle' : i>ankleEnd ? 'locked' : 'hold';
+      const live = ankle.update(phase,fraction,shot.index);
+      if (active) info=live;
     }
     if (elevation) {
       const phase = i>plateEnd?'locked':shot.stage;
@@ -302,18 +351,20 @@ export function fractureRig(board,sources) {
         if (!shot.window) info.tools=device.tools;
       } else if (phase!=='idle') info = drive.tools ? drive : device;
     }
-    if (field) {
-      field.mount.visible = Boolean(shot.window);
-      if (shot.window) {
-        info = field.update(shot.stage,fraction,lite);
-        info.labels = info.labels.map(([title,p,side,row,,color])=>[title,p,side,row,'window-mount',color]);
-        nodes.set('window-mount',{group:field.mount});
-      }
+    const site = shot.window && (shot.field ? fields.get(shot.field) : field);
+    if (field) field.mount.visible = field===site;
+    for (const s of fields.values()) s.mount.visible = s===site;
+    if (shot.window) {
+      if (!site) throw new Error('Missing exposure site for '+shot.title);
+      info = site.update(shot.stage,fraction,lite);
+      info.labels = info.labels.map(([title,p,side,row,,color])=>[title,p,side,row,'window-mount',color]);
+      nodes.set('window-mount',{group:site.mount});
     }
     scene.updateMatrixWorld(true);
+    for (const apply of cues) apply();
     for (const bed of beds) bed(time);
     scene.updateMatrixWorld(true);
-    return {...info,time,field:shot.window ? field.mount : null};
+    return {...info,time,field:site ? site.mount : null};
   }
   return {scene,pose,clock,nodes,fragments,field};
 }

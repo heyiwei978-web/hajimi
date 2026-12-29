@@ -12,8 +12,8 @@ export const sourceHash = path => hash(readFileSync(path, 'utf8').replace(/\r\n/
 // Match the parameters used by the pose functions, independent of the camera,
 // captions and formatting. The full storyboard hash is reported separately.
 export function poseHash(board) {
-  const shots = board.shots.map(({seconds, stage, key, index, window, position, translucent}) =>
-    ({seconds, stage, key, index, window, position, translucent}));
+  const shots = board.shots.map(({seconds, stage, key, index, window, position, translucent, field}) =>
+    ({seconds, stage, key, index, window, position, translucent, field}));
   return hash(JSON.stringify({id: board.id, fx: board.fx, shots}, (key, v) => key === 'note' ? undefined : v));
 }
 

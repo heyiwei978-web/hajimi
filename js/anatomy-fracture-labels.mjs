@@ -1,4 +1,4 @@
-import {vector} from './anatomy-fracture-bone.mjs';
+import {ramp,vector} from './anatomy-fracture-bone.mjs';
 
 function element(parent,tag,attrs={}) {
   const node = document.createElementNS(parent.namespaceURI,tag);
@@ -79,10 +79,37 @@ function positioning(svg) {
   };
 }
 
+// Draw a widening guide between two cortical landmarks in the current
+// view. This is an annotation, never a calibrated measurement.
+function spanGuide(root,nodes) {
+  const g=element(root,'g');
+  const bloom=element(g,'path',{fill:'none',stroke:ochre,'stroke-opacity':.28,
+    'stroke-width':9,'stroke-linecap':'round'});
+  const guide=element(g,'path',{fill:'none',stroke:'#ffd493','stroke-width':2,'stroke-linecap':'round'});
+  return (spec,camera,w,h,time)=>{
+    set(g,{visibility:spec?'visible':'hidden'});
+    if (!spec) return;
+    const points=spec.points.map(([id,p])=>{
+      const v=vector(p).applyMatrix4(nodes.get(id).group.matrixWorld).project(camera);
+      return [(v.x+1)*w*.5,(1-v.y)*h*.5];
+    });
+    const [[x,y],[u,v]]=points;
+    const length=Math.hypot(x-u,y-v);
+    if (length<6 || [x,y,u,v].some(a=>!Number.isFinite(a))) return set(g,{visibility:'hidden'});
+    const dx=(y-v)/length*6,dy=(u-x)/length*6;
+    const tick=(a,b)=>'M'+(a-dx)+' '+(b-dy)+'L'+(a+dx)+' '+(b+dy);
+    const bridge='M'+x+' '+y+'L'+u+' '+v;
+    set(g,{opacity:ramp(time,...spec.reveal)});
+    set(bloom,{d:bridge});
+    set(guide,{d:bridge+tick(x,y)+tick(u,v)});
+  };
+}
+
 // Labels are built once. Only projected anchors and text change per frame.
 // The right-hand fluoroscopy field has its own reserved margin.
 export function overlay(svg,nodes) {
   const group = element(svg,'g');
+  const span = spanGuide(group,nodes);
   const markers = Array.from({length:4},()=>marker(group));
   const views = [cArm(svg),cArm(svg)];
   const diagram = positioning(svg);
@@ -96,10 +123,13 @@ export function overlay(svg,nodes) {
     const leftRows = [], rightRows = [];
     const plans = [];
     const id = board.fx.classification;
+    const inset = shot.field==='outer' ? '外侧入路' : shot.field==='inner' ? '内侧入路' : '局部放大';
     const note = shot.stage==='break' ? id+' · 待医学审核' :
-      shot.window ? '局部放大 · 层次示意' : '';
+      shot.window ? inset+' · 层次示意' : '';
     const max = (note?4:5) - plates.length - (shot.position?1:0);
-    for (const [name,point,side,row,parent,ink=teal] of info.labels.slice(0,Math.min(4,max))) {
+    span(shot.spanGuide,camera,w,h,info.time);
+    for (const [name,point,side,row,parent,ink=teal,after] of info.labels.slice(0,Math.min(4,max))) {
+      if (after!=null && info.time<after) continue;
       const p = vector(point);
       if (parent) p.applyMatrix4(nodes.get(parent).group.matrixWorld);
       p.project(camera);

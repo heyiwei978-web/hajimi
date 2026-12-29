@@ -2,7 +2,7 @@ import * as T from 'three';
 import {instrument} from './anatomy-instruments.mjs';
 import {finish} from './anatomy-studio.mjs';
 
-// Coordinates describe the aligned UM1 teaching mesh only. These are display
+// Coordinates describe the aligned teaching meshes only. These are display
 // dimensions, not implant specifications, patient measurements or thresholds.
 const tau = 2*Math.PI;
 const pitch = 3.25;
@@ -173,19 +173,23 @@ function scaleWindow() {
   return shell([[-130,3.2],[-82,3.2],[-82,1.08],[-130,1.08]],34,2.24,tau-1.34);
 }
 
-function scaleStem() {
+function scaleStem(narrowRim) {
   return shell([[-82,3.2],[-81.6,3.7],[-76,3.7],[-74,3.12],[-71,2.32],
     [-15,2.32],[-10,2.64],[-7,2.64],[-4.5,3.18],[-2,3.18],[-1.65,3.98],
-    [-1.4,4.1],[0,4.1],[0,3.76],[-.74,2.15],[-1.7,1.17],[-2.2,1.08],[-82,1.08]]);
+    [-1.4,4.1],[0,4.1],[0,narrowRim ? 4.01 : 3.76],[-.74,2.15],[-1.7,1.17],[-2.2,1.08],[-82,1.08]]);
 }
 
 // A single continuous bore joins the driver recess to the bevel at the
 // far end. Generate the thread and its animation with the same signed lead.
-function implant(length,seat) {
+function implant(length,seat,shallowHead) {
   const z = -length-seat;
+  // The smaller ankle head bears on its rim. A shallow recess below it
+  // keeps the central bevel clear of the convex malleolar entry surface.
+  const shoulder = shallowHead
+    ? [[z-.03,3.87],[z-.05,3.44],[z+.07,2.89],[z+.19,2.44]]
+    : [[z,3.87],[z+.12,3.44],[z+.28,2.89],[z+.55,2.44]];
   const rows = [[z-4.75,3.16],[z-4.67,3.47],[z-4.34,3.76],[z-3.86,3.92],
-    [z-1.62,3.99],[z-.7,4.1],[z,4.1],[z,3.87],[z+.12,3.44],
-    [z+.28,2.89],[z+.55,2.44],[z+1.19,2.25],[z+2.2,2.25],
+    [z-1.62,3.99],[z-.7,4.1],[z,4.1],...shoulder,[z+1.19,2.25],[z+2.2,2.25],
     [-31.5,2.25],[-29.7,2.12],[-29.2,2.08]];
   for (let i = 0; i <= 156; i++) {
     const h = -29+i*28/156;
@@ -257,12 +261,13 @@ function tooling() {
   return add;
 }
 
-function lane(axis, index, orientation, add) {
+function lane(axis, index, orientation, add, bone, scale) {
   const {entry,length,seat} = axis;
   const base = new T.Group();
   base.name = 'axis-' + (index+1);
   base.position.copy(vec(entry));
   base.quaternion.copy(orientation);
+  base.scale.setScalar(scale);
   function part(name, contact, role = 'instrument', parent = base) {
     const group = new T.Group();
     group.name = name+'-'+(index+1);
@@ -270,7 +275,7 @@ function lane(axis, index, orientation, add) {
     parent.add(group);
     return group;
   }
-  const wire = part('wire','UM1 guide channel across both fragments');
+  const wire = part('wire',bone+' guide channel across both fragments');
   add(wire,'tri-point',guide,'wire');
   add(wire,'depth-bands',() => repeat(6,i => band(-168+12*i,.79,.95,.009)),'mark');
   add(wire,'rear-index',() => band(-187,.79,1.9,.009),'index');
@@ -278,13 +283,13 @@ function lane(axis, index, orientation, add) {
   add(feed,'coupling',collet,'steel');
   add(feed,'sleeve',() => band(-10.7,3.81,1.9),'cobalt');
   add(feed,'end-grip',() => knurl(3.24,-27.2,3,.77),'grip');
-  const drill = part('drill','UM1 guide channel, two cutting lands and withdrawal');
+  const drill = part('drill',bone+' guide channel, two cutting lands and withdrawal');
   add(drill,'flutes',cannulatedDrill,'cutter');
   add(drill,'motor',drillHub,'steel');
   add(drill,'motor-ring',() => band(-173,5.55,2.35),'cobalt');
   add(drill,'ribs',() => knurl(5.59,-170,5,.72),'grip');
   const gauge = part('gauge','External cortical entry contact over guide');
-  add(gauge,'stem',scaleStem,'steel');
+  add(gauge,'stem',() => scaleStem(bone==='UM2'),'steel');
   add(gauge,'window',scaleWindow,'steel');
   add(gauge,'ticks',graduations,'mark');
   add(gauge,'front-grip',() => knurl(3.72,-81,6,.84),'grip');
@@ -292,8 +297,8 @@ function lane(axis, index, orientation, add) {
     [-130,3.2],[-130,1.08],[-144,1.08],[-145,1.43]]),'grip');
   const readout = add(gauge,'sliding-index',() => shell([[-.98,3.69],[-.79,4.03],
     [.79,4.03],[.98,3.69],[.98,3.54],[.72,3.34],[-.72,3.34],[-.98,3.54]]),'index');
-  const screw = part('screw','UM1 intentional threaded engagement and integral head seat','implant');
-  add(screw,'cannulated',() => implant(length,seat),'alloy',true);
+  const screw = part('screw',bone+' intentional threaded engagement and integral head seat','implant');
+  add(screw,'cannulated',() => implant(length,seat,bone==='UM2'),'alloy',true);
   Object.assign(screw.userData,{pitch,length,seat,bore:.965,outerThread:2.65,headRadius:4.1});
   const bit = part('driver','Cannulated hex driver engages the screw socket only');
   add(bit,'hex',driver,'steel');
@@ -306,7 +311,7 @@ function lane(axis, index, orientation, add) {
     add(chips,'flake-'+j,() => new T.IcosahedronGeometry(1,0).scale(.65,.29,.39),'chip');
   }
   function at(z,x = 0,y = 0) {
-    return new T.Vector3(x,y,z).applyQuaternion(orientation).add(base.position).toArray();
+    return new T.Vector3(x,y,z).multiplyScalar(scale).applyQuaternion(orientation).add(base.position).toArray();
   }
   return {base,at,length,seat,wire,feed,drill,gauge,readout,screw,bit,chips};
 }
@@ -437,25 +442,26 @@ function showOperation(lanes,stage,t,index) {
     : {tools:'', labels:[],focus:l.at(0)};
 }
 
-// The storyboard supplies the lateral entry point, tip travel and distance
-// back to first seat contact for each axis. The positive local Z axis points
-// into UM1. The local X/Y axes span the calibrated superior/anterior plane.
-export function screwSystem(spec) {
+// The positive local Z axis points into the bone. Keep entry, tip travel
+// and seat contact in scene coordinates while scaling the entire tool set,
+// including the bore, pitch, gauge, index marks and external driving parts.
+export function cannulatedSet(spec, bone, count, scale=1, view) {
   const {direction,axes} = spec;
   const valid = p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
-  if (!valid(direction) || !Array.isArray(axes) || axes.length !== 3 ||
+  if (!valid(direction) || !Array.isArray(axes) || axes.length !== count ||
+      !Number.isFinite(scale) || scale<=0 ||
       axes.some(a => !valid(a.entry) || !Number.isFinite(a.length) || !Number.isFinite(a.seat) ||
         a.length <= 0 || a.seat <= 0)) {
-    throw new Error('Incomplete UM1 display geometry');
+    throw new Error('Incomplete '+bone+' display geometry');
   }
   for (const axis of axes) {
-    const mark = axis.length+axis.seat-needleLength;
+    const mark = (axis.length+axis.seat)/scale-needleLength;
     // The sliding index must clear both shoulders of this model's scale.
     if (mark<=-129 || mark>=-83) throw new Error('Guide end outside display window');
   }
   const d = vec(direction).normalize();
-  const front = d.clone().cross(new T.Vector3(0,1,0));
-  if (front.lengthSq()<1e-9) throw new Error('Undefined guide frame');
+  const front = view ? vec(view).projectOnPlane(d) : d.clone().cross(new T.Vector3(0,1,0));
+  if (!d.lengthSq() || front.lengthSq()<1e-9) throw new Error('Undefined guide frame');
   front.normalize();
   const up = front.clone().cross(d);
   const orientation = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(up,front,d));
@@ -464,9 +470,20 @@ export function screwSystem(spec) {
   const add = tooling();
   // Leave the measured endpoints untouched. A small rendering clearance
   // absorbs rounding of the float32 bearing faces at exact tangency.
-  const lanes = axes.map((axis,i) => lane({...axis,seat:axis.seat+.003},i,orientation,add));
+  const lanes = axes.map((axis,i) => lane({
+    entry:axis.entry,length:axis.length/scale,seat:(axis.seat+.003)/scale
+  },i,orientation,add,bone,scale));
   root.add(...lanes.map(l => l.base));
+  function perform(stage,t,index) {
+    const result = showOperation(lanes,stage,t,index);
+    root.updateMatrixWorld(true);
+    return result;
+  }
+  return {root,lanes,place,perform};
+}
 
+export function screwSystem(spec) {
+  const {root,lanes,perform} = cannulatedSet(spec,'UM1',3);
   // Pass 'all' to run three consecutive channels within a single shot.
   // Each update owns every moving transform, including partial withdrawal.
   function update(stage,fraction,index = 0) {
@@ -485,9 +502,7 @@ export function screwSystem(spec) {
       if (parkedWire) place(l.wire,l.length);
       if (stage === 'screw' ? i<index : phase>=6) place(l.screw,l.length);
     });
-    const result = showOperation(lanes,stage,t,index);
-    root.updateMatrixWorld(true);
-    return result;
+    return perform(stage,t,index);
   }
   update('idle',0);
   return {root,update};

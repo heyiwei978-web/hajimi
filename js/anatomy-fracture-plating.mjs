@@ -9,6 +9,8 @@ const clamp=t=>Math.max(0,Math.min(1,t));
 const ease=t=>clamp(t)**2*(3-2*clamp(t));
 const circle=(p,r,a)=>[p[0]+r*Math.cos(a),p[1]+r*Math.sin(a)];
 export const lead=2.32;
+// A lag screw bears against a smooth cup. Only its distal shank is threaded.
+export const cupRadius=z=>2.865-.415*clamp((z-.39)/1.93)**1.72;
 export const thread=(z,a)=>{
   const phase=z/lead-a/tau;
   const u=phase-Math.floor(phase);
@@ -18,17 +20,23 @@ const count=48;
 const lip=3.18;
 
 export function plateFrame(spec) {
+  const scale=spec.unitScale??1;
+  if(!Number.isFinite(scale) || scale<=0) throw new Error('Invalid plate scale');
   const z=point(spec.axis).normalize();
   const x=point(spec.across).projectOnPlane(z).normalize();
   const y=z.clone().cross(x);
   if(x.lengthSq()<.99 || z.lengthSq()<.99) throw new Error('Invalid plate frame');
   const q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));
-  const holes=spec.holes.map(({face,end})=>{
+  const holes=spec.holes.map(({face,end,threadStart})=>{
     const p=point(face);
-    const foot=[p.dot(x),p.dot(y)], start=p.dot(z);
-    return {foot,start,length:end-start,at:t=>p.clone().addScaledVector(z,t)};
+    const foot=[p.dot(x)/scale,p.dot(y)/scale],start=p.dot(z)/scale;
+    const length=end/scale-start;
+    const lag=threadStart!==undefined;
+    const smooth=lag?threadStart/scale-start:0;
+    if(lag && !(smooth>3 && smooth<length-2.5)) throw new Error('Invalid lag thread segment');
+    return {foot,start,length,lag,smooth,at:t=>p.clone().addScaledVector(z,t*scale)};
   });
-  return {x,y,z,q,holes};
+  return {x,y,z,q,holes,scale};
 }
 
 // The same projected construction accepts another closed outline, winding
@@ -40,11 +48,18 @@ const profiles={
     [-14.32,417.25],[-15.8,421.41],[-19.85,423.96],[-23.89,422.16],
     [-25.69,417.55],[-25.1,405.7],[-23.68,385],[-23.53,372.43],
     [-25.78,364.34],[-30.72,360.1],[-40.07,357.85],[-41.97,354.27],[-42.03,350.11]
+  ],
+  'fibula-lateral':[
+    [-70.21,475.7],[-69.12,473.9],[-67.55,473.5],[-65.44,474.1],[-64.38,476.9],
+    [-63.72,484.24],[-63.35,487],[-63.7,493.75],[-63.13,499.98],[-62.93,509.5],
+    [-63.33,516.9],[-65.48,519.5],[-67.98,520.25],[-70.13,519.44],[-71.46,516.78],
+    [-72.07,510.13],[-71.64,505.31],[-71.18,500.65],[-70.04,493.61],[-69.94,487.13],[-70.41,481.1]
   ]
 };
 function footprint(spec) {
   const shape=spec.outline || profiles[spec.layout];
-  const curve=new T.CatmullRomCurve3(shape.map(([u,v])=>new T.Vector3(u,v,0)),true);
+  const scale=spec.unitScale??1;
+  const curve=new T.CatmullRomCurve3(shape.map(([u,v])=>new T.Vector3(u/scale,v/scale,0)),true);
   curve.arcLengthDivisions=1600;
   const outline=curve.getSpacedPoints(Math.ceil(curve.getLength()/.83)).slice(0,-1).map(p=>[p.x,p.y]);
   if(T.ShapeUtils.isClockWise(outline.map(([u,v])=>new T.Vector2(u,v)))) outline.reverse();
@@ -70,7 +85,7 @@ function projection(source,frame,outline) {
   const bin=x=>Math.floor(x/3);
   const points=Array.from({length:position.count},(_,i)=>{
     const p=new T.Vector3().fromBufferAttribute(position,i);
-    return [p.dot(frame.x),p.dot(frame.y),p.dot(frame.z)];
+    return [p.dot(frame.x)/frame.scale,p.dot(frame.y)/frame.scale,p.dot(frame.z)/frame.scale];
   });
   for(let i=0;i<(index?.count || position.count);i+=3) {
     const [a,b,c]=[0,1,2].map(k=>points[index?index.getX(i+k):i+k]);
@@ -231,7 +246,7 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
     const gap=overlap(tri.map(i=>[...uv[i],heights[i]]));
     for(const i of tri) relief[i]=Math.max(relief[i],gap);
   }
-  const clearance=.063;
+  const clearance=spec.layout==='fibula-lateral'?.146:.063;
   const bottom=heights.map((z,i)=>z-relief[i]-clearance);
   const exterior=bottom.map((z,i)=>{
     let face=z-(spec.thickness || 2.93);
@@ -264,7 +279,7 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
   bridge(last,inner.slice(0,outline.length));
   const details=[];
   rings.forEach((loop,k)=>{
-    const {foot,start}=holes[k];
+    const {foot,start,lag}=holes[k];
     const levels=loop.map(i=>bottom[i]-start);
     if(Math.min(...levels)<2.725) throw new Error('Shallow locking seat '+k);
     let prior=loop.map(i=>outer[i]);
@@ -281,11 +296,12 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
     ring(.34,2.885);
     // The female pitch and the leading edge of the screw use the same
     // phase convention. The complete helical thread is cut into the bore.
-    for(let i=0;i<=22;i++) {
-      const z=.39+1.84*i/22;
-      ring(z,a=>2.515+.37*thread(z,a));
+    const divisions=lag?8:22;
+    for(let i=0;i<=divisions;i++) {
+      const z=.39+1.84*i/divisions;
+      ring(z,lag?cupRadius(z):a=>2.515+.37*thread(z,a));
     }
-    ring(2.32,2.49);
+    ring(2.32,lag?cupRadius(2.32):2.49);
     ring(2.52,2.235);
     ring((p,i)=>Math.max(start+2.585,Math.min(height(p)-.44,bottom[loop[i]]-.33)),2.205);
     ring((p,i)=>Math.max(start+2.645,Math.min(height(p)-.215,bottom[loop[i]]-.155)),2.49);
@@ -297,7 +313,7 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
   geometry.setIndex(faces);
   geometry.computeVertexNormals();
   geometry.userData={innerOffset:outer.length,footprintSize:uv.length,
-    minGap:clearance,maxVertexGap:clearance+Math.max(...relief),details};
+    minGap:clearance*frame.scale,maxVertexGap:(clearance+Math.max(...relief))*frame.scale,details};
   return geometry;
 }
 
@@ -313,5 +329,5 @@ export function plateClearance(spec,source,geometry) {
     if(gap<0) intrusions++;
     if(gap<min) {min=gap; face=i/3;}
   }
-  return {min,face,intrusions};
+  return {min:min*(spec.unitScale??1),face,intrusions};
 }

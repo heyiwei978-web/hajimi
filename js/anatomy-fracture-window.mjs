@@ -510,7 +510,7 @@ function suture(parent,p,deep,num,material,capsule) {
   };
 }
 
-function operate(root,cells,capsule) {
+function operate(root,cells,capsule,ankle) {
   const n=cells.length;
   const centre=[cells.reduce((a,p)=>a+p.x,0)/n,cells.reduce((a,p)=>a+p.y,0)/n,-3.3];
   const knife=blade(root), pinch=forceps(root), driver=holder(root);
@@ -520,7 +520,7 @@ function operate(root,cells,capsule) {
   const deepThreads=cells.map(p=>suture(root,p,true,0,blue));
   const skinThreads=cells.flatMap(p=>[0,1].map(k=>suture(root,p,false,k,blue)));
   const capsuleThreads=capsule?.bites.map((_,i)=>suture(root,cells[0],true,i,blue,capsule));
-  const muscleName=capsule ? '肌束示意' : '肌间隙';
+  const muscleName=ankle ? '深层软组织示意' : capsule ? '肌束示意' : '肌间隙';
   const blueInk='#9fdcff',warm='#ffe19b';
   function edge(p,k,u,side) {
     const r=row(p,u,side);
@@ -686,11 +686,27 @@ export function surgicalWindow(spec={}) {
     capsule=jointCapsule(root,p,spec.joint,tile);
   }
   const draw=(capsule ? roles.slice(0,4) : roles).map((_,k)=>surface(root,cells,tile,k));
-  const pose=operate(root,cells,capsule);
+  const ankle=spec.ankle;
+  if (ankle && (!['outer','inner'].includes(ankle) || cells.length!==1 || capsule)) {
+    throw Error('Expected one independent ankle window');
+  }
+  const pose=operate(root,cells,capsule,ankle);
+  if (ankle) {
+    root.name=ankle+'-surgical-window';
+    root.traverse(mesh=>{
+      if (mesh.userData.partOf) mesh.userData.partOf=ankle+'-'+mesh.userData.partOf;
+    });
+  }
   function update(stage,fraction,lite=false) {
-    const index=capsule ? stage==='hold' ? 5 : jointPhases.indexOf(stage) : phases.indexOf(stage);
+    // The independent ankle views share the same absolute tissue clock.
+    // Only the cut between shots changes: expose covers the three releases,
+    // sew covers hook withdrawal, deep approximation and both skin bites.
+    const combined=ankle && (stage==='expose' || stage==='sew');
+    const index=combined ? stage==='expose' ? 1 : 6
+      : capsule ? stage==='hold' ? 5 : jointPhases.indexOf(stage) : phases.indexOf(stage);
     if (index<0 || !Number.isFinite(fraction)) throw Error('Invalid window pose');
-    const t=capsule && stage==='hold' ? 5 : index+clamp(fraction);
+    const duration=combined ? stage==='expose' ? 3 : 2 : 1;
+    const t=capsule && stage==='hold' ? 5 : index+duration*clamp(fraction);
     for (const p of cells) {
       const s=p.state=state(t,p.i,cells.length);
       // Keep static layers out of CPU buffer and normal recomputation.

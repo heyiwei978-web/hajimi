@@ -77,8 +77,14 @@ function setCamera(camera,frame,anchor,view,ratio,pan) {
   camera.updateMatrixWorld();
 }
 
+function switchSite(a,b) {
+  return Boolean(a?.window)!==Boolean(b?.window) || a?.field!==b?.field;
+}
+
 export function shotFrame(shots,i,t,info) {
   const current = shots[i], prev = shots[i-1];
+  // Opposite windows have different world bases, but the lens and its
+  // scale remain continuous in local coordinates throughout the wipe.
   const local = Boolean(current.window)!==Boolean(prev?.window);
   let frame = local ? cameraFrame([current],0,t) : cameraFrame(shots,i,t);
   if (i===0 && current.overview) {
@@ -174,7 +180,7 @@ export async function createStage(board,model,canvas,svg,signal,ui) {
     const transition = .68;
     // Selecting a shot or dragging its timeline should reveal the target
     // view immediately. Reserve the moving detail frame for playback.
-    const wipe = playing && prev && Boolean(prev.window)!==Boolean(shot.window) && age<transition;
+    const wipe = playing && prev && switchSite(prev,shot) && age<transition;
     if (wipe) {
       const prior = rig.pose(prev,1,playing && tier>1);
       const close = ramp(age,0,transition);
@@ -195,7 +201,7 @@ export async function createStage(board,model,canvas,svg,signal,ui) {
       frame[4] *= widen;
     }
     const bias = s=>s?.projection ? (w<560?.132:.113) : s?.position ? .06 : 0;
-    const old = Boolean(prev?.window)!==Boolean(shot.window) ? 0 : bias(prev);
+    const old = switchSite(prev,shot) ? 0 : bias(prev);
     const pan = old+(bias(shot)-old)*ramp(age,0,.85);
     setCamera(camera,frame,info.field,view,w/h,pan);
     renderer.render(scene,camera);
