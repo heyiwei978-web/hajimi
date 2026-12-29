@@ -9,7 +9,7 @@ const slotNumber = n=>Number.isInteger(n) && n>=0 && n<maxImages;
 // 只透传当前卷的插图定位信息，避免把内联图片或任意地址带入搜索结果。
 export function figureRefs(book,figures) {
   if (!book.figures || !Array.isArray(figures)) return [];
-  return figures.slice(0,64).filter(f=>f && pageNumber(f.page) && slotNumber(f.slot) &&
+  return figures.slice(0,64).filter(f=>f && pageNumber(f.page) && f.page<=book.pages && slotNumber(f.slot) &&
     book.figures.includes(f.part) && typeof f.caption==='string' &&
     ['reference','page','nearby'].includes(f.match))
     .map(({page,part,slot,caption,match})=>({page,part,slot,caption:caption.slice(0,240),match}));
@@ -93,7 +93,7 @@ export function createBookFigures(current,readPart,{cacheLimit=16*1024*1024}={})
     pendingCatalog ??= current().finally(()=>{pendingCatalog=null;});
     const {catalog}=await pendingCatalog;
     const book=catalog?.books.find(b=>b.id===bookId);
-    if (!book?.figures?.includes(part)) throw missing();
+    if (!book?.figures?.includes(part) || page>book.pages) throw missing();
     const pack=await load(part);
     const image=pack.images[slot];
     if (pack.bookId!==bookId || image?.page!==page) throw missing();

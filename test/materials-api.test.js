@@ -373,7 +373,7 @@ test('book figures: require receipts, preserve safe references, keep packs and c
     {page:2,part,slot:1,caption:'',match:'nearby'},{page:1,part,slot:0,caption:'',match:'page'}];
   const parts=[await put([{id:bookId+'-123',section:['星图'],start:1,end:1,pageKind:'marked',kind:'text',
     text:'星球有纸做的环。',figures:[{...refs[0],webp:pixel},...refs.slice(1),
-      {...refs[0],part:'f'.repeat(64)},{...refs[0],slot:256},{...refs[0],match:'url'}]}])];
+      {...refs[0],part:'f'.repeat(64)},{...refs[0],slot:256},{...refs[0],match:'url'},{...refs[0],page:3}]}])];
   const shard=await put([bookId,{'星球':[1]}]);
   const catalog=catalogWith({parts},shard);
   const commit={catalog,revision:'empty',receipts};
@@ -408,7 +408,7 @@ test('book-figure: authorize before storage, coalesce parallel reads and recheck
   const read=(args={},headers={})=>call(handler,cookie,{query:{...figureQuery,...args},headers});
   const catalogPath='personal-books/v1/catalog.json';
   const setBook=book=>backend.objects.set(catalogPath,{body:JSON.stringify(catalogWith(book)),etag:'"abc"'});
-  setBook({});
+  setBook({pages:1});
   backend.objects.set(packPath,{body:packed});
   for (const token of ['',cookie+'bad']) assert.equal((await call(handler,token,{query:figureQuery})).code,401);
   for (const headers of [{origin:'https://other.test'},{'sec-fetch-site':'same-site'}]) {
@@ -419,6 +419,10 @@ test('book-figure: authorize before storage, coalesce parallel reads and recheck
     assert.equal((await read(args)).code,400);
   }
   assert.equal(backend.calls.length,0);
+  assert.equal((await read({page:'2',slot:'1'})).code,404);
+  assert.deepEqual(backend.calls.map(([,path])=>path),[catalogPath]);
+  backend.calls.length=0;
+  setBook({});
   const [one,two,again]=await Promise.all([read(),read({page:'2',slot:'1'}),read()]);
   assert.deepEqual(backend.calls,[catalogPath,packPath].map(p=>['get',p,{access:'private',useCache:false}]));
   for (const [r,encoded] of [[one,pixel],[two,lossless],[again,pixel]]) {
@@ -437,6 +441,8 @@ test('book-figure: authorize before storage, coalesce parallel reads and recheck
   }
   setBook({id:other});
   assert.equal((await read({bookId:other})).code,404);
+  setBook({pages:1});
+  assert.equal((await read({page:'2',slot:'1'})).code,404);
   setBook({figures:undefined});
   assert.equal((await read()).code,404);
   backend.failGet=true;
