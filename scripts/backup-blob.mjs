@@ -13,7 +13,8 @@ import {fileURLToPath} from 'node:url';
 export const EXCLUDED_PREFIXES = ['monitoring/rate/', 'security/login-rate/', 'security/note-rate/'];
 // 个人资料库的大体积 PDF 二进制分片不进入每周 GitHub Actions 备份，避免构件体积和出口流量暴涨；
 // 元数据（index.json）、引用收藏（quotes.json）、修改历史和逐页文本索引（text/）照常纳入备份。
-export const LARGE_BINARY_EXCLUDED_PREFIXES = ['personal-materials/chunks/'];
+// 可从本机图文索引补回的插图包也单独存放。保留书目、原文和插图定位信息。
+export const LARGE_BINARY_EXCLUDED_PREFIXES = ['personal-materials/chunks/', 'personal-books/v1/figures/'];
 const ALL_EXCLUDED_PREFIXES = [...EXCLUDED_PREFIXES, ...LARGE_BINARY_EXCLUDED_PREFIXES];
 const sha256 = buffer => crypto.createHash('sha256').update(buffer).digest('hex');
 

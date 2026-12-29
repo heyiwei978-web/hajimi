@@ -8,13 +8,20 @@ import {consumeNoteQuota} from './_note-limit.js';
 import {findIdentifier} from './note-generate.js';
 import {BOOK_PREFIX,EMPTY_RESULT,checkCatalog,createBookSearch} from './_book-search.js';
 import {extractAnswer} from './_book-answer.js';
+import {createBookFigures,parseFigurePack} from './_book-figures.js';
 
 const path = BOOK_PREFIX+'catalog.json';
 const privateWrite = {access:'private',addRandomSuffix:false};
-const objects = cat => cat ? [...new Set([...cat.shards,...cat.books.flatMap(b=>b.parts)])] : [];
+const objects = (cat,figure=false) => new Set(!cat ? [] : figure
+  ? cat.books.flatMap(b=>b.figures || []) : [...cat.shards,...cat.books.flatMap(b=>b.parts)]);
+const partName = (hash,figure) => (figure ? 'figures/' : '')+hash+'.gz';
 const conflict = () => new ContentError(409,'索引版本已变化，请刷新后重新选择文件夹');
 const invalidPart = () => new ContentError(422,'已存索引分片未通过校验，已停止导入，请核对后重试');
-const gzipOptions = {maxOutputLength:32*1024*1024};
+
+function decodePart(buffer,figure) {
+  const plain=gunzipSync(buffer,{maxOutputLength:(figure ? 8 : 32)*1024*1024});
+  return figure ? parseFigurePack(plain) : plain;
+}
 
 export function createBookService({storage=blob,env=process.env,fetchImpl=globalThis.fetch,quota=consumeNoteQuota,timeoutMs,preferenceSeed}={}) {
   async function get(name,allowMissing=name==='catalog.json') {
@@ -37,6 +44,8 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     });
   }
   let db = reader();
+  const readPack = hash=>readPart(hash,true);
+  let readFigure = createBookFigures(current,readPack);
   async function list(user) {
     const {revision,catalog} = await current();
     const books = catalog?.books.map(({id,title,volume,count,pages})=>({id,title,volume,count,pages})) || [];
@@ -44,15 +53,16 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     const seed = preferenceSeed || env.HAJIMI_SESSION_SECRET;
     const preferences = user && seed ? createHmac('sha256',seed)
       .update('books/browser-preferences/v1:'+user).digest('base64') : null;
-    return {books,revision,objects:objects(catalog),preferences};
+    return {books,revision,objects:[...objects(catalog),...objects(catalog,true)],preferences};
   }
   // 会话密钥只在服务端使用。按用途区分签名，回执不能用作登录凭据。
-  function receipt(hash) {
-    return createHmac('sha256',env.HAJIMI_SESSION_SECRET).update('book-part/v1:'+hash).digest('base64url');
+  function receipt(hash,figure) {
+    const prefix = figure ? 'book-figure/v1:' : 'book-part/v1:';
+    return createHmac('sha256',env.HAJIMI_SESSION_SECRET).update(prefix+hash).digest('base64url');
   }
   // 仅查指定散列。存储明确返回 null 才表示缺失，读取异常必须中止整批。
-  async function checkPart(hash) {
-    const result = await get(hash+'.gz',true);
+  async function readPart(hash,figure) {
+    const result = await get(partName(hash,figure),true);
     if (result===null) return null;
     const chunks = [];
     let size = 0;
@@ -63,11 +73,13 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     }
     const buffer = Buffer.concat(chunks,size);
     if (createHash('sha256').update(buffer).digest('hex')!==hash) throw invalidPart();
-    try { gunzipSync(buffer,gzipOptions); }
+    try { return decodePart(buffer,figure); }
     catch { throw invalidPart(); }
-    return receipt(hash);
   }
-  async function check(body) {
+  async function checkPart(hash,figure) {
+    return await readPart(hash,figure)===null ? null : receipt(hash,figure);
+  }
+  async function check(body,figure=false) {
     const {hashes} = body;
     if (Object.keys(body).length!==1 || !Array.isArray(hashes) || hashes.length<1 || hashes.length>8 ||
         new Set(hashes).size!==hashes.length || !hashes.every(hash=>typeof hash==='string' && /^[a-f0-9]{64}$/.test(hash))) {
@@ -76,7 +88,7 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     const receipts = {}, missing = [];
     for (let i=0;i<hashes.length;i+=2) {
       const batch = hashes.slice(i,i+2);
-      const signatures = await Promise.all(batch.map(checkPart));
+      const signatures = await Promise.all(batch.map(hash=>checkPart(hash,figure)));
       batch.forEach((hash,index)=>{
         if (signatures[index]===null) missing.push(hash);
         else receipts[hash]=signatures[index];
@@ -84,16 +96,16 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     }
     return {receipts,missing};
   }
-  async function part(buffer) {
+  async function part(buffer,figure=false) {
     try {
-      gunzipSync(buffer,gzipOptions);
+      decodePart(buffer,figure);
     } catch {
-      throw new ContentError(400,'索引分片格式不正确');
+      throw new ContentError(400,figure ? '插图包格式不正确' : '索引分片格式不正确');
     }
     const hash = createHash('sha256').update(buffer).digest('hex');
-    const signature = receipt(hash);
+    const signature = receipt(hash,figure);
     // 同一散列对应同一份字节，断点重传不会修改现有内容。
-    await storage.put(BOOK_PREFIX+hash+'.gz',buffer,{...privateWrite,contentType:'application/octet-stream',allowOverwrite:true});
+    await storage.put(BOOK_PREFIX+partName(hash,figure),buffer,{...privateWrite,contentType:'application/octet-stream',allowOverwrite:true});
     return {hash,signature};
   }
   async function commit({catalog,revision,receipts}) {
@@ -101,9 +113,14 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     catch { throw new ContentError(400,'索引目录格式不正确'); }
     const old = await current();
     if (revision!==old.revision) throw conflict();
-    const present = new Set(objects(old.catalog));
-    for (const hash of objects(catalog)) {
-      if (!present.has(hash) && receipts?.[hash]!==receipt(hash)) throw new ContentError(409,'索引分片未传齐，已保留原目录');
+    // 目录和回执均按存储前缀核对，普通分片不能为同散列的插图包背书。
+    const text = objects(catalog), figures = objects(catalog,true);
+    for (const hash of figures) if (text.has(hash)) throw new ContentError(400,'插图与文字分片不能共用散列');
+    for (const [figure,hashes] of [[false,text],[true,figures]]) {
+      const present = objects(old.catalog,figure);
+      for (const hash of hashes) {
+        if (!present.has(hash) && receipts?.[hash]!==receipt(hash,figure)) throw new ContentError(409,'索引分片未传齐，已保留原目录');
+      }
     }
     try {
       await storage.put(path,JSON.stringify(catalog),{...privateWrite,contentType:'application/json; charset=utf-8',
@@ -113,6 +130,8 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
       throw error;
     }
     db = reader();
+    // 新目录不得复用提交前仍在读取的旧目录。
+    readFigure = createBookFigures(current,readPack);
     return {count:catalog.books.length};
   }
   async function query(req,answer,onItem) {
@@ -132,7 +151,7 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     const empty = rows.some(row=>row.reviewOnly) ? '未找到可直接摘录的答案，请核对标记的原文。' : EMPTY_RESULT;
     return {rows,...result,message:result.items.length ? '' : empty};
   }
-  return {list,query,check,part,commit};
+  return {list,query,check,part,commit,figure:params=>readFigure(params)};
 }
 
 export const bookService = createBookService();

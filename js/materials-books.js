@@ -97,6 +97,7 @@
     save();
   }
   function clearResults() {
+    clearFigures();
     clearTimeout(autoTimer);
     clearTimeout(historyTimer);
     serial++;
@@ -125,6 +126,7 @@
     el('Progress').textContent='';
     el('Storage').hidden=true;
     el('Manage').open=false;
+    el('Recheck').checked=false;
     el('Gate').hidden=false;
     el('GateMessage').textContent=message;
     el('Login').hidden=!login;
@@ -165,7 +167,7 @@
     }
   }
 
-  async function request(action,body,onItem) {
+  async function request(action,body,onItem,figure=false) {
     const controller = new AbortController();
     if (action==='book-search') searching=controller;
     const generation = epoch;
@@ -178,7 +180,8 @@
       const response = await fetch('/api/materials?action='+action,{
         credentials:'same-origin',cache:'no-store',signal:controller.signal,
         method:body ? 'POST' : 'GET',
-        headers:body ? {'Content-Type':binary ? 'application/octet-stream' : 'application/json','X-Hajimi-Admin':'1'} : {},
+        headers:body ? {'Content-Type':binary ? 'application/octet-stream' : 'application/json','X-Hajimi-Admin':'1',
+          ...(figure ? {'X-Book-Figure':'1'} : {})} : {},
         body:body ? (binary ? body : JSON.stringify(body)) : undefined
       });
       if (generation!==epoch) throw new Error();
@@ -207,7 +210,7 @@
   }
 
   function busy(value) {
-    for (const id of ['Question','Book','Chapter','Reset','Submit','Clear','AI','Retry','Files','Import']) el(id).disabled=value;
+    for (const id of ['Question','Book','Chapter','Reset','Submit','Clear','AI','Retry','Files','Import','Recheck']) el(id).disabled=value;
     el('Volume').disabled=value || el('Volume').options.length<=1;
     el('Form').setAttribute('aria-busy',String(value));
   }
@@ -231,6 +234,167 @@
     }
     if (pos<to) target.append(text.slice(pos,to));
   }
+  // 只为进入视野的插图取图。同一轮检索中复用已验证的图，换结果或退出时撤销所有临时地址。
+  const pictures=new Map(), viewer=el('Viewer');
+  let observer, pictureController=new AbortController(), viewing, zoom=1;
+  function resetViewer() {
+    viewing=null;
+    el('ViewImage').removeAttribute('src');
+    el('ViewImage').alt='';
+    el('ViewTitle').textContent='';
+    el('ViewCaption').textContent='';
+  }
+  function clearFigures() {
+    observer?.disconnect();
+    pictureController.abort();
+    pictureController=new AbortController();
+    if (viewer.open) viewer.close();
+    resetViewer();
+    for (const item of pictures.values()) if (item.url) URL.revokeObjectURL(item.url);
+    pictures.clear();
+  }
+  async function loadPicture(path,signal) {
+    const res=await fetch(path,{
+      credentials:'same-origin',cache:'no-store',redirect:'error',
+      signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])
+    });
+    if (!signal.aborted && res.status===401) lock('会话已失效，请重新登录。',true);
+    if (!res.ok || res.headers.get('content-type')?.split(';')[0]!=='image/webp') throw new Error();
+    const blob=await res.blob();
+    signal.throwIfAborted();
+    const url=URL.createObjectURL(blob);
+    pictures.get(path).url=url;
+    return url;
+  }
+  function getPicture(item) {
+    // 卡片刚进入视野时就可能被点击。相同节点只解码一次，避免重写 src 中断前一次解码。
+    item.loading ??= decodePicture(item).then(url=>{
+      if (!url) item.loading=null;
+      return url;
+    });
+    return item.loading;
+  }
+  async function decodePicture(item) {
+    const {path,img,state}=item;
+    const {signal}=pictureController;
+    state.textContent='正在加载…';
+    if (!pictures.has(path)) pictures.set(path,{request:loadPicture(path,signal)});
+    const record=pictures.get(path);
+    try {
+      const url=await record.request;
+      signal.throwIfAborted();
+      img.src=url;
+      await img.decode();
+      signal.throwIfAborted();
+      img.hidden=false;
+      state.hidden=true;
+      return url;
+    } catch {
+      if (!signal.aborted) {
+        if (pictures.get(path)===record) {
+          if (record.url) URL.revokeObjectURL(record.url);
+          pictures.delete(path);
+        }
+        img.hidden=true;
+        state.hidden=false;
+        state.textContent='加载失败，点击重试';
+      }
+    }
+  }
+  function scalePicture(value) {
+    const stage=el('ViewStage');
+    zoom=Math.max(1,Math.min(4,value));
+    stage.dataset.zoom=String(zoom);
+    el('ZoomFit').textContent=zoom*100+'%';
+    el('ZoomIn').disabled=zoom===4;
+    el('ZoomOut').disabled=zoom===1;
+    stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
+    stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2;
+  }
+  async function viewPicture(items,index) {
+    if (index<0 || index>=items.length) return;
+    const current=viewing={items,index};
+    const item=items[index];
+    const img=el('ViewImage');
+    img.removeAttribute('src');
+    img.alt='';
+    img.hidden=true;
+    el('ViewTitle').textContent=item.book+' · '+(index+1)+' / '+items.length;
+    el('ViewCaption').textContent='正在加载…';
+    el('Prev').disabled=index===0;
+    el('Next').disabled=index===items.length-1;
+    if (!viewer.open) viewer.showModal();
+    scalePicture(1);
+    // 放大可能复用先前取回的缩略图。重新确认会话，避免在其他页面退出后仍可打开。
+    if (pictures.get(item.path)?.url) {
+      await verifySession();
+      if (current!==viewing || !viewer.open) return;
+    }
+    const url=await getPicture(item);
+    if (current!==viewing || !viewer.open) return;
+    if (!url) {
+      el('ViewCaption').textContent='加载失败，请关闭后点击插图重试。';
+      return;
+    }
+    img.src=url;
+    img.alt=item.caption || item.label;
+    img.hidden=false;
+    el('ViewCaption').textContent=[item.label,item.caption].filter(Boolean).join('　');
+  }
+  function stepPicture(n) {
+    if (viewing) viewPicture(viewing.items,viewing.index+n);
+  }
+  el('ViewerClose').addEventListener('click',()=>viewer.close());
+  viewer.addEventListener('close',()=>{if (!viewer.open) resetViewer();});
+  viewer.addEventListener('click',event=>{if (event.target===viewer) viewer.close();});
+  viewer.addEventListener('keydown',event=>{
+    if (zoom!==1 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    stepPicture(event.key==='ArrowLeft' ? -1 : 1);
+  });
+  el('Prev').addEventListener('click',()=>stepPicture(-1));
+  el('Next').addEventListener('click',()=>stepPicture(1));
+  el('ZoomIn').addEventListener('click',()=>scalePicture(zoom+1));
+  el('ZoomOut').addEventListener('click',()=>scalePicture(zoom-1));
+  el('ZoomFit').addEventListener('click',()=>scalePicture(1));
+  el('ViewImage').addEventListener('click',()=>scalePicture(zoom===1 ? 2 : 1));
+
+  function addFigures(group,row,book) {
+    if (!row.figures?.length || localOnly) return;
+    const strip=node('div','','bs-figures');
+    const track=node('div','','bs-figure-track');
+    const items=[];
+    const buttons=new Map();
+    for (const {page,part,slot,caption,match} of row.figures) {
+      const kind=match==='reference' ? '图号匹配' : match==='page' ? '同页插图' : '其他页插图';
+      const label=kind+' · PDF 页 '+page;
+      const path='/api/materials?'+new URLSearchParams({action:'book-figure',bookId:row.bookId,part,slot,page});
+      const img=node('img');
+      img.hidden=true;
+      img.alt=caption || label;
+      const state=node('span','加载插图…','bs-figure-state');
+      const index=items.push({book,label,caption,path,img,state})-1;
+      const card=button('',()=>viewPicture(items,index),'bs-figure');
+      card.setAttribute('aria-label','放大查看 '+label+' '+(caption || '第 '+(index+1)+' 张'));
+      card.setAttribute('aria-haspopup','dialog');
+      const frame=node('span','','bs-figure-frame');
+      frame.append(img,state);
+      card.append(frame,node('span',label,'bs-meta'));
+      if (caption) card.append(node('span',caption,'bs-figure-caption'));
+      buttons.set(card,items[index]);
+      track.append(card);
+    }
+    strip.append(node('span',items.length+' 张插图 · 点击放大'+(items.length>1 ? '，可左右浏览' : ''),'bs-figure-hint'),track);
+    group.append(strip);
+    for (const [card,item] of buttons) {
+      if (!observer) getPicture(item);
+      else {
+        card.addEventListener('bs-load',()=>getPicture(item),{once:true});
+        observer.observe(card);
+      }
+    }
+  }
+
   function addSource(group,row,index,targets) {
     const [book,path,pages]=citation(row);
     const marks=row.marks || {};
@@ -256,9 +420,18 @@
       if (details.open && !text.hasChildNodes()) highlight(text,row.text,marks.text);
     });
     group.append(details);
+    addFigures(group,row,book);
     targets.set(row.id,{details,summary,book,label:'['+index+'] '+[book,path,pages].join(' · ')});
   }
   function showRows(rows) {
+    clearFigures();
+    if ('IntersectionObserver' in window) observer=new IntersectionObserver(entries=>{
+      for (const {target,isIntersecting} of entries) {
+        if (!isIntersecting || !target.isConnected) continue;
+        observer.unobserve(target);
+        target.dispatchEvent(new Event('bs-load'));
+      }
+    },{rootMargin:'120px 0px'});
     el('List').replaceChildren();
     el('Jump').replaceChildren();
     el('Results').hidden=false;
@@ -345,7 +518,7 @@
   async function search(ai,automatic=false,started=performance.now(),revision=cleared) {
     const question=el('Question').value.trim();
     if (!question || !catalog?.books.length || el('Question').disabled) return;
-    if (ai && !window.confirm('将向配置的 AI 服务发送问题及可摘录的私人藏书片段，可能按量计费。确认本次调用？')) return;
+    if (ai && !window.confirm('将向配置的 AI 服务发送问题及可摘录的私人藏书片段，可能按量计费。原文可能含图注，不发送插图文件。确认本次调用？')) return;
     const generation=epoch;
     if (!ai) clearResults();
     const ticket=serial;
@@ -430,7 +603,7 @@
     }
   }
 
-  async function transferParts(pending,files,generation,progress) {
+  async function transferParts(pending,files,generation,progress,figures) {
     const receipts={},missing=[];
     let checked=0,reused=0,sent=0,failed;
     function active() {
@@ -447,7 +620,7 @@
       for (let attempt=0;;attempt++) {
         active();
         try {
-          const result=await request('book-check',{hashes});
+          const result=await request('book-check',{hashes},null,figures.has(hashes[0]));
           active();
           const {receipts:existing,missing:absent}=result;
           const returned=[...Object.keys(existing),...absent];
@@ -473,7 +646,7 @@
       for (let attempt=0;;attempt++) {
         active();
         try {
-          const result=await request('book-part',file);
+          const result=await request('book-part',file,null,figures.has(hash));
           active();
           if (hash!==result.hash || !validReceipt(result.signature)) throw new Error('上传回执校验失败');
           receipts[hash]=result.signature;
@@ -497,11 +670,14 @@
         failed ||= error;
       }
     }
-    for (let i=0;i<pending.length;i+=8) {
-      progress.textContent='核验分片 '+checked+' / '+pending.length+'，已复用 '+reused;
-      const batch=pending.slice(i,i+8);
-      missing.push(...await check(batch));
-      checked+=batch.length;
+    // 文字和图片分开核验，断点补传必须沿用同一存储目录和回执用途。
+    for (const group of [pending.filter(h=>!figures.has(h)),pending.filter(h=>figures.has(h))]) {
+      for (let i=0;i<group.length;i+=8) {
+        progress.textContent='核验分片 '+checked+' / '+pending.length+'，已复用 '+reused;
+        const batch=group.slice(i,i+8);
+        missing.push(...await check(batch));
+        checked+=batch.length;
+      }
     }
     await Promise.all([worker(),worker()]);
     active();
@@ -524,17 +700,18 @@
       if (generation!==epoch) return;
       if (manifest.schema!==1 || !manifest.books?.length || manifest.books.length>100 ||
           !Array.isArray(manifest.shards) || manifest.shards.length!==128) throw new Error('索引目录格式不正确');
-      const hashes=new Set([...manifest.shards,...manifest.books.flatMap(b=>b.parts)]);
+      const figures=new Set(manifest.books.flatMap(b=>b.figures || []));
+      const hashes=new Set([...manifest.shards,...manifest.books.flatMap(b=>b.parts),...figures]);
       const present=new Set(catalog.objects);
-      const pending=[...hashes].filter(hash=>!present.has(hash));
+      const pending=[...hashes].filter(hash=>!present.has(hash) || (el('Recheck').checked && figures.has(hash)));
       if (pending.some(hash=>typeof hash!=='string' || !/^[0-9a-f]{64}$/.test(hash) ||
           !files.has(hash+'.gz') || files.get(hash+'.gz').size>2097152)) {
         throw new Error('索引分片缺失或超过 2 MB，请重新构建');
       }
       const bytes=pending.reduce((n,h)=>n+files.get(h+'.gz').size,0);
       if (!window.confirm('将当前 '+catalog.books.length+' 份书目切换为 '+manifest.books.length+' 份。待核验 '+pending.length+
-        ' 个分片，合计 '+(bytes/1e6).toFixed(2)+' MB。只向私有 Blob 补传缺失分片，重试可能增加流量。请确认容量与计费额度。继续？')) return;
-      const {receipts,reused,sent}=await transferParts(pending,files,generation,progress);
+        ' 个分片，合计 '+(bytes/1e6).toFixed(2)+' MB。新目录含 '+figures.size+' 个插图包。只向私有 Blob 补传缺失分片，重试可能增加流量。请确认容量与计费额度。继续？')) return;
+      const {receipts,reused,sent}=await transferParts(pending,files,generation,progress,figures);
       if (generation!==epoch) return;
       committing=true;
       progress.textContent='分片全部就绪，正在切换书目…';
@@ -542,6 +719,7 @@
       if (generation!==epoch) return;
       clearResults();
       el('Files').value='';
+      el('Recheck').checked=false;
       await connect();
       if (generation!==epoch) return;
       if (catalog.books.length!==manifest.books.length || catalog.objects.length!==hashes.size ||
@@ -602,16 +780,18 @@
   el('Refresh').addEventListener('click',connect);
   el('Import').addEventListener('click',upload);
   el('Size').addEventListener('change',()=>{el('Results').dataset.size=el('Size').value;save();});
-  document.addEventListener('visibilitychange',async ()=>{
-    if (document.hidden || !catalog) return;
+  async function verifySession() {
     const generation=epoch;
     try {
       const res=await fetch('/api/session',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000)});
       const session=await res.json();
-      if (generation===epoch && !session.authenticated) lock('会话已失效，请重新登录。',true);
+      if (generation===epoch && (!res.ok || !session.authenticated)) lock('会话已失效，请重新登录。',true);
     } catch {
       if (generation===epoch) lock('无法确认登录状态，请重新连接。');
     }
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if (!document.hidden && catalog) verifySession();
   });
   window.addEventListener('pagehide',()=>lock(''));
   window.addEventListener('pageshow',event=>{if (event.persisted) connect();});
