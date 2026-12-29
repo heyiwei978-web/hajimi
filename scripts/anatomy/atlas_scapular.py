@@ -121,6 +121,27 @@ def relax(obj, seed, fixed, initial):
     return result
 
 
+def freeze_inclusions(a, q, others):
+    # A vertex wholly inside an adjacent vein may belong to no intersecting
+    # triangle. Restore even the last float32 rounding step on such a vertex.
+    v = q.vertices.copy()
+    for obj in others:
+        if not obj.is_volume or self_count(obj):
+            raise ValueError("Unreliable adjacent vessel")
+        def mask(points):
+            w = igl.winding_number(obj.vertices,obj.faces,np.asarray(points))
+            if not np.isfinite(w).all():
+                raise ValueError("Non-finite winding number")
+            return np.abs(w) >= .5
+        inside = mask(a.vertices)
+        if not np.array_equal(inside,mask(v)):
+            raise ValueError("Adjacent vessel inclusion changed")
+        if np.any(np.linalg.norm(v[inside]-a.vertices[inside],axis=1) > .00001):
+            raise ValueError("Unexpected internal vertex motion")
+        v[inside] = a.vertices[inside]
+    return mesh(v,a.faces)
+
+
 def bone_check(a, q, bone):
     if not bone.is_volume or self_count(bone):
         raise ValueError("Unreliable bone surface")
@@ -178,6 +199,12 @@ def fit_scapular(parts, raw, models, dest, path=ROOT/"scapular-fit.json"):
             raise ValueError("Shared protected vertices")
         initial = influence(a,seed,fixed,plan["smooth"],plan["stretch"]) @ vector
         q = mesh(stored(a.vertices+relax(a,seed,fixed,initial)),a.faces)
+        neighbors = [models[j] for j in sorted(saved) if parts[j]["layer"] == "vessel"]
+        q = freeze_inclusions(a,q,neighbors)
+        for vein in neighbors:
+            if not np.isclose((solid(q) ^ solid(vein)).volume(),(solid(a) ^ solid(vein)).volume(),
+                              atol=1.e-7,rtol=1.e-9):
+                raise ValueError("Changed overlap at a venous branch")
         shift = np.linalg.norm(q.vertices-a.vertices,axis=1)
         ratios = q.edges_unique_length/a.edges_unique_length
         cosine = float((q.face_normals*a.face_normals).sum(1).min())

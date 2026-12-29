@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 import trimesh
 
-from atlas_scapular import bone_check, influence, relax
+from atlas_scapular import bone_check, freeze_inclusions, influence, relax
 
 
 class ScapularTests(unittest.TestCase):
@@ -31,6 +31,16 @@ class ScapularTests(unittest.TestCase):
         self.assertLess(bone_check(obj,nearer,reference)[3],unchanged[2])
         with self.assertRaisesRegex(ValueError, "increased"):
             bone_check(obj,obj.copy().apply_translation([-.2,0.,0.]),reference)
+
+    def test_enclosed_vertices_are_held_even_in_the_absence_of_crossed_faces(self):
+        ref = trimesh.creation.box(extents=[8.,8.,8.])
+        obj = trimesh.creation.icosphere(subdivisions=1,radius=1.)
+        q = obj.copy().apply_translation([0.,0.,.000004])
+        np.testing.assert_array_equal(freeze_inclusions(obj,q,[ref]).vertices,obj.vertices)
+        with self.assertRaisesRegex(ValueError,"motion"):
+            freeze_inclusions(obj,obj.copy().apply_translation([.01,0.,0.]),[ref])
+        with self.assertRaisesRegex(ValueError,"inclusion changed"):
+            freeze_inclusions(obj,obj.copy().apply_translation([9.,0.,0.]),[ref])
 
     def test_open_reference_cannot_support_depth_claim(self):
         open_box = trimesh.creation.box()
