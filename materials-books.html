@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f8f8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>跨书检索 · 哈基米工作站</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2311697a%22%2F%3E%3Cg%20transform%3D%22translate(4%204)%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206c-2.5-1.7-6-2.2-9-1v13c3-1.2%206.5-1%209%201%202.5-2%206-2.2%209-1V5c-3-1.2-6.5-.7-9%201v13M15%2011h3m-1.5-1.5v3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="/styles.css?v=20261128-ml1">
+<link rel="stylesheet" href="/theme.css?v=20261128-ml1">
+<link rel="stylesheet" href="/materials-library.css?v=20261128-ml1">
+</head>
+<body class="ml-page">
+<a class="skip-link" href="#materialsMain">跳到主要内容</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/"><span class="site-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2.5-1.7-6-2.2-9-1v13c3-1.2 6.5-1 9 1 2.5-2 6-2.2 9-1V5c-3-1.2-6.5-.7-9 1v13M15 11h3m-1.5-1.5v3"/></svg></span><span class="site-brand-text"><strong>哈基米工作站</strong><small>个人医学工作台</small></span></a>
+    <nav class="site-nav" aria-label="主导航"><a href="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1 -1v-7M9 20v-6h6v6"/></svg><span>工作台</span></a><a href="/clinical"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h-2v5a5 5 0 0 0 10 0V4h-2m-3 10v3a4 4 0 0 0 8 0v-2"/><circle cx="17" cy="12" r="3"/></svg><span>临床</span></a><a class="active" href="/materials" aria-current="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14m-9 -3c3.3 -1.5 6.3 -1.5 9 0c2.7 -1.5 5.7 -1.5 9 0V5c-3.3 -1.5 -6.3 -1.5 -9 0c-2.7 -1.5 -5.7 -1.5 -9 0z"/></svg><span>资料</span></a><a href="/study"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -5l-10 5l10 5l10 -5v6M6 11v6a6 3 0 0 0 12 0v-6"/></svg><span>学习</span></a><a href="/personal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg><span>我的</span></a></nav>
+    <div class="site-header-right"><a class="site-header-action" href="/materials">资料工作台 →</a></div>
+  </div>
+</header>
+
+<main id="materialsMain" class="ml-main bs-main">
+  <section id="bsGate" class="ml-gate">
+    <p class="ml-kicker">PRIVATE LIBRARY</p>
+    <h1>跨书检索</h1>
+    <p id="bsGateMessage" class="ml-gate-text" role="status">正在确认管理员会话…</p>
+    <a id="bsLogin" class="ml-btn ml-btn-primary" href="/admin" hidden>前往管理员登录</a>
+    <button type="button" id="bsRefresh" class="ml-btn ml-btn-ghost" hidden>重新连接</button>
+  </section>
+  <div id="bsDesk" hidden>
+    <section class="ml-hero">
+      <div class="ml-hero-copy">
+        <p class="ml-kicker">私人藏书</p>
+        <h1>跨书检索</h1>
+        <p class="ml-hero-lead">内容来自私人藏书 OCR，仅供临床参考，待核对原书。请勿输入患者身份信息。</p>
+      </div>
+      <a class="ml-btn ml-btn-ghost" href="/materials/library">个人资料库</a>
+    </section>
+    <section class="ml-panel">
+      <form id="bsForm" class="bs-form" autocomplete="off">
+        <label class="ml-field"><span>检索问题</span>
+          <input id="bsQuestion" type="search" required maxlength="180" placeholder="输入病名、分型或具体问题" spellcheck="false" enterkeyhint="search">
+        </label>
+        <label class="ml-field"><span>书名与卷次</span><select id="bsBook"></select></label>
+        <button id="bsSubmit" class="ml-btn ml-btn-primary" type="submit">检索原文</button>
+      </form>
+      <div class="ml-hero-actions">
+        <p class="ml-hero-lead" role="status" id="bsStatus"></p>
+        <button id="bsRetry" class="ml-btn ml-btn-ghost" type="button" hidden>重试</button>
+      </div>
+    </section>
+    <section id="bsResults" hidden>
+      <div class="ml-panel">
+        <div class="ml-panel-head">
+          <h2>回答</h2>
+          <button id="bsAI" type="button" class="ml-btn ml-btn-ghost">用 AI 整理原句</button>
+        </div>
+        <div id="bsAnswer" class="bs-copy" aria-live="polite"></div>
+      </div>
+      <section id="bsSources" class="ml-panel">
+        <div class="ml-panel-head">
+          <h2>原文与出处</h2>
+          <label class="ml-field"><span>阅读字号</span><select id="bsSize">
+            <option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option>
+          </select></label>
+        </div>
+        <div id="bsList"></div>
+      </section>
+    </section>
+    <details class="ml-panel" id="bsManage">
+      <summary>管理私有索引</summary>
+      <p>在电脑上选择构建生成的 index 文件夹。仅上传当前目录清单引用的新分片，全部传完才切换书目。旧分片继续占用容量，请先核对私有 Blob 余量。</p>
+      <label class="ml-field"><span>选择文件夹</span><input id="bsFiles" type="file" webkitdirectory multiple></label>
+      <button id="bsImport" type="button" class="ml-btn ml-btn-ghost">核对并导入</button>
+      <p id="bsProgress" role="status"></p>
+    </details>
+  </div>
+</main>
+<script defer src="/pinyin-initials.js?v=20261128-ml1"></script>
+<script defer src="/ecg-search.js?v=20261128-ml1"></script>
+<script defer src="/materials-books.js?v=1"></script>
+<script defer src="/workspace.js?v=20261128-ml1"></script>
+</body>
+</html>

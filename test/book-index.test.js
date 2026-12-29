@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {build,outsideRepo} from '../scripts/build-book-index.mjs';
+import {cleanText,passages} from '../scripts/book-passages.mjs';
+import {SHARDS,shard,terms} from '../api/_book-terms.js';
+import {createBookSearch} from '../api/_book-search.js';
+
+test('book index: page markers, estimates, Markdown/HTML tables, formulae and source glyphs',()=>{
+  const md = ['# 星星试验册','<!-- page: 7 -->','## 手工组','| 颜色 | 数量 |','| --- | --- |',
+    ...Array.from({length:160},()=> '| 蓝色纸星星 | $48$ |'),'第 9 页','### 模型',
+    '<table><tr><th>名称</th><th>高度</th></tr><tr><td>月球</td><td>$3.5\\text{cm}$</td></tr></table>'].join('\n');
+  const tables = passages(md,'markdown').chunks.filter(r=>r.kind==='table');
+  assert.ok(tables.length>=3);
+  assert.ok(tables.slice(0,-1).every(r=>r.text.includes('颜色') && r.text.includes('48') && r.start===7 && r.pageKind==='marked'));
+  assert.deepEqual(tables.at(-1).section,['星星试验册','手工组','模型']);
+  assert.equal(tables.at(-1).start,9);
+  assert.match(tables.at(-1).text,/月球 \| 3.5cm/);
+  const estimated = passages('彩色'.repeat(2000),'markdown');
+  assert.ok(estimated.chunks.at(-1).end>1);
+  assert.ok(estimated.chunks.every(r=>r.pageKind==='estimate' && r.text.length<=1500));
+  assert.equal(cleanText('皖骨 $\\frac{1}{3}$'),'皖骨 $\\frac{1}{3}$');
+  const limits=passages('| 项目 | 尺寸 |\n|---|---|\n| 纸环 | <15 或 >30 |','markdown');
+  assert.match(limits.chunks[0].text,/<15 或 >30/);
+  assert.throws(()=>passages('{"pages":[]}','mineru'));
+});
+
+test('book index: preserve PDF ordinals and corroborate printed labels',()=>{
+  const doc = {is_full_document:true,pages:[17,18,76].map((n,i)=>({page_idx:i,blocks:[
+    {type:'page_number',content:String(n)},{type:'paragraph_title',content:'第'+(i+1)+'章'},
+    {type:'text',content:'月亮研究所'+n}
+  ]}))};
+  const {chunks} = passages(JSON.stringify(doc),'mineru');
+  assert.deepEqual(chunks[1].printed,[18,18]);
+  assert.equal(chunks[2].start,3);
+  assert.equal(chunks[2].printed,undefined);
+  doc.pages[2].page_idx=1;
+  assert.throws(()=>passages(JSON.stringify(doc),'mineru'));
+});
+
+test('book index: incremental build, ranked multi-book search, OCR expansion, corruption guard',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'book-test-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const make=(book,data)=>{
+    const folder = join(root,'新增书籍',book);
+    mkdirSync(folder,{recursive:true});
+    writeFileSync(join(folder,'merged.md'),data);
+  };
+  make('纸星甲','# 模型\n## 手绘图\n皖骨骨折是纸星上的错字标签。GardenIII 手绘图由绿色笔绘制。');
+  make('纸星乙','# 手绘图\n髌骨骨折是试验模型的标签。Garden III 蓝色手绘图。\n## 蓝色\n手绘图在此。');
+  assert.ok(build(root).books.every(book=>!book.reused));
+  const read = name=>readFileSync(join(root,'index',name));
+  const initial=read('catalog.json');
+  assert.ok(build(root).books.every(book=>book.reused));
+  assert.deepEqual(read('catalog.json'),initial);
+  make('纸星乙','# 手绘图\n髌骨骨折是试验模型的标签。Garden Ⅲ 蓝色手绘图。\n## 蓝色\n手绘图在此。');
+  assert.equal(build(root).books.filter(b=>b.reused).length,1);
+  const search=createBookSearch(read);
+  const matches=await search.search('髌骨骨折');
+  assert.equal(matches.length,2);
+  assert.ok(matches.some(r=>r.expanded.length && r.text.includes('皖骨骨折')));
+  const rows=await search.search('Garden III');
+  assert.equal(rows.length,2);
+  assert.equal((await search.search('Gardeners')).length,0);
+  assert.equal((await search.search('Garden III',rows[0].bookId)).length,1);
+  assert.equal((await search.search('橙色西瓜车')).length,0);
+  assert.equal((await search.search('手绘图'))[0].title,'纸星乙');
+  assert.ok([...terms('GardenIII AO Sanders 3.5 试验 abcdefghijklmnop')].every(w=>shard(w)>=0 && shard(w)<SHARDS));
+  const corrupt=createBookSearch(name=>name==='catalog.json' ? read(name) : Buffer.from('invalid'));
+  await assert.rejects(corrupt.search('手绘图'));
+  assert.throws(()=>outsideRepo(process.cwd()),/Git/);
+});

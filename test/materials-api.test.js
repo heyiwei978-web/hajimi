@@ -9,6 +9,9 @@ import {
   MAX_FILE_BYTES, createMaterialsStore
 } from '../api/_materials-store.js';
 import {createMaterialsHandler} from '../api/materials.js';
+import {createBookService} from '../api/_book-service.js';
+import {SHARDS} from '../api/_book-terms.js';
+import {gzipSync} from 'node:zlib';
 import {createContentHandler} from '../api/content.js';
 import {createImageHandler} from '../api/image.js';
 import {createPrivateImageHandler} from '../api/private-image.js';
@@ -330,4 +333,68 @@ test('stale revisions, concurrent commits and backup failures protect existing i
   const failed = await uploadPdfMaterial(broken, cookie);
   assert.equal(failed.commit.code, 503);
   assert.equal((await broken.store.readIndex()).revision, 'missing');
+});
+
+test('private books: auth before storage, signed upload, empty result and strictly extractive answer',async t=>{
+  const cookie=auth(t);
+  const {backend}=fixture();
+  let calls=0,mode='ok';
+  const env={HAJIMI_SESSION_SECRET:process.env.HAJIMI_SESSION_SECRET,NOTE_AI_API_KEY:randomBytes(16).toString('hex')};
+  const books=createBookService({storage:backend,env,timeoutMs:150,quota:async()=>({allowed:true}),
+    fetchImpl:async (url,opts)=>{
+      calls++;
+      if (mode==='timeout') return new Promise((_,reject)=>opts.signal.addEventListener('abort',()=>reject(new Error())));
+      const {sources}=JSON.parse(JSON.parse(opts.body).messages[1].content);
+      const content=JSON.stringify({items:[{topic:'其他要点',id:mode==='wrong' ? 'wrong' : sources[0].id,
+        n:mode==='bad' ? 42 : 0,text:'不能采用自编答案'}]});
+      return Response.json({choices:[{message:{content}}]});
+    }});
+  const handler=createMaterialsHandler({books});
+  const post=(action,body,headers={})=>call(handler,cookie,{method:'POST',query:{action},body,headers});
+  for (const action of ['books','book-search','book-answer','book-part','book-catalog']) {
+    const blocked=await call(handler,'',{method:action==='books' ? 'GET' : 'POST',query:{action},body:{}});
+    assert.equal(blocked.code,401);
+    assert.match(blocked.headers['cache-control'],/no-store/);
+    assert.match(blocked.headers['x-robots-tag'],/noindex/);
+  }
+  assert.equal((await post('book-search',{question:'星球'},{origin:'https://other.test'})).code,403);
+  assert.equal((await post('book-search',{question:'星球'},{'x-hajimi-admin':''})).code,403);
+  assert.equal(backend.calls.length,0);
+  const init=await call(handler,cookie,{query:{action:'books'}});
+  assert.equal(init.body.books.length,0);
+  const binary={'content-type':'application/octet-stream'};
+  assert.equal((await post('book-part',Buffer.from('not gzip'),binary)).code,400);
+  assert.equal((await post('book-part',Buffer.alloc(CHUNK_SIZE+1),binary)).code,413);
+  const id='0123456789abcdef';
+  const text='星球有纸做的环。';
+  const receipts={};
+  async function put(value) {
+    const {body,code}=await post('book-part',gzipSync(JSON.stringify(value)),binary);
+    assert.equal(code,201);
+    receipts[body.hash]=body.signature;
+    return body.hash;
+  }
+  const parts=[await put([{id:id+'-123',section:['星图'],start:1,end:1,pageKind:'marked',kind:'text',text}])];
+  const shards=Array(SHARDS).fill(await put([id,{'星球':[1]}]));
+  const catalog={schema:1,books:[{id,title:'纸环',volume:'甲',pages:1,count:1,parts}],shards};
+  const commit={catalog,revision:init.body.revision,receipts};
+  assert.equal((await post('book-catalog',{...commit,receipts:{}})).code,409);
+  assert.equal((await post('book-catalog',commit)).code,201);
+  assert.equal((await post('book-catalog',commit)).code,409);
+  assert.ok(backend.calls.every(([,path,options])=>path.startsWith('personal-books/v1/') && options.access==='private'));
+  const body={question:'星球',confirmAI:true};
+  const result=await post('book-search',body);
+  assert.equal(result.body.rows[0].text,text);
+  assert.match(result.headers['cache-control'],/private, no-store/);
+  assert.equal((await post('book-answer',{question:'云海'})).body.message,'所查书籍未提及');
+  assert.equal((await post('book-answer',{question:'星球'})).code,400);
+  assert.equal(calls,0);
+  const answer=await post('book-answer',body);
+  assert.equal(answer.body.items[0].text,text);
+  assert.equal(answer.body.items[0].id,result.body.rows[0].id);
+  for (mode of ['wrong','bad','timeout']) {
+    const failed=await post('book-answer',body);
+    assert.equal(failed.code,mode==='timeout' ? 504 : 502);
+    assert.ok(!failed.body.items);
+  }
 });

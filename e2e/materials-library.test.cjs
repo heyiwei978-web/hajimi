@@ -86,8 +86,18 @@ before(async () => {
     }
   };
 
+  const {createBookService} = await load('api/_book-service.js');
+  const books = createBookService({
+    storage,env:{HAJIMI_SESSION_SECRET:process.env.HAJIMI_SESSION_SECRET,NOTE_AI_API_KEY:randomBytes(20).toString('hex')},
+    quota:async()=>({allowed:true}),
+    fetchImpl:async (url,options)=>{
+      const {sources}=JSON.parse(JSON.parse(options.body).messages[1].content);
+      const items=sources.map((s,i)=>({id:s.id,n:0,topic:'其他要点'}));
+      return Response.json({choices:[{message:{content:JSON.stringify({items})}}]});
+    }
+  });
   const routes = {
-    '/api/materials': createMaterialsHandler({store: createMaterialsStore(storage)}),
+    '/api/materials': createMaterialsHandler({store: createMaterialsStore(storage),books}),
     '/api/login': (await load('api/login.js')).default,
     '/api/session': (await load('api/session.js')).default
   };
@@ -255,5 +265,70 @@ test('personal materials library: auth gate, PDF upload/preview/flip, pinyin sea
     assert.deepEqual(errors, []);
   } finally {
     await context.close();
+  }
+});
+
+test('private book library: import, desktop and mobile search, citations, filter and logout',async ()=>{
+  const {build}=await import('../scripts/build-book-index.mjs');
+  const tmp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'synthetic-books-'));
+  const context=await browser.newContext({viewport:{width:1280,height:870}});
+  const page=await context.newPage();
+  const errors=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  page.on('dialog',dialog=>dialog.accept());
+  try {
+    for (const name of ['纸星实验室','月亮手工课']) {
+      const dir=path.join(tmp,'新增书籍',name);
+      fs.mkdirSync(dir,{recursive:true});
+      fs.writeFileSync(path.join(dir,'merged.md'),'<!-- page: 7 -->\n# 模型展示\n## 折纸星球\n'+name+'用蓝色纸张做星球。');
+    }
+    build(tmp);
+    await page.goto(base+'/materials/books');
+    await page.locator('#bsLogin').waitFor({state:'visible'});
+    assert.equal(await page.locator('#bsDesk').isVisible(),false);
+    const response=await context.request.post(base+'/api/login',{headers:{'X-Hajimi-Admin':'1'},
+      data:{username:'fixture-owner',password:'fixture-only'}});
+    assert.equal(response.status(),200);
+    await page.goto(base+'/materials');
+    await page.locator('a[href="/materials/books"]').first().click();
+    await page.locator('#bsFiles').setInputFiles(path.join(tmp,'index'));
+    await page.locator('#bsImport').click();
+    await page.locator('#bsProgress').filter({hasText:'导入成功'}).waitFor({timeout:30000});
+    await page.locator('#bsManage summary').click();
+    for (const width of [1280,390]) {
+      await page.setViewportSize({width,height:844});
+      await page.locator('#bsBook').selectOption({index:0});
+      await page.locator('#bsQuestion').fill('折纸星球');
+      await page.locator('#bsSubmit').click();
+      await page.locator('#bsList summary').first().waitFor({state:'visible'});
+      assert.equal(await page.locator('#bsList summary').count(),2);
+      await page.locator('#bsAI').click();
+      await page.locator('.bs-cite').first().waitFor({state:'visible'});
+      assert.equal(await page.locator('.bs-cite').count(),2);
+      assert.match(await page.locator('.bs-cite').first().textContent(),/标记页 7/);
+      await page.locator('.bs-cite').last().click();
+      assert.match(await page.locator('#bsList details[open] .bs-copy').textContent(),/蓝色纸张/);
+      await page.locator('#bsSize').selectOption('22');
+      assert.equal(await page.locator('details[open] .bs-copy').evaluate(e=>getComputedStyle(e).fontSize),'22px');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+      assert.equal(await page.evaluate(()=>[location.href,JSON.stringify(localStorage),JSON.stringify(sessionStorage)].join('').includes('星球')),false);
+      await page.locator('#bsBook').selectOption({index:1});
+      await page.locator('#bsSubmit').click();
+      await page.locator('#bsList summary').first().waitFor({state:'visible'});
+      assert.equal(await page.locator('#bsList summary').count(),1);
+      await page.locator('#bsQuestion').fill('泡泡机');
+      await page.locator('#bsSubmit').click();
+      await page.locator('#bsAnswer').filter({hasText:'所查书籍未提及'}).waitFor();
+      assert.equal(await page.locator('#bsAI').isVisible(),false);
+    }
+    await context.clearCookies();
+    await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+    await page.locator('#bsGate').waitFor({state:'visible'});
+    assert.equal(await page.locator('#bsBook option').count(),0);
+    assert.equal(await page.locator('#bsQuestion').inputValue(),'');
+    assert.deepEqual(errors,[]);
+  } finally {
+    await context.close();
+    fs.rmSync(tmp,{recursive:true,force:true});
   }
 });
