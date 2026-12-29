@@ -11,23 +11,23 @@
     "肌肉-肌肉": {
       "tested": 73920,
       "before": 1207,
-      "after": 119,
+      "after": 31,
       "trianglesBefore": 389293,
-      "trianglesAfter": 87913
+      "trianglesAfter": 81025
     },
     "肌肉-骨骼": {
       "tested": 78155,
       "before": 1511,
       "after": 72,
       "trianglesBefore": 302440,
-      "trianglesAfter": 98910
+      "trianglesAfter": 100170
     },
     "肌肉-血管神经": {
       "tested": 120505,
       "before": 797,
       "after": 14,
       "trianglesBefore": 207259,
-      "trianglesAfter": 93550
+      "trianglesAfter": 93709
     },
     "管-管": {
       "tested": 48828,
@@ -59,7 +59,7 @@
     "trunk": {
       "肌肉-肌肉": {
         "before": 378,
-        "after": 46
+        "after": 8
       },
       "肌肉-骨骼": {
         "before": 659,
@@ -77,7 +77,7 @@
     "upper": {
       "肌肉-肌肉": {
         "before": 288,
-        "after": 37
+        "after": 6
       },
       "肌肉-骨骼": {
         "before": 329,
@@ -95,7 +95,7 @@
     "head": {
       "肌肉-肌肉": {
         "before": 276,
-        "after": 36
+        "after": 17
       },
       "肌肉-骨骼": {
         "before": 167,
@@ -138,9 +138,6 @@
   "vesselsAndNerves": 313,
   "over10mm": [],
   "rejected": {
-    "FMA9758": "体积变化过大",
-    "FMA46326": "主要连通分量受损",
-    "FMA46327": "主要连通分量受损",
     "FMA46585": "主要连通分量受损",
     "FMA46589": "自交增加"
   }
