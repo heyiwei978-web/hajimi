@@ -1,0 +1,234 @@
+肌肉ID,肌肉,目标ID,目标,检查范围,网页基准面最近 mm,展示面最近 mm,观察,审核状态,范围依据
+BP3-FMA13337,左腹外斜肌,BP3-FMA8093,左第5肋骨,肋骨起区,0.700202,0.700202,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13337,左腹外斜肌,BP3-FMA8202,左第6肋骨,肋骨起区,0.619958,0.619958,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13337,左腹外斜肌,BP3-FMA8256,左第7肋骨,肋骨起区,0.611964,0.611964,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13337,左腹外斜肌,BP3-FMA8310,左第8肋骨,肋骨起区,0.835676,0.835676,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13337,左腹外斜肌,BP3-FMA8391,左第9肋骨,肋骨起区,0.786879,0.786879,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13337,左腹外斜肌,BP3-FMA8472,左第10肋骨,肋骨起区,0.505042,0.505042,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13337,左腹外斜肌,BP3-FMA8532,左第11肋骨,肋骨起区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13337,左腹外斜肌,BP3-FMA8534,左第12肋骨,肋骨起区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13337,左腹外斜肌,BP3-FMA16587,左髋骨,髂嵴与腱膜止区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13337,左腹外斜肌,BP3-FMA11336,腹白线,髂嵴与腱膜止区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13382,左大菱形肌,BP3-FMA9187,第2胸椎,棘突及韧带起区,0.137705,0.137705,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13382,左大菱形肌,BP3-FMA9209,第3胸椎,棘突及韧带起区,0.028823,0.028823,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13382,左大菱形肌,BP3-FMA9248,第4胸椎,棘突及韧带起区,0.345832,0.345832,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13382,左大菱形肌,BP3-FMA9922,第5胸椎,棘突及韧带起区,9.108123,9.108123,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13384,左小菱形肌,BP3-FMA12525,第7颈椎,棘突及韧带起区,1.292779,1.292779,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13384,左小菱形肌,BP3-FMA9165,第1胸椎,棘突及韧带起区,7.663133,7.663133,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13382,左大菱形肌,BP3-FMA13396,左肩胛骨,肩胛骨内侧缘区,0.0,0.055991,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13384,左小菱形肌,BP3-FMA13396,左肩胛骨,肩胛骨内侧缘区,0.0,0.05904,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA33587,左斜方肌降部,BP3-FMA13323,左锁骨,锁骨外侧区,0.0,0.060814,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33585,左斜方肌横部,BP3-FMA13396,左肩胛骨,肩峰与肩胛冈区,0.0,0.062226,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA13396,左肩胛骨,肩胛冈区,0.0,0.043555,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA9248,第4胸椎,棘突及韧带起区（仅核对相邻范围）,2.859787,3.747381,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA9922,第5胸椎,棘突及韧带起区（仅核对相邻范围）,5.083642,5.083642,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA9945,第6胸椎,棘突及韧带起区（仅核对相邻范围）,8.177108,8.177108,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA9968,第7胸椎,棘突及韧带起区（仅核对相邻范围）,9.409422,9.409422,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA9991,第8胸椎,棘突及韧带起区（仅核对相邻范围）,4.547336,4.547336,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA10014,第9胸椎,棘突及韧带起区（仅核对相邻范围）,3.764605,3.764605,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA10037,第10胸椎,棘突及韧带起区（仅核对相邻范围）,3.690522,3.690522,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA10059,第11胸椎,棘突及韧带起区（仅核对相邻范围）,2.666909,2.666909,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33583,左斜方肌升部,BP3-FMA10081,第12胸椎,棘突及韧带起区（仅核对相邻范围）,2.138467,2.138467,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA13376,左胸小肌,BP3-FMA8039,左第3肋骨,肋骨起区,0.559309,0.559309,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13376,左胸小肌,BP3-FMA8148,左第4肋骨,肋骨起区,0.570824,0.570824,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13376,左胸小肌,BP3-FMA8093,左第5肋骨,肋骨起区,0.515909,0.515909,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13376,左胸小肌,BP3-FMA13396,左肩胛骨,喙突区,0.0,0.061732,表面近接,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13336,右腹外斜肌,BP3-FMA8066,右第5肋骨,肋骨起区,0.0,0.060896,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13336,右腹外斜肌,BP3-FMA8175,右第6肋骨,肋骨起区,0.0,0.060873,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13336,右腹外斜肌,BP3-FMA8229,右第7肋骨,肋骨起区,0.0,0.059431,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13336,右腹外斜肌,BP3-FMA8283,右第8肋骨,肋骨起区,0.0,0.060125,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13336,右腹外斜肌,BP3-FMA8364,右第9肋骨,肋骨起区,0.0,0.060088,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13336,右腹外斜肌,BP3-FMA8445,右第10肋骨,肋骨起区,0.0,0.05587,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13336,右腹外斜肌,BP3-FMA8531,右第11肋骨,肋骨起区,0.0,0.060091,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13336,右腹外斜肌,BP3-FMA8533,右第12肋骨,肋骨起区,0.0,0.061316,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13336,右腹外斜肌,BP3-FMA16586,右髋骨,髂嵴与腱膜止区,0.0,0.059129,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13336,右腹外斜肌,BP3-FMA11336,腹白线,髂嵴与腱膜止区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+BP3-FMA13381,右大菱形肌,BP3-FMA9187,第2胸椎,棘突及韧带起区,0.0,0.055545,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13381,右大菱形肌,BP3-FMA9209,第3胸椎,棘突及韧带起区,0.0,0.057855,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13381,右大菱形肌,BP3-FMA9248,第4胸椎,棘突及韧带起区,0.0,0.059567,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13381,右大菱形肌,BP3-FMA9922,第5胸椎,棘突及韧带起区,10.647554,10.647554,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13383,右小菱形肌,BP3-FMA12525,第7颈椎,棘突及韧带起区,2.472725,2.486171,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13383,右小菱形肌,BP3-FMA9165,第1胸椎,棘突及韧带起区,6.440193,6.440193,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13381,右大菱形肌,BP3-FMA13395,右肩胛骨,肩胛骨内侧缘区,0.0,0.040742,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA13383,右小菱形肌,BP3-FMA13395,右肩胛骨,肩胛骨内侧缘区,0.0,0.055017,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rhomboid-muscles
+BP3-FMA33586,右斜方肌降部,BP3-FMA13322,右锁骨,锁骨外侧区,0.0,0.053537,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33584,右斜方肌横部,BP3-FMA13395,右肩胛骨,肩峰与肩胛冈区,0.0,0.058991,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA13395,右肩胛骨,肩胛冈区,0.0,0.056963,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA9248,第4胸椎,棘突及韧带起区（仅核对相邻范围）,2.033022,2.436731,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA9922,第5胸椎,棘突及韧带起区（仅核对相邻范围）,5.108251,5.108251,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA9945,第6胸椎,棘突及韧带起区（仅核对相邻范围）,7.313312,7.313312,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA9968,第7胸椎,棘突及韧带起区（仅核对相邻范围）,8.866281,8.866281,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA9991,第8胸椎,棘突及韧带起区（仅核对相邻范围）,3.632913,3.632913,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA10014,第9胸椎,棘突及韧带起区（仅核对相邻范围）,3.176182,3.176182,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA10037,第10胸椎,棘突及韧带起区（仅核对相邻范围）,1.937283,1.937283,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA10059,第11胸椎,棘突及韧带起区（仅核对相邻范围）,2.479257,2.479257,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA33581,右斜方肌升部,BP3-FMA10081,第12胸椎,棘突及韧带起区（仅核对相邻范围）,2.037872,2.037872,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+BP3-FMA13375,右胸小肌,BP3-FMA7909,右第3肋骨,肋骨起区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13375,右胸小肌,BP3-FMA7957,右第4肋骨,肋骨起区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13375,右胸小肌,BP3-FMA8066,右第5肋骨,肋骨起区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA13375,右胸小肌,BP3-FMA13395,右肩胛骨,喙突区,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/
+BP3-FMA34691,左胸大肌锁骨部,BP3-FMA23131,左肱骨,止区（各部共腱，非独立端点）,0.0,0.062706,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA79980,左胸大肌胸肋部,BP3-FMA23131,左肱骨,止区（各部共腱，非独立端点）,0.0,0.061592,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA45875,左胸大肌腹部,BP3-FMA23131,左肱骨,止区（各部共腱，非独立端点）,0.0,0.06302,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13399,左前锯肌,BP3-FMA13396,左肩胛骨,肩胛内侧缘区,0.0,0.058509,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13399,左前锯肌,BP3-FMA7987,左第1肋骨,肋骨邻域（整组）,0.032912,0.032912,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13399,左前锯肌,BP3-FMA8012,左第2肋骨,肋骨邻域（整组）,0.0,0.059789,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13399,左前锯肌,BP3-FMA8039,左第3肋骨,肋骨邻域（整组）,0.622582,0.622582,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13399,左前锯肌,BP3-FMA8148,左第4肋骨,肋骨邻域（整组）,0.54686,0.54686,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13399,左前锯肌,BP3-FMA8093,左第5肋骨,肋骨邻域（整组）,0.376634,0.434548,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13399,左前锯肌,BP3-FMA8202,左第6肋骨,肋骨邻域（整组）,0.434911,0.434911,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13399,左前锯肌,BP3-FMA8256,左第7肋骨,肋骨邻域（整组）,0.58906,0.58906,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13399,左前锯肌,BP3-FMA8310,左第8肋骨,肋骨邻域（整组）,0.632355,0.632355,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA34690,右胸大肌锁骨部,BP3-FMA23130,右肱骨,止区（各部共腱，非独立端点）,0.0,0.061049,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA79979,右胸大肌胸肋部,BP3-FMA23130,右肱骨,止区（各部共腱，非独立端点）,0.0,0.06055,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA45874,右胸大肌腹部,BP3-FMA23130,右肱骨,止区（各部共腱，非独立端点）,0.0,0.062368,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13398,右前锯肌,BP3-FMA13395,右肩胛骨,肩胛内侧缘区,0.0,0.060057,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13398,右前锯肌,BP3-FMA7857,右第1肋骨,肋骨邻域（整组）,0.0,0.062894,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13398,右前锯肌,BP3-FMA7882,右第2肋骨,肋骨邻域（整组）,0.0,0.061343,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13398,右前锯肌,BP3-FMA7909,右第3肋骨,肋骨邻域（整组）,0.0,0.060754,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13398,右前锯肌,BP3-FMA7957,右第4肋骨,肋骨邻域（整组）,0.0,0.060575,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13398,右前锯肌,BP3-FMA8066,右第5肋骨,肋骨邻域（整组）,0.0,0.061009,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13398,右前锯肌,BP3-FMA8175,右第6肋骨,肋骨邻域（整组）,0.0,0.06211,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13398,右前锯肌,BP3-FMA8229,右第7肋骨,肋骨邻域（整组）,0.0,0.060515,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13398,右前锯肌,BP3-FMA8283,右第8肋骨,肋骨邻域（整组）,0.0,0.062712,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/shoulder-muscles
+BP3-FMA13377,右腹直肌,BP3-FMA16586,右髋骨,耻骨所在骨面、剑突与肋软骨,0.0,0.029222,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13377,右腹直肌,BP3-FMA7488,剑突,耻骨所在骨面、剑突与肋软骨,0.0,0.030468,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13377,右腹直肌,BP3-FMA8070,右第5肋软骨,耻骨所在骨面、剑突与肋软骨,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13377,右腹直肌,BP3-FMA8194,右第6肋软骨,耻骨所在骨面、剑突与肋软骨,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13377,右腹直肌,BP3-FMA8248,右第7肋软骨,耻骨所在骨面、剑突与肋软骨,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13378,左腹直肌,BP3-FMA16587,左髋骨,耻骨所在骨面、剑突与肋软骨,0.0,0.060283,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13378,左腹直肌,BP3-FMA7488,剑突,耻骨所在骨面、剑突与肋软骨,0.0,0.060264,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13378,左腹直肌,BP3-FMA8112,左第5肋软骨,耻骨所在骨面、剑突与肋软骨,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13378,左腹直肌,BP3-FMA8221,左第6肋软骨,耻骨所在骨面、剑突与肋软骨,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13378,左腹直肌,BP3-FMA8275,左第7肋软骨,耻骨所在骨面、剑突与肋软骨,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle
+BP3-FMA13892,右腹内斜肌,BP3-FMA16586,右髋骨,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.060269,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA13892,右腹内斜肌,BP3-FMA11336,腹白线,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA13892,右腹内斜肌,BP3-FMA8445,右第10肋骨,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.051007,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA13892,右腹内斜肌,BP3-FMA8531,右第11肋骨,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.060956,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA13892,右腹内斜肌,BP3-FMA8533,右第12肋骨,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.061175,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA13893,左腹内斜肌,BP3-FMA16587,左髋骨,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.059424,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA13893,左腹内斜肌,BP3-FMA11336,腹白线,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA13893,左腹内斜肌,BP3-FMA8472,左第10肋骨,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.054106,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA13893,左腹内斜肌,BP3-FMA8532,左第11肋骨,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.060519,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA13893,左腹内斜肌,BP3-FMA8534,左第12肋骨,髂嵴所在骨面、腹白线与下部肋骨,0.0,0.057655,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle
+BP3-FMA22344,右腹横肌,BP3-FMA16586,右髋骨,髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）,0.0,0.058752,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle
+BP3-FMA22344,右腹横肌,BP3-FMA11336,腹白线,髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle
+BP3-FMA22344,右腹横肌,BP3-FMA8248,右第7肋软骨,髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle
+BP3-FMA22345,左腹横肌,BP3-FMA16587,左髋骨,髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）,0.0,0.06078,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle
+BP3-FMA22345,左腹横肌,BP3-FMA11336,腹白线,髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle
+BP3-FMA22345,左腹横肌,BP3-FMA8275,左第7肋软骨,髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle
+BP3-FMA22346,右锥状肌,BP3-FMA16586,右髋骨,耻骨所在骨面与腹白线,0.0,0.060459,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/pyramidalis-muscle
+BP3-FMA22346,右锥状肌,BP3-FMA11336,腹白线,耻骨所在骨面与腹白线,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/pyramidalis-muscle
+BP3-FMA22347,左锥状肌,BP3-FMA16587,左髋骨,耻骨所在骨面与腹白线,0.0,0.063094,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/pyramidalis-muscle
+BP3-FMA22347,左锥状肌,BP3-FMA11336,腹白线,耻骨所在骨面与腹白线,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/pyramidalis-muscle
+BP3-FMA22348,右腰方肌,BP3-FMA16586,右髋骨,腰椎、末肋与髂嵴所在骨面,0.0,0.057085,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22348,右腰方肌,BP3-FMA8533,右第12肋骨,腰椎、末肋与髂嵴所在骨面,0.0,0.058872,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22348,右腰方肌,BP3-FMA13072,第1腰椎,腰椎、末肋与髂嵴所在骨面,0.0,0.06082,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22348,右腰方肌,BP3-FMA13073,第2腰椎,腰椎、末肋与髂嵴所在骨面,0.0,0.04761,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22348,右腰方肌,BP3-FMA13074,第3腰椎,腰椎、末肋与髂嵴所在骨面,0.0,0.061571,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22348,右腰方肌,BP3-FMA13075,第4腰椎,腰椎、末肋与髂嵴所在骨面,0.989004,0.989004,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22349,左腰方肌,BP3-FMA16587,左髋骨,腰椎、末肋与髂嵴所在骨面,0.911801,0.911801,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22349,左腰方肌,BP3-FMA8534,左第12肋骨,腰椎、末肋与髂嵴所在骨面,0.0,0.060352,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22349,左腰方肌,BP3-FMA13072,第1腰椎,腰椎、末肋与髂嵴所在骨面,0.0,0.059513,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22349,左腰方肌,BP3-FMA13073,第2腰椎,腰椎、末肋与髂嵴所在骨面,0.0,0.053898,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22349,左腰方肌,BP3-FMA13074,第3腰椎,腰椎、末肋与髂嵴所在骨面,0.0,0.056525,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22349,左腰方肌,BP3-FMA13075,第4腰椎,腰椎、末肋与髂嵴所在骨面,0.738277,0.738277,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle
+BP3-FMA22342,右腰大肌,BP3-FMA10081,第12胸椎,胸腰椎邻域，未含股骨端,0.0,0.0539,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22342,右腰大肌,BP3-FMA13072,第1腰椎,胸腰椎邻域，未含股骨端,0.0,0.059659,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22342,右腰大肌,BP3-FMA13073,第2腰椎,胸腰椎邻域，未含股骨端,0.0,0.051446,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22342,右腰大肌,BP3-FMA13074,第3腰椎,胸腰椎邻域，未含股骨端,0.0,0.059753,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22342,右腰大肌,BP3-FMA13075,第4腰椎,胸腰椎邻域，未含股骨端,0.0,0.058708,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22342,右腰大肌,BP3-FMA13076,第5腰椎,胸腰椎邻域，未含股骨端,0.0,0.060036,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22343,左腰大肌,BP3-FMA10081,第12胸椎,胸腰椎邻域，未含股骨端,0.0,0.054343,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22343,左腰大肌,BP3-FMA13072,第1腰椎,胸腰椎邻域，未含股骨端,0.0,0.061262,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22343,左腰大肌,BP3-FMA13073,第2腰椎,胸腰椎邻域，未含股骨端,0.0,0.05811,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22343,左腰大肌,BP3-FMA13074,第3腰椎,胸腰椎邻域，未含股骨端,0.0,0.059966,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22343,左腰大肌,BP3-FMA13075,第4腰椎,胸腰椎邻域，未含股骨端,0.0,0.060282,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22343,左腰大肌,BP3-FMA13076,第5腰椎,胸腰椎邻域，未含股骨端,0.0,0.060632,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22322,右髂肌,BP3-FMA16586,右髋骨,髂窝所在骨面,0.0,0.053921,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA22323,左髂肌,BP3-FMA16587,左髋骨,髂窝所在骨面,0.0,0.062166,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle
+BP3-FMA13295,膈肌,BP3-FMA7488,剑突,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.027303,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8248,右第7肋软骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8229,右第7肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.018928,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8283,右第8肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.017292,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8364,右第9肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.026338,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8445,右第10肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.0279,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8531,右第11肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.027419,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8533,右第12肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.02665,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA13072,第1腰椎,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.027543,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA13073,第2腰椎,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.026048,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8275,左第7肋软骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8256,左第7肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.690569,0.690569,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8310,左第8肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.667936,0.667936,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8391,左第9肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.020045,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8472,左第10肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.026336,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8532,左第11肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.026479,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13295,膈肌,BP3-FMA8534,左第12肋骨,膈肌腰、肋、胸骨部邻域（非分束）,0.0,0.027175,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/diaphragm
+BP3-FMA13358,右背阔肌,BP3-FMA16586,右髋骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA13358,右背阔肌,BP3-FMA23130,右肱骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA13358,右背阔肌,BP3-FMA8445,右第10肋骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA13358,右背阔肌,BP3-FMA8531,右第11肋骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA13358,右背阔肌,BP3-FMA8533,右第12肋骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA13359,左背阔肌,BP3-FMA16587,左髋骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.0,0.028255,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA13359,左背阔肌,BP3-FMA23131,左肱骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA13359,左背阔肌,BP3-FMA8472,左第10肋骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.0,0.026789,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA13359,左背阔肌,BP3-FMA8532,左第11肋骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.729,0.729,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA13359,左背阔肌,BP3-FMA8534,左第12肋骨,髂嵴、下位肋与肱骨邻域，腱膜未另分割,0.0,0.027313,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle
+BP3-FMA22878,右多裂肌,BP3-FMA16202,骶骨,骶髂邻域，腰背肌束未单列,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/multifidus-muscle
+BP3-FMA22878,右多裂肌,BP3-FMA16586,右髋骨,骶髂邻域，腰背肌束未单列,5.260756,5.260756,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/multifidus-muscle
+BP3-FMA22879,左多裂肌,BP3-FMA16202,骶骨,骶髂邻域，腰背肌束未单列,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/multifidus-muscle
+BP3-FMA22879,左多裂肌,BP3-FMA16587,左髋骨,骶髂邻域，腰背肌束未单列,8.180822,8.180822,整体间距超过 2 mm,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/multifidus-muscle
+BP3-FMA49001,右咬肌浅部,BP3-FMA52892,右颧骨,颧弓所在骨与下颌骨,0.298584,0.298584,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49001,右咬肌浅部,BP3-FMA52738,右颞骨,颧弓所在骨与下颌骨,0.0,0.054843,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49001,右咬肌浅部,BP3-FMA52748,下颌骨,颧弓所在骨与下颌骨,0.0,0.053956,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49002,左咬肌浅部,BP3-FMA52893,左颧骨,颧弓所在骨与下颌骨,0.273782,0.273782,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49002,左咬肌浅部,BP3-FMA52739,左颞骨,颧弓所在骨与下颌骨,0.0,0.055003,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49002,左咬肌浅部,BP3-FMA52748,下颌骨,颧弓所在骨与下颌骨,0.0,0.060147,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49004,右咬肌深部,BP3-FMA52892,右颧骨,颧弓所在骨与下颌骨,0.0,0.048421,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49004,右咬肌深部,BP3-FMA52738,右颞骨,颧弓所在骨与下颌骨,0.0,0.054214,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49004,右咬肌深部,BP3-FMA52748,下颌骨,颧弓所在骨与下颌骨,0.0,0.061347,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49005,左咬肌深部,BP3-FMA52893,左颧骨,颧弓所在骨与下颌骨,0.0,0.052229,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49005,左咬肌深部,BP3-FMA52739,左颞骨,颧弓所在骨与下颌骨,0.0,0.055862,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49005,左咬肌深部,BP3-FMA52748,下颌骨,颧弓所在骨与下颌骨,0.0,0.056938,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/masseter-muscle
+BP3-FMA49007,右颞肌,BP3-FMA52738,右颞骨,颞窝及下颌骨邻域,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/temporal-muscle
+BP3-FMA49007,右颞肌,BP3-FMA52748,下颌骨,颞窝及下颌骨邻域,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/temporal-muscle
+BP3-FMA49008,左颞肌,BP3-FMA52739,左颞骨,颞窝及下颌骨邻域,0.0,0.005389,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/temporal-muscle
+BP3-FMA49008,左颞肌,BP3-FMA52748,下颌骨,颞窝及下颌骨邻域,0.0,0.049258,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/temporal-muscle
+BP3-FMA49012,右翼内肌,BP3-FMA52736,蝶骨,蝶骨及下颌骨邻域,0.0,0.058765,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/medial-pterygoid-muscle
+BP3-FMA49012,右翼内肌,BP3-FMA52748,下颌骨,蝶骨及下颌骨邻域,0.0,0.061885,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/medial-pterygoid-muscle
+BP3-FMA49013,左翼内肌,BP3-FMA52736,蝶骨,蝶骨及下颌骨邻域,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/medial-pterygoid-muscle
+BP3-FMA49013,左翼内肌,BP3-FMA52748,下颌骨,蝶骨及下颌骨邻域,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/medial-pterygoid-muscle
+BP3-FMA49022,右翼外肌下头,BP3-FMA52736,蝶骨,翼外肌与邻近骨面，未测关节盘,0.0,0.051465,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle
+BP3-FMA49022,右翼外肌下头,BP3-FMA52748,下颌骨,翼外肌与邻近骨面，未测关节盘,0.0,0.061467,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle
+BP3-FMA49023,左翼外肌下头,BP3-FMA52736,蝶骨,翼外肌与邻近骨面，未测关节盘,0.0,0.050934,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle
+BP3-FMA49023,左翼外肌下头,BP3-FMA52748,下颌骨,翼外肌与邻近骨面，未测关节盘,0.0,0.062598,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle
+BP3-FMA49024,右翼外肌上头,BP3-FMA52736,蝶骨,翼外肌与邻近骨面，未测关节盘,0.0,0.056448,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle
+BP3-FMA49024,右翼外肌上头,BP3-FMA52748,下颌骨,翼外肌与邻近骨面，未测关节盘,0.0,0.250069,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle
+BP3-FMA49025,左翼外肌上头,BP3-FMA52736,蝶骨,翼外肌与邻近骨面，未测关节盘,0.0,0.060416,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle
+BP3-FMA49025,左翼外肌上头,BP3-FMA52748,下颌骨,翼外肌与邻近骨面，未测关节盘,0.0,0.259514,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle
+BP3-FMA46812,右颧大肌,BP3-FMA52892,右颧骨,颧骨邻域,0.0,0.057047,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46813,左颧大肌,BP3-FMA52893,左颧骨,颧骨邻域,0.0,0.059481,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46814,右颧小肌,BP3-FMA52892,右颧骨,颧骨邻域,0.0,0.061884,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46815,左颧小肌,BP3-FMA52893,左颧骨,颧骨邻域,0.0,0.062556,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46803,右提上唇鼻翼肌,BP3-FMA53649,右上颌骨,上颌骨邻域,0.0,0.054223,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46804,左提上唇鼻翼肌,BP3-FMA53650,左上颌骨,上颌骨邻域,0.0,0.052834,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46806,右提上唇肌,BP3-FMA53649,右上颌骨,上颌骨邻域,0.0,0.060699,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46807,左提上唇肌,BP3-FMA53650,左上颌骨,上颌骨邻域,0.0,0.056917,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46823,右提口角肌,BP3-FMA53649,右上颌骨,上颌骨邻域,0.0,0.061193,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46824,左提口角肌,BP3-FMA53650,左上颌骨,上颌骨邻域,0.0,0.059255,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA55606,右鼻肌,BP3-FMA53649,右上颌骨,上颌骨邻域,0.0,0.045461,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA55607,左鼻肌,BP3-FMA53650,左上颌骨,上颌骨邻域,0.0,0.037478,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA55608,右降鼻中隔肌,BP3-FMA53649,右上颌骨,上颌骨邻域,0.0,0.04194,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA55609,左降鼻中隔肌,BP3-FMA53650,左上颌骨,上颌骨邻域,0.0,0.050296,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46817,右降下唇肌,BP3-FMA52748,下颌骨,下颌骨邻域,0.0,0.05578,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46818,左降下唇肌,BP3-FMA52748,下颌骨,下颌骨邻域,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46826,右颏肌,BP3-FMA52748,下颌骨,下颌骨邻域,0.0,0.06107,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46827,左颏肌,BP3-FMA52748,下颌骨,下颌骨邻域,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46829,右降口角肌,BP3-FMA52748,下颌骨,下颌骨邻域,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46830,左降口角肌,BP3-FMA52748,下颌骨,下颌骨邻域,0.0,0.029789,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46835,右颊肌,BP3-FMA53649,右上颌骨,上下颌骨邻域,0.0,0.062329,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46835,右颊肌,BP3-FMA52748,下颌骨,上下颌骨邻域,0.0,0.06107,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46836,左颊肌,BP3-FMA53650,左上颌骨,上下颌骨邻域,0.0,0.059886,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46836,左颊肌,BP3-FMA52748,下颌骨,上下颌骨邻域,0.0,0.056838,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46796,右皱眉肌,BP3-FMA52734,额骨,眶上缘所在骨面,0.0,0.050114,表面近接,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles
+BP3-FMA46797,左皱眉肌,BP3-FMA52734,额骨,眶上缘所在骨面,0.0,0.0,相交或接触,缺少逐束止点，待医学审核,https://www.kenhub.com/en/library/anatomy/the-facial-muscles

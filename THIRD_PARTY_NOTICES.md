@@ -155,3 +155,14 @@ lossless GLB transport, separate muscle-interface derivatives, bounded local
 adjustments to selected venous surfaces, shape-based illustrative fibre directions
 and surface styling. Source and display versions share the same FMA identifiers. This release does not imply endorsement
 or clinical validation by the authors or the database.
+
+The separate [3.0 comparison](content/anatomy/body/comparison/manifest.json)
+uses the [20110915 OBJ archive](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html)
+already referenced by the toe templates. Attribution for these meshes and their
+screenshots is BodyParts3D, © The Database Center for Life Science, under the
+[current CC BY 4.0 terms](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
+Changes include region and tissue selection, coordinate conversion, merged
+vertices, selective simplification for the web, display-only adjustments of
+muscle surfaces, bilingual labels, materials and shading. The web reference
+is distinct from both the source archive and the adjusted surface. The two
+releases are rendered separately without cross-release registration.

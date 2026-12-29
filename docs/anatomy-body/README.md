@@ -164,3 +164,27 @@
 - 有远于骨肌 10 mm 样本的路径从 82 条变为 78 条，包括大血管和颅内结构。没有新增该类路径。此距离与源面位移分开，无法据此确认悬空。含疑似肌内样本 246→8 条，含疑似骨内样本 183→183 条，其中 64 条深于 2 mm。右腘动脉与胫骨处最深约 6.65 mm。[示例](lower/390-artery-review.jpg)。缺少可证实的新路径，因此仅提示并登记。
 - [新增管与骨面检查](course-bones.csv)另计 63,539 种组合，394→392 对表面相交，涉及 185 条展示路径。没有把骨孔附近的交叉直接判定为正常。此数不并入 #248 的四类对数。选择管道可分别查看源面、展示面交叉的结构名称。
 - [旧腿 101 条路径](leg/leg-course-screen.csv)共 238,560 个样本，[管与骨](leg/leg-course-bones.csv)3,333 对组合均无表面交叉。疑似肌内 34→4 条，[四处深度](leg/leg-course-overlaps.csv)均小于 0.14 mm。另有趾短伸肌支的三角面交叉，按 #248 仍计五对。未因取样无命中改写相交计数。60 条展示路径有远于骨肌 10 mm 的采样点，既有 18 条位移超过 10 mm。左侧为同一几何的镜像，距离不重复累计。
+
+03:00　**第 6 轮 · 回查源版本和补缺**。按原右腿趾骨模板的三个文件摘要核对 [BodyParts3D 3.0](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html) 并建立独立对照。主版保持 4.0 IS-A，两个版本的网格不叠放。搜索可跨版本跳转，3.0 使用前缀 `BP3-` 并另存原 FMA。276 个对照标签含 200 个主版已有概念、76 个补充概念。合计 1,412 项，按源概念去重为 1,212 个。对照版新增 137 包 76,846,333 字节，累计 337 包 128,480,912 字节。仅访问对照视图时才请求这些模型。三档窗口共 24 次视图检查，另实测同名视神经跨版切换、骨交叉提示、按版本装包，43 项解剖单测通过。
+
+**面肌**　[正面](face3/1440-front.jpg) · [侧面](face3/1440-lateral.jpg) · [背面](face3/1440-back.jpg) · [斜 45°](face3/1440-quarter.jpg) · [手机](face3/390-page.jpg)
+
+**咀嚼肌**　[正面](jaw3/1440-front.jpg) · [侧面](jaw3/1440-lateral.jpg) · [背面](jaw3/1440-back.jpg) · [斜 45°](jaw3/1440-quarter.jpg) · [手机](jaw3/390-page.jpg)
+
+**腹壁与膈**　[正面](wall3/1440-front.jpg) · [侧面](wall3/1440-lateral.jpg) · [背面](wall3/1440-back.jpg) · [斜 45°](wall3/1440-quarter.jpg) · [手机](wall3/390-page.jpg)
+
+**背部**　[正面](dorsal3/1440-front.jpg) · [侧面](dorsal3/1440-lateral.jpg) · [背面](dorsal3/1440-back.jpg) · [斜 45°](dorsal3/1440-quarter.jpg) · [手机](dorsal3/390-page.jpg)
+
+**胸腹与背部**　[正面](trunk3/1440-front.jpg) · [侧面](trunk3/1440-lateral.jpg) · [背面](trunk3/1440-back.jpg) · [斜 45°](trunk3/1440-quarter.jpg) · [手机](trunk3/390-page.jpg)
+
+**胸廓（肺叶可选）**　[正面](chest3/1440-front.jpg) · [侧面](chest3/1440-lateral.jpg) · [背面](chest3/1440-back.jpg) · [斜 45°](chest3/1440-quarter.jpg) · [手机](chest3/390-page.jpg)
+
+**肺叶与气道**　[正面](lungs3-organ/1440-front.jpg) · [侧面](lungs3-organ/1440-lateral.jpg) · [背面](lungs3-organ/1440-back.jpg) · [斜 45°](lungs3-organ/1440-quarter.jpg) · [手机](lungs3-organ/390-page.jpg)
+
+**胸腹脏器**　[正面](viscera3-organ/1440-front.jpg) · [侧面](viscera3-organ/1440-lateral.jpg) · [背面](viscera3-organ/1440-back.jpg) · [斜 45°](viscera3-organ/1440-quarter.jpg) · [手机](viscera3-organ/390-page.jpg)
+
+- [独立清单](../../content/anatomy/body/comparison/manifest.json)覆盖 108 项肌肉、82 项骨、37 项软骨与椎间盘、28 颗恒牙、2 条视神经、2 项筋膜、4 项其他软组织及 13 项内脏层结构。[命名及来源](comparison/names.csv)均待医学审核。
+- [网页基准面](comparison/sampling.csv)记录原始 9,370,346 个三角形，合并清理后 9,369,902 个，45 项另作受限减面，最后共 7,830,042 个。双向顶点和面心抽样的最大偏差为 0.297 mm，不能代表所有点的误差上界。67 项基准面未闭合，81 项有自交。重叠多的背阔肌、帽状腱膜在界面提示，严重碎裂的心壁和眉毛未收入。
+- 从网页基准面到展示面，[四类交叉](comparison/interfaces.csv) 245/527/0/0→46/81/0/0，逐包重读复算。仅两条视神经参加后两类检测，[两侧均与蝶骨相交](comparison/course-bones.csv)。[233 个肌肉邻域](comparison/target-distances.csv)有 24 个超过 2 mm，无新增。缺少逐束止点，不能把 209 处近接算作已证实的附着。
+- [13 个内脏层面](comparison/organ-surfaces.csv)含五个肺叶。右上叶、右中叶、气管未闭合，左下叶有分量内自交。[15 对表面交叉](comparison/organ-contacts.csv)均保留待审。胸廓组合默认不显示肺叶，单独点选「肺叶与气道」时显示。4.0 PART-OF 的肺叶概念指向组成结构，没有可替代的独立叶表面。
+- [授权](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)与改编说明已同步到 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md)。范围与术语核对见[面部](https://www.kenhub.cn/library/jie-pou-xue/mian-bu)、[咀嚼肌](https://www.kenhub.com/en/library/anatomy/the-muscles-of-mastication)、[背部](https://www.kenhub.com/en/library/anatomy/overview-of-back-muscles)、[腹直肌](https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle)、[膈](https://www.kenhub.com/en/library/anatomy/diaphragm)、[肺](https://www.kenhub.com/en/library/anatomy/the-lung)及[逐项参考表](../../content/anatomy/body/comparison/target-references.json)。

@@ -1,0 +1,277 @@
+ID,中文,原名,侧别,层,分区,关节分组,来源,状态
+BP3-FMA52740,筛骨,ethmoid,midline,bone,skull3,skull,FMA52740,待医学审核
+BP3-FMA52734,额骨,frontal bone,midline,bone,skull3,skull,FMA52734,待医学审核
+BP3-FMA52748,下颌骨,mandible,midline,bone,skull3,mandible,FMA52748,待医学审核
+BP3-FMA52735,枕骨,occipital bone,midline,bone,skull3,skull,FMA52735,待医学审核
+BP3-FMA52736,蝶骨,sphenoid bone,midline,bone,skull3,skull,FMA52736,待医学审核
+BP3-FMA9710,犁骨,vomer,midline,bone,skull3,skull,FMA9710,待医学审核
+BP3-FMA54738,左下鼻甲,left inferior nasal concha,left,bone,skull3,skull,FMA54738,待医学审核
+BP3-FMA54737,右下鼻甲,right inferior nasal concha,right,bone,skull3,skull,FMA54737,待医学审核
+BP3-FMA53646,左泪骨,left lacrimal bone,left,bone,skull3,skull,FMA53646,待医学审核
+BP3-FMA53645,右泪骨,right lacrimal bone,right,bone,skull3,skull,FMA53645,待医学审核
+BP3-FMA53650,左上颌骨,left maxilla,left,bone,skull3,skull,FMA53650,待医学审核
+BP3-FMA53649,右上颌骨,right maxilla,right,bone,skull3,skull,FMA53649,待医学审核
+BP3-FMA53648,左鼻骨,left nasal bone,left,bone,skull3,skull,FMA53648,待医学审核
+BP3-FMA53647,右鼻骨,right nasal bone,right,bone,skull3,skull,FMA53647,待医学审核
+BP3-FMA53656,左腭骨,left palatine bone,left,bone,skull3,skull,FMA53656,待医学审核
+BP3-FMA53655,右腭骨,right palatine bone,right,bone,skull3,skull,FMA53655,待医学审核
+BP3-FMA52789,左顶骨,left parietal bone,left,bone,skull3,skull,FMA52789,待医学审核
+BP3-FMA52788,右顶骨,right parietal bone,right,bone,skull3,skull,FMA52788,待医学审核
+BP3-FMA52739,左颞骨,left temporal bone,left,bone,skull3,skull,FMA52739,待医学审核
+BP3-FMA52738,右颞骨,right temporal bone,right,bone,skull3,skull,FMA52738,待医学审核
+BP3-FMA52893,左颧骨,left zygomatic bone,left,bone,skull3,skull,FMA52893,待医学审核
+BP3-FMA52892,右颧骨,right zygomatic bone,right,bone,skull3,skull,FMA52892,待医学审核
+BP3-FMA55682,左上颌中切牙（恒牙）,left upper central secondary incisor tooth,left,dental,skull3,teeth,FMA55682,待医学审核
+BP3-FMA55681,右上颌中切牙（恒牙）,right upper central secondary incisor tooth,right,dental,skull3,teeth,FMA55681,待医学审核
+BP3-FMA55683,左上颌侧切牙（恒牙）,left upper lateral secondary incisor tooth,left,dental,skull3,teeth,FMA55683,待医学审核
+BP3-FMA55680,右上颌侧切牙（恒牙）,right upper lateral secondary incisor tooth,right,dental,skull3,teeth,FMA55680,待医学审核
+BP3-FMA55799,左上颌尖牙（恒牙）,left upper secondary canine tooth,left,dental,skull3,teeth,FMA55799,待医学审核
+BP3-FMA55798,右上颌尖牙（恒牙）,right upper secondary canine tooth,right,dental,skull3,teeth,FMA55798,待医学审核
+BP3-FMA55690,左上颌第1前磨牙（恒牙）,left upper first secondary premolar tooth,left,dental,skull3,teeth,FMA55690,待医学审核
+BP3-FMA55689,右上颌第1前磨牙（恒牙）,right upper first secondary premolar tooth,right,dental,skull3,teeth,FMA55689,待医学审核
+BP3-FMA55691,左上颌第2前磨牙（恒牙）,left upper second secondary premolar tooth,left,dental,skull3,teeth,FMA55691,待医学审核
+BP3-FMA55688,右上颌第2前磨牙（恒牙）,right upper second secondary premolar tooth,right,dental,skull3,teeth,FMA55688,待医学审核
+BP3-FMA55699,左上颌第1磨牙（恒牙）,left upper first secondary molar tooth,left,dental,skull3,teeth,FMA55699,待医学审核
+BP3-FMA55698,右上颌第1磨牙（恒牙）,right upper first secondary molar tooth,right,dental,skull3,teeth,FMA55698,待医学审核
+BP3-FMA55700,左上颌第2磨牙（恒牙）,left upper second secondary molar tooth,left,dental,skull3,teeth,FMA55700,待医学审核
+BP3-FMA55697,右上颌第2磨牙（恒牙）,right upper second secondary molar tooth,right,dental,skull3,teeth,FMA55697,待医学审核
+BP3-FMA57143,左下颌中切牙（恒牙）,left lower central secondary incisor tooth,left,dental,skull3,teeth,FMA57143,待医学审核
+BP3-FMA57142,右下颌中切牙（恒牙）,right lower central secondary incisor tooth,right,dental,skull3,teeth,FMA57142,待医学审核
+BP3-FMA57141,左下颌侧切牙（恒牙）,left lower lateral secondary incisor tooth,left,dental,skull3,teeth,FMA57141,待医学审核
+BP3-FMA57140,右下颌侧切牙（恒牙）,right lower lateral secondary incisor tooth,right,dental,skull3,teeth,FMA57140,待医学审核
+BP3-FMA55687,左下颌尖牙（恒牙）,left lower secondary canine tooth,left,dental,skull3,teeth,FMA55687,待医学审核
+BP3-FMA55686,右下颌尖牙（恒牙）,right lower secondary canine tooth,right,dental,skull3,teeth,FMA55686,待医学审核
+BP3-FMA55693,左下颌第1前磨牙（恒牙）,left lower first secondary premolar tooth,left,dental,skull3,teeth,FMA55693,待医学审核
+BP3-FMA55694,右下颌第1前磨牙（恒牙）,right lower first secondary premolar tooth,right,dental,skull3,teeth,FMA55694,待医学审核
+BP3-FMA55692,左下颌第2前磨牙（恒牙）,left lower second secondary premolar tooth,left,dental,skull3,teeth,FMA55692,待医学审核
+BP3-FMA55695,右下颌第2前磨牙（恒牙）,right lower second secondary premolar tooth,right,dental,skull3,teeth,FMA55695,待医学审核
+BP3-FMA55704,左下颌第1磨牙（恒牙）,left lower first secondary molar tooth,left,dental,skull3,teeth,FMA55704,待医学审核
+BP3-FMA55705,右下颌第1磨牙（恒牙）,right lower first secondary molar tooth,right,dental,skull3,teeth,FMA55705,待医学审核
+BP3-FMA55703,左下颌第2磨牙（恒牙）,left lower second secondary molar tooth,left,dental,skull3,teeth,FMA55703,待医学审核
+BP3-FMA55706,右下颌第2磨牙（恒牙）,right lower second secondary molar tooth,right,dental,skull3,teeth,FMA55706,待医学审核
+BP3-FMA59763,上颌牙龈,gingiva of upper jaw,midline,soft,skull3,,FMA59763,待医学审核
+BP3-FMA59764,下颌牙龈,gingiva of lower jaw,midline,soft,skull3,,FMA59764,待医学审核
+BP3-FMA50875,右视神经,right optic nerve,right,nerve,skull3,,FMA50875,待医学审核
+BP3-FMA50878,左视神经,left optic nerve,left,nerve,skull3,,FMA50878,待医学审核
+BP3-FMA12513,眼球（源分组）,eyeball,both,soft,face3,,FMA12513,待医学审核
+BP3-FMA52780,外耳,ear,both,soft,face3,,FMA52780,待医学审核
+BP3-FMA71704,鼻软骨组,set of nasal cartilages,midline,cartilage,face3,,FMA71704,待医学审核
+BP3-FMA46759,右枕额肌额腹,right frontalis,right,muscle,face3,,FMA46759,待医学审核
+BP3-FMA46760,左枕额肌额腹,left frontalis,left,muscle,face3,,FMA46760,待医学审核
+BP3-FMA46761,右枕额肌枕腹,right occipitalis,right,muscle,face3,,FMA46761,待医学审核
+BP3-FMA46762,左枕额肌枕腹,left occipitalis,left,muscle,face3,,FMA46762,待医学审核
+BP3-FMA46782,右眼轮匝肌眶部,orbital part of right orbicularis oculi,right,muscle,face3,,FMA46782,待医学审核
+BP3-FMA46783,左眼轮匝肌眶部,orbital part of left orbicularis oculi,left,muscle,face3,,FMA46783,待医学审核
+BP3-FMA46785,右眼轮匝肌睑部,palpebral part of right orbicularis oculi,right,muscle,face3,,FMA46785,待医学审核
+BP3-FMA46786,左眼轮匝肌睑部,palpebral part of left orbicularis oculi,left,muscle,face3,,FMA46786,待医学审核
+BP3-FMA46796,右皱眉肌,right corrugator supercilii,right,muscle,face3,,FMA46796,待医学审核
+BP3-FMA46797,左皱眉肌,left corrugator supercilii,left,muscle,face3,,FMA46797,待医学审核
+BP3-FMA46803,右提上唇鼻翼肌,right levator labii superioris alaeque nasi,right,muscle,face3,,FMA46803,待医学审核
+BP3-FMA46804,左提上唇鼻翼肌,left levator labii superioris alaeque nasi,left,muscle,face3,,FMA46804,待医学审核
+BP3-FMA46806,右提上唇肌,right levator labii superioris,right,muscle,face3,,FMA46806,待医学审核
+BP3-FMA46807,左提上唇肌,left levator labii superioris,left,muscle,face3,,FMA46807,待医学审核
+BP3-FMA46812,右颧大肌,right zygomaticus major,right,muscle,face3,,FMA46812,待医学审核
+BP3-FMA46813,左颧大肌,left zygomaticus major,left,muscle,face3,,FMA46813,待医学审核
+BP3-FMA46814,右颧小肌,right zygomaticus minor,right,muscle,face3,,FMA46814,待医学审核
+BP3-FMA46815,左颧小肌,left zygomaticus minor,left,muscle,face3,,FMA46815,待医学审核
+BP3-FMA46817,右降下唇肌,right depressor labii inferioris,right,muscle,face3,,FMA46817,待医学审核
+BP3-FMA46818,左降下唇肌,left depressor labii inferioris,left,muscle,face3,,FMA46818,待医学审核
+BP3-FMA46823,右提口角肌,right levator anguli oris,right,muscle,face3,,FMA46823,待医学审核
+BP3-FMA46824,左提口角肌,left levator anguli oris,left,muscle,face3,,FMA46824,待医学审核
+BP3-FMA46826,右颏肌,right mentalis,right,muscle,face3,,FMA46826,待医学审核
+BP3-FMA46827,左颏肌,left mentalis,left,muscle,face3,,FMA46827,待医学审核
+BP3-FMA46829,右降口角肌,right depressor anguli oris,right,muscle,face3,,FMA46829,待医学审核
+BP3-FMA46830,左降口角肌,left depressor anguli oris,left,muscle,face3,,FMA46830,待医学审核
+BP3-FMA46835,右颊肌,right buccinator,right,muscle,face3,,FMA46835,待医学审核
+BP3-FMA46836,左颊肌,left buccinator,left,muscle,face3,,FMA46836,待医学审核
+BP3-FMA46839,右笑肌,right risorius,right,muscle,face3,,FMA46839,待医学审核
+BP3-FMA46840,左笑肌,left risorius,left,muscle,face3,,FMA46840,待医学审核
+BP3-FMA55606,右鼻肌,right nasalis,right,muscle,face3,,FMA55606,待医学审核
+BP3-FMA55607,左鼻肌,left nasalis,left,muscle,face3,,FMA55607,待医学审核
+BP3-FMA55608,右降鼻中隔肌,right depressor septi nasi,right,muscle,face3,,FMA55608,待医学审核
+BP3-FMA55609,左降鼻中隔肌,left depressor septi nasi,left,muscle,face3,,FMA55609,待医学审核
+BP3-FMA55610,右降眉间肌,right procerus,right,muscle,face3,,FMA55610,待医学审核
+BP3-FMA55611,左降眉间肌,left procerus,left,muscle,face3,,FMA55611,待医学审核
+BP3-FMA46841,口轮匝肌,orbicularis oris,midline,muscle,face3,,FMA46841,待医学审核
+BP3-FMA46768,帽状腱膜,aponeurosis of epicranius,midline,fascia,face3,,FMA46768,待医学审核
+BP3-FMA49001,右咬肌浅部,superficial part of right masseter,right,muscle,jaw3,,FMA49001,待医学审核
+BP3-FMA49002,左咬肌浅部,superficial part of left masseter,left,muscle,jaw3,,FMA49002,待医学审核
+BP3-FMA49004,右咬肌深部,deep part of right masseter,right,muscle,jaw3,,FMA49004,待医学审核
+BP3-FMA49005,左咬肌深部,deep part of left masseter,left,muscle,jaw3,,FMA49005,待医学审核
+BP3-FMA49007,右颞肌,right temporalis,right,muscle,jaw3,,FMA49007,待医学审核
+BP3-FMA49008,左颞肌,left temporalis,left,muscle,jaw3,,FMA49008,待医学审核
+BP3-FMA49012,右翼内肌,right medial pterygoid,right,muscle,jaw3,,FMA49012,待医学审核
+BP3-FMA49013,左翼内肌,left medial pterygoid,left,muscle,jaw3,,FMA49013,待医学审核
+BP3-FMA49022,右翼外肌下头,lower head of right lateral pterygoid,right,muscle,jaw3,,FMA49022,待医学审核
+BP3-FMA49023,左翼外肌下头,lower head of left lateral pterygoid,left,muscle,jaw3,,FMA49023,待医学审核
+BP3-FMA49024,右翼外肌上头,upper head of right lateral pterygoid,right,muscle,jaw3,,FMA49024,待医学审核
+BP3-FMA49025,左翼外肌上头,upper head of left lateral pterygoid,left,muscle,jaw3,,FMA49025,待医学审核
+BP3-FMA12519,第1颈椎（寰椎）,atlas,midline,bone,spine3,cervical,FMA12519,待医学审核
+BP3-FMA12520,第2颈椎（枢椎）,axis,midline,bone,spine3,cervical,FMA12520,待医学审核
+BP3-FMA12521,第3颈椎,third cervical vertebra,midline,bone,spine3,cervical,FMA12521,待医学审核
+BP3-FMA12522,第4颈椎,fourth cervical vertebra,midline,bone,spine3,cervical,FMA12522,待医学审核
+BP3-FMA12523,第5颈椎,fifth cervical vertebra,midline,bone,spine3,cervical,FMA12523,待医学审核
+BP3-FMA12524,第6颈椎,sixth cervical vertebra,midline,bone,spine3,cervical,FMA12524,待医学审核
+BP3-FMA12525,第7颈椎,seventh cervical vertebra,midline,bone,spine3,cervical,FMA12525,待医学审核
+BP3-FMA9165,第1胸椎,first thoracic vertebra,midline,bone,spine3,thoracic,FMA9165,待医学审核
+BP3-FMA9187,第2胸椎,second thoracic vertebra,midline,bone,spine3,thoracic,FMA9187,待医学审核
+BP3-FMA9209,第3胸椎,third thoracic vertebra,midline,bone,spine3,thoracic,FMA9209,待医学审核
+BP3-FMA9248,第4胸椎,fourth thoracic vertebra,midline,bone,spine3,thoracic,FMA9248,待医学审核
+BP3-FMA9922,第5胸椎,fifth thoracic vertebra,midline,bone,spine3,thoracic,FMA9922,待医学审核
+BP3-FMA9945,第6胸椎,sixth thoracic vertebra,midline,bone,spine3,thoracic,FMA9945,待医学审核
+BP3-FMA9968,第7胸椎,seventh thoracic vertebra,midline,bone,spine3,thoracic,FMA9968,待医学审核
+BP3-FMA9991,第8胸椎,eighth thoracic vertebra,midline,bone,spine3,thoracic,FMA9991,待医学审核
+BP3-FMA10014,第9胸椎,ninth thoracic vertebra,midline,bone,spine3,thoracic,FMA10014,待医学审核
+BP3-FMA10037,第10胸椎,tenth thoracic vertebra,midline,bone,spine3,thoracic,FMA10037,待医学审核
+BP3-FMA10059,第11胸椎,eleventh thoracic vertebra,midline,bone,spine3,thoracic,FMA10059,待医学审核
+BP3-FMA10081,第12胸椎,twelfth thoracic vertebra,midline,bone,spine3,thoracic,FMA10081,待医学审核
+BP3-FMA13072,第1腰椎,first lumbar vertebra,midline,bone,spine3,lumbar,FMA13072,待医学审核
+BP3-FMA13073,第2腰椎,second lumbar vertebra,midline,bone,spine3,lumbar,FMA13073,待医学审核
+BP3-FMA13074,第3腰椎,third lumbar vertebra,midline,bone,spine3,lumbar,FMA13074,待医学审核
+BP3-FMA13075,第4腰椎,fourth lumbar vertebra,midline,bone,spine3,lumbar,FMA13075,待医学审核
+BP3-FMA13076,第5腰椎,fifth lumbar vertebra,midline,bone,spine3,lumbar,FMA13076,待医学审核
+BP3-FMA25058,C2 椎间盘（源编号）,intervertebral disk of axis,midline,cartilage,spine3,cervical,FMA25058,待医学审核
+BP3-FMA13896,C3 椎间盘（源编号）,intervertebral disk of third cervical vertebra,midline,cartilage,spine3,cervical,FMA13896,待医学审核
+BP3-FMA13897,C4 椎间盘（源编号）,intervertebral disk of fourth cervical vertebra,midline,cartilage,spine3,cervical,FMA13897,待医学审核
+BP3-FMA13898,C5 椎间盘（源编号）,intervertebral disk of fifth cervical vertebra,midline,cartilage,spine3,cervical,FMA13898,待医学审核
+BP3-FMA13899,C6 椎间盘（源编号）,intervertebral disk of sixth cervical vertebra,midline,cartilage,spine3,cervical,FMA13899,待医学审核
+BP3-FMA13900,C7 椎间盘（源编号）,intervertebral disk of seventh cervical vertebra,midline,cartilage,spine3,cervical,FMA13900,待医学审核
+BP3-FMA10458,T1 椎间盘（源编号）,intervertebral disk of first thoracic vertebra,midline,cartilage,spine3,thoracic,FMA10458,待医学审核
+BP3-FMA13495,T2 椎间盘（源编号）,intervertebral disk of second thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13495,待医学审核
+BP3-FMA13500,T3 椎间盘（源编号）,intervertebral disk of third thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13500,待医学审核
+BP3-FMA13501,T4 椎间盘（源编号）,intervertebral disk of fourth thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13501,待医学审核
+BP3-FMA13502,T5 椎间盘（源编号）,intervertebral disk of fifth thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13502,待医学审核
+BP3-FMA13503,T6 椎间盘（源编号）,intervertebral disk of sixth thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13503,待医学审核
+BP3-FMA13504,T7 椎间盘（源编号）,intervertebral disk of seventh thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13504,待医学审核
+BP3-FMA13505,T8 椎间盘（源编号）,intervertebral disk of eighth thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13505,待医学审核
+BP3-FMA13506,T9 椎间盘（源编号）,intervertebral disk of ninth thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13506,待医学审核
+BP3-FMA13507,T10 椎间盘（源编号）,intervertebral disk of tenth thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13507,待医学审核
+BP3-FMA13508,T11 椎间盘（源编号）,intervertebral disk of eleventh thoracic vertebra,midline,cartilage,spine3,thoracic,FMA13508,待医学审核
+BP3-FMA16033,L1 椎间盘（源编号）,intervertebral disk of first lumbar vertebra,midline,cartilage,spine3,lumbar,FMA16033,待医学审核
+BP3-FMA16034,L2 椎间盘（源编号）,intervertebral disk of second lumbar vertebra,midline,cartilage,spine3,lumbar,FMA16034,待医学审核
+BP3-FMA16035,L3 椎间盘（源编号）,intervertebral disk of third lumbar vertebra,midline,cartilage,spine3,lumbar,FMA16035,待医学审核
+BP3-FMA16036,L4 椎间盘（源编号）,intervertebral disk of fourth lumbar vertebra,midline,cartilage,spine3,lumbar,FMA16036,待医学审核
+BP3-FMA16037,L5 椎间盘（源编号）,intervertebral disk of fifth lumbar vertebra,midline,cartilage,spine3,lumbar,FMA16037,待医学审核
+BP3-FMA7488,剑突,xiphoid process,midline,bone,thorax3,sternum,FMA7488,待医学审核
+BP3-FMA7487,胸骨体,body of sternum,midline,bone,thorax3,sternum,FMA7487,待医学审核
+BP3-FMA7486,胸骨柄,manubrium,midline,bone,thorax3,sternum,FMA7486,待医学审核
+BP3-FMA7987,左第1肋骨,left first rib,left,bone,thorax3,ribs,FMA7987,待医学审核
+BP3-FMA7857,右第1肋骨,right first rib,right,bone,thorax3,ribs,FMA7857,待医学审核
+BP3-FMA8012,左第2肋骨,left second rib,left,bone,thorax3,ribs,FMA8012,待医学审核
+BP3-FMA7882,右第2肋骨,right second rib,right,bone,thorax3,ribs,FMA7882,待医学审核
+BP3-FMA8039,左第3肋骨,left third rib,left,bone,thorax3,ribs,FMA8039,待医学审核
+BP3-FMA7909,右第3肋骨,right third rib,right,bone,thorax3,ribs,FMA7909,待医学审核
+BP3-FMA8148,左第4肋骨,left fourth rib,left,bone,thorax3,ribs,FMA8148,待医学审核
+BP3-FMA7957,右第4肋骨,right fourth rib,right,bone,thorax3,ribs,FMA7957,待医学审核
+BP3-FMA8093,左第5肋骨,left fifth rib,left,bone,thorax3,ribs,FMA8093,待医学审核
+BP3-FMA8066,右第5肋骨,right fifth rib,right,bone,thorax3,ribs,FMA8066,待医学审核
+BP3-FMA8202,左第6肋骨,left sixth rib,left,bone,thorax3,ribs,FMA8202,待医学审核
+BP3-FMA8175,右第6肋骨,right sixth rib,right,bone,thorax3,ribs,FMA8175,待医学审核
+BP3-FMA8256,左第7肋骨,left seventh rib,left,bone,thorax3,ribs,FMA8256,待医学审核
+BP3-FMA8229,右第7肋骨,right seventh rib,right,bone,thorax3,ribs,FMA8229,待医学审核
+BP3-FMA8310,左第8肋骨,left eighth rib,left,bone,thorax3,ribs,FMA8310,待医学审核
+BP3-FMA8283,右第8肋骨,right eighth rib,right,bone,thorax3,ribs,FMA8283,待医学审核
+BP3-FMA8391,左第9肋骨,left ninth rib,left,bone,thorax3,ribs,FMA8391,待医学审核
+BP3-FMA8364,右第9肋骨,right ninth rib,right,bone,thorax3,ribs,FMA8364,待医学审核
+BP3-FMA8472,左第10肋骨,left tenth rib,left,bone,thorax3,ribs,FMA8472,待医学审核
+BP3-FMA8445,右第10肋骨,right tenth rib,right,bone,thorax3,ribs,FMA8445,待医学审核
+BP3-FMA8532,左第11肋骨,left eleventh rib,left,bone,thorax3,ribs,FMA8532,待医学审核
+BP3-FMA8531,右第11肋骨,right eleventh rib,right,bone,thorax3,ribs,FMA8531,待医学审核
+BP3-FMA8534,左第12肋骨,left twelfth rib,left,bone,thorax3,ribs,FMA8534,待医学审核
+BP3-FMA8533,右第12肋骨,right twelfth rib,right,bone,thorax3,ribs,FMA8533,待医学审核
+BP3-FMA8005,左第1肋软骨,left first costal cartilage,left,cartilage,thorax3,ribs,FMA8005,待医学审核
+BP3-FMA7875,右第1肋软骨,right first costal cartilage,right,cartilage,thorax3,ribs,FMA7875,待医学审核
+BP3-FMA8031,左第2肋软骨,left second costal cartilage,left,cartilage,thorax3,ribs,FMA8031,待医学审核
+BP3-FMA7886,右第2肋软骨,right second costal cartilage,right,cartilage,thorax3,ribs,FMA7886,待医学审核
+BP3-FMA8058,左第3肋软骨,left third costal cartilage,left,cartilage,thorax3,ribs,FMA8058,待医学审核
+BP3-FMA7913,右第3肋软骨,right third costal cartilage,right,cartilage,thorax3,ribs,FMA7913,待医学审核
+BP3-FMA8167,左第4肋软骨,left fourth costal cartilage,left,cartilage,thorax3,ribs,FMA8167,待医学审核
+BP3-FMA7976,右第4肋软骨,right fourth costal cartilage,right,cartilage,thorax3,ribs,FMA7976,待医学审核
+BP3-FMA8112,左第5肋软骨,left fifth costal cartilage,left,cartilage,thorax3,ribs,FMA8112,待医学审核
+BP3-FMA8070,右第5肋软骨,right fifth costal cartilage,right,cartilage,thorax3,ribs,FMA8070,待医学审核
+BP3-FMA8221,左第6肋软骨,left sixth costal cartilage,left,cartilage,thorax3,ribs,FMA8221,待医学审核
+BP3-FMA8194,右第6肋软骨,right sixth costal cartilage,right,cartilage,thorax3,ribs,FMA8194,待医学审核
+BP3-FMA8275,左第7肋软骨,left seventh costal cartilage,left,cartilage,thorax3,ribs,FMA8275,待医学审核
+BP3-FMA8248,右第7肋软骨,right seventh costal cartilage,right,cartilage,thorax3,ribs,FMA8248,待医学审核
+BP3-FMA13323,左锁骨,left clavicle,left,bone,shoulder3,shoulder,FMA13323,待医学审核
+BP3-FMA13322,右锁骨,right clavicle,right,bone,shoulder3,shoulder,FMA13322,待医学审核
+BP3-FMA13396,左肩胛骨,left scapula,left,bone,shoulder3,shoulder,FMA13396,待医学审核
+BP3-FMA13395,右肩胛骨,right scapula,right,bone,shoulder3,shoulder,FMA13395,待医学审核
+BP3-FMA16587,左髋骨,left hip bone,left,bone,pelvis3,hip,FMA16587,待医学审核
+BP3-FMA16586,右髋骨,right hip bone,right,bone,pelvis3,hip,FMA16586,待医学审核
+BP3-FMA16202,骶骨,sacrum,midline,bone,pelvis3,pelvis,FMA16202,待医学审核
+BP3-FMA23130,右肱骨,right humerus,right,bone,humerus3,shoulder,FMA23130,待医学审核
+BP3-FMA23131,左肱骨,left humerus,left,bone,humerus3,shoulder,FMA23131,待医学审核
+BP3-FMA13358,右背阔肌,right latissimus dorsi,right,muscle,dorsal3,,FMA13358,待医学审核
+BP3-FMA13359,左背阔肌,left latissimus dorsi,left,muscle,dorsal3,,FMA13359,待医学审核
+BP3-FMA22878,右多裂肌,right multifidus,right,muscle,dorsal3,,FMA22878,待医学审核
+BP3-FMA22879,左多裂肌,left multifidus,left,muscle,dorsal3,,FMA22879,待医学审核
+BP3-FMA22779,右胸棘肌,right spinalis thoracis,right,muscle,dorsal3,,FMA22779,待医学审核
+BP3-FMA22780,左胸棘肌,left spinalis thoracis,left,muscle,dorsal3,,FMA22780,待医学审核
+BP3-FMA22781,右颈棘肌,right spinalis cervicis,right,muscle,dorsal3,,FMA22781,待医学审核
+BP3-FMA22782,左颈棘肌,left spinalis cervicis,left,muscle,dorsal3,,FMA22782,待医学审核
+BP3-FMA22740,右腰髂肋肌,right iliocostalis lumborum,right,muscle,dorsal3,,FMA22740,待医学审核
+BP3-FMA22741,左腰髂肋肌,left iliocostalis lumborum,left,muscle,dorsal3,,FMA22741,待医学审核
+BP3-FMA22742,右胸髂肋肌,right iliocostalis thoracis,right,muscle,dorsal3,,FMA22742,待医学审核
+BP3-FMA22743,左胸髂肋肌,left iliocostalis thoracis,left,muscle,dorsal3,,FMA22743,待医学审核
+BP3-FMA22744,右颈髂肋肌,right iliocostalis cervicis,right,muscle,dorsal3,,FMA22744,待医学审核
+BP3-FMA22745,左颈髂肋肌,left iliocostalis cervicis,left,muscle,dorsal3,,FMA22745,待医学审核
+BP3-FMA22751,右胸最长肌,right longissimus thoracis,right,muscle,dorsal3,,FMA22751,待医学审核
+BP3-FMA22753,左胸最长肌,left longissimus thoracis,left,muscle,dorsal3,,FMA22753,待医学审核
+BP3-FMA22757,右颈最长肌,right longissimus cervicis,right,muscle,dorsal3,,FMA22757,待医学审核
+BP3-FMA22758,左颈最长肌,left longissimus cervicis,left,muscle,dorsal3,,FMA22758,待医学审核
+BP3-FMA22872,右胸半棘肌,right semispinalis thoracis,right,muscle,dorsal3,,FMA22872,待医学审核
+BP3-FMA22873,左胸半棘肌,left semispinalis thoracis,left,muscle,dorsal3,,FMA22873,待医学审核
+BP3-FMA22874,右颈半棘肌,right semispinalis cervicis,right,muscle,dorsal3,,FMA22874,待医学审核
+BP3-FMA22875,左颈半棘肌,left semispinalis cervicis,left,muscle,dorsal3,,FMA22875,待医学审核
+BP3-FMA13381,右大菱形肌,right rhomboid major,right,muscle,dorsal3,,FMA13381,待医学审核
+BP3-FMA13382,左大菱形肌,left rhomboid major,left,muscle,dorsal3,,FMA13382,待医学审核
+BP3-FMA13383,右小菱形肌,right rhomboid minor,right,muscle,dorsal3,,FMA13383,待医学审核
+BP3-FMA13384,左小菱形肌,left rhomboid minor,left,muscle,dorsal3,,FMA13384,待医学审核
+BP3-FMA33581,右斜方肌升部,ascending part of right trapezius,right,muscle,dorsal3,,FMA33581,待医学审核
+BP3-FMA33583,左斜方肌升部,ascending part of left trapezius,left,muscle,dorsal3,,FMA33583,待医学审核
+BP3-FMA33586,右斜方肌降部,descending part of right trapezius,right,muscle,dorsal3,,FMA33586,待医学审核
+BP3-FMA33587,左斜方肌降部,descending part of left trapezius,left,muscle,dorsal3,,FMA33587,待医学审核
+BP3-FMA33584,右斜方肌横部,transverse part of right trapezius,right,muscle,dorsal3,,FMA33584,待医学审核
+BP3-FMA33585,左斜方肌横部,transverse part of left trapezius,left,muscle,dorsal3,,FMA33585,待医学审核
+BP3-FMA13336,右腹外斜肌,right external oblique,right,muscle,wall3,,FMA13336,待医学审核
+BP3-FMA13337,左腹外斜肌,left external oblique,left,muscle,wall3,,FMA13337,待医学审核
+BP3-FMA13377,右腹直肌,right rectus abdominis,right,muscle,wall3,,FMA13377,待医学审核
+BP3-FMA13378,左腹直肌,left rectus abdominis,left,muscle,wall3,,FMA13378,待医学审核
+BP3-FMA13892,右腹内斜肌,right internal oblique,right,muscle,wall3,,FMA13892,待医学审核
+BP3-FMA13893,左腹内斜肌,left internal oblique,left,muscle,wall3,,FMA13893,待医学审核
+BP3-FMA22344,右腹横肌,right transversus abdominis,right,muscle,wall3,,FMA22344,待医学审核
+BP3-FMA22345,左腹横肌,left transversus abdominis,left,muscle,wall3,,FMA22345,待医学审核
+BP3-FMA22348,右腰方肌,right quadratus lumborum,right,muscle,wall3,,FMA22348,待医学审核
+BP3-FMA22349,左腰方肌,left quadratus lumborum,left,muscle,wall3,,FMA22349,待医学审核
+BP3-FMA22342,右腰大肌,right psoas major,right,muscle,wall3,,FMA22342,待医学审核
+BP3-FMA22343,左腰大肌,left psoas major,left,muscle,wall3,,FMA22343,待医学审核
+BP3-FMA22346,右锥状肌,right pyramidalis,right,muscle,wall3,,FMA22346,待医学审核
+BP3-FMA22347,左锥状肌,left pyramidalis,left,muscle,wall3,,FMA22347,待医学审核
+BP3-FMA22322,右髂肌,right iliacus,right,muscle,wall3,,FMA22322,待医学审核
+BP3-FMA22323,左髂肌,left iliacus,left,muscle,wall3,,FMA22323,待医学审核
+BP3-FMA11336,腹白线,linea alba,midline,fascia,wall3,,FMA11336,待医学审核
+BP3-FMA13295,膈肌,diaphragm,midline,muscle,wall3,,FMA13295,待医学审核
+BP3-FMA45874,右胸大肌腹部,abdominal part of right pectoralis major,right,muscle,chest3,,FMA45874,待医学审核
+BP3-FMA45875,左胸大肌腹部,abdominal part of left pectoralis major,left,muscle,chest3,,FMA45875,待医学审核
+BP3-FMA34690,右胸大肌锁骨部,clavicular part of right pectoralis major,right,muscle,chest3,,FMA34690,待医学审核
+BP3-FMA34691,左胸大肌锁骨部,clavicular part of left pectoralis major,left,muscle,chest3,,FMA34691,待医学审核
+BP3-FMA79979,右胸大肌胸肋部,sternocostal part of right pectoralis major,right,muscle,chest3,,FMA79979,待医学审核
+BP3-FMA79980,左胸大肌胸肋部,sternocostal part of left pectoralis major,left,muscle,chest3,,FMA79980,待医学审核
+BP3-FMA13375,右胸小肌,right pectoralis minor,right,muscle,chest3,,FMA13375,待医学审核
+BP3-FMA13376,左胸小肌,left pectoralis minor,left,muscle,chest3,,FMA13376,待医学审核
+BP3-FMA13398,右前锯肌,right serratus anterior,right,muscle,chest3,,FMA13398,待医学审核
+BP3-FMA13399,左前锯肌,left serratus anterior,left,muscle,chest3,,FMA13399,待医学审核
+BP3-FMA7333,右肺上叶,upper lobe of right lung,right,organ,lungs3,,FMA7333,待医学审核
+BP3-FMA7383,右肺中叶,middle lobe of lung,right,organ,lungs3,,FMA7383,待医学审核
+BP3-FMA7337,右肺下叶,lower lobe of right lung,right,organ,lungs3,,FMA7337,待医学审核
+BP3-FMA7370,左肺上叶,upper lobe of left lung,left,organ,lungs3,,FMA7370,待医学审核
+BP3-FMA7371,左肺下叶,lower lobe of left lung,left,organ,lungs3,,FMA7371,待医学审核
+BP3-FMA7394,气管,trachea,midline,organ,lungs3,,FMA7394,待医学审核
+BP3-FMA7409,支气管（源分组）,bronchus,both,organ,lungs3,,FMA7409,待医学审核
+BP3-FMA7197,肝,liver,midline,organ,viscera3,,FMA7197,待医学审核
+BP3-FMA7202,胆囊,gallbladder,midline,organ,viscera3,,FMA7202,待医学审核
+BP3-FMA7196,脾,spleen,midline,organ,viscera3,,FMA7196,待医学审核
+BP3-FMA7148,胃,stomach,midline,organ,viscera3,,FMA7148,待医学审核
+BP3-FMA7204,右肾,right kidney,right,organ,viscera3,,FMA7204,待医学审核
+BP3-FMA7205,左肾,left kidney,left,organ,viscera3,,FMA7205,待医学审核
