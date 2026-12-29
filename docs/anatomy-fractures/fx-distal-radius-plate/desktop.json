@@ -1,0 +1,1369 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "背侧移位与成角",
+      "why": "overview",
+      "time": 0.26,
+      "caption": "桡骨远端背侧移位，AO 名称仅作示意",
+      "tools": "右前臂与手 · 掌侧观察",
+      "sha256": "86e0704117069e7deef799f954d826ec7fba3b9dfb86b301c6f4cd1c36ed008a",
+      "file": "desktop/01-000.26-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "背侧移位与成角",
+      "why": "overview-hand",
+      "time": 1.16,
+      "caption": "桡骨远端背侧移位，AO 名称仅作示意",
+      "tools": "骨折线 · 远侧干骺端",
+      "sha256": "27338f456670f8c4ff6b2f19773efc0ef029e293c3a945dc83b71b8406c52db6",
+      "file": "desktop/01-001.16-overview-hand.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "背侧移位与成角",
+      "why": "trace",
+      "time": 1.89,
+      "caption": "桡骨远端背侧移位，AO 名称仅作示意",
+      "tools": "骨折线 · 远侧干骺端",
+      "sha256": "45593578624c58970e48fabca3db60d6c397d1cdd93d84dbf9810eaa39033591",
+      "file": "desktop/01-001.89-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "背侧移位与成角",
+      "why": "fracture",
+      "time": 2.09,
+      "caption": "桡骨远端背侧移位，AO 名称仅作示意",
+      "tools": "骨折线 · 远侧干骺端",
+      "sha256": "4854060e42a93b59def38787d29324b02e7d84d1104d64676bfc744bb5feffef",
+      "file": "desktop/01-002.09-fracture.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "背侧移位与成角",
+      "why": "mid",
+      "time": 2.9,
+      "caption": "桡骨远端背侧移位，AO 名称仅作示意",
+      "tools": "背移示意",
+      "sha256": "e75a163aa4b7357920e90ecebe32a9f75d6365b07c47b4e7b9e2f7851fd088f7",
+      "file": "desktop/01-002.90-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "背侧移位与成角",
+      "why": "dorsal",
+      "time": 3.36,
+      "caption": "桡骨远端背侧移位，AO 名称仅作示意",
+      "tools": "背移示意",
+      "sha256": "993de9f24643876627587e54371f3fe897b0190412dea7042422a4fcfb472c7d",
+      "file": "desktop/01-003.36-dorsal.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "背侧移位与成角",
+      "why": "key",
+      "time": 3.94,
+      "caption": "桡骨远端背侧移位，AO 名称仅作示意",
+      "tools": "背移示意",
+      "sha256": "f760802b774e2dfcb02bb617f10132b8840f56591cfb2600faf6e230a43956bd",
+      "file": "desktop/01-003.94-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "背侧移位与成角",
+      "why": "displacement",
+      "time": 5.22,
+      "caption": "桡骨远端背侧移位，AO 名称仅作示意",
+      "tools": "成角示意",
+      "sha256": "d7abe4601a0353c08716840b15e6f398966d43a5be3849ad0a0679d3ccc95639",
+      "file": "desktop/01-005.22-displacement.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "背侧移位与成角",
+      "why": "tilt",
+      "time": 5.41,
+      "caption": "桡骨远端背侧移位，AO 名称仅作示意",
+      "tools": "成角示意",
+      "sha256": "a77b79e47cc5bc363e44779708ab1270d48f01a87bf883354d7cb8e40f54b4c6",
+      "file": "desktop/01-005.41-tilt.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "侧方轮廓",
+      "why": "mid",
+      "time": 7.38,
+      "caption": "餐叉样轮廓示意，成角方向待医学审核",
+      "tools": "桡骨至手背 · 骨面轮廓示意",
+      "sha256": "81452bbb5160d54d5de505577f76809ea769e68abd8bc5f38bec9d59342fc971",
+      "file": "desktop/02-007.38-mid.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "侧方轮廓",
+      "why": "key",
+      "time": 7.95,
+      "caption": "餐叉样轮廓示意，成角方向待医学审核",
+      "tools": "桡骨至手背 · 骨面轮廓示意",
+      "sha256": "465a71a6157f9d856e7771f5eced73ff9e761af3756864dbb8ce23987419ddd8",
+      "file": "desktop/02-007.95-key.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "关节面轮廓",
+      "why": "mid",
+      "time": 10.53,
+      "caption": "是否累及关节面待医学审核，未推断关节内骨折线",
+      "tools": "关节面受累 · 待核",
+      "sha256": "1984ec303139310a4163c0eb66b16c91793a8c65f5f25d63e6d99dcf13c9627c",
+      "file": "desktop/03-010.53-mid.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "关节面轮廓",
+      "why": "key",
+      "time": 11.09,
+      "caption": "是否累及关节面待医学审核，未推断关节内骨折线",
+      "tools": "关节面受累 · 待核",
+      "sha256": "9ce58fffb8b9db854c0a12372c0a6514b41a510971bd099851319650453725ee",
+      "file": "desktop/03-011.09-key.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "掌侧定位",
+      "why": "mid",
+      "time": 13.64,
+      "caption": "Henry 入路与正中神经保护待核，缺少软组织模型",
+      "tools": "仅示骨性定位 · 缺血管神经层",
+      "sha256": "0ef63f7a8a1025d48ce3533752bb00fb0d9382aabdbdd4c5db74e101ca8df718",
+      "file": "desktop/04-013.64-mid.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "掌侧定位",
+      "why": "key",
+      "time": 14.2,
+      "caption": "Henry 入路与正中神经保护待核，缺少软组织模型",
+      "tools": "仅示骨性定位 · 缺血管神经层",
+      "sha256": "55d2cd24ce855162d97ec18e6b651dfd15fa22e9da01c3d8f7838d0ff2f30554",
+      "file": "desktop/04-014.20-key.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "牵引示意",
+      "why": "pull",
+      "time": 16.13,
+      "caption": "沿前臂方向牵引，腕与手骨随远端移动",
+      "tools": "牵引动作 · 待核",
+      "sha256": "a7fa7da8384da89b4e45fe21cfdaef28552dfea0d311e38a9101a327fdb0b241",
+      "file": "desktop/05-016.13-pull.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "牵引示意",
+      "why": "mid",
+      "time": 16.93,
+      "caption": "沿前臂方向牵引，腕与手骨随远端移动",
+      "tools": "牵引动作 · 待核",
+      "sha256": "592a6f452e5bc1bf040626f1ce9109d1b22c5ccffd536d5e7fb3f89c38349d63",
+      "file": "desktop/05-016.93-mid.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "牵引示意",
+      "why": "key",
+      "time": 17.56,
+      "caption": "沿前臂方向牵引，腕与手骨随远端移动",
+      "tools": "牵引动作 · 待核",
+      "sha256": "73914141585b288b7afd03774a32b568c490b76f023f8666b622586272815aad",
+      "file": "desktop/05-017.56-key.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "牵引示意",
+      "why": "separate",
+      "time": 17.94,
+      "caption": "沿前臂方向牵引，腕与手骨随远端移动",
+      "tools": "牵引动作 · 待核",
+      "sha256": "18ea4e2336842a236cc411838343c3206d971f39843a4ab9b3331db890e22514",
+      "file": "desktop/05-017.94-separate.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "掌屈尺偏示意",
+      "why": "rotate",
+      "time": 20.15,
+      "caption": "纠正成角与侧方偏移，手法及适用性待医学审核",
+      "tools": "掌屈与尺偏 · 方向示意",
+      "sha256": "49947198b46fe459c72d5c827395831bfb26d97792888688f77a5473ad66c70d",
+      "file": "desktop/06-020.15-rotate.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "掌屈尺偏示意",
+      "why": "mid",
+      "time": 20.52,
+      "caption": "纠正成角与侧方偏移，手法及适用性待医学审核",
+      "tools": "掌屈与尺偏 · 方向示意",
+      "sha256": "3971fd2bd32f43f43a1fd6e3c193703260b9cd1b4f81431ffb359d7a68a2d5bd",
+      "file": "desktop/06-020.52-mid.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "掌屈尺偏示意",
+      "why": "key",
+      "time": 21.19,
+      "caption": "纠正成角与侧方偏移，手法及适用性待医学审核",
+      "tools": "掌屈与尺偏 · 方向示意",
+      "sha256": "a5b8160ad42ab6ff90ed6145628bf9cc4c05cb61fe7cc1157b369d3472968ee1",
+      "file": "desktop/06-021.19-key.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "掌屈尺偏示意",
+      "why": "deviation",
+      "time": 21.45,
+      "caption": "纠正成角与侧方偏移，手法及适用性待医学审核",
+      "tools": "掌屈与尺偏 · 方向示意",
+      "sha256": "5b9e9536326a464873b3e1c103fb99a0116b5db11890c8eebd98e1065d57ae9b",
+      "file": "desktop/06-021.45-deviation.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "断端对位",
+      "why": "gap",
+      "time": 23.06,
+      "caption": "骨折间隙逐渐缩小，复位标准待医学审核",
+      "tools": "骨性对位示意",
+      "sha256": "6004c023cb02b04e4afcfdf9d3e8ee0b77fabd4840245eef8dfc6e59d7fbb766",
+      "file": "desktop/07-023.06-gap.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "断端对位",
+      "why": "mid",
+      "time": 24.19,
+      "caption": "骨折间隙逐渐缩小，复位标准待医学审核",
+      "tools": "骨性对位示意",
+      "sha256": "643ba6e240611bb8bc2d7fb115c5927acef8e6cd97272b0083e5fff7ec3a08f8",
+      "file": "desktop/07-024.19-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "断端对位",
+      "why": "key",
+      "time": 24.84,
+      "caption": "骨折间隙逐渐缩小，复位标准待医学审核",
+      "tools": "骨性对位示意",
+      "sha256": "fa4f2a1435a6b5dd967c621935deb2a1c205257adf0e99faf5da8d7ef01a1714",
+      "file": "desktop/07-024.84-key.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "断端对位",
+      "why": "near",
+      "time": 25.17,
+      "caption": "骨折间隙逐渐缩小，复位标准待医学审核",
+      "tools": "骨性对位示意",
+      "sha256": "f132655d6398786dd8b7c6e024e66a7ba8b1f1c51dd6c8be6781394d3ed18479",
+      "file": "desktop/07-025.17-near.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "断端对位",
+      "why": "release",
+      "time": 25.64,
+      "caption": "骨折间隙逐渐缩小，复位标准待医学审核",
+      "tools": "骨性对位示意",
+      "sha256": "0d3f2def983a885fd5cc4c15ce18ca4c86adc067759e3b4a20f5b5d041415647",
+      "file": "desktop/07-025.64-release.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "临时克氏针",
+      "why": "entry",
+      "time": 26.82,
+      "caption": "茎突侧临时固定，针道与深度待医学审核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "47d7999db024aa0463045b93b936e2e02888b606f41460a06425d939cfe8ea76",
+      "file": "desktop/08-026.82-entry.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "临时克氏针",
+      "why": "mid",
+      "time": 27.93,
+      "caption": "茎突侧临时固定，针道与深度待医学审核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "bf34fe95fa920b03e7315cab79cc0615f94d5d043a22757943367013de37a6e6",
+      "file": "desktop/08-027.93-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "临时克氏针",
+      "why": "bridge",
+      "time": 28.23,
+      "caption": "茎突侧临时固定，针道与深度待医学审核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "c7b9c9171f54c9c8523b536c6f4126fe1f0d08d506646e815a04608d4c88e080",
+      "file": "desktop/08-028.23-bridge.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "临时克氏针",
+      "why": "key",
+      "time": 28.62,
+      "caption": "茎突侧临时固定，针道与深度待医学审核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "bb7c9f1df711881ad815bbdb7dd3fab39984a03c5937976adabcf52c10770f50",
+      "file": "desktop/08-028.62-key.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "临时克氏针",
+      "why": "detach",
+      "time": 29.1,
+      "caption": "茎突侧临时固定，针道与深度待医学审核",
+      "tools": "克氏针 · 旋入示意 · 持针夹头",
+      "sha256": "1c769875dd9e8830f3ae4b12127c41a34776617c9ce303baba0283e4eba6ab25",
+      "file": "desktop/08-029.10-detach.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "关节面复核",
+      "why": "mid",
+      "time": 31.4,
+      "caption": "沿原关节面观察桡骨与腕骨关系，平整度待核",
+      "tools": "临时针留置 · 对位复核",
+      "sha256": "7c12a30bb892bd6fc06a34bfb0303454484c1e22603e2fa62e9f25071e157320",
+      "file": "desktop/09-031.40-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "关节面复核",
+      "why": "key",
+      "time": 31.96,
+      "caption": "沿原关节面观察桡骨与腕骨关系，平整度待核",
+      "tools": "临时针留置 · 对位复核",
+      "sha256": "e7045e0386ece9df72be594f0bdca9703145b11157dbd691f76d4a0fefc65805",
+      "file": "desktop/09-031.96-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "掌侧钢板贴合",
+      "why": "approach",
+      "time": 33.76,
+      "caption": "掌侧板贴合与临时定位，板型和边界待核",
+      "tools": "桡骨掌侧锁定钢板 · 随形贴合",
+      "sha256": "7e436d5b2d2fd785c022c3b8a8d7cf2e4469fe3680965da6353b45167753700f",
+      "file": "desktop/10-033.76-approach.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "掌侧钢板贴合",
+      "why": "mid",
+      "time": 34.71,
+      "caption": "掌侧板贴合与临时定位，板型和边界待核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "94e363ce4c52981bde3e99fcf13a980a0ac4589cda9b5a8634e9665492963253",
+      "file": "desktop/10-034.71-mid.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "掌侧钢板贴合",
+      "why": "seat",
+      "time": 34.78,
+      "caption": "掌侧板贴合与临时定位，板型和边界待核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "81f185ef9cb8733c9e4065b4eed7c98c095434a2cee5658f715a348a6da5f5bd",
+      "file": "desktop/10-034.78-seat.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "掌侧钢板贴合",
+      "why": "key",
+      "time": 35.34,
+      "caption": "掌侧板贴合与临时定位，板型和边界待核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "3e5348c998c0793d33761e622c4096ae58aeebe6c7b0b74ec8b853edcefd14d4",
+      "file": "desktop/10-035.34-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "掌侧钢板贴合",
+      "why": "fix",
+      "time": 35.91,
+      "caption": "掌侧板贴合与临时定位，板型和边界待核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "f2fbe5b2be866bdbc536a8892daa281db536f64e76eb9232b20e84c6e96f1ed3",
+      "file": "desktop/10-035.91-fix.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "远端排钉 · 桡侧",
+      "why": "wire",
+      "time": 36.89,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "远端排钉 · 第1孔 · 旋转进针",
+      "sha256": "e41b17042466e67891f73920825f308322cdc56741c5dfb44756042f61ba2c4c",
+      "file": "desktop/11-036.89-wire.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "远端排钉 · 桡侧",
+      "why": "drill",
+      "time": 37.61,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第1孔 · 空心钻沿针钻入",
+      "sha256": "5f4cbc4c314a9810a143cf800afc03a8ce8b9a165a908e091995c5390626cd46",
+      "file": "desktop/11-037.61-drill.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "远端排钉 · 桡侧",
+      "why": "measure",
+      "time": 38.29,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "f0097da7cc3c76ac3eeb1dec7ac2a5c7c1d84021f1470e495645a7265c587aab",
+      "file": "desktop/11-038.29-measure.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "远端排钉 · 桡侧",
+      "why": "mid",
+      "time": 38.31,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "e8066809cfac3d5993d7215f889c92b739f38ac85c945131ba29b2b9e01c89a3",
+      "file": "desktop/11-038.31-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "远端排钉 · 桡侧",
+      "why": "key",
+      "time": 38.97,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "d28ad154cb737aac8426b6f1f524bec5286bfb16a7f011d4dc0c481d1b3c081c",
+      "file": "desktop/11-038.97-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "远端排钉 · 桡侧",
+      "why": "turn",
+      "time": 39.13,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "f63c67ef223e696bac19e506d16fcad5fe5f3fb72868748e445d325e5dd18e4b",
+      "file": "desktop/11-039.13-turn.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "远端排钉 · 桡侧",
+      "why": "seat",
+      "time": 39.77,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第1孔 · 六角驱动旋入锁定钉",
+      "sha256": "bcf96200ada33336c826649dc0e3df689f6afc2c48b3ff5abf2e179cc0012890",
+      "file": "desktop/11-039.77-seat.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "远端排钉 · 中孔",
+      "why": "wire",
+      "time": 40.56,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "远端排钉 · 第2孔 · 旋转进针",
+      "sha256": "eac47b5d0a5bfcbf144de77ae45ece9942130780969f4fdea5af3ba04655a828",
+      "file": "desktop/12-040.56-wire.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "远端排钉 · 中孔",
+      "why": "drill",
+      "time": 41.26,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第2孔 · 空心钻沿针钻入",
+      "sha256": "400c85c85d597a1069531c45793a2798b429abb7f92713787982d6c2189b846c",
+      "file": "desktop/12-041.26-drill.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "远端排钉 · 中孔",
+      "why": "measure",
+      "time": 41.93,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "172734b2371ed45501e50c27dc94571c95e1fd54c7a69da9eaaa326a6ef1560f",
+      "file": "desktop/12-041.93-measure.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "远端排钉 · 中孔",
+      "why": "mid",
+      "time": 41.95,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "ac2c6734b8645244e3929fa9eef9aa5a36e7f1fc7bbdea6c79d2adeb32b452c8",
+      "file": "desktop/12-041.95-mid.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "远端排钉 · 中孔",
+      "why": "key",
+      "time": 42.59,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "87b92a4b66e0216c7ba3111503c727ab0e14f70518ef17456e55699b28e12231",
+      "file": "desktop/12-042.59-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "远端排钉 · 中孔",
+      "why": "turn",
+      "time": 42.76,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "d00fa971618575141dd12fbca208ebce05fd79760a5dd5568090600e5c87aa91",
+      "file": "desktop/12-042.76-turn.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "远端排钉 · 中孔",
+      "why": "seat",
+      "time": 43.39,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "ad8c7765549483c31156600011f3f02aaffd7165e283530faec887173e33a98a",
+      "file": "desktop/12-043.39-seat.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远端排钉 · 尺侧",
+      "why": "wire",
+      "time": 44.18,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "远端排钉 · 第3孔 · 旋转进针",
+      "sha256": "16683af25b23b5cf9ea6c3d08cdbb71a478ddf85adff803d280545c4b25dd3eb",
+      "file": "desktop/13-044.18-wire.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远端排钉 · 尺侧",
+      "why": "drill",
+      "time": 44.92,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第3孔 · 空心钻沿针钻入",
+      "sha256": "f2ccf576c9de887e11c7b199137de46ef923fa3cf0ec14efd510bcaec7f6597a",
+      "file": "desktop/13-044.92-drill.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远端排钉 · 尺侧",
+      "why": "measure",
+      "time": 45.62,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "adeff299a1504e1c1e8d3c19045426e8361d1c0aaa372d7d832085c2ea825750",
+      "file": "desktop/13-045.62-measure.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远端排钉 · 尺侧",
+      "why": "mid",
+      "time": 45.64,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "df4084edc6dc5a63601b2a7ec9525a8fc259f609f3856da7aabd20f472beac52",
+      "file": "desktop/13-045.64-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远端排钉 · 尺侧",
+      "why": "key",
+      "time": 46.31,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "2901cfa63800c6da545c1688ab4a7d596b9de20492290e068f1aba5bb1acecf2",
+      "file": "desktop/13-046.31-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远端排钉 · 尺侧",
+      "why": "turn",
+      "time": 46.48,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "18d3e15da03aec5d3684f85b63566e83e7129c3cb6690070928b4812389d3847",
+      "file": "desktop/13-046.48-turn.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远端排钉 · 尺侧",
+      "why": "seat",
+      "time": 47.14,
+      "caption": "远端导针、钻孔、测深与旋入，背侧皮质关系待核",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "03f7b6c27798880f92e1cb603a97e8b23801df56b25e95b560d300bdcf3997ef",
+      "file": "desktop/13-047.14-seat.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定 · 第一孔",
+      "why": "wire",
+      "time": 47.94,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "近端锁定 · 第4孔 · 旋转进针",
+      "sha256": "4e1b13b6baf36f9b85f1c8896c14472379cf7ef321ea5ef09b49fed761e7c94f",
+      "file": "desktop/14-047.94-wire.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定 · 第一孔",
+      "why": "drill",
+      "time": 48.64,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第4孔 · 空心钻沿针钻入",
+      "sha256": "828f70814f8a6fc964ad6db483e8819f7232afcf120212915798b623dd99c12f",
+      "file": "desktop/14-048.64-drill.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定 · 第一孔",
+      "why": "measure",
+      "time": 49.32,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "be4759bc2eb7c5b5667dc93d6ead5d6b8e5011b754f22ba56bc362d91393ac73",
+      "file": "desktop/14-049.32-measure.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定 · 第一孔",
+      "why": "mid",
+      "time": 49.33,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "f5700f97f85ab93f6592e2e0b948cbe7e46c51834618130ee09d7849b8c82583",
+      "file": "desktop/14-049.33-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定 · 第一孔",
+      "why": "key",
+      "time": 49.98,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "8a6196b2011a75a1ef0d3c8b4272517534e752c3c60aa8844140a5062b43c8bc",
+      "file": "desktop/14-049.98-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定 · 第一孔",
+      "why": "turn",
+      "time": 50.14,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "aeede06b1fcb7a76ce2aa2226b9a7ffcd9ea8e15cc3121352db1b95f09d4bdec",
+      "file": "desktop/14-050.14-turn.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定 · 第一孔",
+      "why": "seat",
+      "time": 50.77,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "2bf9775f48e3665af18fff49f70d379f272b303550f1f3045f8fa4ec308449d2",
+      "file": "desktop/14-050.77-seat.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "近端锁定 · 第二孔",
+      "why": "wire",
+      "time": 51.57,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "近端锁定 · 第5孔 · 旋转进针",
+      "sha256": "6b64949e34a51a276678734097253108444f1ef68ae2f908f6b8b63cbae74f9d",
+      "file": "desktop/15-051.57-wire.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "近端锁定 · 第二孔",
+      "why": "drill",
+      "time": 52.29,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第5孔 · 空心钻沿针钻入",
+      "sha256": "522d98b12ed7d746c10d0098b479bee02d81dd23e79a933c87bdbdeef19ac389",
+      "file": "desktop/15-052.29-drill.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "近端锁定 · 第二孔",
+      "why": "measure",
+      "time": 52.98,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "891a346b2bef5b0d17561fb963c70604fc0c497e131f468ea93865797033162b",
+      "file": "desktop/15-052.98-measure.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "近端锁定 · 第二孔",
+      "why": "mid",
+      "time": 52.99,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "7834be48e3adbf39429daa21a485736d80aac753fb4aa327add29c44663d5c1e",
+      "file": "desktop/15-052.99-mid.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "近端锁定 · 第二孔",
+      "why": "key",
+      "time": 53.66,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "1453aab3ee34a3086e298ba2a1fd196e2688385951886b6a90eb537454393b0f",
+      "file": "desktop/15-053.66-key.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "近端锁定 · 第二孔",
+      "why": "turn",
+      "time": 53.82,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "983bc8883ed01ab216926552284186e06eff7f4a6d7885722199fce3e567557a",
+      "file": "desktop/15-053.82-turn.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "近端锁定 · 第二孔",
+      "why": "seat",
+      "time": 54.47,
+      "caption": "逐孔钻测与锁定，位置和长度待核",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "d2f111572a894bca78086553e43a4e0405c84741c7b4fce69f5ed3a8ff70aeb0",
+      "file": "desktop/15-054.47-seat.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "近端锁定 · 第三孔",
+      "why": "remove",
+      "time": 55.07,
+      "caption": "撤临时定位针，近端末孔固定示意",
+      "tools": "拔除临时克氏针 · 更换导针",
+      "sha256": "70630478fe55ddcef66d65082a0d163cb7782fc23700429455cca3a8cf906011",
+      "file": "desktop/16-055.07-remove.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "近端锁定 · 第三孔",
+      "why": "wire",
+      "time": 55.65,
+      "caption": "撤临时定位针，近端末孔固定示意",
+      "tools": "近端锁定 · 第6孔 · 旋转进针",
+      "sha256": "e7ed7b0896016b3652a456771f103d7873d13fad33f3dc894ffe860334615716",
+      "file": "desktop/16-055.65-wire.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "近端锁定 · 第三孔",
+      "why": "drill",
+      "time": 56.29,
+      "caption": "撤临时定位针，近端末孔固定示意",
+      "tools": "第6孔 · 空心钻沿针钻入",
+      "sha256": "0230d8df3735e8b6418ddf597b2c1eb92909a5703c776945f37049c728e221c5",
+      "file": "desktop/16-056.29-drill.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "近端锁定 · 第三孔",
+      "why": "mid",
+      "time": 56.76,
+      "caption": "撤临时定位针，近端末孔固定示意",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "e1e0fa0b7a49df9b86908bc219da31b743d936bbca5eb3e3e56a234318aa3241",
+      "file": "desktop/16-056.76-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "近端锁定 · 第三孔",
+      "why": "measure",
+      "time": 56.95,
+      "caption": "撤临时定位针，近端末孔固定示意",
+      "tools": "第6孔 · 测深尺对照导针尾端",
+      "sha256": "16551c2796643fb317e5debeecd200d55475f73fef50c281a53606ddad58bde4",
+      "file": "desktop/16-056.95-measure.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "近端锁定 · 第三孔",
+      "why": "key",
+      "time": 57.45,
+      "caption": "撤临时定位针，近端末孔固定示意",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "4072180871faf2664b9feb79823a5101a8c4380de363887981118bb455d0d6c2",
+      "file": "desktop/16-057.45-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "近端锁定 · 第三孔",
+      "why": "turn",
+      "time": 57.62,
+      "caption": "撤临时定位针，近端末孔固定示意",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "8fc3172836bac5fc398c58f84599b102a4413eb7bb0261b1b4e85714927a929e",
+      "file": "desktop/16-057.62-turn.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "近端锁定 · 第三孔",
+      "why": "seat",
+      "time": 58.29,
+      "caption": "撤临时定位针，近端末孔固定示意",
+      "tools": "第6孔 · 六角驱动旋入锁定钉",
+      "sha256": "8ab9675c01e189b2d2dd4a2a45715b6bd2d6fb5e925459d0a250fb0ebc1c9bc4",
+      "file": "desktop/16-058.29-seat.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "撤出临时针",
+      "why": "grip",
+      "time": 59.35,
+      "caption": "沿原轴线退针，撤除先后待核",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "f2f641409dc20c7ce9cbc945a8ead4af153b77976983f54b340b7ac98d8477c9",
+      "file": "desktop/17-059.35-grip.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "撤出临时针",
+      "why": "withdraw",
+      "time": 60.26,
+      "caption": "沿原轴线退针，撤除先后待核",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "5eea29f1e75582aea31b87358b4db222ab0f432f6d34077670f52369c74fb83d",
+      "file": "desktop/17-060.26-withdraw.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "撤出临时针",
+      "why": "mid",
+      "time": 60.29,
+      "caption": "沿原轴线退针，撤除先后待核",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "f4ec960e62da122b0f299cf84c130b270431b8143bdf923d98338dee3b9d12f2",
+      "file": "desktop/17-060.29-mid.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "撤出临时针",
+      "why": "key",
+      "time": 60.87,
+      "caption": "沿原轴线退针，撤除先后待核",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "a6ba0315d601d7516d334302d89cb090ebca73bd8e7ec0be0600b914a417defa",
+      "file": "desktop/17-060.87-key.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "撤出临时针",
+      "why": "out",
+      "time": 61.32,
+      "caption": "沿原轴线退针，撤除先后待核",
+      "tools": "克氏针 · 沿原轴撤出 · 持针夹头",
+      "sha256": "098d9b0c591d7471d9b0b2a084f8b92345fb095ecaad8e0e2cc70802060b6098",
+      "file": "desktop/17-061.32-out.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正位 · 尺偏角参考线",
+      "why": "mid",
+      "time": 63.32,
+      "caption": "正位参考轴与关节面连线示意，不作数值判定",
+      "tools": "青色虚线为参考轴 · 金色为标志点连线",
+      "sha256": "81af4e28c43fda71a6d5921e4e41621cd7244c185a5c78ac7f6fc8ed7ecbcbc5",
+      "file": "desktop/18-063.32-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正位 · 尺偏角参考线",
+      "why": "key",
+      "time": 63.82,
+      "caption": "正位参考轴与关节面连线示意，不作数值判定",
+      "tools": "青色虚线为参考轴 · 金色为标志点连线",
+      "sha256": "cda30f9a2ac442b39a46c6783157ee1f52427e0fc147a8c1f215873f61862a99",
+      "file": "desktop/18-063.82-key.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正位 · 尺偏角参考线",
+      "why": "inclination",
+      "time": 64.22,
+      "caption": "正位参考轴与关节面连线示意，不作数值判定",
+      "tools": "青色虚线为参考轴 · 金色为标志点连线",
+      "sha256": "9dc5dd994ed45d7b27f6f6170b949c92fa6066762ffee7f446fcb9b7085247ae",
+      "file": "desktop/18-064.22-inclination.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "侧位 · 掌倾角参考线",
+      "why": "mid",
+      "time": 66.15,
+      "caption": "掌背侧标志点与参考线示意，投照和判读待核",
+      "tools": "侧位 · 标志点示意",
+      "sha256": "30f4465350d52521a28f115ea3c2d1ceba622d8e9cefa409cec6bee7fdb74311",
+      "file": "desktop/19-066.15-mid.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "侧位 · 掌倾角参考线",
+      "why": "key",
+      "time": 66.65,
+      "caption": "掌背侧标志点与参考线示意，投照和判读待核",
+      "tools": "侧位 · 标志点示意",
+      "sha256": "81ea24f964bcfbb38aefe054c6630b5e2ec959dfe0b592988ef7810522ba5af2",
+      "file": "desktop/19-066.65-key.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "侧位 · 掌倾角参考线",
+      "why": "tilt",
+      "time": 67.09,
+      "caption": "掌背侧标志点与参考线示意，投照和判读待核",
+      "tools": "侧位 · 标志点示意",
+      "sha256": "8b473803c9098aa43471d401048c29c245325c4828b57548e36b21e14386e8f3",
+      "file": "desktop/19-067.09-tilt.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "腕关节双向复核",
+      "why": "mid",
+      "time": 68.91,
+      "caption": "螺钉与背侧皮质及关节面的关系待医学审核",
+      "tools": "正侧位对照 · 同一模型",
+      "sha256": "6de4b390a11a831ef95231c0e7e31d82dfc9274f5e81c578870d5d2d33567d25",
+      "file": "desktop/20-068.91-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "腕关节双向复核",
+      "why": "key",
+      "time": 69.39,
+      "caption": "螺钉与背侧皮质及关节面的关系待医学审核",
+      "tools": "正侧位对照 · 同一模型",
+      "sha256": "3af15145448dc3444e32346d0e92e886360cfc9f0d7928d702539a1336ac2eb0",
+      "file": "desktop/20-069.39-key.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "腕关节双向复核",
+      "why": "paired",
+      "time": 69.77,
+      "caption": "螺钉与背侧皮质及关节面的关系待医学审核",
+      "tools": "正侧位对照 · 同一模型",
+      "sha256": "257662341d464750f1795dc0ae97686fb83c0220298ac4a056f9b985a9d0da2a",
+      "file": "desktop/20-069.77-paired.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "右腕骨性终态",
+      "why": "mid",
+      "time": 72.12,
+      "caption": "旋前方肌覆盖与关闭待补，固定效果待医学审核",
+      "tools": "骨骼示意 · 入路和关闭待补",
+      "sha256": "a1c56c8926e7288acec9470ef8373fce0473967a55510409a596271116a69e48",
+      "file": "desktop/21-072.12-mid.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "右腕骨性终态",
+      "why": "key",
+      "time": 72.79,
+      "caption": "旋前方肌覆盖与关闭待补，固定效果待医学审核",
+      "tools": "骨骼示意 · 入路和关闭待补",
+      "sha256": "41b1831469b7f82af349dd0ffeeef0edd1ea1606410382bee5d11745216813d0",
+      "file": "desktop/21-072.79-key.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "右腕骨性终态",
+      "why": "final",
+      "time": 73.98,
+      "caption": "旋前方肌覆盖与关闭待补，固定效果待医学审核",
+      "tools": "骨骼示意 · 入路和关闭待补",
+      "sha256": "91032f837fdabf6cf10430a73b4f420f1be6f763c619cc39c66fedac405063d6",
+      "file": "desktop/21-073.98-final.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 73998.6,
+    "writes": 4433,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 13.1,
+        "time": 0.01,
+        "title": "背侧移位与成角"
+      },
+      {
+        "shot": 2,
+        "ms": 5813.7,
+        "time": 5.81,
+        "title": "侧方轮廓"
+      },
+      {
+        "shot": 3,
+        "ms": 8963.4,
+        "time": 8.96,
+        "title": "关节面轮廓"
+      },
+      {
+        "shot": 4,
+        "ms": 12096.7,
+        "time": 12.09,
+        "title": "掌侧定位"
+      },
+      {
+        "shot": 5,
+        "ms": 15197.4,
+        "time": 15.19,
+        "title": "牵引示意"
+      },
+      {
+        "shot": 6,
+        "ms": 18680.5,
+        "time": 18.68,
+        "title": "掌屈尺偏示意"
+      },
+      {
+        "shot": 7,
+        "ms": 22380.8,
+        "time": 22.38,
+        "title": "断端对位"
+      },
+      {
+        "shot": 8,
+        "ms": 26015,
+        "time": 26.01,
+        "title": "临时克氏针"
+      },
+      {
+        "shot": 9,
+        "ms": 29864.6,
+        "time": 29.86,
+        "title": "关节面复核"
+      },
+      {
+        "shot": 10,
+        "ms": 32965.3,
+        "time": 32.96,
+        "title": "掌侧钢板贴合"
+      },
+      {
+        "shot": 11,
+        "ms": 36481.4,
+        "time": 36.48,
+        "title": "远端排钉 · 桡侧"
+      },
+      {
+        "shot": 12,
+        "ms": 40146.9,
+        "time": 40.14,
+        "title": "远端排钉 · 中孔"
+      },
+      {
+        "shot": 13,
+        "ms": 43763.4,
+        "time": 43.76,
+        "title": "远端排钉 · 尺侧"
+      },
+      {
+        "shot": 14,
+        "ms": 47531,
+        "time": 47.53,
+        "title": "近端锁定 · 第一孔"
+      },
+      {
+        "shot": 15,
+        "ms": 51146.8,
+        "time": 51.14,
+        "title": "近端锁定 · 第二孔"
+      },
+      {
+        "shot": 16,
+        "ms": 54847.9,
+        "time": 54.84,
+        "title": "近端锁定 · 第三孔"
+      },
+      {
+        "shot": 17,
+        "ms": 58697.1,
+        "time": 58.69,
+        "title": "撤出临时针"
+      },
+      {
+        "shot": 18,
+        "ms": 61914.9,
+        "time": 61.91,
+        "title": "正位 · 尺偏角参考线"
+      },
+      {
+        "shot": 19,
+        "ms": 64746.9,
+        "time": 64.74,
+        "title": "侧位 · 掌倾角参考线"
+      },
+      {
+        "shot": 20,
+        "ms": 67565,
+        "time": 67.56,
+        "title": "腕关节双向复核"
+      },
+      {
+        "shot": 21,
+        "ms": 70263.8,
+        "time": 70.26,
+        "title": "右腕骨性终态"
+      }
+    ],
+    "controlEnd": 73.99,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4432,
+    "fps": 59.89,
+    "target": 60,
+    "metTarget": false,
+    "effectiveFps": 59.893,
+    "firstFrameMs": 13.1,
+    "maxGapMs": 93.9,
+    "p95GapMs": 17.5,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.8,
+        "seconds": 5.8,
+        "title": "背侧移位与成角",
+        "frames": 348,
+        "fps": 60,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 2,
+        "start": 5.8,
+        "end": 8.96,
+        "seconds": 3.16,
+        "title": "侧方轮廓",
+        "frames": 188,
+        "fps": 59.494,
+        "maxGapMs": 39.7
+      },
+      {
+        "number": 3,
+        "start": 8.96,
+        "end": 12.09,
+        "seconds": 3.13,
+        "title": "关节面轮廓",
+        "frames": 188,
+        "fps": 60.064,
+        "maxGapMs": 17.4
+      },
+      {
+        "number": 4,
+        "start": 12.09,
+        "end": 15.19,
+        "seconds": 3.1,
+        "title": "掌侧定位",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 5,
+        "start": 15.19,
+        "end": 18.67,
+        "seconds": 3.48,
+        "title": "牵引示意",
+        "frames": 209,
+        "fps": 60.057,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 6,
+        "start": 18.67,
+        "end": 22.37,
+        "seconds": 3.7,
+        "title": "掌屈尺偏示意",
+        "frames": 222,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 7,
+        "start": 22.37,
+        "end": 26,
+        "seconds": 3.63,
+        "title": "断端对位",
+        "frames": 218,
+        "fps": 60.055,
+        "maxGapMs": 41.7
+      },
+      {
+        "number": 8,
+        "start": 26,
+        "end": 29.85,
+        "seconds": 3.85,
+        "title": "临时克氏针",
+        "frames": 231,
+        "fps": 60,
+        "maxGapMs": 18.9
+      },
+      {
+        "number": 9,
+        "start": 29.85,
+        "end": 32.95,
+        "seconds": 3.1,
+        "title": "关节面复核",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 18.7
+      },
+      {
+        "number": 10,
+        "start": 32.95,
+        "end": 36.47,
+        "seconds": 3.52,
+        "title": "掌侧钢板贴合",
+        "frames": 211,
+        "fps": 59.943,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 11,
+        "start": 36.47,
+        "end": 40.14,
+        "seconds": 3.67,
+        "title": "远端排钉 · 桡侧",
+        "frames": 220,
+        "fps": 59.946,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 12,
+        "start": 40.14,
+        "end": 43.75,
+        "seconds": 3.61,
+        "title": "远端排钉 · 中孔",
+        "frames": 217,
+        "fps": 60.111,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 13,
+        "start": 43.75,
+        "end": 47.52,
+        "seconds": 3.77,
+        "title": "远端排钉 · 尺侧",
+        "frames": 226,
+        "fps": 59.947,
+        "maxGapMs": 18.6
+      },
+      {
+        "number": 14,
+        "start": 47.52,
+        "end": 51.14,
+        "seconds": 3.62,
+        "title": "近端锁定 · 第一孔",
+        "frames": 217,
+        "fps": 59.945,
+        "maxGapMs": 18
+      },
+      {
+        "number": 15,
+        "start": 51.14,
+        "end": 54.84,
+        "seconds": 3.7,
+        "title": "近端锁定 · 第二孔",
+        "frames": 222,
+        "fps": 60,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 16,
+        "start": 54.84,
+        "end": 58.68,
+        "seconds": 3.84,
+        "title": "近端锁定 · 第三孔",
+        "frames": 231,
+        "fps": 60.156,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 17,
+        "start": 58.68,
+        "end": 61.9,
+        "seconds": 3.22,
+        "title": "撤出临时针",
+        "frames": 189,
+        "fps": 58.696,
+        "maxGapMs": 93.9
+      },
+      {
+        "number": 18,
+        "start": 61.9,
+        "end": 64.73,
+        "seconds": 2.83,
+        "title": "正位 · 尺偏角参考线",
+        "frames": 170,
+        "fps": 60.071,
+        "maxGapMs": 18
+      },
+      {
+        "number": 19,
+        "start": 64.73,
+        "end": 67.56,
+        "seconds": 2.83,
+        "title": "侧位 · 掌倾角参考线",
+        "frames": 166,
+        "fps": 58.657,
+        "maxGapMs": 69.3
+      },
+      {
+        "number": 20,
+        "start": 67.56,
+        "end": 70.25,
+        "seconds": 2.69,
+        "title": "腕关节双向复核",
+        "frames": 162,
+        "fps": 60.223,
+        "maxGapMs": 18.7
+      },
+      {
+        "number": 21,
+        "start": 70.25,
+        "end": 73.99,
+        "seconds": 3.74,
+        "title": "右腕骨性终态",
+        "frames": 225,
+        "fps": 60.16,
+        "maxGapMs": 19.5
+      }
+    ]
+  }
+}
