@@ -459,3 +459,15 @@ FMA13346	FMA7486	颈肌及相邻骨面（无逐束端点）	antneck
 FMA13346	FMA52749	颈肌及相邻骨面（无逐束端点）	antneck
 FMA13348	FMA13395	颈肌及相邻骨面（无逐束端点）	antneck
 FMA13348	FMA52749	颈肌及相邻骨面（无逐束端点）	antneck
+FMA46443	FMA16586	坐骨棘邻区	coccygeus
+FMA46443	FMA16202	骶骨下段邻区	coccygeus
+FMA45854	FMA16586	耻骨邻区	pelvic
+FMA45856	FMA16586	耻骨邻区	pelvic
+FMA45858	FMA16586	坐骨棘邻区	pelvic
+FMA45858	FMA46442	肛提肌腱弓邻区	pelvic
+FMA46444	FMA16587	坐骨棘邻区	coccygeus
+FMA46444	FMA16202	骶骨下段邻区	coccygeus
+FMA45855	FMA16587	耻骨邻区	pelvic
+FMA45857	FMA16587	耻骨邻区	pelvic
+FMA45859	FMA16587	坐骨棘邻区	pelvic
+FMA45859	FMA46442	肛提肌腱弓邻区	pelvic

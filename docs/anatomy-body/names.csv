@@ -1236,3 +1236,12 @@ FMA58081,右眼前房,anterior chamber of right eyeball,right,soft,ocular,orbit,
 FMA58082,左眼前房,anterior chamber of left eyeball,left,soft,ocular,orbit,FJ1282,待医学审核
 FMA59541,右泪湖,right lacrimal lake,right,soft,ocular,orbit,FJ1352,待医学审核
 FMA59542,左泪湖,left lacrimal lake,left,soft,ocular,orbit,FJ1301,待医学审核
+FMA46442,肛提肌腱弓（双侧）,tendinous arch of levator ani,both,fascia,floor,pelvis,FJ1465 FJ1465M FJ2552 FJ2553,待医学审核
+FMA46443,右尾骨肌,right coccygeus,right,muscle,floor,pelvis,FJ2547,待医学审核
+FMA46444,左尾骨肌,left coccygeus,left,muscle,floor,pelvis,FJ1449M FJ2542,待医学审核
+FMA45854,右耻骨尾骨肌,right pubococcygeus,right,muscle,floor,pelvis,FJ2550,待医学审核
+FMA45855,左耻骨尾骨肌,left pubococcygeus,left,muscle,floor,pelvis,FJ1457M FJ2545,待医学审核
+FMA45856,右耻骨直肠肌,right puborectalis,right,muscle,floor,pelvis,FJ2551,待医学审核
+FMA45857,左耻骨直肠肌,left puborectalis,left,muscle,floor,pelvis,FJ1458M FJ2546,待医学审核
+FMA45858,右髂尾肌,right iliococcygeus,right,muscle,floor,pelvis,FJ2549,待医学审核
+FMA45859,左髂尾肌,left iliococcygeus,left,muscle,floor,pelvis,FJ1453M FJ2544,待医学审核

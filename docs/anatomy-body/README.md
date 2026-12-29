@@ -37,7 +37,7 @@
 技术分支单独可用左腿镜像。全身分层入口只在相应的数据分支提供清单之后出现。以 Node 22、Python 3.12 和 `scripts/anatomy/requirements.txt` 中的版本为参考。分区管线需要 numpy、scipy、trimesh、libigl、rtree、networkx、fast-simplification、Pillow、manifold3d。无新增 npm 依赖。
 
 1. 将 BodyParts3D 4.0 官方 IS-A 的 `isa_parts_list_e.txt`、`isa_element_parts.txt` 和 `isa_BP3D_4.0_obj_99.zip` 放在同一源目录。与原始清单逐项核验 SHA-256 后才读取 OBJ。保留 FMA、BP、FJ 和每个文件的来源与摘要，源版本不一致即拒绝。
-2. 在仓库根运行 `python scripts/anatomy/atlas_build.py --source "<源目录>" --output "<仓库外的输出目录>" --through lower`。主版可按累积范围选择 lower、trunk、upper、head、organs、surface 或 neuro。可用 `--archive` 单独指定压缩包路径。
+2. 在仓库根运行 `python scripts/anatomy/atlas_build.py --source "<源目录>" --output "<仓库外的输出目录>" --through lower`。主版可按累积范围选择 lower、trunk、upper、head、organs、surface、neuro 或 pelvic。可用 `--archive` 单独指定压缩包路径。
 3. 查看 `content/anatomy/body/manifest.json`、双语表、隔离记录和 `docs/anatomy-body/` 的重测结果。展示面把肌肉与固定骨面、管壁及较小肌肉的交界作局部布尔修整。仅在拷贝上尝试闭合、去自交、留出亚毫米间距。校验转换到米后的 float32 数据。拒绝体积严重变化、自交增加或主要连通分量明显受损的结果，保留未解问题。技术阈值不代表医学许可，不能通过减少交叉推断体积正确。
 4. GLB 原文与无损传输编码逐包往返核验，仓库外 `objects/` 中的文件按清单的 `key` 对应 R2。部署构建只输出目录和加载代码。运行时同源只读接口仅访问 `assets.wdyxzl.icu/anatomy/v1/` 下列入清单的对象，校验字节数与 SHA-256，不转发凭证、不跟随重定向。没有改 CSP、上传接口或生产配置。
 5. 打开 `/anatomy?atlas=whole`，用「本地包」选择本轮输出的 `.a3d` 即可逐区读取。仅使用与当前目录匹配的压缩字节，不读取文件内脚本或标签。分包缺失时目录仍能查阅，在线预览需遵守原有的登录限制。
@@ -208,3 +208,13 @@
 - 全身组合默认不加载体表和内脏类模型。体表与骨架视图默认用 24% 不透明度显示独立表面，可[剥开](surface/390-peeled.jpg)。[皮肤检查](skin-checks.json)确认 203,382 个三角面、单一闭合体、未检出自交。逐项与其余 1,236 个结构比较，源面及展示面均有 [165 项相交](skin-contacts.csv)，其中骨面 22 项。未按皮肤轮廓修改任何骨、肌肉或管道。该表面不能用于体表定位。
 - [全部器官层](organ-surfaces.csv)现有 173 项，9 项未闭合、41 项有自交，9 项包括同分量自交。[535 对交会](organ-contacts.csv)包含组织和腔隙铸型，均原样记录。新增 8 组[表面邻域](organ-adjacencies.csv)，均有交会。不能据此确认腔隙相通。源编号左右相反的上丘臂、小脑幕单侧片段未收录。通用终纹未推断侧别。来源不明或有瑕疵的表面单列[缺项](../../content/anatomy/body/gaps.tsv)和[隔离依据](../../content/anatomy/body/fragment-review.json)。
 - 命名与范围核对见[神经解剖](https://www.kenhub.cn/library/jie-pou-xue/shen-jing-jie-pou-xue)、[间脑](https://www.kenhub.cn/library/jie-pou-xue/jian-nao)、[大脑表面](https://www.kenhub.com/en/library/anatomy/topography-of-the-cerebral-hemispheres)、[脑干](https://www.kenhub.com/en/library/anatomy/the-brainstem)、[脑室](https://www.kenhub.com/en/library/anatomy/lateral-ventricles)、[泪器](https://www.kenhub.com/en/library/anatomy/lacrimal-apparatus)。脑和腔隙按区域归入可单独开关的器官层。大脑深部视图默认将双侧大脑白质调至 16% 不透明度。
+
+03:34　**第 9 轮 · 盆底**。4.0 [新增 9 项](../../content/anatomy/body/pelvic.tsv)，5 包 432,206 字节。先固定此前 1,237 项，复核 219 份既有资源及标签完全一致。主版累计 1,246 项、224 包、56,737,164 字节，含独立对照累计 1,522 项、361 包、133,583,497 字节。常规首屏仍为髋骨、骶骨和髂血管，5 包 143,534 字节。45 项解剖单测、图谱四视图和三档窗口、检索定位、源面切换、GLB 逐项复读及 313 条路径重测通过。
+
+**盆底与髂血管**　[正面](floor/1440-front.jpg) · [侧面](floor/1440-lateral.jpg) · [背面](floor/1440-back.jpg) · [斜 45°](floor/1440-quarter.jpg) · [手机](floor/390-page.jpg)
+
+**盆底深层与半透明骨盆**　[正面](floor-deep/1440-front.jpg) · [侧面](floor-deep/1440-lateral.jpg) · [背面](floor-deep/1440-back.jpg) · [斜 45°](floor-deep/1440-quarter.jpg) · [手机](floor-deep/390-page.jpg)
+
+- 增加[上方观](floor-deep/1440-top.jpg)与[下方观](floor-deep/1440-bottom.jpg)。用 `/anatomy?atlas=whole&region=floor&layers=deep&angle=bottom` 打开深层，亦可[聚焦左髂尾肌](floor/390-floor-focus.jpg)。
+- 四类按新增结构计为 28→0、14→0、3→0、0→0 对。主版合计 1,235→31、1,525→51、800→14、591→586 对。只修整 8 份肌肉展示面。[各步固定参照](floor-fit.csv)用已处理的邻肌，顺序计数与全部源面对数有别。展示面均为单闭合分量，未检出自交，估算体积保留 91.54% 至 96.69%。新增 12 组表面邻域距离均不超过 0.017 mm，累计 29/472 超过 2 mm，未增加超限项。缺少尾骨独立骨面和逐束止点。另有直肠相关 7 对及腱弓相关 10 对[跨层交会](floor-neighbors.csv)，全部待医学审核。
+- [隔离明细](../../content/anatomy/body/hold.json)包含同概念同侧近重合的 6 张网格，另有 3 份右侧源网格在提取主要闭合分量时[隔离极小碎片](../../content/anatomy/body/fragment-review.json)。双侧腱弓按单个源概念归入筋膜层。核对范围参见[盆底肌](https://www.kenhub.com/en/library/anatomy/muscles-of-the-pelvic-floor)、[肛提肌](https://www.kenhub.com/en/library/anatomy/levator-ani)、[尾骨肌](https://www.kenhub.com/en/library/anatomy/coccygeus-muscle)、[复旦大学局部解剖学材料](https://xtjp.fudan.edu.cn/Upload/Files/201804100314393640155.pdf)。所有表面交会及中文译名仍待医学审核。

@@ -9,24 +9,24 @@
   "method": "AABB + libigl/CGAL triangle intersections on float32 GLB coordinates",
   "pairs": {
     "肌肉-肌肉": {
-      "tested": 73920,
-      "before": 1207,
+      "tested": 77028,
+      "before": 1235,
       "after": 31,
-      "trianglesBefore": 389293,
+      "trianglesBefore": 397342,
       "trianglesAfter": 126951
     },
     "肌肉-骨骼": {
-      "tested": 78155,
-      "before": 1511,
+      "tested": 79779,
+      "before": 1525,
       "after": 51,
-      "trianglesBefore": 302440,
+      "trianglesBefore": 304335,
       "trianglesAfter": 42506
     },
     "肌肉-血管神经": {
-      "tested": 120505,
-      "before": 797,
+      "tested": 123009,
+      "before": 800,
       "after": 14,
-      "trianglesBefore": 207259,
+      "trianglesBefore": 207524,
       "trianglesAfter": 86302
     },
     "管-管": {
@@ -163,6 +163,24 @@
         "before": 0,
         "after": 0
       }
+    },
+    "pelvic": {
+      "肌肉-肌肉": {
+        "before": 28,
+        "after": 0
+      },
+      "肌肉-骨骼": {
+        "before": 14,
+        "after": 0
+      },
+      "肌肉-血管神经": {
+        "before": 3,
+        "after": 0
+      },
+      "管-管": {
+        "before": 0,
+        "after": 0
+      }
     }
   },
   "attachments": {
@@ -170,7 +188,7 @@
     "over2mm": 0,
     "unknown": 4
   },
-  "names": 1237,
+  "names": 1246,
   "vesselsAndNerves": 313,
   "over10mm": [],
   "rejected": {

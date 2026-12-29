@@ -145,7 +145,7 @@ BodyParts3D, © The Database Center for Life Science licensed under
 [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 The [4.0 IS-A release](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)
 supplies the [regional source manifest](content/anatomy/body/manifest.json).
-The regional selection includes the pelvis, lower limbs, spine, thoracic cage,
+The regional selection includes the pelvis, pelvic floor, lower limbs, spine, thoracic cage,
 shoulder girdle, back, abdominal wall, both upper limbs including hands,
 skull, teeth, orbits, external nasal cartilage, throat, neck, named vessels
 and nerves, the skin envelope, brain, ventricular system, ocular structures,
