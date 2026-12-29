@@ -20081,8 +20081,8 @@
       "shapeFlags": [
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 188780,
-      "volumeRatio": 0.98046,
+      "displayTriangles": 204854,
+      "volumeRatio": 0.91626,
       "bounds": [
         [
           -0.132914,
@@ -20163,8 +20163,8 @@
         "仍有自交",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 176658,
-      "volumeRatio": 0.99855,
+      "displayTriangles": 183394,
+      "volumeRatio": 0.90488,
       "bounds": [
         [
           -0.134625,
@@ -68174,15 +68174,15 @@
       "parts": [
         "FMA9757"
       ],
-      "maxVertices": 94302,
-      "triangles": 188780,
-      "glbBytes": 3397832,
-      "glbSha256": "461d0ebcaa562d3bc8a2e324779998cac0dbb0e97641871b191a4876cd79281e",
+      "maxVertices": 102389,
+      "triangles": 204854,
+      "glbBytes": 3687764,
+      "glbSha256": "06a4104c911e73b6007cf6931c33e639750b78c9880a443175e9d35a7cc71550",
       "packed": true,
       "locality": false,
-      "bytes": 1143447,
-      "sha256": "49b6fbee87823eff53b26a6799d2e0b3e350cfaf159cebf88c53ae9b6be47fd9",
-      "key": "anatomy/v1/49b6fbee87823eff53b26a6799d2e0b3e350cfaf159cebf88c53ae9b6be47fd9.glb.pack.gz"
+      "bytes": 1234322,
+      "sha256": "cccf9740fa7119818caf4e67d1e3fd8fbcdffff174b2af13d7070cdb33f85d8c",
+      "key": "anatomy/v1/cccf9740fa7119818caf4e67d1e3fd8fbcdffff174b2af13d7070cdb33f85d8c.glb.pack.gz"
     },
     {
       "id": "thorax-both-muscle-deep-display-FMA9758",
@@ -68194,15 +68194,15 @@
       "parts": [
         "FMA9758"
       ],
-      "maxVertices": 88213,
-      "triangles": 176658,
-      "glbBytes": 3179304,
-      "glbSha256": "49d8cd84469a9537916f04e7ce71b413f63743494fc7bc1cadb55a6a960ea039",
+      "maxVertices": 91671,
+      "triangles": 183394,
+      "glbBytes": 3301632,
+      "glbSha256": "34e14a6c4ae1e7e45496dfcb100e535a9ded16f25f41ab8a7c9a737a38631b4a",
       "packed": true,
       "locality": false,
-      "bytes": 1083778,
-      "sha256": "7b66791f6b82eab96f57033890c0b9a91ff905cb4515c800c27ded34c67fd2db",
-      "key": "anatomy/v1/7b66791f6b82eab96f57033890c0b9a91ff905cb4515c800c27ded34c67fd2db.glb.pack.gz"
+      "bytes": 1126165,
+      "sha256": "1e227630514063dd8b7e732a5650db0d3ad1c3f3f8d2cb9b9dc92acd31fe8ac7",
+      "key": "anatomy/v1/1e227630514063dd8b7e732a5650db0d3ad1c3f3f8d2cb9b9dc92acd31fe8ac7.glb.pack.gz"
     },
     {
       "id": "thorax-both-muscle-deep-source-FMA9757",
