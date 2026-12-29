@@ -1,0 +1,51 @@
+{
+  "ref": "7477880a56c0248da9be7526601611e561cae655",
+  "started": "2026-12-30T00:16:28+08:00",
+  "timezone": "UTC+08:00",
+  "status": "阶段 0：项目清点和 12 项登记。基线测试第一轮及全髋回归已取证，环境对照和浏览器门禁另记。",
+  "original": {
+    "node": "22.24.0",
+    "npmCi": true,
+    "lint": true,
+    "quality": true,
+    "unit": {
+      "passed": 529,
+      "failed": 4,
+      "total": 533,
+      "issues": [
+        "clinical-new-disease.test.js 进程退出 3221226505",
+        "clinical-updates 临时文件重命名失败",
+        "department-build、navigation-build 构建子进程超时"
+      ]
+    },
+    "repeat": {
+      "node": "26.13.1",
+      "targeted": [
+        "clinical-new-disease",
+        "clinical-updates"
+      ],
+      "pass": 12,
+      "fail": 0
+    }
+  },
+  "geometry": {
+    "checkedAt": "24Hz + boundaries on THA 07–09",
+    "samples": 373,
+    "objects": 14,
+    "combinations": 91,
+    "pairSamples": 33943,
+    "inheritedTrianglePairs": 159,
+    "unexpectedPairs": 0,
+    "source": "ARFA / VEFV",
+    "notes": "离散组织组采样，未覆盖全套器械。"
+  },
+  "engineering": {
+    "baselineAtlasAssets": 75,
+    "baselineAtlasBytes": 42239633,
+    "thaBytes": 44596,
+    "modelsLoaded": 4494388,
+    "method": "WebGL 原摄像机，全程 1 倍速；1366×884、390×844，同一 RTX GPU 上触屏模拟。逐镜截图与帧率分开取证。"
+  },
+  "ci": "草稿目标分支不触发默认 CI。未手动运行生产探测。",
+  "signedOff": false
+}
