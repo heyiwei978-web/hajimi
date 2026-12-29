@@ -135,7 +135,7 @@ function marker(id, name, u, v) {
   const x = u*w, y = v*h, width = Math.min(w-24, name.length*13 + 20);
   const right = x < w * .48, left = right ? w-width-12 : 12;
   const end = right ? left : left+width;
-  const cy = Math.max(75, Math.min(h-(right ? 164 : 48), y + (y < h/2 ? -46 : 46)));
+  const cy = Math.max(75, Math.min(h-75, y + (y < h/2 ? -46 : 46)));
   mark.querySelector('circle').setAttribute('cx', x);
   mark.querySelector('circle').setAttribute('cy', y);
   mark.querySelector('polyline').setAttribute('points', [x,y,(x+end)/2,cy,end,cy].join(' '));

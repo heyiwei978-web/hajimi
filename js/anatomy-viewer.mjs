@@ -556,14 +556,16 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     const width = model.spl && canvas.closest('dialog[open]') && h > w ? box.width * .91 : box.width;
     // Leave the hip below the toolbar without shrinking the foot into the bottom controls.
     const toolbar = model.extra || model.regional ? 50 : 0;
-    const span = Math.max(box.height / Math.max(1, h-toolbar), width / w);
+    const bottom = model.regional ? 50 : 0;
+    const span = Math.max(box.height / Math.max(1, h-toolbar-bottom), width / w);
     const padding = model.regional ? 0 : toolbar;
     camera.top = span * (h + padding) / 2;
     camera.bottom = -span * (h - padding) / 2;
     camera.right = span * w / 2;
     camera.left = -camera.right;
-    // Keep the regional toolbar inset constant in screen pixels at any zoom.
-    if (model.regional) camera.setViewOffset(w, h, 0, -toolbar/2, w, h);
+    // Regional controls occupy two horizontal strips. Keep the hands clear
+    // of the lower row without shifting the original limb or knee views.
+    if (model.regional) camera.setViewOffset(w, h, 0, (bottom-toolbar)/2, w, h);
     else camera.updateProjectionMatrix();
     // Supersample small 1x viewports as well, with a bounded render budget.
     const density = movingLeg ? Math.min(1.25, pixelRatio) : Math.min(2, Math.max(pixelRatio, Math.sqrt(1_250_000 / (w * h))));
