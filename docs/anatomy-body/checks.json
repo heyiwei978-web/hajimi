@@ -32,9 +32,9 @@
     "管-管": {
       "tested": 48828,
       "before": 591,
-      "after": 582,
+      "after": 578,
       "trianglesBefore": 73831,
-      "trianglesAfter": 73176
+      "trianglesAfter": 72955
     }
   },
   "byIntroduction": {
@@ -89,7 +89,7 @@
       },
       "管-管": {
         "before": 297,
-        "after": 289
+        "after": 285
       }
     },
     "head": {

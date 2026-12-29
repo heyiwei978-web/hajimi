@@ -83,7 +83,6 @@
 4.0,管-管,FMA10681,左肩胛上动脉,arm,FMA23181,左旋肩胛动脉,arm,48,48,1,/anatomy?atlas=whole&contact=FMA10681~FMA23181,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA10681,左肩胛上动脉,arm,FMA4084,左甲状颈干,neck,49,49,1,/anatomy?atlas=whole&contact=FMA10681~FMA4084,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA10681,左肩胛上动脉,arm,FMA4694,左锁骨下动脉,thorax,34,34,1,/anatomy?atlas=whole&contact=FMA10681~FMA4694,同类血管，汇合或管壁交会未区分，待医学审核
-4.0,管-管,FMA10681,左肩胛上动脉,arm,FMA50860,左肩胛上静脉,arm,48,48,1,/anatomy?atlas=whole&contact=FMA10681~FMA50860,动静脉交会，不能仅凭伴行判为正常，待修及医学审核
 4.0,管-管,FMA10682,左颈横动脉,neck,FMA4084,左甲状颈干,neck,71,71,1,/anatomy?atlas=whole&contact=FMA10682~FMA4084,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA10682,左颈横动脉,neck,FMA4694,左锁骨下动脉,thorax,20,20,1,/anatomy?atlas=whole&contact=FMA10682~FMA4694,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA10692,右肌膈动脉,thorax,FMA3969,右胸廓内动脉,thorax,112,112,1,/anatomy?atlas=whole&contact=FMA10692~FMA3969,同类血管，汇合或管壁交会未区分，待医学审核
@@ -94,7 +93,6 @@
 4.0,管-管,FMA10698,右肩胛上动脉,arm,FMA23180,右旋肩胛动脉,arm,46,46,1,/anatomy?atlas=whole&contact=FMA10698~FMA23180,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA10698,右肩胛上动脉,arm,FMA3953,右锁骨下动脉,thorax,28,28,1,/anatomy?atlas=whole&contact=FMA10698~FMA3953,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA10698,右肩胛上动脉,arm,FMA3992,右甲状颈干,neck,45,45,1,/anatomy?atlas=whole&contact=FMA10698~FMA3992,同类血管，汇合或管壁交会未区分，待医学审核
-4.0,管-管,FMA10698,右肩胛上动脉,arm,FMA50859,右肩胛上静脉,arm,45,45,1,/anatomy?atlas=whole&contact=FMA10698~FMA50859,动静脉交会，不能仅凭伴行判为正常，待修及医学审核
 4.0,管-管,FMA10699,右颈横动脉,neck,FMA10700,右颈浅动脉,neck,17,17,1,/anatomy?atlas=whole&contact=FMA10699~FMA10700,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA10699,右颈横动脉,neck,FMA3992,右甲状颈干,neck,76,76,1,/anatomy?atlas=whole&contact=FMA10699~FMA3992,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA10699,右颈横动脉,neck,FMA4057,右肩胛背动脉,arm,110,110,1,/anatomy?atlas=whole&contact=FMA10699~FMA4057,同类血管，汇合或管壁交会未区分，待医学审核
@@ -415,8 +413,6 @@
 4.0,管-管,FMA23124,右肱深动脉中副支,arm,FMA268667,右骨间返动脉,arm,134,134,1,/anatomy?atlas=whole&contact=FMA23124~FMA268667,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA23125,左肱深动脉中副支,arm,FMA23127,左肱深动脉桡侧副支,arm,116,116,1,/anatomy?atlas=whole&contact=FMA23125~FMA23127,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA23125,左肱深动脉中副支,arm,FMA268669,左骨间返动脉,arm,137,137,1,/anatomy?atlas=whole&contact=FMA23125~FMA268669,同类血管，汇合或管壁交会未区分，待医学审核
-4.0,管-管,FMA23180,右旋肩胛动脉,arm,FMA50859,右肩胛上静脉,arm,65,65,1,/anatomy?atlas=whole&contact=FMA23180~FMA50859,动静脉交会，不能仅凭伴行判为正常，待修及医学审核
-4.0,管-管,FMA23181,左旋肩胛动脉,arm,FMA50860,左肩胛上静脉,arm,63,63,1,/anatomy?atlas=whole&contact=FMA23181~FMA50860,动静脉交会，不能仅凭伴行判为正常，待修及医学审核
 4.0,管-管,FMA3736,升主动脉,thorax,FMA4720,上腔静脉,thorax,10,10,1,/anatomy?atlas=whole&contact=FMA3736~FMA4720,动静脉交会，不能仅凭伴行判为正常，待修及医学审核
 4.0,管-管,FMA3768,主动脉弓,thorax,FMA3932,头臂干,thorax,45,45,1,/anatomy?atlas=whole&contact=FMA3768~FMA3932,同类血管，汇合或管壁交会未区分，待医学审核
 4.0,管-管,FMA3768,主动脉弓,thorax,FMA4058,左颈总动脉,neck,30,30,1,/anatomy?atlas=whole&contact=FMA3768~FMA4058,同类血管，汇合或管壁交会未区分，待医学审核

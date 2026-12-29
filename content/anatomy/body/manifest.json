@@ -36035,7 +36035,9 @@
           1.34396,
           0.113883
         ]
-      ]
+      ],
+      "routeShiftMm": 0.495895,
+      "displayTriangles": 1974
     },
     {
       "id": "FMA50859",
@@ -36084,7 +36086,9 @@
           1.34396,
           0.113877
         ]
-      ]
+      ],
+      "routeShiftMm": 0.569256,
+      "displayTriangles": 1986
     },
     {
       "id": "FMA10681",
@@ -70213,24 +70217,25 @@
       "key": "anatomy/v1/92f0abf94790c522ea6e290698374c7f0fc0854bfed041f522e46977bd7c1c68.glb.pack.gz"
     },
     {
-      "id": "arm-left-vessel-all-display-FMA77955",
+      "id": "arm-left-vessel-all-display-FMA50860",
       "region": "arm",
       "side": "left",
       "layer": "vessel",
       "depth": "all",
       "version": "display",
       "parts": [
+        "FMA50860",
         "FMA77955"
       ],
       "maxVertices": 1522,
-      "triangles": 3040,
-      "glbBytes": 37340,
-      "glbSha256": "c0d16e951872bc0b4f759ce503fde95d8d465887a048d5c0d0440586010095ed",
+      "triangles": 5014,
+      "glbBytes": 61536,
+      "glbSha256": "f18a7e2eff4417c67821ed72a772af70fafffaf0c9c39557426ad091055cac2e",
       "packed": true,
       "locality": true,
-      "bytes": 18637,
-      "sha256": "d592004f8a16e76ce60ca0bd5a71b7a35e591431145fcc8d93374552da3081d1",
-      "key": "anatomy/v1/d592004f8a16e76ce60ca0bd5a71b7a35e591431145fcc8d93374552da3081d1.glb.pack.gz"
+      "bytes": 30796,
+      "sha256": "ea949694a1a54a3c677361051ebcedc46a9207d2c17d11731a79fad1f679185f",
+      "key": "anatomy/v1/ea949694a1a54a3c677361051ebcedc46a9207d2c17d11731a79fad1f679185f.glb.pack.gz"
     },
     {
       "id": "arm-left-vessel-all-shared-FMA10552",
@@ -70292,7 +70297,6 @@
         "FMA23127",
         "FMA23181",
         "FMA268669",
-        "FMA50860",
         "FMA66322",
         "FMA66564",
         "FMA71212",
@@ -70300,34 +70304,35 @@
         "FMA77950"
       ],
       "maxVertices": 1822,
-      "triangles": 16234,
-      "glbBytes": 200280,
-      "glbSha256": "3f5b5e23a38ac3f484075bcbb4a850d0658ef9087e50f5b952b4bcc24a934194",
+      "triangles": 14260,
+      "glbBytes": 176076,
+      "glbSha256": "4bbe91e4a242af67d3f6d86a6c2becaedd83e1cb21d011d23a61b132fff80979",
       "packed": true,
       "locality": true,
-      "bytes": 96867,
-      "sha256": "3d5f2942e47810d76a631e8752317517b525fb1eedff64ba52dd99b73b48511e",
-      "key": "anatomy/v1/3d5f2942e47810d76a631e8752317517b525fb1eedff64ba52dd99b73b48511e.glb.pack.gz"
+      "bytes": 84924,
+      "sha256": "8579ece0094540689c550b09acdad3edcb1c50cce73d88ebd72452fe3a62f8f4",
+      "key": "anatomy/v1/8579ece0094540689c550b09acdad3edcb1c50cce73d88ebd72452fe3a62f8f4.glb.pack.gz"
     },
     {
-      "id": "arm-left-vessel-all-source-FMA77955",
+      "id": "arm-left-vessel-all-source-FMA50860",
       "region": "arm",
       "side": "left",
       "layer": "vessel",
       "depth": "all",
       "version": "source",
       "parts": [
+        "FMA50860",
         "FMA77955"
       ],
       "maxVertices": 1522,
-      "triangles": 3040,
-      "glbBytes": 37340,
-      "glbSha256": "021e3a4c42a1add1d47510a548ea3e8a0a0629fd84dc52ef905ffe9d7e07d278",
+      "triangles": 5014,
+      "glbBytes": 61536,
+      "glbSha256": "8ded6eb353dcc4c36791c36cd964e6197911442524ff83de874c67dc1b7bc112",
       "packed": true,
       "locality": true,
-      "bytes": 18625,
-      "sha256": "da7473746a05bdc8d798b708a1fc5bdf01dce08a884925a872a4d7ef921751ed",
-      "key": "anatomy/v1/da7473746a05bdc8d798b708a1fc5bdf01dce08a884925a872a4d7ef921751ed.glb.pack.gz"
+      "bytes": 30780,
+      "sha256": "08695f793c871ee3d56c0e717f6f120185748f504c175fd96fd1f0d1c94adcf4",
+      "key": "anatomy/v1/08695f793c871ee3d56c0e717f6f120185748f504c175fd96fd1f0d1c94adcf4.glb.pack.gz"
     },
     {
       "id": "arm-right-bone-all-shared-FMA23130",
@@ -70522,24 +70527,25 @@
       "key": "anatomy/v1/09dfaba3661953e8373a37e8286dad322701b177c54dd500e8220dce2dbf81a2.glb.pack.gz"
     },
     {
-      "id": "arm-right-vessel-all-display-FMA77954",
+      "id": "arm-right-vessel-all-display-FMA50859",
       "region": "arm",
       "side": "right",
       "layer": "vessel",
       "depth": "all",
       "version": "display",
       "parts": [
+        "FMA50859",
         "FMA77954"
       ],
       "maxVertices": 1514,
-      "triangles": 3020,
-      "glbBytes": 37124,
-      "glbSha256": "31f5ec2173eb734a63a0c0cfac1f24efec207db02de99dffd127e7982551f403",
+      "triangles": 5006,
+      "glbBytes": 61472,
+      "glbSha256": "3fc699506b895ea239c37566a05ce1cf3b748906e5918785870f5d82c52fdd39",
       "packed": true,
       "locality": true,
-      "bytes": 18675,
-      "sha256": "2394fbadf81b88bd90d3e533be22c408321036f32075ea66666513a0afb1d25e",
-      "key": "anatomy/v1/2394fbadf81b88bd90d3e533be22c408321036f32075ea66666513a0afb1d25e.glb.pack.gz"
+      "bytes": 30731,
+      "sha256": "88a0c3031995a5dd8a3545c26bd54cc6b437d388d2617b7ecec6e87df1d496ca",
+      "key": "anatomy/v1/88a0c3031995a5dd8a3545c26bd54cc6b437d388d2617b7ecec6e87df1d496ca.glb.pack.gz"
     },
     {
       "id": "arm-right-vessel-all-shared-FMA10698",
@@ -70601,7 +70607,6 @@
       "version": "shared",
       "parts": [
         "FMA4057",
-        "FMA50859",
         "FMA66321",
         "FMA66563",
         "FMA71211",
@@ -70609,34 +70614,35 @@
         "FMA77949"
       ],
       "maxVertices": 2225,
-      "triangles": 15314,
-      "glbBytes": 187724,
-      "glbSha256": "935e54d1562fc8dcb08ca8f2cbf95078d6a3a14c8db7637950fab78bdc0995d3",
+      "triangles": 13328,
+      "glbBytes": 163368,
+      "glbSha256": "a41048482935ff46526557e73d9bda80b300b5250687a114c25e5db2c5ef1eab",
       "packed": true,
       "locality": true,
-      "bytes": 92227,
-      "sha256": "4abc4185c3148c6234ca76d996b9056cdba284be9eb0c2a0c2c424f6717f57bd",
-      "key": "anatomy/v1/4abc4185c3148c6234ca76d996b9056cdba284be9eb0c2a0c2c424f6717f57bd.glb.pack.gz"
+      "bytes": 80414,
+      "sha256": "3f83faa414267092d9c17ade2a4b108681000a4f532980afbe9b9a722e4d6fa6",
+      "key": "anatomy/v1/3f83faa414267092d9c17ade2a4b108681000a4f532980afbe9b9a722e4d6fa6.glb.pack.gz"
     },
     {
-      "id": "arm-right-vessel-all-source-FMA77954",
+      "id": "arm-right-vessel-all-source-FMA50859",
       "region": "arm",
       "side": "right",
       "layer": "vessel",
       "depth": "all",
       "version": "source",
       "parts": [
+        "FMA50859",
         "FMA77954"
       ],
       "maxVertices": 1514,
-      "triangles": 3020,
-      "glbBytes": 37128,
-      "glbSha256": "33f8f6640c906bcd5615550370be245ce3a6207bc326c987c55b4fe27c91c736",
+      "triangles": 5006,
+      "glbBytes": 61472,
+      "glbSha256": "5a8fc1b7f2d97a35930c42e5dfd4b635c2bfbb5ffbd274abca06f8318a70a926",
       "packed": true,
       "locality": true,
-      "bytes": 18656,
-      "sha256": "24c50c41a1e03c1f3a26856c09ecfb9ec217d1c58dcd26a1d351cf9162ef77e6",
-      "key": "anatomy/v1/24c50c41a1e03c1f3a26856c09ecfb9ec217d1c58dcd26a1d351cf9162ef77e6.glb.pack.gz"
+      "bytes": 30686,
+      "sha256": "5e8855fb2573342ef72305147023640575398b08ebf846aee5db86d3ee24ad1e",
+      "key": "anatomy/v1/5e8855fb2573342ef72305147023640575398b08ebf846aee5db86d3ee24ad1e.glb.pack.gz"
     },
     {
       "id": "back-both-muscle-deep-display-FMA22850",

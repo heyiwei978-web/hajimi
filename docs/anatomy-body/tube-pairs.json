@@ -2,24 +2,26 @@
   "stats": {
     "tested": 48828,
     "before": 591,
-    "after": 582,
+    "after": 578,
     "nestedBefore": 4,
     "nestedAfter": 3,
     "newNested": 0,
     "pairsWithNested": 3,
     "noSurfaceCrossing": 0,
-    "solidTested": 503,
+    "solidTested": 499,
     "largerOverlap": 1
   },
   "categories": {
     "动脉-动脉": 280,
-    "动脉-静脉": 102,
     "静脉-静脉": 142,
+    "动脉-静脉": 98,
     "动脉-神经": 6,
     "神经-神经": 52
   },
   "moved": [
     "FMA4944",
+    "FMA50859",
+    "FMA50860",
     "FMA77954",
     "FMA77955",
     "FMA85100",
