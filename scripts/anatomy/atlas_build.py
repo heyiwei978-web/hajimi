@@ -10,6 +10,7 @@ import numpy as np
 from atlas_geometry import BASE, KINDS, TUBES, gap, mesh, report, write_json, write_rows
 from atlas_relax import counts, metrics, scan, self_count, sizes, solve
 from atlas_tubes import fit_veins
+from atlas_refine import refine_fixed
 from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
 
@@ -222,6 +223,7 @@ def build(source, archive, stages, output):
     print("Source surface contacts", sizes(before), flush=True)
     models, rejected = solve(parts, raw, before, output / "cache")
     fit_veins(parts, raw, models, before, EVIDENCE)
+    refine_fixed(parts, raw, models, rejected, EVIDENCE)
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
     produce(parts, raw, models, output)
 
