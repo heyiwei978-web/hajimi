@@ -125,6 +125,20 @@ def build(content, reports):
                 item("疑在肌内" if layer == "muscle" else "疑在骨内",k,zh+" / "+other,d+" mm",
                      count+" 个样本，"+hits+" 对交叉面。"+tail[-1]+"。最大值按顶点和面心估算。",
                      folder+"course-overlaps.csv",j)
+        if (reports/folder/"muscle-inclusions.csv").exists():
+            screen = load(reports/folder/"muscle-inclusions.json")
+            changes = set(map(tuple,screen["newDirections"]))
+            for row in rows(reports,folder+"muscle-inclusions.csv"):
+                if row[0] != "展示面":
+                    continue
+                k,j = row[2],row[5]
+                new = (k,j,k) in changes or (j,k,k) in changes
+                note = ("原面未见同方向信号。" if new else "原面也有同方向信号。")
+                note += ("本分量无交叉面。首面序号 "+row[9]+"，"+row[12]+"/"+row[11]+
+                         " 个取样点绝对绕数超过一半。参照通过网格体积检查为"+row[18]+
+                         "。不能据此确认包埋，需查开放面、自交和孤片。")
+                item("分量内部疑点",k,row[3]+" / "+row[6],row[10]+" 个三角面",note,
+                     folder+"muscle-inclusions.csv",j)
         for row in rows(reports,folder+"crossing-samples.csv"):
             if not row[6]:
                 a,b = row[1:3]
