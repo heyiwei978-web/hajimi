@@ -1,6 +1,6 @@
 import {withMonitoring} from './_monitoring.js';
 import {readSession} from './_auth.js';
-import {guardRequest} from './_security.js';
+import {guardRequest,sameOrigin} from './_security.js';
 import {ContentError} from './_content-store.js';
 import {CHUNK_SIZE, MAX_TEXT_PART_BYTES, materialsStore} from './_materials-store.js';
 import {bookService} from './_book-service.js';
@@ -91,6 +91,7 @@ export function createMaterialsHandler({store = materialsStore, books = bookServ
     const isJsonWrite = (req.method === 'POST' && !isBinaryUpload) || req.method === 'PUT';
     const bodyLimit = (action === 'commit' || action === 'text-part' || action === 'book-catalog') ? JSON_LARGE_LIMIT : JSON_SMALL_LIMIT;
     if (action?.startsWith('book')) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    if (action==='book-figure') res.setHeader('Cross-Origin-Resource-Policy','same-origin');
 
     if (!guardRequest(req, res, {methods: METHODS, admin: true, json: isJsonWrite, bodyLimit})) return;
     res.setHeader('Cache-Control', 'private, no-store');
@@ -103,6 +104,15 @@ export function createMaterialsHandler({store = materialsStore, books = bookServ
     try {
       if (req.method === 'GET') {
         if (action === 'books') return res.status(200).json(await books.list(user));
+        if (action === 'book-figure') {
+          if (!sameOrigin(req)) return res.status(403).json({error:'禁止跨站读取插图'});
+          const image=await books.figure({
+            bookId:queryValue(req,'bookId'),part:queryValue(req,'part'),
+            slot:parseIntParam(queryValue(req,'slot')),page:parseIntParam(queryValue(req,'page'))
+          });
+          res.setHeader('Content-Type','image/webp');
+          return res.status(200).end(image);
+        }
         if (action === 'chunk') {
           const id = queryValue(req, 'id');
           const index = parseIntParam(queryValue(req, 'index'));

@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {PACK, SHARDS, SCHEMA, normalize, shard, terms, variants} from './_book-terms.js';
 import {markResults} from './_book-matches.js';
+import {figureRefs} from './_book-figures.js';
 
 export const BOOK_PREFIX = 'personal-books/v1/';
 export const EMPTY_RESULT = '所查书籍未提及';
@@ -21,6 +22,8 @@ export function checkCatalog(catalog) {
       typeof b.volume==='string' && b.volume.length<=100 && Number.isSafeInteger(b.count) && b.count>0 &&
       Number.isSafeInteger(b.pages) && b.pages>0 && Array.isArray(b.parts) &&
       b.parts.length===Math.ceil(b.count/PACK) && b.parts.every(h => typeof h==='string' && hashPattern.test(h)));
+    if (b.figures!==undefined) check(Array.isArray(b.figures) &&
+      b.figures.every(h=>typeof h==='string' && hashPattern.test(h)));
     ids.add(b.id);
   }
   return catalog;
@@ -133,7 +136,9 @@ function select(rows,plan) {
       (key==='时机' && /早期手术|尽早手术|延迟手术|手术时间|手术延迟|小时内/.test(body)));
     const score = rank.score * (matchType ? 1.6 : 1) * (intent ? 1.6 : 1) * (phrase ? 1.45 : 1) * (chunk.kind==='reference' ? 0.32 :
       chunk.kind==='heading' ? 0.26 : chunk.text.length<55 ? 0.64 : 1);
-    pool.push({score,bookId:book.id,title:book.title,volume:book.volume,...chunk});
+    const {figures,...row}=chunk;
+    const refs=figureRefs(book,figures);
+    pool.push({...row,score,bookId:book.id,title:book.title,volume:book.volume,...(refs.length ? {figures:refs} : {})});
   }
   pool.sort((a,b) => b.score-a.score || a.id.localeCompare(b.id));
   const books = new Map(), chapters = new Map(), more = [];

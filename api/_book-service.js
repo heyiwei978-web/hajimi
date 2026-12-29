@@ -8,10 +8,11 @@ import {consumeNoteQuota} from './_note-limit.js';
 import {findIdentifier} from './note-generate.js';
 import {BOOK_PREFIX,EMPTY_RESULT,checkCatalog,createBookSearch} from './_book-search.js';
 import {extractAnswer} from './_book-answer.js';
+import {createBookFigures} from './_book-figures.js';
 
 const path = BOOK_PREFIX+'catalog.json';
 const privateWrite = {access:'private',addRandomSuffix:false};
-const objects = cat => cat ? [...new Set([...cat.shards,...cat.books.flatMap(b=>b.parts)])] : [];
+const objects = cat => cat ? [...new Set([...cat.shards,...cat.books.flatMap(b=>[...b.parts,...(b.figures || [])])])] : [];
 const conflict = () => new ContentError(409,'索引版本已变化，请刷新后重新选择文件夹');
 const invalidPart = () => new ContentError(422,'已存索引分片未通过校验，已停止导入，请核对后重试');
 const gzipOptions = {maxOutputLength:32*1024*1024};
@@ -37,6 +38,7 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     });
   }
   let db = reader();
+  let readFigure = createBookFigures(current,readPart);
   async function list(user) {
     const {revision,catalog} = await current();
     const books = catalog?.books.map(({id,title,volume,count,pages})=>({id,title,volume,count,pages})) || [];
@@ -51,7 +53,7 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     return createHmac('sha256',env.HAJIMI_SESSION_SECRET).update('book-part/v1:'+hash).digest('base64url');
   }
   // 仅查指定散列。存储明确返回 null 才表示缺失，读取异常必须中止整批。
-  async function checkPart(hash) {
+  async function readPart(hash,options=gzipOptions) {
     const result = await get(hash+'.gz',true);
     if (result===null) return null;
     const chunks = [];
@@ -63,9 +65,11 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     }
     const buffer = Buffer.concat(chunks,size);
     if (createHash('sha256').update(buffer).digest('hex')!==hash) throw invalidPart();
-    try { gunzipSync(buffer,gzipOptions); }
+    try { return gunzipSync(buffer,options); }
     catch { throw invalidPart(); }
-    return receipt(hash);
+  }
+  async function checkPart(hash) {
+    return await readPart(hash)===null ? null : receipt(hash);
   }
   async function check(body) {
     const {hashes} = body;
@@ -113,6 +117,8 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
       throw error;
     }
     db = reader();
+    // 新目录不得复用提交前仍在读取的旧目录。
+    readFigure = createBookFigures(current,readPart);
     return {count:catalog.books.length};
   }
   async function query(req,answer,onItem) {
@@ -132,7 +138,7 @@ export function createBookService({storage=blob,env=process.env,fetchImpl=global
     const empty = rows.some(row=>row.reviewOnly) ? '未找到可直接摘录的答案，请核对标记的原文。' : EMPTY_RESULT;
     return {rows,...result,message:result.items.length ? '' : empty};
   }
-  return {list,query,check,part,commit};
+  return {list,query,check,part,commit,figure:params=>readFigure(params)};
 }
 
 export const bookService = createBookService();
