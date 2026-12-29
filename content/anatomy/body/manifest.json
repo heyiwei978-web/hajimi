@@ -20079,12 +20079,11 @@
       ],
       "axisRatio": 2.035,
       "shapeFlags": [
-        "体积变化过大",
         "仍有自交",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 179642,
-      "volumeRatio": 1.0,
+      "displayTriangles": 182134,
+      "volumeRatio": 0.99528,
       "bounds": [
         [
           -0.132914,
@@ -20653,12 +20652,11 @@
       ],
       "axisRatio": 30.809,
       "shapeFlags": [
-        "体积变化过大",
         "仍有自交",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 4731,
-      "volumeRatio": 1.0,
+      "displayTriangles": 4778,
+      "volumeRatio": 0.90097,
       "bounds": [
         [
           -0.0388969,
@@ -20715,12 +20713,11 @@
       ],
       "axisRatio": 35.823,
       "shapeFlags": [
-        "体积变化过大",
         "仍有自交",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 3512,
-      "volumeRatio": 1.0,
+      "displayTriangles": 3784,
+      "volumeRatio": 0.92479,
       "bounds": [
         [
           -0.0003893,
@@ -20777,12 +20774,11 @@
       ],
       "axisRatio": 35.831,
       "shapeFlags": [
-        "体积变化过大",
         "仍有自交",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 3512,
-      "volumeRatio": 1.0,
+      "displayTriangles": 3656,
+      "volumeRatio": 0.924,
       "bounds": [
         [
           -0.0285178,
@@ -21144,11 +21140,10 @@
       ],
       "axisRatio": 30.207,
       "shapeFlags": [
-        "自交增加",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 8383,
-      "volumeRatio": 1.0,
+      "displayTriangles": 12040,
+      "volumeRatio": 0.94393,
       "bounds": [
         [
           -0.092016,
@@ -21931,11 +21926,10 @@
       ],
       "axisRatio": 12.472,
       "shapeFlags": [
-        "体积变化过大",
-        "仍有自交"
+        "新增小分量"
       ],
-      "displayTriangles": 1912,
-      "volumeRatio": 1.0,
+      "displayTriangles": 2008,
+      "volumeRatio": 0.96724,
       "bounds": [
         [
           0.0033422,
@@ -21992,11 +21986,10 @@
       ],
       "axisRatio": 12.473,
       "shapeFlags": [
-        "体积变化过大",
-        "仍有自交"
+        "新增小分量"
       ],
-      "displayTriangles": 1912,
-      "volumeRatio": 1.0,
+      "displayTriangles": 2050,
+      "volumeRatio": 0.9577,
       "bounds": [
         [
           -0.0435047,
@@ -23043,12 +23036,11 @@
       ],
       "axisRatio": 32.815,
       "shapeFlags": [
-        "体积变化过大",
         "仍有自交",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 22110,
-      "volumeRatio": 1.0,
+      "displayTriangles": 21074,
+      "volumeRatio": 0.91156,
       "bounds": [
         [
           -0.0300671,
@@ -23289,10 +23281,10 @@
       ],
       "axisRatio": 1.435,
       "shapeFlags": [
-        "主要连通分量受损"
+        "新增小分量"
       ],
-      "displayTriangles": 2304,
-      "volumeRatio": 1.0,
+      "displayTriangles": 3268,
+      "volumeRatio": 0.90667,
       "bounds": [
         [
           -0.0376019,
@@ -23370,12 +23362,10 @@
       ],
       "axisRatio": 135.299,
       "shapeFlags": [
-        "体积变化过大",
-        "仍有自交",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 1544,
-      "volumeRatio": 1.0,
+      "displayTriangles": 1742,
+      "volumeRatio": 0.95321,
       "bounds": [
         [
           -0.0045816,
@@ -23535,11 +23525,10 @@
       ],
       "axisRatio": 1.197,
       "shapeFlags": [
-        "主要连通分量受损",
-        "仍有自交"
+        "新增小分量"
       ],
-      "displayTriangles": 2180,
-      "volumeRatio": 1.0,
+      "displayTriangles": 3086,
+      "volumeRatio": 0.95072,
       "bounds": [
         [
           -0.0397287,
@@ -23621,11 +23610,10 @@
       ],
       "axisRatio": 40.741,
       "shapeFlags": [
-        "体积变化过大",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 2378,
-      "volumeRatio": 1.0,
+      "displayTriangles": 2894,
+      "volumeRatio": 0.92695,
       "bounds": [
         [
           -0.0079614,
@@ -31735,11 +31723,10 @@
       ],
       "axisRatio": 81.509,
       "shapeFlags": [
-        "主要连通分量受损",
         "仍有自交"
       ],
-      "displayTriangles": 4294,
-      "volumeRatio": 1.0,
+      "displayTriangles": 5874,
+      "volumeRatio": 0.99652,
       "bounds": [
         [
           0.222477,
@@ -31796,11 +31783,10 @@
       ],
       "axisRatio": 81.511,
       "shapeFlags": [
-        "主要连通分量受损",
         "仍有自交"
       ],
-      "displayTriangles": 4294,
-      "volumeRatio": 1.0,
+      "displayTriangles": 5882,
+      "volumeRatio": 0.99655,
       "bounds": [
         [
           -0.305054,
@@ -32570,11 +32556,9 @@
         0.384383
       ],
       "axisRatio": 5.68,
-      "shapeFlags": [
-        "主要连通分量受损"
-      ],
-      "displayTriangles": 866,
-      "volumeRatio": 1.0,
+      "shapeFlags": [],
+      "displayTriangles": 1342,
+      "volumeRatio": 0.99649,
       "bounds": [
         [
           0.0602584,
@@ -32630,11 +32614,9 @@
         -0.384366
       ],
       "axisRatio": 5.679,
-      "shapeFlags": [
-        "主要连通分量受损"
-      ],
-      "displayTriangles": 866,
-      "volumeRatio": 1.0,
+      "shapeFlags": [],
+      "displayTriangles": 1322,
+      "volumeRatio": 0.99655,
       "bounds": [
         [
           -0.18905,
@@ -34132,11 +34114,10 @@
       ],
       "axisRatio": 4.216,
       "shapeFlags": [
-        "自交增加",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 1883,
-      "volumeRatio": 1.0,
+      "displayTriangles": 3248,
+      "volumeRatio": 0.9949,
       "bounds": [
         [
           0.0828341,
@@ -50651,11 +50632,9 @@
         -0.098704
       ],
       "axisRatio": 28.511,
-      "shapeFlags": [
-        "体积变化过大"
-      ],
-      "displayTriangles": 3078,
-      "volumeRatio": 1.0,
+      "shapeFlags": [],
+      "displayTriangles": 3488,
+      "volumeRatio": 0.94289,
       "bounds": [
         [
           0.0024816,
@@ -50711,11 +50690,9 @@
         -0.098759
       ],
       "axisRatio": 28.379,
-      "shapeFlags": [
-        "体积变化过大"
-      ],
-      "displayTriangles": 3116,
-      "volumeRatio": 1.0,
+      "shapeFlags": [],
+      "displayTriangles": 3774,
+      "volumeRatio": 0.94991,
       "bounds": [
         [
           -0.0262347,
@@ -50833,11 +50810,10 @@
       ],
       "axisRatio": 49.283,
       "shapeFlags": [
-        "体积变化过大",
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 2607,
-      "volumeRatio": 1.0,
+      "displayTriangles": 2870,
+      "volumeRatio": 0.9102,
       "bounds": [
         [
           -0.0229758,
@@ -51419,11 +51395,9 @@
         0.984633
       ],
       "axisRatio": 3.591,
-      "shapeFlags": [
-        "主要连通分量受损"
-      ],
-      "displayTriangles": 7594,
-      "volumeRatio": 1.0,
+      "shapeFlags": [],
+      "displayTriangles": 7474,
+      "volumeRatio": 0.98945,
       "bounds": [
         [
           -0.0085836,
@@ -51595,11 +51569,9 @@
         0.009463
       ],
       "axisRatio": 6.956,
-      "shapeFlags": [
-        "体积变化过大"
-      ],
-      "displayTriangles": 7422,
-      "volumeRatio": 1.0,
+      "shapeFlags": [],
+      "displayTriangles": 6894,
+      "volumeRatio": 0.94898,
       "bounds": [
         [
           -0.0008486,
@@ -51655,11 +51627,9 @@
         0.010115
       ],
       "axisRatio": 7.059,
-      "shapeFlags": [
-        "体积变化过大"
-      ],
-      "displayTriangles": 7448,
-      "volumeRatio": 1.0,
+      "shapeFlags": [],
+      "displayTriangles": 6768,
+      "volumeRatio": 0.94967,
       "bounds": [
         [
           -0.0201456,
@@ -64402,14 +64372,14 @@
         "FMA38563"
       ],
       "maxVertices": 11089,
-      "triangles": 90498,
-      "glbBytes": 1094712,
-      "glbSha256": "655526273d640a6f8034c4b4cce7bfab9873a9d8652df762863991426850d7c8",
+      "triangles": 90974,
+      "glbBytes": 1100428,
+      "glbSha256": "661ab213f9bd0e995d5f1e08414c304627680292fffebe1cd3a4184dc6da4a1d",
       "packed": true,
       "locality": true,
-      "bytes": 570304,
-      "sha256": "041cfb097f1c80e46d8c23507d76ae1f46403d037077f2480e9e8a73728a4e00",
-      "key": "anatomy/v1/041cfb097f1c80e46d8c23507d76ae1f46403d037077f2480e9e8a73728a4e00.glb.pack.gz"
+      "bytes": 572799,
+      "sha256": "cfb9043025281f1befcb55f2492cedf57ded0110ed0f2320333eae0b9f870306",
+      "key": "anatomy/v1/cfb9043025281f1befcb55f2492cedf57ded0110ed0f2320333eae0b9f870306.glb.pack.gz"
     },
     {
       "id": "arm-left-muscle-deep-source-FMA13415",
@@ -64477,14 +64447,14 @@
         "FMA38620"
       ],
       "maxVertices": 6034,
-      "triangles": 98007,
-      "glbBytes": 1183952,
-      "glbSha256": "84536fd00e3d2421cf10617f68cdef7e40b36e5ea43ddc49e4653902e7c83b0f",
+      "triangles": 100952,
+      "glbBytes": 1218852,
+      "glbSha256": "2338e407ed3f364a80d9a723a77a8370b790130239f94699104b6a3e63c75702",
       "packed": true,
       "locality": true,
-      "bytes": 632434,
-      "sha256": "e7c83f7d98d3b120383ed8a6acd709e98a2c7f551bfee3800f6882d0a5e212a4",
-      "key": "anatomy/v1/e7c83f7d98d3b120383ed8a6acd709e98a2c7f551bfee3800f6882d0a5e212a4.glb.pack.gz"
+      "bytes": 650433,
+      "sha256": "d0a7a8a6a5d37040b206fc6321f5049d625933282af7738d917602ddffdf83e6",
+      "key": "anatomy/v1/d0a7a8a6a5d37040b206fc6321f5049d625933282af7738d917602ddffdf83e6.glb.pack.gz"
     },
     {
       "id": "arm-left-muscle-superficial-source-FMA34681",
@@ -64672,14 +64642,14 @@
         "FMA38562"
       ],
       "maxVertices": 11306,
-      "triangles": 90778,
-      "glbBytes": 1098296,
-      "glbSha256": "8ae2d27ee7ac76109028353d95e3482724d11e63b527fb9de0a405f4b891acd1",
+      "triangles": 91234,
+      "glbBytes": 1103768,
+      "glbSha256": "513d4f5c1ee37d3b3fa1055776f8ffc0078555316eae275358762325c446b05c",
       "packed": true,
       "locality": true,
-      "bytes": 572999,
-      "sha256": "472525e3c57d34df353b256ab13df8ee9c7876428fb9a3a64f2ca1b9a6fcca59",
-      "key": "anatomy/v1/472525e3c57d34df353b256ab13df8ee9c7876428fb9a3a64f2ca1b9a6fcca59.glb.pack.gz"
+      "bytes": 575324,
+      "sha256": "5acfe766e5d51ab9fa21c5ee62924cda6eb6124064a9219e018ac1ea2268b809",
+      "key": "anatomy/v1/5acfe766e5d51ab9fa21c5ee62924cda6eb6124064a9219e018ac1ea2268b809.glb.pack.gz"
     },
     {
       "id": "arm-right-muscle-deep-source-FMA13414",
@@ -64747,14 +64717,14 @@
         "FMA38619"
       ],
       "maxVertices": 5965,
-      "triangles": 99718,
-      "glbBytes": 1203988,
-      "glbSha256": "4f496d5eef390f745219132ddad9f0264242e92c2a1a18834649f05479a39739",
+      "triangles": 101306,
+      "glbBytes": 1223068,
+      "glbSha256": "268ac1725e73b6c4674414ff4387fc9d819aca33e2ba0026446bde0e675a15cf",
       "packed": true,
       "locality": true,
-      "bytes": 625297,
-      "sha256": "0b505f045c3d6597ce5e264f8a2ac16b80e89834195154019775001c9ec16ade",
-      "key": "anatomy/v1/0b505f045c3d6597ce5e264f8a2ac16b80e89834195154019775001c9ec16ade.glb.pack.gz"
+      "bytes": 638041,
+      "sha256": "ca99f8a17b1b8cb7427ed1909dad305ff50171d885e965ecf91a83a14ef8065e",
+      "key": "anatomy/v1/ca99f8a17b1b8cb7427ed1909dad305ff50171d885e965ecf91a83a14ef8065e.glb.pack.gz"
     },
     {
       "id": "arm-right-muscle-superficial-source-FMA34680",
@@ -64889,15 +64859,15 @@
         "FMA71443",
         "FMA77179"
       ],
-      "maxVertices": 11018,
-      "triangles": 43794,
-      "glbBytes": 531124,
-      "glbSha256": "363fcb5bb9589ef9cc5dc5439fab3d05deeab5f6829e6cf21649224ec1821ce0",
+      "maxVertices": 10485,
+      "triangles": 45342,
+      "glbBytes": 549128,
+      "glbSha256": "b563847008e1a2810763564455c669e1a764767ccd92a080f3a3df0b37d806f3",
       "packed": true,
       "locality": true,
-      "bytes": 241981,
-      "sha256": "c83c9d8a6889d2df1282c6a736e423e70195f46aa3710872305a91d5d8f3ccdf",
-      "key": "anatomy/v1/c83c9d8a6889d2df1282c6a736e423e70195f46aa3710872305a91d5d8f3ccdf.glb.pack.gz"
+      "bytes": 305589,
+      "sha256": "0ddd0f94475cb06b0e17becd23aea33c5fa7f2db40e0c2004bbfd31617f9b102",
+      "key": "anatomy/v1/0ddd0f94475cb06b0e17becd23aea33c5fa7f2db40e0c2004bbfd31617f9b102.glb.pack.gz"
     },
     {
       "id": "back-both-muscle-deep-source-FMA22850",
@@ -64949,14 +64919,14 @@
         "FMA22891"
       ],
       "maxVertices": 12205,
-      "triangles": 112802,
-      "glbBytes": 1360544,
-      "glbSha256": "f65d9aea43faa89b825f5b3da64c70d603b2a2f9f2b8778efc44c6b557137266",
+      "triangles": 112898,
+      "glbBytes": 1362176,
+      "glbSha256": "f708e478b5dd8d4a901d5d406439f98b5bca7eb9e1d8462bbbee95d5cfa3fcd9",
       "packed": true,
       "locality": true,
-      "bytes": 756246,
-      "sha256": "741e3d4a682aa8b22887ac2a965207dc0cb95697a20ce1c25b660e2e18bca30d",
-      "key": "anatomy/v1/741e3d4a682aa8b22887ac2a965207dc0cb95697a20ce1c25b660e2e18bca30d.glb.pack.gz"
+      "bytes": 758085,
+      "sha256": "67fcfef51c56c5b8f4ac03730a58031054aecd3037264fe6f6608155910edae9",
+      "key": "anatomy/v1/67fcfef51c56c5b8f4ac03730a58031054aecd3037264fe6f6608155910edae9.glb.pack.gz"
     },
     {
       "id": "back-left-muscle-deep-display-FMA23090",
@@ -64970,14 +64940,14 @@
         "FMA81753"
       ],
       "maxVertices": 2416,
-      "triangles": 8372,
-      "glbBytes": 101524,
-      "glbSha256": "1bbe2db94fe7f75adadb55001ef4844b748283ed15a6ebfabea187b92b59a503",
+      "triangles": 8644,
+      "glbBytes": 104248,
+      "glbSha256": "420073dcf700b34172c36c67f70ee208edbf5f3ef2076143da2d20667296790b",
       "packed": true,
       "locality": true,
-      "bytes": 53897,
-      "sha256": "9f91091e49968edea6c753e1e9205726aa0ef440a9585eeb9fcf34728858d61f",
-      "key": "anatomy/v1/9f91091e49968edea6c753e1e9205726aa0ef440a9585eeb9fcf34728858d61f.glb.pack.gz"
+      "bytes": 56465,
+      "sha256": "47f367bdb50dfe1e6a96dc20c4b2db34f88c92fe7653d08f69cd18f25a6981c7",
+      "key": "anatomy/v1/47f367bdb50dfe1e6a96dc20c4b2db34f88c92fe7653d08f69cd18f25a6981c7.glb.pack.gz"
     },
     {
       "id": "back-left-muscle-deep-source-FMA22727",
@@ -65087,19 +65057,38 @@
         "FMA22872",
         "FMA22874",
         "FMA22876",
-        "FMA22890",
+        "FMA22890"
+      ],
+      "maxVertices": 12155,
+      "triangles": 110456,
+      "glbBytes": 1333304,
+      "glbSha256": "6d40ad7b524def815c43dd6c9ef305b6915bc65d8b94488694a09c0b3b3b521b",
+      "packed": true,
+      "locality": true,
+      "bytes": 729336,
+      "sha256": "e07aa65780ae62ddac9955a3a3a440f600631e0adb1d42a738e3a12cb7688976",
+      "key": "anatomy/v1/e07aa65780ae62ddac9955a3a3a440f600631e0adb1d42a738e3a12cb7688976.glb.pack.gz"
+    },
+    {
+      "id": "back-right-muscle-deep-display-FMA23089",
+      "region": "back",
+      "side": "right",
+      "layer": "muscle",
+      "depth": "deep",
+      "version": "display",
+      "parts": [
         "FMA23089",
         "FMA81752"
       ],
-      "maxVertices": 12155,
-      "triangles": 114904,
-      "glbBytes": 1387080,
-      "glbSha256": "363154c36ece1e4f38212c3fce5cfbdfd4fd5b08fa817ba96fab241295f8b61a",
+      "maxVertices": 2365,
+      "triangles": 8434,
+      "glbBytes": 101632,
+      "glbSha256": "90872b753cd1e1b634e6e199d9152c58a288ad0256149b9625269e614a535746",
       "packed": true,
       "locality": true,
-      "bytes": 754131,
-      "sha256": "77b5c8a83ab6c880dd4393eef71e4c04b03d395935e50b5fd48bc709af68e0c0",
-      "key": "anatomy/v1/77b5c8a83ab6c880dd4393eef71e4c04b03d395935e50b5fd48bc709af68e0c0.glb.pack.gz"
+      "bytes": 57841,
+      "sha256": "76d92184928eb41a9d58df9a936c573e1be2b99e61715884625534f7c7dfd378",
+      "key": "anatomy/v1/76d92184928eb41a9d58df9a936c573e1be2b99e61715884625534f7c7dfd378.glb.pack.gz"
     },
     {
       "id": "back-right-muscle-deep-source-FMA22726",
@@ -66987,14 +66976,14 @@
         "FMA46293"
       ],
       "maxVertices": 8040,
-      "triangles": 42524,
-      "glbBytes": 513536,
-      "glbSha256": "e3ecbb9836f5f1670a674bad83305ea55e79ae6e8fdf7447a5e6e9a08cd00025",
+      "triangles": 42934,
+      "glbBytes": 518432,
+      "glbSha256": "05bdb3a518b8dac023a113d018215afc190a3907c20b5e954e361ffdbf971aa2",
       "packed": true,
       "locality": true,
-      "bytes": 280264,
-      "sha256": "0e724f32acf8e61b42fc18ce3c03c3027172062e0e5e3cfaf71c6c9c00a28e24",
-      "key": "anatomy/v1/0e724f32acf8e61b42fc18ce3c03c3027172062e0e5e3cfaf71c6c9c00a28e24.glb.pack.gz"
+      "bytes": 284119,
+      "sha256": "29208919d53a963bf054886f2e6c4bcdc008e657f358212f334699d343599da5",
+      "key": "anatomy/v1/29208919d53a963bf054886f2e6c4bcdc008e657f358212f334699d343599da5.glb.pack.gz"
     },
     {
       "id": "neck-left-muscle-superficial-source-FMA13347",
@@ -67094,14 +67083,14 @@
         "FMA46326"
       ],
       "maxVertices": 3075,
-      "triangles": 34651,
-      "glbBytes": 423496,
-      "glbSha256": "e7d6b153e44c6ff6d051cd7c1c3e72d16bb976b4ab21bc7f1a311854ae3c6d05",
+      "triangles": 34914,
+      "glbBytes": 426596,
+      "glbSha256": "794804062c354a2937f538cb6874db39889024f1449fea723ae0e1156b6c8a05",
       "packed": true,
       "locality": true,
-      "bytes": 230268,
-      "sha256": "b2eacf1629a708fbb891b8d77c573819746c6a63d6c03619f7c95eeddcf17c93",
-      "key": "anatomy/v1/b2eacf1629a708fbb891b8d77c573819746c6a63d6c03619f7c95eeddcf17c93.glb.pack.gz"
+      "bytes": 232560,
+      "sha256": "bb97993ccd62f435a75cac327d1ee4098bcbbff3520890b9b4c92d87d6a40a21",
+      "key": "anatomy/v1/bb97993ccd62f435a75cac327d1ee4098bcbbff3520890b9b4c92d87d6a40a21.glb.pack.gz"
     },
     {
       "id": "neck-right-muscle-deep-source-FMA13350",
@@ -67152,14 +67141,14 @@
         "FMA46292"
       ],
       "maxVertices": 8662,
-      "triangles": 44314,
-      "glbBytes": 534912,
-      "glbSha256": "d22c5c43cdb92d8c23708c6dec0b9450a1ecd2ca11f52c54622e87faa33166f9",
+      "triangles": 44972,
+      "glbBytes": 542812,
+      "glbSha256": "929c7497fbe04d710d8855b8149c04f2ebd44f9a1b236e5976be23316d61c2d2",
       "packed": true,
       "locality": true,
-      "bytes": 284077,
-      "sha256": "ac997abe15e3c4509bab02cfb7ae55537c876bbd436fd2c042dacc2b50f87f00",
-      "key": "anatomy/v1/ac997abe15e3c4509bab02cfb7ae55537c876bbd436fd2c042dacc2b50f87f00.glb.pack.gz"
+      "bytes": 289065,
+      "sha256": "6914552a2130ff0d2b21147586697952db8d26b233b4f01336b352ca14d3f02d",
+      "key": "anatomy/v1/6914552a2130ff0d2b21147586697952db8d26b233b4f01336b352ca14d3f02d.glb.pack.gz"
     },
     {
       "id": "neck-right-muscle-superficial-source-FMA13346",
@@ -68188,20 +68177,19 @@
       "side": "both",
       "layer": "muscle",
       "depth": "deep",
-      "version": "shared",
+      "version": "display",
       "parts": [
         "FMA9757"
       ],
-      "maxVertices": 89830,
-      "triangles": 179642,
-      "glbBytes": 3234512,
-      "glbSha256": "fda09fb843dc8b912404c8bfd1ea94128fe3524b85f0e313da90fd14110299d7",
+      "maxVertices": 90991,
+      "triangles": 182134,
+      "glbBytes": 3278348,
+      "glbSha256": "a6a87f9c97cc9d96df1c956460ed358e25afac207da228a2e140097dc0f98367",
       "packed": true,
       "locality": false,
-      "bytes": 1201605,
-      "sha256": "651a6e7a47c9d2270b5b484ae1581c77bafd09b03e39b751247e208fffb2e424",
-      "key": "anatomy/v1/651a6e7a47c9d2270b5b484ae1581c77bafd09b03e39b751247e208fffb2e424.glb.pack.gz",
-      "sameSurfaces": true
+      "bytes": 1102797,
+      "sha256": "d804836eca9f364a15ae1126b3e8b9d2d87d4bfc087f5171be4ce7f3a1f379d5",
+      "key": "anatomy/v1/d804836eca9f364a15ae1126b3e8b9d2d87d4bfc087f5171be4ce7f3a1f379d5.glb.pack.gz"
     },
     {
       "id": "thorax-both-muscle-deep-display-FMA9758",
@@ -68223,6 +68211,26 @@
       "sha256": "3829f85f8efa6aac2921ab6c3e3905b8f2a4c2e761dc935b9e4255d5ae06d109",
       "key": "anatomy/v1/3829f85f8efa6aac2921ab6c3e3905b8f2a4c2e761dc935b9e4255d5ae06d109.glb.pack.gz",
       "sameSurfaces": true
+    },
+    {
+      "id": "thorax-both-muscle-deep-source-FMA9757",
+      "region": "thorax",
+      "side": "both",
+      "layer": "muscle",
+      "depth": "deep",
+      "version": "source",
+      "parts": [
+        "FMA9757"
+      ],
+      "maxVertices": 89830,
+      "triangles": 179642,
+      "glbBytes": 3234512,
+      "glbSha256": "fda09fb843dc8b912404c8bfd1ea94128fe3524b85f0e313da90fd14110299d7",
+      "packed": true,
+      "locality": false,
+      "bytes": 1201605,
+      "sha256": "651a6e7a47c9d2270b5b484ae1581c77bafd09b03e39b751247e208fffb2e424",
+      "key": "anatomy/v1/651a6e7a47c9d2270b5b484ae1581c77bafd09b03e39b751247e208fffb2e424.glb.pack.gz"
     },
     {
       "id": "thorax-both-muscle-superficial-display-FMA9756",
@@ -68907,14 +68915,14 @@
         "FMA46672"
       ],
       "maxVertices": 12560,
-      "triangles": 111271,
-      "glbBytes": 1341456,
-      "glbSha256": "eb4af93ccf49fd23dc63eb5a1bdb779aa50799788ca58c2e3214dbada15c11e1",
+      "triangles": 110743,
+      "glbBytes": 1335120,
+      "glbSha256": "1a1e2bb3e85b7ded3ac1fab82415547f69f57af03ed69318cf0637d10d72c662",
       "packed": true,
       "locality": true,
-      "bytes": 672862,
-      "sha256": "bda6a10d47e2b3637456f18beb74ae1631125341ac195c868a94ea02c7e510eb",
-      "key": "anatomy/v1/bda6a10d47e2b3637456f18beb74ae1631125341ac195c868a94ea02c7e510eb.glb.pack.gz"
+      "bytes": 665726,
+      "sha256": "92036b15524115ebd9892d56f01eb9300da47213a899d2f334dfe6c5f288eeb3",
+      "key": "anatomy/v1/92036b15524115ebd9892d56f01eb9300da47213a899d2f334dfe6c5f288eeb3.glb.pack.gz"
     },
     {
       "id": "throat-left-muscle-deep-display-FMA46702",
@@ -69249,14 +69257,14 @@
         "FMA46669"
       ],
       "maxVertices": 12403,
-      "triangles": 113078,
-      "glbBytes": 1363880,
-      "glbSha256": "01e5fc1e212cb37c62bfe93f1abee3a9f6086aed5074c95e97aaee017c0561af",
+      "triangles": 112398,
+      "glbBytes": 1355720,
+      "glbSha256": "a9ac1c0fb23ffdace8d6ab6cae7090cb9e850fe4fbe8bf1e80ce02fd8f453360",
       "packed": true,
       "locality": true,
-      "bytes": 709748,
-      "sha256": "3ff86f6872075c177022afa491d6d71492c9a312519fa533e8b89050aa05adb8",
-      "key": "anatomy/v1/3ff86f6872075c177022afa491d6d71492c9a312519fa533e8b89050aa05adb8.glb.pack.gz"
+      "bytes": 704476,
+      "sha256": "efa0283f82b7af0a2d935e6178b346a75523e1c4a99c6438fdd107b590dc43ff",
+      "key": "anatomy/v1/efa0283f82b7af0a2d935e6178b346a75523e1c4a99c6438fdd107b590dc43ff.glb.pack.gz"
     },
     {
       "id": "throat-right-muscle-deep-display-FMA46671",
@@ -69273,14 +69281,14 @@
         "FMA46731"
       ],
       "maxVertices": 18631,
-      "triangles": 74786,
-      "glbBytes": 900524,
-      "glbSha256": "0ad952e3e739c102ff067d83b5d0f5218c93063a3f4dae45763c91fad93aa7a1",
+      "triangles": 74666,
+      "glbBytes": 899084,
+      "glbSha256": "b008845de777b7995d56f228a6cc515642e128ce5aefd4197e7275b204a66219",
       "packed": true,
       "locality": true,
-      "bytes": 469668,
-      "sha256": "d653654535147db3342ddd5cdb68c7bda12968ad806bbc0d20e748caa5ab580a",
-      "key": "anatomy/v1/d653654535147db3342ddd5cdb68c7bda12968ad806bbc0d20e748caa5ab580a.glb.pack.gz"
+      "bytes": 466577,
+      "sha256": "a81df2e4e0a89c499683f3ca77a881b71dd22c4aee3bbdda18754ebd50d51712",
+      "key": "anatomy/v1/a81df2e4e0a89c499683f3ca77a881b71dd22c4aee3bbdda18754ebd50d51712.glb.pack.gz"
     },
     {
       "id": "throat-right-muscle-deep-source-FMA46577",
