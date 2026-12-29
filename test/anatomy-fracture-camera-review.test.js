@@ -84,6 +84,19 @@ test('plateau fixation retains the femur, patella and meniscus at both ends',()=
   checkEndpoints('fx-tibial-plateau-plate',['UM1','UM4','UM8']);
 });
 
+test('plateau meniscus remains stable between elevation, graft, temporary wire and reduction',()=>{
+  const board=JSON.parse(readFileSync(new URL('../content/anatomy/fractures/fx-tibial-plateau-plate.json',import.meta.url)));
+  const rig=fractureRig(board,sources);
+  for(const boundary of [8,9,10,9,8]) {
+    for(const [n,t] of [[boundary,.98],[boundary,1],[boundary+1,0],[boundary+1,.035]]) {
+      rig.pose(board.shots[n-1],t,true);
+      const m=rig.scene.getObjectByName('UM8');
+      assert.equal(m.visible,true);
+      assert.equal(m.material.opacity,m.userData.baseAlpha);
+    }
+  }
+});
+
 test('patellar attachments remain visible through localization and fade once before access',()=>{
   const board=JSON.parse(readFileSync(new URL('../content/anatomy/fractures/fx-patella-tension-band.json',import.meta.url)));
   const rig=fractureRig(board,sources);

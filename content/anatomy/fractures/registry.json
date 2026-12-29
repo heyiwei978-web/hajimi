@@ -928,7 +928,7 @@
         },
         "endpointReview": {
           "sampleCount": 2096,
-          "pairSamples": 169760,
+          "pairSamples": 169792,
           "counts": {
             "expected": 10393,
             "baseline": 0,
@@ -937,10 +937,39 @@
           },
           "hz": 24,
           "extraSamples": 3742,
-          "extraPairs": 138748,
-          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/endpoint-review/"
+          "extraPairs": 138780,
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/continuous-review/"
         },
         "cameraReview": {
+          "shots": [
+            1,
+            8,
+            9,
+            10,
+            11,
+            22
+          ],
+          "note": "第 1、22 镜休止时保留股骨、髌骨和半月板。第 8–11 镜连续显示半月板，抬升、植骨、临时固定、复位之间不再反复隐现。",
+          "fps": [
+            56.93,
+            57.212
+          ],
+          "maxIntervalMs": [
+            559.1,
+            172
+          ],
+          "screenshots": [
+            73,
+            73
+          ],
+          "videoFrames": 2249,
+          "cameraSamplingHz": 120,
+          "comparison": "镜号、取景中心单步位移前后峰值、二阶差分前后峰值，均为当前取景高度百分比。",
+          "comparisonRows": [],
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/camera-continuous/",
+          "fileSuffix": "连续复核版"
+        },
+        "previousCameraReview": {
           "shots": [
             1,
             22
@@ -963,6 +992,20 @@
           "comparison": "镜号、取景中心单步位移前后峰值、二阶差分前后峰值，均为当前取景高度百分比。",
           "comparisonRows": [],
           "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/camera-review/"
+        },
+        "previousEndpointReview": {
+          "sampleCount": 2096,
+          "pairSamples": 169760,
+          "counts": {
+            "expected": 10393,
+            "baseline": 0,
+            "unclassified": 0,
+            "abnormal": 0
+          },
+          "hz": 24,
+          "extraSamples": 3742,
+          "extraPairs": 138748,
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/endpoint-review/"
         }
       },
       "blockers": [
@@ -2779,7 +2822,7 @@
         }
       ],
       "checks": {
-        "ci": "草稿 #283 提交 68ac739d 的 Vercel success。目标分支不触发主干 CI，未标完成。",
+        "ci": "草稿 #283 提交 b7cf2412 的 Vercel success。目标分支不触发主干 CI，未标完成。",
         "geometry": {
           "sampleCount": 1901,
           "pairSamples": 236998,
