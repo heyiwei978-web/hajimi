@@ -105,12 +105,13 @@ export async function start(url, model) {
     const {time: t, index, fraction} = frame(elapsed);
     const shot = shots[index];
     time = t;
+    const part = shot.second && fraction*shot.seconds >= shot.second.at ? shot.second : shot;
+    if ($('shotTitle').textContent !== part.title) $('shotTitle').textContent = part.title;
     if (current !== index) {
       buttons[current]?.removeAttribute('aria-current');
       current = index;
       buttons[index].setAttribute('aria-current', 'step');
       $('shotCount').textContent = pad(index + 1) + ' / ' + pad(shots.length);
-      $('shotTitle').textContent = shot.title;
       $('shotMode').textContent = (shot.note || board.mode) + ' · 非患者模型';
       for (const part of [dialog.querySelector('.movie-heading'), $('caption')]) {
         part.classList.remove('enter');
@@ -125,13 +126,14 @@ export async function start(url, model) {
       $('nextShot').disabled = index === shots.length - 1;
       if (!mobile.matches || expanded()) reveal();
     }
-    const comma = shot.caption.indexOf('，');
-    const phrase = animation && comma > 0 && fraction < .33 ? shot.caption.slice(0,comma) : shot.caption;
+    const comma = part.caption.indexOf('，');
+    const progress = (fraction*shot.seconds-(part.at || 0))/(shot.seconds-(part.at || 0));
+    const phrase = animation && comma > 0 && progress < .33 ? part.caption.slice(0,comma) : part.caption;
     if ($('caption').textContent !== phrase) $('caption').textContent = phrase;
     if (fallback) status.textContent = '三维画面不可用 · 文字分镜\n' + shot.action + '\n' + shot.labels.map(row => row[0]).join('  ·  ');
     scrub.value = time;
     $('nowTime').textContent = stamp(time);
-    scrub.setAttribute('aria-valuetext', stamp(time) + ' ' + shot.title);
+    scrub.setAttribute('aria-valuetext', stamp(time) + ' ' + part.title);
     stage?.draw(shot, fraction, Boolean(animation), compare);
   }
   function syncPlay() {

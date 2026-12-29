@@ -32,7 +32,15 @@ function publishViewer(emit) {
   const studio = emit('studio.js', read('../js/anatomy-studio.mjs')
     .replace('./anatomy-materials.mjs', surface)
     .replace("from 'three'", "from '" + three + "'"));
+  const tissue = emit('tissue.js', read('../js/anatomy-tissue.mjs')
+    .replace("from 'three'", "from '" + three + "'"));
+  const exposure = emit('exposure.js', read('../js/anatomy-exposure.mjs')
+    .replace('./anatomy-tissue.mjs', tissue)
+    .replace('./anatomy-instruments.mjs', instruments)
+    .replace('./anatomy-studio.mjs', studio)
+    .replace("from 'three'", "from '" + three + "'"));
   const stage = emit('stage.js', read('../js/anatomy-stage.mjs')
+    .replace('./anatomy-exposure.mjs', exposure)
     .replace('./anatomy-instruments.mjs', instruments)
     .replace('./anatomy-studio.mjs', studio)
     .replace('./anatomy-viewer.mjs', viewer)

@@ -4,6 +4,7 @@ import {gunzipSync} from 'node:zlib';
 import {before, test} from 'node:test';
 import {Box3, Frustum, Matrix4, OrthographicCamera, Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {createExposure, exposureState} from '../js/anatomy-exposure.mjs';
 import {timeline} from '../js/anatomy-player.mjs';
 import {assembly, cameraFrame, sample, travel} from '../js/anatomy-stage.mjs';
 
@@ -41,12 +42,12 @@ test('THA 按分镜时长而非参考视频的时间点定位，任意拖动都�
   const {duration, starts, frame} = timeline(shots);
   assert.equal(board.review, 'pending');
   assert.equal(board.pending.length, 5);
-  assert.deepEqual(shots.map(s => s.seconds), [3.25,3.5,3.25,3.5,3.5,3.5,3.75,3.75,3.75,3.25,4,4,4,4,3.75,4,4,4,3.75,4,3.75,3.25,3.75,3.75]);
-  assert.equal(duration, 89);
+  assert.deepEqual(shots.map(s => s.seconds), [3.25,3.5,3.25,3.5,3.5,3.5,7,4,4,3.25,4,4,4,4,3.75,4,4,4,3.75,4,3.75,3.25,3.75,3.75]);
+  assert.equal(duration, 92.75);
   assert.equal(frame(-1).time, 0);
-  assert.deepEqual(frame(150), {index:23, time:89, fraction:1});
+  assert.deepEqual(frame(150), {index:23, time:92.75, fraction:1});
   assert.equal(shots[22].reference, '02:18');
-  assert.equal(starts[22], 81.5);
+  assert.equal(starts[22], 85.25);
   assert.deepEqual(shots[4].labels.map(mark => mark[0]), ['股神经','股动脉','股静脉']);
   assert.ok(shots[4].labels.every(([,p], i, rows) => i === 0 || p[0] > rows[i-1][1][0]));
   const ids = new Set(board.nodes.map(n => n.id));
@@ -312,4 +313,84 @@ test('1 倍速讲解收尾半秒内，默认双机位的画面漂移不超过每
       previous = points;
     }
   }
+});
+
+test('显露四段使用同一秒表，刀尖前方与钝分离前方都保持闭合', () => {
+  const {starts} = timeline(shots);
+  assert.deepEqual([starts[6],starts[6]+shots[6].second.at,starts[7],starts[8],starts[9]],
+    [20.5,24.5,27.5,31.5,35.5]);
+  assert.deepEqual(shots.slice(6,9).map(s=>s.exposure), [0,7,11]);
+  for (let i = 0; i <= 360; ++i) {
+    const state = exposureState(i/24);
+    for (const name of ['skin','fat','fascia']) {
+      assert.equal(state.lip(state[name],1)[name],0);
+      assert.equal(state.lip(state[name]-3,-1)[name],0);
+    }
+    assert.equal(state.cap(state.capsule),0);
+    assert.equal(state.cap(state.capsule-1),0);
+    if (state.t < 7.52) assert.equal(state.lip(11,1).compression,0);
+    if (state.t >= 10) assert.ok(state.lip(0,1).skin>40);
+  }
+  assert.equal(exposureState(5.59).lift,1);
+  assert.equal(exposureState(5.59).lip(12,-1).fascia,0);
+  assert.ok(exposureState(6.5).lip(12,-1).fascia>10);
+  assert.ok(exposureState(10).lip(11,1).compression > exposureState(10).lip(11,-1).compression);
+  assert.equal(exposureState(11).cap(1),0);
+  assert.ok(exposureState(14.2).cap(1)>19);
+});
+
+test('显露层有独立的切缘与厚度，器械、真实股骨和血管神经可逆定位', () => {
+  const femur = node('diseased').surfaces[0].mesh.geometry;
+  const original = femur.attributes.position.array.slice();
+  const {root,update} = createExposure(board,sources,femur);
+  const mesh = name => root.getObjectByName(name);
+  const pos = name => mesh(name).geometry.attributes.position;
+  function snapshot(t) {
+    update(t);
+    root.updateMatrixWorld(true);
+    return root.children.filter(n=>n.name).map(n=>[
+      n.name,n.visible,n.matrixWorld.toArray(),n.geometry?.attributes.position.array.slice()
+    ]);
+  }
+  const frames = [1.44,3.7,4.8,5.58,6.1,7.89,9.12,10.5,11.31,12.76,14.5].map(t=>[t,snapshot(t)]);
+  for (const [t,expected] of frames.reverse()) assert.deepEqual(snapshot(t),expected);
+  assert.deepEqual(femur.attributes.position.array,original);
+  assert.deepEqual(pos('UM1').count,femur.attributes.position.count);
+  for (const id of ['NRFE','ARFA','VEFV']) {
+    const source = sources.get(id).attributes.position;
+    for(let i=0;i<source.count;i++) {
+      const world = new Vector3().fromBufferAttribute(pos(id),i).applyMatrix4(root.matrixWorld);
+      assert.ok(world.distanceTo(new Vector3().fromBufferAttribute(source,i))<.0002);
+    }
+  }
+  update(1.52);
+  assert.equal(mesh('scalpel').position.y,exposureState(1.52).skin);
+  assert.ok(mesh('scalpel').visible);
+  update(5.59);
+  assert.ok(mesh('forceps').visible);
+  assert.ok(mesh('forceps').position.z>74);
+  update(9);
+  for (const s of [-1,1]) {
+    const y = mesh('hook'+s).position.y;
+    const anchor = 3+.11*y+s*exposureState(9).lip(y,s).muscle;
+    assert.equal(mesh('hook'+s).position.x,anchor);
+  }
+  update(15,true,true);
+  for(const layer of ['skin','fat','fascia','muscle','capsule']) {
+    for (const side of ['+','-']) {
+      const m = mesh(layer+side);
+      assert.ok(m.visible);
+      const p = m.geometry.attributes.position;
+      assert.ok(p.array.every(Number.isFinite));
+      assert.ok(m.geometry.attributes.normal.array.every(Number.isFinite));
+      const depth = new Vector3().fromBufferAttribute(p,0).distanceTo(new Vector3().fromBufferAttribute(p,6));
+      if (layer==='skin') assert.ok(depth>2 && depth<3);
+      if (layer==='capsule') assert.ok(depth>3 && depth<5);
+      if (layer==='fat') assert.ok(depth>6);
+    }
+  }
+  const final = pos('capsule+').array.slice();
+  update(0);
+  update(15);
+  assert.deepEqual(pos('capsule+').array,final);
 });
