@@ -54,3 +54,28 @@ test('the three hip channels release the camera on drill and suture exchange',()
     [21,'closeSkin',.82,.29,[.36,.64]]
   ]);
 });
+
+test('the femoral locking view does not snap to the next drill or retracted aiming frame',()=>{
+  checkCase('fx-femoral-shaft-imn',[
+    [13,'proximalWire',.68,.04,[.10,.54]],
+    [14,'proximalLock',.15,.015,[.89]],
+    [15,'distalWire',4,.16,[.38]]
+  ]);
+});
+
+function checkEndpoints(id,parts) {
+  const board=JSON.parse(readFileSync(new URL('../content/anatomy/fractures/'+id+'.json',import.meta.url)));
+  const rig=fractureRig(board,sources);
+  for(const [i,f] of [[0,0],[-1,1],[-1,.939],[0,.015],[-1,.999],[0,0]]) {
+    rig.pose(board.shots.at(i),f,true);
+    for(const name of parts) {
+      const m=rig.scene.getObjectByName(name);
+      assert.equal(m.visible,true);
+      assert.equal(m.material.opacity,m.userData.baseAlpha);
+    }
+  }
+}
+
+test('shaft nailing keeps the adjacent knee in the paused reference and final frames',()=>{
+  checkEndpoints('fx-femoral-shaft-imn',['UM2','UM3','UM4']);
+});

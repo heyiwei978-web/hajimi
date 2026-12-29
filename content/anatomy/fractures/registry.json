@@ -606,7 +606,70 @@
           ],
           "evidence": "docs/anatomy-fractures/fx-femoral-shaft-imn/tha-regression/"
         },
-        "videoCheck": "桌面教学预览 2,243 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
+        "videoCheck": "桌面教学预览 2,243 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。",
+        "endpointReview": {
+          "sampleCount": 1998,
+          "pairSamples": 96245,
+          "counts": {
+            "expected": 5532,
+            "baseline": 3996,
+            "unclassified": 0,
+            "abnormal": 0
+          },
+          "hz": 24,
+          "extraSamples": 1708,
+          "extraPairs": 59918,
+          "evidence": "docs/anatomy-fractures/fx-femoral-shaft-imn/endpoint-review/"
+        },
+        "cameraReview": {
+          "shots": [
+            1,
+            13,
+            14,
+            15,
+            22
+          ],
+          "note": "第 13–15 镜在瞄准、换钻和退架之间平滑释放跟拍。首尾两镜保留邻近膝部结构，末 0.4 秒不再淡出。姿态复核见 endpoint-review。",
+          "fps": [
+            59.973,
+            60
+          ],
+          "maxIntervalMs": [
+            52.5,
+            23.1
+          ],
+          "screenshots": [
+            57,
+            57
+          ],
+          "videoFrames": 2243,
+          "cameraSamplingHz": 120,
+          "comparison": "镜号、取景中心单步位移前后峰值、二阶差分前后峰值，均为当前取景高度百分比。",
+          "comparisonRows": [
+            [
+              13,
+              1.3557,
+              0.6349,
+              1.3958,
+              0.0241
+            ],
+            [
+              14,
+              0.1958,
+              0.1226,
+              0.2219,
+              0.0059
+            ],
+            [
+              15,
+              3.9092,
+              3.9092,
+              2.4791,
+              0.1433
+            ]
+          ],
+          "evidence": "docs/anatomy-fractures/fx-femoral-shaft-imn/camera-review/"
+        }
       },
       "blockers": [
         "医学审核待完成，需核对进钉点、是否扩髓、导针和锁定顺序、方向、长度及旋转判定。",

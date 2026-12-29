@@ -95,6 +95,16 @@ function switchSite(a,b) {
 // Follow a working tip, never an instantaneous switch of tools. The
 // envelope uses the absolute shot clock so a seek has the same framing.
 function trackingWeight(shots,current,t) {
+  // The proximal guide changes to a drill, while the distal view
+  // changes from a sightline to a moving wire. Avoid following the
+  // new instrument until it is on the same side of the guide.
+  if (current.stage==='proximalWire') {
+    return ramp(t,.1,.24)*ramp(Math.abs(t-.54),.018,.133);
+  }
+  if (current.stage==='proximalLock') return 1-ramp(t,.75,.89);
+  if (current.stage==='distalWire' && current.region==='circle') {
+    return ramp(Math.abs(t-.38),.024,.16);
+  }
   if (current.stage==='drill' && current.index==='all') {
     // Three guide channels. Release the lens before extraction and pick
     // up the next axis only after the drill has approached the cortex.

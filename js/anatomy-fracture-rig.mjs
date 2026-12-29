@@ -70,9 +70,11 @@ function windows(board,clock,stages) {
   if (!stages) return;
   return board.shots.filter(s=>stages.includes(s.stage)).map(s=>{
     const first=clock.elapsed(s,0),last=clock.elapsed(s,1);
-    // Keep the full foot in view when the initial or final frame is
-    // paused. Transitions into and out of the operative site stay eased.
-    if (board.fx.heel) return [first===0?-.4:first,last===clock.end?last+.42:last];
+    // Preserve the foot or adjacent knee at rest. Transitions into and
+    // out of the operative site still take their normal eased course.
+    if (board.fx.heel || board.fx.nail?.path) {
+      return [first===0?-.4:first,last===clock.end?last+.42:last];
+    }
     return [first,last];
   });
 }
