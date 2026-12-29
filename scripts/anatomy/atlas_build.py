@@ -210,7 +210,7 @@ def build(source, archive, stages, output):
     print("Pinned sources", len(parts), sum(len(m.faces) for m in raw.values()), flush=True)
     before = scan(parts, raw)
     print("Source surface contacts", sizes(before), flush=True)
-    models, rejected = solve(parts, raw, before)
+    models, rejected = solve(parts, raw, before, output / "cache")
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
     produce(parts, raw, models, output)
 

@@ -135,7 +135,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   const events = $('stageStatus'), info = $('modelInfo'), canvas = $('volume');
   const panel = canvas.closest('.ana-screen'), stage = panel.parentElement;
   const filter = $('filter'), orient = $('angle'), dialog = $('theatre');
-  const labels = {...layerNames, organ:'内脏', tendon:'肌腱', membrane:'膜', fascia:'筋膜'};
+  const labels = {...layerNames, cartilage:'软骨与椎间盘', organ:'内脏', tendon:'肌腱', membrane:'膜', fascia:'筋膜'};
   const state = {atlas:true, solo:false, opacity:new Map(), hidden:new Set(), labels:true, highlight:null,
     selected:null, reveal:false, pierce:false, teaching:false};
   const color = (layer, id) => {

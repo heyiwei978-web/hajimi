@@ -1,0 +1,87 @@
+// Recheck the exact transport bytes through the same decoder as WebGL.
+// Read-only network mode. No account credentials or writes to R2.
+import {createHash} from 'node:crypto';
+import {readFileSync, writeFileSync} from 'node:fs';
+import {join, resolve} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {regionalIndex} from '../anatomy-body.mjs';
+import {reorder} from '../../js/anatomy-transport.mjs';
+import {openBundle} from '../../js/anatomy-body.mjs';
+
+const sha = buf => createHash('sha256').update(buf).digest('hex');
+const read = file => JSON.parse(readFileSync(new URL('../../content/anatomy/' + file, import.meta.url)));
+const data = read('body/manifest.json');
+const {parts,packs} = regionalIndex(data, read('manifest.json'));
+const area = new Map(parts.map(p => [p.id,p.stage]));
+const output = resolve(process.argv[2]);
+const remote = process.argv.includes('--verify-remote');
+const index = sha(JSON.stringify(packs.map(p => p.sha256)));
+const head = Buffer.from(JSON.stringify(packs.map(p => [p.sha256,p.bytes])));
+const prefix = Buffer.alloc(8);
+prefix.write('ABA1');
+prefix.writeUInt32LE(head.length,4);
+const inventory = [];
+const chunks = [];
+const byStage = {};
+for (const entry of data.models) {
+  const {sha256,key,id,packed,locality,glbSha256,glbBytes,bytes,version} = entry;
+  const stage = area.get(entry.parts[0]);
+  if (!entry.parts.every(k => area.get(k) === stage)) throw new Error('Mixed stage pack ' + id);
+  if (!/^[a-z0-9-]+-FMA\d+$/.test(id)) throw new Error('Invalid pack ID');
+  const name = sha256 + '.glb.pack.gz';
+  const blob = readFileSync(join(output,'objects',name));
+  const source = readFileSync(join(output,id + '.glb'));
+  if (blob.length !== bytes || sha(blob) !== sha256 || source.length !== glbBytes ||
+      sha(source) !== glbSha256) throw new Error('Source or packed bytes changed ' + id);
+  const raw = gunzipSync(blob,{maxOutputLength:glbBytes});
+  const glb = packed ? Buffer.from(reorder(raw,true,locality)) : raw;
+  if (!source.equals(glb) || glb.readUInt32LE(8) !== glbBytes) throw new Error('GLB mismatch ' + id);
+  const doc = JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)));
+  if (!doc.asset.copyright.includes(data.credit) || doc.nodes.length !== entry.parts.length ||
+      doc.nodes.some((n,i) => n.name !== entry.parts[i] || n.mesh !== i || Object.keys(n).length !== 2) ||
+      doc.buffers.length !== 1 || doc.buffers[0].uri) throw new Error('Unexpected glTF node or source');
+  let count = 0;
+  for (const mesh of doc.meshes) {
+    const {attributes,indices} = mesh.primitives[0];
+    const position = doc.accessors[attributes.POSITION], faces = doc.accessors[indices];
+    if (!position.count || !faces.count || faces.count % 3 !== 0 || position.type !== 'VEC3' ||
+        ![5123,5125].includes(faces.componentType)) throw new Error('Invalid geometry');
+    const start = 28 + glb.readUInt32LE(12) + doc.bufferViews[faces.bufferView].byteOffset;
+    const stride = faces.componentType === 5123 ? 2 : 4;
+    for (let i=0; i<faces.count; i++) {
+      if (glb.readUIntLE(start+i*stride,stride) >= position.count) throw new Error('Index outside vertex array');
+    }
+    count += faces.count / 3;
+  }
+  if (count !== entry.triangles) throw new Error('Triangle mismatch ' + id);
+  const summary = byStage[stage] ||= {objects:0,bytes:0,sourceOnly:0,displayOnly:0,shared:0};
+  summary.objects++;
+  summary.bytes += bytes;
+  summary[version === 'shared' ? 'shared' : version+'Only'] += bytes;
+  chunks.push(blob);
+  inventory.push({stage,key,file:'objects/' + name,bytes,sha256,glbSha256,
+    contentType:'application/octet-stream',url:'https://assets.wdyxzl.icu/' + key});
+}
+
+const digest = sha(Buffer.concat([prefix,head,...chunks]));
+const bundle = 'atlas-' + digest.slice(0,16) + '.a3d';
+const file = readFileSync(join(output,bundle));
+if (sha(file) !== digest) throw new Error('Bundle digest mismatch');
+const blobs = await openBundle(new Blob([file]),packs);
+for (const [hash,blob] of blobs) {
+  if (sha(Buffer.from(await blob.arrayBuffer())) !== hash) throw new Error('Bundle slice mismatch');
+}
+const receipt = {index, bundle, sha256:digest, fileBytes:file.length, parts:parts.length, byStage,
+  count:inventory.length, bytes:chunks.reduce((n,b) => n+b.length,0)};
+console.log(JSON.stringify(receipt));
+writeFileSync(join(output,'r2-inventory.json'),JSON.stringify({...receipt,objects:inventory},null,2) + '\n');
+if (remote) {
+  for (const {key,bytes,url,sha256} of inventory) {
+    const response = await fetch(url,{redirect:'error',signal:AbortSignal.timeout(15000),
+      headers:{'Accept-Encoding':'identity'}});
+    if (response.status !== 200 || Number(response.headers.get('content-length')) !== bytes ||
+        sha(Buffer.from(await response.arrayBuffer())) !== sha256) throw new Error('R2 unverified ' + key);
+  }
+  writeFileSync(new URL('../../content/anatomy/body/r2-verification.json',import.meta.url),
+    JSON.stringify({index,checked:inventory.length},null,2) + '\n');
+}

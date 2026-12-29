@@ -39,18 +39,24 @@ def load(source, archive, regions):
     for k, _, fj in rows(inputs["isa_element_parts.txt"]):
         elements[k].append(fj)
     meshes, parts, used = {}, {}, set()
+    deferred = defaultdict(set)
     with zipfile.ZipFile(archive) as z:
         for region in regions:
             for record in table(region):
                 k = record["id"]
                 if not record["zh"] or k in parts or idx[k] != (record["representation"], record["en"]):
                     raise ValueError("Duplicate, unnamed or changed concept " + k)
-                if record["elements"].split(",") != elements[k] or not elements[k]:
-                    raise ValueError("Incomplete FJ mapping " + k)
+                chosen = record["elements"].split(",")
+                if not elements[k] or chosen != [fj for fj in elements[k] if fj in chosen]:
+                    raise ValueError("Invalid FJ mapping " + k)
+                # Some generic FMA entries include a separately indexed set of
+                # children and a residual element without a finer segment name.
+                # The omitted files must all resolve under more specific concepts.
+                deferred[k].update(set(elements[k]) - set(chosen))
                 if any(side in record["en"].split() and side != record["side"] for side in ("left", "right")):
                     raise ValueError("Side mismatch " + k)
                 sources, pieces = [], []
-                for fj in elements[k]:
+                for fj in chosen:
                     if fj in used:
                         raise ValueError("Duplicate element " + fj)
                     used.add(fj)
@@ -58,8 +64,12 @@ def load(source, archive, regions):
                     data = z.read(filename)
                     fields = dict(re.findall(r"^# ([^:\n]+?)[ \t]*:[ \t]*([^\n]*)",
                                              data[:1200].decode("utf-8"), re.M))
-                    if fields.get("File ID") != fj or fields.get("Compatibility version") != "4.0":
+                    version = fields.get("Compatibility version")
+                    if fields.get("File ID") != fj or version not in ("4.0", ""):
                         raise ValueError("Invalid source file " + fj)
+                    if not version and (fields.get("Concept ID") or fields.get("Representation ID") or
+                                        len(chosen) < 2 or record["side"] != "both"):
+                        raise ValueError("Unconfirmed aggregate " + fj)
                     if fields.get("Concept ID") and fields["Concept ID"] != k:
                         raise ValueError("Unresolved OBJ concept " + fj)
                     if fields.get("Representation ID") and fields["Representation ID"] != record["representation"]:
@@ -76,6 +86,7 @@ def load(source, archive, regions):
                     if not np.allclose(bounds, obj.bounds.ravel(), atol=1.5):
                         raise ValueError("Incorrect mm bounds " + fj)
                     sources.append(dict(element=fj, file=filename, sha256=digest(data),
+                                        headerVersion=version or None,
                                         concept=fields.get("Concept ID") or None,
                                         representation=fields.get("Representation ID") or None,
                                         triangles=n, bounds=obj.bounds.tolist()))
@@ -88,7 +99,7 @@ def load(source, archive, regions):
                     if (record["side"] == "right" and x[0] > 0) or (record["side"] == "left" and x[1] < 0):
                         raise ValueError("Contralateral element: " + fj)
                     pieces.append(obj)
-                if not pieces:
+                if not pieces or not any(s["concept"] == k and s["headerVersion"] == "4.0" for s in sources):
                     raise ValueError("No verified elements in " + k)
                 obj = trimesh.util.concatenate(pieces)
                 v = obj.vertices[:, [0, 2, 1]] * [1, 1, -1]
@@ -97,4 +108,11 @@ def load(source, archive, regions):
                 parts[k].update(sources=sources, review="pending", triangles=len(obj.faces), stage=region)
                 if record["layer"] == "vessel":
                     parts[k]["vein"] = bool(re.search(r"\b(vein|veins|venous|vena|sinus|venae)\b", record["en"]))
+    for k, missing in deferred.items():
+        if missing:
+            resolved = {s["element"] for p in parts.values() for s in p["sources"]
+                        if s["concept"] == p["id"] and p["id"] != k}
+            if not missing.issubset(resolved):
+                raise ValueError("Incomplete aggregate mapping " + k)
+            parts[k]["separateElements"] = sorted(missing)
     return parts, meshes

@@ -5,7 +5,7 @@ const root = new URL('../content/anatomy/body/', import.meta.url);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const valid = value => /^[a-f0-9]{64}$/.test(value);
-const layerNames = new Set(['bone', 'muscle', 'vessel', 'nerve', 'tendon', 'ligament', 'fascia', 'membrane', 'skin', 'organ']);
+const layerNames = new Set(['bone', 'muscle', 'vessel', 'nerve', 'tendon', 'ligament', 'fascia', 'membrane', 'skin', 'organ', 'cartilage']);
 
 export function regionalIndex(data, reference) {
   if (data.dataset !== reference.dataset || data.tree !== 'IS-A' || data.review !== 'pending' ||
@@ -46,7 +46,10 @@ export function regionalIndex(data, reference) {
     for (const id of ids) {
       const p = byId.get(id);
       if (!p || p.layer !== layer || p.region !== region || p.side !== side || (p.depth || 'all') !== depth ||
-          (layer === 'muscle') === (version === 'shared') || seen.has(id + version)) {
+          (layer !== 'muscle' && version !== 'shared') ||
+          (layer === 'muscle' && version === 'shared' && (!entry.sameSurfaces || p.triangles !== p.displayTriangles)) ||
+          seen.has(id + version) || seen.has(id + 'shared') ||
+          (version === 'shared' && (seen.has(id + 'source') || seen.has(id + 'display')))) {
         throw new Error('Mismatched pack ' + id);
       }
       sum += version === 'display' ? p.displayTriangles : p.triangles;
@@ -56,7 +59,7 @@ export function regionalIndex(data, reference) {
     return {sha256, bytes, packed, locality, glbBytes, layer, version, parts: ids};
   });
   for (const {id, layer} of parts) {
-    const versions = layer === 'muscle' ? ['display','source'] : ['shared'];
+    const versions = layer === 'muscle' && !seen.has(id+'shared') ? ['display','source'] : ['shared'];
     if (versions.some(v => !seen.has(id + v))) throw new Error('Incomplete model set ' + id);
   }
   return {parts, packs, review: 'pending', credit: data.credit, license: data.license};
