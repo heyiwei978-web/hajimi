@@ -9,7 +9,8 @@ const sha = buf => createHash('sha256').update(buf).digest('hex');
 const dir = resolve(process.argv[2]);
 const out = join(dir, 'objects');
 mkdirSync(out, {recursive: true});
-const entries = JSON.parse(readFileSync(join(dir, 'plan.json'), 'utf8'));
+const tag = process.argv.includes('--comparison') ? '-comparison' : '';
+const entries = JSON.parse(readFileSync(join(dir, 'plan' + tag + '.json'), 'utf8'));
 const index = new Map();
 const objects = new Map();
 for (const entry of entries) {
@@ -44,7 +45,7 @@ for (const entry of entries) {
   objects.set(sha256,entry);
   index.set(sha256, bytes);
 }
-writeFileSync(join(dir, 'packed.json'), JSON.stringify([...objects.values()], null, 2) + '\n');
+writeFileSync(join(dir, 'packed' + tag + '.json'), JSON.stringify([...objects.values()], null, 2) + '\n');
 
 // A reviewer can load the very same object bytes offline. Files are sliced
 // on demand by hash. Labels, HTML, code and target URLs never come from it.

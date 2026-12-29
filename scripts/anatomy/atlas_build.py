@@ -11,6 +11,8 @@ from atlas_geometry import BASE, KINDS, TUBES, gap, mesh, report, write_json, wr
 from atlas_relax import counts, metrics, scan, self_count, sizes, solve
 from atlas_tubes import fit_veins
 from atlas_refine import refine_fixed
+from atlas_restore import recover
+from atlas_mutual import refine_mutual
 from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
 
@@ -99,7 +101,7 @@ def attachment_review(parts, raw, models, dest):
                 unknown=sum(not row[4] for row in rows[1:]))
 
 
-def audit_body(parts, raw, models, before, rejected, dest):
+def audit_body(parts, raw, models, before, rejected, dest, origin=REFERENCE):
     after = scan(parts, models)
     print("Final surface contacts", sizes(after), flush=True)
 
@@ -147,7 +149,7 @@ def audit_body(parts, raw, models, before, rejected, dest):
     write_rows(dest / "names.csv", names)
     write_rows(dest / "paths.csv", paths)
     write_json(dest / "checks.json", dict(
-        review="pending", source=REFERENCE["inputs"], units="mm",
+        review="pending", source=origin["inputs"], units="mm",
         method="AABB + libigl/CGAL triangle intersections on float32 GLB coordinates",
         pairs=pair_metrics, byIntroduction=by_stage, attachments=pins, names=len(parts),
         vesselsAndNerves=len(paths)-1, over10mm=[r[0] for r in paths[1:] if r[4] > 10],
@@ -178,12 +180,17 @@ def split(parts, raw, models):
             yield label, group, meshset
 
 
-def produce(parts, raw, models, output):
+def produce(parts, raw, models, output, root=ROOT, origin=REFERENCE):
     output.mkdir(exist_ok=True, parents=True)
     plan = []
-    credit = REFERENCE["credit"] + ". Adapted for teaching. Display interfaces and source surfaces."
+    comparison = root != ROOT
+    if any(comparison != (p["stage"] == "comparison") for p in parts.values()):
+        raise ValueError("Unexpected release")
+    tag = "-comparison" if comparison else ""
+    credit = origin["credit"] + (". Adapted for teaching. Independent 3.0 web reference and display." if comparison
+                                 else ". Adapted for teaching. Display interfaces and source surfaces.")
     for label, ids, data in split(parts, raw, models):
-        name = "-".join(label) + "-" + ids[0]
+        name = "-".join(label) + "-" + ids[0].removeprefix("BP3-")
         path = output / (name + ".glb")
         meshes = {k: mesh(data[k].vertices/1000, data[k].faces) for k in ids}
         glb = encode_glb(meshes, credit=credit)
@@ -193,17 +200,24 @@ def produce(parts, raw, models, output):
                          maxVertices=max(len(m.vertices) for m in meshes.values()),
                          triangles=sum(len(m.faces) for m in meshes.values()),
                          glbBytes=len(glb), glbSha256=digest(glb)))
-    write_json(output / "plan.json", plan)
-    subprocess.run(["node", str(Path(__file__).with_name("atlas_pack.mjs")), str(output)], check=True)
-    entries = json.loads((output / "packed.json").read_text(encoding="utf-8"))
-    manifest = {k: REFERENCE[k] for k in ("version", "dataset", "tree", "credit", "source",
+    write_json(output / ("plan"+tag+".json"), plan)
+    args = ["node", str(Path(__file__).with_name("atlas_pack.mjs")), str(output)]
+    if comparison:
+        args.append("--comparison")
+    subprocess.run(args, check=True)
+    entries = json.loads((output / ("packed"+tag+".json")).read_text(encoding="utf-8"))
+    manifest = {k: origin[k] for k in ("version", "dataset", "tree", "credit", "source",
                                          "license", "notice", "review", "inputs")}
     manifest.update(transform="OBJ mm (x,y,z) -> glTF metres (x,z,-y)/1000",
                     modifications="Selection, merged vertices, region grouping, bilingual labels, "
                     "optional muscle and local venous surface fitting, estimated principal-axis shading. "
                     "No change to protected source files. Review only.",
                     parts=list(parts.values()), models=entries)
-    write_json(ROOT / "manifest.json", manifest)
+    if comparison:
+        manifest["modifications"] = ("Independent release, selected OBJ surfaces, merged vertices, checked "
+                                     "web simplification, bilingual labels, optional display-only muscle "
+                                     "interface adjustments and illustrative principal-axis shading.")
+    write_json(root / "manifest.json", manifest)
     print("Archive", len(parts), len(entries), sum(e["bytes"] for e in entries), flush=True)
 
 
@@ -224,6 +238,8 @@ def build(source, archive, stages, output):
     models, rejected = solve(parts, raw, before, output / "cache")
     fit_veins(parts, raw, models, before, EVIDENCE)
     refine_fixed(parts, raw, models, rejected, EVIDENCE)
+    recover(parts, raw, models, EVIDENCE)
+    refine_mutual(parts, raw, models, rejected, EVIDENCE)
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
     produce(parts, raw, models, output)
 

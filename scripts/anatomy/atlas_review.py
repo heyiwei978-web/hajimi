@@ -17,8 +17,8 @@ from atlas_source import ROOT, digest, table
 DEST = BASE / "docs/anatomy-body"
 
 
-def exported(directory):
-    data = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+def exported(directory, root=ROOT):
+    data = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     parts = {p["id"]: p for p in data["parts"]}
     raw, models = {}, {}
     for entry in data["models"]:
@@ -101,16 +101,16 @@ def distance(m, n):
     return edge_gap(trim(a, b), trim(b, a))
 
 
-def near_areas(parts, raw, models):
-    refs = json.loads((ROOT / "target-references.json").read_text(encoding="utf-8"))
+def near_areas(parts, raw, models, root=ROOT, destination=DEST):
+    refs = json.loads((root / "target-references.json").read_text(encoding="utf-8"))
     result = [["肌肉ID", "肌肉", "目标ID", "目标", "检查范围", "源面最近 mm", "展示面最近 mm",
                "观察", "审核状态", "范围依据"]]
     seen = set()
-    for item in table("targets"):
+    for item in table("targets",root):
         a, b = item["source"], item["target"]
         if a not in parts or b not in parts:
             continue
-        if (a,b) in seen or parts[a]["layer"] != "muscle" or parts[b]["layer"] not in ("bone","fascia"):
+        if (a,b) in seen or parts[a]["layer"] != "muscle" or parts[b]["layer"] not in ("bone","fascia","cartilage"):
             raise ValueError("Unmapped reference")
         if {parts[a]["side"], parts[b]["side"]} == {"left","right"}:
             raise ValueError("Contralateral mapping")
@@ -122,13 +122,15 @@ def near_areas(parts, raw, models):
                        round(d1,6), note, "缺少逐束止点，待医学审核", refs[item["reference"]]])
         if len(seen) % 25 == 0:
             print("Proximity", len(seen), flush=True)
-    write_rows(DEST / "target-distances.csv", result)
+    if root != ROOT:
+        result[0][5] = "网页基准面最近 mm"
+    write_rows(destination / "target-distances.csv", result)
     print("Regions checked", len(seen), "above 2 mm", sum(r[6] > 2 for r in result[1:]),
           "new", sum(r[6] > 2 >= r[5] for r in result[1:]), flush=True)
 
 
-def recheck(parts, raw, models):
-    with (DEST / "interfaces.csv").open(encoding="utf-8", newline="") as f:
+def recheck(parts, raw, models, destination=DEST):
+    with (destination / "interfaces.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.reader(f))[1:]
     for i, view in enumerate((raw, models)):
         tests = counts(scan(parts, view))

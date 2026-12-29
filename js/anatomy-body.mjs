@@ -1,4 +1,4 @@
-// Independent BP3D 4.0 study. No UM, SPL or surgical transforms enter this scene.
+// Separate BP3D release views. No UM, SPL or surgical transforms enter either view.
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(globalThis.location?.search);
 const neckRoot = new Set(['FMA7486','FMA13322','FMA13323','FMA7987','FMA7857','FMA8012','FMA7882']);
@@ -31,6 +31,16 @@ const presets = [
   ['renal', '泌尿系统与肾上腺', p => p.region === 'renal'],
   ['all', '全身组合', () => true]
 ];
+const companionPresets = [
+  ['face3','面肌与咀嚼肌',['skull3','face3','jaw3']],
+  ['jaw3','咀嚼肌与颅骨',['skull3','jaw3']],
+  ['wall3','腹壁、腰肌与膈',['wall3','pelvis3','spine3','thorax3']],
+  ['dorsal3','背部肌群',['dorsal3','pelvis3','spine3','thorax3','shoulder3','humerus3']],
+  ['trunk3','胸腹与背部',['wall3','dorsal3','chest3','pelvis3','spine3','thorax3','shoulder3','humerus3']],
+  ['lungs3','肺叶与气道',['lungs3']],
+  ['viscera3','胸腹脏器',['lungs3','viscera3']],
+  ['chest3','胸廓与肺叶',['lungs3','thorax3','spine3','chest3','shoulder3']]
+];
 const tissue = {
   combined: p => !['skin','organ'].includes(p.layer),
   bone: p => p.layer === 'bone' || p.layer === 'dental',
@@ -46,7 +56,7 @@ const matches = {
   routes: p => ['vessel','nerve'].includes(p.layer),
   organ: p => p.layer === 'organ'
 };
-const stageName = {lower: '骨盆与下肢', trunk: '躯干', upper: '上肢', head: '头颈', organs: '内脏'};
+const stageName = {lower: '骨盆与下肢', trunk: '躯干', upper: '上肢', head: '头颈', organs: '内脏', comparison: '3.0 对照'};
 const nav = {spl: '', leg: '?atlas=leg', leftleg: '?atlas=leftleg', context: '?atlas=long',
   body: '?atlas=skeleton', right: '?structure=FMA24486', left: '?structure=FMA24487'};
 const metric = bytes => (bytes / 1e6).toFixed(2) + ' MB';
@@ -157,15 +167,18 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   // surfaces with a small wrist margin and frame the hand, not the full arm.
   const wristLimit = Math.max(...parts.filter(p => p.region === 'hand' && p.layer === 'bone')
     .map(p => p.bounds[1][1])) + .02;
+  const peer = p => p.stage === 'comparison';
+  const main = parts.filter(p => !peer(p));
   const regions = presets.filter(([id,,test]) => {
     if (['trunk','spine','thorax','upper','leftarm','rightarm','head','neck','organs'].includes(id)) {
       const stage = ({spine:'trunk', thorax:'trunk', leftarm:'upper', rightarm:'upper', neck:'head'})[id] || id;
-      if (!parts.some(p => p.stage === stage)) return false;
+      if (!main.some(p => p.stage === stage)) return false;
     }
-    return parts.some(test);
-  }).map(([id,name,test]) => {
+    return main.some(test);
+  }).map(([id,name,include]) => {
+    const test = p => !peer(p) && include(p);
     if (!['lefthand','righthand','hands'].includes(id)) return [id,name,test];
-    return [id,name,p => test(p) || (p.region === 'arm' && p.bounds[0][1] <= wristLimit &&
+    return [id,name,p => test(p) || (!peer(p) && p.region === 'arm' && p.bounds[0][1] <= wristLimit &&
       (id === 'hands' || p.side + 'hand' === id))];
   });
   const grouping = new Map();
@@ -173,6 +186,10 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     const members = new Set([...group.proximal,...group.distal,...group.context]);
     regions.push([group.id,group.zh + ' · 骨组',p => members.has(p.id)]);
     grouping.set(group.id, group);
+  }
+  for (const [id,name,keys] of companionPresets) {
+    const include = p => peer(p) && keys.includes(p.region);
+    if (parts.some(include)) regions.push([id,'3.0 · ' + name,include]);
   }
   const initial = byId.get(params.get('structure'));
   const area = $('bodyRegion'), depth = $('bodyDepth');
@@ -210,6 +227,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     (!state.solo || state.selected === p.id);
   const pressed = (id, value) => $(id).setAttribute('aria-pressed', String(value));
   const areaName = () => area.selectedOptions[0].textContent;
+  const comparison = () => regional[0]?.stage === 'comparison';
+  const release = () => comparison() ? 'BP3D 3.0' : 'BP3D 4.0';
   for (const [id,name] of regions) area.add(new Option(name,id));
   for (const asset of packs) {
     asset.url = '/api/anatomy-model?sha=' + asset.sha256;
@@ -241,7 +260,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     $('layers').append(button);
   }
   const buttons = [...$('layers').querySelectorAll('button')];
-  const search = new Map(parts.map(p => [p.id, [p.zh,p.en,p.id,p.representation,p.aliases,...(p.otherRepresentations || []),...p.elements].join(' ').toLowerCase()]));
+  const search = new Map(parts.map(p => [p.id, [p.zh,p.en,p.id,p.representation,p.aliases,peer(p) ? '3.0 对照' : '4.0',...(p.otherRepresentations || []),...p.elements].join(' ').toLowerCase()]));
   for (const g of joints) {
     for (const k of [...g.proximal,...g.distal,...g.context]) {
       search.set(k, search.get(k) + ' ' + g.zh + ' ' + g.id);
@@ -265,7 +284,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
         button.setAttribute('aria-current',String(state.selected === p.id));
         const name = document.createElement('small'), tag = document.createElement('span');
         name.lang = 'en';
-        name.textContent = p.en;
+        name.textContent = (peer(p) ? '3.0 · ' : '') + p.en;
         tag.textContent = !regional.includes(p) ? '转到' : !show(p) ? '未显示' : state.selected === p.id ? '已选' : '';
         button.append(swatch(color(layer,p.id)),p.zh,name,tag);
         frag.append(button);
@@ -303,6 +322,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     if (p.region === 'renal') notes.push('源分辨率有限，管腔衔接和末端未经确认。');
     if (p.stage === 'head' && p.layer === 'vessel') notes.push('颈部血管有缺段，迷走神经未收录。');
     if (p.layer === 'dental') notes.push('按来源保留 28 颗恒牙，未收录第三磨牙。');
+    if (p.region === 'lungs3') notes.push('肺叶、气管与支气管按 3.0 版独立展示，未证实支气管各段的连通性。');
     if (p.region === 'hand' && p.side === 'both') notes.push('双侧血管共用一个源编号，合并显示。');
     if (p.stage === 'upper' && p.layer === 'bone') notes.push('臂丛主要分支未收录，手部肌腱不作独立止点标注。');
     if (p.region === 'pelvis' && p.aliases) notes.push('髂骨、坐骨、耻骨与髋臼位于同一髋骨网格，不能单独剥离。');
@@ -311,7 +331,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
         notes.push('前臂延伸到腕手的结构保留全长，缩小可查看近端。');
       }
       if (mode === 'display') {
-        notes.push('展示面尝试修整肌肉交界，可选「源面」对照。');
+        notes.push(peer(p) ? '可选「基准面」对照修整前的网页网格。' : '展示面尝试修整肌肉交界，可选「源面」对照。');
         if (p.volumeRatio != null && p.volumeRatio < .9) notes.push('网格体积估计约保留 ' + (100*p.volumeRatio).toFixed(1) + '%。');
         if (p.shapeFlags?.length) notes.push(p.shapeFlags.join('、') + '。');
       }
@@ -321,7 +341,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
         notes.push('静脉展示面局部让位，最大位移约 ' + p.routeShiftMm.toFixed(2) + ' mm，可切换源面。交会和连续性待复核。');
       } else notes.push('按源面显示，交会、分支及连续性待复核。');
     }
-    notes.push('BodyParts3D 4.0 · 独立坐标，不与左右腿教学模型叠加。');
+    notes.push(peer(p) ? 'BodyParts3D 3.0 · 与 4.0 分开显示。部分网页基准面已简化，位置和形态待医学审核。' :
+      'BodyParts3D 4.0 · 独立坐标，不与左右腿教学模型叠加。');
     $('scope').textContent = notes.join('');
     $('hidePart').textContent = show(p) ? '隐藏' : '显示';
     $('solo').textContent = state.solo ? '退出单显' : '单独显示';
@@ -339,7 +360,9 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     for (const key of ['angle','labels','finish','expand']) $(key).hidden = !enabled;
     panel.querySelector('.ana-camera').hidden = !enabled;
     $('finish').textContent = state.atlas ? '纯色' : '材质';
-    $('expandedSource').textContent = areaName() + ' · BP3D 4.0 · ' + (mode === 'source' ? '源面' : '展示面');
+    $('lite').textContent = comparison() ? '基准面' : '源面';
+    $('expandedSource').textContent = areaName() + ' · ' + release() + ' · ' +
+      (mode === 'source' ? $('lite').textContent : '展示面');
     pressed('labels',state.labels);
     pressed('fine',mode === 'display');
     pressed('lite',mode === 'source');
@@ -368,7 +391,9 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     if (!active.some(p => p.id === state.selected)) {
       const first = ({head:'FMA52734',skull:'FMA52734',neck:'FMA13408',orbit:'FMA50875',
         organs:'FMA13884',heart:'FMA13884',airway:'FMA7394',renal:'FMA7204',gut:'FMA7148',
-        cranial:'FMA3941',trunk:'FMA7486',thorax:'FMA7486',upper:'FMA23130'})[area.value] || 'FMA16586';
+        face3:'BP3-FMA46841',jaw3:'BP3-FMA49001',wall3:'BP3-FMA13377',dorsal3:'BP3-FMA13358',
+        trunk3:'BP3-FMA13377',lungs3:'BP3-FMA7333',viscera3:'BP3-FMA7197',
+        chest3:'BP3-FMA7486',cranial:'FMA3941',trunk:'FMA7486',thorax:'FMA7486',upper:'FMA23130'})[area.value] || 'FMA16586';
       state.selected = (active.find(p => p.id === first) || active[0]).id;
       state.highlight = null;
       state.solo = false;
@@ -390,7 +415,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       pack.parts.some(id => ids.has(id)));
     const size = metric(required.reduce((sum, p) => sum + p.bytes, 0));
     info.textContent = areaName() + ' · ' + active.length + ' 项 · ' + size + ' · ' +
-      (local ? '本地分包' : 'BP3D 4.0') + ' · 待医学审核';
+      (local ? '本地分包 · ' : '') + release() + ' · 待医学审核';
     running = true;
     if (reset) visible = false;
     canvas.hidden = !visible;
@@ -471,11 +496,12 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     const entry = regions.find(([id]) => id === region) || regions[0];
     area.value = entry[0];
     regional = parts.filter(entry[2]);
+    if (regional.some(p => peer(p) !== comparison())) throw new Error('Mixed releases');
     for (const option of depth.options) {
       const test = matches[option.value];
       option.hidden = test ? !regional.some(test) : option.value === 'combined' && !regional.some(tissue.combined);
     }
-    $('cartilage').textContent = regional.some(p => p.layer === 'cartilage' && p.region === 'spine') ? '软骨与椎间盘' : '软骨';
+    $('cartilage').textContent = regional.some(p => p.layer === 'cartilage' && ['spine','spine3'].includes(p.region)) ? '软骨与椎间盘' : '软骨';
     depth.querySelector('[value="bone"]').textContent = regional.some(p => p.layer === 'dental') ? '骨与恒牙' : '骨性结构';
     setDepth(name || (area.value === 'organs' ? 'organ' : grouping.has(area.value) ? 'bone' : 'combined'));
     state.selected = part?.id || null;
@@ -492,6 +518,8 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   }
 
   function where(p) {
+    if (peer(p)) return ({skull3:'face3',face3:'face3',jaw3:'jaw3',wall3:'wall3',
+      lungs3:'lungs3',viscera3:'viscera3',dorsal3:'dorsal3'})[p.region] || 'trunk3';
     if (p.layer === 'skin') return 'all';
     if (p.layer === 'organ') return p.region;
     if (p.region === 'hand') return p.side === 'both' ? 'hands' : p.side + 'hand';
@@ -532,7 +560,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   function selectRegion() {
     filter.value = '';
     configure(area.value);
-    requestedAngle = 'front';
+    requestedAngle = area.value === 'dorsal3' ? 'back' : 'front';
     load(true);
   }
   area.onchange = selectRegion;
@@ -625,7 +653,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   const requested = params.get('region');
   const id = initial && !regions.find(([id,,test]) => id === requested && test(initial)) ? where(initial) : requested;
   configure(id,params.get('layers'),initial);
-  const angle = params.get('angle');
+  const angle = params.get('angle') || (area.value === 'dorsal3' ? 'back' : 'front');
   if (['front','back','lateral','medial','quarter'].includes(angle)) requestedAngle = angle;
   await load(true);
 }

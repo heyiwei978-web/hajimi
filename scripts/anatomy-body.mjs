@@ -8,7 +8,9 @@ const valid = value => /^[a-f0-9]{64}$/.test(value);
 const layerNames = new Set(['bone', 'muscle', 'vessel', 'nerve', 'tendon', 'ligament', 'fascia', 'membrane', 'skin', 'organ', 'cartilage', 'dental', 'soft']);
 
 export function regionalIndex(data, reference) {
-  if (data.dataset !== reference.dataset || data.tree !== 'IS-A' || data.review !== 'pending' ||
+  const earlier = reference.dataset === 'BodyParts3D 3.0';
+  if (data.dataset !== reference.dataset || data.tree !== (earlier ? '20110915' : 'IS-A') ||
+      (earlier && data.source !== reference.source) || data.review !== 'pending' ||
       data.license !== reference.license || data.credit !== reference.credit ||
       Object.entries(reference.inputs).some(([key, value]) => data.inputs[key] !== value)) {
     throw new Error('BP3D source release or rights changed');
@@ -17,7 +19,12 @@ export function regionalIndex(data, reference) {
   const parts = data.parts.map(part => {
     const {id, en, zh, representation, review, layer, side, region, stage, bounds,
       depth, joint, vein, direction, sources, aliases, shapeFlags, volumeRatio, routeShiftMm} = part;
-    if (!/^FMA\d+$/.test(id) || !en || !zh || !representation || byId.has(id) || names.has(zh) ||
+    const nameValid = earlier ?
+      /^BP3-FMA\d+$/.test(id) && stage === 'comparison' && representation === id.slice(4) &&
+      /^[a-z]+3$/.test(region) && sources.length === 1 && sources[0].element === representation &&
+      sources[0].file === 'BodyParts3D_3.0_obj_95/' + representation + '.obj' :
+      /^FMA\d+$/.test(id) && stage !== 'comparison' && !/3$/.test(region);
+    if (!nameValid || !en || !zh || !representation || byId.has(id) || names.has(zh) ||
         review !== 'pending' || !layerNames.has(layer) || !stage || !region ||
         !['left','right','midline','both'].includes(side) ||
         (side === 'left' && !zh.startsWith('左')) || (side === 'right' && !zh.startsWith('右')) ||
@@ -96,19 +103,47 @@ export function regionalJoints(data, parts) {
   return groups;
 }
 
-export function publishRegional(emit, reference) {
-  if (!existsSync(new URL('manifest.json', root))) return null;
-  const manifest = JSON.parse(read('manifest.json'));
+function checkLabels(manifest, prefix) {
   for (const stage of new Set(manifest.parts.map(p => p.stage))) {
     if (!/^[a-z]+$/.test(stage)) throw new Error('Unexpected region name');
-    const lines = read(stage + '.tsv').trimEnd().split(/\r?\n/);
+    const lines = read(prefix + stage + '.tsv').trimEnd().split(/\r?\n/);
     const expected = manifest.parts.filter(p => p.stage === stage);
     if (lines.length !== expected.length+1 || expected.some((p, i) => {
       const src = {...p, elements: p.sources.map(s => s.element).join(',')};
       return lines[0].split('\t').map(k => src[k] || '').join('\t') !== lines[i+1];
     })) throw new Error('Rebuild changed anatomy table ' + stage);
   }
+}
+
+// The older release is an independent study. An explicit namespace and
+// release-specific metadata prevent it being treated as extra 4.0 limbs.
+export function companionIndex(other, reference, limb) {
+  const comparison = {dataset:'BodyParts3D 3.0',source:limb.bodyParts3D,
+    inputs:limb.inputs,credit:reference.credit,license:limb.license};
+  return regionalIndex(other, comparison);
+}
+
+export function regionalCatalog(reference) {
+  const manifest = JSON.parse(read('manifest.json'));
+  checkLabels(manifest,'');
   const index = regionalIndex(manifest, reference);
+  const models = manifest.models.slice();
+  if (existsSync(new URL('comparison/manifest.json',root))) {
+    const other = JSON.parse(read('comparison/manifest.json'));
+    const sibling = companionIndex(other,reference,JSON.parse(read('../context/limb.json')));
+    checkLabels(other,'comparison/');
+    index.parts.push(...sibling.parts);
+    index.packs.push(...sibling.packs);
+    models.push(...other.models);
+    if (new Set(index.packs.map(p => p.sha256)).size !== index.packs.length ||
+        new Set(index.parts.map(p => p.id)).size !== index.parts.length) throw new Error('Study collision');
+  }
+  return {index,models};
+}
+
+export function publishRegional(emit, reference) {
+  if (!existsSync(new URL('manifest.json', root))) return null;
+  const {index} = regionalCatalog(reference);
   if (existsSync(new URL('joints.json', root))) {
     index.joints = regionalJoints(JSON.parse(read('joints.json')),index.parts);
   }

@@ -32,8 +32,8 @@ def digest(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
-def table(region):
-    with (ROOT / (region + ".tsv")).open(encoding="utf-8", newline="") as src:
+def table(region, root=ROOT):
+    with (root / (region + ".tsv")).open(encoding="utf-8", newline="") as src:
         return list(csv.DictReader(src, delimiter="\t"))
 
 

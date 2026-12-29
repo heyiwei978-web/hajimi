@@ -5,7 +5,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {createAnatomyModelHandler} from '../api/anatomy-model.js';
 import {reorder} from '../js/anatomy-transport.mjs';
 import {checkedBytes, openBundle} from '../js/anatomy-body.mjs';
-import {regionalIndex, regionalJoints, publishRegional} from '../scripts/anatomy-body.mjs';
+import {regionalIndex, regionalJoints, publishRegional, regionalCatalog, companionIndex} from '../scripts/anatomy-body.mjs';
 
 const payload = Buffer.from('regional anatomy transport fixture');
 const sha256 = createHash('sha256').update(payload).digest('hex');
@@ -184,4 +184,41 @@ test('regional 32-bit triangle deltas round trip at width boundaries and nonzero
     assert.deepEqual(Buffer.from(reorder(out,true,locality)),packet);
   }
   assert.throws(() => reorder(packet.subarray(0,packet.length-4),false));
+});
+
+test('optional 3.0 companion keeps its source digest and identity space separate from 4.0', () => {
+  if (!existsSync(file)) return;
+  const companion = new URL('./comparison/manifest.json',file);
+  const {index,models} = regionalCatalog(reference);
+  const primary = JSON.parse(readFileSync(file));
+  assert.equal(index.packs.length,models.length);
+  assert.equal(index.parts.filter(p => p.stage !== 'comparison').length,primary.parts.length);
+  assert.deepEqual(index.packs.slice(0,primary.models.length).map(p => p.sha256),primary.models.map(p => p.sha256));
+  if (!existsSync(companion)) {
+    assert.equal(index.parts.length,primary.parts.length);
+    return;
+  }
+  const limb = JSON.parse(readFileSync(new URL('../context/limb.json',file)));
+  const other = JSON.parse(readFileSync(companion));
+  const study = companionIndex(other,reference,limb);
+  assert.equal(index.parts.length,primary.parts.length+study.parts.length);
+  assert.ok(study.parts.every(p => p.id === 'BP3-'+p.elements[0] && p.stage === 'comparison'));
+  assert.ok(study.packs.every(p => p.parts.every(id => id.startsWith('BP3-'))));
+  assert.ok(primary.models.every(m => m.parts.every(k => !k.startsWith('BP3-'))));
+  assert.equal(new Set(models.map(m => m.key)).size,models.length);
+  const lobes = study.parts.filter(p => p.region === 'lungs3' && p.en.includes('lobe'));
+  assert.equal(lobes.filter(p => p.side === 'right').length,3);
+  assert.equal(lobes.filter(p => p.side === 'left').length,2);
+  for (const mutate of [
+    x => { x.parts[0].id = x.parts[0].representation; },
+    x => { x.parts[0].stage = 'trunk'; },
+    x => { x.source = reference.source; },
+    x => { x.inputs['BodyParts3D_3.0_obj_95.zip'] = '0'.repeat(64); },
+    x => { x.parts[0].sources[0].file = 'invalid.obj'; },
+    x => { x.models[0].parts[0] = primary.parts[0].id; }
+  ]) {
+    const copy = structuredClone(other);
+    mutate(copy);
+    assert.throws(() => companionIndex(copy,reference,limb));
+  }
 });

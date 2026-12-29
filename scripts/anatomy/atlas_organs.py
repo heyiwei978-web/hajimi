@@ -12,7 +12,7 @@ from atlas_relax import Sheet, intersect
 from atlas_source import ROOT, table
 
 
-def check_organs(parts, raw, models, dest, distance):
+def check_organs(parts, raw, models, dest, distance, root=ROOT):
     keys = sorted(k for k, p in parts.items() if p["layer"] == "organ")
     if not keys:
         return
@@ -58,16 +58,18 @@ def check_organs(parts, raw, models, dest, distance):
         note = "源面交叉，不区分贴合或穿插"
         if s == t == "heart" and any("cavity of" in parts[k]["en"] for k in (a,b)):
             note = "含腔隙铸型，不作独立组织边界解释"
+        elif s == t == "lungs3":
+            note = "肺叶或气道表面交会，分界与连续性待复核"
         elif s == t == "airway":
             note = "气道源面交会，未证实气道连续"
         elif s == t == "liver":
             note = "肝胆源面交会，分块和编号待核"
         hits[a,b] = len(cross[0])
         contacts.append([group, a, labels[a], b, labels[b], len(cross[0]), note+"，待医学审核"])
-    refs = json.loads((ROOT / "target-references.json").read_text(encoding="utf-8"))
+    refs = json.loads((root / "target-references.json").read_text(encoding="utf-8"))
     junctions = [["范围", "A", "结构 A", "B", "结构 B", "源面最近 mm", "交叉面数对", "说明", "范围依据"]]
     seen = set()
-    for row in table("organ-adjacencies"):
+    for row in table("organ-adjacencies",root):
         a,b = row["source"],row["target"]
         pair = tuple(sorted((a,b)))
         if pair in seen or a == b or {parts[a]["side"],parts[b]["side"]} == {"left","right"}:
@@ -77,6 +79,8 @@ def check_organs(parts, raw, models, dest, distance):
         d = 0. if count else round(distance(models[a], models[b]), 6)
         note = "分离较大，核实缺段" if d > 2 else "局部近接，不能确认腔隙连通"
         junctions.append([row["region"],a,labels[a],b,labels[b],d,count,note+"，待医学审核",refs[row["reference"]]])
+    if root != ROOT:
+        junctions[0][5] = "网页基准面最近 mm"
     write_rows(dest / "organ-surfaces.csv",coverage)
     write_rows(dest / "organ-contacts.csv",contacts)
     write_rows(dest / "organ-adjacencies.csv",junctions)

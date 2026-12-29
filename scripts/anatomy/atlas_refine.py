@@ -9,7 +9,7 @@ from atlas_geometry import write_rows
 from atlas_relax import (Sheet, clean, clearance, guard, intersect, prepare, scan,
                          self_count, sizes, to_mesh)
 from atlas_review import distance
-from atlas_source import table
+from atlas_source import ROOT, table
 
 
 def neighborhoods(checks):
@@ -23,7 +23,8 @@ def neighborhoods(checks):
 
 def references(parts):
     targets = defaultdict(set)
-    for row in table("targets"):
+    scope = ROOT/"comparison" if all(p["stage"]=="comparison" for p in parts.values()) else ROOT
+    for row in table("targets",scope):
         k,b = row["source"],row["target"]
         if k in parts and b in parts:
             targets[k].add(b)
