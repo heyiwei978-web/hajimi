@@ -68,6 +68,11 @@ function exposure(times,t) {
 
 function windows(board,clock,stages) {
   if (!stages) return;
+  // Both extensor attachments are shown during separation and positioning.
+  // Use one interval so the same tissue does not fade out between them.
+  if (board.fx.band && stages.includes('break') && stages.includes('position')) {
+    return [[-.4,clock.time('position:1')]];
+  }
   return board.shots.filter(s=>stages.includes(s.stage)).map(s=>{
     const first=clock.elapsed(s,0),last=clock.elapsed(s,1);
     // Preserve the foot or adjacent knee at rest. Transitions into and

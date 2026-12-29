@@ -84,6 +84,20 @@ test('plateau fixation retains the femur, patella and meniscus at both ends',()=
   checkEndpoints('fx-tibial-plateau-plate',['UM1','UM4','UM8']);
 });
 
+test('patellar attachments remain visible through localization and fade once before access',()=>{
+  const board=JSON.parse(readFileSync(new URL('../content/anatomy/fractures/fx-patella-tension-band.json',import.meta.url)));
+  const rig=fractureRig(board,sources);
+  for(const [i,f] of [[0,0],[0,.95],[0,1],[1,0],[1,.05],[1,.8],[1,1],[0,1]]) {
+    rig.pose(board.shots[i],f,true);
+    for(const name of ['UM13','UM14']) {
+      const m=rig.scene.getObjectByName(name);
+      const shown=i!==1 || f!==1;
+      assert.equal(m.visible,shown);
+      assert.equal(m.material.opacity,shown?m.userData.baseAlpha:0);
+    }
+  }
+});
+
 test('shoulder plate drilling, depth reading and seating share a continuous camera path',()=>{
   checkCase('fx-proximal-humerus-plate',[11,12,13,14,16,17,18].map(n=>
     [n,'plateHole',1.35,.06,n===18?[.08,.08+.43*.92,.08+.61*.92,.65]:[.43,.61]]));
