@@ -188,6 +188,24 @@ export function publishRegional(emit, reference) {
       p.reviewNote = note;
     }
   }
+  if (existsSync(new URL('lateral-notes.tsv', root))) {
+    const notes = read('lateral-notes.tsv').trimEnd().split(/\r?\n/);
+    if (notes.shift() !== 'id\tnote') throw new Error('Invalid lateral notes header');
+    const used = new Set();
+    const byId = new Map(index.parts.map(p => [p.id,p]));
+    for (const row of notes) {
+      const fields = row.split('\t');
+      const [id,note] = fields;
+      if (fields.length !== 2 || !note || note.length > 120 || used.has(id)) {
+        throw new Error('Invalid lateral note ' + id);
+      }
+      used.add(id);
+      const part = byId.get(id);
+      if (!part) continue; // Earlier reconstructions can omit a later study.
+      if (part.side !== 'left' && part.side !== 'right') throw new Error('Unpaired side ' + id);
+      part.reviewNote ||= note + '。';
+    }
+  }
   if (existsSync(new URL('alternatives.json', root))) {
     const byId = new Map(index.parts.map(p => [p.id,p]));
     const paired = new Set();

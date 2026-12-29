@@ -270,3 +270,22 @@ test('paired pelvic floor surfaces use their own packs and preserve the default 
   assert.equal(initial.reduce((n,p) => n + p.bytes,0),143534);
   assert.deepEqual(new Set(initial.map(p => p.layer)),new Set(['bone','vessel']));
 });
+
+test('one-sided regional entries retain their source caveats in the browser catalog', () => {
+  const notes = new URL('lateral-notes.tsv', file);
+  if (!existsSync(file) || !existsSync(notes)) return;
+  let data;
+  publishRegional((name, value) => {
+    if (name === 'body-catalog.json') data = JSON.parse(value);
+    return name;
+  },reference);
+  const all = new Map(data.parts.map(p => [p.id,p]));
+  const rows = readFileSync(notes,'utf8').trimEnd().split(/\r?\n/).slice(1);
+  for (const row of rows) {
+    const [id] = row.split('\t');
+    const part = all.get(id);
+    if (!part && !all.has('FMA46442')) continue;
+    assert.ok(part?.reviewNote?.trim(),id);
+    assert.ok(['left','right'].includes(part.side));
+  }
+});
