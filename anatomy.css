@@ -273,7 +273,7 @@ html:has(#procedure[open]),body:has(#procedure[open]){overflow:hidden}
   #procedure #playMovie{width:44px;height:44px}
   #procedure #stepMovie{min-width:43px}
   #movieSpeed{padding-inline:2px;width:58px}
-  .movie-note{font-size:11px}
+  .movie-note{max-width:calc(100% - 110px);text-wrap:balance}
   #movieTools{font-size:13px}
 }
 @media(max-height:520px){
