@@ -6,6 +6,7 @@ from atlas_build import audit_body, produce, EVIDENCE
 from atlas_companion_source import load_companion, BASE3, ORIGIN
 from atlas_geometry import BASE
 from atlas_mutual import refine_mutual
+from atlas_partial import fit_partial
 from atlas_organs import check_organs
 from atlas_refine import refine_fixed
 from atlas_relax import solve, scan, sizes
@@ -25,6 +26,7 @@ def generate(source, output, dest=DEST3, manifest_root=BASE3):
     models, rejected = solve(parts, raw, before, output/"fit3cache")
     refine_fixed(parts, raw, models, rejected, dest)
     refine_mutual(parts, raw, models, rejected, dest)
+    fit_partial(parts, raw, models, rejected, dest)
     audit_body(parts, raw, models, before, rejected, dest, ORIGIN)
     produce(parts, raw, models, output, manifest_root, ORIGIN)
 
