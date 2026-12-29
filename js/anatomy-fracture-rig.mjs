@@ -65,7 +65,13 @@ function exposure(times,t) {
 
 function windows(board,clock,stages) {
   if (!stages) return;
-  return board.shots.filter(s=>stages.includes(s.stage)).map(s=>[clock.elapsed(s,0),clock.elapsed(s,1)]);
+  return board.shots.filter(s=>stages.includes(s.stage)).map(s=>{
+    const first=clock.elapsed(s,0),last=clock.elapsed(s,1);
+    // Keep the full foot in view when the initial or final frame is
+    // paused. Transitions into and out of the operative site stay eased.
+    if (board.fx.heel) return [first===0?-.4:first,last===clock.end?last+.42:last];
+    return [first,last];
+  });
 }
 
 function flesh(parent, cut, spec, groups, clock) {
