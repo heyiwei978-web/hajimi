@@ -235,8 +235,7 @@ function installLane(container,h,i,kit) {
   add(bit,'hex','driver',driver,'silver');
   add(bit,'handle','drive-handle',()=>grip(-109,7.36,.86),'grip');
   add(bit,'trim','drive-index',()=>band(-108,2.12,2.8,2.22),'brass');
-  return {...h,base,guide,drill,chips,gauge,cursor,screw,bit,k,wireEnd:h.length+1.5,
-    fibula:kit.source==='UM3'};
+  return {...h,base,guide,drill,chips,gauge,cursor,screw,bit,k,wireEnd:h.length+1.5};
 }
 function place(group,z,spin=0) {
   group.visible=true;
@@ -281,7 +280,6 @@ function insert(l,t) {
 // finished plate to a different hole requires no replay or accumulated angle.
 function operate(l,t) {
   const id='第'+l.k+'孔';
-  const row=l.fibula?(l.lag?'跨骨折线拉力钉':'腓骨板锁定'):l.k<=3?'近端排钉':'干段锁定';
   const bolt=l.lag?'拉力螺钉':'锁定钉 '+l.k;
   const focus=l.at(l.length*.33);
   const labels=[label(id,l.at(-.28),'left',.32)];
@@ -289,7 +287,7 @@ function operate(l,t) {
   if(t<.18) {
     const z=l.guide.advance(span(t,0,.18),l.wireEnd);
     if(l.guide.wire.visible) labels.push(label('导针',l.at(z),'right',.63));
-    tools=row+' · '+id+' · 旋转进针';
+    tools=l.row+' · '+id+' · 旋转进针';
   } else if(t<.43) {
     place(l.guide.wire,l.wireEnd);
     const u=span(t,.18,.43),z=drillAdvance(l,u);
@@ -319,9 +317,32 @@ function operate(l,t) {
   return {labels,tools,focus:focus.toArray()};
 }
 
+function captions(source,holes) {
+  if(source==='FMA23464') return {
+    center:holes[1],name:'桡骨掌侧锁定钢板',fitting:'桡骨掌侧锁定钢板 · 随形贴合',
+    row:i=>i<3?'远端排钉':'近端锁定',
+    locked:()=>({tools:'掌侧锁定钢板 · 远端排钉与近端锁定示意',labels:[
+      label('关节面下排钉',holes[1].at(holes[1].length*.7),'right',.31,gold),
+      label('掌侧钢板',holes[4].at(0),'left',.64)]})
+  };
+  if(source==='UM3') return {
+    center:holes[0],name:'腓骨外侧钢板',fitting:'腓骨外侧钢板 · 随形贴合',
+    row:i=>holes[i].lag?'跨骨折线拉力钉':'腓骨板锁定',
+    locked:()=>({tools:'腓骨外侧钢板 · 拉力螺钉与锁定钉示意',labels:[
+      label('拉力螺钉',holes[0].at(holes[0].smooth),'right',.31,gold),
+      label('腓骨外侧钢板',holes[1].at(0),'left',.64)]})
+  };
+  return {
+    center:holes[Math.floor(holes.length*.5)],name:'解剖型锁定钢板',fitting:'外侧解剖型锁定钢板 · 贴合',
+    row:i=>i<3?'近端排钉':'干段锁定',
+    locked:()=>({tools:'外侧解剖型锁定钢板 · 近端排钉与干段锁定示意',labels:[
+      label('近端排钉',holes[1].at(17),'right',.29,gold),
+      label('外侧钢板',holes.at(-1).at(0),'left',.67)]})
+  };
+}
+
 export function plateSystem(spec,source) {
   const frame=plateFrame(spec);
-  const fibula=spec.source==='UM3';
   const root=new T.Group(),container=new T.Group();
   root.name='anatomic-plate-system';
   container.name='plate-basis';
@@ -333,15 +354,16 @@ export function plateSystem(spec,source) {
   delete body.userData.axisIndex;
   const geometry=plateGeometry(spec,source,frame);
   kit.add(body,'contoured','plate',()=>geometry,'plate');
+  const text=captions(spec.source,frame.holes);
+  const center=text.center;
   const holes=frame.holes.map((h,i)=>installLane(container,{
-    ...h,depth:geometry.userData.details[i].entry-h.start
+    ...h,row:text.row(i),depth:geometry.userData.details[i].entry-h.start
   },i,kit));
   const temporary=spec.temporary ?? holes.length-1;
   const pivot=holes[temporary];
   if(!pivot || temporary!==holes.length-1) throw new Error('Reserve the last hole for temporary fixation');
   const pin=mountWire(pivot.base,'temp','temp-chuck',temporary,84,.485,kit);
   const tip=pivot.length*.63;
-  const center=fibula?holes[0]:holes[Math.floor(holes.length*.5)];
   function update(stage,fraction,shot={}) {
     if(!Number.isFinite(fraction) || !['idle','plate','plateHole','locked'].includes(stage)) {
       throw new Error('Unknown plate phase');
@@ -353,13 +375,12 @@ export function plateSystem(spec,source) {
     let info={tools:'',labels:[],focus:center.at(0).toArray()};
     place(body,stage==='plate'?arrive(t,.48,159):0);
     if(stage==='plate') {
-      const labels=[label(fibula?'腓骨外侧钢板':'解剖型锁定钢板',center.at(body.position.z),'left',.31,gold)];
+      const labels=[label(text.name,center.at(body.position.z),'left',.31,gold)];
       if(t>.5) {
         const z=pin.advance(span(t,.5,1),tip);
         labels.push(label('临时克氏针',pivot.at(z),'right',.69));
       }
-      const fitting=fibula?'腓骨外侧钢板 · 随形贴合':'外侧解剖型锁定钢板 · 贴合';
-      info={tools:t<.5?fitting:'克氏针 · 临时固定钢板',labels,
+      info={tools:t<.5?text.fitting:'克氏针 · 临时固定钢板',labels,
         focus:(t<.5?center:pivot).at(0).toArray()};
     } else if(stage==='plateHole') {
       if(!Number.isInteger(index) || !holes[index]) throw new Error('Unknown plate hole');
@@ -374,12 +395,7 @@ export function plateSystem(spec,source) {
       }
     } else if(stage==='locked') {
       for(const l of holes) place(l.screw,0);
-      info=fibula?{tools:'腓骨外侧钢板 · 拉力螺钉与锁定钉示意',labels:[
-        label('拉力螺钉',holes[0].at(holes[0].smooth),'right',.31,gold),
-        label('腓骨外侧钢板',holes[1].at(0),'left',.64)],focus:center.at(0).toArray()}:
-        {tools:'外侧解剖型锁定钢板 · 近端排钉与干段锁定示意',labels:[
-        label('近端排钉',holes[1].at(17),'right',.29,gold),
-        label('外侧钢板',pivot.at(0),'left',.67)],focus:center.at(0).toArray()};
+      info={...text.locked(),focus:center.at(0).toArray()};
     }
     root.updateMatrixWorld(true);
     return info;

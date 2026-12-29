@@ -372,6 +372,20 @@
       "module": "js/anatomy-fracture-ankle.mjs",
       "action": "临时双针在外踝固定期间留置，再分别钻孔、测深、沿导针旋入和退出导针",
       "first": "fx-ankle-orif"
+    },
+    {
+      "id": "volar-plate",
+      "name": "桡骨远端掌侧锁定板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "掌侧实面贴合，远端弧形排孔和近端干段孔逐一锁定",
+      "first": "fx-distal-radius-plate"
+    },
+    {
+      "id": "reduction-wire",
+      "name": "茎突侧临时克氏针与三爪夹头",
+      "module": "js/anatomy-fracture-temporary.mjs",
+      "action": "沿针道钻入、三爪张开脱离、留针，钢板落定后夹持撤针",
+      "first": "fx-distal-radius-plate"
     }
   ],
   "byProcedure": {
@@ -553,6 +567,43 @@
         "ligament": [
           0.45,
           0
+        ]
+      }
+    },
+    "fx-distal-radius-plate": {
+      "notes": [
+        "银灰板和浅金螺钉分色，远端和干段孔沿同一钻套轴更新。",
+        "复位用临时针复用空心钉组的磨尖针和夹头，较亮以便区别于暗色手柄。",
+        "轮廓采自真实骨面，仅表示桡骨和腕掌骨背侧边界，缺失软组织不借此判定。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ],
+        "temporaryWire": [
+          0.22,
+          0.95
+        ],
+        "chuck": [
+          0.28,
+          0.9
         ]
       }
     }

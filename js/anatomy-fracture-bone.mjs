@@ -50,6 +50,38 @@ export function alpha(mesh, amount) {
   mesh.castShadow = !semi;
 }
 
+// Some BodyParts3D entries contain both hands or feet in one indexed
+// geometry. Select complete disconnected triangles in specimen space,
+// preserving their winding and source order without a synthetic cut.
+export function sideSurface(g,side) {
+  if (!side) return g.clone();
+  if (!['right','left'].includes(side) || !g.index) throw new Error('Expected an indexed paired surface');
+  const p=g.attributes.position;
+  const belongs=i=>side==='right' ? p.getX(i)<0 : p.getX(i)>0;
+  const faces=[],active=new Set();
+  for (let k=0;k<g.index.count;k+=3) {
+    const tri=[g.index.getX(k),g.index.getX(k+1),g.index.getX(k+2)];
+    if (!tri.some(belongs)) continue;
+    if (!tri.every(belongs)) throw new Error('Paired anatomy crosses the midline');
+    faces.push(...tri);
+    tri.forEach(i=>active.add(i));
+  }
+  if (!faces.length) throw new Error('Missing specimen side');
+  const order=Array.from(active).sort((a,b)=>a-b);
+  const ix=new Map(order.map((v,i)=>[v,i]));
+  const result=new T.BufferGeometry();
+  for (const key of ['position','normal']) {
+    const a=g.attributes[key];
+    if (!a) continue;
+    const out=new T.BufferAttribute(new Float32Array(3*order.length),3);
+    order.forEach((j,i)=>out.setXYZ(i,a.getX(j),a.getY(j),a.getZ(j)));
+    result.setAttribute(key,out);
+  }
+  result.setIndex(faces.map(v=>ix.get(v)));
+  if (!result.attributes.normal) result.computeVertexNormals();
+  return result;
+}
+
 const keyPoint = p => p.toArray().map(n=>Math.round(n*1e5)).join('/');
 function geometry(vertices,normals,indices) {
   const g = new T.BufferGeometry();

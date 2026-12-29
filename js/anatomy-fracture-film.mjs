@@ -76,6 +76,31 @@ export function projectionSet(root,outlines=[]) {
   return {scene,sync,proxy};
 }
 
+// Reproject the designated landmarks through the film's actual camera.
+// The line normal is derived in film space. Do not infer or display an
+// angle from an uncalibrated teaching surface.
+export function filmLandmarks(camera,guide,diameter) {
+  if (!guide) return;
+  const project=xyz=>{
+    const p=vector(xyz).project(camera);
+    return new T.Vector2(p.x*diameter/2,-p.y*diameter/2);
+  };
+  const [a,b]=guide.axis.map(project);
+  const [p,q]=guide.rim.map(project);
+  const d=b.clone().sub(a);
+  if (d.length()<1 || p.distanceTo(q)<1) return;
+  d.normalize();
+  const n=new T.Vector2(-d.y,d.x);
+  if (n.dot(q.clone().sub(p))<0) n.negate();
+  const line=(x,y)=>[x.toArray(),y.toArray()];
+  const through=a.clone().addScaledVector(d,q.clone().sub(a).dot(d));
+  return [
+    line(a,through.clone().addScaledVector(d,diameter*.04)),
+    line(q.clone().addScaledVector(n,-p.distanceTo(q)-diameter*.06),q.clone().addScaledVector(n,diameter*.06)),
+    line(q,p)
+  ];
+}
+
 export function fluoroscope(renderer,scene,spec,outlines) {
   const {scene:plate,sync} = projectionSet(scene,outlines);
   const size = 384;
@@ -145,7 +170,8 @@ export function fluoroscope(renderer,scene,spec,outlines) {
       renderer.setViewport(x,h-y-diameter,diameter,diameter);
       renderer.render(output,screen);
       const title = view.align && fraction<view.align[1] ? '调整投照' : view.title;
-      badges.push({title,x,y,diameter});
+      const marks=filmLandmarks(camera,view.guide,diameter);
+      badges.push({title,x,y,diameter,marks,fraction});
     }
     renderer.setViewport(0,0,w,h);
     renderer.autoClear = auto;

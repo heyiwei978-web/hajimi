@@ -213,7 +213,7 @@ export async function createStage(board,model,canvas,svg,signal,ui) {
     const plates = screen(shot.projection,level,w,h,shot.region,fraction);
     const fade = playing ? ramp(age,wipe?.51:.05,wipe?.81:.34)*
       (i===shots.length-1?1:1-ramp(age,shot.seconds-.16,shot.seconds)) : 1;
-    mark(shot,info,camera,w,h,plates,level,fade,board);
+    mark(shot,info,camera,w,h,plates,level,fade,board,age);
     if (ui.tools.textContent!==info.tools) ui.tools.textContent=info.tools;
     canvas.dataset.frame = shot.title;
   }

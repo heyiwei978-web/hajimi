@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {ribbon} from './anatomy-instruments.mjs';
-import {alpha, buildFragments, clamp, painted, ramp, unit, vector} from './anatomy-fracture-bone.mjs';
+import {alpha, buildFragments, clamp, painted, ramp, sideSurface, unit, vector} from './anatomy-fracture-bone.mjs';
 import {screwSystem} from './anatomy-fracture-screws.mjs';
 import {surgicalWindow} from './anatomy-fracture-window.mjs';
 import {reamingSystem} from './anatomy-fracture-ream.mjs';
@@ -10,6 +10,7 @@ import {accessPortal,jointFinish} from './anatomy-fracture-pocket.mjs';
 import {elevationSystem} from './anatomy-fracture-elevation.mjs';
 import {plateSystem} from './anatomy-fracture-plate.mjs';
 import {ankleSystem} from './anatomy-fracture-ankle.mjs';
+import {temporarySystem} from './anatomy-fracture-temporary.mjs';
 
 const rad = Math.PI/180;
 const mix = (a,b,x) => a+(b-a)*x;
@@ -255,7 +256,7 @@ export function fractureRig(board,sources) {
     (b.parent ? nodes.get(b.parent).group : scene).add(group);
     nodes.set(b.id,{group});
     const kind = b.type || 'bone';
-    const mesh = painted(get(b.source).clone(),b.source,kind,kind,group,b.opacity ?? 1,b.source);
+    const mesh = painted(sideSurface(get(b.source),b.side),b.source,kind,kind,group,b.opacity ?? 1,b.source);
     const times = windows(board,clock,b.show);
     trackSurfaces.push({mesh,times,spec:b});
   }
@@ -279,6 +280,13 @@ export function fractureRig(board,sources) {
   const elevation = fx.elevation && elevationSystem(fx.elevation);
   const plateStart = shots.findIndex(s=>s.stage==='plate');
   const plateEnd = shots.findLastIndex(s=>s.stage==='plateHole');
+  const temporary = fx.temporary && temporarySystem(fx.temporary);
+  const pinAt = shots.findIndex(s=>s.stage==='tempPin');
+  const pullAt = shots.findIndex(s=>s.stage==='tempPull');
+  if (temporary) {
+    if (pinAt<0 || pullAt<=pinAt) throw new Error('Temporary fixation requires a retrieval shot');
+    scene.add(temporary.root);
+  }
   const ankle = fx.ankle && ankleSystem(fx.ankle);
   const ankleStart = shots.findIndex(s=>s.stage==='mediaPin');
   const ankleEnd = shots.findLastIndex(s=>s.stage==='mediaScrew');
@@ -321,7 +329,13 @@ export function fractureRig(board,sources) {
       const phase = i<plateStart?'idle':i>plateEnd?'locked':shot.stage;
       const live = plate.update(phase,fraction,shot);
       if (i>=plateStart && i<=plateEnd) info = live;
-      else if (phase==='locked' && !shot.window && !ankle) info.tools=live.tools;
+      else if (phase==='locked' && !shot.window && !ankle && !info.tools) info.tools=live.tools;
+    }
+    if (temporary) {
+      const active=i===pinAt || i===pullAt;
+      const phase=active ? shot.stage : i>pinAt && i<pullAt ? 'hold' : 'idle';
+      const live=temporary.update(phase,fraction);
+      if (active) info=live;
     }
     if (ankle) {
       const active = shot.stage==='mediaPin' || shot.stage==='mediaScrew';

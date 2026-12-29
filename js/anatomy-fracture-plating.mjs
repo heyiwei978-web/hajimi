@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-// All dimensions belong to the registered UM teaching mesh in scene units.
+// All dimensions belong to the registered teaching mesh in scene units.
 // The two transverse basis vectors form the footprint, local +Z is inward.
 const tau=2*Math.PI;
 const point=p=>new T.Vector3(...p);
@@ -54,6 +54,15 @@ const profiles={
     [-63.72,484.24],[-63.35,487],[-63.7,493.75],[-63.13,499.98],[-62.93,509.5],
     [-63.33,516.9],[-65.48,519.5],[-67.98,520.25],[-70.13,519.44],[-71.46,516.78],
     [-72.07,510.13],[-71.64,505.31],[-71.18,500.65],[-70.04,493.61],[-69.94,487.13],[-70.41,481.1]
+  ],
+  // FMA23464, projected on X and (0, -.96, .28). The flared distal
+  // rim follows the oblique joint line and narrows into the radial shaft.
+  'radius-volar':[
+    [-273.4,-750.2],[-271.1,-748.6],[-266.4,-749.1],[-261,-750.15],[-256.28,-750.85],
+    [-253.65,-752.23],[-253.09,-755.36],[-254.02,-758.38],[-256.02,-762.23],[-256.91,-769.77],
+    [-256.33,-781.83],[-254.84,-796],[-253.36,-809.32],[-254.09,-812.74],[-256.5,-814.07],
+    [-259.32,-813.46],[-260.69,-810.52],[-262.39,-796.25],[-263.85,-781.67],[-265.49,-768.25],
+    [-268.45,-761],[-272.52,-756.37],[-273.77,-753.35]
   ]
 };
 function footprint(spec) {
@@ -246,7 +255,7 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
     const gap=overlap(tri.map(i=>[...uv[i],heights[i]]));
     for(const i of tri) relief[i]=Math.max(relief[i],gap);
   }
-  const clearance=spec.layout==='fibula-lateral'?.146:.063;
+  const clearance=['fibula-lateral','radius-volar'].includes(spec.layout)?.146:.063;
   const bottom=heights.map((z,i)=>z-relief[i]-clearance);
   const exterior=bottom.map((z,i)=>{
     let face=z-(spec.thickness || 2.93);

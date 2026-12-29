@@ -37,6 +37,11 @@ function marker(root) {
 
 function cArm(svg) {
   const g = element(svg,'g');
+  const guide = element(g,'g',{'stroke-linecap':'round','data-landmarks':'true'});
+  // A dark underlay keeps each landmark legible across both cortex and air.
+  const rays = [teal,teal,ochre].map((ink,i)=>['#132638',ink].map((stroke,k)=>element(guide,'line',{
+    stroke,'stroke-width':(i===2?2:1.6)+(k?0:1.65),'stroke-dasharray':i===2?'none':'4 3'
+  })));
   const badge = element(g,'rect',{x:-50,y:-11,width:100,height:22,rx:7,fill:'#091724','fill-opacity':.93});
   const icon = element(g,'g',{fill:'none',stroke:'#a2c2cc','stroke-width':1.7,'stroke-linecap':'round'});
   element(icon,'path',{d:'M4 -6 A7 7 0 1 0 4 6 M3 -4 L5 -8 M3 4 L5 8 M-7 0 h-3 v7 h4'});
@@ -51,6 +56,11 @@ function cArm(svg) {
     set(label,{'font-size':size});
     const title = v.title+' · 示意';
     if (label.textContent!==title) label.textContent=title;
+    set(guide,{display:v.marks?'inline':'none',transform:'translate(0 '+(-v.diameter*.41)+')'});
+    v.marks?.forEach(([[x1,y1],[x,y]],i)=>{
+      const t=ramp(v.fraction,.035+i*.14,.36+i*.14);
+      rays[i].forEach(ray=>set(ray,{x1,y1,x2:x1+(x-x1)*t,y2:y1+(y-y1)*t,opacity:t>0?1:0}));
+    });
   };
 }
 
@@ -105,18 +115,36 @@ function spanGuide(root,nodes) {
   };
 }
 
+// A contour follows the actual designated surface samples in their own
+// rigid groups. The lengths live in screen space only during the reveal.
+function contourGuide(root,nodes) {
+  const line=element(root,'path',{fill:'none',stroke:ochre,'stroke-width':2.3,
+    'stroke-linejoin':'round','stroke-linecap':'round',pathLength:1});
+  return (samples,camera,w,h,time)=>{
+    set(line,{visibility:samples?'visible':'hidden'});
+    if (!samples) return;
+    const points=samples.flatMap(([id,path])=>path.map(xyz=>{
+      const p=vector(xyz).applyMatrix4(nodes.get(id).group.matrixWorld).project(camera);
+      return ((p.x+1)*w*.5).toFixed(2)+' '+((1-p.y)*h*.5).toFixed(2);
+    }));
+    const f=ramp(time,.08,1.18);
+    set(line,{d:'M'+points.join('L'),'stroke-dasharray':f+' 1.1',opacity:.9*f});
+  };
+}
+
 // Labels are built once. Only projected anchors and text change per frame.
 // The right-hand fluoroscopy field has its own reserved margin.
 export function overlay(svg,nodes) {
   const group = element(svg,'g');
   const span = spanGuide(group,nodes);
+  const contour = contourGuide(group,nodes);
   const markers = Array.from({length:4},()=>marker(group));
   const views = [cArm(svg),cArm(svg)];
   const diagram = positioning(svg);
   const badge = element(svg,'g');
   const panel = element(badge,'rect',{rx:6,fill:'#162632',stroke:ochre,'stroke-opacity':.46,'fill-opacity':.94});
   const message = element(badge,'text',{fill:ochre,'text-anchor':'middle','font-weight':550});
-  return (shot,info,camera,w,h,plates,level,phase,board)=>{
+  return (shot,info,camera,w,h,plates,level,phase,board,age=0)=>{
     const small = w<560, font = small?12.5:15;
     const margin = Math.round(Math.max(10,Math.min(31,w*.031)));
     const rightBusy = Boolean(shot.projection || shot.position);
@@ -126,8 +154,10 @@ export function overlay(svg,nodes) {
     const inset = shot.field==='outer' ? '外侧入路' : shot.field==='inner' ? '内侧入路' : '局部放大';
     const note = shot.stage==='break' ? id+' · 待医学审核' :
       shot.window ? inset+' · 层次示意' : '';
-    const max = (note?4:5) - plates.length - (shot.position?1:0);
+    const skeletal = Boolean(board.fx.skeletal);
+    const max = (note?4:5) - plates.length - (shot.position?1:0) - (skeletal?1:0);
     span(shot.spanGuide,camera,w,h,info.time);
+    contour(shot.contour,camera,w,h,age);
     for (const [name,point,side,row,parent,ink=teal,after] of info.labels.slice(0,Math.min(4,max))) {
       if (after!=null && info.time<after) continue;
       const p = vector(point);
@@ -139,8 +169,9 @@ export function overlay(svg,nodes) {
       const bw = Math.ceil(font*Array.from(name).reduce((a,c)=>a+(c.charCodeAt(0)<128?.56:1),0)+18);
       const bh = font+13;
       const occupied = left?leftRows:rightRows;
-      let by = Math.round(Math.min(h-86,Math.max(91,h*row)));
-      const eligible = v=>v>=79 && v<=h-73 && occupied.every(r=>Math.abs(v-r)>=bh+6);
+      const bottom=left && skeletal ? h-129 : h-73;
+      let by = Math.round(Math.min(bottom-13,Math.max(91,h*row)));
+      const eligible = v=>v>=79 && v<=bottom && occupied.every(r=>Math.abs(v-r)>=bh+6);
       const bx = left ? margin : w-bw-margin;
       const alternatives = [0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6].map(i=>by+i*(bh+7));
       by = alternatives.find(v=>eligible(v) && (x<bx-13 || x>bx+bw+13 || Math.abs(v-y)>bh*.85))
