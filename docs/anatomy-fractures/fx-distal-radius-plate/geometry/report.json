@@ -1,0 +1,1398 @@
+{
+  "id": "fx-distal-radius-plate",
+  "review": "pending",
+  "signedOff": false,
+  "scope": "可见教学网格的离散三角面接触检查。模型、分型、动作和允许接触仍待医学审核。",
+  "duration": 73.99,
+  "shots": 21,
+  "hz": 24,
+  "extraActionTimes": 154,
+  "sampling": "每镜从起点按固定间隔取样，另加中点、交界两侧、接触规则边界、动作时刻与末帧。重合时刻只计一次。",
+  "sampleCount": 1970,
+  "shotSamples": {
+    "1": 147,
+    "2": 78,
+    "3": 78,
+    "4": 77,
+    "5": 88,
+    "6": 93,
+    "7": 96,
+    "8": 102,
+    "9": 77,
+    "10": 90,
+    "11": 109,
+    "12": 107,
+    "13": 111,
+    "14": 107,
+    "15": 109,
+    "16": 116,
+    "17": 86,
+    "18": 70,
+    "19": 70,
+    "20": 67,
+    "21": 92
+  },
+  "maxStepSeconds": 0.041666667,
+  "pairSamples": 120255,
+  "reusedPairSamples": 88428,
+  "assemblies": 56,
+  "members": 160,
+  "zeroAreaMembers": 0,
+  "excluded": "按 partOf 组装，保留面号并排除零面积三角形。两条无角色骨折轮廓标记不参与相交计算。本例不含皮肤或肌腱手术窗口。",
+  "skipped": [
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.208333333,
+      "last": 5.925,
+      "samples": 122
+    },
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.208333333,
+      "last": 5.925,
+      "samples": 122
+    }
+  ],
+  "coverageFailures": [],
+  "missingCoreCategories": [],
+  "contactCheckPassed": true,
+  "counts": {
+    "expected": 7245,
+    "baseline": 3940,
+    "unclassified": 0,
+    "abnormal": 0
+  },
+  "categories": {
+    "bone-bone": {
+      "pairSamples": 11820,
+      "baselineEvents": 3940,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-fragment": {
+      "pairSamples": 15760,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-instrument": {
+      "pairSamples": 12552,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-other": {
+      "pairSamples": 176,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-tissue": {
+      "pairSamples": 6604,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-fragment": {
+      "pairSamples": 1970,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-instrument": {
+      "pairSamples": 6276,
+      "baselineEvents": 0,
+      "expectedEvents": 3090,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-other": {
+      "pairSamples": 88,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-tissue": {
+      "pairSamples": 3302,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-bone": {
+      "pairSamples": 32124,
+      "baselineEvents": 0,
+      "expectedEvents": 4155,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-implant": {
+      "pairSamples": 12841,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-instrument": {
+      "pairSamples": 10879,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-other": {
+      "pairSamples": 154,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-instrument": {
+      "pairSamples": 3897,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-other": {
+      "pairSamples": 169,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "tissue-tissue": {
+      "pairSamples": 1643,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    }
+  },
+  "counting": "pairSamples 为对象对在全部姿态中的检查组次。事件按时刻、对象对及规则类别计数。三角面对数另列。",
+  "references": [
+    {
+      "a": "carpus",
+      "b": "metacarpals",
+      "trianglePairs": 32,
+      "samples": 1970,
+      "identicalEverySample": true,
+      "facePairsSha256": "a2c0355253bc3b1d4c3e7ffc7f5e2688680c9de2b674d3e07ada66986cdd6fdc",
+      "explanation": "BP3D4 右侧腕骨与掌骨原有 32 对相交面，仅保留逐面对应的原始相交。"
+    },
+    {
+      "a": "digits",
+      "b": "metacarpals",
+      "trianglePairs": 36,
+      "samples": 1970,
+      "identicalEverySample": true,
+      "facePairsSha256": "ac349b83128fa21b9aee4095165060b053ea75d6074396d5a56aee4e0f414a0f",
+      "explanation": "BP3D4 右侧指骨与掌骨原有 36 对相交面，仅保留逐面对应的原始相交。"
+    }
+  ],
+  "requiredAndObserved": 23,
+  "forbidden": 82,
+  "reviewRules": 21,
+  "classification": {
+    "baseline": "BP3D4 原始右腕掌间和掌指间相交，仅允许与原有 68 对三角面逐对相同的接触。",
+    "expected": "按阶段、器械工作端、掌侧皮质或骨折断面通道限制的教学接触，原因和时间逐行列在 contacts.csv。待医学审核。",
+    "unclassified": "实体对未登记，须检查。",
+    "abnormal": "禁碰、越过窗口、超出允许面区或基线面发生变化。"
+  },
+  "pairDetails": {
+    "file": "contacts.csv",
+    "rows": 132,
+    "note": "按镜号、实体对、规则与分类汇总。第一次和最后一次检出不能代表连续接触。规则序号按 known 后接 review，从零起。"
+  },
+  "method": "按 BP3D4 原始 body-bone.glb、实际网格顶点和 Three.js 世界矩阵采样。使用包围盒筛选和 libigl / CGAL 表面三角形精检。",
+  "limitations": [
+    "只检查已建模且同一姿态可见的不同实体。本例为骨骼示意，未建模手腕神经、肌腱、血管及其他完整软组织。",
+    "未判断完全包埋、同一实体内部、自交、两次采样之间的运动及着色器裁剪。",
+    "仅在局部面区允许针、钻、钉接触指定目标。几何结果不能证明轨迹、深度、功能或医疗安全。"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "libigl": "2.6.1",
+    "numpy": "2.2.6",
+    "node": "v26.13.1",
+    "threeRevision": "180"
+  },
+  "inputs": {
+    "boardSha256": "9d61501e93bbc4f0fb0eab116c195b8d37854bb91fe63bc84694f30ea3a9101b",
+    "poseSha256": "d19f204754a09f03c375b2c2e7116760bb4d397458f4f40ebcea602801a9c438",
+    "overlaySha256": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03",
+    "modulesSha256": {
+      "anatomy-fracture-rig.mjs": "f662ce4be3d143b8222ce662ab25f0880d6b73c7f1bbb006fa1b680a92cc569c",
+      "anatomy-instruments.mjs": "340ed5bf4df5535825ac9ce8c1148c9264b5d337c1791e125d74029318b986c1",
+      "anatomy-fracture-bone.mjs": "377b4f16183c4645cd0e7a3fe033827d33a4926ad27eb39f0c91a7359e0281ff",
+      "anatomy-studio.mjs": "b1f5a18ae1630fd49139f37e8c950adbad0ec121f4ca048a03e45c422a24321c",
+      "anatomy-materials.mjs": "05a4861fc8caff83ff0a6ba52f5a5f7fd78d15bb230357f0413a5d3fc826c038",
+      "anatomy-fracture-pocket.mjs": "190ef5807db941b209ef9c5a97320ff09e8e28b4ac2f7b70d99047d69709bc85",
+      "anatomy-fracture-screws.mjs": "7148b03fbea70b166826c62dfbb61efb0e753fa73278df93db82cba68c8baa20",
+      "anatomy-fracture-window.mjs": "d483c97824ab758f0bfb244757251298d74df4abbccfd5dd059fa4d3cab1fce3",
+      "anatomy-tissue.mjs": "fef8779cea57bf4239c9f2510d3ad37041e3cd82df7f54b16d37d679e86b42f9",
+      "anatomy-fracture-capsule.mjs": "7c638a67358d72a1a275497fd86ccdad50992340189aee96a09ab763544be676",
+      "anatomy-fracture-ream.mjs": "1b9ec3e6e8ed8d06c3b68ecfb0f25d28c111c384bb4b98960e69804fe2af90bf",
+      "anatomy-fracture-imn.mjs": "f23a13c304e9f9114bab3d18acadb9553639a4dff0a035a25d469b007be529c0",
+      "anatomy-fracture-nail.mjs": "51a6de69ec625ff2e6888e416606f749138877510f10a1d1f9265651e4f99e2e",
+      "anatomy-fracture-clamp.mjs": "4865aa525b385bc6f67505e8ff258d4abd5fed077e5f3de1a1433842a8e02c74",
+      "anatomy-fracture-elevation.mjs": "5ef9a1d0f3c4e8f4984b0ba373c9942a064f2cb76e42a2c3e6e0b8dda79c45c6",
+      "anatomy-fracture-plate.mjs": "9fca6227bc45d3b7f76bfeb9fb88144d3ea76f511565f79140e34b243b75de62",
+      "anatomy-fracture-plating.mjs": "667a150aec6e4894113067653b11b5c30c04575f4f531022a0028d24e03b32a0",
+      "anatomy-fracture-ankle.mjs": "2569805b49826e85182899c35768d44ba7ef431a9d116a46c616d0f790dac2df",
+      "anatomy-fracture-temporary.mjs": "7c6a313b84a930bc42a209a3482311170a1b3d1d7b34ee27200dc77c05bcb636",
+      "anatomy-transport.mjs": "e09c69d7eb26518c25f2bb3f9359e6ffc6c2b4361e5a8bb6f2588d99951fdf97"
+    },
+    "policies": [
+      {
+        "name": "wrist-known.json",
+        "sha256": "09cd91cf5f84d8015a431a6ea1b0ea637d4b1d93c5a99684ba540da2fd0e02cb",
+        "count": 84,
+        "changed": []
+      },
+      {
+        "name": "wrist-review.json",
+        "sha256": "2f9ca28d79625cc19c264b72ebbaf32e8ac803d3ec4df536c3aea1d34cadab0a",
+        "count": 21,
+        "changed": []
+      }
+    ],
+    "sampleStreamSha256": "381f34ea7afb8cf64dea588f4083f0dfd82023a60cc9d21cd2810c489aacb1b1",
+    "presentationSha256": {
+      "anatomy-exposure.mjs": "a70a18e0ec90a4c5a0281cf8384250cd69f8ea360ff972552e82ddb64bdf4c35",
+      "anatomy-fracture-film.mjs": "61c1253dc54def5916aded778a677899edc057632a1bcd022a72bdce6dbd804b",
+      "anatomy-fracture-labels.mjs": "8402856426098f0ebca091baf04bf4466ef4acae31c73c1f3edabd53a92fbcc0",
+      "anatomy-fracture-stage.mjs": "5cbb820a9e36cc8ae708e650bc79414cc11714e1b20004dc30427133a3848a22",
+      "anatomy-player.mjs": "c76af8202c184cba185d5e7449923aa42a1ff44f80b2cf1d73faacce1f6f4206",
+      "anatomy-stage.mjs": "49701ab0cac8fe5c9b7a8cd09c98925f6436a0a56d451043f015a78194ab86f2",
+      "anatomy-viewer.mjs": "96f777719205d012a3f29c79f5bf2e9e4bba63052f100dd96774b82779190b92"
+    }
+  },
+  "rerun": "按 scripts/anatomy/fractures/README.txt 使用 case-data/wrist_rules.py --prefix <临时目录>/wrist 生成规则及面号对照。以 --id fx-distal-radius-plate --hz 24 --all-faces 和两份 wrist-known.json、wrist-review.json 复查。加密检查改用 --shots 1,5-8,10,16-17 --hz 120。联动与投影核验运行 node case-data/wrist-motion.mjs <仓库目录> <分镜文件> <known 规则文件> <review 规则文件>。",
+  "raw": {
+    "bodySha256": "0200c9c1231233afdf40c488b5dd0708978e2770445b5bd5b1b2e233d750719e",
+    "counts": {
+      "FMA23464": {
+        "total": 672,
+        "right": 672,
+        "left": 0,
+        "straddling": 0,
+        "zeroArea": 0
+      },
+      "FMA23467": {
+        "total": 834,
+        "right": 834,
+        "left": 0,
+        "straddling": 0,
+        "zeroArea": 0
+      },
+      "FMA23889": {
+        "total": 1644,
+        "right": 840,
+        "left": 804,
+        "straddling": 0,
+        "zeroArea": 0
+      },
+      "FMA9612": {
+        "total": 1594,
+        "right": 794,
+        "left": 800,
+        "straddling": 0,
+        "zeroArea": 0
+      },
+      "FMA23914": {
+        "total": 2056,
+        "right": 1026,
+        "left": 1030,
+        "straddling": 0,
+        "zeroArea": 0
+      }
+    },
+    "pairs": [
+      {
+        "a": "FMA23464",
+        "b": "FMA23467",
+        "count": 0,
+        "distance": 1.41184783,
+        "witness": [
+          [
+            -248.4267328,
+            816.7841618,
+            116.2738737
+          ],
+          [
+            -247.0921834,
+            817.0178045,
+            115.8767551
+          ]
+        ]
+      },
+      {
+        "a": "FMA23464",
+        "b": "FMA23889",
+        "count": 0,
+        "distance": 0.403708193,
+        "witness": [
+          [
+            -264.2667953,
+            810.0270786,
+            114.5289092
+          ],
+          [
+            -264.2009277,
+            809.6976318,
+            114.7527542
+          ]
+        ]
+      },
+      {
+        "a": "FMA23464",
+        "b": "FMA9612",
+        "count": 0,
+        "distance": 14.004237258,
+        "witness": [
+          [
+            -276.5599976,
+            805.9579468,
+            118.8419952
+          ],
+          [
+            -278.1734189,
+            794.4279902,
+            126.6250302
+          ]
+        ]
+      },
+      {
+        "a": "FMA23464",
+        "b": "FMA23914",
+        "count": 0,
+        "distance": 57.470893014,
+        "witness": [
+          [
+            -277.4449768,
+            806.052002,
+            118.7430038
+          ],
+          [
+            -298.7384644,
+            761.1825562,
+            147.6605377
+          ]
+        ]
+      },
+      {
+        "a": "FMA23467",
+        "b": "FMA23889",
+        "count": 0,
+        "distance": 1.369624664,
+        "witness": [
+          [
+            -238.1453256,
+            806.9447783,
+            113.1776923
+          ],
+          [
+            -239.0532684,
+            806.6628418,
+            114.1636047
+          ]
+        ]
+      },
+      {
+        "a": "FMA23467",
+        "b": "FMA9612",
+        "count": 0,
+        "distance": 22.109275521,
+        "witness": [
+          [
+            -236.6030121,
+            805.2839966,
+            113.2190018
+          ],
+          [
+            -236.3141931,
+            786.0579887,
+            124.1321713
+          ]
+        ]
+      },
+      {
+        "a": "FMA23467",
+        "b": "FMA23914",
+        "count": 0,
+        "distance": 76.831569155,
+        "witness": [
+          [
+            -236.6030121,
+            805.2839966,
+            113.2190018
+          ],
+          [
+            -229.4974147,
+            735.5578914,
+            144.6971014
+          ]
+        ]
+      },
+      {
+        "a": "FMA23889",
+        "b": "FMA9612",
+        "count": 32,
+        "distance": 0
+      },
+      {
+        "a": "FMA23889",
+        "b": "FMA23914",
+        "count": 0,
+        "distance": 39.941559361,
+        "witness": [
+          [
+            -275.9404907,
+            786.1600342,
+            126.4071579
+          ],
+          [
+            -298.7384644,
+            761.1825562,
+            147.6605377
+          ]
+        ]
+      },
+      {
+        "a": "FMA9612",
+        "b": "FMA23914",
+        "count": 36,
+        "distance": 0
+      }
+    ],
+    "records": [
+      {
+        "columns": [
+          "FMA23889",
+          "FMA9612",
+          "carpus",
+          "metacarpals"
+        ],
+        "mapping": [
+          [
+            1060,
+            1479,
+            256,
+            679
+          ],
+          [
+            1060,
+            1480,
+            256,
+            680
+          ],
+          [
+            1061,
+            1479,
+            257,
+            679
+          ],
+          [
+            1061,
+            1480,
+            257,
+            680
+          ],
+          [
+            1345,
+            903,
+            541,
+            103
+          ],
+          [
+            1346,
+            903,
+            542,
+            103
+          ],
+          [
+            1349,
+            903,
+            545,
+            103
+          ],
+          [
+            1349,
+            911,
+            545,
+            111
+          ],
+          [
+            1349,
+            912,
+            545,
+            112
+          ],
+          [
+            1361,
+            903,
+            557,
+            103
+          ],
+          [
+            1361,
+            911,
+            557,
+            111
+          ],
+          [
+            1361,
+            912,
+            557,
+            112
+          ],
+          [
+            1363,
+            905,
+            559,
+            105
+          ],
+          [
+            1376,
+            911,
+            572,
+            111
+          ],
+          [
+            1376,
+            912,
+            572,
+            112
+          ],
+          [
+            1376,
+            919,
+            572,
+            119
+          ],
+          [
+            1376,
+            920,
+            572,
+            120
+          ],
+          [
+            1376,
+            921,
+            572,
+            121
+          ],
+          [
+            1377,
+            905,
+            573,
+            105
+          ],
+          [
+            1377,
+            912,
+            573,
+            112
+          ],
+          [
+            1377,
+            919,
+            573,
+            119
+          ],
+          [
+            1378,
+            905,
+            574,
+            105
+          ],
+          [
+            1378,
+            922,
+            574,
+            122
+          ],
+          [
+            1378,
+            930,
+            574,
+            130
+          ],
+          [
+            1379,
+            923,
+            575,
+            123
+          ],
+          [
+            1379,
+            930,
+            575,
+            130
+          ],
+          [
+            1383,
+            919,
+            579,
+            119
+          ],
+          [
+            1383,
+            929,
+            579,
+            129
+          ],
+          [
+            1383,
+            938,
+            579,
+            138
+          ],
+          [
+            1384,
+            923,
+            580,
+            123
+          ],
+          [
+            1384,
+            938,
+            580,
+            138
+          ],
+          [
+            1384,
+            939,
+            580,
+            139
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "FMA23914",
+          "FMA9612",
+          "digits",
+          "metacarpals"
+        ],
+        "mapping": [
+          [
+            1731,
+            968,
+            701,
+            168
+          ],
+          [
+            1731,
+            969,
+            701,
+            169
+          ],
+          [
+            1731,
+            978,
+            701,
+            178
+          ],
+          [
+            1731,
+            995,
+            701,
+            195
+          ],
+          [
+            1733,
+            969,
+            703,
+            169
+          ],
+          [
+            1733,
+            995,
+            703,
+            195
+          ],
+          [
+            1744,
+            969,
+            714,
+            169
+          ],
+          [
+            1744,
+            992,
+            714,
+            192
+          ],
+          [
+            1744,
+            995,
+            714,
+            195
+          ],
+          [
+            1776,
+            1557,
+            746,
+            757
+          ],
+          [
+            1776,
+            1568,
+            746,
+            768
+          ],
+          [
+            1776,
+            1569,
+            746,
+            769
+          ],
+          [
+            1776,
+            1570,
+            746,
+            770
+          ],
+          [
+            1776,
+            1586,
+            746,
+            786
+          ],
+          [
+            1794,
+            1557,
+            764,
+            757
+          ],
+          [
+            1794,
+            1586,
+            764,
+            786
+          ],
+          [
+            1861,
+            1148,
+            831,
+            348
+          ],
+          [
+            1861,
+            1149,
+            831,
+            349
+          ],
+          [
+            1861,
+            1151,
+            831,
+            351
+          ],
+          [
+            1861,
+            1168,
+            831,
+            368
+          ],
+          [
+            1861,
+            1198,
+            831,
+            398
+          ],
+          [
+            1861,
+            1199,
+            831,
+            399
+          ],
+          [
+            1870,
+            1196,
+            840,
+            396
+          ],
+          [
+            1870,
+            1255,
+            840,
+            455
+          ],
+          [
+            1871,
+            1196,
+            841,
+            396
+          ],
+          [
+            1871,
+            1198,
+            841,
+            398
+          ],
+          [
+            1871,
+            1199,
+            841,
+            399
+          ],
+          [
+            1871,
+            1225,
+            841,
+            425
+          ],
+          [
+            1871,
+            1255,
+            841,
+            455
+          ],
+          [
+            1871,
+            1260,
+            841,
+            460
+          ],
+          [
+            2037,
+            809,
+            1007,
+            9
+          ],
+          [
+            2037,
+            816,
+            1007,
+            16
+          ],
+          [
+            2037,
+            835,
+            1007,
+            35
+          ],
+          [
+            2041,
+            809,
+            1011,
+            9
+          ],
+          [
+            2041,
+            816,
+            1011,
+            16
+          ],
+          [
+            2041,
+            835,
+            1011,
+            35
+          ]
+        ]
+      }
+    ],
+    "method": "独立读取已按清单校验的 body-bone.glb，乘以 1000。BP3D4 不应用下肢 #248 的顶点校正。成对网格仅保留三个顶点均 x<0 的三角面。按原表面两两检验，分离对另计算双向点到面及边到边的最小距离和见证点。单位为场景绘图单位。",
+    "mapping": "逐三角形核对右侧筛选后的未舍入顶点坐标与原始次序。records 每行前两项为 body-bone.glb 原始面号，后两项为场景面号，从 0 起。腕骨与掌骨已有 32 对、掌骨与指骨已有 36 对相交。原始相交保留并单列，未修改源模型。"
+  },
+  "channels": {
+    "plate": [
+      {
+        "origin": [
+          -270.0,
+          820.004,
+          125.728
+        ],
+        "axis": [
+          0.0,
+          -0.28,
+          -0.96
+        ],
+        "length": 15.75,
+        "near": 2.675888,
+        "far": 18.2020513,
+        "tipClearance": 2.452051,
+        "wireClearance": 1.432051,
+        "target": "distal"
+      },
+      {
+        "origin": [
+          -263.3,
+          821.38,
+          126.16
+        ],
+        "axis": [
+          0.0,
+          -0.28,
+          -0.96
+        ],
+        "length": 19.0,
+        "near": 2.9413417,
+        "far": 21.9572057,
+        "tipClearance": 2.957206,
+        "wireClearance": 1.937206,
+        "target": "distal"
+      },
+      {
+        "origin": [
+          -256.6,
+          822.7,
+          126.4
+        ],
+        "axis": [
+          0.0,
+          -0.28,
+          -0.96
+        ],
+        "length": 18.3,
+        "near": 3.2597444,
+        "far": 20.7943664,
+        "tipClearance": 2.494366,
+        "wireClearance": 1.474366,
+        "target": "distal"
+      },
+      {
+        "origin": [
+          -260.0,
+          847.488,
+          112.816
+        ],
+        "axis": [
+          0.0,
+          -0.28,
+          -0.96
+        ],
+        "length": 12.6,
+        "near": 2.2457348,
+        "far": 14.7019183,
+        "tipClearance": 2.101918,
+        "wireClearance": 1.081918,
+        "target": "radius"
+      },
+      {
+        "origin": [
+          -258.6,
+          860.774,
+          108.368
+        ],
+        "axis": [
+          0.0,
+          -0.28,
+          -0.96
+        ],
+        "length": 11.15,
+        "near": 2.4104755,
+        "far": 13.2826765,
+        "tipClearance": 2.132676,
+        "wireClearance": 1.112676,
+        "target": "radius"
+      },
+      {
+        "origin": [
+          -257.0,
+          874.284,
+          104.688
+        ],
+        "axis": [
+          0.0,
+          -0.28,
+          -0.96
+        ],
+        "length": 10.4,
+        "near": 2.2421375,
+        "far": 12.537166,
+        "tipClearance": 2.137166,
+        "wireClearance": 1.117166,
+        "target": "radius"
+      }
+    ],
+    "temporary": {
+      "origin": [
+        -277.846689,
+        809.354098,
+        115.506767
+      ],
+      "axis": [
+        0.2963593149948537,
+        0.9261228589839177,
+        -0.23338296099594724
+      ],
+      "length": 40,
+      "near": 5e-07,
+      "far": 116.5205219,
+      "tipClearance": 76.520522,
+      "wireClearance": 76.520522,
+      "beds": {
+        "distal": 25.2629797,
+        "radius": 25.3838988
+      }
+    },
+    "method": "将各中心轴与原始右桡骨求交，近侧和远侧均指顺进针方向的交点。数值为场景绘图单位，仅反映轴向几何关系。临时克氏针允许穿过远段入点及两段断床与缘的局部面区。六个板孔仅允许指定工作端进入各自掌侧皮质，螺钉头与驱动器均排除。"
+  },
+  "visibility": {
+    "radius": {
+      "samples": 1970,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "first": 0,
+      "last": 73.99
+    },
+    "distal": {
+      "samples": 1970,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "first": 0,
+      "last": 73.99
+    },
+    "ulna": {
+      "samples": 1970,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "first": 0,
+      "last": 73.99
+    },
+    "carpus": {
+      "samples": 1970,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "first": 0,
+      "last": 73.99
+    },
+    "metacarpals": {
+      "samples": 1970,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "first": 0,
+      "last": 73.99
+    },
+    "digits": {
+      "samples": 1970,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "first": 0,
+      "last": 73.99
+    },
+    "temporary-wire": {
+      "samples": 1013,
+      "shots": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "first": 26.041666667,
+      "last": 61.899999
+    },
+    "temporary-chuck": {
+      "samples": 186,
+      "shots": [
+        8,
+        17
+      ],
+      "first": 26.041666667,
+      "last": 61.899999
+    },
+    "plate-temp": {
+      "samples": 599,
+      "shots": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "first": 34.741666667,
+      "last": 55.1472
+    },
+    "plate-body": {
+      "samples": 1134,
+      "shots": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "first": 32.95,
+      "last": 73.99
+    },
+    "clot-radius": {
+      "samples": 545,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "first": 2.791666667,
+      "last": 24.411666667
+    },
+    "periosteum-radius": {
+      "samples": 553,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "first": 2.625,
+      "last": 24.536666667
+    },
+    "periosteum-distal": {
+      "samples": 553,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "first": 2.625,
+      "last": 24.536666667
+    }
+  },
+  "linkedHand": {
+    "linkedSamples": 1970,
+    "distinctHandPoses": 366,
+    "method": "逐时刻核对腕骨、掌骨、指骨与桡骨远段的世界矩阵一致。每时刻再校验两组原有相交的面号和对数完全相同。"
+  },
+  "projection": {
+    "shots": [
+      18,
+      19
+    ],
+    "distinctSurfacePoses": 1,
+    "method": "投影复核镜分别采样。两镜所有时刻的可见实体、矩阵和网格状态一致。"
+  },
+  "poseReuse": {
+    "distinctSurfacePoses": 1284,
+    "repeatedConsecutiveSurfacePoses": 552,
+    "method": "按实际几何回放比较可见网格、世界矩阵、变形顶点与激活面区。仅在一对实体的成员与全部几何状态均未变化时复用面号表，接触时间及规则仍逐时刻独立计数。"
+  },
+  "supplement": {
+    "shots": [
+      1,
+      5,
+      6,
+      7,
+      8,
+      10,
+      16,
+      17
+    ],
+    "hz": 120,
+    "samples": 3791,
+    "counts": {
+      "expected": 8359,
+      "baseline": 7582,
+      "unclassified": 0,
+      "abnormal": 0
+    },
+    "pairSamples": 185980,
+    "shotSamples": {
+      "1": 701,
+      "5": 422,
+      "6": 447,
+      "7": 444,
+      "8": 470,
+      "10": 428,
+      "16": 484,
+      "17": 395
+    },
+    "temporaryWire": {
+      "events": 2880,
+      "first": 26.85,
+      "last": 61.055,
+      "peakPairs": 110
+    },
+    "platePin": {
+      "events": 132,
+      "first": 35.483333333,
+      "last": 54.915,
+      "peakPairs": 54
+    },
+    "note": "另加密检查骨折移位、牵引和复位、克氏针进退、钢板贴附、定位针进退与末孔操作。两组原有相交每时刻均逐面一致。该组次不计入全片。",
+    "shot13": {
+      "shots": [
+        13
+      ],
+      "hz": 120,
+      "samples": 473,
+      "pairSamples": 39693,
+      "counts": {
+        "expected": 2973,
+        "baseline": 946,
+        "unclassified": 0,
+        "abnormal": 0
+      },
+      "maxStepSeconds": 0.008333334,
+      "sampleStreamSha256": "5f2d4b54b5a6e3ce1073af20394d13b43a280a1d996b6d64a6bbabbc2ef8a981",
+      "note": "第 13 镜另以 --shots 13 --hz 120 独立复核第三孔进退，未计入上列八镜合计。该镜仅有骨骼、器械与内固定，无软组织对。导针、空心钻和锁定钉只触及远段入口皮质，测深尺及驱动器未见交叉。"
+    },
+    "sampleStreamSha256": "d631a265486f4e3f42ddbe0c9a70f44f33d30b7711bf51be80e35dc80b113cba"
+  }
+}
