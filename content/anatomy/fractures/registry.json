@@ -2123,7 +2123,7 @@
       "status": "待医学审核",
       "shotCount": 22,
       "duration": 74.73,
-      "pr": null,
+      "pr": "https://github.com/heyiwei978-web/hajimi/pull/282",
       "dependency": "结构齐全",
       "dataset": "UM",
       "parts": [
@@ -2238,7 +2238,7 @@
         }
       ],
       "checks": {
-        "ci": "等待草稿检查",
+        "ci": "内容提交 574ad8ea 的 检查未报告。目标分支不触发主干 CI，未标完成。",
         "geometry": {
           "sampleCount": 2038,
           "pairSamples": 250694,
