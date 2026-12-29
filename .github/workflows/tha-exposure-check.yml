@@ -1,0 +1,38 @@
+name: THA preview · site quality on 85bb27de9
+# Test this one exact PR commit without the dispatch-only production probes.
+on:
+  push:
+    branches: ['chore/tha-exposure-ci-85bb27de9']
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    # 固定 ubuntu-24.04：2026-12 起部分 ubuntu-26.04（ubuntu-latest）运行镜像的 apt 里没有 Ubuntu 软件源，
+    # 「npx playwright install --with-deps」装不上字体包（exit 100），浏览器回归没跑就整项失败。
+    # 10 月以前本作业就在 24.04 上跑、全部通过；26.04 镜像修好后可改回 ubuntu-latest。
+    runs-on: ubuntu-24.04
+    # 2026-12 整个作业约 7 分 20 秒，CI 机器快慢会让用时上下浮动二十秒左右；上限 8 分钟时曾连续 3 次被中途停掉，
+    # 所以留到 12 分钟。代价是测试真卡住时要等满 12 分钟才停。
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 85bb27de999f1e49fddfa155d18072d62e626502
+          persist-credentials: false
+      - name: Verify the exact preview commit
+        run: test "$(git rev-parse HEAD)" = "85bb27de999f1e49fddfa155d18072d62e626502"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run unit and runtime audits
+        run: |
+          npm test
+          npm run audit:quality:check
+      - name: Install browser for regression checks
+        run: npx playwright install --with-deps chromium
+      - name: Check responsive layout, search and keyboard flows
+        run: npm run test:browser
