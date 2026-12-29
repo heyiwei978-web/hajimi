@@ -16,17 +16,19 @@ const ROOT = new URL('../', import.meta.url);
 // without query or fragment, e.g. https://assets.wdyxzl.icu/atlas .
 // A trailing slash is accepted and stripped.
 export function normalizeAtlasAssetBaseUrl(value) {
-  if (value === undefined || value === null || String(value).trim() === '') return null;
-  const raw = String(value).trim().replace(/\/+$/, '');
-  let url;
-  try {
-    url = new URL(raw);
-  } catch {
-    throw new Error('ATLAS_ASSET_BASE_URL must be an https absolute URL, got: ' + raw);
+  if (value === undefined || value === null || (typeof value === 'string' && !value.trim())) {
+    console.warn('[构建告警] 缺少 ATLAS_ASSET_BASE_URL，本地模式会复制图谱大图，请勿部署此产物。');
+    return null;
   }
-  if (url.protocol !== 'https:' || url.search || url.hash) {
-    throw new Error('ATLAS_ASSET_BASE_URL must be an https absolute URL without query/fragment, got: ' + raw);
-  }
+  const invalid = 'ATLAS_ASSET_BASE_URL must be an https absolute URL without credentials, query, fragment or unsafe characters';
+  if (typeof value !== 'string') throw new Error(invalid);
+  const raw = value.trim().replace(/\/+$/, '');
+  // URL parsing hides empty delimiters and normalizes whitespace and backslashes.
+  // The original spelling is also embedded in an HTML attribute.
+  if (!/^https:\/\/[^/]/i.test(raw) || /^https:\/\/[^/]*@/i.test(raw) ||
+      /[?#\\\s"'<>\x60\u0000-\u001f\u007f]/.test(raw)) throw new Error(invalid);
+  // Avoid native parser errors that can carry the original input.
+  if (!URL.canParse(raw)) throw new Error(invalid);
   return raw;
 }
 
