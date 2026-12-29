@@ -1,0 +1,99 @@
+{
+  "baseBytes": 42239633,
+  "candidateBytes": 42606232,
+  "difference": 366599,
+  "sharedModules": [
+    {
+      "file": "anatomy-fracture-ankle-7c47c04e7e400f6c.js",
+      "bytes": 3010
+    },
+    {
+      "file": "anatomy-fracture-bone-ad54088bf4673da6.js",
+      "bytes": 12371
+    },
+    {
+      "file": "anatomy-fracture-capsule-686584621b3c4f27.js",
+      "bytes": 8394
+    },
+    {
+      "file": "anatomy-fracture-clamp-3648a930b1280a43.js",
+      "bytes": 4218
+    },
+    {
+      "file": "anatomy-fracture-elevation-ae3c4403c96be22b.js",
+      "bytes": 7410
+    },
+    {
+      "file": "anatomy-fracture-film-5bd3f216adef1529.js",
+      "bytes": 7408
+    },
+    {
+      "file": "anatomy-fracture-imn-f4e587a779203bb9.js",
+      "bytes": 3651
+    },
+    {
+      "file": "anatomy-fracture-labels-fcdedda2a0f27b78.js",
+      "bytes": 9743
+    },
+    {
+      "file": "anatomy-fracture-lever-4a7a81b3fad48085.js",
+      "bytes": 3047
+    },
+    {
+      "file": "anatomy-fracture-library-a478ebc71e0f1780.css",
+      "bytes": 1968
+    },
+    {
+      "file": "anatomy-fracture-nail-6591030bad2712f1.js",
+      "bytes": 33081
+    },
+    {
+      "file": "anatomy-fracture-plate-a56243045e5a0e3d.js",
+      "bytes": 17972
+    },
+    {
+      "file": "anatomy-fracture-plating-046a760d6bc19bf5.js",
+      "bytes": 18278
+    },
+    {
+      "file": "anatomy-fracture-pocket-dbd58858cae29d8c.js",
+      "bytes": 6030
+    },
+    {
+      "file": "anatomy-fracture-ream-490b9b95bf8bba55.js",
+      "bytes": 18321
+    },
+    {
+      "file": "anatomy-fracture-rig-ec933df605ef3a36.js",
+      "bytes": 19045
+    },
+    {
+      "file": "anatomy-fracture-screws-faa6c3b498d5c1e0.js",
+      "bytes": 21334
+    },
+    {
+      "file": "anatomy-fracture-stage-6e56348429ce1308.js",
+      "bytes": 9563
+    },
+    {
+      "file": "anatomy-fracture-suture-758c3b50487e63af.js",
+      "bytes": 11030
+    },
+    {
+      "file": "anatomy-fracture-temporary-15858b018baf6188.js",
+      "bytes": 6165
+    },
+    {
+      "file": "anatomy-fracture-window-93218530f360df79.js",
+      "bytes": 33039
+    }
+  ],
+  "sharedBytes": 255078,
+  "procedure": {
+    "file": "anatomy-procedure-fx-proximal-humerus-plate-b4d6f30bff9d9533.json",
+    "bytes": 17083
+  },
+  "procedureAllBytes": 109875,
+  "existingModuleDelta": 1646,
+  "additionalModelBytes": 0
+}

@@ -1,0 +1,200 @@
+镜次,对象 A,对象 B,组合类别,接触分类,规则序号（从零起）,首次检出秒,末次检出秒,检出次数,峰值三角面对数,峰值秒,原因
+1,cartilage,head,fragment-tissue,baseline,0,0.0,5.899999,148,21,0.0,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+1,cartilage,pelvis,bone-tissue,baseline,1,0.0,5.899999,148,1474,0.0,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+2,cartilage,head,fragment-tissue,baseline,0,5.9,8.899999,73,21,5.9,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+2,cartilage,pelvis,bone-tissue,baseline,1,5.9,8.899999,73,1474,5.9,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+3,cartilage,head,fragment-tissue,baseline,0,8.9,12.049999,93,21,8.9,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+3,cartilage,pelvis,bone-tissue,baseline,1,8.9,12.049999,93,1474,8.9,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+4,cartilage,head,fragment-tissue,baseline,0,12.05,15.049999,88,21,12.05,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+4,cartilage,pelvis,bone-tissue,baseline,1,12.05,15.049999,88,1474,12.05,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+5,cartilage,head,fragment-tissue,baseline,0,15.05,18.049999,100,21,15.05,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+5,cartilage,pelvis,bone-tissue,baseline,1,15.05,18.049999,100,1474,15.05,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+6,cartilage,head,fragment-tissue,baseline,0,18.05,21.299999,93,21,18.05,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+6,cartilage,pelvis,bone-tissue,baseline,1,18.05,21.299999,93,1474,18.05,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+7,cartilage,head,fragment-tissue,baseline,0,21.3,24.499999,81,21,21.3,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+7,cartilage,pelvis,bone-tissue,baseline,1,21.3,24.499999,81,1474,21.3,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+8,cartilage,head,fragment-tissue,baseline,0,24.5,28.999999,111,21,24.5,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+8,cartilage,pelvis,bone-tissue,baseline,1,24.5,28.999999,111,1474,24.5,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+9,cartilage,head,fragment-tissue,baseline,0,29.0,32.049999,81,21,29.0,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+9,cartilage,pelvis,bone-tissue,baseline,1,29.0,32.049999,81,1474,29.0,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+10,cartilage,head,fragment-tissue,baseline,0,32.05,35.099999,81,21,32.05,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+10,cartilage,pelvis,bone-tissue,baseline,1,32.05,35.099999,81,1474,32.05,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+11,cartilage,head,fragment-tissue,baseline,0,35.1,38.149999,81,21,35.1,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+11,cartilage,pelvis,bone-tissue,baseline,1,35.1,38.149999,81,1474,35.1,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+12,cartilage,head,fragment-tissue,baseline,0,38.15,40.649999,61,21,38.15,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+12,cartilage,pelvis,bone-tissue,baseline,1,38.15,40.649999,61,1474,38.15,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+13,cartilage,head,fragment-tissue,baseline,0,40.65,45.599999,147,21,40.65,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+13,cartilage,pelvis,bone-tissue,baseline,1,40.65,45.599999,147,1474,40.65,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+14,cartilage,head,fragment-tissue,baseline,0,45.6,49.199999,103,21,45.6,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+14,cartilage,pelvis,bone-tissue,baseline,1,45.6,49.199999,103,1474,45.6,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+15,cartilage,head,fragment-tissue,baseline,0,49.2,52.449999,83,21,49.2,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+15,cartilage,pelvis,bone-tissue,baseline,1,49.2,52.449999,83,1474,49.2,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+16,cartilage,head,fragment-tissue,baseline,0,52.45,55.699999,83,21,52.45,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+16,cartilage,pelvis,bone-tissue,baseline,1,52.45,55.699999,83,1474,52.45,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+17,cartilage,head,fragment-tissue,baseline,0,55.7,58.949999,83,21,55.7,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+17,cartilage,pelvis,bone-tissue,baseline,1,55.7,58.949999,83,1474,55.7,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+18,cartilage,head,fragment-tissue,baseline,0,58.95,62.049999,88,21,58.95,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+18,cartilage,pelvis,bone-tissue,baseline,1,58.95,62.049999,88,1474,58.95,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+19,cartilage,head,fragment-tissue,baseline,0,62.05,64.999999,73,21,62.05,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+19,cartilage,pelvis,bone-tissue,baseline,1,62.05,64.999999,73,1474,62.05,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+20,cartilage,head,fragment-tissue,baseline,0,65.0,68.149999,102,21,65.0,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+20,cartilage,pelvis,bone-tissue,baseline,1,65.0,68.149999,102,1474,65.0,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+21,cartilage,head,fragment-tissue,baseline,0,68.15,71.399999,121,21,68.15,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+21,cartilage,pelvis,bone-tissue,baseline,1,68.15,71.399999,121,1474,68.15,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+22,cartilage,head,fragment-tissue,baseline,0,71.4,74.7,82,21,71.4,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+22,cartilage,pelvis,bone-tissue,baseline,1,71.4,74.7,82,1474,71.4,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+3,window-scalpel,window-skin,instrument-tissue,expected,35,9.233333333,9.87524,19,80,9.275,第1切口，仅限刀刃沿皮肤切口推进，排除手柄。 教学接触示意，待医学审核。
+3,window-scalpel,window-skin,instrument-tissue,expected,42,10.1222,10.75724,19,84,10.191666667,第2切口，仅限刀刃沿皮肤切口推进，排除手柄。 教学接触示意，待医学审核。
+3,window-scalpel,window-skin,instrument-tissue,expected,49,11.0042,11.65,19,72,11.066666667,第3切口，仅限刀刃沿皮肤切口推进，排除手柄。 教学接触示意，待医学审核。
+4,window-fat,window-spatula-left,instrument-tissue,expected,38,12.374,12.9788,18,81,12.6596,第1切口，左侧分离器工作端分开脂肪。 教学接触示意，待医学审核。
+4,window-fat,window-spatula-right,instrument-tissue,expected,40,12.374,12.9788,18,87,12.966666667,第1切口，右侧分离器工作端分开脂肪。 教学接触示意，待医学审核。
+4,window-fat,window-spatula-left,instrument-tissue,expected,45,13.214,13.8188,18,76,13.591666667,第2切口，左侧分离器工作端分开脂肪。 教学接触示意，待医学审核。
+4,window-fat,window-spatula-right,instrument-tissue,expected,47,13.214,13.8188,18,88,13.591666667,第2切口，右侧分离器工作端分开脂肪。 教学接触示意，待医学审核。
+4,window-fat,window-spatula-left,instrument-tissue,expected,52,14.05,14.6588,18,81,14.425,第3切口，左侧分离器工作端分开脂肪。 教学接触示意，待医学审核。
+4,window-fat,window-spatula-right,instrument-tissue,expected,54,14.05,14.6588,18,77,14.3396,第3切口，右侧分离器工作端分开脂肪。 教学接触示意，待医学审核。
+5,window-fascia,window-forceps,instrument-tissue,expected,37,15.374,15.425,4,36,15.383333333,第1切口，仅限两侧镊尖提起筋膜。 教学接触示意，待医学审核。
+5,window-fascia,window-scalpel,instrument-tissue,expected,36,15.542,15.9788,15,76,15.633333333,第1切口，仅限刀刃沿筋膜切口推进，排除手柄。 教学接触示意，待医学审核。
+5,window-fascia,window-forceps,instrument-tissue,expected,44,16.214,16.466666667,11,38,16.214,第2切口，仅限两侧镊尖提起筋膜。 教学接触示意，待医学审核。
+5,window-fascia,window-scalpel,instrument-tissue,expected,43,16.382,16.8188,15,74,16.508333333,第2切口，仅限刀刃沿筋膜切口推进，排除手柄。 教学接触示意，待医学审核。
+5,window-fascia,window-forceps,instrument-tissue,expected,51,17.054,17.3,10,36,17.054,第3切口，仅限两侧镊尖提起筋膜。 教学接触示意，待医学审核。
+5,window-fascia,window-scalpel,instrument-tissue,expected,50,17.216666667,17.6588,15,72,17.258333333,第3切口，仅限刀刃沿筋膜切口推进，排除手柄。 教学接触示意，待医学审核。
+6,window-hook-left,window-muscle,instrument-tissue,expected,39,18.401,18.966666667,9,136,18.466666667,第1切口，左侧拉钩工作端牵开肌束。 教学接触示意，待医学审核。
+6,window-hook-right,window-muscle,instrument-tissue,expected,41,18.401,18.966666667,11,134,18.466666667,第1切口，右侧拉钩工作端牵开肌束。 教学接触示意，待医学审核。
+6,window-hook-left,window-muscle,instrument-tissue,expected,46,19.311,19.883333333,10,118,19.383333333,第2切口，左侧拉钩工作端牵开肌束。 教学接触示意，待医学审核。
+6,window-hook-right,window-muscle,instrument-tissue,expected,48,19.311,19.925,13,109,19.341666667,第2切口，右侧拉钩工作端牵开肌束。 教学接触示意，待医学审核。
+6,window-hook-left,window-muscle,instrument-tissue,expected,53,20.216666667,21.299999,24,118,20.258333333,第3切口，左侧拉钩工作端牵开肌束。 教学接触示意，待医学审核。
+6,window-hook-right,window-muscle,instrument-tissue,expected,55,20.216666667,21.299999,26,116,20.258333333,第3切口，右侧拉钩工作端牵开肌束。 教学接触示意，待医学审核。
+9,shaft,wire-1,fragment-instrument,expected,17,29.75,32.049999,60,126,30.75,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+9,head,wire-1,fragment-instrument,expected,20,30.708333333,32.049999,35,74,30.75,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+10,head,wire-1,fragment-instrument,expected,20,32.05,35.099999,81,74,32.05,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+10,shaft,wire-1,fragment-instrument,expected,17,32.05,35.099999,81,124,32.05,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+10,shaft,wire-2,fragment-instrument,expected,23,32.8,35.099999,60,128,33.758333333,通道 2，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+10,head,wire-2,fragment-instrument,expected,26,33.716666667,35.099999,36,76,33.758333333,通道 2，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+11,head,wire-1,fragment-instrument,expected,20,35.1,38.149999,81,74,35.1,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+11,head,wire-2,fragment-instrument,expected,26,35.1,38.149999,81,76,35.1,通道 2，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+11,shaft,wire-1,fragment-instrument,expected,17,35.1,38.149999,81,124,35.1,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+11,shaft,wire-2,fragment-instrument,expected,23,35.1,38.149999,81,128,35.1,通道 2，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+11,shaft,wire-3,fragment-instrument,expected,29,35.832,38.149999,61,118,36.85,通道 3，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+11,head,wire-3,fragment-instrument,expected,32,36.766666667,38.149999,36,66,36.85,通道 3，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+12,head,wire-1,fragment-instrument,expected,20,38.15,40.649999,61,74,38.15,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+12,head,wire-2,fragment-instrument,expected,26,38.15,40.649999,61,76,38.15,通道 2，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+12,head,wire-3,fragment-instrument,expected,32,38.15,40.649999,61,64,38.15,通道 3，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+12,shaft,wire-1,fragment-instrument,expected,17,38.15,40.649999,61,124,38.15,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+12,shaft,wire-2,fragment-instrument,expected,23,38.15,40.649999,61,128,38.15,通道 2，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+12,shaft,wire-3,fragment-instrument,expected,29,38.15,40.649999,61,116,38.15,通道 3，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+13,head,wire-1,fragment-instrument,expected,20,40.65,45.599999,147,74,40.65,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+13,head,wire-2,fragment-instrument,expected,26,40.65,45.599999,147,76,40.65,通道 2，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+13,head,wire-3,fragment-instrument,expected,32,40.65,45.599999,147,64,40.65,通道 3，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+13,shaft,wire-1,fragment-instrument,expected,17,40.65,45.599999,147,124,40.65,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+13,shaft,wire-2,fragment-instrument,expected,23,40.65,45.599999,147,128,40.65,通道 2，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+13,shaft,wire-3,fragment-instrument,expected,29,40.65,45.599999,147,116,40.65,通道 3，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+13,drill-1,shaft,fragment-instrument,expected,18,40.983333333,42.066666667,32,418,41.816666667,通道 1，外侧入点和干侧断面。空心钻沿已定位的导针扩孔与退钻。刻度环和机身不在允许范围内。 仅限本轴与指定面区，方向和深度待医学审核。
+13,drill-1,head,fragment-instrument,expected,21,41.4,41.858333333,14,252,41.775,通道 1，头侧断面。空心钻沿已定位的导针扩孔与退钻。刻度环和机身不在允许范围内。 仅限本轴与指定面区，方向和深度待医学审核。
+13,drill-2,shaft,fragment-instrument,expected,24,42.608333333,43.733333333,34,431,43.066666667,通道 2，外侧入点和干侧断面。空心钻沿已定位的导针扩孔与退钻。刻度环和机身不在允许范围内。 仅限本轴与指定面区，方向和深度待医学审核。
+13,drill-2,head,fragment-instrument,expected,27,43.025,43.483333333,15,256,43.125,通道 2，头侧断面。空心钻沿已定位的导针扩孔与退钻。刻度环和机身不在允许范围内。 仅限本轴与指定面区，方向和深度待医学审核。
+13,drill-3,shaft,fragment-instrument,expected,30,44.313,45.358333333,31,381,44.9,通道 3，外侧入点和干侧断面。空心钻沿已定位的导针扩孔与退钻。刻度环和机身不在允许范围内。 仅限本轴与指定面区，方向和深度待医学审核。
+13,drill-3,head,fragment-instrument,expected,33,44.691666667,45.15,14,212,45.066666667,通道 3，头侧断面。空心钻沿已定位的导针扩孔与退钻。刻度环和机身不在允许范围内。 仅限本轴与指定面区，方向和深度待医学审核。
+14,head,wire-1,fragment-instrument,expected,20,45.6,49.199999,103,74,45.6,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+14,head,wire-2,fragment-instrument,expected,26,45.6,49.199999,103,76,45.6,通道 2，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+14,head,wire-3,fragment-instrument,expected,32,45.6,49.199999,103,64,45.6,通道 3，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+14,shaft,wire-1,fragment-instrument,expected,17,45.6,49.199999,103,124,45.6,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+14,shaft,wire-2,fragment-instrument,expected,23,45.6,49.199999,103,128,45.6,通道 2，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+14,shaft,wire-3,fragment-instrument,expected,29,45.6,49.199999,103,116,45.6,通道 3，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+15,head,wire-1,fragment-instrument,expected,20,49.2,52.449999,83,74,49.2,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+15,head,wire-2,fragment-instrument,expected,26,49.2,52.449999,83,76,49.2,通道 2，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+15,head,wire-3,fragment-instrument,expected,32,49.2,52.449999,83,64,49.2,通道 3，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+15,shaft,wire-1,fragment-instrument,expected,17,49.2,52.449999,83,124,49.2,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+15,shaft,wire-2,fragment-instrument,expected,23,49.2,52.449999,83,128,49.2,通道 2，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+15,shaft,wire-3,fragment-instrument,expected,29,49.2,52.449999,83,116,49.2,通道 3，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+15,screw-1,shaft,implant-bone,expected,19,50.075,52.449999,60,432,51.075,通道 1，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+15,head,screw-1,implant-bone,expected,22,50.95,52.449999,38,284,51.325,通道 1，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+16,head,screw-1,implant-bone,expected,22,52.45,55.699999,83,242,52.45,通道 1，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+16,head,wire-1,fragment-instrument,expected,20,52.45,55.699999,83,74,52.45,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+16,head,wire-2,fragment-instrument,expected,26,52.45,55.699999,83,76,52.45,通道 2，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+16,head,wire-3,fragment-instrument,expected,32,52.45,55.699999,83,64,52.45,通道 3，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+16,screw-1,shaft,implant-bone,expected,19,52.45,55.699999,83,400,52.45,通道 1，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+16,shaft,wire-1,fragment-instrument,expected,17,52.45,55.699999,83,124,52.45,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+16,shaft,wire-2,fragment-instrument,expected,23,52.45,55.699999,83,128,52.45,通道 2，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+16,shaft,wire-3,fragment-instrument,expected,29,52.45,55.699999,83,116,52.45,通道 3，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+16,screw-2,shaft,implant-bone,expected,25,53.283333333,55.699999,61,451,54.241666667,通道 2，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+16,head,screw-2,implant-bone,expected,28,54.158333333,55.699999,39,290,54.2,通道 2，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+17,head,screw-1,implant-bone,expected,22,55.7,58.949999,83,242,55.7,通道 1，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+17,head,screw-2,implant-bone,expected,28,55.7,58.949999,83,252,55.7,通道 2，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+17,head,wire-1,fragment-instrument,expected,20,55.7,58.949999,83,74,55.7,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+17,head,wire-2,fragment-instrument,expected,26,55.7,58.949999,83,76,55.7,通道 2，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+17,head,wire-3,fragment-instrument,expected,32,55.7,58.949999,83,64,55.7,通道 3，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+17,screw-1,shaft,implant-bone,expected,19,55.7,58.949999,83,400,55.7,通道 1，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+17,screw-2,shaft,implant-bone,expected,25,55.7,58.949999,83,419,55.7,通道 2，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+17,shaft,wire-1,fragment-instrument,expected,17,55.7,58.949999,83,124,55.7,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+17,shaft,wire-2,fragment-instrument,expected,23,55.7,58.949999,83,128,55.7,通道 2，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+17,shaft,wire-3,fragment-instrument,expected,29,55.7,58.949999,83,116,55.7,通道 3，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+17,screw-3,shaft,implant-bone,expected,31,56.491666667,58.949999,62,411,57.658333333,通道 3，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+17,head,screw-3,implant-bone,expected,34,57.408333333,58.949999,39,246,57.533333333,通道 3，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+18,head,screw-1,implant-bone,expected,22,58.95,62.049999,88,242,58.95,通道 1，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+18,head,screw-2,implant-bone,expected,28,58.95,62.049999,88,252,58.95,通道 2，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+18,head,screw-3,implant-bone,expected,34,58.95,62.049999,88,208,58.95,通道 3，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+18,head,wire-1,fragment-instrument,expected,20,58.95,59.325,11,74,58.95,通道 1，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+18,head,wire-2,fragment-instrument,expected,26,58.95,60.396666667,41,76,58.95,通道 2，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+18,head,wire-3,fragment-instrument,expected,32,58.95,61.43,71,64,58.95,通道 3，头侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+18,screw-1,shaft,implant-bone,expected,19,58.95,62.049999,88,400,58.95,通道 1，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+18,screw-2,shaft,implant-bone,expected,25,58.95,62.049999,88,419,58.95,通道 2，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+18,screw-3,shaft,implant-bone,expected,31,58.95,62.049999,88,375,58.95,通道 3，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+18,shaft,wire-1,fragment-instrument,expected,17,58.95,59.45,15,124,58.95,通道 1，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+18,shaft,wire-2,fragment-instrument,expected,23,58.95,60.45,43,128,58.95,通道 2，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+18,shaft,wire-3,fragment-instrument,expected,29,58.95,61.491666667,73,116,58.95,通道 3，外侧入点和干侧断面。导针推进、留置后回撤。 仅限本轴与指定面区，方向和深度待医学审核。
+19,head,screw-1,implant-bone,expected,22,62.05,64.999999,73,242,62.05,通道 1，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+19,head,screw-2,implant-bone,expected,28,62.05,64.999999,73,252,62.05,通道 2，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+19,head,screw-3,implant-bone,expected,34,62.05,64.999999,73,208,62.05,通道 3，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+19,screw-1,shaft,implant-bone,expected,19,62.05,64.999999,73,400,62.05,通道 1，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+19,screw-2,shaft,implant-bone,expected,25,62.05,64.999999,73,419,62.05,通道 2，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+19,screw-3,shaft,implant-bone,expected,31,62.05,64.999999,73,375,62.05,通道 3，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+20,head,screw-1,implant-bone,expected,22,65.0,68.149999,102,242,65.0,通道 1，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+20,head,screw-2,implant-bone,expected,28,65.0,68.149999,102,252,65.0,通道 2，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+20,head,screw-3,implant-bone,expected,34,65.0,68.149999,102,208,65.0,通道 3，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+20,screw-1,shaft,implant-bone,expected,19,65.0,68.149999,102,400,65.0,通道 1，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+20,screw-2,shaft,implant-bone,expected,25,65.0,68.149999,102,419,65.0,通道 2，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+20,screw-3,shaft,implant-bone,expected,31,65.0,68.149999,102,375,65.0,通道 3，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+20,window-hook-left,window-muscle,instrument-tissue,expected,56,65.0,65.041666667,2,8,65.0,左侧拉钩从第三切口回撤。 教学接触示意，待医学审核。
+20,window-hook-right,window-muscle,instrument-tissue,expected,57,65.0,65.083333333,3,15,65.0,右侧拉钩从第三切口回撤。 教学接触示意，待医学审核。
+20,window-holder,window-stitch-0-fascia,instrument-suture,expected,60,65.875,66.25,14,84,66.208333333,第1切口筋膜缝针与本针缝线接触，持针器手柄与其他针线均不豁免。 教学接触示意，待医学审核。
+20,window-fascia,window-stitch-0-fascia,suture-tissue,expected,58,65.916666667,68.149999,77,58,66.13778,第1切口筋膜缝线穿过本层并保留。 教学接触示意，待医学审核。
+20,window-fascia,window-holder,instrument-tissue,expected,59,66.083333333,66.125,4,66,66.083333333,第1切口筋膜缝针穿过本层，持针器臂、握柄和其他组织均不豁免。 教学接触示意，待医学审核。
+20,window-holder,window-stitch-1-fascia,instrument-suture,expected,63,66.458333333,66.833333333,15,66,66.791666667,第2切口筋膜缝针与本针缝线接触，持针器手柄与其他针线均不豁免。 教学接触示意，待医学审核。
+20,window-fascia,window-stitch-1-fascia,suture-tissue,expected,61,66.5,68.149999,56,58,66.791666667,第2切口筋膜缝线穿过本层并保留。 教学接触示意，待医学审核。
+20,window-fascia,window-holder,instrument-tissue,expected,62,66.625,66.708333333,5,82,66.625,第2切口筋膜缝针穿过本层，持针器臂、握柄和其他组织均不豁免。 教学接触示意，待医学审核。
+20,window-fascia,window-stitch-2-fascia,suture-tissue,expected,64,67.041666667,68.149999,35,58,67.28438,第3切口筋膜缝线穿过本层并保留。 教学接触示意，待医学审核。
+20,window-holder,window-stitch-2-fascia,instrument-suture,expected,66,67.041666667,67.375,13,66,67.375,第3切口筋膜缝针与本针缝线接触，持针器手柄与其他针线均不豁免。 教学接触示意，待医学审核。
+20,window-fascia,window-holder,instrument-tissue,expected,65,67.208333333,67.2643145,4,64,67.208333333,第3切口筋膜缝针穿过本层，持针器臂、握柄和其他组织均不豁免。 教学接触示意，待医学审核。
+21,head,screw-1,implant-bone,expected,22,68.15,71.399999,121,242,68.15,通道 1，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+21,head,screw-2,implant-bone,expected,28,68.15,71.399999,121,252,68.15,通道 2，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+21,head,screw-3,implant-bone,expected,34,68.15,71.399999,121,208,68.15,通道 3，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+21,screw-1,shaft,implant-bone,expected,19,68.15,71.399999,121,400,68.15,通道 1，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+21,screw-2,shaft,implant-bone,expected,25,68.15,71.399999,121,419,68.15,通道 2，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+21,screw-3,shaft,implant-bone,expected,31,68.15,71.399999,121,375,68.15,通道 3，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+21,window-fascia,window-stitch-0-fascia,suture-tissue,expected,58,68.15,71.399999,121,56,68.15,第1切口筋膜缝线穿过本层并保留。 教学接触示意，待医学审核。
+21,window-fascia,window-stitch-1-fascia,suture-tissue,expected,61,68.15,71.399999,121,58,68.15,第2切口筋膜缝线穿过本层并保留。 教学接触示意，待医学审核。
+21,window-fascia,window-stitch-2-fascia,suture-tissue,expected,64,68.15,71.399999,121,58,68.15,第3切口筋膜缝线穿过本层并保留。 教学接触示意，待医学审核。
+21,window-skin,window-stitch-0-0,suture-tissue,expected,67,68.525,71.399999,110,62,68.683,第1切口皮肤第1针缝线穿过本层并保留。 教学接触示意，待医学审核。
+21,window-holder,window-skin,instrument-tissue,expected,68,68.667075,68.667075,1,41,68.667075,第1切口皮肤第1针缝针穿过本层，持针器臂、握柄和其他组织均不豁免。 教学接触示意，待医学审核。
+21,window-holder,window-stitch-0-0,instrument-suture,expected,69,68.683,68.733333333,3,86,68.733333333,第1切口皮肤第1针缝针与本针缝线接触，持针器手柄与其他针线均不豁免。 教学接触示意，待医学审核。
+21,window-skin,window-stitch-0-1,suture-tissue,expected,70,68.983333333,71.399999,92,60,69.138,第1切口皮肤第2针缝线穿过本层并保留。 教学接触示意，待医学审核。
+21,window-holder,window-stitch-0-1,instrument-suture,expected,72,69.066666667,69.191666667,4,48,69.191666667,第1切口皮肤第2针缝针与本针缝线接触，持针器手柄与其他针线均不豁免。 教学接触示意，待医学审核。
+21,window-holder,window-skin,instrument-tissue,expected,71,69.108333333,69.122075,2,42,69.122075,第1切口皮肤第2针缝针穿过本层，持针器臂、握柄和其他组织均不豁免。 教学接触示意，待医学审核。
+21,window-skin,window-stitch-1-0,suture-tissue,expected,73,69.441666667,71.399999,74,60,69.593,第2切口皮肤第1针缝线穿过本层并保留。 教学接触示意，待医学审核。
+21,window-holder,window-stitch-1-0,instrument-suture,expected,75,69.525,69.608333333,3,62,69.608333333,第2切口皮肤第1针缝针与本针缝线接触，持针器手柄与其他针线均不豁免。 教学接触示意，待医学审核。
+21,window-holder,window-skin,instrument-tissue,expected,74,69.577075,69.577075,1,26,69.577075,第2切口皮肤第1针缝针穿过本层，持针器臂、握柄和其他组织均不豁免。 教学接触示意，待医学审核。
+21,window-skin,window-stitch-1-1,suture-tissue,expected,76,69.858333333,71.399999,57,60,70.048,第2切口皮肤第2针缝线穿过本层并保留。 教学接触示意，待医学审核。
+21,window-holder,window-stitch-1-1,instrument-suture,expected,78,69.983333333,70.066666667,3,73,70.066666667,第2切口皮肤第2针缝针与本针缝线接触，持针器手柄与其他针线均不豁免。 教学接触示意，待医学审核。
+21,window-holder,window-skin,instrument-tissue,expected,77,70.01615,70.032075,3,44,70.032075,第2切口皮肤第2针缝针穿过本层，持针器臂、握柄和其他组织均不豁免。 教学接触示意，待医学审核。
+21,window-skin,window-stitch-2-0,suture-tissue,expected,79,70.316666667,71.399999,39,66,70.525,第3切口皮肤第1针缝线穿过本层并保留。 教学接触示意，待医学审核。
+21,window-holder,window-skin,instrument-tissue,expected,80,70.47115,70.487075,3,52,70.487075,第3切口皮肤第1针缝针穿过本层，持针器臂、握柄和其他组织均不豁免。 教学接触示意，待医学审核。
+21,window-holder,window-stitch-2-0,instrument-suture,expected,81,70.503,70.525,2,21,70.525,第3切口皮肤第1针缝针与本针缝线接触，持针器手柄与其他针线均不豁免。 教学接触示意，待医学审核。
+21,window-skin,window-stitch-2-1,suture-tissue,expected,82,70.775,71.399999,21,66,70.983333333,第3切口皮肤第2针缝线穿过本层并保留。 教学接触示意，待医学审核。
+21,window-holder,window-skin,instrument-tissue,expected,83,70.9,70.942075,4,50,70.941666667,第3切口皮肤第2针缝针穿过本层，持针器臂、握柄和其他组织均不豁免。 教学接触示意，待医学审核。
+21,window-holder,window-stitch-2-1,instrument-suture,expected,84,70.958,70.958,1,15,70.958,第3切口皮肤第2针缝针与本针缝线接触，持针器手柄与其他针线均不豁免。 教学接触示意，待医学审核。
+22,head,screw-1,implant-bone,expected,22,71.4,74.7,82,242,71.4,通道 1，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+22,head,screw-2,implant-bone,expected,28,71.4,74.7,82,252,71.4,通道 2，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+22,head,screw-3,implant-bone,expected,34,71.4,74.7,82,208,71.4,通道 3，头侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+22,screw-1,shaft,implant-bone,expected,19,71.4,74.7,82,400,71.4,通道 1，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+22,screw-2,shaft,implant-bone,expected,25,71.4,74.7,82,419,71.4,通道 2，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。
+22,screw-3,shaft,implant-bone,expected,31,71.4,74.7,82,375,71.4,通道 3，外侧入点和干侧断面。空心钉旋入和留置。排除钉帽与驱动凹槽。 仅限本轴与指定面区，方向和深度待医学审核。

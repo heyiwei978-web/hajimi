@@ -1,0 +1,66 @@
+{
+  "id": "fx-proximal-humerus-plate",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "肱骨近端骨折 · 锁定钢板内固定",
+    "url": "/assets/anatomy-procedure-fx-proximal-humerus-plate-b4d6f30bff9d9533.json",
+    "sha256": "b4d6f30bff9d953381c4016941ff66ac776b126fa0d3149aed8784d888ad8c77",
+    "shots": 22,
+    "duration": 74.93
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T19:52:26.018Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2290,
+          "seconds": 76.333,
+          "bytes": 26915746,
+          "sha256": "039123231a7062d06551146acdfe92368f2b5d1bab80ce79cde20257ba3ba0ab"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2290,
+          "seconds": 76.333,
+          "bytes": 25669414,
+          "sha256": "32d75173edb61d49ce4dc487d0625e8e2b6ebdf35d26a1b04fd583997ef687a6"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 22,
+      "elapsedMs": 74941.4
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T19:53:59.376Z"
+}

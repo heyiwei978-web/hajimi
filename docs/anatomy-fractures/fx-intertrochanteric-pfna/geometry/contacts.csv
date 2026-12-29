@@ -1,0 +1,136 @@
+镜次,对象 A,对象 B,组合类别,接触分类,规则序号（从零起）,首次检出秒,末次检出秒,检出次数,峰值三角面对数,峰值秒,原因
+1,cartilage,head,fragment-tissue,baseline,0,0.0,5.599999,144,21,0.0,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+1,cartilage,pelvis,bone-tissue,baseline,1,0.0,5.599999,144,1474,0.0,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+2,cartilage,head,fragment-tissue,baseline,0,5.6,8.399999,70,21,5.6,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+2,cartilage,pelvis,bone-tissue,baseline,1,5.6,8.399999,70,1474,5.6,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+3,cartilage,head,fragment-tissue,baseline,0,8.4,11.399999,81,21,8.4,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+3,cartilage,pelvis,bone-tissue,baseline,1,8.4,11.399999,81,1474,8.4,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+4,cartilage,head,fragment-tissue,baseline,0,11.4,14.399999,81,21,11.4,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+4,cartilage,pelvis,bone-tissue,baseline,1,11.4,14.399999,81,1474,11.4,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+5,cartilage,head,fragment-tissue,baseline,0,14.4,17.499999,86,21,14.4,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+5,cartilage,pelvis,bone-tissue,baseline,1,14.4,17.499999,86,1474,14.4,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+6,cartilage,head,fragment-tissue,baseline,0,17.5,20.749999,86,21,17.5,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+6,cartilage,pelvis,bone-tissue,baseline,1,17.5,20.749999,86,1474,17.5,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+7,cartilage,head,fragment-tissue,baseline,0,20.75,25.749999,127,21,20.75,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+7,cartilage,pelvis,bone-tissue,baseline,1,20.75,25.749999,127,1474,20.75,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+8,cartilage,head,fragment-tissue,baseline,0,25.75,28.749999,76,21,25.75,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+8,cartilage,pelvis,bone-tissue,baseline,1,25.75,28.749999,76,1474,25.75,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+9,cartilage,head,fragment-tissue,baseline,0,28.75,31.899999,80,21,28.75,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+9,cartilage,pelvis,bone-tissue,baseline,1,28.75,31.899999,80,1474,28.75,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+10,cartilage,head,fragment-tissue,baseline,0,31.9,35.049999,81,21,31.9,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+10,cartilage,pelvis,bone-tissue,baseline,1,31.9,35.049999,81,1474,31.9,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+11,cartilage,head,fragment-tissue,baseline,0,35.05,38.199999,81,21,35.05,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+11,cartilage,pelvis,bone-tissue,baseline,1,35.05,38.199999,81,1474,35.05,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+12,cartilage,head,fragment-tissue,baseline,0,38.2,42.799999,140,21,38.2,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+12,cartilage,pelvis,bone-tissue,baseline,1,38.2,42.799999,140,1474,38.2,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+13,cartilage,head,fragment-tissue,baseline,0,42.8,45.999999,86,21,42.8,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+13,cartilage,pelvis,bone-tissue,baseline,1,42.8,45.999999,86,1474,42.8,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+14,cartilage,head,fragment-tissue,baseline,0,46.0,49.499999,112,21,46.0,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+14,cartilage,pelvis,bone-tissue,baseline,1,46.0,49.499999,112,1474,46.0,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+15,cartilage,head,fragment-tissue,baseline,0,49.5,52.649999,82,21,49.5,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+15,cartilage,pelvis,bone-tissue,baseline,1,49.5,52.649999,82,1474,49.5,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+16,cartilage,head,fragment-tissue,baseline,0,52.65,55.899999,85,21,52.65,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+16,cartilage,pelvis,bone-tissue,baseline,1,52.65,55.899999,85,1474,52.65,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+17,cartilage,head,fragment-tissue,baseline,0,55.9,59.199999,87,21,55.9,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+17,cartilage,pelvis,bone-tissue,baseline,1,55.9,59.199999,87,1474,55.9,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+18,cartilage,head,fragment-tissue,baseline,0,59.2,62.299999,81,21,59.2,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+18,cartilage,pelvis,bone-tissue,baseline,1,59.2,62.299999,81,1474,59.2,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+19,cartilage,head,fragment-tissue,baseline,0,62.3,65.099999,70,21,62.3,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+19,cartilage,pelvis,bone-tissue,baseline,1,62.3,65.099999,70,1474,62.3,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+20,cartilage,head,fragment-tissue,baseline,0,65.1,68.399999,96,21,65.1,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+20,cartilage,pelvis,bone-tissue,baseline,1,65.1,68.399999,96,1474,65.1,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+21,cartilage,head,fragment-tissue,baseline,0,68.4,71.549999,94,21,68.4,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+21,cartilage,pelvis,bone-tissue,baseline,1,68.4,71.549999,94,1474,68.4,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+22,cartilage,head,fragment-tissue,baseline,0,71.55,74.75,79,21,71.55,UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。
+22,cartilage,pelvis,bone-tissue,baseline,1,71.55,74.75,79,1474,71.55,UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。
+3,window-scalpel,window-skin,instrument-tissue,expected,40,8.892,10.7064,50,84,9.066666667,近端切口仅允许刀刃接触皮肤。 教学接触示意，待医学审核。
+4,window-fat,window-spatula-left,instrument-tissue,expected,43,11.892,13.7064,50,82,12.691666667,左侧分离器工作端分离同侧脂肪。 教学接触示意，待医学审核。
+4,window-fat,window-spatula-right,instrument-tissue,expected,46,11.892,13.7064,50,86,13.025,右侧分离器工作端分离同侧脂肪。 教学接触示意，待医学审核。
+5,window-fascia,window-forceps,instrument-tissue,expected,42,14.9084,15.691666667,22,36,14.9084,双侧镊尖提起近端切口筋膜。 教学接触示意，待医学审核。
+5,window-fascia,window-scalpel,instrument-tissue,expected,41,15.4,16.78328,40,82,15.525,近端切口仅允许刀刃接触筋膜。 教学接触示意，待医学审核。
+6,window-hook-left,window-muscle,instrument-tissue,expected,44,18.033,20.749999,57,120,18.166666667,左侧拉钩工作端牵开肌束。 教学接触示意，待医学审核。
+6,window-hook-right,window-muscle,instrument-tissue,expected,47,18.033,20.749999,57,122,18.166666667,右侧拉钩工作端牵开肌束。 教学接触示意，待医学审核。
+8,head,pfna-opener,fragment-instrument,expected,58,26.625,27.916666667,33,178,27.333333333,开口钻仅可经过大转子入口皮质，排除夹头、骨折断面与干侧骨块。 教学接触示意，待医学审核。
+9,head,pfna-guide,fragment-instrument,expected,59,29.5,31.899999,61,150,30.875,髓腔导针经近端入口皮质及头侧断面推进、留置后退出。 教学接触示意，待医学审核。
+9,pfna-guide,shaft,fragment-instrument,expected,63,29.875,31.899999,52,92,30.416666667,髓腔导针经干侧断面推进、留置后退出。 教学接触示意，待医学审核。
+10,head,pfna-guide,fragment-instrument,expected,59,31.9,35.049999,81,140,31.9,髓腔导针经近端入口皮质及头侧断面推进、留置后退出。 教学接触示意，待医学审核。
+10,pfna-guide,shaft,fragment-instrument,expected,63,31.9,35.049999,81,90,31.9,髓腔导针经干侧断面推进、留置后退出。 教学接触示意，待医学审核。
+10,head,pfna-ream-small,fragment-instrument,expected,60,32.608333333,34.483333333,48,730,33.025,小径扩髓钻工作段沿髓腔导针经过近端入口皮质及头侧断面，不含驱动部。 教学接触示意，待医学审核。
+10,pfna-ream-small,shaft,fragment-instrument,expected,64,32.9,34.358333333,38,520,32.941666667,小径扩髓钻工作段沿髓腔导针经过干侧断面，不含驱动部。 教学接触示意，待医学审核。
+11,head,pfna-guide,fragment-instrument,expected,59,35.05,38.199999,81,140,35.05,髓腔导针经近端入口皮质及头侧断面推进、留置后退出。 教学接触示意，待医学审核。
+11,pfna-guide,shaft,fragment-instrument,expected,63,35.05,38.199999,81,90,35.05,髓腔导针经干侧断面推进、留置后退出。 教学接触示意，待医学审核。
+11,head,pfna-ream-large,fragment-instrument,expected,61,35.758333333,37.633333333,48,754,36.091666667,大径扩髓钻工作段沿髓腔导针经过近端入口皮质及头侧断面，不含驱动部。 教学接触示意，待医学审核。
+11,pfna-ream-large,shaft,fragment-instrument,expected,65,36.05,37.508333333,38,540,36.091666667,大径扩髓钻工作段沿髓腔导针经过干侧断面，不含驱动部。 教学接触示意，待医学审核。
+12,head,pfna-guide,fragment-instrument,expected,59,38.2,42.2,123,142,42.075,髓腔导针经近端入口皮质及头侧断面推进、留置后退出。 教学接触示意，待医学审核。
+12,pfna-guide,shaft,fragment-instrument,expected,63,38.2,42.158333333,122,90,38.2,髓腔导针经干侧断面推进、留置后退出。 教学接触示意，待医学审核。
+12,head,pfna-nail,implant-bone,expected,62,39.075,42.799999,118,1265,41.3096,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+12,pfna-nail,shaft,implant-bone,expected,66,39.283333333,42.799999,113,893,41.3096,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+13,head,pfna-nail,implant-bone,expected,62,42.8,45.999999,86,993,42.8,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+13,pfna-nail,shaft,implant-bone,expected,66,42.8,45.999999,86,606,42.8,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+13,pfna-neck-wire,shaft,fragment-instrument,expected,67,43.758333333,45.999999,59,137,44.4,股骨颈导针穿过外侧入口与干侧断面，不得穿出股骨头皮质。 教学接触示意，待医学审核。
+13,head,pfna-neck-wire,fragment-instrument,expected,69,44.341666667,45.999999,44,82,44.4,股骨颈导针穿过头侧断面，不得穿出股骨头皮质。 教学接触示意，待医学审核。
+14,head,pfna-nail,implant-bone,expected,62,46.0,49.499999,112,993,46.0,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+14,head,pfna-neck-wire,fragment-instrument,expected,69,46.0,49.125,102,80,46.0,股骨颈导针穿过头侧断面，不得穿出股骨头皮质。 教学接触示意，待医学审核。
+14,pfna-nail,shaft,implant-bone,expected,66,46.0,49.499999,112,606,46.0,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+14,pfna-neck-wire,shaft,fragment-instrument,expected,67,46.0,49.166666667,103,135,46.0,股骨颈导针穿过外侧入口与干侧断面，不得穿出股骨头皮质。 教学接触示意，待医学审核。
+14,pfna-blade,shaft,implant-bone,expected,68,46.708333333,49.499999,93,941,46.958333333,螺旋刀片工作段经过外侧入口与干侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+14,head,pfna-blade,implant-bone,expected,70,46.958333333,49.499999,87,646,47.25,螺旋刀片工作段经过头侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+15,head,pfna-blade,implant-bone,expected,70,49.5,52.649999,82,582,49.5,螺旋刀片工作段经过头侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+15,head,pfna-nail,implant-bone,expected,62,49.5,52.649999,82,993,49.5,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+15,pfna-blade,shaft,implant-bone,expected,68,49.5,52.649999,82,875,49.5,螺旋刀片工作段经过外侧入口与干侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+15,pfna-nail,shaft,implant-bone,expected,66,49.5,52.649999,82,606,49.5,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+15,pfna-distal-wire,shaft,fragment-instrument,expected,71,49.958333333,52.649999,69,102,51.666666667,远端导针穿过锁定通道两侧皮质，排除夹头。 教学接触示意，待医学审核。
+16,head,pfna-blade,implant-bone,expected,70,52.65,55.899999,85,582,52.65,螺旋刀片工作段经过头侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+16,head,pfna-nail,implant-bone,expected,62,52.65,55.899999,85,993,52.65,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+16,pfna-blade,shaft,implant-bone,expected,68,52.65,55.899999,85,875,52.65,螺旋刀片工作段经过外侧入口与干侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+16,pfna-distal-wire,shaft,fragment-instrument,expected,71,52.65,55.899999,85,102,52.65,远端导针穿过锁定通道两侧皮质，排除夹头。 教学接触示意，待医学审核。
+16,pfna-nail,shaft,implant-bone,expected,66,52.65,55.899999,85,606,52.65,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+16,pfna-distal-drill,shaft,fragment-instrument,expected,72,53.275,55.4,56,298,54.775,远端空心钻仅沿导针通过锁定通道两侧皮质，排除夹头。 教学接触示意，待医学审核。
+17,head,pfna-blade,implant-bone,expected,70,55.9,59.199999,87,582,55.9,螺旋刀片工作段经过头侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+17,head,pfna-nail,implant-bone,expected,62,55.9,59.199999,87,993,55.9,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+17,pfna-blade,shaft,implant-bone,expected,68,55.9,59.199999,87,875,55.9,螺旋刀片工作段经过外侧入口与干侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+17,pfna-distal-wire,shaft,fragment-instrument,expected,71,55.9,58.775,75,102,55.9,远端导针穿过锁定通道两侧皮质，排除夹头。 教学接触示意，待医学审核。
+17,pfna-nail,shaft,implant-bone,expected,66,55.9,59.199999,87,606,55.9,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+17,pfna-lock,shaft,implant-bone,expected,73,56.65,59.199999,67,332,58.108333333,远端锁定钉螺纹和颈部通过两侧皮质，不含钉帽和驱动凹槽。 教学接触示意，待医学审核。
+18,head,pfna-blade,implant-bone,expected,70,59.2,62.299999,81,582,59.2,螺旋刀片工作段经过头侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+18,head,pfna-nail,implant-bone,expected,62,59.2,62.299999,81,993,59.2,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+18,pfna-blade,shaft,implant-bone,expected,68,59.2,62.299999,81,875,59.2,螺旋刀片工作段经过外侧入口与干侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+18,pfna-lock,shaft,implant-bone,expected,73,59.2,62.299999,81,330,59.2,远端锁定钉螺纹和颈部通过两侧皮质，不含钉帽和驱动凹槽。 教学接触示意，待医学审核。
+18,pfna-nail,shaft,implant-bone,expected,66,59.2,62.299999,81,606,59.2,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+18,head,pfna-cap,implant-bone,expected,74,60.616666667,62.299999,45,125,61.575,尾帽内芯位于主钉纵孔内。模型内芯半径至多 1.98，纵孔半径 2.1。保留的未挖孔入口皮质与内芯相交，仅计内芯第 9 至 76 圈，排除外肩和驱动器。 教学接触示意，待医学审核。
+19,head,pfna-blade,implant-bone,expected,70,62.3,65.099999,70,582,62.3,螺旋刀片工作段经过头侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+19,head,pfna-cap,implant-bone,expected,74,62.3,65.099999,70,121,62.3,尾帽内芯位于主钉纵孔内。模型内芯半径至多 1.98，纵孔半径 2.1。保留的未挖孔入口皮质与内芯相交，仅计内芯第 9 至 76 圈，排除外肩和驱动器。 教学接触示意，待医学审核。
+19,head,pfna-nail,implant-bone,expected,62,62.3,65.099999,70,993,62.3,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+19,pfna-blade,shaft,implant-bone,expected,68,62.3,65.099999,70,875,62.3,螺旋刀片工作段经过外侧入口与干侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+19,pfna-lock,shaft,implant-bone,expected,73,62.3,65.099999,70,330,62.3,远端锁定钉螺纹和颈部通过两侧皮质，不含钉帽和驱动凹槽。 教学接触示意，待医学审核。
+19,pfna-nail,shaft,implant-bone,expected,66,62.3,65.099999,70,606,62.3,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+20,head,pfna-blade,implant-bone,expected,70,65.1,68.399999,96,582,65.1,螺旋刀片工作段经过头侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+20,head,pfna-cap,implant-bone,expected,74,65.1,68.399999,96,121,65.1,尾帽内芯位于主钉纵孔内。模型内芯半径至多 1.98，纵孔半径 2.1。保留的未挖孔入口皮质与内芯相交，仅计内芯第 9 至 76 圈，排除外肩和驱动器。 教学接触示意，待医学审核。
+20,head,pfna-nail,implant-bone,expected,62,65.1,68.399999,96,993,65.1,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+20,pfna-blade,shaft,implant-bone,expected,68,65.1,68.399999,96,875,65.1,螺旋刀片工作段经过外侧入口与干侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+20,pfna-lock,shaft,implant-bone,expected,73,65.1,68.399999,96,330,65.1,远端锁定钉螺纹和颈部通过两侧皮质，不含钉帽和驱动凹槽。 教学接触示意，待医学审核。
+20,pfna-nail,shaft,implant-bone,expected,66,65.1,68.399999,96,606,65.1,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+20,window-hook-left,window-muscle,instrument-tissue,expected,45,65.1,65.141666667,2,10,65.1,左侧拉钩工作端回撤。 教学接触示意，待医学审核。
+20,window-hook-right,window-muscle,instrument-tissue,expected,48,65.1,65.141666667,2,10,65.1,右侧拉钩工作端回撤。 教学接触示意，待医学审核。
+20,window-holder,window-stitch-0-fascia,instrument-suture,expected,51,66.141666667,67.391666667,36,136,67.225,筋膜缝针接触本针缝线。 教学接触示意，待医学审核。
+20,window-fascia,window-stitch-0-fascia,suture-tissue,expected,49,66.266666667,68.399999,64,62,67.016666667,筋膜缝线穿过限定组织条带并保留。 教学接触示意，待医学审核。
+20,window-fascia,window-holder,instrument-tissue,expected,50,66.725,66.975,11,74,66.74241,筋膜仅允许缝针穿过本层，持针器臂须在组织外。 教学接触示意，待医学审核。
+21,head,pfna-blade,implant-bone,expected,70,68.4,71.549999,94,582,68.4,螺旋刀片工作段经过头侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+21,head,pfna-cap,implant-bone,expected,74,68.4,71.549999,94,121,68.4,尾帽内芯位于主钉纵孔内。模型内芯半径至多 1.98，纵孔半径 2.1。保留的未挖孔入口皮质与内芯相交，仅计内芯第 9 至 76 圈，排除外肩和驱动器。 教学接触示意，待医学审核。
+21,head,pfna-nail,implant-bone,expected,62,68.4,71.549999,94,993,68.4,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+21,pfna-blade,shaft,implant-bone,expected,68,68.4,71.549999,94,875,68.4,螺旋刀片工作段经过外侧入口与干侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+21,pfna-lock,shaft,implant-bone,expected,73,68.4,71.549999,94,330,68.4,远端锁定钉螺纹和颈部通过两侧皮质，不含钉帽和驱动凹槽。 教学接触示意，待医学审核。
+21,pfna-nail,shaft,implant-bone,expected,66,68.4,71.549999,94,606,68.4,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+21,window-fascia,window-stitch-0-fascia,suture-tissue,expected,49,68.4,71.549999,94,58,68.4,筋膜缝线穿过限定组织条带并保留。 教学接触示意，待医学审核。
+21,window-skin,window-stitch-0-0,suture-tissue,expected,52,69.275,71.549999,69,58,69.441666667,皮肤第1针缝线穿过限定组织条带并保留。 教学接触示意，待医学审核。
+21,window-holder,window-skin,instrument-tissue,expected,53,69.35319,69.4,4,50,69.399495,皮肤第1针仅允许缝针穿过本层，持针器臂须在组织外。 教学接触示意，待医学审核。
+21,window-holder,window-stitch-0-0,instrument-suture,expected,54,69.441666667,69.566666667,4,138,69.566666667,皮肤第1针缝针接触本针缝线。 教学接触示意，待医学审核。
+21,window-skin,window-stitch-0-1,suture-tissue,expected,55,70.233333333,71.549999,39,60,70.775,皮肤第2针缝线穿过限定组织条带并保留。 教学接触示意，待医学审核。
+21,window-holder,window-skin,instrument-tissue,expected,56,70.608333333,70.733333333,6,48,70.691666667,皮肤第2针仅允许缝针穿过本层，持针器臂须在组织外。 教学接触示意，待医学审核。
+21,window-holder,window-stitch-0-1,instrument-suture,expected,57,70.7688,70.9,4,168,70.9,皮肤第2针缝针接触本针缝线。 教学接触示意，待医学审核。
+22,head,pfna-blade,implant-bone,expected,70,71.55,74.75,79,582,71.55,螺旋刀片工作段经过头侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+22,head,pfna-cap,implant-bone,expected,74,71.55,74.75,79,121,71.55,尾帽内芯位于主钉纵孔内。模型内芯半径至多 1.98，纵孔半径 2.1。保留的未挖孔入口皮质与内芯相交，仅计内芯第 9 至 76 圈，排除外肩和驱动器。 教学接触示意，待医学审核。
+22,head,pfna-nail,implant-bone,expected,62,71.55,74.75,79,993,71.55,主钉沿髓腔导针通过近端入口皮质及头侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。
+22,pfna-blade,shaft,implant-bone,expected,68,71.55,74.75,79,875,71.55,螺旋刀片工作段经过外侧入口与干侧断面，排除尾部与接头。 教学接触示意，待医学审核。
+22,pfna-lock,shaft,implant-bone,expected,73,71.55,74.75,79,330,71.55,远端锁定钉螺纹和颈部通过两侧皮质，不含钉帽和驱动凹槽。 教学接触示意，待医学审核。
+22,pfna-nail,shaft,implant-bone,expected,66,71.55,74.75,79,606,71.55,主钉沿髓腔导针通过干侧断面，仅限近端通道，排除远端骨皮质。 教学接触示意，待医学审核。

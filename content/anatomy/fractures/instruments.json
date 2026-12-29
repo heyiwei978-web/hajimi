@@ -1,0 +1,863 @@
+{
+  "schema": 1,
+  "unit": "仅记录 WebGL 显示参数，局部坐标与行程均非临床尺度。待医学审核。",
+  "columns": [
+    "roughness",
+    "metalness",
+    "opacity",
+    "clearcoat",
+    "sheen"
+  ],
+  "measured": {
+    "skin": [
+      0.55,
+      0,
+      1,
+      0,
+      0.12
+    ],
+    "fat": [
+      0.7,
+      0,
+      1,
+      0,
+      0
+    ],
+    "fascia": [
+      0.45,
+      0,
+      0.91,
+      0,
+      0
+    ],
+    "muscle": [
+      0.5,
+      0,
+      1,
+      0,
+      0
+    ],
+    "membrane": [
+      0.45,
+      0,
+      0.91,
+      0,
+      0
+    ],
+    "bone": [
+      0.65,
+      0,
+      1,
+      0,
+      0
+    ],
+    "core": [
+      0.85,
+      0,
+      1,
+      0,
+      0
+    ],
+    "cartilage": [
+      0.25,
+      0,
+      1,
+      0.4,
+      0
+    ],
+    "hematoma": [
+      0.35,
+      0,
+      0.67,
+      0,
+      0
+    ],
+    "vessel": [
+      0.4,
+      0,
+      1,
+      0,
+      0
+    ],
+    "steel": [
+      0.28,
+      0.9,
+      1,
+      0,
+      0
+    ],
+    "titanium": [
+      0.38,
+      0.85,
+      1,
+      0,
+      0
+    ],
+    "drill": [
+      0.22,
+      0.95,
+      1,
+      0,
+      0
+    ],
+    "wire": [
+      0.22,
+      0.95,
+      1,
+      0,
+      0
+    ]
+  },
+  "notes": [
+    "对象初始值。屏蔽、轮廓、分离、透视和完成态以每镜透明度为准，支持关闭阴影和降低像素比。",
+    "沿用全髋三点照明及程序化反射。骨面使用已有遮蔽数据与材质细节，切口按深部和边缘遮蔽着色。无外部 HDR、字体、纹理或植入物模型。",
+    "镜内黄铜色深度指示和暗色握持区用于分辨活动部位。局部层次以切口放大重建，不代表实际组织厚度。"
+  ],
+  "instruments": [
+    {
+      "id": "scalpel",
+      "name": "手术刀",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "切开与延长",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "forceps",
+      "name": "镊子",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "提起筋膜",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "separator",
+      "name": "钝性分离器",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "皮下分离",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "hook",
+      "name": "双拉钩",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "牵开肌层",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "needle-holder",
+      "name": "持针器、弧形针及缝线",
+      "module": "js/anatomy-fracture-window.mjs",
+      "action": "分层缝合与简化结扣",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "traction",
+      "name": "牵引架示意",
+      "module": "js/anatomy-fracture-rig.mjs",
+      "action": "体位示意",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "k-wire",
+      "name": "克氏针兼临时导针",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "先行导引",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "guide",
+      "name": "导针",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "沿轴进入与拔除",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "drill",
+      "name": "空心钻",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "钻刃旋转与反转退钻，刻线着色",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "gauge",
+      "name": "测深尺与游标",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "贴近外侧骨面读数示意",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "driver",
+      "name": "空心六角驱动头",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "与内六角同相位旋入",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "cannulated",
+      "name": "空心钉",
+      "module": "js/anatomy-fracture-screws.mjs",
+      "action": "带中空腔的真实螺旋面",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "projection",
+      "name": "C 臂投影示意",
+      "module": "js/anatomy-fracture-film.mjs",
+      "action": "同场景正侧方向投照与机身线标",
+      "first": "fx-femoral-neck-cannulated-screw"
+    },
+    {
+      "id": "opening-bit",
+      "name": "近端开口钻",
+      "module": "js/anatomy-fracture-ream.mjs",
+      "action": "在入口钻进后退出，显示少量骨屑",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "canal-wire",
+      "name": "髓腔导针与夹头",
+      "module": "js/anatomy-fracture-ream.mjs",
+      "action": "旋转导引，过断面后保留至打入完成",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "ream-small",
+      "name": "小径空心扩髓钻",
+      "module": "js/anatomy-fracture-ream.mjs",
+      "action": "蓝色识别环，沿针进退",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "ream-large",
+      "name": "大径空心扩髓钻",
+      "module": "js/anatomy-fracture-ream.mjs",
+      "action": "金色识别环，换级后反转退出",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "nail-driver",
+      "name": "打入器与偏心锤砧",
+      "module": "js/anatomy-fracture-ream.mjs",
+      "action": "贴近主钉尾部沿长轴移动",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "mallet",
+      "name": "骨锤",
+      "module": "js/anatomy-fracture-ream.mjs",
+      "action": "五次击打，回弹与主钉进给共用时钟",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "pfna",
+      "name": "近端股骨髓内钉",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "纵孔与近端、远端通孔独立成形",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "aiming-arm",
+      "name": "组合瞄准架",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "对应颈部及远端锁定孔",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "helical-blade",
+      "name": "螺旋刀片与滑锤",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "导针通过颈孔，螺旋刀片受击入位",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "far-screw",
+      "name": "远端锁定钉与空心钻",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "沿导针钻入、退出并旋入锁钉",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "end-cap",
+      "name": "尾帽和六角驱动头",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "撤出瞄准架后旋入尾帽",
+      "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "shaft-imn",
+      "name": "顺行髓内钉",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "按共同中心线进给，贯通内腔，保留近远段锁定横孔",
+      "first": "fx-femoral-shaft-imn"
+    },
+    {
+      "id": "pointed-clamp",
+      "name": "尖头复位钳",
+      "module": "js/anatomy-fracture-clamp.mjs",
+      "action": "指环与交叉铰链，钳尖贴合后轻夹再释放",
+      "first": "fx-femoral-shaft-imn"
+    },
+    {
+      "id": "proximal-jig",
+      "name": "近端定向瞄准架",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "对准近孔，导针后沿针钻孔，旋入后退出瞄准架",
+      "first": "fx-femoral-shaft-imn"
+    },
+    {
+      "id": "locking-bolt",
+      "name": "髓内钉锁定螺钉",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "近、远锁定钉独立旋转进给，徒手远端孔透视",
+      "first": "fx-femoral-shaft-imn"
+    },
+    {
+      "id": "elevator",
+      "name": "关节面顶棒",
+      "module": "js/anatomy-fracture-elevation.mjs",
+      "action": "经骨窗支撑塌陷块并退出",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "graft-tube",
+      "name": "漏斗式填充器",
+      "module": "js/anatomy-fracture-elevation.mjs",
+      "action": "活塞推进，骨样颗粒经过通道向缺损内散开",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "locking-plate",
+      "name": "外侧支撑钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "按骨面塑形，多孔成形并贴靠",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "locking-screw",
+      "name": "锁定螺钉",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "按导孔轴旋进并落座",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "plate-chuck",
+      "name": "导针夹头",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "旋转推进导针，在孔轴上脱开后退出",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "plate-temp",
+      "name": "钢板暂固定针",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "保持板位，永久固定后按镜头顺序退出",
+      "first": "fx-tibial-plateau-plate"
+    },
+    {
+      "id": "fibula-plate",
+      "name": "腓骨外侧钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "适配远端腓骨轮廓，临时固定后分孔装配",
+      "first": "fx-ankle-orif"
+    },
+    {
+      "id": "lag-screw",
+      "name": "拉力螺钉",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "中孔跨断面，光杆与远段螺纹分区",
+      "first": "fx-ankle-orif"
+    },
+    {
+      "id": "medial-set",
+      "name": "内踝双通道空心钉器械",
+      "module": "js/anatomy-fracture-ankle.mjs",
+      "action": "临时双针在外踝固定期间留置，再分别钻孔、测深、沿导针旋入和退出导针",
+      "first": "fx-ankle-orif"
+    },
+    {
+      "id": "volar-plate",
+      "name": "桡骨远端掌侧锁定板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "掌侧实面贴合，远端弧形排孔和近端干段孔逐一锁定",
+      "first": "fx-distal-radius-plate"
+    },
+    {
+      "id": "reduction-wire",
+      "name": "茎突侧临时克氏针与三爪夹头",
+      "module": "js/anatomy-fracture-temporary.mjs",
+      "action": "沿针道钻入、三爪张开脱离、留针，钢板落定后夹持撤针",
+      "first": "fx-distal-radius-plate"
+    },
+    {
+      "id": "proximal-humerus-plate",
+      "name": "肱骨近端外侧锁定钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "曲面贴合、头部多轴锁孔与双缝线孔、远端暂定位后锁定",
+      "first": "fx-proximal-humerus-plate"
+    },
+    {
+      "id": "fracture-lever",
+      "name": "扁头撬拨器",
+      "module": "js/anatomy-fracture-lever.mjs",
+      "action": "薄刃经骨折间隙贴近头颈块，绕工作端撬动后退出",
+      "first": "fx-proximal-humerus-plate"
+    },
+    {
+      "id": "tuberosity-suture",
+      "name": "弧形缝针与结节牵引线",
+      "module": "js/anatomy-fracture-suture.mjs",
+      "action": "经骨穿线、牵引复位、双股穿过钢板孔收结留置",
+      "first": "fx-proximal-humerus-plate"
+    },
+    {
+      "id": "clavicle-plate",
+      "name": "锁骨上方解剖型钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "双钳维持时从上方贴合，末孔临时定位，骨折两侧逐孔限深钻入、测深与锁定",
+      "first": "fx-clavicle-plate"
+    },
+    {
+      "id": "forearm-compression-plate",
+      "name": "尺桡骨直型加压钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "贴骨直板、独立长圆偏心孔和承压斜面",
+      "first": "fx-forearm-both-bone-plate"
+    },
+    {
+      "id": "forearm-cortical-screw",
+      "name": "皮质骨螺钉",
+      "module": "js/anatomy-fracture-plate.mjs",
+      "action": "细螺距旋进，偏心位置带动骨段滑移",
+      "first": "fx-forearm-both-bone-plate"
+    },
+    {
+      "id": "patella-pins",
+      "name": "髌骨双克氏针与三爪夹头",
+      "module": "js/anatomy-fracture-patella-pin.mjs",
+      "action": "三棱尖纵向旋进，三爪张开后退离针端",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "wire-clip",
+      "name": "钢丝剪与夹片",
+      "module": "js/anatomy-fracture-patella-pin.mjs",
+      "action": "剪刃合拢，夹片带离截下的针段",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "pin-bender",
+      "name": "双辊弯折器",
+      "module": "js/anatomy-fracture-patella-pin.mjs",
+      "action": "绕芯轴依次折回两针，保留可见的贴骨间隙",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "tension-wire",
+      "name": "8 字张力带钢丝",
+      "module": "js/anatomy-fracture-band.mjs",
+      "action": "同一连续钢丝沿两针绕行，交叉段上下错层",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "wire-twister",
+      "name": "钢丝拧紧器",
+      "module": "js/anatomy-fracture-band.mjs",
+      "action": "握持两股钢丝并旋转，下段同步靠拢",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "suction",
+      "name": "中空吸引管",
+      "module": "js/anatomy-fracture-patella.mjs",
+      "action": "卷边管口接近血肿后逐步显示清理",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "exam-probe",
+      "name": "球头探针",
+      "module": "js/anatomy-fracture-patella.mjs",
+      "action": "经间隙探查，再从髌旁侧掠过髌后缘",
+      "first": "fx-patella-tension-band"
+    }
+  ],
+  "byProcedure": {
+    "fx-intertrochanteric-pfna": {
+      "notes": [
+        "色环与较暖的刀片显示用于区分两级钻孔及不同的器械组件。",
+        "反射参数与基准偏差不超过 0.1，非临床材料规范。"
+      ],
+      "settings": {
+        "main": [
+          0.36,
+          0.87
+        ],
+        "blade": [
+          0.34,
+          0.87
+        ],
+        "wire": [
+          0.25,
+          0.94
+        ],
+        "aim": [
+          0.33,
+          0.86
+        ],
+        "grip": [
+          0.37,
+          0.86
+        ],
+        "distalCutter": [
+          0.23,
+          0.94
+        ],
+        "reamer": [
+          0.28,
+          0.9
+        ]
+      }
+    },
+    "fx-femoral-shaft-imn": {
+      "notes": [
+        "延用同一器械表面与分级色环，复位钳以亮银色尖端区分钳臂。",
+        "弯轨与锁定孔为教学模型，反射参数不代表产品材料。"
+      ],
+      "settings": {
+        "main": [
+          0.36,
+          0.87
+        ],
+        "wire": [
+          0.25,
+          0.94
+        ],
+        "aim": [
+          0.33,
+          0.86
+        ],
+        "grip": [
+          0.37,
+          0.86
+        ],
+        "distalCutter": [
+          0.23,
+          0.94
+        ],
+        "reamer": [
+          0.28,
+          0.9
+        ],
+        "clamp": [
+          0.28,
+          0.9
+        ],
+        "clampTip": [
+          0.22,
+          0.95
+        ],
+        "clampSpring": [
+          0.31,
+          0.9
+        ]
+      }
+    },
+    "fx-tibial-plateau-plate": {
+      "notes": [
+        "灰蓝钛色区分钢板和银色器械，浅金色标识锁定螺钉。",
+        "关节面亮泽仅在原始网格的朝上区域，关节囊和少量浅黄液体用于区分切口深度。",
+        "关节面 top 的第三项为 clearcoat，囊壁与液体的第三项为透明度。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ],
+        "brass": [
+          0.34,
+          0.86
+        ],
+        "grip": [
+          0.36,
+          0.84
+        ],
+        "blue": [
+          0.34,
+          0.86
+        ],
+        "ink": [
+          0.3,
+          0.84
+        ],
+        "chip": [
+          0.77,
+          0
+        ],
+        "capsule": [
+          0.45,
+          0,
+          0.91
+        ],
+        "fluid": [
+          0.35,
+          0,
+          0.7
+        ],
+        "top": [
+          0.25,
+          0,
+          0.4
+        ]
+      }
+    },
+    "fx-ankle-orif": {
+      "notes": [
+        "锁定钉使用浅金，拉力钉银色承压窝和光杆，方便与腓骨板分辨。",
+        "浅黄色示意腓浅神经，三角韧带在第 2 镜定位，不模拟张力与完整性。",
+        "内踝小号测深尺缩窄接触环，避免与内踝骨面相交。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ],
+        "nerve": [
+          0.4,
+          0
+        ],
+        "ligament": [
+          0.45,
+          0
+        ]
+      }
+    },
+    "fx-distal-radius-plate": {
+      "notes": [
+        "银灰板和浅金螺钉分色，远端和干段孔沿同一钻套轴更新。",
+        "复位用临时针复用空心钉组的磨尖针和夹头，较亮以便区别于暗色手柄。",
+        "轮廓采自真实骨面，仅表示桡骨和腕掌骨背侧边界，缺失软组织不借此判定。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ],
+        "temporaryWire": [
+          0.22,
+          0.95
+        ],
+        "chuck": [
+          0.28,
+          0.9
+        ]
+      }
+    },
+    "fx-proximal-humerus-plate": {
+      "notes": [
+        "肱骨头内各孔以独立发散轴投影，银灰钢板与浅金螺钉区分。",
+        "撬拨器用亮刃、银色套环和带槽握柄，蓝色缝线便于从浅色骨面区分针线与骨块。",
+        "结节仅以经骨缝线和板孔作示意，未建肩袖肌腱附着点。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "temporaryWire": [
+          0.22,
+          0.95
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "leverTip": [
+          0.22,
+          0.95
+        ],
+        "leverCollar": [
+          0.28,
+          0.9
+        ],
+        "leverHandle": [
+          0.48,
+          0.28
+        ],
+        "needle": [
+          0.28,
+          0.9
+        ],
+        "suture": [
+          0.48,
+          0
+        ]
+      }
+    },
+    "fx-clavicle-plate": {
+      "notes": [
+        "冷银锁骨板和暖金钉区分，导针及钻头用亮银，便于观察下方皮质距离。",
+        "双钳复用同一尖头几何，采用不同的入场、夹持与释放时点。",
+        "橙色虚线及半透明带只沿下方骨缘显示深面危险区，没有神经血管或胸膜模型。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ]
+      }
+    },
+    "fx-forearm-both-bone-plate": {
+      "notes": [
+        "钉与承压斜面采用冷银和灰蓝两种金属，导针较亮，区分孔壁与钉头。",
+        "每板仅保留四个工作孔演示普通孔、偏心孔、补钉和拔针。板型、长度、孔数及螺钉均需审核。",
+        "加压时保留钢板的参考坐标，远段、钻孔通道及对应螺钉同步移动，箭头与皮质边缘随动。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ]
+      }
+    },
+    "fx-patella-tension-band": {
+      "notes": [
+        "8 字钢丝采用冷青色钢质与斜视暗边，双针用银白刃面。针尖与拧紧器均有实形。",
+        "髌前纤维层保留局部纤维走向，髌旁囊切缘单独成面。UM6 只为 UM4 后面提供选区，无重复软骨壳。",
+        "针尾弯向上极表面，未模拟埋入骨内。压合与屈伸为运动示意，未计算接触力或张力。"
+      ],
+      "settings": {
+        "wire": [
+          0.22,
+          0.95
+        ],
+        "steel": [
+          0.28,
+          0.91
+        ],
+        "edge": [
+          0.15,
+          0.94
+        ],
+        "dark": [
+          0.32,
+          0.76
+        ],
+        "brass": [
+          0.31,
+          0.82
+        ],
+        "blue": [
+          0.32,
+          0.65
+        ],
+        "grip": [
+          0.55,
+          0.13
+        ],
+        "band": [
+          0.28,
+          0.9
+        ],
+        "twisterGrip": [
+          0.48,
+          0.28
+        ],
+        "fibrous": [
+          0.49,
+          0
+        ],
+        "capsule": [
+          0.45,
+          0,
+          0.91
+        ],
+        "cartilage": [
+          0.25,
+          0
+        ]
+      }
+    }
+  }
+}

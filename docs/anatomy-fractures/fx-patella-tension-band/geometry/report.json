@@ -1,0 +1,2476 @@
+{
+  "id": "fx-patella-tension-band",
+  "review": "pending",
+  "signedOff": false,
+  "scope": "可见教学网格的离散三角面接触检查。模型、分型、动作和允许接触仍待医学审核。",
+  "duration": 74.9,
+  "shots": 22,
+  "hz": 24,
+  "extraActionTimes": 192,
+  "sampling": "每镜从起点按固定间隔取样，另加中点、交界两侧、接触规则边界、动作时刻与末帧。重合时刻只计一次。",
+  "sampleCount": 2074,
+  "shotSamples": {
+    "1": 129,
+    "2": 73,
+    "3": 85,
+    "4": 83,
+    "5": 86,
+    "6": 85,
+    "7": 96,
+    "8": 105,
+    "9": 104,
+    "10": 84,
+    "11": 90,
+    "12": 98,
+    "13": 94,
+    "14": 94,
+    "15": 98,
+    "16": 93,
+    "17": 93,
+    "18": 77,
+    "19": 114,
+    "20": 94,
+    "21": 101,
+    "22": 98
+  },
+  "maxStepSeconds": 0.041666667,
+  "pairSamples": 136488,
+  "reusedPairSamples": 89932,
+  "assemblies": 46,
+  "members": 197,
+  "zeroAreaMembers": 68,
+  "excluded": "按 partOf 组装，保留面号并排除零面积三角形。两条无角色骨折轮廓标记不参与相交计算。肌腱、韧带仅在前两镜作为原始实体显示，投影轮廓不属于独立网格。",
+  "skipped": [
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.166666667,
+      "last": 5.916666667,
+      "samples": 124
+    },
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.166666667,
+      "last": 5.916666667,
+      "samples": 124
+    }
+  ],
+  "coverageFailures": [],
+  "missingCoreCategories": [],
+  "contactCheckPassed": true,
+  "counts": {
+    "expected": 6470,
+    "baseline": 0,
+    "unclassified": 0,
+    "abnormal": 0
+  },
+  "categories": {
+    "bone-bone": {
+      "pairSamples": 6222,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-fragment": {
+      "pairSamples": 12444,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-instrument": {
+      "pairSamples": 7395,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-suture": {
+      "pairSamples": 3270,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-tissue": {
+      "pairSamples": 18240,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-fragment": {
+      "pairSamples": 2074,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-instrument": {
+      "pairSamples": 4930,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-suture": {
+      "pairSamples": 2180,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-tissue": {
+      "pairSamples": 12160,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-bone": {
+      "pairSamples": 15755,
+      "baselineEvents": 0,
+      "expectedEvents": 4294,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-implant": {
+      "pairSamples": 2963,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-instrument": {
+      "pairSamples": 3124,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-suture": {
+      "pairSamples": 3270,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-tissue": {
+      "pairSamples": 4635,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-instrument": {
+      "pairSamples": 1197,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-suture": {
+      "pairSamples": 1477,
+      "baselineEvents": 0,
+      "expectedEvents": 113,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-tissue": {
+      "pairSamples": 10110,
+      "baselineEvents": 0,
+      "expectedEvents": 891,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "suture-suture": {
+      "pairSamples": 1799,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "suture-tissue": {
+      "pairSamples": 5450,
+      "baselineEvents": 0,
+      "expectedEvents": 1060,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "tissue-tissue": {
+      "pairSamples": 17793,
+      "baselineEvents": 0,
+      "expectedEvents": 112,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    }
+  },
+  "counting": "pairSamples 为对象对在全部姿态中的检查组次。事件按时刻、对象对及规则类别计数。三角面对数另列。",
+  "references": [],
+  "requiredAndObserved": 35,
+  "forbidden": 196,
+  "reviewRules": 35,
+  "classification": {
+    "baseline": "经 #248 校正的可见原始结构无既有相交。本例不继承原始面接触。UM6 仅用于标记髌骨后表面。",
+    "expected": "按阶段、器械工作端、切开与缝合各层及两针纵向通道限制的教学接触，原因和时间逐行列在 contacts.csv。待医学审核。",
+    "unclassified": "实体对未登记，须检查。",
+    "abnormal": "禁碰、越过窗口、超出允许面区或基线面发生变化。"
+  },
+  "pairDetails": {
+    "file": "contacts.csv",
+    "rows": 88,
+    "note": "按镜号、实体对、规则与分类汇总。第一次和最后一次检出不能代表连续接触。规则序号按 known 后接 review，从零起。"
+  },
+  "method": "核验 UM 原始网格与 #248 接触修正后，按 Three.js 实际顶点和世界矩阵逐姿态采样。使用包围盒筛选和 libigl / CGAL 表面三角形精检。",
+  "limitations": [
+    "只检查已建模且同一姿态可见的不同实体。切口与髌旁囊是局部教学示意，未重建完整神经、血管或独立支持带。SKKN 仅作投影参考。",
+    "另查两根克氏针及连续钢丝的自交，其余同一实体内部、完全包埋、采样之间的运动及着色器裁剪未评估。",
+    "仅在局部面区允许切开、牵开、缝合及穿针等指定接触。几何结果不能证明轨迹、深度、功能或医疗安全。"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "libigl": "2.6.1",
+    "numpy": "2.2.6",
+    "node": "v26.13.1",
+    "threeRevision": "180"
+  },
+  "inputs": {
+    "boardSha256": "d57d05b2ec0d36c750e4b99e2c19015f7c2561c6f95ceaa2ee65c488aefcd27e",
+    "poseSha256": "6aa3e65221a17335dc9f5b6353f99046884da9e568a6022f2100d82b4ccc9c8b",
+    "overlaySha256": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03",
+    "modulesSha256": {
+      "anatomy-fracture-rig.mjs": "46d4b991932cf3b94245099826c4b4ab1a3af1c77a4e4348da9b73a4fba4ec0c",
+      "anatomy-instruments.mjs": "340ed5bf4df5535825ac9ce8c1148c9264b5d337c1791e125d74029318b986c1",
+      "anatomy-fracture-bone.mjs": "377b4f16183c4645cd0e7a3fe033827d33a4926ad27eb39f0c91a7359e0281ff",
+      "anatomy-studio.mjs": "b1f5a18ae1630fd49139f37e8c950adbad0ec121f4ca048a03e45c422a24321c",
+      "anatomy-materials.mjs": "05a4861fc8caff83ff0a6ba52f5a5f7fd78d15bb230357f0413a5d3fc826c038",
+      "anatomy-fracture-pocket.mjs": "370d744bd63c3e178dbe82b02546957da566fea45f41613c5ea4f51c46ce3dd5",
+      "anatomy-fracture-screws.mjs": "7148b03fbea70b166826c62dfbb61efb0e753fa73278df93db82cba68c8baa20",
+      "anatomy-fracture-window.mjs": "22c1815ae47b165317bb399a508bad180cbdd055bd55257e07616369591f9587",
+      "anatomy-tissue.mjs": "fef8779cea57bf4239c9f2510d3ad37041e3cd82df7f54b16d37d679e86b42f9",
+      "anatomy-fracture-capsule.mjs": "7c638a67358d72a1a275497fd86ccdad50992340189aee96a09ab763544be676",
+      "anatomy-fracture-ream.mjs": "1b9ec3e6e8ed8d06c3b68ecfb0f25d28c111c384bb4b98960e69804fe2af90bf",
+      "anatomy-fracture-imn.mjs": "f23a13c304e9f9114bab3d18acadb9553639a4dff0a035a25d469b007be529c0",
+      "anatomy-fracture-nail.mjs": "51a6de69ec625ff2e6888e416606f749138877510f10a1d1f9265651e4f99e2e",
+      "anatomy-fracture-clamp.mjs": "ed0ff40a7a53d47a778967fb89783d1dc507308f0775e1e2b6a098ebbc22af84",
+      "anatomy-fracture-elevation.mjs": "5ef9a1d0f3c4e8f4984b0ba373c9942a064f2cb76e42a2c3e6e0b8dda79c45c6",
+      "anatomy-fracture-plate.mjs": "0be299fb9045d4360efc5a443b14d052862ebd0d273bcaf1c8b537051fdc73f8",
+      "anatomy-fracture-plating.mjs": "b769235799560f18e462e4b99128e9aa56f3ee2613b83beeab12f8d4c521404e",
+      "anatomy-fracture-ankle.mjs": "2569805b49826e85182899c35768d44ba7ef431a9d116a46c616d0f790dac2df",
+      "anatomy-fracture-temporary.mjs": "7c6a313b84a930bc42a209a3482311170a1b3d1d7b34ee27200dc77c05bcb636",
+      "anatomy-fracture-lever.mjs": "13f4eddc02593746d561397d15085ead5d73d5c693464e419b0d2b00919d52ad",
+      "anatomy-fracture-suture.mjs": "777508600151ed405eef9184fe2a5c2e627ac1b582b8b8c418995c2bf518e81d",
+      "anatomy-fracture-patella.mjs": "a5fd0c306037429a1de99a42ea988efd964e1a396b955a72243146d5f4886b82",
+      "anatomy-fracture-patella-pin.mjs": "6d17821d782cfcad6a10b00e7c0bdadb156e1b5fed7ad62d1af62fe40bf2d738",
+      "anatomy-fracture-band.mjs": "482ad3ff450b1117030339e241d470936f094d9cf6d95971aa841a63845b0953",
+      "anatomy-transport.mjs": "e09c69d7eb26518c25f2bb3f9359e6ffc6c2b4361e5a8bb6f2588d99951fdf97"
+    },
+    "policies": [
+      {
+        "name": "patella-known.json",
+        "sha256": "dc863d05539d7187ee5c78dc218f790d34c0e6ef4ddf2dec8bd277630a87509c",
+        "count": 196,
+        "changed": []
+      },
+      {
+        "name": "patella-review.json",
+        "sha256": "c61bbc5ecfb0d4042c137b9611abd90f874c55fdaf11e61792d611428cf5ed2f",
+        "count": 35,
+        "changed": []
+      }
+    ],
+    "sampleStreamSha256": "931fbba425d01e6f2d012007aea7be04e4c46098841430fc403414f25d5c1c0c",
+    "presentationSha256": {
+      "anatomy-exposure.mjs": "a70a18e0ec90a4c5a0281cf8384250cd69f8ea360ff972552e82ddb64bdf4c35",
+      "anatomy-fracture-film.mjs": "61c1253dc54def5916aded778a677899edc057632a1bcd022a72bdce6dbd804b",
+      "anatomy-fracture-labels.mjs": "0d84cad5d2d9f1261cde6d536e29b6d9c60945ea8d9b3b2f7d554f5b6eea907b",
+      "anatomy-fracture-stage.mjs": "635697090b7c23f1452667532cfc2b044fb80e2271c721253a4d9a67c8a44e56",
+      "anatomy-player.mjs": "c76af8202c184cba185d5e7449923aa42a1ff44f80b2cf1d73faacce1f6f4206",
+      "anatomy-stage.mjs": "49701ab0cac8fe5c9b7a8cd09c98925f6436a0a56d451043f015a78194ab86f2",
+      "anatomy-viewer.mjs": "96f777719205d012a3f29c79f5bf2e9e4bba63052f100dd96774b82779190b92"
+    }
+  },
+  "rerun": "按 scripts/anatomy/fractures/README.txt 使用 case-data/patella_rules.py --prefix <临时目录>/patella 生成规则。以 --id fx-patella-tension-band --hz 24 --all-faces 和 patella-known.json、patella-review.json 复核，另用 --hz 120 覆盖全部镜次。运动检查运行 node case-data/patella-motion.mjs <仓库目录> <分镜文件> <known 规则> <review 规则>。自交检查运行 python -I -B case-data/patella_self.py 1-22 <known 规则> <review 规则>。",
+  "zeroArea": {
+    "totalUniqueFaces": 2936,
+    "groups": [
+      {
+        "totalFaces": 616,
+        "faceIds": [
+          0,
+          21,
+          22,
+          43,
+          44,
+          65,
+          66,
+          87,
+          88,
+          109,
+          110,
+          131,
+          132,
+          153,
+          154,
+          175,
+          176,
+          197,
+          198,
+          219,
+          220,
+          241,
+          242,
+          263,
+          264,
+          285,
+          286,
+          307,
+          308,
+          329,
+          330,
+          351,
+          352,
+          373,
+          374,
+          395,
+          396,
+          417,
+          418,
+          439,
+          440,
+          461,
+          462,
+          483,
+          484,
+          505,
+          506,
+          527,
+          528,
+          549,
+          550,
+          571,
+          572,
+          593,
+          594,
+          615
+        ],
+        "members": [
+          "window-scalpel/window-scalpel-handle"
+        ]
+      },
+      {
+        "totalFaces": 1280,
+        "faceIds": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          1248,
+          1250,
+          1252,
+          1254,
+          1256,
+          1258,
+          1260,
+          1262,
+          1264,
+          1266,
+          1268,
+          1270,
+          1272,
+          1274,
+          1276,
+          1278
+        ],
+        "members": [
+          "window-spatula-left/window-spatula-left-shank",
+          "window-spatula-left/window-spatula-left-handle",
+          "window-spatula-right/window-spatula-right-shank",
+          "window-spatula-right/window-spatula-right-handle",
+          "window-forceps/window-forceps-jaw-0",
+          "window-forceps/window-forceps-grip-0",
+          "window-forceps/window-forceps-jaw-1",
+          "window-forceps/window-forceps-grip-1",
+          "window-hook-left/window-hook-left-shank",
+          "window-hook-left/window-hook-left-collar",
+          "window-hook-right/window-hook-right-shank",
+          "window-hook-right/window-hook-right-collar",
+          "window-holder/window-holder-needle",
+          "window-holder/window-holder-arm-0",
+          "window-holder/window-holder-grip-0",
+          "window-holder/window-holder-latch-0",
+          "window-holder/window-holder-arm-1",
+          "window-holder/window-holder-grip-1",
+          "window-holder/window-holder-latch-1",
+          "patella-forceps/patella-forceps-lever-L",
+          "patella-forceps/patella-forceps-ratchet-L",
+          "patella-forceps/patella-forceps-lever-R",
+          "patella-forceps/patella-forceps-ratchet-R"
+        ]
+      },
+      {
+        "totalFaces": 240,
+        "faceIds": [
+          0,
+          9,
+          10,
+          19,
+          20,
+          29,
+          30,
+          39,
+          40,
+          49,
+          50,
+          59,
+          60,
+          69,
+          70,
+          79,
+          80,
+          89,
+          90,
+          99,
+          100,
+          109,
+          110,
+          119,
+          120,
+          129,
+          130,
+          139,
+          140,
+          149,
+          150,
+          159,
+          160,
+          169,
+          170,
+          179,
+          180,
+          189,
+          190,
+          199,
+          200,
+          209,
+          210,
+          219,
+          220,
+          229,
+          230,
+          239
+        ],
+        "members": [
+          "window-holder/window-holder-hinge",
+          "patella-twister/patella-twister-collar"
+        ]
+      },
+      {
+        "totalFaces": 288,
+        "faceIds": [
+          0,
+          11,
+          12,
+          23,
+          24,
+          35,
+          36,
+          47,
+          48,
+          59,
+          60,
+          71,
+          72,
+          83,
+          84,
+          95,
+          96,
+          107,
+          108,
+          119,
+          120,
+          131,
+          132,
+          143,
+          144,
+          155,
+          156,
+          167,
+          168,
+          179,
+          180,
+          191,
+          192,
+          203,
+          204,
+          215,
+          216,
+          227,
+          228,
+          239,
+          240,
+          251,
+          252,
+          263,
+          264,
+          275,
+          276,
+          287
+        ],
+        "members": [
+          "patella-forceps/patella-forceps-hinge",
+          "patella-forceps/patella-forceps-tip-L",
+          "patella-forceps/patella-forceps-tip-R",
+          "patella-bender-1/patella-bender-1-forming-roll-bearing",
+          "patella-bender-1/patella-bender-1-mandrel-bearing",
+          "patella-bender-2/patella-bender-2-forming-roll-bearing",
+          "patella-bender-2/patella-bender-2-mandrel-bearing"
+        ]
+      },
+      {
+        "totalFaces": 80,
+        "faceIds": [
+          0,
+          9,
+          10,
+          19,
+          20,
+          29,
+          30,
+          39,
+          40,
+          49,
+          50,
+          59,
+          60,
+          69,
+          70,
+          79
+        ],
+        "members": [
+          "patella-forceps/patella-forceps-bolt"
+        ]
+      },
+      {
+        "totalFaces": 144,
+        "faceIds": [
+          0,
+          11,
+          12,
+          23,
+          24,
+          35,
+          36,
+          47,
+          48,
+          59,
+          60,
+          71,
+          72,
+          83,
+          84,
+          95,
+          96,
+          107,
+          108,
+          119,
+          120,
+          131,
+          132,
+          143
+        ],
+        "members": [
+          "patella-twister/patella-twister-ferrule"
+        ]
+      },
+      {
+        "totalFaces": 384,
+        "faceIds": [
+          0,
+          11,
+          12,
+          23,
+          24,
+          35,
+          36,
+          47,
+          48,
+          59,
+          60,
+          71,
+          72,
+          83,
+          84,
+          95,
+          96,
+          107,
+          108,
+          119,
+          120,
+          131,
+          132,
+          143,
+          144,
+          155,
+          156,
+          167,
+          168,
+          179,
+          180,
+          191,
+          192,
+          203,
+          204,
+          215,
+          216,
+          227,
+          228,
+          239,
+          240,
+          251,
+          252,
+          263,
+          264,
+          275,
+          276,
+          287,
+          288,
+          299,
+          300,
+          311,
+          312,
+          323,
+          324,
+          335,
+          336,
+          347,
+          348,
+          359,
+          360,
+          371,
+          372,
+          383
+        ],
+        "members": [
+          "patella-twister/patella-twister-spindle",
+          "patella-bender-1/patella-bender-1-bail",
+          "patella-bender-2/patella-bender-2-bail"
+        ]
+      },
+      {
+        "totalFaces": 800,
+        "faceIds": [
+          0,
+          19,
+          20,
+          39,
+          40,
+          59,
+          60,
+          79,
+          80,
+          99,
+          100,
+          119,
+          120,
+          139,
+          140,
+          159,
+          160,
+          179,
+          180,
+          199,
+          200,
+          219,
+          220,
+          239,
+          240,
+          259,
+          260,
+          279,
+          280,
+          299,
+          300,
+          319,
+          320,
+          339,
+          340,
+          359,
+          360,
+          379,
+          380,
+          399,
+          400,
+          419,
+          420,
+          439,
+          440,
+          459,
+          460,
+          479,
+          480,
+          499,
+          500,
+          519,
+          520,
+          539,
+          540,
+          559,
+          560,
+          579,
+          580,
+          599,
+          600,
+          619,
+          620,
+          639,
+          640,
+          659,
+          660,
+          679,
+          680,
+          699,
+          700,
+          719,
+          720,
+          739,
+          740,
+          759,
+          760,
+          779,
+          780,
+          799
+        ],
+        "members": [
+          "patella-twister/patella-twister-grip"
+        ]
+      },
+      {
+        "totalFaces": 112,
+        "faceIds": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          97,
+          99,
+          101,
+          103,
+          105,
+          107,
+          109,
+          111
+        ],
+        "members": [
+          "patella-twister/patella-twister-flute-0",
+          "patella-twister/patella-twister-flute-1",
+          "patella-twister/patella-twister-flute-2",
+          "patella-twister/patella-twister-flute-3",
+          "patella-twister/patella-twister-flute-4",
+          "patella-twister/patella-twister-flute-5",
+          "patella-twister/patella-twister-flute-6",
+          "patella-twister/patella-twister-flute-7",
+          "patella-twister/patella-twister-flute-8",
+          "patella-twister/patella-twister-flute-9"
+        ]
+      },
+      {
+        "totalFaces": 448,
+        "faceIds": [
+          0,
+          13,
+          14,
+          27,
+          28,
+          41,
+          42,
+          55,
+          56,
+          69,
+          70,
+          83,
+          84,
+          97,
+          98,
+          111,
+          112,
+          125,
+          126,
+          139,
+          140,
+          153,
+          154,
+          167,
+          168,
+          181,
+          182,
+          195,
+          196,
+          209,
+          210,
+          223,
+          224,
+          237,
+          238,
+          251,
+          252,
+          265,
+          266,
+          279,
+          280,
+          293,
+          294,
+          307,
+          308,
+          321,
+          322,
+          335,
+          336,
+          349,
+          350,
+          363,
+          364,
+          377,
+          378,
+          391,
+          392,
+          405,
+          406,
+          419,
+          420,
+          433,
+          434,
+          447
+        ],
+        "members": [
+          "patella-twister/patella-twister-cap"
+        ]
+      },
+      {
+        "totalFaces": 576,
+        "faceIds": [
+          0,
+          17,
+          18,
+          35,
+          36,
+          53,
+          54,
+          71,
+          72,
+          89,
+          90,
+          107,
+          108,
+          125,
+          126,
+          143,
+          144,
+          161,
+          162,
+          179,
+          180,
+          197,
+          198,
+          215,
+          216,
+          233,
+          234,
+          251,
+          252,
+          269,
+          270,
+          287,
+          288,
+          305,
+          306,
+          323,
+          324,
+          341,
+          342,
+          359,
+          360,
+          377,
+          378,
+          395,
+          396,
+          413,
+          414,
+          431,
+          432,
+          449,
+          450,
+          467,
+          468,
+          485,
+          486,
+          503,
+          504,
+          521,
+          522,
+          539,
+          540,
+          557,
+          558,
+          575
+        ],
+        "members": [
+          "patella-cutter-1/patella-cutter-1-rivet",
+          "patella-cutter-2/patella-cutter-2-rivet"
+        ]
+      },
+      {
+        "totalFaces": 36,
+        "faceIds": [
+          0,
+          5,
+          6,
+          11,
+          12,
+          17,
+          18,
+          23,
+          24,
+          29,
+          30,
+          35
+        ],
+        "members": [
+          "patella-cutter-1/patella-cutter-1-socket",
+          "patella-cutter-2/patella-cutter-2-socket"
+        ]
+      },
+      {
+        "totalFaces": 320,
+        "faceIds": [
+          0,
+          9,
+          10,
+          19,
+          20,
+          29,
+          30,
+          39,
+          40,
+          49,
+          50,
+          59,
+          60,
+          69,
+          70,
+          79,
+          80,
+          89,
+          90,
+          99,
+          100,
+          109,
+          110,
+          119,
+          120,
+          129,
+          130,
+          139,
+          140,
+          149,
+          150,
+          159,
+          160,
+          169,
+          170,
+          179,
+          180,
+          189,
+          190,
+          199,
+          200,
+          209,
+          210,
+          219,
+          220,
+          229,
+          230,
+          239,
+          240,
+          249,
+          250,
+          259,
+          260,
+          269,
+          270,
+          279,
+          280,
+          289,
+          290,
+          299,
+          300,
+          309,
+          310,
+          319
+        ],
+        "members": [
+          "patella-cutter-1/patella-cutter-1-bearing-left",
+          "patella-cutter-1/patella-cutter-1-bearing-right",
+          "patella-cutter-2/patella-cutter-2-bearing-left",
+          "patella-cutter-2/patella-cutter-2-bearing-right"
+        ]
+      },
+      {
+        "totalFaces": 704,
+        "faceIds": [
+          0,
+          21,
+          22,
+          43,
+          44,
+          65,
+          66,
+          87,
+          88,
+          109,
+          110,
+          131,
+          132,
+          153,
+          154,
+          175,
+          176,
+          197,
+          198,
+          219,
+          220,
+          241,
+          242,
+          263,
+          264,
+          285,
+          286,
+          307,
+          308,
+          329,
+          330,
+          351,
+          352,
+          373,
+          374,
+          395,
+          396,
+          417,
+          418,
+          439,
+          440,
+          461,
+          462,
+          483,
+          484,
+          505,
+          506,
+          527,
+          528,
+          549,
+          550,
+          571,
+          572,
+          593,
+          594,
+          615,
+          616,
+          637,
+          638,
+          659,
+          660,
+          681,
+          682,
+          703
+        ],
+        "members": [
+          "patella-bender-1/patella-bender-1-forming-roll",
+          "patella-bender-1/patella-bender-1-mandrel",
+          "patella-bender-2/patella-bender-2-forming-roll",
+          "patella-bender-2/patella-bender-2-mandrel"
+        ]
+      },
+      {
+        "totalFaces": 768,
+        "faceIds": [
+          0,
+          15,
+          16,
+          31,
+          32,
+          47,
+          48,
+          63,
+          64,
+          79,
+          80,
+          95,
+          96,
+          111,
+          112,
+          127,
+          128,
+          143,
+          144,
+          159,
+          160,
+          175,
+          176,
+          191,
+          192,
+          207,
+          208,
+          223,
+          224,
+          239,
+          240,
+          255,
+          256,
+          271,
+          272,
+          287,
+          288,
+          303,
+          304,
+          319,
+          320,
+          335,
+          336,
+          351,
+          352,
+          367,
+          368,
+          383,
+          384,
+          399,
+          400,
+          415,
+          416,
+          431,
+          432,
+          447,
+          448,
+          463,
+          464,
+          479,
+          480,
+          495,
+          496,
+          511,
+          512,
+          527,
+          528,
+          543,
+          544,
+          559,
+          560,
+          575,
+          576,
+          591,
+          592,
+          607,
+          608,
+          623,
+          624,
+          639,
+          640,
+          655,
+          656,
+          671,
+          672,
+          687,
+          688,
+          703,
+          704,
+          719,
+          720,
+          735,
+          736,
+          751,
+          752,
+          767
+        ],
+        "members": [
+          "patella-bender-1/patella-bender-1-arm",
+          "patella-bender-1/patella-bender-1-handle",
+          "patella-bender-2/patella-bender-2-arm",
+          "patella-bender-2/patella-bender-2-handle"
+        ]
+      },
+      {
+        "totalFaces": 512,
+        "faceIds": [
+          0,
+          15,
+          16,
+          31,
+          32,
+          47,
+          48,
+          63,
+          64,
+          79,
+          80,
+          95,
+          96,
+          111,
+          112,
+          127,
+          128,
+          143,
+          144,
+          159,
+          160,
+          175,
+          176,
+          191,
+          192,
+          207,
+          208,
+          223,
+          224,
+          239,
+          240,
+          255,
+          256,
+          271,
+          272,
+          287,
+          288,
+          303,
+          304,
+          319,
+          320,
+          335,
+          336,
+          351,
+          352,
+          367,
+          368,
+          383,
+          384,
+          399,
+          400,
+          415,
+          416,
+          431,
+          432,
+          447,
+          448,
+          463,
+          464,
+          479,
+          480,
+          495,
+          496,
+          511
+        ],
+        "members": [
+          "patella-bender-1/patella-bender-1-spindle",
+          "patella-bender-2/patella-bender-2-spindle"
+        ]
+      }
+    ],
+    "localFlutes": [
+      {
+        "totalFaces": 112,
+        "faceIds": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14
+        ],
+        "members": [
+          "patella-twister/patella-twister-flute-0",
+          "patella-twister/patella-twister-flute-1",
+          "patella-twister/patella-twister-flute-2",
+          "patella-twister/patella-twister-flute-3",
+          "patella-twister/patella-twister-flute-4",
+          "patella-twister/patella-twister-flute-5",
+          "patella-twister/patella-twister-flute-6",
+          "patella-twister/patella-twister-flute-7",
+          "patella-twister/patella-twister-flute-8",
+          "patella-twister/patella-twister-flute-9"
+        ]
+      }
+    ],
+    "method": "各部件保留从 0 起的面号。确认零面积三角形均有重合端点，顶点位置已由有面积的三角形覆盖。68 个部件按各自最高值合计 2,936 面。拧紧器的 10 条握柄棱纹各有 8 个局部零面积面，转换到世界坐标后另一极的微小半径受浮点精度影响，最多各增加 8 面。groups 用绞紧进度 0.4 的实际矩阵核对这 10 个部件，localFlutes 另列局部编号。其余部件使用原型坐标。原始八个参考网格无退化面。"
+  },
+  "raw": {
+    "digests": {
+      "context": "6c9aa6b90d33a76ae8c939c53bdc65121bd8012e80d7521727a26c592ea81ebb",
+      "skin": "ea9e44b7461ecb21489053c3f584fb96c2bb81678528bab6c9c1faa72699323e"
+    },
+    "overlaySha256": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03",
+    "packages": {
+      "UM1": "context",
+      "UM2": "context",
+      "UM3": "context",
+      "UM4": "context",
+      "UM6": "context",
+      "UM13": "context",
+      "UM14": "context",
+      "SKKN": "skin"
+    },
+    "triangles": {
+      "UM1": 16228,
+      "UM2": 11110,
+      "UM3": 3822,
+      "UM4": 7380,
+      "UM6": 4364,
+      "UM13": 10004,
+      "UM14": 10472,
+      "SKKN": 2919
+    },
+    "pairs": {
+      "UM1/UM2": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM1/UM3": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM1/UM4": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM1/UM6": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM1/UM13": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM1/UM14": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM1/SKKN": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM2/UM3": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM2/UM4": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM2/UM6": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM2/UM13": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM2/UM14": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM2/SKKN": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM3/UM4": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM3/UM6": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM3/UM13": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM3/UM14": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM3/SKKN": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM4/UM6": {
+        "original": 727,
+        "after248": 727,
+        "originalPairsSha256": "9617ba5837913d6718458c94a19026ca2903f7ca40c0c9032b2f4ac32141c9a2",
+        "after248PairsSha256": "9617ba5837913d6718458c94a19026ca2903f7ca40c0c9032b2f4ac32141c9a2"
+      },
+      "UM4/UM13": {
+        "original": 176,
+        "after248": 0,
+        "originalPairsSha256": "bdefd291162df91576bee956bd8f61d7681729b915d773f62006641710d22cc6"
+      },
+      "UM4/UM14": {
+        "original": 350,
+        "after248": 0,
+        "originalPairsSha256": "df5befc5609114eafa5ea201770d406e8f084f350e55c9525bb66fa6ddd33bb4"
+      },
+      "UM4/SKKN": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM6/UM13": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM6/UM14": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM6/SKKN": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM13/UM14": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM13/SKKN": {
+        "original": 0,
+        "after248": 0
+      },
+      "UM14/SKKN": {
+        "original": 0,
+        "after248": 0
+      }
+    },
+    "gaps": {
+      "UM1/UM4": {
+        "distance": 5.565997561,
+        "witness": [
+          [
+            -71.4862132,
+            -310.3467518,
+            9.2938845
+          ],
+          [
+            -71.4608316,
+            -310.3817343,
+            14.8597143
+          ]
+        ]
+      },
+      "UM2/UM13": {
+        "distance": 0.002341122,
+        "witness": [
+          [
+            -81.8073889,
+            -367.0213925,
+            -8.4644779
+          ],
+          [
+            -81.8090286,
+            -367.0216053,
+            -8.4628205
+          ]
+        ]
+      },
+      "UM4/UM13": {
+        "distance": 0.031618914,
+        "witness": [
+          [
+            -69.3270454,
+            -318.3263441,
+            32.0518508
+          ],
+          [
+            -69.3349609,
+            -318.3407288,
+            32.0788727
+          ]
+        ]
+      },
+      "UM4/UM14": {
+        "distance": 0.027873584,
+        "witness": [
+          [
+            -74.4570159,
+            -290.6192669,
+            27.5244361
+          ],
+          [
+            -74.4619223,
+            -290.5979189,
+            27.5416735
+          ]
+        ]
+      },
+      "UM4/SKKN": {
+        "distance": 2.702241976,
+        "witness": [
+          [
+            -50.0002975,
+            -305.9304199,
+            36.0525742
+          ],
+          [
+            -48.5055393,
+            -306.457718,
+            38.2411276
+          ]
+        ]
+      }
+    },
+    "adjusted": [
+      "UM13",
+      "UM14"
+    ],
+    "method": "独立检查 context 和 skin 中八个源网格、28 个组合，尺度乘以 1000。original 表示校正前，after248 为 #248 顶点校正后。仅 UM13、UM14 顶点变化，三角索引不变。列出非零面号集合 SHA-256，按从零起的面号对排序，以无符号小端 32 位存储。距离为指定校正后网格双向点到面与边到边最小值，单位为场景绘图单位。"
+  },
+  "jointFinish": {
+    "zones": {
+      "upper-cortex": {
+        "vertices": 11958,
+        "marked": 3378,
+        "maxNearest": 1.1473087179959853
+      },
+      "lower-cortex": {
+        "vertices": 11442,
+        "marked": 2575,
+        "maxNearest": 1.1070357308388674
+      }
+    },
+    "method": "未在骨面叠加独立 UM6 软骨壳。按分镜设定的朝向和深度，独立查询原始 UM6 最近顶点并核对 UM4 两段皮质上的 jointZone 材质属性。顶点计数保留展开三角形的重复坐标。"
+  },
+  "channels": {
+    "tracks": [
+      {
+        "origin": [
+          -73,
+          -291.1274366575845,
+          28.6
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "cortex": [
+          -0.0,
+          29.9242921
+        ],
+        "radius": 0.78,
+        "projection": 5.6982712,
+        "upper": {
+          "cortex": -0.0,
+          "bed": 12.2132572
+        },
+        "lower": {
+          "cortex": 29.9242921,
+          "bed": 12.3412572
+        }
+      },
+      {
+        "origin": [
+          -61,
+          -290.4664515996842,
+          28.6
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "cortex": [
+          0.0,
+          30.5113671
+        ],
+        "radius": 0.78,
+        "projection": 5.7721813,
+        "upper": {
+          "cortex": 0.0,
+          "bed": 13.5234435
+        },
+        "lower": {
+          "cortex": 30.5113671,
+          "bed": 13.6514435
+        }
+      }
+    ],
+    "jaws": {
+      "patella-forceps-tip-L": {
+        "anchor": "lower",
+        "distance": 0.056834814,
+        "witness": [
+          [
+            -67.0,
+            -323.49,
+            27.0
+          ],
+          [
+            -67.0043905,
+            -323.4341466,
+            27.0095561
+          ]
+        ]
+      },
+      "patella-forceps-tip-R": {
+        "anchor": "upper",
+        "distance": 0.044677129,
+        "witness": [
+          [
+            -67.0,
+            -289.78,
+            27.0
+          ],
+          [
+            -67.0006275,
+            -289.8196956,
+            26.9795083
+          ]
+        ]
+      }
+    },
+    "method": "以原始 UM4 网格和分割后两侧皮质、断床独立求交。轴向数值以入口为原点，projection 为中立位针尖越过下极出口的轴向长度。每根针只授权纵向通道中对应区域的 0 到 395 号工作面，其余 4,716 面含折弯段无许可。",
+    "jawsNote": "第 10 镜中点将两钳尖分别变换至对应骨块局部坐标系，计算与各自皮质之间的三角面最近点。仅反映该时刻的间隙。"
+  },
+  "visibility": {
+    "femur": {
+      "samples": 2074,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 0,
+      "last": 74.9
+    },
+    "tibia": {
+      "samples": 2074,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 0,
+      "last": 74.9
+    },
+    "fibula": {
+      "samples": 2074,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 0,
+      "last": 74.9
+    },
+    "upper": {
+      "samples": 2074,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 0,
+      "last": 74.9
+    },
+    "lower": {
+      "samples": 2074,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 0,
+      "last": 74.9
+    },
+    "quadriceps": {
+      "samples": 198,
+      "shots": [
+        1,
+        2
+      ],
+      "first": 0.041666667,
+      "last": 7.958333333
+    },
+    "patellar-ligament": {
+      "samples": 198,
+      "shots": [
+        1,
+        2
+      ],
+      "first": 0.041666667,
+      "last": 7.958333333
+    },
+    "periosteum-upper": {
+      "samples": 619,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "first": 2.458333333,
+      "last": 25.133333333
+    },
+    "periosteum-lower": {
+      "samples": 619,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "first": 2.458333333,
+      "last": 25.133333333
+    },
+    "clot-upper": {
+      "samples": 614,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "first": 2.625,
+      "last": 25.091666667
+    },
+    "window-capsule": {
+      "samples": 744,
+      "shots": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        19,
+        20,
+        21
+      ],
+      "first": 8,
+      "last": 71.059999
+    },
+    "window-skin": {
+      "samples": 744,
+      "shots": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        19,
+        20,
+        21
+      ],
+      "first": 8,
+      "last": 71.059999
+    },
+    "window-fat": {
+      "samples": 744,
+      "shots": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        19,
+        20,
+        21
+      ],
+      "first": 8,
+      "last": 71.059999
+    },
+    "window-fascia": {
+      "samples": 744,
+      "shots": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        19,
+        20,
+        21
+      ],
+      "first": 8,
+      "last": 71.059999
+    },
+    "window-muscle": {
+      "samples": 744,
+      "shots": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        19,
+        20,
+        21
+      ],
+      "first": 8,
+      "last": 71.059999
+    },
+    "window-scalpel": {
+      "samples": 264,
+      "shots": [
+        3,
+        5,
+        7
+      ],
+      "first": 8.041666667,
+      "last": 23.549999
+    },
+    "window-spatula-left": {
+      "samples": 82,
+      "shots": [
+        4
+      ],
+      "first": 11.131666667,
+      "last": 14.109999
+    },
+    "window-spatula-right": {
+      "samples": 82,
+      "shots": [
+        4
+      ],
+      "first": 11.131666667,
+      "last": 14.109999
+    },
+    "window-forceps": {
+      "samples": 85,
+      "shots": [
+        5
+      ],
+      "first": 14.151666667,
+      "last": 17.219999
+    },
+    "window-hook-left": {
+      "samples": 309,
+      "shots": [
+        6,
+        7,
+        19,
+        20
+      ],
+      "first": 17.261666667,
+      "last": 64.963333333
+    },
+    "window-hook-right": {
+      "samples": 309,
+      "shots": [
+        6,
+        7,
+        19,
+        20
+      ],
+      "first": 17.261666667,
+      "last": 64.963333333
+    },
+    "window-capsule-fluid-0": {
+      "samples": 34,
+      "shots": [
+        7
+      ],
+      "first": 21.6,
+      "last": 22.683333333
+    },
+    "window-capsule-fluid-1": {
+      "samples": 39,
+      "shots": [
+        7
+      ],
+      "first": 21.933333333,
+      "last": 23.141666667
+    },
+    "window-capsule-fluid-2": {
+      "samples": 39,
+      "shots": [
+        7
+      ],
+      "first": 22.141666667,
+      "last": 23.391666667
+    },
+    "patella-aspirator": {
+      "samples": 53,
+      "shots": [
+        8
+      ],
+      "first": 23.591666667,
+      "last": 25.4715
+    },
+    "patella-examiner": {
+      "samples": 128,
+      "shots": [
+        8,
+        10
+      ],
+      "first": 25.508333333,
+      "last": 34.2176
+    },
+    "patella-forceps": {
+      "samples": 372,
+      "shots": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "first": 27.293333333,
+      "last": 40.96306
+    },
+    "patella-pin-1": {
+      "samples": 1143,
+      "shots": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 34.271666667,
+      "last": 74.9
+    },
+    "patella-chuck-1": {
+      "samples": 89,
+      "shots": [
+        11
+      ],
+      "first": 34.271666667,
+      "last": 37.499999
+    },
+    "patella-pin-2": {
+      "samples": 1053,
+      "shots": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 37.541666667,
+      "last": 74.9
+    },
+    "patella-chuck-2": {
+      "samples": 97,
+      "shots": [
+        12
+      ],
+      "first": 37.541666667,
+      "last": 40.969999
+    },
+    "patella-band": {
+      "samples": 955,
+      "shots": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 40.97343,
+      "last": 74.9
+    },
+    "patella-twister": {
+      "samples": 97,
+      "shots": [
+        15
+      ],
+      "first": 47.891666667,
+      "last": 51.529999
+    },
+    "patella-cutter-1": {
+      "samples": 40,
+      "shots": [
+        16
+      ],
+      "first": 51.571666667,
+      "last": 52.9533
+    },
+    "patella-offcut-1": {
+      "samples": 20,
+      "shots": [
+        16
+      ],
+      "first": 52.30785,
+      "last": 52.9533
+    },
+    "patella-bender-1": {
+      "samples": 52,
+      "shots": [
+        16
+      ],
+      "first": 52.988333333,
+      "last": 54.839999
+    },
+    "patella-cutter-2": {
+      "samples": 40,
+      "shots": [
+        17
+      ],
+      "first": 54.881666667,
+      "last": 56.2633
+    },
+    "patella-offcut-2": {
+      "samples": 19,
+      "shots": [
+        17
+      ],
+      "first": 55.631666667,
+      "last": 56.2633
+    },
+    "patella-bender-2": {
+      "samples": 52,
+      "shots": [
+        17
+      ],
+      "first": 56.298333333,
+      "last": 58.149999
+    },
+    "window-holder": {
+      "samples": 275,
+      "shots": [
+        19,
+        20,
+        21
+      ],
+      "first": 61.151666667,
+      "last": 71.059999
+    },
+    "window-stitch-0-capsule-0": {
+      "samples": 297,
+      "shots": [
+        19,
+        20,
+        21
+      ],
+      "first": 61.485,
+      "last": 71.059999
+    },
+    "window-stitch-0-capsule-1": {
+      "samples": 264,
+      "shots": [
+        19,
+        20,
+        21
+      ],
+      "first": 62.401666667,
+      "last": 71.059999
+    },
+    "window-stitch-0-capsule-2": {
+      "samples": 230,
+      "shots": [
+        19,
+        20,
+        21
+      ],
+      "first": 63.318333333,
+      "last": 71.059999
+    },
+    "window-stitch-0-fascia": {
+      "samples": 166,
+      "shots": [
+        20,
+        21
+      ],
+      "first": 65.421666667,
+      "last": 71.059999
+    },
+    "window-stitch-0-0": {
+      "samples": 88,
+      "shots": [
+        21
+      ],
+      "first": 68.078333333,
+      "last": 71.059999
+    },
+    "window-stitch-0-1": {
+      "samples": 45,
+      "shots": [
+        21
+      ],
+      "first": 69.495,
+      "last": 71.059999
+    }
+  },
+  "fragments": {
+    "distinctBodyPoses": 361,
+    "distinctMatrices": {
+      "upper": 301,
+      "lower": 318
+    },
+    "bodyTrackSha256": "e1f3ece47294bfd80fd957f642b4751f1f39ace59a0e09e638397a8bb3d7f9c0",
+    "maxOffsetError": 0,
+    "linked": 2074,
+    "tendonFrames": 198,
+    "illustrated": 484,
+    "maxImplantError": 1.1368683772161603e-13,
+    "travel": {
+      "samples": 98,
+      "maxError": 2.7977620220553945e-14
+    },
+    "flexion": {
+      "locked": {
+        "samples": 77,
+        "maxError": 2.7711166694643907e-13,
+        "tibia": 8.8,
+        "patellar-unit": 6.5
+      },
+      "final": {
+        "samples": 98,
+        "maxError": 2.984279490192421e-13,
+        "tibia": 16.8,
+        "patellar-unit": 11.85
+      }
+    },
+    "method": "24 Hz 加边界逐时刻复算各段皮质、断缘和断床的刚体相对变换。前两镜检查肌腱及韧带跟随相应骨块。核对绞紧时下段的沿轴平移以及第 18、22 镜胫骨组和髌骨组各自绕指定点屈伸。第 18 镜起核对两针与钢丝局部形态及其相对上段的矩阵。角度为度，误差为矩阵分量最大绝对差。"
+  },
+  "poseReuse": {
+    "distinctSurfacePoses": 1871,
+    "repeatedConsecutiveSurfacePoses": 195,
+    "deformationCounts": {
+      "window-skin": 291,
+      "window-fat": 199,
+      "window-fascia": 145,
+      "window-muscle": 85,
+      "window-capsule": 92,
+      "patella-band": 243,
+      "patella-pin-1": 38,
+      "patella-pin-2": 38,
+      "window-stitch-0-capsule-0": 29,
+      "window-stitch-0-capsule-1": 30,
+      "window-stitch-0-capsule-2": 27,
+      "window-stitch-0-fascia": 47,
+      "window-stitch-0-0": 28,
+      "window-stitch-0-1": 29
+    },
+    "method": "按实际几何回放比较可见网格、世界矩阵、变形顶点与激活面区。仅在一对实体的成员与全部几何状态均未变化时复用面号表，接触时间及规则仍逐时刻独立计数。"
+  },
+  "supplement": {
+    "shots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "hz": 120,
+    "samples": 9259,
+    "counts": {
+      "expected": 27914,
+      "baseline": 0,
+      "unclassified": 0,
+      "abnormal": 0
+    },
+    "pairSamples": 594588,
+    "shotSamples": {
+      "1": 609,
+      "2": 361,
+      "3": 381,
+      "4": 373,
+      "5": 385,
+      "6": 385,
+      "7": 402,
+      "8": 457,
+      "9": 480,
+      "10": 380,
+      "11": 404,
+      "12": 431,
+      "13": 423,
+      "14": 424,
+      "15": 451,
+      "16": 411,
+      "17": 411,
+      "18": 361,
+      "19": 428,
+      "20": 405,
+      "21": 431,
+      "22": 466
+    },
+    "maxStepSeconds": 0.008333334,
+    "sampleStreamSha256": "32f5bc8d9773225581f715f152cf4c41fbae983d0d8add2d2ffce0506c4063eb",
+    "note": "另按 120 Hz 复核全部 22 镜，涵盖分层切开与缝合、关节探查、夹持、双针、连续钢丝、剪弯及两段屈伸。独立统计，不计入 24 Hz 组次。"
+  },
+  "tubes": {
+    "counts": {
+      "24": {
+        "patella-pin-1-wire": {
+          "11": 89,
+          "12": 98,
+          "13": 94,
+          "14": 94,
+          "15": 98,
+          "16": 93,
+          "17": 93,
+          "18": 77,
+          "19": 114,
+          "20": 94,
+          "21": 101,
+          "22": 98
+        },
+        "patella-pin-2-wire": {
+          "12": 97,
+          "13": 94,
+          "14": 94,
+          "15": 98,
+          "16": 93,
+          "17": 93,
+          "18": 77,
+          "19": 114,
+          "20": 94,
+          "21": 101,
+          "22": 98
+        },
+        "patella-band-wire": {
+          "13": 93,
+          "14": 94,
+          "15": 98,
+          "16": 93,
+          "17": 93,
+          "18": 77,
+          "19": 114,
+          "20": 94,
+          "21": 101,
+          "22": 98
+        }
+      },
+      "120": {
+        "patella-pin-1-wire": {
+          "11": 403,
+          "12": 431,
+          "13": 423,
+          "14": 424,
+          "15": 451,
+          "16": 411,
+          "17": 411,
+          "18": 361,
+          "19": 428,
+          "20": 405,
+          "21": 431,
+          "22": 466
+        },
+        "patella-pin-2-wire": {
+          "12": 430,
+          "13": 423,
+          "14": 424,
+          "15": 451,
+          "16": 411,
+          "17": 411,
+          "18": 361,
+          "19": 428,
+          "20": 405,
+          "21": 431,
+          "22": 466
+        },
+        "patella-band-wire": {
+          "13": 422,
+          "14": 424,
+          "15": 451,
+          "16": 411,
+          "17": 411,
+          "18": 361,
+          "19": 428,
+          "20": 405,
+          "21": 431,
+          "22": 466
+        }
+      }
+    },
+    "distinct": {
+      "patella-pin-1-wire": 176,
+      "patella-pin-2-wire": 176,
+      "patella-band-wire": 1112
+    },
+    "shapes": {
+      "patella-pin-1-wire": {
+        "first": 34.271666667,
+        "minFaces": 5112,
+        "maxFaces": 5112
+      },
+      "patella-pin-2-wire": {
+        "first": 37.541666667,
+        "minFaces": 5112,
+        "maxFaces": 5112
+      },
+      "patella-band-wire": {
+        "first": 40.97343,
+        "minFaces": 9616,
+        "maxFaces": 9616
+      }
+    },
+    "centreline": {
+      "distance": 0.9184204194636731,
+      "shot": 15,
+      "second": 49.591666667,
+      "rings": [
+        31,
+        449
+      ],
+      "arc": 145.15337035580242
+    },
+    "selfIntersectionPairs": 0,
+    "method": "按 24 Hz 及 120 Hz 两套同一时序，读取 9,616 面连续钢丝与两根 5,112 面克氏针的可见索引及浮点顶点，检查世界矩阵非奇异。每个网格按实际激活面区、拓扑及顶点散列去重，逐形态以 CGAL remesh_self_intersections 的 detect_only 模式检验单体自交。未修改网格。centreline 是中心线弧长至少相隔 2 个绘图单位的两截面中心最小距离，仅作离散路径诊断。"
+  }
+}
