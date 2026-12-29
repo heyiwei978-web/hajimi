@@ -87,17 +87,22 @@ function cancellousFill(root,spec,axis) {
   };
 }
 
-export function elevationSystem(spec) {
-  const root=new T.Group();
-  root.name='impaction-reduction';
-  const out=unit(spec.port.out),at=vector(spec.port.at);
-  const path=s=>at.clone().addScaledVector(out,s);
+export function jointElevator(root,out) {
   const elevator=mount(root,'elevator',out);
   const tip=material(elevator,'tip',new T.SphereGeometry(1.32,24,14),'edge');
   tip.scale.set(1,.997,1);
   material(elevator,'shaft',curve([[.52,1.08],[1.3,1.16],[52,1.16],[54,1.74],[60,1.74],[61,2.3]]));
   grips(elevator,61,4.12,27);
   material(elevator,'butt',curve([[87,2.91],[88,4.42],[89,4.74],[90,4.74],[90.44,4.13],[90.44,0]]));
+  return elevator;
+}
+
+export function elevationSystem(spec) {
+  const root=new T.Group();
+  root.name='impaction-reduction';
+  const out=unit(spec.port.out),at=vector(spec.port.at);
+  const path=s=>at.clone().addScaledVector(out,s);
+  const elevator=jointElevator(root,out);
   const feed=mount(root,'graft-feed',out);
   material(feed,'cannula',curve([[0,1.17],[.28,1.29],[47,1.29],[49,2.4],[53,5.31],
     [56,6.08],[56.7,5.92],[56.7,5.07],[54,4.54],[51,2.7],[48,.9],[0,.9],[0,1.17]]));

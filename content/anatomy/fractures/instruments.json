@@ -477,6 +477,34 @@
       "module": "js/anatomy-fracture-patella.mjs",
       "action": "经间隙探查，再从髌旁侧掠过髌后缘",
       "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "heel-osteotome",
+      "name": "跟骨外侧壁骨刀",
+      "module": "js/anatomy-fracture-heel.mjs",
+      "action": "薄刃从外侧壁间隙进入，随骨块托开再退出",
+      "first": "fx-calcaneus-plate"
+    },
+    {
+      "id": "heel-jack",
+      "name": "跟骨关节面撬拨器",
+      "module": "js/anatomy-fracture-heel.mjs",
+      "action": "复用关节面顶棒，在外侧骨窗内围绕固定支点抬升",
+      "first": "fx-calcaneus-plate"
+    },
+    {
+      "id": "flap-wires",
+      "name": "皮瓣无接触牵开针",
+      "module": "js/anatomy-fracture-flap.mjs",
+      "action": "双针绕开皮瓣，退针后全厚回覆，未模拟穿骨锚定",
+      "first": "fx-calcaneus-plate"
+    },
+    {
+      "id": "heel-plate",
+      "name": "外侧跟骨解剖型钢板",
+      "module": "js/anatomy-fracture-plating.mjs",
+      "action": "双镂空分支钢板沿暂固定针滑入，四个工作孔与已有钻测和锁定器械配合",
+      "first": "fx-calcaneus-plate"
     }
   ],
   "byProcedure": {
@@ -856,6 +884,93 @@
         "cartilage": [
           0.25,
           0
+        ]
+      }
+    },
+    "fx-calcaneus-plate": {
+      "notes": [
+        "冷色钢板衬托浅金锁定钉，实形刃口和磨砂握柄分别为钢和蓝灰。",
+        "外侧 L 形局部切面用独立皮肤、脂肪和筋膜网格，筋膜的第三项是透明度。关节面区域为后关节面骨块着色，top 的第三项为清漆强度。",
+        "神经、肌腱和体表沿用图谱的校正网格。前足趾骨为既有参考模板。外侧皮瓣和未显示的微小分支均待医学审核。"
+      ],
+      "settings": {
+        "plate": [
+          0.37,
+          0.87
+        ],
+        "bolt": [
+          0.35,
+          0.85
+        ],
+        "wire": [
+          0.23,
+          0.94
+        ],
+        "cutter": [
+          0.25,
+          0.94
+        ],
+        "silver": [
+          0.31,
+          0.9
+        ],
+        "brass": [
+          0.34,
+          0.86
+        ],
+        "grip": [
+          0.36,
+          0.84
+        ],
+        "blue": [
+          0.34,
+          0.86
+        ],
+        "ink": [
+          0.3,
+          0.84
+        ],
+        "chip": [
+          0.77,
+          0
+        ],
+        "top": [
+          0.25,
+          0,
+          0.4
+        ],
+        "steel": [
+          0.28,
+          0.9
+        ],
+        "edge": [
+          0.22,
+          0.95
+        ],
+        "handle": [
+          0.48,
+          0.28
+        ],
+        "skin": [
+          0.55,
+          0
+        ],
+        "fat": [
+          0.7,
+          0
+        ],
+        "fascia": [
+          0.45,
+          0,
+          0.91
+        ],
+        "suture": [
+          0.53,
+          0
+        ],
+        "needle": [
+          0.22,
+          0.95
         ]
       }
     }

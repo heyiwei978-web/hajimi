@@ -16,6 +16,8 @@ import {sutureSystem} from './anatomy-fracture-suture.mjs';
 import {cartilageRegion,jointInspection} from './anatomy-fracture-patella.mjs';
 import {patellaPins} from './anatomy-fracture-patella-pin.mjs';
 import {tensionBand} from './anatomy-fracture-band.mjs';
+import {calcanealFlap} from './anatomy-fracture-flap.mjs';
+import {heelReduction} from './anatomy-fracture-heel.mjs';
 
 const rad = Math.PI/180;
 const mix = (a,b,x) => a+(b-a)*x;
@@ -172,7 +174,7 @@ function tractionFrame(parent,spec) {
 }
 
 function fieldFor(spec,nodes) {
-  const field = surgicalWindow(spec);
+  const field = spec.flap ? calcanealFlap(spec) : surgicalWindow(spec);
   const out = unit(spec.normal);
   const up = unit(spec.up).projectOnPlane(out).normalize();
   const right = up.clone().cross(out);
@@ -346,6 +348,7 @@ export function fractureRig(board,sources) {
   if(fx.turn) motion.push(axialTurn(scene,nodes,fx.turn,clock));
   const plates=(fx.plates || []).map(p=>stagedPlate(p,get(p.source),nodes,shots));
   const clamps = (fx.clamps || []).map(s=>reductionClamp(nodes.get(s.anchor).group,s));
+  const heel=fx.heel && heelReduction(fx.heel,nodes,scene);
   const field = fx.window && fieldFor(fx.window,nodes);
   const fields = new Map(Object.entries(fx.windows || {}).map(([key,spec])=>{
     const site = fieldFor(spec,nodes);
@@ -395,7 +398,10 @@ export function fractureRig(board,sources) {
     if (i<0) throw new Error('Unknown fracture shot');
     for (const update of motion) update(time);
     for (const {mesh,times,spec} of trackSurfaces) {
-      alpha(mesh,(spec.opacity ?? 1)*exposure(times,time));
+      const veil=shot.contextFade,earlier=shots[i-1]?.contextFade;
+      const contrast=veil?.parts.includes(spec.id) ? mix(1,veil.keep,ramp(fraction,veil.from,veil.to)) :
+        earlier?.parts.includes(spec.id) ? mix(earlier.keep,1,ramp(fraction*shot.seconds,0,.7)) : 1;
+      alpha(mesh,contrast*(spec.opacity ?? 1)*exposure(times,time));
     }
     const ghost = Number(Boolean(shot.translucent));
     const before = Number(Boolean(shots[i-1]?.translucent));
@@ -418,6 +424,7 @@ export function fractureRig(board,sources) {
     const cue = shot.cues?.findLast(([at])=>fraction>=at);
     if (cue) info.tools = cue[1];
     for(const update of plates) info=update(shot,i,fraction) || info;
+    if (heel) info=heel(shot,fraction,info);
     if(exam) info=exam.update(shot.stage,fraction) || info;
     if(pins) {
       const drive=shot.stage==='pin' || shot.stage==='trim';
@@ -427,13 +434,15 @@ export function fractureRig(board,sources) {
       if(drive || feed) info=drive?p:w;
     }
     if (plate) {
-      const phase = i<plateStart?'idle':i>plateEnd?'locked':shot.stage;
+      const priorPin=heel && shot.stage==='platePin';
+      const phase = i<plateStart && !priorPin?'idle':i>plateEnd?'locked':shot.stage;
       // Keep a partially fitted plate and its temporary wire unchanged
       // during a separate soft fixation action between the screw rows.
       const live = phase==='release' ? plate.update('plate',1) :
         phase==='sutureTie' ? plate.update('plateHole',1,shots[i-1]) :
-        plate.update(phase,fraction,shot);
-      if (i>=plateStart && i<=plateEnd && phase!=='release') info = live;
+        plate.update(phase,heel && i>plateEnd+1 ? 1 : fraction,shot);
+      if (priorPin || i>=plateStart && i<=plateEnd && phase!=='release' ||
+        heel && shot.stage==='locked' && fraction<.38) info = live;
       else if (phase==='locked' && !shot.window && !ankle && !info.tools) info.tools=live.tools;
     }
     if (temporary) {

@@ -118,14 +118,25 @@ function spanGuide(root,nodes) {
 // A contour follows the actual designated surface samples in their own
 // rigid groups. The lengths live in screen space only during the reveal.
 function contourGuide(root,nodes) {
+  const prior=element(root,'path',{fill:'none',stroke:'#487390','stroke-width':2.2,
+    'stroke-linejoin':'round','stroke-dasharray':'6 4'});
   const backing=element(root,'path',{fill:'none',stroke:'#142236','stroke-width':5.4,
     'stroke-linejoin':'round','stroke-linecap':'round',pathLength:1});
   const line=element(root,'path',{fill:'none',stroke:ochre,'stroke-width':2.3,
     'stroke-linejoin':'round','stroke-linecap':'round',pathLength:1});
-  return (samples,camera,w,h,time,contrast)=>{
+  return (samples,camera,w,h,time,contrast,compare)=>{
+    set(prior,{visibility:compare?'visible':'hidden'});
     set(backing,{visibility:samples && contrast?'visible':'hidden'});
     set(line,{visibility:samples?'visible':'hidden'});
     if (!samples) return;
+    if(compare) {
+      // Same three landmarks before displacement, in the same camera.
+      const points=samples.flatMap(([,path])=>path.map(xyz=>{
+        const p=vector(xyz).project(camera);
+        return [(p.x+1)*w*.5,(1-p.y)*h*.5].join(' ');
+      }));
+      set(prior,{d:'M'+points.join('L'),opacity:ramp(time,.13,.55)});
+    }
     const points=samples.flatMap(([id,path])=>path.map(xyz=>{
       const p=vector(xyz).applyMatrix4(nodes.get(id).group.matrixWorld).project(camera);
       return ((p.x+1)*w*.5).toFixed(2)+' '+((1-p.y)*h*.5).toFixed(2);
@@ -262,7 +273,7 @@ export function overlay(svg,nodes) {
     const skeletal = Boolean(board.fx.skeletal);
     const max = (note?4:5) - plates.length - (shot.position?1:0) - (skeletal?1:0);
     span(shot.spanGuide,camera,w,h,info.time);
-    contour(shot.contour,camera,w,h,age,shot.contrast);
+    contour(shot.contour,camera,w,h,age,shot.contrast,shot.compare);
     danger(shot.deepMargin,camera,w,h,age,phase);
     compression(shot.compression,camera,w,h,age/shot.seconds);
     extension(shot,camera,w,h,shot.outline?age/shot.seconds:age);

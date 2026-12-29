@@ -68,7 +68,8 @@ export function accessPortal(mesh,port) {
   const planes=[[axis.clone().negate(),-port.start],[axis,port.end]];
   for (let i=0;i<24;i++) {
     const angle=2*Math.PI*i/24;
-    planes.push([u.clone().multiplyScalar(Math.cos(angle)).addScaledVector(v,Math.sin(angle)),port.radius]);
+    const ratio=port.height ? port.radius/port.height : 1;
+    planes.push([u.clone().multiplyScalar(Math.cos(angle)).addScaledVector(v,Math.sin(angle)*ratio),port.radius]);
   }
   const {position,normal}=g.attributes;
   const points=[],normals=[];

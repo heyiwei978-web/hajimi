@@ -4,6 +4,8 @@ import {finish} from './anatomy-studio.mjs';
 import {tissue, weave} from './anatomy-tissue.mjs';
 import {jointCapsule} from './anatomy-fracture-capsule.mjs';
 
+export {finishes as windowFinishes, blade as windowBlade, holder as windowHolder};
+
 // Local teaching section (+Z outwards). Profiles are illustrative, not a
 // patient segmentation, a measurement scale or a prescribed access route.
 const phases = ['skin','fat','fascia','muscle','deep','hold','closeDeep','closeSkin'];

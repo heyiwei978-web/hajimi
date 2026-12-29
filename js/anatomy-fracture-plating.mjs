@@ -69,7 +69,10 @@ export function plateFrame(spec) {
     const lag=threadStart!==undefined;
     const smooth=lag?(threadStart/scale-start)/(direction?.z??1):0;
     if(lag && !(smooth>3 && smooth<length-2.5)) throw new Error('Invalid lag thread segment');
-    return {foot,start,length,lag,smooth,inward,direction,tilt,lip:slide?3.6:tilt?3.96:lip,
+    // The oblique calcaneal bore exits well anterior to its cup. A wider
+    // shoulder clears the shank while retaining the common locking thread.
+    const shoulder=spec.layout==='calcaneus-lateral'?5.37:3.96;
+    return {foot,start,length,lag,smooth,inward,direction,tilt,lip:slide?3.6:tilt?shoulder:lip,
       cortical:!!slide,shift:eccentric?travel:0,pitch:slide?cortexLead:lead,
       at:t=>p.clone().addScaledVector(inward,t*scale)};
   });
@@ -89,6 +92,19 @@ export function plateFrame(spec) {
 // The same projected construction accepts another closed outline, winding
 // and axis frame. Every hole remains a real cutout in both skins.
 const profiles={
+  // UM35, along the oblique outer wall. Two branches carry the posterior
+  // facet row and anterior process, joined by a narrow inferior rail.
+  'calcaneus-lateral':[
+    [-69.13,720.62],[-68.78,717.14],[-66.18,715.5],[-63.51,715.81],[-60.59,718.47],
+    [-56.1,723.11],[-52.19,724.03],[-46.74,721.77],[-40.64,718.95],[-36.16,715.31],
+    [-33.53,713.09],[-31.76,712.96],[-30.23,713.93],[-29.51,715.96],[-30.13,718.8],
+    [-32.02,723.23],[-31.92,726.66],[-30.26,729.94],[-27.13,733.54],
+    [-25.12,734.43],[-20.38,736.19],[-16.1,737.21],[-13.1,738.54],
+    [-11.98,741.36],[-12.8,744.47],[-15.64,746.26],[-19.33,746.11],
+    [-24.32,744.99],[-31.12,744.12],[-35.43,743.32],[-39.14,741.85],
+    [-42.31,740.3],[-46.19,740.08],[-51.01,738.42],[-55.33,736.41],
+    [-59.56,734.84],[-62.31,731.85],[-63.36,727.97],[-66.64,723.84]
+  ],
   'lateral-t':[
     [-40.4,346.7],[-36,345.8],[-26,345.8],[-16,346],[-12,347.25],
     [-10.34,350.8],[-10.81,357.1],[-11.82,366.1],[-12.57,385],[-13.68,403],
@@ -133,6 +149,15 @@ const profiles={
     [-108.44,66.56],[-116.69,64.6],[-124,64.06],[-126.79,65.21],[-127.94,68],[-126.79,70.79]
   ]
 };
+const windows={
+  'calcaneus-lateral':[
+    [[-55.5,730.1],[-52.6,728.9],[-47.68,727.31],[-43.26,725.77],[-40.37,726.59],
+      [-39.07,729.79],[-39.36,733.77],[-42.44,735.95],[-47.45,735.73],[-52.61,733.0]],
+    [[-35.33,737.61],[-33.46,736.38],[-29.16,737.26],[-24.35,738.52],
+      [-21.82,740.32],[-22.59,741.89],[-27.37,741.41],[-32.79,740.41]]
+  ]
+};
+
 function footprint(spec,frame) {
   const scale=spec.unitScale??1;
   if(spec.slide) {
@@ -148,7 +173,9 @@ function footprint(spec,frame) {
     }
     return outline;
   }
-  const shape=spec.outline || profiles[spec.layout];
+  return contour(spec.outline || profiles[spec.layout],scale);
+}
+function contour(shape,scale) {
   const curve=new T.CatmullRomCurve3(shape.map(([u,v])=>new T.Vector3(u/scale,v/scale,0)),true);
   curve.arcLengthDivisions=1600;
   const outline=curve.getSpacedPoints(Math.ceil(curve.getLength()/.83)).slice(0,-1).map(p=>[p.x,p.y]);
@@ -325,16 +352,19 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
     uv.push(slotPoint(foot,lip,lip,shift,i*tau/count));
     return uv.length-1;
   }));
+  const openings=(windows[spec.layout]||[]).map(shape=>contour(shape,frame.scale));
+  const borders=openings.map(loop=>loop.map(p=>uv.push(p)-1));
   for(let row=0;lo[1]+row*.76<hi[1];row++) {
     for(let u=lo[0]+(row%2)*.44;u<hi[0];u+=.88) {
       const p=[u,lo[1]+row*.76];
       if(!contains(outline,p)) continue;
+      if(openings.some(loop=>contains(loop,p) || loop.some(q=>(p[0]-q[0])**2+(p[1]-q[1])**2<.72**2))) continue;
       if(ports.some(h=>distanceToPort(p,h)<h.lip+.54)) continue;
       if(outline.some(q=>(p[0]-q[0])**2+(p[1]-q[1])**2<.72**2)) continue;
       uv.push(p);
     }
   }
-  const triangles=triangulate(uv,outline,rings);
+  const triangles=triangulate(uv,outline,rings.concat(borders));
   const vertices=[],faces=[];
   const put=(p,z)=>{vertices.push(p[0],p[1],z);return vertices.length/3-1;};
   const bridge=(a,b,reverse=false)=>{
@@ -358,7 +388,7 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
     }
     for(const i of tri) relief[i]=Math.max(relief[i],gap);
   }
-  const clearance={'fibula-lateral':.146,'radius-volar':.146,'humerus-lateral':.19,
+  const clearance={'calcaneus-lateral':.18,'fibula-lateral':.146,'radius-volar':.146,'humerus-lateral':.19,
     'clavicle-superior':.18,'ulna-compression':.205,'radius-compression':.205}[spec.layout]??.063;
   const bottom=heights.map((z,i)=>{
     let back=z-relief[i]-clearance;
@@ -392,22 +422,29 @@ export function plateGeometry(spec,source,frame=plateFrame(spec)) {
   for(const [i,j,k] of triangles) {
     faces.push(outer[k],outer[j],outer[i],inner[i],inner[j],inner[k]);
   }
-  const rim=outline.map((p,i)=>{
-    const a=outline[(i+outline.length-1)%outline.length],b=outline[(i+1)%outline.length];
-    const x=b[1]-a[1],y=a[0]-b[0],norm=Math.hypot(x,y);
-    return [x/norm,y/norm];
-  });
-  let last=outer.slice(0,outline.length);
-  for (const [dr,dz,back] of [[.22,.11,0],[.36,.37,0],[.36,-.78,1],[.22,-.42,1]]) {
-    const row=outline.map(([u,v],i)=>{
-      const p=[u+rim[i][0]*dr,v+rim[i][1]*dr];
-      const z=(back?bottom[i]:exterior[i])+dz;
-      return put(p,Math.min(z,height(p)-.18));
+  // The internal windows have the opposite winding. Keep the return
+  // bevel on the inside of each cutout, clear of the temporary wire.
+  function edge(loop,reverse) {
+    const rim=loop.map((_,i)=>{
+      const a=uv[loop[(i+loop.length-1)%loop.length]],b=uv[loop[(i+1)%loop.length]];
+      const x=b[1]-a[1],y=a[0]-b[0],norm=Math.hypot(x,y)*(reverse?-1:1);
+      return [x/norm,y/norm];
     });
-    bridge(last,row);
-    last=row;
+    let last=loop.map(i=>outer[i]);
+    for (const [dr,dz,back] of [[.22,.11,0],[.36,.37,0],[.36,-.78,1],[.22,-.42,1]]) {
+      const row=loop.map((index,i)=>{
+        const [u,v]=uv[index];
+        const p=[u+rim[i][0]*dr,v+rim[i][1]*dr];
+        const z=(back?bottom[index]:exterior[index])+dz;
+        return put(p,Math.min(z,height(p)-.18));
+      });
+      bridge(last,row,reverse);
+      last=row;
+    }
+    bridge(last,loop.map(i=>inner[i]),reverse);
   }
-  bridge(last,inner.slice(0,outline.length));
+  edge(outline.map((_,i)=>i),false);
+  for(const loop of borders) edge(loop,true);
   const details=[];
   rings.forEach((loop,k)=>{
     const {foot,start,lag,direction,tilt,bore,back,cortical,shift}=ports[k];

@@ -43,6 +43,17 @@ async function surfaces(board,leg,signal,progress) {
   }
   if (dataset!=='UM') throw new Error('Unknown fracture dataset');
   const base = new Set(parts);
+  if (board.fx.correctSupport) {
+    // Here the support file contains tendons corrected by the contact
+    // overlay. Load them through the fitted atlas path. Only the unmodified
+    // outer skin for the fluoroscope can use the raw GLB reader.
+    if (!base.delete('SKFT')) throw new Error('Missing foot envelope');
+    const result=await procedureSurfaces({...leg,skin:leg.support},base,signal,(n,total)=>progress(n,total+1));
+    const skin=await extraSurfaces(leg.skin,new Set(['SKFT']),signal);
+    result.set('SKFT',skin.get('SKFT'));
+    progress(6,6);
+    return result;
+  }
   const extra = new Set(board.fx.support || []);
   for (const id of extra) base.delete(id);
   const result = await procedureSurfaces(leg,base,signal,(n,total)=>progress(n,total+(extra.size?1:0)));

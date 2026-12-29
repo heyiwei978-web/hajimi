@@ -348,6 +348,13 @@ function operate(l,t) {
 }
 
 function captions(source,holes) {
+  if(source==='UM35') return {
+    center:holes[1],name:'跟骨外侧解剖型钢板',fitting:'外侧壁贴合 · 临时针穿过板窗',
+    row:i=>['后关节面下支撑','载距突方向示意 · 待审核','跟骨结节固定','跟骨前部固定'][i],
+    locked:()=>({tools:'跟骨外侧壁钢板 · 四孔锁定',labels:[
+      label('关节面下支撑钉',holes[0].at(holes[0].length*.74),'left',.32,gold),
+      label('载距突方向 · 待审核',holes[1].at(holes[1].length*.88),'right',.65)]})
+  };
   if(holes[0].cortical) {
     const bone=source==='FMA23467'?'尺骨':'桡骨';
     const name=bone+'直型加压钢板';
@@ -418,22 +425,37 @@ export function plateSystem(spec,source) {
     const limit=opposite===undefined?undefined:opposite-h.start;
     return installLane(container,{...h,row:text.row(i),depth:entry-h.start,limit},i,kit);
   });
-  const temporary=spec.temporary ?? holes.length-1;
-  const pivot=holes[temporary];
-  if(!pivot || temporary!==holes.length-1) throw new Error('Reserve the last hole for temporary fixation');
+  // A reduction wire through an open window stays still as the plate
+  // slides down its normal. It never consumes a threaded working hole.
+  const separate=spec.layout==='calcaneus-lateral';
+  const temporary=separate?holes.length:(spec.temporary ?? holes.length-1);
+  let pivot=holes[temporary];
+  if(separate) {
+    if(holes.length!==4 || !spec.pin?.face || spec.pin.axis || !Number.isFinite(spec.pin.end)) {
+      throw new Error('Missing calcaneal reduction wire');
+    }
+    const [channel]=plateFrame({...spec,holes:[spec.pin]}).holes;
+    const base=new T.Group();
+    base.name='plate-reduction-track';
+    base.position.set(...channel.foot,channel.start);
+    container.add(base);
+    pivot={...channel,base};
+  } else if(!pivot || temporary!==holes.length-1) throw new Error('Reserve the last hole for temporary fixation');
   const pin=mountWire(pivot.base,'temp','temp-chuck',temporary,84,.485,kit);
-  const tip=pivot.length*.63;
+  const tip=separate?pivot.length:pivot.length*.63;
   if(spec.prefix) root.traverse(m=>{
     if(m.name) m.name=spec.prefix+'-'+m.name;
     if(m.userData.partOf) m.userData.partOf=spec.prefix+'-'+m.userData.partOf;
   });
   function update(stage,fraction,shot={}) {
-    if(!Number.isFinite(fraction) || !['idle','plate','plateHole','locked'].includes(stage)) {
+    if(!Number.isFinite(fraction) || (!['idle','plate','plateHole','locked'].includes(stage) &&
+        !(separate && stage==='platePin'))) {
       throw new Error('Unknown plate phase');
     }
     const t=clamp(fraction);
     root.visible=stage!=='idle';
     for(const lane of holes) for(const g of lane.base.children) g.visible=false;
+    if(separate) for(const g of pivot.base.children) g.visible=false;
     const index=shot.index ?? 0;
     if(frame.travel) {
       const l=holes[1];
@@ -441,8 +463,19 @@ export function plateSystem(spec,source) {
       l.base.position.y=l.foot[1]-l.shift*(1-l.progress);
     }
     let info={tools:'',labels:[],focus:center.at(0).toArray()};
-    place(body,stage==='plate'?arrive(t,frame.travel?.22:.48,159):0);
-    if(stage==='plate') {
+    place(body,stage==='plate'?arrive(t,separate?.78:frame.travel?.22:.48,159):0);
+    if(stage==='platePin') {
+      body.visible=false;
+      const z=pin.advance(t,tip);
+      info={tools:'克氏针 · 临时固定外侧壁',labels:[
+        label('临时克氏针',pivot.at(Math.min(tip,Math.max(0,z))),'left',.34),
+        label('跟骨外侧壁',pivot.at(5.4),'right',.66,gold)],focus:pivot.at(5.4).toArray()};
+    } else if(stage==='plate' && separate) {
+      place(pin.wire,tip);
+      const anchor=center.at(0).addScaledVector(frame.z,body.position.z*frame.scale);
+      info={tools:text.fitting,labels:[label(text.name,anchor,'left',.31,gold),
+        label('临时克氏针',pivot.at(-4),'right',.68)],focus:center.at(0).toArray()};
+    } else if(stage==='plate') {
       const anchor=center.tilt?center.at(0).addScaledVector(frame.z,body.position.z*frame.scale):
         center.at(body.position.z);
       const labels=[label(text.name,anchor,'left',.31,gold)];
@@ -463,10 +496,17 @@ export function plateSystem(spec,source) {
           label('临时克氏针',pivot.at(z),'left',.37)],focus:pivot.at(0).toArray()};
       } else {
         info=operate(holes[index],index===temporary?span(t,.08,1):t);
+        if(separate && t>=.18) info.tools=text.row(index)+' · '+info.tools;
       }
     } else if(stage==='locked') {
       for(const l of holes) place(l.screw,0);
       info={...text.locked(),focus:center.at(0).toArray()};
+      if(separate && t<.38) {
+        const z=pin.pull(t/.38,tip);
+        info={tools:'四孔锁定 · 拔出临时克氏针',labels:[
+          label('拔出临时针',pivot.at(z),'left',.32),
+          label('跟骨外侧钢板',center.at(0),'right',.64,gold)],focus:pivot.at(0).toArray()};
+      }
     }
     root.updateMatrixWorld(true);
     return info;

@@ -3,7 +3,7 @@ import {painted,vector,ramp,clamp} from './anatomy-fracture-bone.mjs';
 
 // The broad, slightly cupped lip becomes a tapered shank. Each station is
 // [distance along handle, half breadth, half depth, offset, flute depth].
-function loft(rows) {
+export function loft(rows) {
   const xyz=[],index=[],n=48;
   rows.forEach(([z,w,h,offset=0,rib=0],j)=>{
     for(let i=0;i<n;i++) {
