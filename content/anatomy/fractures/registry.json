@@ -2238,7 +2238,7 @@
         }
       ],
       "checks": {
-        "ci": "内容提交 574ad8ea 的 检查未报告。目标分支不触发主干 CI，未标完成。",
+        "ci": "草稿 #282 提交 d28be3d9 的 Vercel success。目标分支不触发主干 CI，未标完成。",
         "geometry": {
           "sampleCount": 2038,
           "pairSamples": 250694,
@@ -2376,9 +2376,9 @@
       "region": "骨盆",
       "side": "双侧",
       "disease": "骨盆环骨折",
-      "status": "未开始",
-      "shotCount": 0,
-      "duration": 0,
+      "status": "半成品-待结构",
+      "shotCount": 22,
+      "duration": 74.55,
       "pr": null,
       "dependency": "只有骨骼",
       "dataset": "BP3D4",
@@ -2389,50 +2389,221 @@
       ],
       "gaps": "两侧髋骨及骶骨各 1600 面，缺同标本双侧组织、股外侧皮神经及针道皮肤。补小切口、避让及包扎。",
       "review": "pending",
-      "reviewCount": 8,
+      "reviewCount": 11,
       "reviewItems": [
         {
-          "subject": "分型与损伤剪影",
-          "shots": []
+          "subject": "分型及损伤形态",
+          "shots": [
+            1,
+            2,
+            3
+          ],
+          "detail": "01–03　Tile 和 Young-Burgess 名称，耻骨上下支断裂、右后环骶髂区损伤及髋骨移位、旋转与严重度。未指定亚型。"
         },
         {
-          "subject": "急诊和适应证措辞",
-          "shots": []
+          "subject": "源模型接触修正",
+          "shots": [
+            1,
+            3,
+            5,
+            6,
+            7,
+            18,
+            19,
+            20,
+            22
+          ],
+          "detail": "01、03、05–07、18–20、22　右髋骨和骶骨原有交面，已仅对当前预览的骶骨右侧做平滑让位。左右髋关节原始交面另计，骶髂间隙、后环对称性及合拢外观待复核。"
+        },
+        {
+          "subject": "急诊定位与适用范围",
+          "shots": [
+            1,
+            3,
+            5,
+            22
+          ],
+          "detail": "01、03、05、22　急诊处置、临时外固定的选择与适用范围。未展示血流动力学评估、抢救或确定性治疗流程。"
         },
         {
           "subject": "入路与避让",
-          "shots": []
+          "shots": [
+            4,
+            8,
+            9,
+            10,
+            11,
+            21
+          ],
+          "detail": "04、08–11、21　仰卧位、髂前上棘与髂嵴定位、双侧切口和软组织分离、股外侧皮神经及邻近血管的真实路径与保护。神经未建模，画面不能推定安全区。"
         },
         {
-          "subject": "合拢及容积示意",
-          "shots": []
+          "subject": "牵引与合拢",
+          "shots": [
+            5,
+            6,
+            7
+          ],
+          "detail": "05–07　骨盆带与大转子关系，手法牵引、纠正旋转和对位次序，移去带体图示的时机。轮廓非实际容积或压力。"
         },
         {
-          "subject": "针数、方向和深度",
-          "shots": []
+          "subject": "针型与布局",
+          "shots": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "detail": "08–11　双侧各两针示意，进点、顺序、间距、规格和髂翼内外板间的方向与深度。未模拟导向套筒和完整皮质孔壁。"
         },
         {
-          "subject": "夹具及连接顺序",
-          "shots": []
+          "subject": "进针与投影",
+          "shots": [
+            8,
+            9,
+            10,
+            11,
+            18,
+            19,
+            20
+          ],
+          "detail": "08–11、18–20　逐枚旋进、钻屑、针尖及外露长度与投照方向。现有网格不能用于患者骨道或穿破判定。"
         },
         {
-          "subject": "正位与入口出口位判读",
-          "shots": []
+          "subject": "连接和锁紧",
+          "shots": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "detail": "12–17　夹具与连接杆规格、安装位置、越过下腹的间隙和四处锁紧顺序。夹具预紧与稳定性没有力学定量。"
         },
         {
-          "subject": "临时固定及后续治疗措辞",
-          "shots": []
+          "subject": "三向透视",
+          "shots": [
+            18,
+            19,
+            20
+          ],
+          "detail": "18–20　骨盆正位、入口位和出口位的方向、骨性标志、前后环及针位复核方法和判定。前方架体不能代替后环稳定性评估。"
+        },
+        {
+          "subject": "针道与包扎",
+          "shots": [
+            4,
+            8,
+            9,
+            10,
+            11,
+            21
+          ],
+          "detail": "04、08–11、21　针道皮肤贴合、张力、松解、包扎及护理，均待真实软组织和入路审核。"
+        },
+        {
+          "subject": "临时固定与后续治疗",
+          "shots": [
+            17,
+            20,
+            21,
+            22
+          ],
+          "detail": "17、20–22　框架下维持对位仅为静态关系。临时固定、后环损伤处理和后续确定性治疗措辞，未模拟负荷或稳固性。"
         }
       ],
       "checks": {
-        "ci": "未触发",
-        "geometry": null,
-        "desktopFps": null,
-        "mobileFps": null,
-        "bytes": null,
-        "evidence": null
+        "ci": "等待草稿检查",
+        "geometry": {
+          "sampleCount": 1901,
+          "pairSamples": 236998,
+          "hz": 24,
+          "extraActionTimes": 61,
+          "unexpected": 0,
+          "unclassified": 0,
+          "expected": 4456,
+          "baseline": 3802,
+          "requiredObserved": 6,
+          "forbiddenRules": 73,
+          "passed": true,
+          "scope": "仅限可见网格的采样表面，见 geometry/report.json 和 contacts.csv。",
+          "forbiddenHits": 0
+        },
+        "desktopFps": 59.984,
+        "mobileFps": 59.973,
+        "mobileSimulated": true,
+        "maxIntervalMs": [
+          46.3,
+          49.1
+        ],
+        "screenshots": [
+          120,
+          120
+        ],
+        "bytes": 18487,
+        "sharedBytes": 27185,
+        "netChange": 45672,
+        "newModelBytes": 0,
+        "modelTransfer": 837568,
+        "transfer": 2680074,
+        "evidence": "docs/anatomy-fractures/fx-pelvis-external-fixator/",
+        "record": "scripts/anatomy/verification/record.cjs",
+        "replay": "74.55 秒。MP4 原始录屏含首尾就绪画面，75.967 秒、2279 帧，整段解码通过。",
+        "tha": {
+          "fps": [
+            59.31,
+            59.504
+          ],
+          "gap": [
+            182.7,
+            163.7
+          ],
+          "pixels": [
+            1,
+            3
+          ],
+          "identical": [
+            28,
+            37
+          ],
+          "evidence": "docs/anatomy-fractures/fx-pelvis-external-fixator/tha-regression/"
+        },
+        "videoCheck": "桌面教学预览 2,237 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
       },
-      "blockers": []
+      "blockers": [
+        "缺同标本双侧软组织及股外侧皮神经，不能演示真实避让、针道贴合、包扎或腹部净空。",
+        "合拢顺序、骶髂外观、针位、三向透视及临时固定措辞待核。带体退场只为观察骨面。没有负荷或后环稳定性结论。",
+        "主干 CI 未触发，基线存在 Windows 失败。"
+      ],
+      "missingShots": [
+        "04 补双侧髂嵴小切口、深浅层及股外侧皮神经与血管的定位和保护。",
+        "05–07 补同标本体表和骨盆带关系。骨盆带现只给空间定位。",
+        "08–11、12–17 补逐枚针道皮肤贴合、器械退让和下腹间隙。",
+        "21–22 补针道张力检查、包扎及带软组织的收尾。"
+      ],
+      "renderedParts": [
+        "FMA16586",
+        "FMA16587",
+        "FMA16202",
+        "FMA24474",
+        "FMA24475"
+      ],
+      "approved": false,
+      "materials": "content/anatomy/fractures/instruments.json",
+      "usedInstruments": [
+        "projection",
+        "pelvis-binder",
+        "iliac-pins",
+        "pelvis-bar",
+        "pin-coupler",
+        "hex-key"
+      ],
+      "preview": "/anatomy?procedure=fx-pelvis-external-fixator",
+      "renderNotes": [
+        "两处耻骨支断面和骶髂区分开，骨盆带及轮廓线随动。双侧四枚外固定针、四处夹座、跨腹连接杆逐步装配。三向投影复用原几何。",
+        "原右髋骨与骶骨有 117 对相交面。尝试整体调位仍碰到对侧，现仅在克隆的骶骨右侧局部平滑让位。两髋原接触按面号保留。复测了锁栓、骨膜和血肿。"
+      ]
     }
   ],
   "materials": "content/anatomy/fractures/instruments.json",
