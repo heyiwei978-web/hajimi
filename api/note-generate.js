@@ -262,7 +262,7 @@ function classificationResult(text, candidates) {
   return {route:'uncertain'};
 }
 
-function aiConfig(env) {
+export function aiConfig(env) {
   const key = typeof env.NOTE_AI_API_KEY === 'string' ? env.NOTE_AI_API_KEY.trim() : '';
   const base = (typeof env.NOTE_AI_BASE_URL === 'string' && env.NOTE_AI_BASE_URL.trim()) || 'https://api.deepseek.com';
   const model = (typeof env.NOTE_AI_MODEL === 'string' && env.NOTE_AI_MODEL.trim()) || 'deepseek-chat';

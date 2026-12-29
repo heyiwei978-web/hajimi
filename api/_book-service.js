@@ -1,0 +1,93 @@
+import {createHash,createHmac} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {BlobPreconditionFailedError} from '@vercel/blob';
+import {blob} from './_blob-auth.js';
+import {ContentError} from './_content-store.js';
+import {consumeNoteQuota} from './_note-limit.js';
+import {findIdentifier} from './note-generate.js';
+import {BOOK_PREFIX,EMPTY_RESULT,checkCatalog,createBookSearch} from './_book-search.js';
+import {extractAnswer} from './_book-answer.js';
+
+const path = BOOK_PREFIX+'catalog.json';
+const privateWrite = {access:'private',addRandomSuffix:false};
+const objects = cat => cat ? [...new Set([...cat.shards,...cat.books.flatMap(b=>b.parts)])] : [];
+const conflict = () => new ContentError(409,'索引版本已变化，请刷新后重新选择文件夹');
+
+export function createBookService({storage=blob,env=process.env,fetchImpl=globalThis.fetch,quota=consumeNoteQuota,timeoutMs}={}) {
+  async function get(name) {
+    const result = await storage.get(BOOK_PREFIX+name,{access:'private',useCache:false});
+    if (result===null && name==='catalog.json') return null;
+    if (result?.statusCode!==200) throw new Error();
+    return result;
+  }
+  async function current() {
+    const response = await get('catalog.json');
+    if (!response) return {revision:'empty',catalog:null};
+    if (!response.blob?.etag) throw new Error();
+    return {revision:response.blob.etag.replace(/^W\//,''),catalog:checkCatalog(await new Response(response.stream).json())};
+  }
+  function reader() {
+    return createBookSearch(async name=>{
+      const result = await get(name);
+      if (!result) throw new ContentError(409,'尚未导入私有索引');
+      return Buffer.from(await new Response(result.stream).arrayBuffer());
+    });
+  }
+  let db = reader();
+  async function list() {
+    const {revision,catalog} = await current();
+    const books = catalog?.books.map(({id,title,volume,count,pages})=>({id,title,volume,count,pages})) || [];
+    return {books,revision,objects:objects(catalog)};
+  }
+  // 会话密钥只在服务端使用。按用途区分签名，回执不能用作登录凭据。
+  function receipt(hash) {
+    return createHmac('sha256',env.HAJIMI_SESSION_SECRET).update('book-part/v1:'+hash).digest('base64url');
+  }
+  async function part(buffer) {
+    try {
+      gunzipSync(buffer,{maxOutputLength:32*1024*1024});
+    } catch {
+      throw new ContentError(400,'索引分片格式不正确');
+    }
+    const hash = createHash('sha256').update(buffer).digest('hex');
+    const signature = receipt(hash);
+    // 同一散列对应同一份字节，断点重传不会修改现有内容。
+    await storage.put(BOOK_PREFIX+hash+'.gz',buffer,{...privateWrite,contentType:'application/octet-stream',allowOverwrite:true});
+    return {hash,signature};
+  }
+  async function commit({catalog,revision,receipts}) {
+    try { checkCatalog(catalog); }
+    catch { throw new ContentError(400,'索引目录格式不正确'); }
+    const old = await current();
+    if (revision!==old.revision) throw conflict();
+    const present = new Set(objects(old.catalog));
+    for (const hash of objects(catalog)) {
+      if (!present.has(hash) && receipts?.[hash]!==receipt(hash)) throw new ContentError(409,'索引分片未传齐，已保留原目录');
+    }
+    try {
+      await storage.put(path,JSON.stringify(catalog),{...privateWrite,contentType:'application/json; charset=utf-8',
+        allowOverwrite:Boolean(old.catalog),...(old.catalog ? {ifMatch:old.revision} : {})});
+    } catch (error) {
+      if (error instanceof BlobPreconditionFailedError) throw conflict();
+      throw error;
+    }
+    db = reader();
+    return {count:catalog.books.length};
+  }
+  async function query(req,answer) {
+    const {question,bookId='',confirmAI} = req.body;
+    if (typeof question!=='string' || !question.trim() || question.length>180 || typeof bookId!=='string' ||
+        (bookId && !/^[a-f0-9]{16}$/.test(bookId))) throw new ContentError(400,'请检查问题和书卷筛选条件');
+    if (findIdentifier(question)) throw new ContentError(400,'请去除身份信息后重试');
+    const rows = await db.search(question,bookId);
+    if (!rows.length) return {rows,message:EMPTY_RESULT};
+    if (!answer) return {rows};
+    if (confirmAI!==true) throw new ContentError(400,'请先确认发送检索片段及 AI 调用费用');
+    const result = await extractAnswer(question,rows,req,{env,fetchImpl,quota,timeoutMs});
+    const empty = rows.some(row=>row.reviewOnly) ? '未找到可直接摘录的答案，请核对标记的原文。' : EMPTY_RESULT;
+    return {rows,...result,message:result.items.length ? '' : empty};
+  }
+  return {list,query,part,commit};
+}
+
+export const bookService = createBookService();

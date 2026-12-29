@@ -3,6 +3,9 @@ import {readSession} from './_auth.js';
 import {guardRequest} from './_security.js';
 import {ContentError} from './_content-store.js';
 import {CHUNK_SIZE, MAX_TEXT_PART_BYTES, materialsStore} from './_materials-store.js';
+import {bookService} from './_book-service.js';
+
+export const maxDuration = 60;
 
 const METHODS = ['GET', 'POST', 'PUT', 'DELETE'];
 const JSON_LARGE_LIMIT = MAX_TEXT_PART_BYTES + 100000;
@@ -54,12 +57,13 @@ async function readBinaryBody(req, maxBytes) {
   throw new ContentError(400, '分片内容缺失');
 }
 
-export function createMaterialsHandler({store = materialsStore} = {}) {
+export function createMaterialsHandler({store = materialsStore, books = bookService} = {}) {
   return async function handler(req, res) {
     const action = queryValue(req, 'action');
-    const isBinaryUpload = req.method === 'POST' && action === 'upload-chunk';
+    const isBinaryUpload = req.method === 'POST' && (action === 'upload-chunk' || action === 'book-part');
     const isJsonWrite = (req.method === 'POST' && !isBinaryUpload) || req.method === 'PUT';
-    const bodyLimit = (action === 'commit' || action === 'text-part') ? JSON_LARGE_LIMIT : JSON_SMALL_LIMIT;
+    const bodyLimit = (action === 'commit' || action === 'text-part' || action === 'book-catalog') ? JSON_LARGE_LIMIT : JSON_SMALL_LIMIT;
+    if (action?.startsWith('book')) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
     if (!guardRequest(req, res, {methods: METHODS, admin: true, json: isJsonWrite, bodyLimit})) return;
     res.setHeader('Cache-Control', 'private, no-store');
@@ -71,6 +75,7 @@ export function createMaterialsHandler({store = materialsStore} = {}) {
 
     try {
       if (req.method === 'GET') {
+        if (action === 'books') return res.status(200).json(await books.list());
         if (action === 'chunk') {
           const id = queryValue(req, 'id');
           const index = parseIntParam(queryValue(req, 'index'));
@@ -94,10 +99,17 @@ export function createMaterialsHandler({store = materialsStore} = {}) {
       }
 
       if (req.method === 'POST') {
-        if (action === 'upload-chunk') {
+        if (action === 'book-search' || action === 'book-answer') {
+          return res.status(200).json(await books.query(req, action === 'book-answer'));
+        }
+        if (action === 'book-catalog') return res.status(201).json(await books.commit(req.body));
+        if (isBinaryUpload) {
           const contentType = req.headers?.['content-type'] || '';
           if (!/^application\/octet-stream(?:\s*;|$)/i.test(contentType)) {
             return res.status(415).json({error: '分片上传仅支持 application/octet-stream'});
+          }
+          if (action === 'book-part') {
+            return res.status(201).json(await books.part(await readBinaryBody(req, CHUNK_SIZE)));
           }
           const id = queryValue(req, 'id');
           const index = parseIntParam(queryValue(req, 'index'));

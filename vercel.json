@@ -21,6 +21,14 @@
       "destination": "/materials.html"
     },
     {
+      "source": "/materials/books",
+      "destination": "/materials-books.html"
+    },
+    {
+      "source": "/materials/books/",
+      "destination": "/materials-books.html"
+    },
+    {
       "source": "/materials/library",
       "destination": "/materials-library.html"
     },
@@ -325,6 +333,9 @@
     }
   },
   "functions": {
+    "api/materials.js": {
+      "maxDuration": 60
+    },
     "api/note-generate.js": {
       "maxDuration": 60
     }

@@ -19,6 +19,105 @@
   padding-bottom: calc(40px + var(--site-tabbar-height, env(safe-area-inset-bottom, 0px)));
 }
 
+.bs-main {
+  max-width: 960px;
+  overflow-wrap: anywhere;
+}
+
+.bs-main [hidden] {
+  display: none;
+}
+
+.bs-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.bs-main .ml-field :is(select, input) {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.bs-main :is(.ml-btn, summary) {
+  min-height: 44px;
+}
+
+.bs-main summary {
+  cursor: pointer;
+  color: var(--ds-ink);
+  padding: 10px 0;
+  line-height: 1.6;
+}
+
+.bs-main details {
+  scroll-margin-top: 100px;
+}
+
+.bs-main details + details {
+  border-top: 1px solid var(--ds-line);
+}
+
+.bs-main summary span {
+  display: block;
+  margin: 4px 0 0 18px;
+  font-size: 15px;
+  color: var(--ds-muted);
+}
+
+.bs-main summary .bs-meta {
+  color: var(--ds-blue-strong);
+}
+
+.bs-main .bs-copy {
+  font-size: 18px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+}
+
+.bs-main [data-size="20"] .bs-copy {
+  font-size: 20px;
+}
+
+.bs-main [data-size="22"] .bs-copy {
+  font-size: 22px;
+}
+
+.bs-main details .bs-copy {
+  padding: 14px;
+  margin-bottom: 16px;
+  background: var(--ds-bg);
+  border-radius: 10px;
+}
+
+.bs-cite {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  border: 0;
+  border-left: 3px solid var(--ds-blue);
+  background: var(--ds-blue-50);
+  color: var(--ds-blue-strong);
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+@media (max-width: 680px) {
+  .bs-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .bs-form label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 .ml-sr-only {
   position: absolute;
   width: 1px;
