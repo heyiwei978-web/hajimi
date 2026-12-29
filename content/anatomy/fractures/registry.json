@@ -1,0 +1,823 @@
+{
+  "schema": 1,
+  "base": "7477880a56c0248da9be7526601611e561cae655",
+  "target": "feat/anatomy-knee",
+  "scope": "通用三维教学示意，非患者模型，全部待医学审核。结构齐全仅指区域有骨、肌、血管神经与体表教学模型，独立层缺口见 gaps。空镜号表示尚未制作。",
+  "items": [
+    {
+      "queue": 1,
+      "id": "fx-femoral-neck-cannulated-screw",
+      "zh": "股骨颈骨折 · 闭合复位空心钉内固定",
+      "en": "Femoral neck fracture · closed reduction and cannulated screws",
+      "region": "髋部",
+      "side": "右",
+      "disease": "股骨颈骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "UM19",
+        "ARCF",
+        "SKTH"
+      ],
+      "gaps": "近端皮肤范围和脂肪厚度为教学重建，旋股血管为组合示意，缺少独立头颈血供分支。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Garden 名称及移位主体",
+          "shots": []
+        },
+        {
+          "subject": "牵引与旋转对位",
+          "shots": []
+        },
+        {
+          "subject": "体位、外侧入路及层次",
+          "shots": []
+        },
+        {
+          "subject": "临时固定及导针先后",
+          "shots": []
+        },
+        {
+          "subject": "钉数与倒三角布局",
+          "shots": []
+        },
+        {
+          "subject": "入点、角度和深度",
+          "shots": []
+        },
+        {
+          "subject": "透视投照及判读",
+          "shots": []
+        },
+        {
+          "subject": "关闭次序",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 2,
+      "id": "fx-intertrochanteric-pfna",
+      "zh": "股骨粗隆间骨折 · PFNA 内固定",
+      "en": "Intertrochanteric fracture · proximal femoral nail antirotation",
+      "region": "髋部",
+      "side": "右",
+      "disease": "股骨粗隆间骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "UM19",
+        "UM44",
+        "UM45",
+        "UM48",
+        "SKTH"
+      ],
+      "gaps": "未分割髓腔内壁，近端表皮需教学窗。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "分型及后内侧骨块",
+          "shots": []
+        },
+        {
+          "subject": "牵引及复位",
+          "shots": []
+        },
+        {
+          "subject": "入口与层次",
+          "shots": []
+        },
+        {
+          "subject": "开口与扩髓",
+          "shots": []
+        },
+        {
+          "subject": "主钉规格与深度",
+          "shots": []
+        },
+        {
+          "subject": "颈部导针及螺旋刀片位置",
+          "shots": []
+        },
+        {
+          "subject": "远端锁定及尾帽",
+          "shots": []
+        },
+        {
+          "subject": "透视投照与判定",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 3,
+      "id": "fx-femoral-shaft-imn",
+      "zh": "股骨干骨折 · 顺行髓内钉内固定",
+      "en": "Femoral shaft fracture · antegrade intramedullary nail",
+      "region": "大腿",
+      "side": "右",
+      "disease": "股骨干骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM33",
+        "UM42",
+        "UM19",
+        "SKTH"
+      ],
+      "gaps": "未分割髓腔内壁，通道及远端孔对位仅能示意。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Winquist 名称与移位",
+          "shots": []
+        },
+        {
+          "subject": "入路及进钉点",
+          "shots": []
+        },
+        {
+          "subject": "牵引、旋转及对位",
+          "shots": []
+        },
+        {
+          "subject": "辅助复位",
+          "shots": []
+        },
+        {
+          "subject": "扩髓与否及规格",
+          "shots": []
+        },
+        {
+          "subject": "主钉长度及位置",
+          "shots": []
+        },
+        {
+          "subject": "近远端锁定数与方式",
+          "shots": []
+        },
+        {
+          "subject": "正圆与旋转判定",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 4,
+      "id": "fx-tibial-plateau-plate",
+      "zh": "胫骨平台骨折 · 切开复位钢板内固定",
+      "en": "Tibial plateau fracture · open reduction and plate fixation",
+      "region": "膝部",
+      "side": "右",
+      "disease": "胫骨平台骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM2",
+        "UM3",
+        "UM7",
+        "UM8",
+        "UM19",
+        "SKKN"
+      ],
+      "gaps": "右侧半月板合并，髂胫束及关节囊缺独立分割，不拼接左膝标本。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Schatzker 名称及劈裂塌陷形态",
+          "shots": []
+        },
+        {
+          "subject": "入路和半月板关系",
+          "shots": []
+        },
+        {
+          "subject": "抬升与对位",
+          "shots": []
+        },
+        {
+          "subject": "植骨与否",
+          "shots": []
+        },
+        {
+          "subject": "临时固定",
+          "shots": []
+        },
+        {
+          "subject": "钢板弧度与位置",
+          "shots": []
+        },
+        {
+          "subject": "排钉数量、方向与深度",
+          "shots": []
+        },
+        {
+          "subject": "关节面及透视判定",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 5,
+      "id": "fx-ankle-orif",
+      "zh": "踝关节骨折 · 切开复位内固定",
+      "en": "Ankle fracture · open reduction and internal fixation",
+      "region": "踝部",
+      "side": "右",
+      "disease": "双踝骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM2",
+        "UM3",
+        "UM34",
+        "SKFT",
+        "NRSF",
+        "LGTTN",
+        "LGTTC",
+        "LGTTA",
+        "LGTTP"
+      ],
+      "gaps": "神经及三角韧带为教学补充，内外侧入路须分开。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "分型名称及踝穴改变",
+          "shots": []
+        },
+        {
+          "subject": "两侧入路与危险区",
+          "shots": []
+        },
+        {
+          "subject": "复位次序及长度旋转",
+          "shots": []
+        },
+        {
+          "subject": "外踝钢板与拉力钉",
+          "shots": []
+        },
+        {
+          "subject": "内踝方式、枚数、方向深度",
+          "shots": []
+        },
+        {
+          "subject": "下胫腓联合处理",
+          "shots": []
+        },
+        {
+          "subject": "踝穴位与正侧位判读",
+          "shots": []
+        },
+        {
+          "subject": "关闭",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 6,
+      "id": "fx-distal-radius-plate",
+      "zh": "桡骨远端骨折 · 掌侧锁定钢板内固定",
+      "en": "Distal radius fracture · volar locking plate",
+      "region": "腕部",
+      "side": "右",
+      "disease": "桡骨远端骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA23464",
+        "FMA23467",
+        "FMA23889"
+      ],
+      "gaps": "右桡骨 672 面，腕骨组合。缺正中神经、桡动脉、桡侧腕屈肌、旋前方肌及体表。补掌侧暴露、保护、覆盖和缝合。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "AO 名称与背侧成角",
+          "shots": []
+        },
+        {
+          "subject": "Henry 入路和保护结构",
+          "shots": []
+        },
+        {
+          "subject": "复位及临时固定",
+          "shots": []
+        },
+        {
+          "subject": "钢板位置",
+          "shots": []
+        },
+        {
+          "subject": "排钉布局及长度",
+          "shots": []
+        },
+        {
+          "subject": "方向与背侧皮质关系",
+          "shots": []
+        },
+        {
+          "subject": "测量线与透视判定",
+          "shots": []
+        },
+        {
+          "subject": "覆盖与关闭",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 7,
+      "id": "fx-proximal-humerus-plate",
+      "zh": "肱骨近端骨折 · 锁定钢板内固定",
+      "en": "Proximal humerus fracture · locking plate fixation",
+      "region": "肩部",
+      "side": "右",
+      "disease": "肱骨近端骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA23130",
+        "FMA13395",
+        "FMA13322"
+      ],
+      "gaps": "右肱骨 1600 面。缺三角肌、胸大肌、头静脉、腋神经及肱二头肌长头腱。补间隙、保护及关闭。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Neer 名称及结节骨块",
+          "shots": []
+        },
+        {
+          "subject": "血供与危险区",
+          "shots": []
+        },
+        {
+          "subject": "入路和牵开",
+          "shots": []
+        },
+        {
+          "subject": "撬拨、缝线牵引及对位",
+          "shots": []
+        },
+        {
+          "subject": "钢板高度",
+          "shots": []
+        },
+        {
+          "subject": "多方向钉布局与深度",
+          "shots": []
+        },
+        {
+          "subject": "结节固定",
+          "shots": []
+        },
+        {
+          "subject": "正位与腋位判读",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 8,
+      "id": "fx-clavicle-plate",
+      "zh": "锁骨骨折 · 切开复位钢板内固定",
+      "en": "Clavicle fracture · open reduction and plate fixation",
+      "region": "肩带",
+      "side": "右",
+      "disease": "锁骨骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA13322",
+        "FMA13395"
+      ],
+      "gaps": "右锁骨 1146 面。缺颈阔肌、锁骨下束和胸膜顶。补浅层、深面危险区与关闭。",
+      "review": "pending",
+      "reviewCount": 7,
+      "reviewItems": [
+        {
+          "subject": "Robinson 名称与移位",
+          "shots": []
+        },
+        {
+          "subject": "手术指征措辞",
+          "shots": []
+        },
+        {
+          "subject": "入路与深面保护",
+          "shots": []
+        },
+        {
+          "subject": "复位及临时固定",
+          "shots": []
+        },
+        {
+          "subject": "钢板方位与贴合",
+          "shots": []
+        },
+        {
+          "subject": "螺钉数量、方向与钻孔深度",
+          "shots": []
+        },
+        {
+          "subject": "正位与头倾位判读",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 9,
+      "id": "fx-forearm-both-bone-plate",
+      "zh": "尺桡骨双骨折 · 切开复位钢板内固定",
+      "en": "Both-bone forearm fracture · open reduction and plate fixation",
+      "region": "前臂",
+      "side": "右",
+      "disease": "尺桡骨双骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA23464",
+        "FMA23467",
+        "FMA23130",
+        "FMA23889"
+      ],
+      "gaps": "右尺骨 834 面、桡骨 672 面。缺骨间膜、骨间神经和两侧肌间隙。补双切口、保护与关闭。",
+      "review": "pending",
+      "reviewCount": 7,
+      "reviewItems": [
+        {
+          "subject": "双骨移位与旋转示意",
+          "shots": []
+        },
+        {
+          "subject": "两处入路及间隙",
+          "shots": []
+        },
+        {
+          "subject": "复位顺序与桡骨弓",
+          "shots": []
+        },
+        {
+          "subject": "压缩方式",
+          "shots": []
+        },
+        {
+          "subject": "两钢板布局",
+          "shots": []
+        },
+        {
+          "subject": "孔位、钉数、方向深度",
+          "shots": []
+        },
+        {
+          "subject": "肘腕力线与活动范围",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 10,
+      "id": "fx-patella-tension-band",
+      "zh": "髌骨骨折 · 张力带钢丝内固定",
+      "en": "Patella fracture · tension band wiring",
+      "region": "膝部",
+      "side": "右",
+      "disease": "髌骨骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM1",
+        "UM2",
+        "UM4",
+        "UM6",
+        "UM13",
+        "UM14",
+        "SKKN"
+      ],
+      "gaps": "右髌骨 7380 面，缺独立髌支持带，不混用左膝。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "分型、移位与伸膝链",
+          "shots": []
+        },
+        {
+          "subject": "入路与关节面探查",
+          "shots": []
+        },
+        {
+          "subject": "复位及维持",
+          "shots": []
+        },
+        {
+          "subject": "克氏针平行布局和深度",
+          "shots": []
+        },
+        {
+          "subject": "钢丝路径与加压",
+          "shots": []
+        },
+        {
+          "subject": "折尾及埋入",
+          "shots": []
+        },
+        {
+          "subject": "屈伸与透视判读",
+          "shots": []
+        },
+        {
+          "subject": "支持带与术后活动措辞",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 11,
+      "id": "fx-calcaneus-plate",
+      "zh": "跟骨骨折 · 切开复位钢板内固定",
+      "en": "Calcaneal fracture · open reduction and plate fixation",
+      "region": "后足",
+      "side": "右",
+      "disease": "跟骨骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "结构齐全",
+      "dataset": "UM",
+      "parts": [
+        "UM35",
+        "UM34",
+        "UM67",
+        "SKFT",
+        "TNPL",
+        "TNPB",
+        "NRSU"
+      ],
+      "gaps": "跟骨 5672 面，缺后关节面独立软骨、完整皮瓣神经分支，腓骨肌腱只覆盖外踝以下。皮瓣精度待核。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "Sanders 名称及塌陷",
+          "shots": []
+        },
+        {
+          "subject": "测量线与形态",
+          "shots": []
+        },
+        {
+          "subject": "外侧皮瓣和危险区",
+          "shots": []
+        },
+        {
+          "subject": "复位顺序及抬升",
+          "shots": []
+        },
+        {
+          "subject": "植骨与否",
+          "shots": []
+        },
+        {
+          "subject": "钢板与支撑排钉",
+          "shots": []
+        },
+        {
+          "subject": "载距突方向与深度",
+          "shots": []
+        },
+        {
+          "subject": "侧轴位投照与判定",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    },
+    {
+      "queue": 12,
+      "id": "fx-pelvis-external-fixator",
+      "zh": "骨盆骨折 · 外固定支架固定",
+      "en": "Pelvic ring injury · external fixation",
+      "region": "骨盆",
+      "side": "双侧",
+      "disease": "骨盆环骨折",
+      "status": "未开始",
+      "shotCount": 0,
+      "duration": 0,
+      "pr": null,
+      "dependency": "只有骨骼",
+      "dataset": "BP3D4",
+      "parts": [
+        "FMA16586",
+        "FMA16587",
+        "FMA16202"
+      ],
+      "gaps": "两侧髋骨及骶骨各 1600 面，缺同标本双侧组织、股外侧皮神经及针道皮肤。补小切口、避让及包扎。",
+      "review": "pending",
+      "reviewCount": 8,
+      "reviewItems": [
+        {
+          "subject": "分型与损伤剪影",
+          "shots": []
+        },
+        {
+          "subject": "急诊和适应证措辞",
+          "shots": []
+        },
+        {
+          "subject": "入路与避让",
+          "shots": []
+        },
+        {
+          "subject": "合拢及容积示意",
+          "shots": []
+        },
+        {
+          "subject": "针数、方向和深度",
+          "shots": []
+        },
+        {
+          "subject": "夹具及连接顺序",
+          "shots": []
+        },
+        {
+          "subject": "正位与入口出口位判读",
+          "shots": []
+        },
+        {
+          "subject": "临时固定及后续治疗措辞",
+          "shots": []
+        }
+      ],
+      "checks": {
+        "ci": "未触发",
+        "geometry": null,
+        "desktopFps": null,
+        "mobileFps": null,
+        "bytes": null,
+        "evidence": null
+      },
+      "blockers": []
+    }
+  ]
+}
