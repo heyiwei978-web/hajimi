@@ -10,5 +10,11 @@
   "acl-injury",
   "osteoporosis",
   "femoral-neck-fracture",
-  "intertrochanteric-fracture"
+  "intertrochanteric-fracture",
+  "femoral-shaft-fracture",
+  "tibial-plateau-fracture",
+  "ankle-fracture",
+  "distal-radius-fracture",
+  "proximal-humerus-fracture",
+  "clavicle-fracture"
 ]

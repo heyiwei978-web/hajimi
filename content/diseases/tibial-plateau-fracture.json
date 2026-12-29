@@ -1,0 +1,47 @@
+{
+  "id": "tibial-plateau-fracture",
+  "name": "胫骨平台骨折",
+  "english": "Tibial Plateau Fracture",
+  "category": "骨折",
+  "site": "膝",
+  "aliases": [
+    "TPF",
+    "Fracture of the Tibial Plateau"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "tibial-plateau-plate",
+      "name": "钢板内固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-tibial-plateau-plate",
+      "procedureId": "tibial-plateau-plate",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "胫骨平台骨折"
+}

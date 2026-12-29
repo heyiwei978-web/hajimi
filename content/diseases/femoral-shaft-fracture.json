@@ -1,0 +1,47 @@
+{
+  "id": "femoral-shaft-fracture",
+  "name": "股骨干骨折",
+  "english": "Femoral Shaft Fracture",
+  "category": "骨折",
+  "site": "大腿",
+  "aliases": [
+    "股骨骨干骨折",
+    "Fracture of the Femoral Shaft"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "femoral-shaft-imn",
+      "name": "髓内钉固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-femoral-shaft-imn",
+      "procedureId": "femoral-shaft-imn",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "股骨干骨折"
+}
