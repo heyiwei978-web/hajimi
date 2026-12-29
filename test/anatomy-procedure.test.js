@@ -130,3 +130,31 @@ test('打入轴、杯衬与头的间隙以及复位后全程同心，倒播定�
   assert.ok(at('ball', center).distanceTo(center) < .0001);
   assert.equal(node('head').group.visible, false);
 });
+
+test('换械时同一通道内只有一件器械，敲击至接触面即停止', () => {
+  const tracks = shots[16].tracks;
+  const hammer = shots[13].tracks;
+  const axis = v(registration.socket);
+  const limit = (name, choose) => {
+    let value;
+    for (const {mesh} of node(name).surfaces) {
+      const points = mesh.geometry.attributes.position;
+      for (let i = 0; i < points.count; i++) {
+        const along = new Vector3().fromBufferAttribute(points, i).sub(center).dot(axis);
+        value = value === undefined ? along : choose(value, along);
+      }
+    }
+    return value;
+  };
+  const gap = limit('mallet', Math.min) - limit('seater', Math.max);
+  const strikes = [];
+  for (let i = 0; i <= 1000; i++) {
+    const t = i / 1000;
+    assert.ok(['opener', 'small', 'large'].filter(k => sample(tracks[k], t) > 0).length <= 1);
+    if (sample(hammer.mallet, t) === 0) continue;
+    const distance = gap + sample(hammer['mallet.move'], t) - sample(hammer['seater.move'], t);
+    assert.ok(distance >= 0);
+    if (distance < .002) strikes.push(t);
+  }
+  assert.equal(strikes.length, 2);
+});
