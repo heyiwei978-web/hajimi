@@ -122,12 +122,12 @@ export function accessPortal(mesh,port) {
 
 // Reuse the articular faces themselves. No second segmented structure is
 // draped over a depressed fragment or attached to a different specimen.
-export function jointFinish(mesh,art) {
+export function jointFinish(mesh,art,near) {
   const geo=mesh.geometry,p=geo.attributes.position,n=geo.attributes.normal;
   const normal=vec(art.normal).normalize(),origin=vec(art.at);
   const vertex=new T.Vector3(),direction=new T.Vector3();
   const chosen=i=>vertex.fromBufferAttribute(p,i).sub(origin).dot(normal)>art.limit &&
-    direction.fromBufferAttribute(n,i).dot(normal)>art.facing;
+    direction.fromBufferAttribute(n,i).dot(normal)>art.facing && (!near || near(vertex.add(origin)));
   const zone=Float32Array.from({length:p.count},(_,i)=>Number(chosen(i)));
   geo.setAttribute('jointZone',new T.BufferAttribute(zone,1));
   const m=mesh.material,finish=m.onBeforeCompile;

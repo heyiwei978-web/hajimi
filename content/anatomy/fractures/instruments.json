@@ -428,6 +428,55 @@
       "module": "js/anatomy-fracture-plate.mjs",
       "action": "细螺距旋进，偏心位置带动骨段滑移",
       "first": "fx-forearm-both-bone-plate"
+    },
+    {
+      "id": "patella-pins",
+      "name": "髌骨双克氏针与三爪夹头",
+      "module": "js/anatomy-fracture-patella-pin.mjs",
+      "action": "三棱尖纵向旋进，三爪张开后退离针端",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "wire-clip",
+      "name": "钢丝剪与夹片",
+      "module": "js/anatomy-fracture-patella-pin.mjs",
+      "action": "剪刃合拢，夹片带离截下的针段",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "pin-bender",
+      "name": "双辊弯折器",
+      "module": "js/anatomy-fracture-patella-pin.mjs",
+      "action": "绕芯轴依次折回两针，保留可见的贴骨间隙",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "tension-wire",
+      "name": "8 字张力带钢丝",
+      "module": "js/anatomy-fracture-band.mjs",
+      "action": "同一连续钢丝沿两针绕行，交叉段上下错层",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "wire-twister",
+      "name": "钢丝拧紧器",
+      "module": "js/anatomy-fracture-band.mjs",
+      "action": "握持两股钢丝并旋转，下段同步靠拢",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "suction",
+      "name": "中空吸引管",
+      "module": "js/anatomy-fracture-patella.mjs",
+      "action": "卷边管口接近血肿后逐步显示清理",
+      "first": "fx-patella-tension-band"
+    },
+    {
+      "id": "exam-probe",
+      "name": "球头探针",
+      "module": "js/anatomy-fracture-patella.mjs",
+      "action": "经间隙探查，再从髌旁侧掠过髌后缘",
+      "first": "fx-patella-tension-band"
     }
   ],
   "byProcedure": {
@@ -749,6 +798,64 @@
         "cutter": [
           0.25,
           0.94
+        ]
+      }
+    },
+    "fx-patella-tension-band": {
+      "notes": [
+        "8 字钢丝采用冷青色钢质与斜视暗边，双针用银白刃面。针尖与拧紧器均有实形。",
+        "髌前纤维层保留局部纤维走向，髌旁囊切缘单独成面。UM6 只为 UM4 后面提供选区，无重复软骨壳。",
+        "针尾弯向上极表面，未模拟埋入骨内。压合与屈伸为运动示意，未计算接触力或张力。"
+      ],
+      "settings": {
+        "wire": [
+          0.22,
+          0.95
+        ],
+        "steel": [
+          0.28,
+          0.91
+        ],
+        "edge": [
+          0.15,
+          0.94
+        ],
+        "dark": [
+          0.32,
+          0.76
+        ],
+        "brass": [
+          0.31,
+          0.82
+        ],
+        "blue": [
+          0.32,
+          0.65
+        ],
+        "grip": [
+          0.55,
+          0.13
+        ],
+        "band": [
+          0.28,
+          0.9
+        ],
+        "twisterGrip": [
+          0.48,
+          0.28
+        ],
+        "fibrous": [
+          0.49,
+          0
+        ],
+        "capsule": [
+          0.45,
+          0,
+          0.91
+        ],
+        "cartilage": [
+          0.25,
+          0
         ]
       }
     }

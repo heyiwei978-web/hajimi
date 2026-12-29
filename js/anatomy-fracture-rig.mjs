@@ -13,6 +13,9 @@ import {ankleSystem} from './anatomy-fracture-ankle.mjs';
 import {temporarySystem} from './anatomy-fracture-temporary.mjs';
 import {leverSystem} from './anatomy-fracture-lever.mjs';
 import {sutureSystem} from './anatomy-fracture-suture.mjs';
+import {cartilageRegion,jointInspection} from './anatomy-fracture-patella.mjs';
+import {patellaPins} from './anatomy-fracture-patella-pin.mjs';
+import {tensionBand} from './anatomy-fracture-band.mjs';
 
 const rad = Math.PI/180;
 const mix = (a,b,x) => a+(b-a)*x;
@@ -309,7 +312,37 @@ export function fractureRig(board,sources) {
     trackSurfaces.push({mesh,times,spec:b});
   }
   const cues = trackSurfaces.filter(s=>s.spec.cue).map(s=>attachmentCue(s.mesh,s.spec.cue,nodes));
+  for(const assembly of fx.assemblies || []) {
+    const group=new T.Group();
+    if(nodes.has(assembly.id)) throw new Error('Duplicate motion group');
+    group.name=assembly.id;
+    for(const id of assembly.roots) {
+      const part=nodes.get(id).group;
+      if(part.parent!==scene) throw new Error('Assembly requires independent roots');
+      group.add(part);
+    }
+    scene.add(group);
+    nodes.set(group.name,{group});
+  }
   const motion = fx.motions.map(m=>rigidMotion(nodes.get(m.id).group,m,clock));
+  const exam=fx.exam && jointInspection(fx.exam);
+  if(exam) {
+    const art=fx.exam.art;
+    const near=cartilageRegion(get(art.source),art.proximity);
+    for(const id of art.parts) jointFinish(nodes.get(id).group.getObjectByName(id+'-cortex'),art,near);
+    scene.add(exam.root);
+  }
+  const pins=fx.pins && patellaPins(fx.pins);
+  const band=fx.band && tensionBand(fx.band);
+  const pinFirst=shots.findIndex(s=>s.stage==='pin');
+  const wrapping=shots.findIndex(s=>s.stage==='wrap');
+  const tighten=shots.findIndex(s=>s.stage==='tight');
+  const finishTrim=shots.findLastIndex(s=>s.stage==='trim');
+  if(pins || band) {
+    if(!pins || !band || pinFirst<0 || wrapping!==pinFirst+2 || tighten!==wrapping+2 ||
+      finishTrim!==tighten+2) throw new Error('Invalid tension band sequence');
+    nodes.get(fx.construct).group.add(pins.root,band.root);
+  }
   if(fx.turn) motion.push(axialTurn(scene,nodes,fx.turn,clock));
   const plates=(fx.plates || []).map(p=>stagedPlate(p,get(p.source),nodes,shots));
   const clamps = (fx.clamps || []).map(s=>reductionClamp(nodes.get(s.anchor).group,s));
@@ -385,6 +418,14 @@ export function fractureRig(board,sources) {
     const cue = shot.cues?.findLast(([at])=>fraction>=at);
     if (cue) info.tools = cue[1];
     for(const update of plates) info=update(shot,i,fraction) || info;
+    if(exam) info=exam.update(shot.stage,fraction) || info;
+    if(pins) {
+      const drive=shot.stage==='pin' || shot.stage==='trim';
+      const feed=shot.stage==='wrap' || shot.stage==='tight';
+      const p=pins.update(drive?shot.stage:i<pinFirst?'idle':i>finishTrim?'locked':'hold',fraction,shot);
+      const w=band.update(feed?shot.stage:i<wrapping?'idle':'locked',fraction,shot);
+      if(drive || feed) info=drive?p:w;
+    }
     if (plate) {
       const phase = i<plateStart?'idle':i>plateEnd?'locked':shot.stage;
       // Keep a partially fitted plate and its temporary wire unchanged

@@ -180,7 +180,7 @@ function stripNormals(st,positions,normals,indices) {
   }
 }
 
-function surface(parent,cells,tile,k) {
+function surface(parent,cells,tile,k,patellar) {
   const faces=[], strips=[];
   const wall=[1,.84,.63,.41,.24,.11,0];
   let count=0;
@@ -210,6 +210,22 @@ function surface(parent,cells,tile,k) {
   geometry.setAttribute('normal',normal);
   geometry.setAttribute('relief',relief);
   const {pbr,fast}=finishes(tile,k);
+  // At the anterior knee, the retracted sheet is fibrous. Do not
+  // depict a split through a red muscle belly over the patella.
+  const fibrous=patellar && k===3;
+  if(fibrous) {
+    pbr.color.setHex(0xbba69d);
+    pbr.roughness=.49;
+    pbr.sheen=.12;
+    pbr.sheenColor.setHex(0xfff5dc);
+    pbr.customProgramCacheKey=()=>'local-window-fibrous';
+    const shade=pbr.onBeforeCompile;
+    pbr.onBeforeCompile=shader=>{
+      shade(shader);
+      shader.fragmentShader=shader.fragmentShader.replace('float cord=texture2D(fxWeave,',
+        'strand=mat2(.71,.704,-.704,.71)*strand; float cord=texture2D(fxWeave,');
+    };
+  }
   const mesh=new T.Mesh(geometry,pbr);
   mesh.name='window-'+roles[k];
   mesh.userData={role:roles[k],partOf:mesh.name};
@@ -279,7 +295,7 @@ function surface(parent,cells,tile,k) {
     }
   }
   return lite=>{
-    mesh.material=lite ? fast : pbr;
+    mesh.material=lite && !fibrous ? fast : pbr;
     const changed=[];
     for (const strip of strips) {
       const stamp=strip.p.keys[k];
@@ -510,7 +526,7 @@ function suture(parent,p,deep,num,material,capsule) {
   };
 }
 
-function operate(root,cells,capsule,ankle) {
+function operate(root,cells,capsule,ankle,patellar) {
   const n=cells.length;
   const centre=[cells.reduce((a,p)=>a+p.x,0)/n,cells.reduce((a,p)=>a+p.y,0)/n,-3.3];
   const knife=blade(root), pinch=forceps(root), driver=holder(root);
@@ -520,7 +536,7 @@ function operate(root,cells,capsule,ankle) {
   const deepThreads=cells.map(p=>suture(root,p,true,0,blue));
   const skinThreads=cells.flatMap(p=>[0,1].map(k=>suture(root,p,false,k,blue)));
   const capsuleThreads=capsule?.bites.map((_,i)=>suture(root,cells[0],true,i,blue,capsule));
-  const muscleName=ankle ? '深层软组织示意' : capsule ? '肌束示意' : '肌间隙';
+  const muscleName=patellar ? '髌前纤维层' : ankle ? '深层软组织示意' : capsule ? '肌束示意' : '肌间隙';
   const blueInk='#9fdcff',warm='#ffe19b';
   function edge(p,k,u,side) {
     const r=row(p,u,side);
@@ -614,7 +630,7 @@ function operate(root,cells,capsule,ankle) {
       },side);
       hooks[i].show(hook?.pos,'muscle');
       if (hook && !i) {
-        tools.push(capsule && t<4 ? '双拉钩 · 髂胫束区' : '双拉钩');
+        tools.push(capsule && t<4 ? patellar ? '双拉钩 · 髌旁区' : '双拉钩 · 髂胫束区' : '双拉钩');
         focus=hook.target;
         const p=cells[hook.i];
         labels.push(tag(muscleName,hook.working ? focus : edge(p,3,hookRow(-1),-1)));
@@ -639,8 +655,8 @@ function operate(root,cells,capsule,ankle) {
       labels.length=0;
       if (cut) tools.push('手术刀');
       if (!stitch) labels.push(tag(cutting ? '切开关节囊' : '关节囊切缘',point));
-      if (joint.amount>.57 && !stitch) labels.push(tag('平台关节面',joint.floor,'right',.69,blueInk));
-      else if (cut) labels.push(tag('髂胫束区',edge(cells[0],3,.16,1),'right',.69,blueInk));
+      if (joint.amount>.57 && !stitch) labels.push(tag(patellar?'髌旁深面':'平台关节面',joint.floor,'right',.69,blueInk));
+      else if (cut) labels.push(tag(patellar?'髌旁区':'髂胫束区',edge(cells[0],3,.16,1),'right',.69,blueInk));
     }
     if (stitch) {
       const cursor=station(clock,held.length)-stitch.i;
@@ -651,7 +667,7 @@ function operate(root,cells,capsule,ankle) {
       driver.obj.scale.set(closing ? 1 : .83,closing ? 1 : .80,capsuleClosure ? 1.15 : 1);
       tools.push('持针器 · 缝针 · 缝线');
       if (!capsuleClosure) focus=stitch.target;
-      labels.push(tag(capsuleClosure ? '关节囊缝合' : closing ? '皮肤缝合' : '筋膜缝合',
+      labels.push(tag(capsuleClosure ? patellar?'髌旁囊缝合':'关节囊缝合' : closing ? '皮肤缝合' : '筋膜缝合',
         held[stitch.i],'left',.29,blueInk));
     }
     if (!focus) {
@@ -685,12 +701,12 @@ export function surgicalWindow(spec={}) {
     if (Math.min(p.x-p.minX,p.maxX-p.x)<=p.span*2.7+1.7) throw Error('Joint window too narrow');
     capsule=jointCapsule(root,p,spec.joint,tile);
   }
-  const draw=(capsule ? roles.slice(0,4) : roles).map((_,k)=>surface(root,cells,tile,k));
+  const draw=(capsule ? roles.slice(0,4) : roles).map((_,k)=>surface(root,cells,tile,k,spec.patellar));
   const ankle=spec.ankle;
   if (ankle && (!['outer','inner'].includes(ankle) || cells.length!==1 || capsule)) {
     throw Error('Expected one independent ankle window');
   }
-  const pose=operate(root,cells,capsule,ankle);
+  const pose=operate(root,cells,capsule,ankle,spec.patellar);
   if (ankle) {
     root.name=ankle+'-surgical-window';
     root.traverse(mesh=>{

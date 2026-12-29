@@ -200,6 +200,40 @@ function compressionGuide(root,nodes) {
   };
 }
 
+// Both halves are projected independently. No line may bridge the
+// displaced fragments even while the full limb is in view.
+function extensorGuide(root,nodes) {
+  const g=element(root,'g',{'data-extensor':'true'});
+  const segments=[0,1].map(()=>({
+    lines:['#132638',teal].map((stroke,i)=>element(g,'path',
+      {fill:'none',stroke,'stroke-width':i?2.2:4.8,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1})),
+    end:element(g,'circle',{fill:ochre,stroke:'#533826','stroke-width':1.35})
+  }));
+  const ribbon=element(g,'path',{fill:teal,'fill-opacity':.113,stroke:teal,'stroke-dasharray':'4 3','stroke-width':1.3});
+  return (shot,camera,w,h,t)=>{
+    const {chain,outline}=shot;
+    set(g,{display:chain || outline?'inline':'none'});
+    if(!chain && !outline) return;
+    const project=([id,p])=>{
+      const v=vector(p).applyMatrix4(nodes.get(id).group.matrixWorld).project(camera);
+      return [(v.x+1)*w*.5,(1-v.y)*h*.5];
+    };
+    const line=pts=>'M'+pts.map(([x,y])=>x.toFixed(2)+' '+y.toFixed(2)).join('L');
+    const show=chain ? ramp(t,.1,.94) : ramp(t,.29,.61)*(1-ramp(t,.88,1));
+    set(g,{opacity:show});
+    if(outline) set(ribbon,{d:line(outline.map(project))+'Z'});
+    set(ribbon,{visibility:outline?'visible':'hidden'});
+    for(const [i,{lines,end}] of segments.entries()) {
+      for(const l of [...lines,end]) set(l,{visibility:chain?'visible':'hidden'});
+      if(!chain) continue;
+      const points=chain[i].map(project);
+      const [cx,cy]=points.at(-1);
+      for(const l of lines) set(l,{d:line(points),'stroke-dasharray':show+' 1.1'});
+      set(end,{cx,cy,r:3.8+.58*Math.sin(5*t),opacity:ramp(t,1.64,2.58)});
+    }
+  };
+}
+
 // Labels are built once. Only projected anchors and text change per frame.
 // The right-hand fluoroscopy field has its own reserved margin.
 export function overlay(svg,nodes) {
@@ -208,6 +242,7 @@ export function overlay(svg,nodes) {
   const contour = contourGuide(group,nodes);
   const danger = deepMargin(group,nodes);
   const compression = compressionGuide(group,nodes);
+  const extension = extensorGuide(group,nodes);
   const markers = Array.from({length:4},()=>marker(group));
   const views = [cArm(svg),cArm(svg)];
   const diagram = positioning(svg);
@@ -230,6 +265,7 @@ export function overlay(svg,nodes) {
     contour(shot.contour,camera,w,h,age,shot.contrast);
     danger(shot.deepMargin,camera,w,h,age,phase);
     compression(shot.compression,camera,w,h,age/shot.seconds);
+    extension(shot,camera,w,h,shot.outline?age/shot.seconds:age);
     for (const [name,point,side,row,parent,ink=teal,after] of info.labels.slice(0,Math.min(4,max))) {
       if (after!=null && info.time<after) continue;
       const p = vector(point);

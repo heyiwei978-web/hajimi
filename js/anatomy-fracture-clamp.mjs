@@ -59,13 +59,14 @@ export function reductionClamp(parent,spec) {
   });
   const [start,near,grip,release,depart,end]=spec.interval;
   const stages=spec.stages;
-  if (stages && (stages.length<2 || new Set(stages).size!==stages.length || spec.displacement)) {
+  if (stages && (stages.length<2 || new Set(stages).size!==stages.length ||
+    (spec.displacement && !spec.closeDuringFirst))) {
     throw Error('Expected distinct stages for a clamp attached to one moving fragment');
   }
   return (shot,f,info)=>{
     // A staged clamp stays on the same cortical points between the two
     // action shots. Each side of the edit has its own local time interval.
-    const index=stages?.indexOf(shot.stage);
+    const index=stages?.indexOf(spec.keyed && shot.key || shot.stage);
     const entering=!stages || index===0;
     const leaving=!stages || index===stages.length-1;
     root.visible = (stages ? index>=0 : shot.stage===spec.stage) &&
@@ -80,15 +81,24 @@ export function reductionClamp(parent,spec) {
     let turn=0;
     if (spec.displacement) {
       const keys=spec.displacement;
-      const k=Math.max(0,keys.findLastIndex(([at])=>at<=f));
+      const phase=entering?f:1;
+      const k=Math.max(0,keys.findLastIndex(([at])=>at<=phase));
       const [a,x]=keys[k], [b,y]=keys[k+1] || keys[k];
-      const delta=.5*(a===b?x:x+(y-x)*ramp(f,a,b));
+      const delta=.5*(a===b?x:x+(y-x)*ramp(phase,a,b));
       turn=Math.asin((radius+delta/scale)/Math.hypot(pivot,radius))-Math.atan2(radius,pivot);
       root.position.addScaledVector(cross,-delta).addScaledVector(approach,
         -scale*(pivot*(1-Math.cos(turn))+radius*Math.sin(turn)));
     }
     for (const {joint,side} of levers) joint.rotation.y=-side*(open*.158+turn);
     if (!entering && !leaving) return;
+    if (spec.closeDuringFirst && leaving) {
+      if(f>=release) info.tools='克氏针留置 · 复位钳松开退出';
+      if(f>=release && distance<pivot*scale) {
+        const point=root.position.clone().addScaledVector(approach,pivot*scale);
+        info.labels=[['复位钳',point.toArray(),'right',.59,spec.anchor]];
+      }
+      return;
+    }
     // Share the last shot with the plate. Keep the wire callouts until
     // release, and restore them once the clamp clears the bone.
     if (sharedShot) {
