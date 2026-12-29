@@ -2,7 +2,7 @@
   "schema": 1,
   "base": "7477880a56c0248da9be7526601611e561cae655",
   "target": "feat/anatomy-knee",
-  "scope": "通用三维教学示意，非患者模型，全部待医学审核。结构齐全仅指区域有骨、肌、血管神经与体表教学模型，独立层缺口见 gaps。空镜号表示尚未制作。",
+  "scope": "通用三维教学示意，非患者模型，全部待医学审核。结构齐全仅指区域有骨、肌、血管神经与体表教学模型，独立层缺口见 gaps。空镜号表示尚未制作。 parts 记录盘点时的相关结构，renderedParts 记录该版实际加载的结构，含仅作投影的表面。",
   "items": [
     {
       "queue": 1,
@@ -177,7 +177,19 @@
         "血肿 0.67，骨膜翻边 0.87，旋股血管 0.92。程序化金属反射与三点光，PCF 软阴影，接触遮蔽。",
         "近景为切口深度压缩的局部放大示意，未模拟完整肢体通过肌间隙的连续通道。"
       ],
-      "preview": "/anatomy?procedure=fx-femoral-neck-cannulated-screw"
+      "preview": "/anatomy?procedure=fx-femoral-neck-cannulated-screw",
+      "renderedParts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "ARCF",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM34",
+        "UM35",
+        "SKTH"
+      ]
     },
     {
       "queue": 2,
@@ -372,6 +384,17 @@
         "小切口单独放大，深度压缩，局部肌间隙与骨面显露未延伸为连续穿过肢体的手术通道。没有模拟远端锁孔的另一个皮窗。",
         "主钉、刀片和远端锁定孔按同一空间坐标构造。完整髓腔内壁及钻除骨体积不在原来的骨模型中。",
         "冷银钢、暖灰钛与偏金刀片区分器械和内固定。实际参数见 instruments.json。"
+      ],
+      "renderedParts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM34",
+        "UM35",
+        "SKTH"
       ]
     },
     {
@@ -569,6 +592,17 @@
         "髓腔弓形轨道按标本皮质估计。导针、开口钻后两级扩髓及主钉共用坐标；曲线随行未模拟真实植入物刚度。",
         "尖头钳接触远段后轻度受压。辅助钳和远端锁定不含完整肢体软组织通道。",
         "近端局部窗口与前例一致，器械材料沿用钢色和色环，侧孔投照对准实孔轴。"
+      ],
+      "renderedParts": [
+        "UM1",
+        "UM33",
+        "UM42",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM34",
+        "UM35",
+        "SKTH"
       ]
     },
     {
@@ -711,8 +745,8 @@
           93
         ],
         "bytes": 14743,
-        "sharedBytes": 54623,
-        "netChange": 69366,
+        "sharedBytes": 54915,
+        "netChange": 69658,
         "newModelBytes": 0,
         "modelTransfer": 4494388,
         "transfer": 6180959,
@@ -720,6 +754,26 @@
         "record": "scripts/anatomy/verification/record.cjs",
         "replay": "74.95 秒。MP4 原始录屏含首尾就绪画面，76.367 秒、2291 帧，整段解码通过。",
         "tha": {
+          "fps": [
+            59.126,
+            59.396
+          ],
+          "gap": [
+            193.4,
+            153.9
+          ],
+          "pixels": [
+            1,
+            2
+          ],
+          "identical": [
+            33,
+            38
+          ],
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/tha-after-seek/"
+        },
+        "videoCheck": "桌面教学预览 2,249 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。",
+        "preSeekTHA": {
           "fps": [
             59.353,
             59.482
@@ -738,7 +792,30 @@
           ],
           "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/tha-regression/"
         },
-        "videoCheck": "桌面教学预览 2,249 帧，30 fps。操作区 850×515、−65 dB 阈值未检出连续 0.8 秒静止。"
+        "afterSeek": {
+          "fps": [
+            59.973,
+            60
+          ],
+          "maxIntervalMs": [
+            49.6,
+            23.3
+          ],
+          "bytes": 6181249,
+          "screenshots": [
+            93,
+            93
+          ],
+          "maxPixelsOver8": [
+            32,
+            11
+          ],
+          "identical": [
+            18,
+            28
+          ],
+          "evidence": "docs/anatomy-fractures/fx-tibial-plateau-plate/after-seek/"
+        }
       },
       "blockers": [
         "8 项待医学审核。植骨与否、关节面位置和排钉方向需人工核对。",
@@ -769,7 +846,17 @@
       "preview": "/anatomy?procedure=fx-tibial-plateau-plate",
       "renderNotes": [
         "保留原关节面外轮廓，外侧劈裂块和塌陷块独立。局部窗压缩深度，UM8 为半月板位置示意，UM7 仅用于最后双向投影。",
-        "第 8–13 镜另测 120 Hz 共 2,682 姿态。颗粒作为合并网格，未检查粒间自交。钢板按单一骨面塑形，未模拟永久钻道或骨刀另开窗。"
+        "第 8–13 镜另测 120 Hz 共 2,682 姿态。颗粒作为合并网格，未检查粒间自交。钢板按单一骨面塑形，未模拟永久钻道或骨刀另开窗。",
+        "离线测试发现手动拖至终点时微小浮点误差导致按钮不显示重播。共享播放器已修正，390 和 1366 两种宽度逐一拖验前四例。"
+      ],
+      "renderedParts": [
+        "UM1",
+        "UM2",
+        "UM3",
+        "UM4",
+        "UM7",
+        "UM8",
+        "SKKN"
       ]
     },
     {

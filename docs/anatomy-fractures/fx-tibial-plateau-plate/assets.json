@@ -1,7 +1,7 @@
 {
   "baseBytes": 42239633,
-  "candidateBytes": 42510697,
-  "difference": 271064,
+  "candidateBytes": 42510989,
+  "difference": 271356,
   "sharedModules": [
     {
       "file": "anatomy-fracture-bone-6920d435fcb41a77.js",
@@ -78,6 +78,6 @@
     "bytes": 14743
   },
   "procedureAllBytes": 57718,
-  "existingModuleDelta": 1354,
+  "existingModuleDelta": 1646,
   "additionalModelBytes": 0
 }
