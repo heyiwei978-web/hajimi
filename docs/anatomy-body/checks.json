@@ -11,23 +11,23 @@
     "肌肉-肌肉": {
       "tested": 77028,
       "before": 1235,
-      "after": 31,
+      "after": 18,
       "trianglesBefore": 397342,
-      "trianglesAfter": 126951
+      "trianglesAfter": 126702
     },
     "肌肉-骨骼": {
       "tested": 79779,
       "before": 1525,
-      "after": 51,
+      "after": 50,
       "trianglesBefore": 304335,
-      "trianglesAfter": 42506
+      "trianglesAfter": 42382
     },
     "肌肉-血管神经": {
       "tested": 123009,
       "before": 800,
       "after": 14,
       "trianglesBefore": 207524,
-      "trianglesAfter": 86302
+      "trianglesAfter": 86296
     },
     "管-管": {
       "tested": 48828,
@@ -59,11 +59,11 @@
     "trunk": {
       "肌肉-肌肉": {
         "before": 378,
-        "after": 8
+        "after": 3
       },
       "肌肉-骨骼": {
         "before": 659,
-        "after": 45
+        "after": 44
       },
       "肌肉-血管神经": {
         "before": 79,
@@ -77,7 +77,7 @@
     "upper": {
       "肌肉-肌肉": {
         "before": 288,
-        "after": 6
+        "after": 0
       },
       "肌肉-骨骼": {
         "before": 329,
@@ -95,7 +95,7 @@
     "head": {
       "肌肉-肌肉": {
         "before": 276,
-        "after": 17
+        "after": 15
       },
       "肌肉-骨骼": {
         "before": 167,
