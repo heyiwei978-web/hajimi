@@ -9,6 +9,7 @@ import numpy as np
 
 from atlas_geometry import BASE, KINDS, TUBES, gap, mesh, report, write_json, write_rows
 from atlas_relax import counts, metrics, scan, self_count, sizes, solve
+from atlas_tubes import fit_veins
 from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
 
@@ -134,6 +135,8 @@ def audit_body(parts, raw, models, before, rejected, dest):
                       "待医学审核"])
         if p["layer"] in TUBES:
             move = np.linalg.norm(models[k].vertices - raw[k].vertices, axis=1).max()
+            if round(float(move),6) != p.get("routeShiftMm",0) or (move and not p.get("vein")):
+                raise ValueError("Unexpected route change " + k)
             if not np.array_equal(raw[k].faces, models[k].faces):
                 raise ValueError("Route topology changed " + k)
             paths.append([k, p["stage"], p["zh"], p["en"], round(float(move), 5),
@@ -155,7 +158,7 @@ def split(parts, raw, models):
     for k, p in parts.items():
         p["bounds"] = frame(raw[k])
         pair = (p["region"], p["side"], p["layer"], p.get("depth", "all"))
-        if p["layer"] == "muscle":
+        if p["layer"] == "muscle" or p.get("routeShiftMm"):
             for version in ("source", "display"):
                 packs[pair + (version,)].append(k)
         else:
@@ -196,7 +199,7 @@ def produce(parts, raw, models, output):
                                          "license", "notice", "review", "inputs")}
     manifest.update(transform="OBJ mm (x,y,z) -> glTF metres (x,z,-y)/1000",
                     modifications="Selection, merged vertices, region grouping, bilingual labels, "
-                    "optional muscle interface fitting, estimated principal-axis shading. "
+                    "optional muscle and local venous surface fitting, estimated principal-axis shading. "
                     "No change to protected source files. Review only.",
                     parts=list(parts.values()), models=entries)
     write_json(ROOT / "manifest.json", manifest)
@@ -218,6 +221,7 @@ def build(source, archive, stages, output):
     before = scan(parts, raw)
     print("Source surface contacts", sizes(before), flush=True)
     models, rejected = solve(parts, raw, before, output / "cache")
+    fit_veins(parts, raw, models, before, EVIDENCE)
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
     produce(parts, raw, models, output)
 

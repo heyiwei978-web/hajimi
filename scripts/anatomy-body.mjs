@@ -16,13 +16,15 @@ export function regionalIndex(data, reference) {
   const byId = new Map(), inventory = new Set(), names = new Set();
   const parts = data.parts.map(part => {
     const {id, en, zh, representation, review, layer, side, region, stage, bounds,
-      depth, joint, vein, direction, sources, aliases, shapeFlags, volumeRatio} = part;
+      depth, joint, vein, direction, sources, aliases, shapeFlags, volumeRatio, routeShiftMm} = part;
     if (!/^FMA\d+$/.test(id) || !en || !zh || !representation || byId.has(id) || names.has(zh) ||
         review !== 'pending' || !layerNames.has(layer) || !stage || !region ||
         !['left','right','midline','both'].includes(side) ||
         (side === 'left' && !zh.startsWith('左')) || (side === 'right' && !zh.startsWith('右')) ||
         !sources.some(s => !s.held) || sources.some(s => !valid(s.sha256) || inventory.has(s.element)) ||
         bounds.length !== 2 || bounds.some(v => v.length !== 3 || v.some(n => !Number.isFinite(n))) ||
+        (routeShiftMm != null && (layer !== 'vessel' || vein !== true || !Number.isFinite(routeShiftMm) ||
+          routeShiftMm <= 0 || routeShiftMm > 1.5 || part.triangles !== part.displayTriangles)) ||
         (layer === 'muscle' && (!direction || Math.abs(Math.hypot(...direction)-1) > .001))) {
       throw new Error('Invalid regional part ' + id);
     }
@@ -30,7 +32,7 @@ export function regionalIndex(data, reference) {
     names.add(zh);
     for (const s of sources) inventory.add(s.element);
     return {id, en, zh, representation, layer, side, region, stage, bounds, depth, joint,
-      vein, direction, aliases, shapeFlags, volumeRatio, held: sources.some(s => s.held || s.isolatedFaces),
+      vein, direction, aliases, shapeFlags, volumeRatio, routeShiftMm, held: sources.some(s => s.held || s.isolatedFaces),
       otherRepresentations:[...new Set(sources.map(s => s.representation).filter(k => k && k !== representation))],
       elements: sources.filter(s => !s.held).map(s => s.element)};
   });
@@ -47,7 +49,8 @@ export function regionalIndex(data, reference) {
     for (const id of ids) {
       const p = byId.get(id);
       if (!p || p.layer !== layer || p.region !== region || p.side !== side || (p.depth || 'all') !== depth ||
-          (layer !== 'muscle' && version !== 'shared') ||
+          (layer !== 'muscle' && !p.routeShiftMm && version !== 'shared') ||
+          (p.routeShiftMm && version === 'shared') ||
           (layer === 'muscle' && version === 'shared' && (!entry.sameSurfaces || p.triangles !== p.displayTriangles)) ||
           seen.has(id + version) || seen.has(id + 'shared') ||
           (version === 'shared' && (seen.has(id + 'source') || seen.has(id + 'display')))) {
@@ -59,8 +62,8 @@ export function regionalIndex(data, reference) {
     if (sum !== triangles) throw new Error('Regional triangle count mismatch');
     return {sha256, bytes, packed, locality, glbBytes, layer, version, parts: ids};
   });
-  for (const {id, layer} of parts) {
-    const versions = layer === 'muscle' && !seen.has(id+'shared') ? ['display','source'] : ['shared'];
+  for (const {id, layer, routeShiftMm} of parts) {
+    const versions = (layer === 'muscle' || routeShiftMm) && !seen.has(id+'shared') ? ['display','source'] : ['shared'];
     if (versions.some(v => !seen.has(id + v))) throw new Error('Incomplete model set ' + id);
   }
   return {parts, packs, review: 'pending', credit: data.credit, license: data.license};
@@ -118,6 +121,16 @@ export function publishRegional(emit, reference) {
           !['soft','organ','dental'].includes(p.layer)) throw new Error('Invalid tissue tone ' + p.id);
       p.color = parseInt(hex,16);
       if (alpha !== 100) p.alpha = alpha;
+    }
+  }
+  if (existsSync(new URL('review-notes.json', root))) {
+    const cautions = JSON.parse(read('review-notes.json'));
+    for (const p of index.parts) {
+      if (!Object.hasOwn(cautions,p.id)) continue;
+      const note = cautions[p.id];
+      if (typeof note !== 'string' || !note.trim() || note.length > 180 ||
+          (note.match(/FJ\d+M?/g) || []).some(k => !p.elements.includes(k))) throw new Error('Invalid source note ' + p.id);
+      p.reviewNote = note;
     }
   }
   if (existsSync(new URL('alternatives.json', root))) {

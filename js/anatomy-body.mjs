@@ -217,7 +217,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   }
   $('anatomyMain').setAttribute('data-regional','');
   $('bodyBar').hidden = info.hidden = $('limits').hidden = false;
-  $('quality').setAttribute('aria-label','肌肉展示面与源面对照');
+  $('quality').setAttribute('aria-label','肌肉与局部静脉展示面和源面对照');
   $('fine').textContent = '展示面';
   $('lite').textContent = '源面';
   $('filter').placeholder = '全身搜索 · 中文、英文或 ID';
@@ -290,7 +290,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     $('fma').textContent = p.id;
     $('representation').textContent = [p.representation,...(p.otherRepresentations || [])].join(' / ');
     $('elements').textContent = p.elements.join(' · ');
-    const notes = [];
+    const notes = p.reviewNote ? [p.reviewNote] : [];
     const pair = alternatives.find(ids => ids.includes(p.id));
     if (pair) notes.push('与' + byId.get(pair.find(k => k !== p.id)).zh + '有重合面，点选目录可分别查看。');
     if (grouping.has(area.value)) notes.push('骨组含邻近参照骨，未设置运动轴。可缩小查看整块骨。');
@@ -317,7 +317,9 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       }
       notes.push('深浅分组与沿形状主轴生成的纹理仅供观察。');
     } else if (['vessel','nerve'].includes(p.layer)) {
-      notes.push('按源面显示，交会、分支及连续性待复核。');
+      if (p.routeShiftMm && mode === 'display') {
+        notes.push('静脉展示面局部让位，最大位移约 ' + p.routeShiftMm.toFixed(2) + ' mm，可切换源面。交会和连续性待复核。');
+      } else notes.push('按源面显示，交会、分支及连续性待复核。');
     }
     notes.push('BodyParts3D 4.0 · 独立坐标，不与左右腿教学模型叠加。');
     $('scope').textContent = notes.join('');
@@ -341,7 +343,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     pressed('labels',state.labels);
     pressed('fine',mode === 'display');
     pressed('lite',mode === 'source');
-    $('quality').hidden = !regional.some(p => p.layer === 'muscle');
+    $('quality').hidden = !regional.some(p => p.layer === 'muscle' || p.routeShiftMm);
     for (const button of buttons) {
       button.hidden = !regional.some(p => p.layer === button.id);
       pressed(button.id,layers.has(button.id));

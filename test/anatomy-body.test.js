@@ -137,3 +137,26 @@ test('joint membership keeps both sides and their source bones separate without 
     assert.throws(() => regionalJoints(copy,parts));
   }
 });
+
+test('only explicitly marked comparison vein records can carry bounded display-only offsets', () => {
+  if (!existsSync(file)) return;
+  const full = JSON.parse(readFileSync(file));
+  const parts = full.parts.filter(p => p.routeShiftMm != null);
+  for (const p of parts) {
+    assert.equal(p.layer,'vessel');
+    assert.equal(p.vein,true);
+    assert.equal(p.review,'pending');
+    assert.ok(p.routeShiftMm > 0 && p.routeShiftMm <= 1.5);
+    assert.equal(p.triangles,p.displayTriangles);
+    const packs = full.models.filter(m => m.parts.includes(p.id));
+    assert.deepEqual(packs.map(p => p.version).sort(),['display','source']);
+    assert.notEqual(packs[0].glbSha256,packs[1].glbSha256);
+  }
+  for (const [field, value] of [['routeShiftMm',1.51],['routeShiftMm',-1],['vein',false]]) {
+    const broken = structuredClone(full);
+    const entry = broken.parts.find(p => p.routeShiftMm) || broken.parts.find(p => p.vein);
+    entry.routeShiftMm = .1;
+    entry[field] = value;
+    assert.throws(() => regionalIndex(broken,reference));
+  }
+});
