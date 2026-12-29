@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createMonitor, normalizeReport, withMonitoring, LIMITS} from '../api/_monitoring.js';
+import vm from 'node:vm';
+import {clean as cleanText, createMonitor, normalizeReport, withMonitoring, LIMITS} from '../api/_monitoring.js';
 import {createClientErrorHandler, REPORT_BODY_LIMIT} from '../api/_client-error.js';
 import {injectReporter, REPORTER_TAG} from '../scripts/error-reporter.mjs';
 import {PUBLIC_SCRIPTS} from '../scripts/public-assets.mjs';
@@ -31,14 +32,16 @@ const post = (body, headers = {}) => ({
 
 test('上报内容逐项清理：去掉查询参数和片段、替换长数字、拒绝未知类型和伪造的 server 类型', () => {
   const clean = normalizeReport(report({message: '病历号 123456789 解析失败\n第二行', page: '/search?q=张三#top', file: 'https://evil.example/x.js'}));
-  assert.equal(clean.message, '病历号 # 解析失败 第二行');
+  assert.equal(cleanText('row 123456789 input\nsecond', LIMITS.message), 'row # input second');
+  assert.equal(clean.message, 'Error');
   assert.equal(clean.page, '/search');
   assert.equal(clean.file, '');
   assert.equal(normalizeReport(report({kind: 'server'})), null);
   assert.equal(normalizeReport(report({kind: 'debug'})), null);
   assert.equal(normalizeReport(report({message: ''})), null);
   assert.equal(normalizeReport([]), null);
-  assert.equal(normalizeReport(report({message: 'x'.repeat(5000)})).message.length, LIMITS.message);
+  assert.equal(cleanText('x'.repeat(5000), LIMITS.message).length, LIMITS.message);
+  assert.equal(normalizeReport(report({message: 'x'.repeat(5000)})).message, 'Error');
 });
 
 test('相同报错合并计数，只保留最近 100 种', async () => {
@@ -107,7 +110,9 @@ test('接口包装：5xx 和抛出的异常会被记录，正常响应不受影�
   res = response(); await unavailable(req, res); assert.equal(res.statusCode, 503);
   res = response(); await broken(req, res); assert.equal(res.statusCode, 500);
   const {entries} = await monitor.read();
-  assert.deepEqual(entries.map(e => e.message).sort(), ['HTTP 503', 'RangeError: bad # input']);
+  assert.equal(cleanText('RangeError: bad 1234567 input', LIMITS.message), 'RangeError: bad # input');
+  assert.deepEqual(entries.map(e => e.message).sort(), ['HTTP 503', 'RangeError']);
+  assert.ok(!JSON.stringify(entries).includes('bad'));
   assert.ok(entries.every(e => e.kind === 'server' && e.file === '/api/demo' && e.page === '/api/demo'));
 });
 
@@ -127,6 +132,98 @@ test('前端上报脚本不读取页面内容、输入、存储或 Cookie', () =
   }
   assert.match(source, /MAX_PER_PAGE = 5/);
   assert.match(source, /'\/api\/login-log\?feed=errors'/);
+});
+
+const marker = 'SYNTHETIC_MARKER_ONLY';
+
+test('the browser sends no exception text, stack, query or arbitrary path', () => {
+  const sent = [], listeners = {}, settings = [];
+  const window = {addEventListener(name, fn) { listeners[name] = fn; }};
+  const host = 'https://fixture.invalid';
+  const context = {window, URL, location: new URL(host + '/materials/' + marker + '?q=' + marker),
+    fetch: async (url, options) => {
+      settings.push([options.credentials, options.referrerPolicy]);
+      sent.push({url, body: JSON.parse(options.body)});
+    }};
+  vm.runInNewContext(fs.readFileSync(new URL('../js/error-report.js', import.meta.url), 'utf8'), context);
+  const event = {target: window, filename: host + '/app.js?q=' + marker, message: marker, lineno: 7, colno: 3};
+  listeners.error(event);
+  listeners.error(event);
+  listeners.error({...event, filename: 'https://other.invalid/app.js'});
+  listeners.unhandledrejection({reason: {message: marker, stack: host + '/' + marker + ':4:8'}});
+  listeners.error({target: {src: host + '/' + marker, tagName: marker}});
+  assert.deepEqual(sent.map(x => x.body.kind), ['error', 'rejection', 'resource']);
+  assert.ok(sent.every(x => x.url === '/api/login-log?feed=errors' && x.body.page === '/materials'));
+  assert.ok(settings.every(([credentials, policy]) => credentials === 'omit' && policy === 'origin'));
+  assert.equal(sent[0].body.file, '/app.js');
+  assert.equal(sent[0].body.line, 7);
+  assert.equal(sent[0].body.column, 3);
+  assert.ok(!JSON.stringify(sent).includes(marker));
+  for (const {body} of sent) assert.deepEqual(normalizeReport(body), body);
+  listeners.error({...event, lineno: Number.MAX_SAFE_INTEGER, colno: -1});
+  assert.equal(sent[3].body.line, 0);
+  assert.equal(sent[3].body.column, 0);
+  listeners.unhandledrejection({get reason() { throw new Error('must not inspect rejection'); }});
+  for (let i = 20; i < 30; i++) listeners.error({...event, lineno: i});
+  assert.equal(sent.length, 5);
+});
+
+test('public reports are filtered even when sent directly by a legacy client', async () => {
+  const storage = memoryStorage(), monitor = createMonitor({storage});
+  const handler = createClientErrorHandler(monitor);
+  const data = report({message: marker, file: '/' + marker + '.js', page: '/note/' + marker, extra: marker});
+  const req = post(data, {'user-agent': 'Windows Chrome/1 ' + marker, 'x-vercel-ip-country': marker});
+  const res = response();
+  await handler(req, res);
+  assert.equal(res.statusCode, 204);
+  assert.equal(res.body, undefined);
+  const {entries} = await monitor.read();
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].message, 'Error');
+  assert.equal(entries[0].file, '');
+  assert.equal(entries[0].page, '/note');
+  assert.equal(entries[0].country, '');
+  assert.equal(entries[0].agent, 'Windows Chrome/');
+  assert.ok(!JSON.stringify([...storage.files]).includes(marker));
+  assert.equal(normalizeReport({...data, message: {text: marker}}), null);
+  assert.equal(normalizeReport({...data, message: 'TypeError'}).message, 'TypeError');
+  await monitor.record({...data, line: 12}, req);
+  assert.equal((await monitor.read()).entries.length, 2);
+  assert.ok(!JSON.stringify([...storage.files]).includes(marker));
+});
+
+test('server errors expose only fixed metadata, including for throwing getters', async t => {
+  const log = t.mock.method(console, 'error', () => {});
+  const recorded = [];
+  const target = {async record(entry) { recorded.push(entry); }};
+  const req = {url: '/api/demo/' + marker, body: {text: marker}, headers: {}};
+  for (const failure of [new RangeError(marker), {get message() { throw new Error(marker); }}, marker]) {
+    const res = response();
+    await withMonitoring('demo', async () => { throw failure; }, target)(req, res);
+    assert.equal(res.statusCode, 500);
+    assert.deepEqual(res.body, {error: '服务器暂时出错，请稍后重试'});
+  }
+  const res = response();
+  await withMonitoring('demo', async (_, r) => r.status(503).json({error: 'busy'}), target)(req, res);
+  assert.deepEqual(res.body, {error: 'busy'});
+  assert.equal(res.statusCode, 503);
+  assert.deepEqual(recorded.map(x => x.message), ['RangeError', 'Error', 'Error', 'HTTP 503']);
+  assert.ok(recorded.every(x => x.page === '/api/demo' && x.file === '/api/demo'));
+  assert.ok(!JSON.stringify(recorded).includes(marker));
+  const logs = log.mock.calls.map(call => JSON.parse(call.arguments[0]));
+  assert.deepEqual(logs.map(x => x.status), [500, 500, 500, 503]);
+  assert.ok(logs.every(x => Number.isFinite(Date.parse(x.at)) && x.durationMs >= 0 && x.api === '/api/demo' && x.code));
+  for (const item of logs) assert.deepEqual(Object.keys(item).sort(), ['api', 'at', 'code', 'durationMs', 'status']);
+  assert.ok(!JSON.stringify(logs).includes(marker));
+});
+
+test('monitoring failures do not replace the handler response', async t => {
+  t.mock.method(console, 'error', () => { throw new Error(marker); });
+  const target = {async record() { throw new Error(marker); }};
+  const res = response();
+  await withMonitoring('demo', async (_, r) => r.status(503).json({error: 'busy'}), target)({}, res);
+  assert.equal(res.statusCode, 503);
+  assert.deepEqual(res.body, {error: 'busy'});
 });
 
 // Vercel 免费版每次部署最多 12 个函数；错误记录因此与登录记录共用 /api/login-log。
