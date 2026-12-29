@@ -1,0 +1,298 @@
+id	representation	en	zh	side	layer	region	joint	depth	aliases	elements
+FMA52740	BP8991	ethmoid	筛骨	midline	bone	skull	skull			FJ3199
+FMA52734	BP8209	frontal bone	额骨	midline	bone	skull	skull			FJ3200
+FMA52748	BP8107	mandible	下颌骨	midline	bone	skull	mandible			FJ3289
+FMA52735	BP9177	occipital bone	枕骨	midline	bone	skull	skull			FJ3309
+FMA52736	BP8498	sphenoid bone	蝶骨	midline	bone	skull	skull			FJ3394
+FMA9710	BP8776	vomer	犁骨	midline	bone	skull	skull			FJ3395
+FMA52749	BP8836	hyoid bone	舌骨	midline	bone	neck	cervical			FJ2772,FJ3201
+FMA54738	BP9034	left inferior nasal concha	左下鼻甲	left	bone	skull	skull			FJ3263
+FMA54737	BP8413	right inferior nasal concha	右下鼻甲	right	bone	skull	skull			FJ3369
+FMA53646	BP8103	left lacrimal bone	左泪骨	left	bone	skull	skull			FJ3265
+FMA53645	BP8741	right lacrimal bone	右泪骨	right	bone	skull	skull			FJ3371
+FMA53650	BP9046	left maxilla	左上颌骨	left	bone	skull	skull			FJ3269
+FMA53649	BP8309	right maxilla	右上颌骨	right	bone	skull	skull			FJ3375
+FMA53648	BP8558	left nasal bone	左鼻骨	left	bone	skull	skull			FJ3272
+FMA53647	BP9060	right nasal bone	右鼻骨	right	bone	skull	skull			FJ3378
+FMA53656	BP7930	left palatine bone	左腭骨	left	bone	skull	skull			FJ3273
+FMA53655	BP8406	right palatine bone	右腭骨	right	bone	skull	skull			FJ3379
+FMA52789	BP9209	left parietal bone	左顶骨	left	bone	skull	skull			FJ3274
+FMA52788	BP9057	right parietal bone	右顶骨	right	bone	skull	skull			FJ3380
+FMA52739	BP7991	left temporal bone	左颞骨	left	bone	skull	skull			FJ3281
+FMA52738	BP8875	right temporal bone	右颞骨	right	bone	skull	skull			FJ3386
+FMA52893	BP8495	left zygomatic bone	左颧骨	left	bone	skull	skull			FJ3287
+FMA52892	BP8777	right zygomatic bone	右颧骨	right	bone	skull	skull			FJ3392
+FMA55682	BP5440	left upper central secondary incisor tooth	左上颌中切牙（恒牙）	left	dental	skull	teeth			FJ1265
+FMA55681	BP7683	right upper central secondary incisor tooth	右上颌中切牙（恒牙）	right	dental	skull	teeth			FJ1279
+FMA55683	BP5438	left upper lateral secondary incisor tooth	左上颌侧切牙（恒牙）	left	dental	skull	teeth			FJ1266
+FMA55680	BP7747	right upper lateral secondary incisor tooth	右上颌侧切牙（恒牙）	right	dental	skull	teeth			FJ1280
+FMA55799	BP5482	left upper secondary canine tooth	左上颌尖牙（恒牙）	left	dental	skull	teeth			FJ1267
+FMA55798	BP7684	right upper secondary canine tooth	右上颌尖牙（恒牙）	right	dental	skull	teeth			FJ1281
+FMA55690	BP5468	left upper first secondary premolar tooth	左上颌第1前磨牙（恒牙）	left	dental	skull	teeth			FJ1262
+FMA55689	BP7681	right upper first secondary premolar tooth	右上颌第1前磨牙（恒牙）	right	dental	skull	teeth			FJ1277
+FMA55691	BP5466	left upper second secondary premolar tooth	左上颌第2前磨牙（恒牙）	left	dental	skull	teeth			FJ1264
+FMA55688	BP7682	right upper second secondary premolar tooth	右上颌第2前磨牙（恒牙）	right	dental	skull	teeth			FJ1278
+FMA55699	BP5455	left upper first secondary molar tooth	左上颌第1磨牙（恒牙）	left	dental	skull	teeth			FJ1261
+FMA55698	BP7680	right upper first secondary molar tooth	右上颌第1磨牙（恒牙）	right	dental	skull	teeth			FJ1276
+FMA55700	BP5453	left upper second secondary molar tooth	左上颌第2磨牙（恒牙）	left	dental	skull	teeth			FJ1263
+FMA55697	BP5452	right upper second secondary molar tooth	右上颌第2磨牙（恒牙）	right	dental	skull	teeth			FJ1275
+FMA57143	BP5447	left lower central secondary incisor tooth	左下颌中切牙（恒牙）	left	dental	skull	teeth			FJ1258
+FMA57142	BP5446	right lower central secondary incisor tooth	右下颌中切牙（恒牙）	right	dental	skull	teeth			FJ1272
+FMA57141	BP5444	left lower lateral secondary incisor tooth	左下颌侧切牙（恒牙）	left	dental	skull	teeth			FJ1259
+FMA57140	BP5443	right lower lateral secondary incisor tooth	右下颌侧切牙（恒牙）	right	dental	skull	teeth			FJ1273
+FMA55687	BP5480	left lower secondary canine tooth	左下颌尖牙（恒牙）	left	dental	skull	teeth			FJ1260
+FMA55686	BP5479	right lower secondary canine tooth	右下颌尖牙（恒牙）	right	dental	skull	teeth			FJ1274
+FMA55693	BP5472	left lower first secondary premolar tooth	左下颌第1前磨牙（恒牙）	left	dental	skull	teeth			FJ1255
+FMA55694	BP5471	right lower first secondary premolar tooth	右下颌第1前磨牙（恒牙）	right	dental	skull	teeth			FJ1269
+FMA55692	BP5475	left lower second secondary premolar tooth	左下颌第2前磨牙（恒牙）	left	dental	skull	teeth			FJ1257
+FMA55695	BP5474	right lower second secondary premolar tooth	右下颌第2前磨牙（恒牙）	right	dental	skull	teeth			FJ1271
+FMA55704	BP5462	left lower first secondary molar tooth	左下颌第1磨牙（恒牙）	left	dental	skull	teeth			FJ1254
+FMA55705	BP5461	right lower first secondary molar tooth	右下颌第1磨牙（恒牙）	right	dental	skull	teeth			FJ1268
+FMA55703	BP5459	left lower second secondary molar tooth	左下颌第2磨牙（恒牙）	left	dental	skull	teeth			FJ1256
+FMA55706	BP5458	right lower second secondary molar tooth	右下颌第2磨牙（恒牙）	right	dental	skull	teeth			FJ1270
+FMA59763	BP5633	gingiva of upper jaw	上颌牙龈	midline	soft	face				FJ1252
+FMA59764	BP5634	gingiva of lower jaw	下颌牙龈	midline	soft	face				FJ1253
+FMA59816	BP7963	lip	唇	midline	soft	face				FJ2814
+FMA52781	BP9255	external ear	双侧外耳	both	soft	face				FJ2811
+FMA52677	BP5734	left anterior ethmoidal nerve	左筛前神经	left	nerve	orbit				FJ1283
+FMA52676	BP5733	right anterior ethmoidal nerve	右筛前神经	right	nerve	orbit				FJ1333
+FMA53550	BP5704	left ciliary ganglion	左睫状神经节	left	nerve	orbit				FJ1288
+FMA53549	BP5703	right ciliary ganglion	右睫状神经节	right	nerve	orbit				FJ1339
+FMA52640	BP5717	left frontal nerve	左额神经	left	nerve	orbit				FJ1290
+FMA52639	BP5716	right frontal nerve	右额神经	right	nerve	orbit				FJ1341
+FMA52577	BP5756	inferior branch of left oculomotor nerve	左动眼神经下支	left	nerve	orbit				FJ1293
+FMA52576	BP5755	inferior branch of right oculomotor nerve	右动眼神经下支	right	nerve	orbit				FJ1344
+FMA52699	BP5728	left infratrochlear nerve	左滑车下神经	left	nerve	orbit				FJ1296
+FMA52698	BP5727	right infratrochlear nerve	右滑车下神经	right	nerve	orbit				FJ1347
+FMA52630	BP5746	left lacrimal nerve	左泪腺神经	left	nerve	orbit				FJ1300
+FMA52629	BP5745	right lacrimal nerve	右泪腺神经	right	nerve	orbit				FJ1351
+FMA52670	BP5743	left nasociliary nerve	左鼻睫神经	left	nerve	orbit				FJ1310
+FMA52669	BP5742	right nasociliary nerve	右鼻睫神经	right	nerve	orbit				FJ1361
+FMA52674	BP5731	communicating branch of left nasociliary nerve with left ciliary ganglion	左鼻睫神经与睫状神经节交通支	left	nerve	orbit				FJ1311
+FMA52673	BP5730	communicating branch of right nasociliary nerve with right ciliary ganglion	右鼻睫神经与睫状神经节交通支	right	nerve	orbit				FJ1362
+FMA52623	BP5749	left ophthalmic nerve	左眼神经	left	nerve	orbit				FJ1312
+FMA52622	BP5748	right ophthalmic nerve	右眼神经	right	nerve	orbit				FJ1363
+FMA50878	BP5709	left optic nerve	左视神经	left	nerve	orbit				FJ1313,FJ1772
+FMA50875	BP5708	right optic nerve	右视神经	right	nerve	orbit				FJ1364,FJ1819
+FMA52716	BP5724	left posterior ethmoidal nerve	左筛后神经	left	nerve	orbit				FJ1315
+FMA52715	BP5725	right posterior ethmoidal nerve	右筛后神经	right	nerve	orbit				FJ1366
+FMA82735	BP5722	left long ciliary nerve	左睫状长神经	left	nerve	orbit				FJ1318
+FMA82734	BP5721	right long ciliary nerve	右睫状长神经	right	nerve	orbit				FJ1369
+FMA52575	BP5753	superior branch of left oculomotor nerve	左动眼神经上支	left	nerve	orbit				FJ1321
+FMA52574	BP5752	superior branch of right oculomotor nerve	右动眼神经上支	right	nerve	orbit				FJ1372
+FMA52657	BP5740	left supra-orbital nerve	左眶上神经	left	nerve	orbit				FJ1325
+FMA52656	BP5739	right supra-orbital nerve	右眶上神经	right	nerve	orbit				FJ1376
+FMA52644	BP5737	left supratrochlear nerve	左滑车上神经	left	nerve	orbit				FJ1326
+FMA52643	BP5736	right supratrochlear nerve	右滑车上神经	right	nerve	orbit				FJ1377
+FMA50882	BP4696	left trochlear nerve	左滑车神经	left	nerve	orbit				FJ1330
+FMA50881	BP4695	right trochlear nerve	右滑车神经	right	nerve	orbit				FJ1381
+FMA7041	BP6623	short ciliary nerve	双侧睫状短神经	both	nerve	orbit				FJ1319,FJ1370
+FMA49051	BP4948	left inferior oblique	左眼下斜肌	left	muscle	orbit	orbit	deep		FJ1294
+FMA49050	BP4947	right inferior oblique	右眼下斜肌	right	muscle	orbit	orbit	deep		FJ1345
+FMA49047	BP4945	left inferior rectus	左眼下直肌	left	muscle	orbit	orbit	deep		FJ1295
+FMA49046	BP4944	right inferior rectus	右眼下直肌	right	muscle	orbit	orbit	deep		FJ1346
+FMA49055	BP4942	left lateral rectus	左眼外直肌	left	muscle	orbit	orbit	deep		FJ1304
+FMA49054	BP4941	right lateral rectus	右眼外直肌	right	muscle	orbit	orbit	deep		FJ1355
+FMA49049	BP4939	left levator palpebrae superioris	左上睑提肌	left	muscle	orbit	orbit	superficial		FJ1306
+FMA49048	BP4938	right levator palpebrae superioris	右上睑提肌	right	muscle	orbit	orbit	superficial		FJ1357
+FMA49057	BP4935	left medial rectus	左眼内直肌	left	muscle	orbit	orbit	deep		FJ1308
+FMA49056	BP4936	right medial rectus	右眼内直肌	right	muscle	orbit	orbit	deep		FJ1359
+FMA49053	BP4933	left superior oblique	左眼上斜肌	left	muscle	orbit	orbit	deep		FJ1322
+FMA49052	BP4932	right superior oblique	右眼上斜肌	right	muscle	orbit	orbit	deep		FJ1373
+FMA49045	BP4930	left superior rectus	左眼上直肌	left	muscle	orbit	orbit	deep		FJ1323
+FMA49044	BP4929	right superior rectus	右眼上直肌	right	muscle	orbit	orbit	deep		FJ1374
+FMA49145	BP6508	check ligament of left lateral rectus	左外直肌节制韧带	left	ligament	orbit	orbit			FJ1284
+FMA49144	BP6507	check ligament of right lateral rectus	右外直肌节制韧带	right	ligament	orbit	orbit			FJ1334
+FMA49148	BP6500	check ligament of left medial rectus	左内直肌节制韧带	left	ligament	orbit	orbit			FJ1292
+FMA49147	BP6499	check ligament of right medial rectus	右内直肌节制韧带	right	ligament	orbit	orbit			FJ1335
+FMA49073	BP6541	left common tendinous ring	左总腱环	left	tendon	orbit	orbit			FJ1291
+FMA49072	BP6540	right common tendinous ring	右总腱环	right	tendon	orbit	orbit			FJ1342
+FMA54159	BP6511	tendon of right levator palpebrae superioris	右上睑提肌腱	right	tendon	orbit	orbit			FJ1343
+FMA58840	BP6487	suspensory ligament of left lens	左晶状体悬韧带	left	ligament	orbit	orbit			FJ1320
+FMA58839	BP6488	suspensory ligament of right lens	右晶状体悬韧带	right	ligament	orbit	orbit			FJ1371
+FMA49068	BP5096	trochlea of left superior oblique	左眼上斜肌滑车	left	soft	orbit	orbit			FJ1329
+FMA49067	BP5095	trochlea of right superior oblique	右眼上斜肌滑车	right	soft	orbit	orbit			FJ1380
+FMA58300	BP5523	left choroid	左脉络膜	left	soft	orbit	orbit			FJ1285,FJ1286
+FMA58299	BP5522	right choroid	右脉络膜	right	soft	orbit	orbit			FJ1336,FJ1337
+FMA58484	BP5505	left corona ciliaris	左睫状冠	left	soft	orbit	orbit			FJ1287
+FMA58483	BP5504	right corona ciliaris	右睫状冠	right	soft	orbit	orbit			FJ1338
+FMA58240	BP6523	left cornea	左角膜	left	soft	orbit	orbit			FJ1289
+FMA58239	BP6522	right cornea	右角膜	right	soft	orbit	orbit			FJ1340
+FMA58237	BP5520	left iris	左虹膜	left	soft	orbit	orbit			FJ1297
+FMA58236	BP5519	right iris	右虹膜	right	soft	orbit	orbit			FJ1348
+FMA59583	BP5765	left lacrimal canaliculus	左泪小管	left	soft	orbit	orbit			FJ1298
+FMA59582	BP5766	right lacrimal canaliculus	右泪小管	right	soft	orbit	orbit			FJ1349
+FMA59103	BP4634	left lacrimal gland	左泪腺	left	soft	orbit	orbit			FJ1299
+FMA59102	BP4633	right lacrimal gland	右泪腺	right	soft	orbit	orbit			FJ1350
+FMA59556	BP5760	left nasolacrimal duct	左鼻泪管	left	soft	orbit	orbit			FJ1302
+FMA59555	BP5759	right nasolacrimal duct	右鼻泪管	right	soft	orbit	orbit			FJ1353
+FMA58243	BP6529	left lens	左晶状体	left	soft	orbit	orbit			FJ1305
+FMA58242	BP6530	right lens	右晶状体	right	soft	orbit	orbit			FJ1356
+FMA59546	BP5763	left lacrimal sac	左泪囊	left	soft	orbit	orbit			FJ1309
+FMA59545	BP5762	right lacrimal sac	右泪囊	right	soft	orbit	orbit			FJ1360
+FMA58608	BP5501	optic part of left retina	左视网膜视部	left	soft	orbit	orbit			FJ1316
+FMA58607	BP5500	optic part of right retina	右视网膜视部	right	soft	orbit	orbit			FJ1367
+FMA58272	BP6520	left sclera	左巩膜	left	soft	orbit	orbit			FJ1317
+FMA58271	BP6519	right sclera	右巩膜	right	soft	orbit	orbit			FJ1368
+FMA59092	BP4640	tarsal plate of left upper eyelid	左上睑板	left	soft	orbit	orbit			FJ1324
+FMA59091	BP4639	tarsal plate of right upper eyelid	右上睑板	right	soft	orbit	orbit			FJ1375
+FMA59090	BP4643	tarsal plate of left lower eyelid	左下睑板	left	soft	orbit	orbit			FJ1328
+FMA59089	BP4642	tarsal plate of right lower eyelid	右下睑板	right	soft	orbit	orbit			FJ1379
+FMA58829	BP5491	left vitreous body	左玻璃体	left	soft	orbit	orbit			FJ1331
+FMA58828	BP5490	right vitreous body	右玻璃体	right	soft	orbit	orbit			FJ1382
+FMA46293	BP7579	left digastric	左二腹肌	left	muscle	neck	cervical	superficial		FJ1555,FJ1560,FJ1578
+FMA46292	BP7592	right digastric	右二腹肌	right	muscle	neck	cervical	superficial		FJ1556,FJ1579
+FMA46327	BP7578	left geniohyoid	左颏舌骨肌	left	muscle	neck	cervical	deep		FJ1559
+FMA46326	BP4906	right geniohyoid	右颏舌骨肌	right	muscle	neck	cervical	deep		FJ1580
+FMA46310	BP7581	left longus capitis	左头长肌	left	muscle	neck	cervical	deep		FJ1561
+FMA46309	BP4703	right longus capitis	右头长肌	right	muscle	neck	cervical	deep		FJ1582
+FMA46322	BP7582	left mylohyoid	左下颌舌骨肌	left	muscle	neck	cervical	deep		FJ1562
+FMA46321	BP4904	right mylohyoid	右下颌舌骨肌	right	muscle	neck	cervical	deep		FJ1583
+FMA32537	BP7583	left obliquus capitis inferior	左头下斜肌	left	muscle	neck	cervical	deep		FJ1563
+FMA32536	BP4740	right obliquus capitis inferior	右头下斜肌	right	muscle	neck	cervical	deep		FJ1584
+FMA32535	BP7584	left obliquus capitis superior	左头上斜肌	left	muscle	neck	cervical	deep		FJ1564
+FMA32534	BP4738	right obliquus capitis superior	右头上斜肌	right	muscle	neck	cervical	deep		FJ1585
+FMA13349	BP7585	left omohyoid	左肩胛舌骨肌	left	muscle	neck	cervical	superficial		FJ1565
+FMA13348	BP4915	right omohyoid	右肩胛舌骨肌	right	muscle	neck	cervical	superficial		FJ1586
+FMA45740	BP7577	left platysma	左颈阔肌	left	muscle	neck	cervical	superficial		FJ1558
+FMA45739	BP4912	right platysma	右颈阔肌	right	muscle	neck	cervical	superficial		FJ1587
+FMA46314	BP7586	left rectus capitis anterior	左头前直肌	left	muscle	neck	cervical	deep		FJ1566
+FMA46313	BP4708	right rectus capitis anterior	右头前直肌	right	muscle	neck	cervical	deep		FJ1588
+FMA32531	BP7587	left rectus capitis posterior major	左头后大直肌	left	muscle	neck	cervical	deep		FJ1567
+FMA32530	BP4736	right rectus capitis posterior major	右头后大直肌	right	muscle	neck	cervical	deep		FJ1589
+FMA32533	BP7588	left rectus capitis posterior minor	左头后小直肌	left	muscle	neck	cervical	deep		FJ1568
+FMA32532	BP4734	right rectus capitis posterior minor	右头后小直肌	right	muscle	neck	cervical	deep		FJ1590
+FMA46318	BP7589	left rectus capitis lateralis	左头侧直肌	left	muscle	neck	cervical	deep		FJ1569
+FMA46317	BP4706	right rectus capitis lateralis	右头侧直肌	right	muscle	neck	cervical	deep		FJ1591
+FMA13393	BP7590	left scalenus anterior	左前斜角肌	left	muscle	neck	cervical	deep		FJ1570
+FMA13392	BP4880	right scalenus anterior	右前斜角肌	right	muscle	neck	cervical	deep		FJ1592
+FMA13391	BP7591	left scalenus medius	左中斜角肌	left	muscle	neck	cervical	deep		FJ1571
+FMA13390	BP4878	right scalenus medius	右中斜角肌	right	muscle	neck	cervical	deep		FJ1593
+FMA13389	BP4876	left scalenus posterior	左后斜角肌	left	muscle	neck	cervical	deep		FJ1572
+FMA13388	BP4875	right scalenus posterior	右后斜角肌	right	muscle	neck	cervical	deep		FJ1594
+FMA13409	BP4910	left sternocleidomastoid	左胸锁乳突肌	left	muscle	neck	cervical	superficial		FJ1573
+FMA13408	BP4909	right sternocleidomastoid	右胸锁乳突肌	right	muscle	neck	cervical	superficial		FJ1595
+FMA13347	BP4918	left sternohyoid	左胸骨舌骨肌	left	muscle	neck	cervical	superficial		FJ1574
+FMA13346	BP4917	right sternohyoid	右胸骨舌骨肌	right	muscle	neck	cervical	superficial		FJ1596
+FMA13351	BP4924	left sternothyroid	左胸骨甲状肌	left	muscle	neck	cervical	deep		FJ1575
+FMA13350	BP4923	right sternothyroid	右胸骨甲状肌	right	muscle	neck	cervical	deep		FJ1597
+FMA45827	BP4902	left stylohyoid	左茎突舌骨肌	left	muscle	neck	cervical	superficial		FJ1576
+FMA45826	BP4901	right stylohyoid	右茎突舌骨肌	right	muscle	neck	cervical	superficial		FJ1598
+FMA13353	BP4921	left thyrohyoid	左甲状舌骨肌	left	muscle	neck	cervical	deep		FJ1577
+FMA13352	BP4920	right thyrohyoid	右甲状舌骨肌	right	muscle	neck	cervical	deep		FJ1599
+FMA46288	BP7685	inferior oblique part of left longus colli	左颈长肌下斜部	left	muscle	neck	cervical	deep		FJ1557
+FMA46284	BP5595	superior oblique part of left longus colli	左颈长肌上斜部	left	muscle	neck	cervical	deep		FJ1600
+FMA46286	BP5593	vertical intermediate part of left longus colli	左颈长肌垂直中间部	left	muscle	neck	cervical	deep		FJ1601
+FMA258850	BP6514	right intermediate tendon	右中间腱（原名未注明所属肌）	right	tendon	neck	cervical			FJ1581
+FMA46702	BP8440	left genioglossus	左颏舌肌	left	muscle	throat	pharynx	deep		FJ2738
+FMA46698	BP8513	right genioglossus	右颏舌肌	right	muscle	throat	pharynx	deep		FJ2750
+FMA46704	BP9231	left hyoglossus	左舌骨舌肌	left	muscle	throat	pharynx	deep		FJ2739
+FMA46703	BP8076	right hyoglossus	右舌骨舌肌	right	muscle	throat	pharynx	deep		FJ2751
+FMA46636	BP9205	left inferior pharyngeal constrictor	左咽下缩肌	left	muscle	throat	pharynx	deep		FJ2740
+FMA46635	BP8063	right inferior pharyngeal constrictor	右咽下缩肌	right	muscle	throat	pharynx	deep		FJ2752
+FMA46729	BP8365	left levator veli palatini	左腭帆提肌	left	muscle	throat	pharynx	deep		FJ2741
+FMA46728	BP9032	right levator veli palatini	右腭帆提肌	right	muscle	throat	pharynx	deep		FJ2753
+FMA46672	BP8733	left palatopharyngeus	左腭咽肌	left	muscle	throat	pharynx	deep		FJ2743
+FMA46671	BP8607	right palatopharyngeus	右腭咽肌	right	muscle	throat	pharynx	deep		FJ2755
+FMA46670	BP9270	left salpingopharyngeus	左咽鼓管咽肌	left	muscle	throat	pharynx	deep		FJ2745
+FMA46669	BP8983	right salpingopharyngeus	右咽鼓管咽肌	right	muscle	throat	pharynx	deep		FJ2757
+FMA46668	BP9122	left stylopharyngeus	左茎突咽肌	left	muscle	throat	pharynx	deep		FJ2746
+FMA46667	BP9164	right stylopharyngeus	右茎突咽肌	right	muscle	throat	pharynx	deep		FJ2758
+FMA46632	BP8791	left superior pharyngeal constrictor	左咽上缩肌	left	muscle	throat	pharynx	deep		FJ2747
+FMA46631	BP8635	right superior pharyngeal constrictor	右咽上缩肌	right	muscle	throat	pharynx	deep		FJ2759
+FMA46732	BP9103	left tensor veli palatini	左腭帆张肌	left	muscle	throat	pharynx	deep		FJ2748
+FMA46731	BP8501	right tensor veli palatini	右腭帆张肌	right	muscle	throat	pharynx	deep		FJ2760
+FMA46733	BP9142	uvular muscle	悬雍垂肌	midline	muscle	throat	pharynx	deep		FJ2762
+FMA46605	BP9219	left aryepiglotticus	左杓会厌肌	left	muscle	throat	larynx	deep		FJ2774
+FMA46604	BP8570	right aryepiglotticus	右杓会厌肌	right	muscle	throat	larynx	deep		FJ2791
+FMA46581	BP8828	left lateral crico-arytenoid	左环杓侧肌	left	muscle	throat	larynx	deep		FJ2778
+FMA46580	BP8618	right lateral crico-arytenoid	右环杓侧肌	right	muscle	throat	larynx	deep		FJ2796
+FMA46585	BP8893	left oblique arytenoid	左杓斜肌	left	muscle	throat	larynx	deep		FJ2780
+FMA46584	BP9152	right oblique arytenoid	右杓斜肌	right	muscle	throat	larynx	deep		FJ2798
+FMA46614	BP8175	oblique part of left cricothyroid	左环甲肌斜部	left	muscle	throat	larynx	deep		FJ2781
+FMA46613	BP9077	oblique part of right cricothyroid	右环甲肌斜部	right	muscle	throat	larynx	deep		FJ2799
+FMA46578	BP7822	left posterior crico-arytenoid	左环杓后肌	left	muscle	throat	larynx	deep		FJ2782
+FMA46577	BP8360	right posterior crico-arytenoid	右环杓后肌	right	muscle	throat	larynx	deep		FJ2800
+FMA46612	BP8529	straight part of left cricothyroid	左环甲肌直部	left	muscle	throat	larynx	deep		FJ2783
+FMA46611	BP8055	straight part of right cricothyroid	右环甲肌直部	right	muscle	throat	larynx	deep		FJ2801
+FMA46590	BP7801	left thyro-arytenoid	左甲杓肌	left	muscle	throat	larynx	deep		FJ2784,FJ2785
+FMA46589	BP7867	right thyro-arytenoid	右甲杓肌	right	muscle	throat	larynx	deep		FJ2802,FJ2803
+FMA46593	BP9223	left vocalis	左声带肌	left	muscle	throat	larynx	deep		FJ2788
+FMA46592	BP8173	right vocalis	右声带肌	right	muscle	throat	larynx	deep		FJ2806
+FMA46582	BP8905	transverse arytenoid	杓横肌	midline	muscle	throat	larynx	deep		FJ2809
+FMA72311	BP8289	left stylohyoid ligament	左茎突舌骨韧带	left	ligament	throat	pharynx			FJ2763
+FMA72309	BP8422	right stylohyoid ligament	右茎突舌骨韧带	right	ligament	throat	pharynx			FJ2764
+FMA55227	BP9140	hyo-epiglottic ligament	舌骨会厌韧带	midline	ligament	throat	larynx			FJ2771
+FMA55237	BP8581	median cricothyroid ligament	环甲正中韧带	midline	ligament	throat	larynx			FJ2789
+FMA55138	BP8311	median thyrohyoid ligament	甲状舌骨正中韧带	midline	ligament	throat	larynx			FJ2790
+FMA55141	BP8424	left lateral thyrohyoid ligament	左甲状舌骨外侧韧带	left	ligament	throat	larynx			FJ2779
+FMA55140	BP8164	right lateral thyrohyoid ligament	右甲状舌骨外侧韧带	right	ligament	throat	larynx			FJ2797
+FMA55246	BP8188	left vocal ligament	左声韧带	left	ligament	throat	larynx			FJ2787
+FMA55245	BP9026	right vocal ligament	右声韧带	right	ligament	throat	larynx			FJ2805
+FMA55230	BP8292	thyro-epiglottic ligament	甲状会厌韧带	midline	ligament	throat	larynx			FJ2807
+FMA55252	BP8870	left conus elasticus	左弹性圆锥	left	membrane	throat	larynx			FJ2777
+FMA55251	BP8425	right conus elasticus	右弹性圆锥	right	membrane	throat	larynx			FJ2794
+FMA55134	BP8736	left thyrohyoid membrane	左甲状舌骨膜	left	membrane	throat	larynx			FJ2786
+FMA55133	BP8304	right thyrohyoid membrane	右甲状舌骨膜	right	membrane	throat	larynx			FJ2804
+FMA55077	BP8947	pharyngeal raphe	咽缝	midline	fascia	throat	pharynx			FJ2749
+FMA55620	BP8235	left pterygomandibular raphe	左翼下颌缝	left	fascia	throat	pharynx			FJ2744
+FMA55619	BP8688	right pterygomandibular raphe	右翼下颌缝	right	fascia	throat	pharynx			FJ2756
+FMA54640	BP9090	tongue	舌	midline	soft	throat	pharynx			FJ2761
+FMA59805	BP8714	left sublingual gland	左舌下腺	left	soft	throat	pharynx			FJ2765
+FMA59804	BP8380	right sublingual gland	右舌下腺	right	soft	throat	pharynx			FJ2767
+FMA59803	BP9232	left submandibular gland	左下颌下腺	left	soft	throat	pharynx			FJ2766
+FMA59802	BP9147	right submandibular gland	右下颌下腺	right	soft	throat	pharynx			FJ2768
+FMA9615	BP9117	cricoid cartilage	环状软骨	midline	cartilage	throat	larynx			FJ2440,FJ2769
+FMA55130	BP9263	epiglottis	会厌	midline	soft	throat	larynx			FJ2770
+FMA55114	BP8314	left arytenoid cartilage	左杓状软骨	left	cartilage	throat	larynx			FJ2775
+FMA55113	BP9249	right arytenoid cartilage	右杓状软骨	right	cartilage	throat	larynx			FJ2792
+FMA55116	BP8097	left corniculate cartilage	左小角软骨	left	cartilage	throat	larynx			FJ2776
+FMA55115	BP8670	right corniculate cartilage	右小角软骨	right	cartilage	throat	larynx			FJ2793
+FMA55118	BP8764	left cuneiform cartilage	左楔状软骨	left	cartilage	throat	larynx			FJ2773
+FMA55117	BP9068	right cuneiform cartilage	右楔状软骨	right	cartilage	throat	larynx			FJ2795
+FMA55099	BP7901	thyroid cartilage	甲状软骨	midline	cartilage	throat	larynx			FJ2808
+FMA4058	BP10326	left common carotid artery	左颈总动脉	left	vessel	neck				FJ3483
+FMA3941	BP10288	right common carotid artery	右颈总动脉	right	vessel	neck				FJ3564
+FMA4762	BP10367	left internal jugular vein	左颈内静脉	left	vessel	neck				FJ3485
+FMA4754	BP10334	right internal jugular vein	右颈内静脉	right	vessel	neck				FJ3585
+FMA4062	BP8900	left internal carotid artery	左颈内动脉	left	vessel	neck				FJ1682M
+FMA3949	BP7618	right internal carotid artery	右颈内动脉	right	vessel	neck				FJ1682
+FMA4066	BP8812	left vertebral artery	左椎动脉	left	vessel	neck				FJ1725M
+FMA3958	BP7644	right vertebral artery	右椎动脉	right	vessel	neck				FJ1725
+FMA10680	BP6215	left inferior thyroid artery	左甲状腺下动脉	left	vessel	neck				FJ2210
+FMA10697	BP6214	right inferior thyroid artery	右甲状腺下动脉	right	vessel	neck				FJ2209
+FMA4086	BP6421	left costocervical trunk	左肋颈干	left	vessel	neck				FJ2224
+FMA5039	BP6420	right costocervical trunk	右肋颈干	right	vessel	neck				FJ2276
+FMA4134	BP6333	left deep cervical artery	左颈深动脉	left	vessel	neck				FJ2226
+FMA10660	BP6332	right deep cervical artery	右颈深动脉	right	vessel	neck				FJ2278
+FMA4084	BP6418	left thyrocervical trunk	左甲状颈干	left	vessel	neck				FJ2255
+FMA3992	BP6417	right thyrocervical trunk	右甲状颈干	right	vessel	neck				FJ2307
+FMA10683	BP6209	left superficial cervical artery	左颈浅动脉	left	vessel	neck				FJ2256
+FMA10700	BP6208	right superficial cervical artery	右颈浅动脉	right	vessel	neck				FJ2308
+FMA10682	BP6205	left transverse cervical artery	左颈横动脉	left	vessel	neck				FJ2257
+FMA10699	BP6204	right transverse cervical artery	右颈横动脉	right	vessel	neck				FJ2309
+FMA49870	BP9113	left ophthalmic artery	左眼动脉	left	vessel	orbit				FJ1695M
+FMA49869	BP7629	right ophthalmic artery	右眼动脉	right	vessel	orbit				FJ1695
+FMA50030	BP10236	left anterior cerebral artery	左大脑前动脉	left	vessel	cranial				FJ1654M
+FMA50029	BP8702	right anterior cerebral artery	右大脑前动脉	right	vessel	cranial				FJ1654
+FMA50169	BP6365	anterior communicating artery	前交通动脉	midline	vessel	cranial				FJ1655
+FMA50367	BP8591	sphenoid part of left middle cerebral artery	左大脑中动脉蝶骨段	left	vessel	cranial				FJ1692M
+FMA50366	BP7627	sphenoid part of right middle cerebral artery	右大脑中动脉蝶骨段	right	vessel	cranial				FJ1692
+FMA50370	BP10240	insular part of left middle cerebral artery	左大脑中动脉岛叶段	left	vessel	cranial				FJ1660M,FJ1694M
+FMA50369	BP8974	insular part of right middle cerebral artery	右大脑中动脉岛叶段	right	vessel	cranial				FJ1660,FJ1694
+FMA50542	BP6340	basilar artery	基底动脉	midline	vessel	cranial				FJ1672,FJ1844
+FMA50086	BP8194	left posterior communicating artery	左后交通动脉	left	vessel	cranial				FJ1713M
+FMA50085	BP7634	right posterior communicating artery	右后交通动脉	right	vessel	cranial				FJ1713
+FMA50642	BP7835	postcommunicating part of left posterior cerebral artery	左大脑后动脉交通后段	left	vessel	cranial				FJ1714M
+FMA50641	BP7635	postcommunicating part of right posterior cerebral artery	右大脑后动脉交通后段	right	vessel	cranial				FJ1714
+FMA50640	BP7976	precommunicating part of left posterior cerebral artery	左大脑后动脉交通前段	left	vessel	cranial				FJ1723M
+FMA50639	BP7642	precommunicating part of right posterior cerebral artery	右大脑后动脉交通前段	right	vessel	cranial				FJ1723
+FMA50575	BP9290	left superior cerebellar artery	左小脑上动脉	left	vessel	cranial				FJ1726M
+FMA50574	BP7645	right superior cerebellar artery	右小脑上动脉	right	vessel	cranial				FJ1726
+FMA50520	BP7796	left posterior inferior cerebellar artery	左小脑后下动脉	left	vessel	cranial				FJ1700M,FJ1701M,FJ1702M,FJ1703M,FJ1704M,FJ1705M,FJ1706M,FJ1707M,FJ1708M,FJ1709M,FJ1710M,FJ1711M,FJ1715M
+FMA50519	BP7632	right posterior inferior cerebellar artery	右小脑后下动脉	right	vessel	cranial				FJ1700,FJ1701,FJ1702,FJ1703,FJ1704,FJ1705,FJ1706,FJ1707,FJ1708,FJ1709,FJ1710,FJ1711,FJ1715
+FMA59506	BP8231	left major alar cartilage	左大翼软骨	left	cartilage	face	nose			FJ2555
+FMA59505	BP8269	right major alar cartilage	右大翼软骨	right	cartilage	face	nose			FJ2554
+FMA59513	BP8535	left lateral nasal cartilage	左鼻外侧软骨	left	cartilage	face	nose			FJ2556
+FMA59512	BP8196	right lateral nasal cartilage	右鼻外侧软骨	right	cartilage	face	nose			FJ2558
+FMA59503	BP8657	septal nasal cartilage	鼻中隔软骨	midline	cartilage	face	nose			FJ2557

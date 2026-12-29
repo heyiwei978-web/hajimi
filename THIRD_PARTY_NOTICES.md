@@ -138,3 +138,32 @@ include adapted BodyParts3D 3.0 toe templates, estimated paths and tissue interf
 The [skin envelope](content/anatomy/context/skin.json) is estimated.
 The left teaching view and its screenshots reflect those surfaces in the sagittal
 plane, using separate display IDs. They provide no independent left-side measurements.
+
+## Regional BodyParts3D anatomy studies
+
+BodyParts3D, © The Database Center for Life Science licensed under
+[CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The [4.0 IS-A release](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)
+supplies the [regional source manifest](content/anatomy/body/manifest.json).
+The regional selection includes the pelvis, pelvic floor, lower limbs, spine, thoracic cage,
+shoulder girdle, back, abdominal wall, both upper limbs including hands,
+skull, teeth, orbits, external nasal cartilage, throat, neck, named vessels
+and nerves, the skin envelope, brain, ventricular system, ocular structures,
+and separate cardiac, airway, digestive and urinary structures.
+The in-browser views, review bundles and screenshots include bilingual indexing,
+coordinate and unit conversion, vertex merging, exclusion of flagged fragments,
+lossless GLB transport, separate muscle-interface derivatives, bounded local
+adjustments to selected venous surfaces, shape-based illustrative fibre directions
+and surface styling. Source and display versions share the same FMA identifiers. This release does not imply endorsement
+or clinical validation by the authors or the database.
+
+The separate [3.0 comparison](content/anatomy/body/comparison/manifest.json)
+uses the [20110915 OBJ archive](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html)
+already referenced by the toe templates. Attribution for these meshes and their
+screenshots is BodyParts3D, © The Database Center for Life Science, under the
+[current CC BY 4.0 terms](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
+Changes include region and tissue selection, coordinate conversion, merged
+vertices, selective simplification for the web, display-only adjustments of
+muscle surfaces, bilingual labels, materials and shading. The web reference
+is distinct from both the source archive and the adjusted surface. The two
+releases are rendered separately without cross-release registration.
