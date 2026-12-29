@@ -1,0 +1,51 @@
+{
+  "stats": {
+    "tested": 48828,
+    "before": 591,
+    "after": 582,
+    "nestedBefore": 4,
+    "nestedAfter": 3,
+    "newNested": 0,
+    "pairsWithNested": 3,
+    "noSurfaceCrossing": 0,
+    "solidTested": 503,
+    "largerOverlap": 1
+  },
+  "categories": {
+    "动脉-动脉": 280,
+    "动脉-静脉": 102,
+    "静脉-静脉": 142,
+    "动脉-神经": 6,
+    "神经-神经": 52
+  },
+  "moved": [
+    "FMA4944",
+    "FMA77954",
+    "FMA77955",
+    "FMA85100",
+    "FMA85101",
+    "FMA85102",
+    "FMA85103"
+  ],
+  "noSolid": [
+    "FMA10951",
+    "FMA18886",
+    "FMA18887",
+    "FMA18888",
+    "FMA22685",
+    "FMA22687",
+    "FMA22777",
+    "FMA22778",
+    "FMA22920",
+    "FMA22921",
+    "FMA44336",
+    "FMA44337",
+    "FMA44885",
+    "FMA44886",
+    "FMA50519",
+    "FMA50520",
+    "FMA50542",
+    "FMA63822",
+    "FMA70839"
+  ]
+}
