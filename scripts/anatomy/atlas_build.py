@@ -12,6 +12,7 @@ from atlas_relax import counts, metrics, scan, self_count, sizes, solve
 from atlas_tubes import fit_veins
 from atlas_refine import refine_fixed
 from atlas_restore import recover
+from atlas_thorax import fit_ribs
 from atlas_mutual import refine_mutual
 from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
@@ -180,7 +181,7 @@ def split(parts, raw, models):
             yield label, group, meshset
 
 
-def produce(parts, raw, models, output, root=ROOT, origin=REFERENCE):
+def produce(parts, raw, models, output, root=ROOT, origin=REFERENCE, *, candidate=None):
     output.mkdir(exist_ok=True, parents=True)
     plan = []
     comparison = root != ROOT
@@ -217,7 +218,7 @@ def produce(parts, raw, models, output, root=ROOT, origin=REFERENCE):
         manifest["modifications"] = ("Independent release, selected OBJ surfaces, merged vertices, checked "
                                      "web simplification, bilingual labels, optional display-only muscle "
                                      "interface adjustments and illustrative principal-axis shading.")
-    write_json(root / "manifest.json", manifest)
+    write_json((candidate or root) / "manifest.json", manifest)
     print("Archive", len(parts), len(entries), sum(e["bytes"] for e in entries), flush=True)
 
 
@@ -240,6 +241,7 @@ def build(source, archive, stages, output):
     refine_fixed(parts, raw, models, rejected, EVIDENCE)
     recover(parts, raw, models, EVIDENCE)
     refine_mutual(parts, raw, models, rejected, EVIDENCE)
+    fit_ribs(parts, raw, models, rejected, EVIDENCE)
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
     produce(parts, raw, models, output)
 
