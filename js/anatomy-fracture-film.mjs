@@ -1,5 +1,11 @@
 import * as T from 'three';
-import {unit, vector} from './anatomy-fracture-bone.mjs';
+import {ramp, unit, vector} from './anatomy-fracture-bone.mjs';
+
+export function projectionAxis(view,fraction) {
+  const end=unit(view.axis);
+  if (!view.approach) return end;
+  return unit(view.approach).lerp(end,ramp(fraction,...view.align)).normalize();
+}
 
 // These are orthographic projections, not simulated clinical measurements.
 // Every instrument and fragment reuses the geometry and world transform of
@@ -107,7 +113,7 @@ export function fluoroscope(renderer,scene,spec,outlines) {
       }`
   });
   output.add(new T.Mesh(new T.PlaneGeometry(2,2),film));
-  return (mode,alpha,w,h,region)=>{
+  return (mode,alpha,w,h,region,fraction=1)=>{
     if (!mode || alpha<=.001) return [];
     sync();
     const area = region ? spec.regions[region] : spec;
@@ -125,7 +131,7 @@ export function fluoroscope(renderer,scene,spec,outlines) {
     for (const [i,view] of views.entries()) {
       const span = (view.span || area.span)/2;
       Object.assign(camera,{left:-span,right:span,bottom:-span,top:span});
-      camera.position.copy(unit(view.axis)).multiplyScalar(1600).add(focus);
+      camera.position.copy(projectionAxis(view,fraction)).multiplyScalar(1600).add(focus);
       camera.up.copy(unit(view.up || [0,1,0]));
       camera.lookAt(focus);
       camera.updateProjectionMatrix();
@@ -137,7 +143,8 @@ export function fluoroscope(renderer,scene,spec,outlines) {
       const y = Math.round(top+i*(diameter+9));
       renderer.setViewport(x,h-y-diameter,diameter,diameter);
       renderer.render(output,screen);
-      badges.push({title:view.title,x,y,diameter});
+      const title = view.align && fraction<view.align[1] ? '调整投照' : view.title;
+      badges.push({title,x,y,diameter});
     }
     renderer.setViewport(0,0,w,h);
     renderer.autoClear = auto;

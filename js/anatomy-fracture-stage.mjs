@@ -204,7 +204,7 @@ export async function createStage(board,model,canvas,svg,signal,ui) {
     const enter = same(prev) ? 1 : ramp(age,.18,.6);
     const leave = same(shots[i+1]) ? 1 : 1-ramp(age,shot.seconds-.24,shot.seconds);
     const level = enter*leave;
-    const plates = screen(shot.projection,level,w,h,shot.region);
+    const plates = screen(shot.projection,level,w,h,shot.region,fraction);
     const fade = playing ? ramp(age,wipe?.51:.05,wipe?.81:.34)*
       (i===shots.length-1?1:1-ramp(age,shot.seconds-.16,shot.seconds)) : 1;
     mark(shot,info,camera,w,h,plates,level,fade,board);

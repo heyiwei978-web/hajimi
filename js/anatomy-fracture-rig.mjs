@@ -5,6 +5,7 @@ import {screwSystem} from './anatomy-fracture-screws.mjs';
 import {surgicalWindow} from './anatomy-fracture-window.mjs';
 import {reamingSystem} from './anatomy-fracture-ream.mjs';
 import {nailSystem} from './anatomy-fracture-nail.mjs';
+import {reductionClamp} from './anatomy-fracture-clamp.mjs';
 
 const rad = Math.PI/180;
 const mix = (a,b,x) => a+(b-a)*x;
@@ -112,7 +113,10 @@ function flesh(parent, cut, spec, groups, clock) {
       const p = at.clone().addScaledVector(cut.u,(i-1)*radius*.76).addScaledVector(cut.a,(i-.5)*.95);
       left.copy(p).applyMatrix4(groups[0].matrixWorld);
       right.copy(p).applyMatrix4(groups[1].matrixWorld);
-      m.position.lerpVectors(left,right,.5);
+      m.position.lerpVectors(left,right,spec.effects.bias ?? .5);
+      if (spec.effects.offset) {
+        m.position.addScaledVector(vector(spec.effects.offset),ramp(left.distanceTo(right),9,25));
+      }
       const w = Math.min(radius*(i===1?1:.76)*strength,.18*left.distanceTo(right));
       m.scale.set(w*1.13,w*.72,w*.96);
     });
@@ -213,6 +217,7 @@ export function fractureRig(board,sources) {
     trackSurfaces.push({mesh,times,spec:b});
   }
   const motion = fx.motions.map(m=>rigidMotion(nodes.get(m.id).group,m,clock));
+  const clamps = (fx.clamps || []).map(s=>reductionClamp(nodes.get(s.anchor).group,s));
   const field = fx.window && fieldFor(fx.window,nodes);
   const screws = fx.screws && screwSystem(fx.screws);
   if (screws) scene.add(screws.root);
@@ -250,6 +255,9 @@ export function fractureRig(board,sources) {
       }
     }
     let info = {labels:shot.labels,tools:shot.tools || ''};
+    const cue = shot.cues?.findLast(([at])=>fraction>=at);
+    if (cue) info.tools = cue[1];
+    for (const apply of clamps) apply(shot,fraction,info);
     if (traction) traction(shot.position?fraction:0);
     if (screws) {
       const phase = i<first ? 'idle' : i>last ? 'locked' : shot.stage;

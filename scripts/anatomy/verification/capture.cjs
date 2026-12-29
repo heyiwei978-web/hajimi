@@ -82,6 +82,10 @@ function plan(board) {
       fractions.forEach(f=>q(f,'p'+Math.round(f*1000)));
       continue;
     }
+    for (const [f,reason] of s.inspections || []) {
+      if (!(f>0 && f<1) || !/^[a-z-]+$/.test(reason)) throw Error('Invalid inspection marker');
+      q(f,reason);
+    }
     const text = [s.title,s.action,s.chapter,s.phase,s.kind,s.step,s.second?.title].join(' ');
     const cut = s.window || s.exposure!==undefined || /切开|切口|显露|分层|筋膜|分离肌|皮缘|牵开|incision|exposure|fascia|skin|approach|retract|closure/i.test(text);
     const active = /复位|牵引|对位|加压|置入|打入|植入|进钉|钻|测深|导针|克氏针|螺钉|锁定|拧|钢板|钢丝|固定针|连接杆|夹持|reduce|reduction|fixation|insert|implant|screw|drill|wire|plate|lock|nail|traction/i.test(text);

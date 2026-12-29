@@ -1,7 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {Box3,Vector3} from 'three';
+import {readFileSync} from 'node:fs';
+import {Box3,DoubleSide,Mesh,MeshBasicMaterial,Raycaster,Vector3} from 'three';
 import {nailFeed,nailOffset,reamingSystem} from '../js/anatomy-fracture-ream.mjs';
+import {nailPath} from '../js/anatomy-fracture-imn.mjs';
 
 const spec={origin:[-54.014331,80.394109,-33.066879],axis:[.03582808,-.98527218,.1671977],length:161};
 const at=(root,key)=>root.getObjectByName('pfna-'+key);
@@ -182,4 +184,110 @@ test('按时间直接拖动、回退与逐镜播放得到同样的器械姿态�
   assert.throws(()=>update('unknown',.5));
   assert.throws(()=>update('nail',NaN));
   assert.throws(()=>reamingSystem({...spec,axis:[0,0,0]}));
+});
+
+const board=new URL('../content/anatomy/fractures/fx-femoral-shaft-imn.json',import.meta.url);
+const {fx:shaft}=JSON.parse(readFileSync(board,'utf8'));
+const path=nailPath(shaft.nail);
+const imn=(root,key)=>root.getObjectByName('imn-'+key);
+const vertex=(mesh,i)=>new Vector3().fromBufferAttribute(mesh.geometry.attributes.position,i)
+  .applyMatrix4(mesh.matrixWorld);
+
+test('股骨干开口留在近端，长导针和两级扩髓钻先后越过原始分割面，跟踪点随弓形路径',()=>{
+  const {root,update}=reamingSystem(shaft.nail);
+  const section=shaft.cuts[0];
+  const center=new Vector3(...section.at),normal=new Vector3(...section.normal).normalize();
+  const side=p=>p.clone().sub(center).dot(normal);
+  const opener=imn(root,'opener-cut');
+  update('open',.58);
+  assert.ok(side(vertex(opener,opener.geometry.attributes.position.count-1))>100);
+  const wire=imn(root,'guide-wire');
+  const tipIndex=wire.geometry.attributes.position.count-1;
+  for (const f of [.31,.49,.56,.79,.82,1]) {
+    const {focus}=update('guide',f);
+    const tip=vertex(wire,tipIndex);
+    near(tip.distanceTo(path.point(wire.parent.position.z)),0,.0001);
+    near(new Vector3(...focus).distanceTo(path.point(wire.parent.position.z*.94)),0);
+    assert.ok(f<.5 ? side(tip)>0 : side(tip)<0);
+  }
+  for (const [stage,name] of [['reamSmall','ream-small-cut'],['reamLarge','ream-large-cut']]) {
+    const cut=imn(root,name);
+    const p=cut.geometry.attributes.position;
+    let lip=0;
+    for (let i=1;i<p.count;i++) if (p.getZ(i)>p.getZ(lip)) lip=i;
+    for (const f of [.29,.48,.63,.8]) {
+      const {focus}=update(stage,f);
+      const point=vertex(cut,lip);
+      assert.ok(f<.4 || f>.76 ? side(point)>0 : side(point)<0);
+      assert.ok(wire.parent.visible && side(vertex(wire,tipIndex))<0);
+      near(new Vector3(...focus).distanceTo(path.point(cut.parent.position.z*.94)),0);
+    }
+  }
+  for (const stage of ['proximalWire','proximalLock','distalWire','distalDrill','distalLock',
+    'cap','locked','closeDeep','closeSkin','final']) {
+    assert.equal(update(stage,.6).tools,'');
+    assert.ok(!root.visible);
+  }
+});
+
+test('扩髓钻进退均沿弯曲长针，切削刃、刚性头端、过渡段和柔性轴的实测内腔保持贯通',()=>{
+  const {root,update}=reamingSystem(shaft.nail);
+  const material=new MeshBasicMaterial({side:DoubleSide});
+  const sample=key=>{
+    const source=imn(root,key);
+    const proxy=new Mesh(source.geometry,material);
+    proxy.matrixWorld=source.matrixWorld;
+    return proxy;
+  };
+  const guide=sample('guide-wire');
+  const ray=new Raycaster(undefined,undefined,0,3);
+  const radius=m=>ray.intersectObject(m,false)[0]?.distance;
+  const inverse=u=>u<.5 ? Math.sqrt(u/2) : 1-Math.sqrt((1-u)/2);
+  const depth=shaft.nail.length+3;
+  for (const [stage,key] of [['reamSmall','ream-small-cut'],['reamLarge','ream-large-cut']]) {
+    const cut=sample(key);
+    // Include the greatest observed deviation at the trailing shoulder
+    // while the rigid head traverses the bend close to station 80.
+    for (const s of [94.5,210,depth]) {
+      for (const t of [.20+.43*inverse(s/depth),.63+.21*inverse(1-s/depth)]) {
+        update(stage,t);
+        for (const delta of [-1.8,-23.95,-29,-57]) {
+          ray.ray.origin.copy(path.point(s+delta));
+          const q=path.quaternion(s+delta);
+          for (let i=0;i<4;i++) {
+            const a=(2*i+1)*Math.PI/4;
+            ray.ray.direction.set(Math.cos(a),Math.sin(a),0).applyQuaternion(q);
+            const outer=radius(guide),inner=radius(cut);
+            // At full travel the foremost probe is .2 inside the start
+            // of the wire's three-sided taper, rather than its round shank.
+            const inTaper=s+delta>shaft.nail.length+8-7;
+            assert.ok(outer>(inTaper ? .98 : 1) && outer<1.10,stage+' guide '+s+' '+delta);
+            assert.ok(inner-outer>.12,stage+' clearance '+s+' '+delta);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('恢复弓形进给时整根导针和钻头的顶点、法向与引线可逐值复现',()=>{
+  const {root,update}=reamingSystem(shaft.nail);
+  function pose(stage,t) {
+    const info=update(stage,t);
+    const result=[info];
+    root.traverseVisible(m=>{
+      if (!m.isMesh || m.userData.role!=='instrument') return;
+      const {position,normal}=m.geometry.attributes;
+      result.push([m.name,...m.matrixWorld.elements,position.array.slice(),normal.array.slice()]);
+    });
+    return result;
+  }
+  for (const stage of ['guide','reamSmall','reamLarge','nail']) {
+    const t=stage==='nail' ? .87 : .461;
+    const a=pose(stage,t);
+    update(stage,.15);
+    update('guide',.63);
+    update('locked',1);
+    assert.deepEqual(pose(stage,t),a);
+  }
 });

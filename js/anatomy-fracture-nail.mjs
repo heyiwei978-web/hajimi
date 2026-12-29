@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {finish} from './anatomy-studio.mjs';
 import {nailOffset} from './anatomy-fracture-ream.mjs';
+import {nailPath,bindCanal} from './anatomy-fracture-imn.mjs';
 
 // Scene units on the registered teaching surface. No patient measurements.
 const tau=2*Math.PI;
@@ -28,7 +29,7 @@ function surface(vertices,faces) {
 // Intersect the outer wall and the full axial lumen with two inclined
 // cylindrical bores. Each side of a bore is ruled in its own direction.
 // Both cylinders share their boundary vertices with the new inside faces.
-function nailBody(spec,orient) {
+function nailBody(spec,orient,path) {
   const vertices=[], faces=[], index=new Map();
   function point(x,y,z) {
     const key=[x,y,z].map(q=>Math.round(q*1e6)).join('/');
@@ -63,7 +64,8 @@ function nailBody(spec,orient) {
     }
   }
   function window(channel,R,r,h,first,last) {
-    const dir=unit(channel.axis).applyQuaternion(orient.clone().invert());
+    const frame=path?path.quaternion(channel.at):orient.clone();
+    const dir=unit(channel.axis).applyQuaternion(frame.invert());
     const tilt=dir.z, side=Math.hypot(dir.x,dir.y);
     const a=dir.x/side, b=dir.y/side;
     const ys=[0];
@@ -100,11 +102,44 @@ function nailBody(spec,orient) {
     }
     return {outer,inner};
   }
-  const top=window(spec.neck,6.5,2.1,5.38,11,47);
-  const end=window(spec.distal,4.1,1.75,2.67,128,149);
+  const top=path?window(spec.proximal,5.8,2.1,2.67,spec.proximal.at-7,spec.proximal.at+7):
+    window(spec.neck,6.5,2.1,5.38,11,47);
+  const end=path?window(spec.distal,4.5,1.75,2.67,spec.distal.at-7,spec.distal.at+7):
+    window(spec.distal,4.1,1.75,2.67,128,149);
   const chain=(rows,flip)=>rows.slice(1).forEach((row,i)=>bridge(rows[i],row,flip));
   const o=top.outer.ring, i=top.inner.ring;
   const u=end.outer.ring, v=end.inner.ring, L=spec.length;
+  if (path) {
+    // Subdivide both the outside and the return through the central bore.
+    // Long chords inside an otherwise curved shaft would clip the guide.
+    const near=spec.proximal.at,distal=spec.distal.at;
+    const rows=(a,b,ring)=>{
+      const count=Math.ceil((b-a)/8);
+      return Array.from({length:count-1},(_,j)=>ring(a+(j+1)*(b-a)/count));
+    };
+    const front=o(0,5.46),inside=i(0,2.47);
+    cap(front,inside,true);
+    chain([front,o(.13,5.63),o(.45),o(1.7),o(2,5.61),o(2.75,5.61),o(3.05),o(8),
+      ...rows(8,near-7,o),top.outer.start]);
+    chain([inside,i(.36),i(1.3),i(8),...rows(8,near-7,i),top.inner.start],true);
+    chain([top.outer.end,o(near+11),o(near+14,5.49),o(near+19,4.8),o(near+22,4.53),
+      u(near+28),...rows(near+28,distal-7,u),end.outer.start]);
+    chain([top.inner.end,i(near+13,2.03),i(near+20,1.81),v(near+28),
+      ...rows(near+28,distal-7,v),end.inner.start],true);
+    const tip=u(L,2.44),lumen=v(L,1.96);
+    chain([end.outer.end,...rows(distal+7,L-6,u),u(L-6),u(L-4,4.18),u(L-2,3.69),u(L-.4,2.94),tip]);
+    chain([end.inner.end,...rows(distal+7,L-.36,v),v(L-.36),lumen],true);
+    cap(tip,lumen,false);
+    for(let k=0;k<vertices.length;k+=3) {
+      const x=vertices[k],y=vertices[k+1],z=vertices[k+2];
+      if(z<=near+28 || z>=distal-7 || Math.hypot(x,y)<4) continue;
+      const fade=ease(z,near+28,near+44)*(1-ease(z,distal-23,distal-7));
+      const hollow=.053*fade*(.5+.5*Math.cos(4*Math.atan2(y,x)))**8;
+      vertices[k]*=1-hollow;
+      vertices[k+1]*=1-hollow;
+    }
+    return surface(vertices,faces);
+  }
   const front=o(0,5.91), frontInner=i(0,2.47);
   cap(front,frontInner,true);
   chain([front,o(.19,6.26),o(.62),o(2.1),o(2.44,6.29),o(3.04,6.29),o(3.4),o(5),top.outer.start]);
@@ -187,10 +222,10 @@ function threads(start,end,lead,r,height,count) {
   });
 }
 
-function lockBolt(end) {
+function lockBolt(end,count=144) {
   return shell([[-15,3.07],[-14.86,3.54],[-14.39,3.77],[-12.18,3.8],[-11.33,3.8],
     [-11.2,3.65],[-11.2,2.43],[-11.01,1.91],[-10.86,1.75],
-    ...threads(-10.7,end-.72,pitch,1.75,.53,144),[end-.34,1.55],[end,1.18],[end,.97],
+    ...threads(-10.7,end-.72,pitch,1.75,.53,count),[end-.34,1.55],[end,1.18],[end,.97],
     [end-.28,.82],[-12.56,.82],[-12.77,.99],hex(-12.77,1.94),hex(-14.75,1.94),hex(-15,2.19)],36);
 }
 
@@ -237,14 +272,14 @@ const colors={
   blue:[0x5288a9,.33,.86], grip:[0x526d84,.37,.86], cutting:[0xd7e2ef,.23,.94],
   chip:[0xe6d8b5,.78,0]
 };
-function mounting(root) {
+function mounting(root,prefix='pfna') {
   const coatings=new Map();
   const axes=[];
   function frame(origin,direction) {
     const base=new T.Group();
     base.position.copy(origin);
     base.quaternion.setFromUnitVectors(V(0,0,1),direction);
-    base.name='pfna-axis-'+axes.length;
+    base.name=prefix+'-axis-'+axes.length;
     root.add(base);
     const axisIndex=axes.length;
     const at=z=>origin.clone().addScaledVector(direction,z);
@@ -254,7 +289,7 @@ function mounting(root) {
   }
   function part(lane,name,contact,role='instrument') {
     const g=new T.Group();
-    g.name='pfna-'+name;
+    g.name=prefix+'-'+name;
     g.userData={role,axisIndex:lane.axisIndex,partOf:g.name,xray:role!=='other',contact};
     lane.base.add(g);
     return g;
@@ -310,12 +345,18 @@ function aimFrame(main,neck,far,part,add) {
     add(group,id+'-boss',link.applyQuaternion(align).translate(...tip.toArray()),'gold');
     return arm;
   }
-  const upper=sleeve(neck,-55,8.64,5.61,'neck');
-  const lower=sleeve(far,-52,7.31,4.44,'distal');
-  const nodes=[anchor.clone().addScaledVector(lateral,4.9),anchor.clone().addScaledVector(lateral,15),
-    upper.clone().addScaledVector(main.direction,-58),upper,
-    upper.clone().lerp(lower,.53).addScaledVector(lateral,4),lower,
-    lower.clone().addScaledVector(main.direction,3)];
+  const upper=far?sleeve(neck,-55,8.64,5.61,'neck'):sleeve(neck,-55,7.31,4.44,'proximal');
+  const nodes=[anchor.clone().addScaledVector(lateral,4.9),anchor.clone().addScaledVector(lateral,15)];
+  if (far) {
+    const lower=sleeve(far,-52,7.31,4.44,'distal');
+    nodes.push(upper.clone().addScaledVector(main.direction,-58),upper,
+      upper.clone().lerp(lower,.53).addScaledVector(lateral,4),lower,
+      lower.clone().addScaledVector(main.direction,3));
+  } else {
+    nodes.push(upper.clone().addScaledVector(main.direction,-82),
+      upper.clone().addScaledVector(main.direction,-54),upper,
+      upper.clone().addScaledVector(main.direction,3));
+  }
   const path=new T.CatmullRomCurve3(nodes.map(local));
   const tube=new T.TubeGeometry(path,72,3.67,12,false);
   add(group,'bridge',tube,'grip');
@@ -363,6 +404,7 @@ const blue='#a5e1f6', gold='#ffcf8d';
 const label=(name,pos,side,y,color=blue)=>[name,pos.toArray(),side,y,null,color];
 
 export function nailSystem(spec) {
+  if (spec.path) return shaftNailSystem(spec);
   const root=new T.Group();
   root.name='pfna-system';
   const {axes,frame,part,add}=mounting(root);
@@ -503,6 +545,158 @@ export function nailSystem(spec) {
     }
     root.updateMatrixWorld(true);
     return {labels,tools,focus:focus.toArray()};
+  }
+  update('idle',0);
+  return {root,update};
+}
+
+// The shaft study reuses the locking hardware, drivers, collar, wire and
+// aiming attachment. Its distal axis is entirely free of targeting hardware.
+const shaftStages=['idle','open','guide','reamSmall','reamLarge','nail','proximalWire','proximalLock',
+  'distalWire','distalDrill','distalLock','cap','locked','closeDeep','closeSkin','final'];
+
+function shaftNailSystem(spec) {
+  const path=nailPath(spec);
+  const root=new T.Group();
+  root.name='imn-system';
+  const {axes,frame,part,add}=mounting(root,'imn');
+  const main=frame(path.point(0),path.tangent(0));
+  const nail=part(main,'nail','UM1 teaching canal, entry and shaft fracture','implant');
+  const geometry=nailBody(spec,main.base.quaternion,path);
+  add(nail,'fenestrated',geometry,'titanium');
+  const station=c=>[c.at-7,c.at+7,c.at];
+  const bend=bindCanal(geometry,path,[[0,8,0],station(spec.proximal),station(spec.distal)]);
+  function moveNail(s) {
+    place(nail,s);
+    bend(s);
+  }
+  function drive(lane,id,tip,r,hole) {
+    const g=part(lane,id+'-driver','External drive in mating recess');
+    add(g,'hex',driver(tip,r,hole,-93),'silver');
+    add(g,'grip',handle(-93,7.94,hole),'grip');
+    add(g,'trim',collar(-92.94,-90.12,r+1.12,r-.12),'gold');
+    return g;
+  }
+  function makeLock(id,channel) {
+    const lane=frame(path.point(channel.at),unit(channel.axis));
+    const near=id==='proximal',name=near?'近端':'远端';
+    const needle=makeWire(lane,id,188,.62,part,add);
+    const cutter=part(lane,id+'-drill','UM1 cannulated '+id+' drill');
+    add(cutter,'flutes',drill(),'cutting');
+    add(cutter,'chuck',handle(-99,7.4,.89),'blue');
+    const flakes=part(lane,id+'-chips','Transient entry debris','other');
+    for(let j=0;j<10;j++) add(flakes,'flake-'+j,new T.IcosahedronGeometry(.5,0).scale(.83,.53,.36),'chip');
+    const bolt=part(lane,id+'-lock','UM1 '+id+' locking channel, both cortices','implant');
+    const bit=drive(lane,id+'-lock',1.78,2.43,.84);
+    const wireEnd=channel.end+2.8, drillEnd=channel.end+1.9, boltEnd=channel.end+1.55;
+    // Reuse the existing turned screw and only change its threaded length.
+    const home=channel.seat+11.2;
+    const travel=boltEnd-channel.seat+.24;
+    add(bolt,'threaded',lockBolt(boltEnd-home,Math.ceil(travel/pitch)*17),'titanium');
+    Object.assign(bolt.userData,{pitch,seat:channel.seat,home,tip:boltEnd});
+    const sleeve=()=>near?[label('近端瞄准器',lane.at(-55),'left',.67)]:[];
+    function wireShot(t) {
+      const z=needle.move(t,channel.entry,wireEnd,0);
+      const labels=sleeve();
+      if(t>0) labels.push(label(name+'导针',lane.at(z),'right',.32));
+      return {tools:near?'近端瞄准器 · 旋转进针':'徒手透视示意 · 远端导针',labels,
+        focus:lane.at(Math.max(-20,z*.42))};
+    }
+    function drillShot(t) {
+      const feed=ease(t,.21,.61),back=ease(t,.63,.84);
+      const z=channel.entry+arrive(t,.21)+(drillEnd-channel.entry)*(feed-back)+depart(t,.84);
+      place(needle.needle,wireEnd);
+      if(t>0 && t<1) place(cutter,z,tau*(11*ease(t,.1,.61)-3*back));
+      if(t>.21 && t<.61) {
+        flakes.visible=true;
+        flakes.children.forEach((chip,j)=>{
+          const k=(2.57*feed+.618*j)%1,a=2.4*j+feed;
+          const radius=2.5+(3+.34*j)*k;
+          chip.position.set(radius*Math.cos(a),radius*Math.sin(a),channel.seat-.55-k*6);
+          chip.scale.setScalar(Math.max(.002,Math.sin(k*Math.PI)*Math.min(1,feed*15,(1-feed)*10)));
+          chip.rotation.set(5*k,1.78*j,7*k);
+        });
+      }
+      const labels=sleeve();
+      labels.push(label(name+'导针',lane.at(wireEnd),'right',.32));
+      if(cutter.visible) labels.push(label('空心钻',lane.at(z-5),'left',.32,gold));
+      return {tools:name+'空心钻 · '+(t<.63?'沿导针扩孔':'反转退出示意'),labels,focus:lane.at(-4)};
+    }
+    function lockShot(t) {
+      const offset=travel*(ease(t,.18,.74)-1);
+      const z=offset+arrive(t,.18),angle=tau*offset/pitch;
+      needle.pull(t,wireEnd,.85);
+      if(t>0) place(bolt,home+z,angle);
+      if(t>0 && t<.85) place(bit,home+z-12.9+depart(t,.74,.85,175),angle);
+      const labels=sleeve();
+      if(bolt.visible) labels.push(label(name+'锁定钉',lane.at(z+boltEnd-4),'right',.32,gold));
+      if(bit.visible) labels.push(label('六角驱动',lane.at(bit.position.z-7),'left',.32));
+      else if(needle.needle.visible) labels.push(label(name+'导针',lane.at(needle.needle.position.z),'left',.32));
+      const tools=t<.74?name+'锁定钉 · 沿导针旋入':t<.85?'退出空心六角驱动':'拔出'+name+'导针';
+      return {tools,labels,focus:lane.at(-4)};
+    }
+    return {lane,wireShot,drillShot,lockShot,settle:()=>place(bolt,home)};
+  }
+  const proximal=makeLock('proximal',spec.proximal);
+  const distal=makeLock('distal',spec.distal);
+  const aim=aimFrame(main,proximal.lane,null,part,add);
+  const cap=part(main,'cap','Seated in open proximal shoulder','implant');
+  add(cap,'threaded',tailCap(),'gold');
+  cap.userData.pitch=capLead;
+  const capDriver=drive(main,'cap',2.36,3.12,.75);
+  function update(stage,fraction) {
+    const phase=shaftStages.indexOf(stage),t=clamp(fraction);
+    if(phase<0 || !Number.isFinite(fraction)) throw new Error('Unknown shaft nail phase');
+    for (const lane of axes) for(const g of lane.base.children) g.visible=false;
+    root.visible=phase>=5;
+    let info={tools:'',labels:[],focus:path.point(0)};
+    if(phase>5) moveNail(0);
+    if(phase>7) proximal.settle();
+    if(phase>10) distal.settle();
+    if(phase>11) place(cap,0);
+    if(stage==='nail') {
+      const s=nailOffset(t,spec.length);
+      if(t>0) moveNail(s);
+      info={tools:'顺行髓内钉 · 沿导针打入',
+        labels:t>0?[label('髓内主钉',path.point(s+Math.min(spec.length-8,Math.max(25,-s+32))),'right',.55,gold)]:[],
+        focus:path.point(Math.max(-18,Math.min(124,s+spec.length*.62)))};
+    } else if(stage==='proximalWire') {
+      if(t>0) place(aim,arrive(t,.1,220));
+      if(t<.1) {
+        info={tools:'安装近端瞄准器',labels:t>0?[label('近端瞄准器',main.at(aim.position.z-6),'left',.32)]:[],
+          focus:path.point(24)};
+      } else if(t<.54) info=proximal.wireShot(span(t,.1,.54));
+      else info=proximal.drillShot(span(t,.54,1));
+    } else if(stage==='proximalLock') {
+      if(t<1) place(aim,depart(t,.89,1,220));
+      if(t<=.89) info=proximal.lockShot(span(t,0,.89));
+      else {
+        proximal.settle();
+        info={tools:'移除近端瞄准器',labels:[label('近端锁定钉',proximal.lane.at(-7),'right',.3,gold)],
+          focus:proximal.lane.at(0)};
+      }
+    } else if(stage==='distalWire') {
+      info=t<=.38?{tools:'远端锁定孔 · 徒手透视正圆示意，待医学审核',
+        labels:[label('远端锁定孔',distal.lane.at(0),'left',.35,gold)],focus:distal.lane.at(0)}:
+        distal.wireShot(span(t,.38,1));
+    } else if(stage==='distalDrill') info=distal.drillShot(t);
+    else if(stage==='distalLock') info=distal.lockShot(t);
+    else if(stage==='cap') {
+      const offset=7.45*(ease(t,.21,.78)-1);
+      const z=offset+arrive(t,.21),angle=tau*offset/capLead;
+      if(t>0) place(cap,z,angle);
+      if(t>0 && t<1) place(capDriver,z-1.65+depart(t,.8),angle);
+      const labels=[label('尾帽',main.at(z-3),'right',.36,gold)];
+      if(capDriver.visible) labels.push(label('六角驱动',main.at(capDriver.position.z-11),'left',.33));
+      info={tools:t<.8?'尾帽 · 六角驱动':'退出六角驱动',labels,focus:path.point(3)};
+    } else if(phase>=12) {
+      info={tools:'顺行髓内钉 · 近端及远端锁定钉 · 尾帽',
+        labels:[label('近端锁定钉',proximal.lane.at(-8),'left',.25,gold),
+          label('髓内主钉',path.point(178),'right',.47),label('远端锁定钉',distal.lane.at(-9),'left',.71,gold)],
+        focus:path.point(spec.length*.5)};
+    }
+    root.updateMatrixWorld(true);
+    return {...info,focus:info.focus.toArray()};
   }
   update('idle',0);
   return {root,update};

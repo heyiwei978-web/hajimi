@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {finish} from './anatomy-studio.mjs';
+import {bindCanal,nailPath} from './anatomy-fracture-imn.mjs';
 
 // Aligned teaching mesh coordinates only. The local +Z axis goes from the
 // seated nail's proximal face into the shaft. No patient dimensions or targets.
@@ -30,7 +31,6 @@ export function nailOffset(t,length) {
 
 const steel=0xcdd9e6, edge=0xf6f8fb, blue=0x366786, ink=0x405267, brass=0xf1bb75;
 const dark=0x5c7691;
-const entry=1.874;
 
 // A section follows the outside from rear to front and returns down
 // the bore. Each ring may be a function of angle, including its Z value.
@@ -94,8 +94,24 @@ function markedShaft(back,front,r,step) {
   return rows;
 }
 
-function wire(length) {
-  const section=markedShaft(-length,-7,1.05,25);
+// Sample the curved sections between graduations without moving the marks.
+// With the long guide, 25-unit chords alone would cut across the centreline.
+function subdivide(rows,spacing) {
+  const result=[];
+  for (const [i,row] of rows.entries()) {
+    if (i) {
+      const [z,r]=rows[i-1];
+      const n=Math.ceil(Math.abs(row[0]-z)/spacing);
+      for (let j=1;j<n;j++) result.push([z+(row[0]-z)*j/n,r+(row[1]-r)*j/n]);
+    }
+    result.push(row);
+  }
+  return result;
+}
+
+function wire(length,curved) {
+  const shaft=markedShaft(-length,-7,1.05,25);
+  const section=curved ? subdivide(shaft,6.25) : shaft;
   section.unshift([-length,0],[-length,.76]);
   for (const [z,r] of [[-5,1.045],[-4.6,1.04],[-.32,.11]]) {
     section.push(a=>[z,r*.5/Math.cos(a%(tau/3)-tau/6),edge]);
@@ -123,8 +139,10 @@ function opener() {
 
 // Six helical cutting lands, each with a relieved end face. The inside
 // radius never drops below 1.42, including at the lip and the coupling.
-function reamer(length,radius,band) {
-  const rows=markedShaft(-length,-27,2.46,10);
+function reamer(length,radius,band,curved) {
+  const bore=curved ? 1.54 : 1.42;
+  const shaft=markedShaft(-length,-27,2.46,10);
+  const rows=curved ? subdivide(shaft,8) : shaft;
   // Identify successive sizes even when the proximal coupling is outside
   // the close-up. Colour the existing shoulder without any extra surface.
   rows.push([-26.3,2.51,band],[-25.4,2.79,band],[-24,2.86,band]);
@@ -138,26 +156,48 @@ function reamer(length,radius,band) {
     });
   }
   for (const [z,r,drop,depth] of [[-.42,radius,.98,1.26],[0,radius-.22,.93,1.12],
-    [-.09,1.85,.54,.19],[-.38,1.42,.42,0]]) {
+    [-.09,1.85,.54,.19],[-.38,bore,.42,0]]) {
     rows.push(a=>{
       const valley=groove(a,-1.8);
       return [z-drop*valley,r-depth*valley,valley>.5?steel:edge];
     });
   }
-  rows.push([-2,1.42,ink],[-length+.4,1.42,ink],[-length,1.79]);
+  rows.push([-2,bore,ink]);
+  // The bore needs its own intermediate rings. A single span between end
+  // faces would fill the inside of the bend and run through the guide.
+  if (curved) {
+    for (const z of [-8,-16,-24,-25.4,-26.3,-27,-30,-34,-38]) rows.push([z,bore,ink]);
+    for (let z=-46;z>-length+2;z-=8) rows.push([z,bore,ink]);
+  }
+  rows.push([-length+.4,bore,ink],[-length,1.79]);
   return turned(rows,48);
 }
 
-function assembly(root) {
+// The fluted cutter is rigid about its middle. Blend into the flexible
+// shaft over the next fourteen units. Inner and outer rings use the same
+// anchor rule, preserving the annulus during spin and withdrawal.
+function flexibleCutter(geometry,path) {
+  const anchors=[[-24,0,-12]];
+  const p=geometry.attributes.position;
+  const collar=new Set();
+  for (let i=0;i<p.count;i++) {
+    const z=p.getZ(i);
+    if (z< -24 && z> -38) collar.add(z);
+  }
+  for (const z of collar) anchors.push([z,z,z+12*ease(z,-38,-24)]);
+  return bindCanal(geometry,path,anchors);
+}
+
+function assembly(root,prefix) {
   const materials=new Map();
   function group(id) {
     const g=new T.Group();
-    g.name='pfna-'+id;
+    g.name=prefix+id;
     root.add(g);
     return g;
   }
   function part(g,name,geometry,contact) {
-    const chip=g.name==='pfna-chips';
+    const chip=g.name===prefix+'chips';
     const vertexColors=Boolean(geometry.getAttribute('color'));
     const kind=chip?'chip':vertexColors?'turned':'plain';
     if (!materials.has(kind)) {
@@ -257,7 +297,8 @@ function chipsAt(chips,t,radius) {
 }
 
 const stages=['idle','open','guide','reamSmall','reamLarge','nail','neckWire','neckBlade',
-  'distalWire','distalDrill','distalLock','cap','locked'];
+  'proximalWire','proximalLock','distalWire','distalDrill','distalLock','cap','locked',
+  'closeDeep','closeSkin','final'];
 const label=(text,p,side,row,color='#a7e1f4')=>[text,p,side,row,null,color];
 const gold='#f1c791';
 const xyz=p=>Array.isArray(p) && p.length===3 && p.every(Number.isFinite);
@@ -267,19 +308,32 @@ export function reamingSystem(spec) {
   if (!xyz(origin) || !xyz(axis) || !Number.isFinite(length) || length<=0) throw Error('Invalid nail axis');
   const z=new T.Vector3(...axis).normalize();
   if (!z.lengthSq()) throw Error('Empty nail direction');
+  const curved=spec.path!==undefined;
+  const prefix=curved ? 'imn-' : 'pfna-';
+  const entry=curved ? 1.8818 : 1.874;
   const x=new T.Vector3(-1,0,0).projectOnPlane(z);
   if (x.lengthSq()<1e-7) x.set(0,0,1).projectOnPlane(z);
   x.normalize();
   const y=z.clone().cross(x);
   const root=new T.Group();
-  root.name='pfna-reaming';
+  root.name=prefix+'reaming';
   root.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));
   root.position.set(...origin);
-  const at=(d,u=0,v=0)=>new T.Vector3(u,v,d).applyQuaternion(root.quaternion).add(root.position).toArray();
-  const tools=assembly(root),{group,part}=tools;
+  // Keep the offset hammer lateral to the suspended guide. The roll about
+  // the common axis changes only the tool frame, never the path or tangent.
+  let path;
+  if (curved) {
+    const canal=nailPath(spec);
+    const roll=canal.quaternion(0).invert().multiply(root.quaternion);
+    path={...canal,quaternion:s=>canal.quaternion(s).multiply(roll)};
+  }
+  const at=(d,u=0,v=0)=>path ? new T.Vector3(u,v,0).applyQuaternion(path.quaternion(d)).add(path.point(d)).toArray()
+    : new T.Vector3(u,v,d).applyQuaternion(root.quaternion).add(root.position).toArray();
+  const tools=assembly(root,prefix),{group,part}=tools;
   const wireLength=length+248,wireEnd=length+8,drillLength=length+57;
   const guide=group('guide');
-  part(guide,'wire',wire(wireLength),'axial guide');
+  const guideMesh=part(guide,'wire',wire(wireLength,curved),'axial guide');
+  const flexWire=path && bindCanal(guideMesh.geometry,path);
   const chuck=group('guide-chuck');
   part(chuck,'drive',collet(0,1.22,5.85,blue),'wire tail');
   const cuts={};
@@ -287,13 +341,14 @@ export function reamingSystem(spec) {
     // Stop the opener above the fracture bed. Only the subsequent guide
     // and reamers cross it in this aligned teaching specimen.
     ['open','opener',6.6,18,111,dark],
-    ['reamSmall','ream-small',3.7,length+3,drillLength,0x537f99],
-    ['reamLarge','ream-large',4.3,length+3,drillLength,0xb79562]
+    ['reamSmall','ream-small',curved?4.1:3.7,length+3,drillLength,0x537f99],
+    ['reamLarge','ream-large',curved?4.9:4.3,length+3,drillLength,0xb79562]
   ]) {
     const g=group(id);
-    part(g,'cut',key==='open'?opener():reamer(back,radius,tint),'axial cutting surface');
+    const cut=part(g,'cut',key==='open'?opener():reamer(back,radius,tint,curved),'axial cutting surface');
     part(g,'drive',collet(-back,1.52,8.1,tint),'drive coupling');
-    cuts[key]={g,radius,depth};
+    const flex=path && key!=='open' ? flexibleCutter(cut.geometry,path) : null;
+    cuts[key]={g,radius,depth,flex};
   }
   const gear=insertionSet(tools);
   const chips=group('chips');
@@ -301,7 +356,7 @@ export function reamingSystem(spec) {
   for (let i=0;i<13;i++) part(chips,'flake-'+i,flake,'brief entry debris');
 
   function cutting(stage,t) {
-    const {g,radius,depth}=cuts[stage];
+    const {g,radius,depth,flex}=cuts[stage];
     const open=stage==='open';
     const finishAt=open ? .58 : .63, clearAt=open ? .78 : .84;
     const forward=ease(t,.20,finishAt), back=ease(t,finishAt,clearAt);
@@ -310,16 +365,18 @@ export function reamingSystem(spec) {
     g.visible=t>0 && t<1;
     g.position.z=tip;
     g.rotation.z=tau*((open?8:15)*spin-(open?2:3)*back);
+    if (g.visible && flex) flex(tip,g.rotation.z);
     // The centre of the aligned cortical surface is just past the nail
     // face. Wait for actual entry before releasing short-lived fragments.
     if (tip>entry && t<finishAt) chipsAt(chips,span(tip,entry,depth),radius);
     const name=open?'开口钻':stage==='reamSmall'?'小径扩髓钻':'大径扩髓钻';
     const anchor=open ? Math.min(tip-6,-5) : tip-9;
-    const labels=[label(name,at(anchor),'left',.32,gold)];
+    const point=flex ? path.point(tip-12).addScaledVector(path.tangent(tip-12),3).toArray() : at(anchor);
+    const labels=[label(name,point,'left',.32,gold)];
     if (!open) labels.push(label('髓腔导针',at(wireEnd),'right',.68));
     else labels.push(label('大转子尖',at(entry),'right',.66));
     const mode=t>finishAt?'反转退出示意':open?'大转子尖开口示意':'沿导针扩髓示意';
-    return {tools:name+' · '+mode,labels,focus:at(Math.max(-13,tip*.69))};
+    return {tools:name+' · '+mode,labels,focus:at(Math.max(-13,tip*(curved ? .94 : .69)))};
   }
 
   function update(stage,fraction) {
@@ -339,12 +396,13 @@ export function reamingSystem(spec) {
       chuck.rotation.z=guide.rotation.z;
       info={tools:'髓腔导针 · 旋转进针示意',labels:[
         label('导针尖',at(tip),'right',.64),label('进针点',at(entry),'left',.29,gold)],
-        focus:at(Math.max(-12,tip*.74))};
+        focus:at(Math.max(-12,tip*(curved ? .94 : .74)))};
     } else if (phase>=3 && phase<=5) {
       guide.visible=stage!=='nail' || t<.98;
       guide.position.z=wireEnd-(stage==='nail'?(wireEnd+291)*ease(t,.79,.98):0);
       guide.rotation.z=0;
     }
+    if (guide.visible && flexWire) flexWire(guide.position.z,guide.rotation.z);
     if (Object.hasOwn(cuts,stage)) info=cutting(stage,t);
     if (stage==='nail') {
       const shoe=strikePose(gear,t,length);

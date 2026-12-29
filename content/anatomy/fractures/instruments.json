@@ -281,6 +281,34 @@
       "module": "js/anatomy-fracture-nail.mjs",
       "action": "撤出瞄准架后旋入尾帽",
       "first": "fx-intertrochanteric-pfna"
+    },
+    {
+      "id": "shaft-imn",
+      "name": "顺行髓内钉",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "按共同中心线进给，贯通内腔，保留近远段锁定横孔",
+      "first": "fx-femoral-shaft-imn"
+    },
+    {
+      "id": "pointed-clamp",
+      "name": "尖头复位钳",
+      "module": "js/anatomy-fracture-clamp.mjs",
+      "action": "指环与交叉铰链，钳尖贴合后轻夹再释放",
+      "first": "fx-femoral-shaft-imn"
+    },
+    {
+      "id": "proximal-jig",
+      "name": "近端定向瞄准架",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "对准近孔，导针后沿针钻孔，旋入后退出瞄准架",
+      "first": "fx-femoral-shaft-imn"
+    },
+    {
+      "id": "locking-bolt",
+      "name": "髓内钉锁定螺钉",
+      "module": "js/anatomy-fracture-nail.mjs",
+      "action": "近、远锁定钉独立旋转进给，徒手远端孔透视",
+      "first": "fx-femoral-shaft-imn"
     }
   ],
   "byProcedure": {
@@ -316,6 +344,50 @@
         ],
         "reamer": [
           0.28,
+          0.9
+        ]
+      }
+    },
+    "fx-femoral-shaft-imn": {
+      "notes": [
+        "延用同一器械表面与分级色环，复位钳以亮银色尖端区分钳臂。",
+        "弯轨与锁定孔为教学模型，反射参数不代表产品材料。"
+      ],
+      "settings": {
+        "main": [
+          0.36,
+          0.87
+        ],
+        "wire": [
+          0.25,
+          0.94
+        ],
+        "aim": [
+          0.33,
+          0.86
+        ],
+        "grip": [
+          0.37,
+          0.86
+        ],
+        "distalCutter": [
+          0.23,
+          0.94
+        ],
+        "reamer": [
+          0.28,
+          0.9
+        ],
+        "clamp": [
+          0.28,
+          0.9
+        ],
+        "clampTip": [
+          0.22,
+          0.95
+        ],
+        "clampSpring": [
+          0.31,
           0.9
         ]
       }
