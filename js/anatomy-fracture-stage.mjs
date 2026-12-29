@@ -60,7 +60,7 @@ function setCamera(camera,frame,anchor,view,ratio,pan) {
   const [x,y,z,vertical,horizontal,azimuth,elevation] = frame;
   const {yaw,pitch,scale} = view(azimuth,elevation);
   const intended = Math.max(vertical,horizontal/ratio);
-  const span = (anchor ? Math.min(intended,48/Math.max(1,ratio)) : intended)/scale;
+  const span = (anchor ? Math.min(intended,anchor.userData.viewSpan/Math.max(1,ratio)) : intended)/scale;
   const focus = new T.Vector3(x,y,z);
   camera.top = span*.5;
   camera.bottom = -span*.5;
@@ -200,10 +200,11 @@ export async function createStage(board,model,canvas,svg,signal,ui) {
     setCamera(camera,frame,info.field,view,w/h,pan);
     renderer.render(scene,camera);
     if (wipe) renderer.setScissorTest(false);
-    const enter = prev?.projection===shot.projection ? 1 : ramp(age,.18,.6);
-    const leave = shots[i+1]?.projection===shot.projection ? 1 : 1-ramp(age,shot.seconds-.24,shot.seconds);
+    const same = other=>other?.projection===shot.projection && other?.region===shot.region;
+    const enter = same(prev) ? 1 : ramp(age,.18,.6);
+    const leave = same(shots[i+1]) ? 1 : 1-ramp(age,shot.seconds-.24,shot.seconds);
     const level = enter*leave;
-    const plates = screen(shot.projection,level,w,h);
+    const plates = screen(shot.projection,level,w,h,shot.region);
     const fade = playing ? ramp(age,wipe?.51:.05,wipe?.81:.34)*
       (i===shots.length-1?1:1-ramp(age,shot.seconds-.16,shot.seconds)) : 1;
     mark(shot,info,camera,w,h,plates,level,fade,board);

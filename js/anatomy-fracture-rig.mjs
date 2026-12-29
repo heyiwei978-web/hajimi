@@ -3,6 +3,8 @@ import {ribbon} from './anatomy-instruments.mjs';
 import {alpha, buildFragments, clamp, painted, ramp, unit, vector} from './anatomy-fracture-bone.mjs';
 import {screwSystem} from './anatomy-fracture-screws.mjs';
 import {surgicalWindow} from './anatomy-fracture-window.mjs';
+import {reamingSystem} from './anatomy-fracture-ream.mjs';
+import {nailSystem} from './anatomy-fracture-nail.mjs';
 
 const rad = Math.PI/180;
 const mix = (a,b,x) => a+(b-a)*x;
@@ -86,7 +88,8 @@ function flesh(parent, cut, spec, groups, clock) {
       const width = Math.sin(j*Math.PI/steps);
       for (let k=0;k<6;k++) {
         const q = k/5;
-        const b = p.clone().addScaledVector(v,.68+width*(2.7*q*q+.24*q*Math.cos(j*2.6)))
+        const spacing = spec.effects.lipSpacing?.[side] ?? .68;
+        const b = p.clone().addScaledVector(v,spacing+width*(2.7*q*q+.24*q*Math.cos(j*2.6)))
           .addScaledVector(n,sign*(.56+1.7*(1-q)+.28*Math.cos(j*1.7)*q));
         vertices.push(...b.toArray());
         const i = j*6+k;
@@ -159,6 +162,7 @@ function fieldFor(spec,nodes) {
   const right = up.clone().cross(out);
   const mount = new T.Group();
   mount.name = 'window-mount';
+  mount.userData.viewSpan = (spec.extent || 30)*1.6;
   mount.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(right,up,out));
   mount.position.copy(vector(spec.center));
   mount.add(field.root);
@@ -176,7 +180,24 @@ export function fractureRig(board,sources) {
     return sources.get(id);
   };
   for (const spec of fx.cuts) {
-    const section = buildFragments(scene,get(spec.source),spec);
+    // Secondary, closed island cuts are made on the first fragment's
+    // native cortex. No duplicate outer skin is left under the chip.
+    const parent = spec.on && nodes.get(spec.on).group;
+    const cortex = parent && parent.getObjectByName(spec.on+'-cortex');
+    if (parent && (!cortex || spec.ids[0]!==spec.on)) throw new Error('Missing parent cortex');
+    const section = buildFragments(scene,cortex?.geometry || get(spec.source),spec);
+    if (parent) {
+      const temporary = section.groups[0];
+      const [surface,rim,bed] = section.surfaces;
+      cortex.geometry = surface.geometry;
+      rim.name=spec.on+'-to-'+spec.ids[1]+'-rim';
+      bed.name=spec.on+'-to-'+spec.ids[1]+'-bed';
+      parent.add(rim,bed,section.ink[0]);
+      scene.remove(temporary);
+      section.groups[0]=parent;
+      section.surfaces.shift();
+      if (spec.carry) parent.add(section.groups[1]);
+    }
     section.groups.forEach(g=>nodes.set(g.name,{group:g}));
     fragments.push({...section,spec});
     if (spec.effects) beds.push(flesh(scene,section.cut,spec,section.groups,clock));
@@ -195,6 +216,11 @@ export function fractureRig(board,sources) {
   const field = fx.window && fieldFor(fx.window,nodes);
   const screws = fx.screws && screwSystem(fx.screws);
   if (screws) scene.add(screws.root);
+  const ream = fx.nail && reamingSystem(fx.nail);
+  const nail = fx.nail && nailSystem(fx.nail);
+  if (ream) scene.add(ream.root,nail.root);
+  const beginNail = shots.findIndex(s=>s.stage==='open');
+  const finishNail = shots.findLastIndex(s=>s.stage==='cap');
   const traction = fx.traction && tractionFrame(nodes.get(fx.traction.anchor).group,fx.traction);
   const first = shots.findIndex(shot=>shot.stage==='wire');
   const last = shots.findLastIndex(shot=>shot.stage==='withdraw');
@@ -230,6 +256,16 @@ export function fractureRig(board,sources) {
       const live = screws.update(phase,fraction,shot.index);
       if (i>=first && i<=last) info = live;
       else if (phase==='locked' && !shot.window) info.tools = live.tools;
+    }
+    if (ream) {
+      const phase = i<beginNail ? 'idle' : i>finishNail ? 'locked' : shot.stage;
+      const drive = ream.update(phase,fraction);
+      const device = nail.update(phase,fraction);
+      if (phase==='nail') {
+        info={...drive,labels:[...drive.labels,...device.labels]};
+      } else if (phase==='locked') {
+        if (!shot.window) info.tools=device.tools;
+      } else if (phase!=='idle') info = drive.tools ? drive : device;
     }
     if (field) {
       field.mount.visible = Boolean(shot.window);

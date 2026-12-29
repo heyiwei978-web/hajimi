@@ -107,11 +107,13 @@ export function fluoroscope(renderer,scene,spec,outlines) {
       }`
   });
   output.add(new T.Mesh(new T.PlaneGeometry(2,2),film));
-  const focus = vector(spec.focus);
-  return (mode,alpha,w,h)=>{
+  return (mode,alpha,w,h,region)=>{
     if (!mode || alpha<=.001) return [];
     sync();
-    const views = mode==='pair' ? spec.views.slice(0,2) : [spec.views[mode==='lateral'?1:0]];
+    const area = region ? spec.regions[region] : spec;
+    const focus = vector(area.focus);
+    const positions = area.views || spec.views;
+    const views = mode==='pair' ? positions.slice(0,2) : [positions[mode==='lateral'?1:mode==='axial'?2:0]];
     const count = views.length;
     const diameter = Math.round(Math.min(w*(w<560?.332:.286),(h-32-(count-1)*9)/count));
     const x = Math.round(w-diameter-Math.max(8,w*.018));
@@ -121,7 +123,7 @@ export function fluoroscope(renderer,scene,spec,outlines) {
     renderer.autoClear = false;
     film.uniforms.amount.value = alpha;
     for (const [i,view] of views.entries()) {
-      const span = (view.span || spec.span)/2;
+      const span = (view.span || area.span)/2;
       Object.assign(camera,{left:-span,right:span,bottom:-span,top:span});
       camera.position.copy(unit(view.axis)).multiplyScalar(1600).add(focus);
       camera.up.copy(unit(view.up || [0,1,0]));

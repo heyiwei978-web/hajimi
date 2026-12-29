@@ -67,7 +67,10 @@ export function fractureSection(source, spec) {
   if (u.lengthSq() < .99) throw new Error('Invalid transverse direction');
   const {position,normal} = source.attributes;
   const pitch = spec.grain || 1;
-  const relief = (x,y) => (spec.amplitude ?? 1)*(
+  // A bounded paraboloid can pick out a peripheral chip without
+  // bisecting the shaft or crossing the first fracture perimeter.
+  const [bendU,bendA] = spec.curvature || [0,0];
+  const relief = (x,y) => bendU*x*x+bendA*y*y+(spec.amplitude ?? 1)*(
     .49*Math.sin((.53*x+.32*y)/pitch) + .35*Math.sin((1.23*y-.75*x)/pitch) +
     .25*Math.cos((1.12*x+1.61*y)/pitch));
   const vertices = Array.from({length:position.count},(_,index)=>{
@@ -227,7 +230,12 @@ export function buildFragments(parent,source,spec) {
         const point = new T.Vector3();
         for (let i=0;i<p.count;i++) {
           point.fromBufferAttribute(p,i);
-          const d = Math.abs(point.dot(cut.n)-cut.at.dot(cut.n));
+          let signed = point.dot(cut.n)-cut.at.dot(cut.n);
+          if (spec.curvature) {
+            const off = point.clone().sub(cut.at);
+            signed -= cut.relief(off.dot(cut.u),off.dot(cut.a));
+          }
+          const d = Math.abs(signed);
           if (d>=4) continue;
           point.addScaledVector(cut.n,shift*(1-ramp(d,1.3,4)));
           p.setXYZ(i,point.x,point.y,point.z);
