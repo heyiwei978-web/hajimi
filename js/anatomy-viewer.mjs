@@ -1,4 +1,4 @@
-import {reorder} from './anatomy-transport.mjs';
+import {contactPositions, reorder} from './anatomy-transport.mjs';
 import {
   Box3, BufferAttribute, DataTexture, FramebufferTexture, LinearFilter, ShaderMaterial, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   OrthographicCamera, PCFSoftShadowMap, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
@@ -254,6 +254,38 @@ function joinSkinNormals(meshes) {
   }
 }
 
+// Cached UM assets are also used by the original-source and knee views.
+// Keep the topology unchanged and restore from a copy, never by subtraction.
+function fitContact(mesh, overlay) {
+  const geometry = mesh.geometry;
+  const position = geometry.attributes.position;
+  const part = overlay?.parts[mesh.name];
+  if (Boolean(part) === Boolean(mesh.userData.fitted)) return;
+  if (part) {
+    const payload = new Uint8Array(overlay.data, overlay.start);
+    if (part.ao != null) {
+      const values = payload.slice(part.ao, part.ao + position.count);
+      for (let i = 0; i < values.length; ++i) values[i] *= 36;
+      geometry.setAttribute('occlusion', new BufferAttribute(values, 1, true));
+    }
+    if (part.offset != null) {
+      const source = position.array.slice();
+      position.array.set(contactPositions(source, payload, part));
+      mesh.userData.basePosition = source;
+    }
+  } else {
+    geometry.deleteAttribute('occlusion');
+    if (mesh.userData.basePosition) position.array.set(mesh.userData.basePosition);
+  }
+  mesh.userData.fitted = Boolean(part);
+  if (!mesh.userData.basePosition) return;
+  if (!part) delete mesh.userData.basePosition;
+  geometry.computeVertexNormals();
+  position.needsUpdate = true;
+  geometry.computeBoundingSphere();
+  geometry.computeBoundingBox();
+}
+
 // Keep the tissue colour and baked visibility on the selected surface.
 // With an orthographic camera the viewing direction is constant in eye space.
 function tissue(mesh, layer, color) {
@@ -264,17 +296,17 @@ function tissue(mesh, layer, color) {
   });
   const uniforms = mesh.userData.ink = {
     ...appearance(mesh, layer),
-    accent: {value: 0}, slab: {value: 0}, pointMm: {value: new Vector3(0, 0, 1000)}
+    occlusionStrength: {value: 0}, accent: {value: 0}, slab: {value: 0}, pointMm: {value: new Vector3(0, 0, 1000)}
   };
   const swept = /^(TN|LG|RT)/.test(mesh.name);
   const film = ['retinaculum', 'sheath', 'membrane', 'synovium', 'bursa'].includes(layer);
-  material.defaultAttributeValues = {joinWeight: [0]};
+  material.defaultAttributeValues = {joinWeight: [0], occlusion: [0]};
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = 'attribute float joinWeight; varying float localJoin; varying vec3 localMm; varying vec2 strand;\n' + shader.vertexShader.replace(
-      '#include <begin_vertex>', '#include <begin_vertex>\nlocalMm = position * 1000.0; localJoin = joinWeight;' + (swept ? 'float phi = float(gl_VertexID % 12) * .523598776; strand = vec2(cos(phi),sin(phi));' : 'strand = vec2(0.);')
+    shader.vertexShader = 'attribute float joinWeight, occlusion; varying float localJoin, cavity; varying vec3 localMm; varying vec2 strand;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\nlocalMm = position * 1000.0; localJoin = joinWeight; cavity = occlusion;' + (swept ? 'float phi = float(gl_VertexID % 12) * .523598776; strand = vec2(cos(phi),sin(phi));' : 'strand = vec2(0.);')
     );
-    shader.fragmentShader = declarations + 'varying vec3 localMm; uniform vec3 pointMm; uniform float accent, slab;\n' +
+    shader.fragmentShader = declarations + 'varying vec3 localMm; uniform vec3 pointMm; uniform float accent, slab, occlusionStrength; varying float cavity;\n' +
       shader.fragmentShader.replace('#include <normal_fragment_maps>', surface).replace('#include <opaque_fragment>', `
         // Keep high-angle specular flashes and self-shadow from drawing
         // a serrated line at the interface. Use a shared, soft diffuse
@@ -285,6 +317,10 @@ function tissue(mesh, layer, color) {
           outgoingLight = mix(outgoingLight, soft, .86*border);
         }
         float rim = smoothstep(.49, .96, 1.0 - abs(normal.z));
+        if (finish > 0.) {
+          float border = atlasKind == 2. ? .265 * rim * (1. - localJoin) : 0.;
+          outgoingLight *= (1. - border) * (1. - occlusionStrength * cavity);
+        }
         outgoingLight *= 1.0 + accent * (.12 + rim * .28);
         outgoingLight += vec3(.19, .24, .26) * accent * rim;
         // A visual falloff at the acquisition planes. No extrapolated tissue.
@@ -495,16 +531,20 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       if (canvas.hidden) return;
       clearTimeout(pendingLabel);
       onAnchor(null);
-      light.target.position.copy(controls.target);
-      light.position.set(-.48, .54, .52).applyQuaternion(camera.quaternion).add(controls.target);
+      if (!movingLeg) {
+        light.target.position.copy(controls.target);
+        light.position.set(-.48, .54, .52).applyQuaternion(camera.quaternion).add(controls.target);
+      }
       const radius = Math.max(.09, Math.min(.75, Math.max(camera.top, camera.right) / camera.zoom));
       const shadow = light.shadow.camera;
       if (shadow.right !== radius) {
         Object.assign(shadow, {left: -radius, right: radius, top: radius, bottom: -radius});
         shadow.updateProjectionMatrix();
       }
+      renderer.shadowMap.autoUpdate = !movingLeg;
       drawScene();
-      if (showLabel && marked) pendingLabel = setTimeout(label, 110);
+      renderer.shadowMap.autoUpdate = true;
+      if (showLabel && marked && !movingLeg) pendingLabel = setTimeout(label, 110);
     });
   }
   let region;
@@ -523,7 +563,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     camera.left = -camera.right;
     camera.updateProjectionMatrix();
     // Supersample small 1x viewports as well, with a bounded render budget.
-    const density = Math.min(2, Math.max(pixelRatio, Math.sqrt(1_250_000 / (w * h))));
+    const density = movingLeg ? Math.min(1.25, pixelRatio) : Math.min(2, Math.max(pixelRatio, Math.sqrt(1_250_000 / (w * h))));
     renderer.setSize(Math.round(w * density), Math.round(h * density), false);
     redraw();
   }
@@ -575,10 +615,22 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
-  let interacting = false;
+  // Reuse the static world-space shadow during a leg drag. A tap is
+  // full-resolution, and the release restores the eye-relative key.
+  let interacting = false, movingLeg = false;
   controls.addEventListener('start', () => { interacting = true; });
-  controls.addEventListener('end', () => { interacting = false; });
+  controls.addEventListener('end', () => {
+    interacting = false;
+    if (movingLeg) {
+      movingLeg = false;
+      resize();
+    }
+  });
   controls.addEventListener('change', () => {
+    if (interacting && model?.extra && !movingLeg) {
+      movingLeg = true;
+      resize();
+    }
     if (interacting) onRotate();
     redraw();
   });
@@ -644,7 +696,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     }
     if (asset.glbBytes && bytes.byteLength !== asset.glbBytes) throw new Error('Unexpected GLB length');
     signal.throwIfAborted();
-    return asset.packed ? reorder(new Uint8Array(bytes), true).buffer : bytes;
+    return asset.packed ? reorder(new Uint8Array(bytes), true, asset.locality).buffer : bytes;
   }
   const edges = new Map();
   async function getEdges(asset, signal) {
@@ -693,7 +745,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     if (teaching && !sectionRequested && [...byId.values()].some(p =>
       p.teaching && layers.includes(p.layer))) required.push('teaching');
     const useEdges = teaching && next.spl && !sectionRequested;
-    const [sets, edge] = await Promise.all([
+    const [sets, edge, contact] = await Promise.all([
       Promise.all(required.map(async layer => {
         try {
           return await load(next[layer], layer, signal);
@@ -703,7 +755,10 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
           throw Object.assign(new Error('Limb teaching layer unavailable', {cause}), {optionalLimb: true});
         }
       })),
-      useEdges && getEdges(next.edges, signal).catch(() => null)
+      useEdges && getEdges(next.edges, signal).catch(() => null),
+      next.support && getEdges(next.contact, signal).catch(cause => {
+        throw Object.assign(new Error('Limb contact overlay unavailable', {cause}), {optionalLimb: true});
+      })
     ]);
     signal.throwIfAborted();
     const sourceMeshes = sets.flat().filter(mesh => mesh.name.startsWith('SPL'));
@@ -718,6 +773,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
     // The source cache retains all five original foot muscles for UM mode.
     const active = sets.flatMap((set, i) => next.support && required[i] === 'extra'
       ? set.filter(m => m.name !== 'UM41' && !next.retracted.includes(m.name)) : set);
+    if (next.context) for (const mesh of active) fitContact(mesh, contact);
     if (useEdges || next.context) bindJunctions(active);
     root.clear();
     for (const mesh of active) {
@@ -755,10 +811,10 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   function style({selected, hidden, solo, opacity, pierce, reveal, labels, highlight, slice, landmark, teaching, preset, atlas}) {
     const cut = slice != null;
     polished = Boolean(atlas && (teaching || model.context) && !cut);
-    fill.intensity = polished ? .91 : model.fine ? 1.04 : 1.25;
-    light.intensity = polished ? 2.78 : model.fine ? 2.48 : 2.4;
-    rim.intensity = polished ? 1.72 : model.fine ? 1.55 : 1.45;
-    light.shadow.intensity = polished ? .66 : .52;
+    fill.intensity = polished ? 1.15 : model.fine ? 1.04 : 1.25;
+    light.intensity = polished ? 2.53 : model.fine ? 2.48 : 2.4;
+    rim.intensity = polished ? 1.52 : model.fine ? 1.55 : 1.45;
+    light.shadow.intensity = polished ? .57 : .52;
     refineEdges = Boolean(teaching && model.spl && !cut && !landmark);
     location = landmark;
     mapPoints = teaching && (preset === 'skeleton' || Boolean(landmark));
@@ -782,6 +838,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
       const through = reveal ? mesh.name !== selected : pierce && mesh.userData.layer !== 'bone';
       mesh.userData.pickable = !through;
       const {accent, slab, pointMm} = mesh.userData.ink;
+      mesh.userData.ink.occlusionStrength.value = solo || reveal || through ? 0 : hidden.size ? .22 : .38;
       accent.value = drawStroke && mesh === marked ? 1 : 0;
       slab.value = teaching && !cut && !solo && !landmark && !byId.get(mesh.name)?.guideType ? 1 : 0;
       if (landmark && mesh.name === selected) pointMm.value.fromArray(landmark.positionMm);

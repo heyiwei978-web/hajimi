@@ -154,17 +154,17 @@ function publishContext(emit) {
     parts.push({id, en, zh, layer, side, triangles, context: true, legOnly: true, limb: kind,
       plates, zone, angle, note, fma, vein, references, digit, dorsalDigit, firstWeb, target});
   }
-  function publish(file) {
+  function publish(file, locality = false) {
     const raw = readFileSync(new URL(root + file.file, import.meta.url));
     const glb = gunzipSync(raw);
-    const stream = gzipSync(reorder(glb, false), {level: 9});
+    const stream = gzipSync(reorder(glb, false, locality), {level: 9});
     if (digest(raw) !== file.sha256 || digest(glb) !== file.glbSha256 ||
-        digest(reorder(gunzipSync(stream), true)) !== file.glbSha256) {
+        digest(reorder(gunzipSync(stream), true, locality)) !== file.glbSha256) {
       throw new Error('Limb transport round-trip failed');
     }
     const url = emit('um-' + file.file.replace('.glb.gz', '.glb.pack.gz'), stream);
-    file.transport = {url, bytes: stream.length, sha256: digest(stream), codec: 'gzip + anatomy-transport v2'};
-    return {url, bytes: stream.length, glbBytes: glb.length, packed: true};
+    file.transport = {url, bytes: stream.length, sha256: digest(stream), codec: 'gzip + anatomy-transport ' + (locality ? 'v3' : 'v2')};
+    return {url, bytes: stream.length, glbBytes: glb.length, packed: true, locality};
   }
   const skin = JSON.parse(read(root + 'skin.json'));
   const inputs = [info.model, extra.model, ...Object.values(limb.models)];
@@ -176,11 +176,20 @@ function publishContext(emit) {
   for (const {id, en, zh, layer, side, triangles, zone, angle} of skin.parts) {
     parts.push({id, en, zh, layer, side, triangles, zone, angle, limb: 'envelope', context: true, legOnly: true});
   }
-  const asset = publish(info.model);
+  const delta = readFileSync(new URL(root + 'contact.bin.gz', import.meta.url));
+  const raw = gunzipSync(delta);
+  const header = JSON.parse(raw.subarray(4, 4 + raw.readUInt32LE(0)));
+  if (header.review !== 'pending' || header.format !== 1 ||
+      [...inputs, skin.model].some(m => header.sources[m.file.split('.')[0]] !== m.glbSha256)) {
+    throw new Error('Contact overlay does not match source surfaces');
+  }
+  const contact = {url: emit('um-contact.bin.gz', delta), bytes: delta.length, glbBytes: raw.length};
+  limb.contact = {...contact, sha256: digest(delta), review: header.review, method: 'Teaching displacements and short-range ambient occlusion. Original UM view unchanged.'};
+  const asset = publish(info.model, true);
   const model = {context: asset, fine: true, center: [-.055, -.325, -.017], height: .27, width: .18};
-  const leg = {context: asset, extra: publish(extra.model), support: publish(limb.models.support),
+  const leg = {context: asset, extra: publish(extra.model, true), contact, support: publish(limb.models.support),
     routes: publish(limb.models.routes), skin: publish(skin.model), retracted, fine: true, center: [-.029, -.335, -.022], height: 1.13, width: .32};
-  if (asset.bytes + leg.extra.bytes + leg.support.bytes + leg.routes.bytes + leg.skin.bytes > 5e6) {
+  if (asset.bytes + leg.extra.bytes + leg.support.bytes + leg.routes.bytes + leg.skin.bytes + contact.bytes > 5e6) {
     throw new Error('Teaching leg exceeds transfer budget');
   }
   const url = emit('um-manifest.json', JSON.stringify(info));
