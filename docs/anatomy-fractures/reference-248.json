@@ -1,0 +1,2063 @@
+{
+  "sourceRevision": "7477880a56c0248da9be7526601611e561cae655",
+  "basePR": 248,
+  "model": {
+    "overlayBytes": 412177,
+    "overlayDecodedBytes": 1530112,
+    "verifiedGlbSha256": {
+      "context": "6c9aa6b90d33a76ae8c939c53bdc65121bd8012e80d7521727a26c592ea81ebb",
+      "leg": "6290b7285f66d4d19d2a8c7cf422ce67e355af216a3a9ae42546280cacbadc15",
+      "support": "24701f113ed7f42bdea11ebc31ad536e9e9c12fc6492f57054045289dc335f1a",
+      "routes": "87cadffeee9f83c27c2093bdf8734e005846e786568065e910638884ee454838",
+      "skin": "ea9e44b7461ecb21489053c3f584fb96c2bb81678528bab6c9c1faa72699323e"
+    },
+    "objects": 260
+  },
+  "environment": {
+    "python": "3.12.14",
+    "node": "v26.13.1",
+    "numpy": "2.2.6",
+    "trimesh": "4.8.3",
+    "libigl": "2.6.1"
+  },
+  "algorithm": "Float32 JS contactPositions, scene x1000, inclusive object and face AABBs, libigl CGAL intersect_other, original triangle IDs deduplicated",
+  "groups": {
+    "muscle": 42,
+    "bone": 33,
+    "route": 101,
+    "tendon": 24,
+    "skin": 4
+  },
+  "boneGeometryUnchanged": true,
+  "scope": "Cross-object triangle contacts on static source meshes. No clinical approval, continuous-time collision, enclosure or surgical channel test.",
+  "original": {
+    "muscle-muscle": {
+      "checked": 861,
+      "contacts": 90,
+      "trianglePairs": 84749,
+      "hits": [
+        {
+          "a": "UM15",
+          "b": "UM16",
+          "trianglePairs": 1184
+        },
+        {
+          "a": "UM15",
+          "b": "UM21",
+          "trianglePairs": 348
+        },
+        {
+          "a": "UM15",
+          "b": "UM24",
+          "trianglePairs": 146
+        },
+        {
+          "a": "UM15",
+          "b": "UM25",
+          "trianglePairs": 2943
+        },
+        {
+          "a": "UM15",
+          "b": "UM43",
+          "trianglePairs": 1248
+        },
+        {
+          "a": "UM15",
+          "b": "UM54",
+          "trianglePairs": 27
+        },
+        {
+          "a": "UM16",
+          "b": "UM18",
+          "trianglePairs": 529
+        },
+        {
+          "a": "UM16",
+          "b": "UM19",
+          "trianglePairs": 262
+        },
+        {
+          "a": "UM16",
+          "b": "UM21",
+          "trianglePairs": 161
+        },
+        {
+          "a": "UM16",
+          "b": "UM26",
+          "trianglePairs": 37
+        },
+        {
+          "a": "UM17",
+          "b": "UM18",
+          "trianglePairs": 1597
+        },
+        {
+          "a": "UM17",
+          "b": "UM19",
+          "trianglePairs": 2010
+        },
+        {
+          "a": "UM17",
+          "b": "UM20",
+          "trianglePairs": 749
+        },
+        {
+          "a": "UM17",
+          "b": "UM23",
+          "trianglePairs": 600
+        },
+        {
+          "a": "UM17",
+          "b": "UM45",
+          "trianglePairs": 78
+        },
+        {
+          "a": "UM17",
+          "b": "UM46",
+          "trianglePairs": 209
+        },
+        {
+          "a": "UM17",
+          "b": "UM48",
+          "trianglePairs": 227
+        },
+        {
+          "a": "UM18",
+          "b": "UM19",
+          "trianglePairs": 15005
+        },
+        {
+          "a": "UM18",
+          "b": "UM20",
+          "trianglePairs": 5341
+        },
+        {
+          "a": "UM18",
+          "b": "UM46",
+          "trianglePairs": 75
+        },
+        {
+          "a": "UM19",
+          "b": "UM43",
+          "trianglePairs": 299
+        },
+        {
+          "a": "UM19",
+          "b": "UM45",
+          "trianglePairs": 91
+        },
+        {
+          "a": "UM19",
+          "b": "UM46",
+          "trianglePairs": 54
+        },
+        {
+          "a": "UM19",
+          "b": "UM48",
+          "trianglePairs": 343
+        },
+        {
+          "a": "UM20",
+          "b": "UM21",
+          "trianglePairs": 16
+        },
+        {
+          "a": "UM20",
+          "b": "UM23",
+          "trianglePairs": 336
+        },
+        {
+          "a": "UM20",
+          "b": "UM55",
+          "trianglePairs": 43
+        },
+        {
+          "a": "UM20",
+          "b": "UM56",
+          "trianglePairs": 185
+        },
+        {
+          "a": "UM20",
+          "b": "UM57",
+          "trianglePairs": 649
+        },
+        {
+          "a": "UM21",
+          "b": "UM22",
+          "trianglePairs": 1235
+        },
+        {
+          "a": "UM21",
+          "b": "UM23",
+          "trianglePairs": 124
+        },
+        {
+          "a": "UM21",
+          "b": "UM24",
+          "trianglePairs": 2185
+        },
+        {
+          "a": "UM21",
+          "b": "UM25",
+          "trianglePairs": 1359
+        },
+        {
+          "a": "UM21",
+          "b": "UM51",
+          "trianglePairs": 194
+        },
+        {
+          "a": "UM21",
+          "b": "UM56",
+          "trianglePairs": 4690
+        },
+        {
+          "a": "UM21",
+          "b": "UM57",
+          "trianglePairs": 1775
+        },
+        {
+          "a": "UM22",
+          "b": "UM23",
+          "trianglePairs": 64
+        },
+        {
+          "a": "UM22",
+          "b": "UM24",
+          "trianglePairs": 948
+        },
+        {
+          "a": "UM22",
+          "b": "UM56",
+          "trianglePairs": 43
+        },
+        {
+          "a": "UM22",
+          "b": "UM57",
+          "trianglePairs": 191
+        },
+        {
+          "a": "UM23",
+          "b": "UM46",
+          "trianglePairs": 162
+        },
+        {
+          "a": "UM23",
+          "b": "UM57",
+          "trianglePairs": 339
+        },
+        {
+          "a": "UM24",
+          "b": "UM25",
+          "trianglePairs": 3163
+        },
+        {
+          "a": "UM24",
+          "b": "UM27",
+          "trianglePairs": 75
+        },
+        {
+          "a": "UM25",
+          "b": "UM43",
+          "trianglePairs": 526
+        },
+        {
+          "a": "UM26",
+          "b": "UM27",
+          "trianglePairs": 999
+        },
+        {
+          "a": "UM26",
+          "b": "UM29",
+          "trianglePairs": 3274
+        },
+        {
+          "a": "UM27",
+          "b": "UM28",
+          "trianglePairs": 118
+        },
+        {
+          "a": "UM27",
+          "b": "UM29",
+          "trianglePairs": 1766
+        },
+        {
+          "a": "UM28",
+          "b": "UM29",
+          "trianglePairs": 250
+        },
+        {
+          "a": "UM29",
+          "b": "UM31",
+          "trianglePairs": 744
+        },
+        {
+          "a": "UM29",
+          "b": "UM60",
+          "trianglePairs": 2345
+        },
+        {
+          "a": "UM29",
+          "b": "UM61",
+          "trianglePairs": 505
+        },
+        {
+          "a": "UM30",
+          "b": "UM32",
+          "trianglePairs": 886
+        },
+        {
+          "a": "UM30",
+          "b": "UM58",
+          "trianglePairs": 510
+        },
+        {
+          "a": "UM30",
+          "b": "UM59",
+          "trianglePairs": 568
+        },
+        {
+          "a": "UM31",
+          "b": "UM32",
+          "trianglePairs": 759
+        },
+        {
+          "a": "UM31",
+          "b": "UM59",
+          "trianglePairs": 130
+        },
+        {
+          "a": "UM31",
+          "b": "UM60",
+          "trianglePairs": 227
+        },
+        {
+          "a": "UM32",
+          "b": "UM58",
+          "trianglePairs": 18
+        },
+        {
+          "a": "UM32",
+          "b": "UM59",
+          "trianglePairs": 963
+        },
+        {
+          "a": "UM43",
+          "b": "UM44",
+          "trianglePairs": 2625
+        },
+        {
+          "a": "UM43",
+          "b": "UM49",
+          "trianglePairs": 87
+        },
+        {
+          "a": "UM43",
+          "b": "UM50",
+          "trianglePairs": 628
+        },
+        {
+          "a": "UM43",
+          "b": "UM52",
+          "trianglePairs": 148
+        },
+        {
+          "a": "UM43",
+          "b": "UM54",
+          "trianglePairs": 702
+        },
+        {
+          "a": "UM44",
+          "b": "UM45",
+          "trianglePairs": 4987
+        },
+        {
+          "a": "UM44",
+          "b": "UM48",
+          "trianglePairs": 57
+        },
+        {
+          "a": "UM45",
+          "b": "UM48",
+          "trianglePairs": 311
+        },
+        {
+          "a": "UM45",
+          "b": "UM49",
+          "trianglePairs": 78
+        },
+        {
+          "a": "UM46",
+          "b": "UM47",
+          "trianglePairs": 593
+        },
+        {
+          "a": "UM46",
+          "b": "UM51",
+          "trianglePairs": 67
+        },
+        {
+          "a": "UM46",
+          "b": "UM55",
+          "trianglePairs": 733
+        },
+        {
+          "a": "UM47",
+          "b": "UM55",
+          "trianglePairs": 25
+        },
+        {
+          "a": "UM50",
+          "b": "UM51",
+          "trianglePairs": 566
+        },
+        {
+          "a": "UM50",
+          "b": "UM52",
+          "trianglePairs": 167
+        },
+        {
+          "a": "UM50",
+          "b": "UM53",
+          "trianglePairs": 217
+        },
+        {
+          "a": "UM50",
+          "b": "UM54",
+          "trianglePairs": 89
+        },
+        {
+          "a": "UM51",
+          "b": "UM54",
+          "trianglePairs": 297
+        },
+        {
+          "a": "UM51",
+          "b": "UM55",
+          "trianglePairs": 300
+        },
+        {
+          "a": "UM51",
+          "b": "UM56",
+          "trianglePairs": 382
+        },
+        {
+          "a": "UM53",
+          "b": "UM54",
+          "trianglePairs": 111
+        },
+        {
+          "a": "UM54",
+          "b": "UM56",
+          "trianglePairs": 128
+        },
+        {
+          "a": "UM55",
+          "b": "UM56",
+          "trianglePairs": 1578
+        },
+        {
+          "a": "UM55",
+          "b": "UM57",
+          "trianglePairs": 131
+        },
+        {
+          "a": "UM56",
+          "b": "UM57",
+          "trianglePairs": 2224
+        },
+        {
+          "a": "UM58",
+          "b": "UM59",
+          "trianglePairs": 82
+        },
+        {
+          "a": "UM58",
+          "b": "UM60",
+          "trianglePairs": 808
+        },
+        {
+          "a": "UM58",
+          "b": "UM61",
+          "trianglePairs": 652
+        },
+        {
+          "a": "UM59",
+          "b": "UM60",
+          "trianglePairs": 49
+        }
+      ],
+      "pruning": {
+        "bboxPass": 247,
+        "facesBefore": 4660600,
+        "preciseTests": 139,
+        "facesAfter": 515178
+      },
+      "elapsedSeconds": 2.591
+    },
+    "muscle-bone": {
+      "checked": 1386,
+      "contacts": 29,
+      "trianglePairs": 14274,
+      "hits": [
+        {
+          "a": "UM17",
+          "b": "UM33",
+          "trianglePairs": 29
+        },
+        {
+          "a": "UM18",
+          "b": "UM1",
+          "trianglePairs": 895
+        },
+        {
+          "a": "UM19",
+          "b": "UM1",
+          "trianglePairs": 184
+        },
+        {
+          "a": "UM20",
+          "b": "UM1",
+          "trianglePairs": 505
+        },
+        {
+          "a": "UM28",
+          "b": "UM2",
+          "trianglePairs": 630
+        },
+        {
+          "a": "UM29",
+          "b": "UM3",
+          "trianglePairs": 68
+        },
+        {
+          "a": "UM30",
+          "b": "UM2",
+          "trianglePairs": 455
+        },
+        {
+          "a": "UM31",
+          "b": "UM3",
+          "trianglePairs": 339
+        },
+        {
+          "a": "UM43",
+          "b": "UM1",
+          "trianglePairs": 15
+        },
+        {
+          "a": "UM43",
+          "b": "UM33",
+          "trianglePairs": 179
+        },
+        {
+          "a": "UM44",
+          "b": "UM33",
+          "trianglePairs": 868
+        },
+        {
+          "a": "UM45",
+          "b": "UM33",
+          "trianglePairs": 2870
+        },
+        {
+          "a": "UM46",
+          "b": "UM1",
+          "trianglePairs": 315
+        },
+        {
+          "a": "UM46",
+          "b": "UM33",
+          "trianglePairs": 2383
+        },
+        {
+          "a": "UM50",
+          "b": "UM33",
+          "trianglePairs": 1795
+        },
+        {
+          "a": "UM51",
+          "b": "UM1",
+          "trianglePairs": 62
+        },
+        {
+          "a": "UM51",
+          "b": "UM33",
+          "trianglePairs": 954
+        },
+        {
+          "a": "UM52",
+          "b": "UM33",
+          "trianglePairs": 206
+        },
+        {
+          "a": "UM54",
+          "b": "UM1",
+          "trianglePairs": 125
+        },
+        {
+          "a": "UM55",
+          "b": "UM33",
+          "trianglePairs": 295
+        },
+        {
+          "a": "UM56",
+          "b": "UM1",
+          "trianglePairs": 95
+        },
+        {
+          "a": "UM58",
+          "b": "UM2",
+          "trianglePairs": 306
+        },
+        {
+          "a": "UM58",
+          "b": "UM3",
+          "trianglePairs": 27
+        },
+        {
+          "a": "UM59",
+          "b": "UM2",
+          "trianglePairs": 124
+        },
+        {
+          "a": "UM60",
+          "b": "UM2",
+          "trianglePairs": 45
+        },
+        {
+          "a": "UM60",
+          "b": "UM3",
+          "trianglePairs": 108
+        },
+        {
+          "a": "UM61",
+          "b": "UM2",
+          "trianglePairs": 133
+        },
+        {
+          "a": "UM65",
+          "b": "UM35",
+          "trianglePairs": 14
+        },
+        {
+          "a": "UM66",
+          "b": "UM35",
+          "trianglePairs": 250
+        }
+      ],
+      "pruning": {
+        "bboxPass": 123,
+        "facesBefore": 2251142,
+        "preciseTests": 61,
+        "facesAfter": 286253
+      },
+      "elapsedSeconds": 1.006
+    },
+    "muscle-route": {
+      "checked": 4242,
+      "contacts": 109,
+      "trianglePairs": 12022,
+      "hits": [
+        {
+          "a": "UM15",
+          "b": "NRCF",
+          "trianglePairs": 141
+        },
+        {
+          "a": "UM15",
+          "b": "NRPC",
+          "trianglePairs": 134
+        },
+        {
+          "a": "UM15",
+          "b": "NRSC",
+          "trianglePairs": 575
+        },
+        {
+          "a": "UM15",
+          "b": "NRTI",
+          "trianglePairs": 27
+        },
+        {
+          "a": "UM16",
+          "b": "ARGN",
+          "trianglePairs": 73
+        },
+        {
+          "a": "UM17",
+          "b": "ARCF",
+          "trianglePairs": 91
+        },
+        {
+          "a": "UM17",
+          "b": "NRLF",
+          "trianglePairs": 169
+        },
+        {
+          "a": "UM17",
+          "b": "NRQU",
+          "trianglePairs": 30
+        },
+        {
+          "a": "UM18",
+          "b": "ARCF",
+          "trianglePairs": 104
+        },
+        {
+          "a": "UM18",
+          "b": "NRQU",
+          "trianglePairs": 77
+        },
+        {
+          "a": "UM19",
+          "b": "ARCF",
+          "trianglePairs": 88
+        },
+        {
+          "a": "UM19",
+          "b": "NRLF",
+          "trianglePairs": 39
+        },
+        {
+          "a": "UM19",
+          "b": "NRQU",
+          "trianglePairs": 42
+        },
+        {
+          "a": "UM20",
+          "b": "ARFA",
+          "trianglePairs": 208
+        },
+        {
+          "a": "UM20",
+          "b": "ARGD",
+          "trianglePairs": 139
+        },
+        {
+          "a": "UM20",
+          "b": "ARGN",
+          "trianglePairs": 37
+        },
+        {
+          "a": "UM20",
+          "b": "NRQU",
+          "trianglePairs": 202
+        },
+        {
+          "a": "UM20",
+          "b": "NRSN",
+          "trianglePairs": 20
+        },
+        {
+          "a": "UM21",
+          "b": "ARCF",
+          "trianglePairs": 109
+        },
+        {
+          "a": "UM21",
+          "b": "ARFA",
+          "trianglePairs": 153
+        },
+        {
+          "a": "UM21",
+          "b": "ARPF",
+          "trianglePairs": 97
+        },
+        {
+          "a": "UM21",
+          "b": "VEFV",
+          "trianglePairs": 229
+        },
+        {
+          "a": "UM23",
+          "b": "ARFA",
+          "trianglePairs": 294
+        },
+        {
+          "a": "UM23",
+          "b": "NRLF",
+          "trianglePairs": 91
+        },
+        {
+          "a": "UM23",
+          "b": "NRQU",
+          "trianglePairs": 96
+        },
+        {
+          "a": "UM23",
+          "b": "NRSN",
+          "trianglePairs": 271
+        },
+        {
+          "a": "UM23",
+          "b": "VEFV",
+          "trianglePairs": 281
+        },
+        {
+          "a": "UM23",
+          "b": "VEGS",
+          "trianglePairs": 46
+        },
+        {
+          "a": "UM24",
+          "b": "ARFA",
+          "trianglePairs": 59
+        },
+        {
+          "a": "UM24",
+          "b": "ARGN",
+          "trianglePairs": 63
+        },
+        {
+          "a": "UM24",
+          "b": "ARPA",
+          "trianglePairs": 94
+        },
+        {
+          "a": "UM24",
+          "b": "NRCF",
+          "trianglePairs": 39
+        },
+        {
+          "a": "UM24",
+          "b": "NRSC",
+          "trianglePairs": 145
+        },
+        {
+          "a": "UM24",
+          "b": "NRTI",
+          "trianglePairs": 121
+        },
+        {
+          "a": "UM24",
+          "b": "VEFV",
+          "trianglePairs": 63
+        },
+        {
+          "a": "UM24",
+          "b": "VEPV",
+          "trianglePairs": 49
+        },
+        {
+          "a": "UM25",
+          "b": "NRPC",
+          "trianglePairs": 42
+        },
+        {
+          "a": "UM25",
+          "b": "NRSC",
+          "trianglePairs": 448
+        },
+        {
+          "a": "UM26",
+          "b": "NRLC",
+          "trianglePairs": 255
+        },
+        {
+          "a": "UM26",
+          "b": "NRSU",
+          "trianglePairs": 271
+        },
+        {
+          "a": "UM26",
+          "b": "NRTI",
+          "trianglePairs": 145
+        },
+        {
+          "a": "UM26",
+          "b": "VEPV",
+          "trianglePairs": 105
+        },
+        {
+          "a": "UM26",
+          "b": "VESS",
+          "trianglePairs": 188
+        },
+        {
+          "a": "UM27",
+          "b": "ARGN",
+          "trianglePairs": 152
+        },
+        {
+          "a": "UM27",
+          "b": "ARPA",
+          "trianglePairs": 135
+        },
+        {
+          "a": "UM27",
+          "b": "NRTI",
+          "trianglePairs": 83
+        },
+        {
+          "a": "UM27",
+          "b": "VEGS",
+          "trianglePairs": 60
+        },
+        {
+          "a": "UM27",
+          "b": "VEPV",
+          "trianglePairs": 142
+        },
+        {
+          "a": "UM28",
+          "b": "ARAT",
+          "trianglePairs": 78
+        },
+        {
+          "a": "UM28",
+          "b": "ARGN",
+          "trianglePairs": 17
+        },
+        {
+          "a": "UM28",
+          "b": "ARPA",
+          "trianglePairs": 95
+        },
+        {
+          "a": "UM29",
+          "b": "ARFI",
+          "trianglePairs": 63
+        },
+        {
+          "a": "UM29",
+          "b": "ARPA",
+          "trianglePairs": 13
+        },
+        {
+          "a": "UM29",
+          "b": "ARPT",
+          "trianglePairs": 269
+        },
+        {
+          "a": "UM29",
+          "b": "NRSU",
+          "trianglePairs": 96
+        },
+        {
+          "a": "UM29",
+          "b": "NRTI",
+          "trianglePairs": 273
+        },
+        {
+          "a": "UM29",
+          "b": "VEFI",
+          "trianglePairs": 40
+        },
+        {
+          "a": "UM29",
+          "b": "VEPV",
+          "trianglePairs": 57
+        },
+        {
+          "a": "UM29",
+          "b": "VETA",
+          "trianglePairs": 42
+        },
+        {
+          "a": "UM29",
+          "b": "VETP",
+          "trianglePairs": 53
+        },
+        {
+          "a": "UM30",
+          "b": "ARAT",
+          "trianglePairs": 138
+        },
+        {
+          "a": "UM30",
+          "b": "NRDF",
+          "trianglePairs": 81
+        },
+        {
+          "a": "UM30",
+          "b": "VETA",
+          "trianglePairs": 100
+        },
+        {
+          "a": "UM31",
+          "b": "NRCF",
+          "trianglePairs": 35
+        },
+        {
+          "a": "UM31",
+          "b": "NRDF",
+          "trianglePairs": 35
+        },
+        {
+          "a": "UM31",
+          "b": "NRSF",
+          "trianglePairs": 61
+        },
+        {
+          "a": "UM32",
+          "b": "ARFP",
+          "trianglePairs": 63
+        },
+        {
+          "a": "UM32",
+          "b": "NRDF",
+          "trianglePairs": 67
+        },
+        {
+          "a": "UM32",
+          "b": "NRSF",
+          "trianglePairs": 109
+        },
+        {
+          "a": "UM32",
+          "b": "VETA",
+          "trianglePairs": 94
+        },
+        {
+          "a": "UM43",
+          "b": "ARCF",
+          "trianglePairs": 45
+        },
+        {
+          "a": "UM43",
+          "b": "NRPC",
+          "trianglePairs": 49
+        },
+        {
+          "a": "UM43",
+          "b": "NRSC",
+          "trianglePairs": 84
+        },
+        {
+          "a": "UM44",
+          "b": "ARCF",
+          "trianglePairs": 30
+        },
+        {
+          "a": "UM46",
+          "b": "NRFE",
+          "trianglePairs": 33
+        },
+        {
+          "a": "UM46",
+          "b": "NRLF",
+          "trianglePairs": 43
+        },
+        {
+          "a": "UM47",
+          "b": "NRFE",
+          "trianglePairs": 90
+        },
+        {
+          "a": "UM50",
+          "b": "NROB",
+          "trianglePairs": 38
+        },
+        {
+          "a": "UM51",
+          "b": "ARCF",
+          "trianglePairs": 64
+        },
+        {
+          "a": "UM51",
+          "b": "NROB",
+          "trianglePairs": 73
+        },
+        {
+          "a": "UM54",
+          "b": "ARCF",
+          "trianglePairs": 141
+        },
+        {
+          "a": "UM55",
+          "b": "VEFV",
+          "trianglePairs": 126
+        },
+        {
+          "a": "UM55",
+          "b": "VEGS",
+          "trianglePairs": 49
+        },
+        {
+          "a": "UM56",
+          "b": "ARCF",
+          "trianglePairs": 126
+        },
+        {
+          "a": "UM56",
+          "b": "ARPF",
+          "trianglePairs": 18
+        },
+        {
+          "a": "UM56",
+          "b": "NROB",
+          "trianglePairs": 75
+        },
+        {
+          "a": "UM57",
+          "b": "ARCF",
+          "trianglePairs": 76
+        },
+        {
+          "a": "UM57",
+          "b": "ARFA",
+          "trianglePairs": 386
+        },
+        {
+          "a": "UM57",
+          "b": "ARPF",
+          "trianglePairs": 60
+        },
+        {
+          "a": "UM57",
+          "b": "NRFE",
+          "trianglePairs": 88
+        },
+        {
+          "a": "UM57",
+          "b": "NROB",
+          "trianglePairs": 36
+        },
+        {
+          "a": "UM57",
+          "b": "NRQU",
+          "trianglePairs": 136
+        },
+        {
+          "a": "UM57",
+          "b": "NRSN",
+          "trianglePairs": 205
+        },
+        {
+          "a": "UM57",
+          "b": "VEFV",
+          "trianglePairs": 223
+        },
+        {
+          "a": "UM57",
+          "b": "VEGS",
+          "trianglePairs": 204
+        },
+        {
+          "a": "UM58",
+          "b": "ARAT",
+          "trianglePairs": 138
+        },
+        {
+          "a": "UM58",
+          "b": "ARPT",
+          "trianglePairs": 55
+        },
+        {
+          "a": "UM59",
+          "b": "ARFP",
+          "trianglePairs": 43
+        },
+        {
+          "a": "UM60",
+          "b": "ARFI",
+          "trianglePairs": 210
+        },
+        {
+          "a": "UM60",
+          "b": "ARFP",
+          "trianglePairs": 40
+        },
+        {
+          "a": "UM60",
+          "b": "ARPT",
+          "trianglePairs": 271
+        },
+        {
+          "a": "UM60",
+          "b": "NRTI",
+          "trianglePairs": 58
+        },
+        {
+          "a": "UM60",
+          "b": "VEFI",
+          "trianglePairs": 119
+        },
+        {
+          "a": "UM60",
+          "b": "VETP",
+          "trianglePairs": 96
+        },
+        {
+          "a": "UM62",
+          "b": "NRBX",
+          "trianglePairs": 22
+        },
+        {
+          "a": "UM63",
+          "b": "NRAH",
+          "trianglePairs": 21
+        },
+        {
+          "a": "UM64",
+          "b": "NRMB",
+          "trianglePairs": 10
+        },
+        {
+          "a": "UM65",
+          "b": "NRFB",
+          "trianglePairs": 20
+        },
+        {
+          "a": "UM66",
+          "b": "NRQP",
+          "trianglePairs": 20
+        }
+      ],
+      "pruning": {
+        "bboxPass": 479,
+        "facesBefore": 4874842,
+        "preciseTests": 217,
+        "facesAfter": 303826
+      },
+      "elapsedSeconds": 1.742
+    },
+    "excludedZeroAreaFaces": {},
+    "matchesInterfacesCsv": true,
+    "muscleSelfIntersectionCounts": {
+      "UM15": 0,
+      "UM16": 0,
+      "UM17": 0,
+      "UM18": 0,
+      "UM19": 0,
+      "UM20": 0,
+      "UM21": 0,
+      "UM22": 0,
+      "UM23": 0,
+      "UM24": 0,
+      "UM25": 0,
+      "UM26": 0,
+      "UM27": 0,
+      "UM28": 0,
+      "UM29": 0,
+      "UM30": 20,
+      "UM31": 0,
+      "UM32": 0,
+      "UM43": 0,
+      "UM44": 0,
+      "UM45": 0,
+      "UM46": 0,
+      "UM47": 0,
+      "UM48": 0,
+      "UM49": 0,
+      "UM50": 0,
+      "UM51": 0,
+      "UM52": 0,
+      "UM53": 0,
+      "UM54": 0,
+      "UM55": 0,
+      "UM56": 0,
+      "UM57": 0,
+      "UM58": 0,
+      "UM59": 0,
+      "UM60": 0,
+      "UM61": 69,
+      "UM62": 0,
+      "UM63": 0,
+      "UM64": 0,
+      "UM65": 0,
+      "UM66": 0
+    }
+  },
+  "teaching": {
+    "muscle-muscle": {
+      "checked": 861,
+      "contacts": 0,
+      "trianglePairs": 0,
+      "hits": [],
+      "pruning": {
+        "bboxPass": 247,
+        "facesBefore": 4660600,
+        "preciseTests": 137,
+        "facesAfter": 510223
+      },
+      "elapsedSeconds": 2.152
+    },
+    "muscle-bone": {
+      "checked": 1386,
+      "contacts": 0,
+      "trianglePairs": 0,
+      "hits": [],
+      "pruning": {
+        "bboxPass": 123,
+        "facesBefore": 2251142,
+        "preciseTests": 60,
+        "facesAfter": 285471
+      },
+      "elapsedSeconds": 0.811
+    },
+    "muscle-route": {
+      "checked": 4242,
+      "contacts": 5,
+      "trianglePairs": 93,
+      "hits": [
+        {
+          "a": "UM62",
+          "b": "NRBX",
+          "trianglePairs": 22
+        },
+        {
+          "a": "UM63",
+          "b": "NRAH",
+          "trianglePairs": 21
+        },
+        {
+          "a": "UM64",
+          "b": "NRMB",
+          "trianglePairs": 10
+        },
+        {
+          "a": "UM65",
+          "b": "NRFB",
+          "trianglePairs": 20
+        },
+        {
+          "a": "UM66",
+          "b": "NRQP",
+          "trianglePairs": 20
+        }
+      ],
+      "pruning": {
+        "bboxPass": 494,
+        "facesBefore": 5028722,
+        "preciseTests": 224,
+        "facesAfter": 337115
+      },
+      "elapsedSeconds": 1.782
+    },
+    "tendon+UM13+route-bone": {
+      "checked": 4158,
+      "contacts": 0,
+      "trianglePairs": 0,
+      "hits": [],
+      "pruning": {
+        "bboxPass": 618,
+        "facesBefore": 3553684,
+        "preciseTests": 244,
+        "facesAfter": 131806
+      },
+      "elapsedSeconds": 0.424
+    },
+    "skin-muscle+route": {
+      "checked": 572,
+      "contacts": 0,
+      "trianglePairs": 0,
+      "hits": [],
+      "pruning": {
+        "bboxPass": 202,
+        "facesBefore": 1933414,
+        "preciseTests": 151,
+        "facesAfter": 367353
+      },
+      "elapsedSeconds": 0.873
+    },
+    "excludedZeroAreaFaces": {},
+    "matchesInterfacesCsv": true,
+    "muscleSelfIntersectionCounts": {
+      "UM15": 0,
+      "UM16": 0,
+      "UM17": 0,
+      "UM18": 0,
+      "UM19": 0,
+      "UM20": 0,
+      "UM21": 0,
+      "UM22": 0,
+      "UM23": 0,
+      "UM24": 0,
+      "UM25": 0,
+      "UM26": 0,
+      "UM27": 0,
+      "UM28": 0,
+      "UM29": 0,
+      "UM30": 20,
+      "UM31": 0,
+      "UM32": 0,
+      "UM43": 0,
+      "UM44": 0,
+      "UM45": 0,
+      "UM46": 0,
+      "UM47": 0,
+      "UM48": 0,
+      "UM49": 0,
+      "UM50": 0,
+      "UM51": 0,
+      "UM52": 0,
+      "UM53": 0,
+      "UM54": 0,
+      "UM55": 0,
+      "UM56": 0,
+      "UM57": 0,
+      "UM58": 0,
+      "UM59": 0,
+      "UM60": 0,
+      "UM61": 69,
+      "UM62": 0,
+      "UM63": 0,
+      "UM64": 0,
+      "UM65": 0,
+      "UM66": 0
+    }
+  },
+  "reference254": {
+    "a": "ARFA",
+    "b": "VEFV",
+    "count": 159,
+    "trianglePairs": [
+      [
+        10,
+        5
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        10,
+        1013
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        11,
+        1011
+      ],
+      [
+        11,
+        1012
+      ],
+      [
+        372,
+        1385
+      ],
+      [
+        384,
+        378
+      ],
+      [
+        384,
+        1385
+      ],
+      [
+        395,
+        378
+      ],
+      [
+        408,
+        414
+      ],
+      [
+        408,
+        1422
+      ],
+      [
+        409,
+        414
+      ],
+      [
+        420,
+        415
+      ],
+      [
+        420,
+        1422
+      ],
+      [
+        421,
+        414
+      ],
+      [
+        421,
+        1421
+      ],
+      [
+        431,
+        415
+      ],
+      [
+        587,
+        569
+      ],
+      [
+        587,
+        1576
+      ],
+      [
+        622,
+        604
+      ],
+      [
+        622,
+        615
+      ],
+      [
+        622,
+        1611
+      ],
+      [
+        622,
+        1612
+      ],
+      [
+        622,
+        1623
+      ],
+      [
+        633,
+        616
+      ],
+      [
+        633,
+        1623
+      ],
+      [
+        634,
+        1623
+      ],
+      [
+        804,
+        798
+      ],
+      [
+        804,
+        1805
+      ],
+      [
+        804,
+        1806
+      ],
+      [
+        865,
+        872
+      ],
+      [
+        865,
+        873
+      ],
+      [
+        865,
+        874
+      ],
+      [
+        865,
+        886
+      ],
+      [
+        865,
+        887
+      ],
+      [
+        865,
+        1879
+      ],
+      [
+        865,
+        1880
+      ],
+      [
+        865,
+        1881
+      ],
+      [
+        865,
+        1882
+      ],
+      [
+        865,
+        1894
+      ],
+      [
+        866,
+        871
+      ],
+      [
+        866,
+        1879
+      ],
+      [
+        866,
+        1884
+      ],
+      [
+        867,
+        1878
+      ],
+      [
+        868,
+        882
+      ],
+      [
+        878,
+        877
+      ],
+      [
+        878,
+        1884
+      ],
+      [
+        878,
+        1885
+      ],
+      [
+        879,
+        1885
+      ],
+      [
+        880,
+        882
+      ],
+      [
+        881,
+        882
+      ],
+      [
+        881,
+        883
+      ],
+      [
+        881,
+        1890
+      ],
+      [
+        882,
+        895
+      ],
+      [
+        882,
+        896
+      ],
+      [
+        882,
+        1891
+      ],
+      [
+        882,
+        1903
+      ],
+      [
+        891,
+        1897
+      ],
+      [
+        894,
+        896
+      ],
+      [
+        903,
+        1897
+      ],
+      [
+        904,
+        900
+      ],
+      [
+        904,
+        901
+      ],
+      [
+        904,
+        1897
+      ],
+      [
+        904,
+        1908
+      ],
+      [
+        905,
+        900
+      ],
+      [
+        906,
+        897
+      ],
+      [
+        906,
+        909
+      ],
+      [
+        906,
+        910
+      ],
+      [
+        906,
+        1904
+      ],
+      [
+        906,
+        1905
+      ],
+      [
+        906,
+        1917
+      ],
+      [
+        906,
+        1918
+      ],
+      [
+        1002,
+        997
+      ],
+      [
+        1002,
+        2005
+      ],
+      [
+        1003,
+        996
+      ],
+      [
+        1004,
+        2015
+      ],
+      [
+        1018,
+        5
+      ],
+      [
+        1380,
+        1385
+      ],
+      [
+        1391,
+        378
+      ],
+      [
+        1391,
+        1385
+      ],
+      [
+        1403,
+        378
+      ],
+      [
+        1416,
+        414
+      ],
+      [
+        1417,
+        414
+      ],
+      [
+        1417,
+        1421
+      ],
+      [
+        1427,
+        415
+      ],
+      [
+        1427,
+        1422
+      ],
+      [
+        1428,
+        414
+      ],
+      [
+        1428,
+        1422
+      ],
+      [
+        1439,
+        415
+      ],
+      [
+        1594,
+        569
+      ],
+      [
+        1594,
+        1576
+      ],
+      [
+        1629,
+        616
+      ],
+      [
+        1629,
+        1612
+      ],
+      [
+        1630,
+        1623
+      ],
+      [
+        1641,
+        1623
+      ],
+      [
+        1823,
+        798
+      ],
+      [
+        1823,
+        1805
+      ],
+      [
+        1823,
+        1806
+      ],
+      [
+        1873,
+        876
+      ],
+      [
+        1873,
+        887
+      ],
+      [
+        1873,
+        1879
+      ],
+      [
+        1873,
+        1884
+      ],
+      [
+        1873,
+        1895
+      ],
+      [
+        1874,
+        871
+      ],
+      [
+        1874,
+        1878
+      ],
+      [
+        1874,
+        1884
+      ],
+      [
+        1875,
+        882
+      ],
+      [
+        1875,
+        1878
+      ],
+      [
+        1876,
+        882
+      ],
+      [
+        1886,
+        1885
+      ],
+      [
+        1887,
+        889
+      ],
+      [
+        1887,
+        1885
+      ],
+      [
+        1887,
+        1897
+      ],
+      [
+        1888,
+        882
+      ],
+      [
+        1889,
+        883
+      ],
+      [
+        1889,
+        1891
+      ],
+      [
+        1890,
+        896
+      ],
+      [
+        1899,
+        1897
+      ],
+      [
+        1902,
+        896
+      ],
+      [
+        1902,
+        1904
+      ],
+      [
+        1911,
+        1897
+      ],
+      [
+        1912,
+        900
+      ],
+      [
+        1913,
+        900
+      ],
+      [
+        1913,
+        911
+      ],
+      [
+        1913,
+        1918
+      ],
+      [
+        1913,
+        1919
+      ],
+      [
+        1914,
+        910
+      ],
+      [
+        1914,
+        1917
+      ],
+      [
+        2009,
+        998
+      ],
+      [
+        2009,
+        2005
+      ],
+      [
+        2010,
+        996
+      ],
+      [
+        2010,
+        997
+      ],
+      [
+        2010,
+        2004
+      ],
+      [
+        2011,
+        996
+      ],
+      [
+        2011,
+        2015
+      ],
+      [
+        2012,
+        2015
+      ],
+      [
+        2022,
+        4
+      ],
+      [
+        2022,
+        1011
+      ],
+      [
+        2023,
+        4
+      ],
+      [
+        2023,
+        5
+      ],
+      [
+        2023,
+        1011
+      ],
+      [
+        2023,
+        1012
+      ],
+      [
+        2024,
+        5
+      ],
+      [
+        2024,
+        6
+      ],
+      [
+        2024,
+        1011
+      ],
+      [
+        2024,
+        1013
+      ],
+      [
+        2025,
+        6
+      ],
+      [
+        2025,
+        1011
+      ],
+      [
+        2030,
+        998
+      ],
+      [
+        2030,
+        2005
+      ],
+      [
+        2031,
+        997
+      ],
+      [
+        2031,
+        2004
+      ],
+      [
+        2031,
+        2005
+      ],
+      [
+        2032,
+        996
+      ],
+      [
+        2032,
+        2004
+      ],
+      [
+        2032,
+        2015
+      ],
+      [
+        2033,
+        2015
+      ]
+    ],
+    "note": "Static teaching mesh IDs only. Recheck order and topology before reuse."
+  },
+  "sourceSha256": {
+    "content/anatomy/context/contact.bin.gz": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03",
+    "content/anatomy/context/manifest.json": "b5e16453100c9eb7cf20d64c347c642058203bba5dbfa74ab1ee01aa699298ef",
+    "content/anatomy/context/context.glb.gz": "64aa2b17682d6c102c0922aa9ee29f6e93d14ddc6a16ebe766a1f87fbe0673fa",
+    "content/anatomy/context/leg.json": "e127cba023c8d37701ec0b64a79251d3e7a95ba88f76428883c5bd5a00f52804",
+    "content/anatomy/context/leg.glb.gz": "a13df15008d3e8181dfe96bdb3307804d6e481257d7f38ff4a27eafe98bd9bcf",
+    "content/anatomy/context/limb.json": "5362411157e234fbf3c8b98d941b7de7db5e608b04c73d3f0b0c3e128ddba045",
+    "content/anatomy/context/support.glb.gz": "6f646e89524b29b1c971fec5d2469cb675fc4f854cc1d4dea8540fa4e542b7d5",
+    "content/anatomy/context/routes.glb.gz": "935370a6305a1aee5d8a87f00c61b6594407b80c146d2ec2022e7ba4f0519ece",
+    "content/anatomy/context/skin.json": "0f9fcd9e9849cef7b200012ee08ce07657a4da1082fd3bc8cd9977fa9a8b0919",
+    "content/anatomy/context/skin.glb.gz": "7573a3bc20f28c86a8d6918ead35fc741b8fcd66b4109dbd2734a0a201e3a67c",
+    "js/anatomy-transport.mjs": "e09c69d7eb26518c25f2bb3f9359e6ffc6c2b4361e5a8bb6f2588d99951fdf97",
+    "docs/anatomy-contact/interfaces.csv": "653accfe64a1be03e33f5daa42cb68b39655a35d87153b9769e77c5b05101f39"
+  },
+  "failures": [],
+  "passed": true,
+  "elapsedSeconds": 17.86
+}

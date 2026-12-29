@@ -1,0 +1,955 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "p2",
+      "time": 0.01,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "右股骨 · 髋与膝",
+      "sha256": "94a0375f57339d13467099e89ab627d4983a1c065428fa01bd6d346aa43fd249",
+      "file": "mobile/01-000.01-p2.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "overview",
+      "time": 0.27,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "右股骨 · 髋与膝",
+      "sha256": "790163885b1c8f8e27f9b2772c861f0f4e737290bd0b5128590e3ba4422610c0",
+      "file": "mobile/01-000.27-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "trace",
+      "time": 1.93,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "中段骨折线",
+      "sha256": "70038439f8eebd4b198125bf1d42f57bfd284bad4451c8670210ffe770d670a0",
+      "file": "mobile/01-001.93-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "p366",
+      "time": 2.18,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "① 成角示意",
+      "sha256": "5897546d55194554f5b51756197cea59b053f3ac9451506cf362d8a0e3ebe07d",
+      "file": "mobile/01-002.18-p366.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "p395",
+      "time": 2.35,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "① 成角示意",
+      "sha256": "4cffeffdd2cdde9af84a2a093d443fe91707449e5058ccaad528119329f2f357",
+      "file": "mobile/01-002.35-p395.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "mid",
+      "time": 2.98,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "① 成角示意",
+      "sha256": "b24b5327ef7cbee2fb78b801fddf55c25f202c67c19fe5a57e604b14bcbd8b82",
+      "file": "mobile/01-002.98-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "p534",
+      "time": 3.18,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "① 成角示意",
+      "sha256": "6990ac09f97390bae69967c346efe581e3be6e3ac57d853bc999a0132380a6e6",
+      "file": "mobile/01-003.18-p534.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "p552",
+      "time": 3.28,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "① 成角示意",
+      "sha256": "925403b1274f953b6c2a5171d654840b9ae2dd36169cd9ff60cfa6846e7d4b17",
+      "file": "mobile/01-003.28-p552.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "angle",
+      "time": 3.39,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "① 成角示意",
+      "sha256": "3e222c400995215729a1a24ea6361b7270fa2d9dc8dc2876054e07f4fc5f708f",
+      "file": "mobile/01-003.39-angle.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "key",
+      "time": 4.05,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "② 短缩示意",
+      "sha256": "0b5a74b5f23cfb7ece6e75ba6ff7cffef406772e8152d3c64b20c3160d9d9d06",
+      "file": "mobile/01-004.05-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "shortening",
+      "time": 4.39,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "② 短缩示意",
+      "sha256": "dad55e109223783d2a364d1f3fa369ea30790133436b586846159d21df8c109e",
+      "file": "mobile/01-004.39-shortening.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "p885",
+      "time": 5.27,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "③ 旋转示意",
+      "sha256": "2bce9eb2a899f8702b5ef0fd2b7a7159a5e758341022d26c1ed5141663943270",
+      "file": "mobile/01-005.27-p885.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "displacement",
+      "time": 5.36,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "③ 旋转示意",
+      "sha256": "fb0a8334fb7b2eebdacc3bfd4e3fc22086956ff5e49df4ef77043ba8ffdf6125",
+      "file": "mobile/01-005.36-displacement.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "turn",
+      "time": 5.73,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "③ 旋转示意",
+      "sha256": "9fce9f515e0311c9eae040999f0474c8bb29c04fa1cb1c71f11de8552b352607",
+      "file": "mobile/01-005.73-turn.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "股骨干三段移位",
+      "why": "p977",
+      "time": 5.81,
+      "caption": "Winquist 分型示意，成角、短缩、旋转待医学审核",
+      "tools": "③ 旋转示意",
+      "sha256": "3af94f2de02be0c1fefb1df01cdeb3c1bd99bb87c2b4552e317efb618ef067b9",
+      "file": "mobile/01-005.81-p977.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "p2",
+      "time": 42.81,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "安装近端瞄准器",
+      "sha256": "fcfecd990d706ef6c0d36c8a8f878c24d0971c454ef036acde40d60002ecddc4",
+      "file": "mobile/13-042.81-p2.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "p366",
+      "time": 44.14,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端瞄准器 · 旋转进针",
+      "sha256": "e7cd65b11903223a49ab0f7d86126e6d826c421d9c818272a083b28b20abbdb0",
+      "file": "mobile/13-044.14-p366.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "proximal-wire",
+      "time": 44.19,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端瞄准器 · 旋转进针",
+      "sha256": "97e1728e2d8146e925b456eba486d4cd15f6056509d4baa2cff98246f91a2639",
+      "file": "mobile/13-044.19-proximal-wire.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "p395",
+      "time": 44.24,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端瞄准器 · 旋转进针",
+      "sha256": "93420aba5e984f58f26696133962ceed3495f5163fa9957670e51ade05f31869",
+      "file": "mobile/13-044.24-p395.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "mid",
+      "time": 44.63,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端瞄准器 · 旋转进针",
+      "sha256": "b3c022f42f4d824734ad4c3e6e6c1eb5e86d3fb66e9c09ca2206c147fb6dca42",
+      "file": "mobile/13-044.63-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "p534",
+      "time": 44.75,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端瞄准器 · 旋转进针",
+      "sha256": "5594773c3a4ce3374fec7f47c4bdf9356e7e1445a4f6a1df86d9d9cd3067b38b",
+      "file": "mobile/13-044.75-p534.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "p552",
+      "time": 44.81,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端空心钻 · 沿导针扩孔",
+      "sha256": "5849968e262bc4e63c1ec764ffc84176b93d7770b29f6b8e032da8cafea51e64",
+      "file": "mobile/13-044.81-p552.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "key",
+      "time": 45.28,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端空心钻 · 沿导针扩孔",
+      "sha256": "b578ad8e765dfdac212ab2892a9bc7f6bbf6edb469e64af1453174a98c897ba3",
+      "file": "mobile/13-045.28-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "cutter",
+      "time": 45.65,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端空心钻 · 沿导针扩孔",
+      "sha256": "8881afab2f8a2d1b473a24807cada1ba23fdd8b9e82a4161e436d3307b454bd0",
+      "file": "mobile/13-045.65-cutter.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "p885",
+      "time": 46.03,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端空心钻 · 反转退出示意",
+      "sha256": "92b92eb4c5a75c700641cf34d0662918942f1ebdcaf80a4d784b149b387b75ed",
+      "file": "mobile/13-046.03-p885.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "近端瞄准与钻孔",
+      "why": "p977",
+      "time": 46.37,
+      "caption": "瞄准架导引，沿针钻孔与退出示意",
+      "tools": "近端空心钻 · 反转退出示意",
+      "sha256": "8b3ce7aa1215e123c017292e76faf30a087266d488d2103dfa11d35fe7a8d17f",
+      "file": "mobile/13-046.37-p977.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定",
+      "why": "p2",
+      "time": 46.46,
+      "caption": "近端锁钉旋入并撤出瞄准架，数量示意待医学审核",
+      "tools": "近端锁定钉 · 沿导针旋入",
+      "sha256": "d9922db25fb5f804ef740c3c8499f9c7a05ef049c2ea648fdd611a1646210f22",
+      "file": "mobile/14-046.46-p2.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定",
+      "why": "p366",
+      "time": 47.57,
+      "caption": "近端锁钉旋入并撤出瞄准架，数量示意待医学审核",
+      "tools": "近端锁定钉 · 沿导针旋入",
+      "sha256": "448a2259b5d13569dbf9c9d8789a8f42e8ccd0263e51c5ed07ee06fd102c662d",
+      "file": "mobile/14-047.57-p366.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定",
+      "why": "p395",
+      "time": 47.65,
+      "caption": "近端锁钉旋入并撤出瞄准架，数量示意待医学审核",
+      "tools": "近端锁定钉 · 沿导针旋入",
+      "sha256": "f315031e26ed46ead3ca7523737be24048bc64ce813a1f4ce33aa7484c3feca8",
+      "file": "mobile/14-047.65-p395.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定",
+      "why": "mid",
+      "time": 47.98,
+      "caption": "近端锁钉旋入并撤出瞄准架，数量示意待医学审核",
+      "tools": "近端锁定钉 · 沿导针旋入",
+      "sha256": "eb7ff33cc7efd884876765168f43b2e5ba6f56bb3ee5f83a7d6da51901696a63",
+      "file": "mobile/14-047.98-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定",
+      "why": "p534",
+      "time": 48.08,
+      "caption": "近端锁钉旋入并撤出瞄准架，数量示意待医学审核",
+      "tools": "近端锁定钉 · 沿导针旋入",
+      "sha256": "0b8585e030f1223f0855699b436bf76e42ebc077285b772010a75d24602ffb89",
+      "file": "mobile/14-048.08-p534.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定",
+      "why": "p552",
+      "time": 48.13,
+      "caption": "近端锁钉旋入并撤出瞄准架，数量示意待医学审核",
+      "tools": "近端锁定钉 · 沿导针旋入",
+      "sha256": "3f10c9566a1f1ba78e1dd80190766fb58c9ed220c7fcc9859561e528f6e1634e",
+      "file": "mobile/14-048.13-p552.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定",
+      "why": "key",
+      "time": 48.52,
+      "caption": "近端锁钉旋入并撤出瞄准架，数量示意待医学审核",
+      "tools": "退出空心六角驱动",
+      "sha256": "7be950e6fe5ee9f9141ea3cc8cea955010d23a8ab8e5ad02b2f70e46a5966b3e",
+      "file": "mobile/14-048.52-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定",
+      "why": "p885",
+      "time": 49.15,
+      "caption": "近端锁钉旋入并撤出瞄准架，数量示意待医学审核",
+      "tools": "拔出近端导针",
+      "sha256": "75393df7aa20527ecdf526d49b2011c41ada6e75966b5cccde3090bf5c52376a",
+      "file": "mobile/14-049.15-p885.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近端锁定",
+      "why": "p977",
+      "time": 49.43,
+      "caption": "近端锁钉旋入并撤出瞄准架，数量示意待医学审核",
+      "tools": "移除近端瞄准器",
+      "sha256": "8283c997f7905918aab4c0bbd3f6173e98a0dfae00fd4e484602316b24abf412",
+      "file": "mobile/14-049.43-p977.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "p2",
+      "time": 49.51,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "远端锁定孔 · 徒手透视正圆示意，待医学审核",
+      "sha256": "dd85dbdae6d697bfd06a7ad82c3f62dbdd6233d1821d4682129aa9011c7a5c41",
+      "file": "mobile/15-049.51-p2.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "oblique",
+      "time": 50,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "远端锁定孔 · 徒手透视正圆示意，待医学审核",
+      "sha256": "d5ecbc0518359d8f2f226d5e692bbaffdebb15ef7f1027c0be29c4ff116df12d",
+      "file": "mobile/15-050.00-oblique.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "circle",
+      "time": 50.53,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "远端锁定孔 · 徒手透视正圆示意，待医学审核",
+      "sha256": "5cb50e98aacff61fe249ecef2eb045581b2dbf39b748121f588a256e999b31c4",
+      "file": "mobile/15-050.53-circle.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "p366",
+      "time": 50.65,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "远端锁定孔 · 徒手透视正圆示意，待医学审核",
+      "sha256": "12a18dd44b39c09c1e3e6bceb09f6889037ad849d999190dbc445aefb8f21768",
+      "file": "mobile/15-050.65-p366.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "p395",
+      "time": 50.74,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "徒手透视示意 · 远端导针",
+      "sha256": "de7279c4db02f12f86649cae8cc6002f46b04929b26253ca199c83f4bd1d07ee",
+      "file": "mobile/15-050.74-p395.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "mid",
+      "time": 51.08,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "徒手透视示意 · 远端导针",
+      "sha256": "f3a1312a645a8b34b5156ff0b7f074fa1f7c3a23de389ef51146f23f9052b20f",
+      "file": "mobile/15-051.08-mid.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "p534",
+      "time": 51.18,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "徒手透视示意 · 远端导针",
+      "sha256": "1f0d790452a32b8d998ff3a4f3edd5430f1c28fb56b3397fed3ec89134cac835",
+      "file": "mobile/15-051.18-p534.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "p552",
+      "time": 51.24,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "徒手透视示意 · 远端导针",
+      "sha256": "1ee3e5f89be211efda80a8fdff7315edda8a67b3e35419a16ceff64398ccab39",
+      "file": "mobile/15-051.24-p552.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "key",
+      "time": 51.64,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "徒手透视示意 · 远端导针",
+      "sha256": "87afd9bd63cc482fddab051a80e761a51fe3028aa4931d50ad35c9ad3d6a2881",
+      "file": "mobile/15-051.64-key.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "p885",
+      "time": 52.29,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "徒手透视示意 · 远端导针",
+      "sha256": "875a75164e4a38b8174b8fa08e9353cde63ff6fdfb4abf2f0682e9fc996464a4",
+      "file": "mobile/15-052.29-p885.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "through",
+      "time": 52.4,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "徒手透视示意 · 远端导针",
+      "sha256": "01a6b59055c839f4829545d390755570ca8e2f6a28a20d8cd09cdba4e9f51af1",
+      "file": "mobile/15-052.40-through.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远端锁孔成圆",
+      "why": "p977",
+      "time": 52.58,
+      "caption": "徒手瞄准，侧位锁孔成圆后进针示意待医学审核",
+      "tools": "徒手透视示意 · 远端导针",
+      "sha256": "1beab7e3555bf6e7f7af9c407df979002700ed1faab96bc57f3a21377597badb",
+      "file": "mobile/15-052.58-p977.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "p2",
+      "time": 71.56,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "9ce7fcde2ab4c488845a132ac2233fcf7d9984695986c977bf89d10287f01916",
+      "file": "mobile/22-071.56-p2.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "p366",
+      "time": 72.72,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "e9b594910b91cee44f7fff12bec2ec3d3026bad84d4eb223ec6c0c5439b6ea01",
+      "file": "mobile/22-072.72-p366.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "p395",
+      "time": 72.81,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "62a9320b9b36a70e45d227b701418bb34a092bc5710c970b60e74cf085fa4004",
+      "file": "mobile/22-072.81-p395.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "mid",
+      "time": 73.15,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "da41a61aee00f5fbefca58fa4061dcac7b3ebeaf3defc6fb6e864614136e3063",
+      "file": "mobile/22-073.15-mid.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "p534",
+      "time": 73.26,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "198cb04ee79051632dc7d8a05c6f4eaca61fb902c2a7fd53454451d5e5072ba3",
+      "file": "mobile/22-073.26-p534.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "p552",
+      "time": 73.32,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "a6cb09515c93b757dc42c334e04705ff5a1006dddc383aa17567a8d45c369561",
+      "file": "mobile/22-073.32-p552.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "key",
+      "time": 73.73,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "d5699c974548ed3372792b3b50ac6a8c425b6b98ec70a1aadb6490530fe51219",
+      "file": "mobile/22-073.73-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "p885",
+      "time": 74.38,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "6e3946d9dbaf27024c6e1da875d872733afda1a2601c4c7a56ebf14969ddde84",
+      "file": "mobile/22-074.38-p885.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "p977",
+      "time": 74.68,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "fcdd7935a271b6c4deb018caccdecd9e6d597c27f3b05484e86199a2ae23285c",
+      "file": "mobile/22-074.68-p977.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "股骨全长与锁定",
+      "why": "final",
+      "time": 74.74,
+      "caption": "髋膝同框，长度与旋转恢复示意待医学审核",
+      "tools": "顺行髓内钉 · 近端及远端锁定钉 · 尾帽",
+      "sha256": "cb02a3b4c8b490918329a033927d5c349a04c0ae7973e071fdd818bb8d566124",
+      "file": "mobile/22-074.74-final.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74764.4,
+    "writes": 4487,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 14.4,
+        "time": 0.01,
+        "title": "股骨干三段移位"
+      },
+      {
+        "shot": 2,
+        "ms": 5964.8,
+        "time": 5.96,
+        "title": "仰卧牵引体位"
+      },
+      {
+        "shot": 3,
+        "ms": 8419.1,
+        "time": 8.41,
+        "title": "近端小切口"
+      },
+      {
+        "shot": 4,
+        "ms": 11414.4,
+        "time": 11.41,
+        "title": "皮下分离"
+      },
+      {
+        "shot": 5,
+        "ms": 14416.6,
+        "time": 14.41,
+        "title": "筋膜提起与切开"
+      },
+      {
+        "shot": 6,
+        "ms": 17514.7,
+        "time": 17.51,
+        "title": "肌间隙牵开"
+      },
+      {
+        "shot": 7,
+        "ms": 20765.1,
+        "time": 20.76,
+        "title": "牵引复位与辅助夹持"
+      },
+      {
+        "shot": 8,
+        "ms": 25764.1,
+        "time": 25.76,
+        "title": "入口定位与开口"
+      },
+      {
+        "shot": 9,
+        "ms": 28765.5,
+        "time": 28.76,
+        "title": "导针越过断端"
+      },
+      {
+        "shot": 10,
+        "ms": 31915.6,
+        "time": 31.91,
+        "title": "首级扩髓"
+      },
+      {
+        "shot": 11,
+        "ms": 35065.7,
+        "time": 35.06,
+        "title": "换级扩髓"
+      },
+      {
+        "shot": 12,
+        "ms": 38214.9,
+        "time": 38.21,
+        "title": "主钉沿针进给"
+      },
+      {
+        "shot": 13,
+        "ms": 42814.4,
+        "time": 42.81,
+        "title": "近端瞄准与钻孔"
+      },
+      {
+        "shot": 14,
+        "ms": 46464.4,
+        "time": 46.46,
+        "title": "近端锁定"
+      },
+      {
+        "shot": 15,
+        "ms": 49514.1,
+        "time": 49.51,
+        "title": "远端锁孔成圆"
+      },
+      {
+        "shot": 16,
+        "ms": 52663.5,
+        "time": 52.66,
+        "title": "远端钻孔"
+      },
+      {
+        "shot": 17,
+        "ms": 55914.3,
+        "time": 55.91,
+        "title": "远端锁定"
+      },
+      {
+        "shot": 18,
+        "ms": 59214.4,
+        "time": 59.21,
+        "title": "安装尾帽"
+      },
+      {
+        "shot": 19,
+        "ms": 62314.2,
+        "time": 62.31,
+        "title": "断端双向复核"
+      },
+      {
+        "shot": 20,
+        "ms": 65115.3,
+        "time": 65.11,
+        "title": "筋膜缝合"
+      },
+      {
+        "shot": 21,
+        "ms": 68414.5,
+        "time": 68.41,
+        "title": "皮肤缝合"
+      },
+      {
+        "shot": 22,
+        "ms": 71567.5,
+        "time": 71.56,
+        "title": "股骨全长与锁定"
+      }
+    ],
+    "controlEnd": 74.75,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4486,
+    "fps": 60,
+    "target": 30,
+    "metTarget": true,
+    "effectiveFps": 60.002,
+    "firstFrameMs": 14.4,
+    "maxGapMs": 23.1,
+    "p95GapMs": 17.4,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.95,
+        "seconds": 5.95,
+        "title": "股骨干三段移位",
+        "frames": 357,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 2,
+        "start": 5.95,
+        "end": 8.4,
+        "seconds": 2.45,
+        "title": "仰卧牵引体位",
+        "frames": 147,
+        "fps": 60,
+        "maxGapMs": 17.5
+      },
+      {
+        "number": 3,
+        "start": 8.4,
+        "end": 11.4,
+        "seconds": 3,
+        "title": "近端小切口",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 18.9
+      },
+      {
+        "number": 4,
+        "start": 11.4,
+        "end": 14.4,
+        "seconds": 3,
+        "title": "皮下分离",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 19.1
+      },
+      {
+        "number": 5,
+        "start": 14.4,
+        "end": 17.5,
+        "seconds": 3.1,
+        "title": "筋膜提起与切开",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 19.8
+      },
+      {
+        "number": 6,
+        "start": 17.5,
+        "end": 20.75,
+        "seconds": 3.25,
+        "title": "肌间隙牵开",
+        "frames": 195,
+        "fps": 60,
+        "maxGapMs": 19.1
+      },
+      {
+        "number": 7,
+        "start": 20.75,
+        "end": 25.75,
+        "seconds": 5,
+        "title": "牵引复位与辅助夹持",
+        "frames": 300,
+        "fps": 60,
+        "maxGapMs": 23.1
+      },
+      {
+        "number": 8,
+        "start": 25.75,
+        "end": 28.75,
+        "seconds": 3,
+        "title": "入口定位与开口",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 9,
+        "start": 28.75,
+        "end": 31.9,
+        "seconds": 3.15,
+        "title": "导针越过断端",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 10,
+        "start": 31.9,
+        "end": 35.05,
+        "seconds": 3.15,
+        "title": "首级扩髓",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 11,
+        "start": 35.05,
+        "end": 38.2,
+        "seconds": 3.15,
+        "title": "换级扩髓",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 12,
+        "start": 38.2,
+        "end": 42.8,
+        "seconds": 4.6,
+        "title": "主钉沿针进给",
+        "frames": 276,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 13,
+        "start": 42.8,
+        "end": 46.45,
+        "seconds": 3.65,
+        "title": "近端瞄准与钻孔",
+        "frames": 219,
+        "fps": 60,
+        "maxGapMs": 17.4
+      },
+      {
+        "number": 14,
+        "start": 46.45,
+        "end": 49.5,
+        "seconds": 3.05,
+        "title": "近端锁定",
+        "frames": 183,
+        "fps": 60,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 15,
+        "start": 49.5,
+        "end": 52.65,
+        "seconds": 3.15,
+        "title": "远端锁孔成圆",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 16,
+        "start": 52.65,
+        "end": 55.9,
+        "seconds": 3.25,
+        "title": "远端钻孔",
+        "frames": 195,
+        "fps": 60,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 17,
+        "start": 55.9,
+        "end": 59.2,
+        "seconds": 3.3,
+        "title": "远端锁定",
+        "frames": 198,
+        "fps": 60,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 18,
+        "start": 59.2,
+        "end": 62.3,
+        "seconds": 3.1,
+        "title": "安装尾帽",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 17.4
+      },
+      {
+        "number": 19,
+        "start": 62.3,
+        "end": 65.1,
+        "seconds": 2.8,
+        "title": "断端双向复核",
+        "frames": 168,
+        "fps": 60,
+        "maxGapMs": 17.5
+      },
+      {
+        "number": 20,
+        "start": 65.1,
+        "end": 68.4,
+        "seconds": 3.3,
+        "title": "筋膜缝合",
+        "frames": 198,
+        "fps": 60,
+        "maxGapMs": 20.3
+      },
+      {
+        "number": 21,
+        "start": 68.4,
+        "end": 71.55,
+        "seconds": 3.15,
+        "title": "皮肤缝合",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 18.8
+      },
+      {
+        "number": 22,
+        "start": 71.55,
+        "end": 74.75,
+        "seconds": 3.2,
+        "title": "股骨全长与锁定",
+        "frames": 193,
+        "fps": 60.313,
+        "maxGapMs": 18.2
+      }
+    ]
+  }
+}

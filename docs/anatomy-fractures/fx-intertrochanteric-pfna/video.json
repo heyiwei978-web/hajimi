@@ -1,0 +1,66 @@
+{
+  "id": "fx-intertrochanteric-pfna",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "股骨粗隆间骨折 · PFNA 内固定",
+    "url": "/assets/anatomy-procedure-fx-intertrochanteric-pfna-c052fce8942f052f.json",
+    "sha256": "c052fce8942f052f8ca280a3ffe0ffdf6f5e8d1aa6031b0702b74dbd321ec8df",
+    "shots": 22,
+    "duration": 74.75
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T17:46:40.997Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2285,
+          "seconds": 76.167,
+          "bytes": 27313613,
+          "sha256": "12d06e59cd53ad7bad955a8318fe6ca43244a4af6d61f632b918b1c538784b6a"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2285,
+          "seconds": 76.167,
+          "bytes": 18767838,
+          "sha256": "105801a04415266ab10ea10e546ef1c9f4904bdbc6ec7814b5f9682edfa23bbb"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 22,
+      "elapsedMs": 74764.2
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T17:48:11.118Z"
+}

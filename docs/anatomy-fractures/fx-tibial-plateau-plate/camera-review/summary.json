@@ -1,0 +1,70 @@
+{
+  "id": "fx-tibial-plateau-plate",
+  "mode": "all",
+  "startedAt": "2026-12-29T22:09:24.812Z",
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11"
+  ],
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "board": {
+        "title": "胫骨平台骨折 · 切开复位钢板内固定",
+        "shots": 22,
+        "duration": 74.95,
+        "url": "/assets/anatomy-procedure-fx-tibial-plateau-plate-7dcaec158559506a.json",
+        "bytes": 14743,
+        "sha256": "7dcaec158559506af9a90d94f13c36778d73cb8ab94492b3a32796aa0656036e"
+      },
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflowPx": 0,
+      "screenshots": 93,
+      "fps": 59.959,
+      "effectiveFps": 59.963,
+      "frames": 4495,
+      "maxGapMs": 51,
+      "over800ms": 0,
+      "metTarget": false,
+      "modelBytes": 4494388,
+      "transferBytes": 6335838,
+      "errors": [],
+      "warnings": [
+        "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'.",
+        "Measured update rate below target 60"
+      ]
+    },
+    {
+      "view": "mobile",
+      "ok": true,
+      "board": {
+        "title": "胫骨平台骨折 · 切开复位钢板内固定",
+        "shots": 22,
+        "duration": 74.95,
+        "url": "/assets/anatomy-procedure-fx-tibial-plateau-plate-7dcaec158559506a.json",
+        "bytes": 14743,
+        "sha256": "7dcaec158559506af9a90d94f13c36778d73cb8ab94492b3a32796aa0656036e"
+      },
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflowPx": 0,
+      "screenshots": 93,
+      "fps": 59.997,
+      "effectiveFps": 59.999,
+      "frames": 4498,
+      "maxGapMs": 33.2,
+      "over800ms": 0,
+      "metTarget": true,
+      "modelBytes": 4494388,
+      "transferBytes": 6335838,
+      "errors": [],
+      "warnings": [
+        "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'."
+      ]
+    }
+  ],
+  "method": "Visible 1x playback. FPS = (post-render data-frame batches - 1) over first-to-last interval, not physical display FPS. Effective FPS includes startup. Per-shot bins use storyboard seconds. Per-second bins use wall time. Device scale factor 1, touch viewport is simulated. Resource Timing transfer includes response overhead. Zero may indicate cache or missing timing permission. Screenshots run separately.",
+  "chrome": "159.0.8154.113",
+  "ok": true,
+  "endedAt": "2026-12-29T22:12:19.476Z"
+}

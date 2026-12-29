@@ -1,0 +1,1685 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "overview",
+      "time": 0.22,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "右膝 · 股骨与胫骨",
+      "sha256": "2be3b71b701f91fa010584e34d6dbb1259ae4dca48460d88c6b8c371a9ae42bf",
+      "file": "desktop/01-000.22-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "chain",
+      "time": 0.94,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "股四头肌腱 · 髌骨 · 髌韧带",
+      "sha256": "aa333ddf8ee81cedc44888deae8c2676b50c7debd7dc2200a308de52905b54c9",
+      "file": "desktop/01-000.94-chain.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "trace",
+      "time": 1.63,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "股四头肌腱 · 髌骨 · 髌韧带",
+      "sha256": "d770fe3c8221bd68315cb549ab74abc3fac3c36d799ba1a59077efc480323484",
+      "file": "desktop/01-001.63-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "trace",
+      "time": 2.03,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "股四头肌腱 · 髌骨 · 髌韧带",
+      "sha256": "81eca74ad44650adae2c2d9bb53799a4bfe5f5e2bebcb9eceefbf6ef8ffffcbf",
+      "file": "desktop/01-002.03-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "mid",
+      "time": 2.5,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "c07b2edda2238469e9bafbf42c987a779a8352de04ae38b82650afd3070b5e88",
+      "file": "desktop/01-002.50-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "split",
+      "time": 3.25,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "1ffa1f4548da9220818eb354747350ef94e33c20797c714f2cd07c7887c0fae9",
+      "file": "desktop/01-003.25-split.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "key",
+      "time": 3.4,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "移位示意 · 待医学审核",
+      "sha256": "fccf81352c23b49f4c9bb5bf95a8ba641f93f5570e7e563a175535e42ea24393",
+      "file": "desktop/01-003.40-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "横行骨折与伸膝链",
+      "why": "gap",
+      "time": 4.5,
+      "caption": "上下骨块分离、伸膝装置中断示意",
+      "tools": "高亮点随两段分离",
+      "sha256": "24ad65ff0d6133aa1f55eb3cf0b1b36b59f2c51c0ff58c671f3df7ba88f94bfa",
+      "file": "desktop/01-004.50-gap.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "before",
+      "time": 5.11,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "cf125f6199862a6e76a42a126f8adc2999d081ae3eaa4afffa62da532e352c59",
+      "file": "desktop/02-005.11-before.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "mid",
+      "time": 6.5,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "9c55095e97e3c2869f72dfe17e7dd3abaadbe1211c467e9487584eb7a835d0dc",
+      "file": "desktop/02-006.50-mid.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "膝前正中定位",
+      "why": "after",
+      "time": 7.9,
+      "caption": "仰卧伸膝位示意，切口与髌旁探查待核",
+      "tools": "骨性标志 · 正中纵向参考",
+      "sha256": "19876e68b4f086a70d8dedee1f6be0859f369e10956aeadbd7c5fdb51fb2915c",
+      "file": "desktop/02-007.90-after.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "正中皮肤切开",
+      "why": "before",
+      "time": 8.11,
+      "caption": "刀锋推进，皮缘逐段外翻，切口层次为放大示意",
+      "tools": "手术刀",
+      "sha256": "da0843093b8b8eb4d60ee2af36d2936e745a32c0780de464c8477ed79dc5825a",
+      "file": "desktop/03-008.11-before.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "正中皮肤切开",
+      "why": "mid",
+      "time": 9.55,
+      "caption": "刀锋推进，皮缘逐段外翻，切口层次为放大示意",
+      "tools": "手术刀",
+      "sha256": "2e1b344cc692cd66fa1ec62118eb04a2ae6e203dd6dab0f5744f0cb30baba37c",
+      "file": "desktop/03-009.55-mid.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "正中皮肤切开",
+      "why": "after",
+      "time": 10.98,
+      "caption": "刀锋推进，皮缘逐段外翻，切口层次为放大示意",
+      "tools": "手术刀",
+      "sha256": "bfcd76374b10a9b8c508c699e023b96ec3197c04b347e04c94f37da14a660ba3",
+      "file": "desktop/03-010.98-after.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "皮下脂肪分离",
+      "why": "before",
+      "time": 11.2,
+      "caption": "钝性分开脂肪小叶，观察浅深层次",
+      "tools": "钝性分离器",
+      "sha256": "2d1123c825751fbf0ff954f5e56460fbe26feb3318941d48b0e5dccd05c7a8d4",
+      "file": "desktop/04-011.20-before.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "皮下脂肪分离",
+      "why": "mid",
+      "time": 12.6,
+      "caption": "钝性分开脂肪小叶，观察浅深层次",
+      "tools": "钝性分离器",
+      "sha256": "a7f6d9cbf4c7aeb675a0b84ec96c2ec27e35a84ef43c089faff88a352fd2e888",
+      "file": "desktop/04-012.60-mid.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "皮下脂肪分离",
+      "why": "after",
+      "time": 14,
+      "caption": "钝性分开脂肪小叶，观察浅深层次",
+      "tools": "钝性分离器",
+      "sha256": "60a4f36f6edbf12e94e3918780058d683c2a32e8dee68140518b62a4272dd83e",
+      "file": "desktop/04-014.00-after.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "提起筋膜",
+      "why": "before",
+      "time": 14.22,
+      "caption": "镊子提起，刀尖沿纤维层推进示意",
+      "tools": "镊子 · 手术刀",
+      "sha256": "65e0b7faf39bb2ccb544225d8965cf8032d200622b4f412fed5c8397a369b84b",
+      "file": "desktop/05-014.22-before.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "提起筋膜",
+      "why": "mid",
+      "time": 15.67,
+      "caption": "镊子提起，刀尖沿纤维层推进示意",
+      "tools": "镊子 · 手术刀",
+      "sha256": "da36b4c045479a82a64f4d62cdcd6c67424f0df9e25d41c80b5815e9251697fc",
+      "file": "desktop/05-015.67-mid.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "提起筋膜",
+      "why": "after",
+      "time": 17.11,
+      "caption": "镊子提起，刀尖沿纤维层推进示意",
+      "tools": "镊子 · 手术刀",
+      "sha256": "8c63de9df8b64dd9e56cfbbe4e18fcaf561d5c9a0b577ebc5e0dfff177334724",
+      "file": "desktop/05-017.11-after.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "髌前纤维层牵开",
+      "why": "before",
+      "time": 17.33,
+      "caption": "拉钩牵开髌旁纤维层，边缘受压示意",
+      "tools": "双拉钩 · 髌旁区",
+      "sha256": "9de35c1becafd64f1bd30000611c8e235b28ab2db1efa2403cfdbaa88f9589ba",
+      "file": "desktop/06-017.33-before.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "髌前纤维层牵开",
+      "why": "mid",
+      "time": 18.79,
+      "caption": "拉钩牵开髌旁纤维层，边缘受压示意",
+      "tools": "双拉钩 · 髌旁区",
+      "sha256": "ccc83f1528ab853e240c7fae95514d15af79f5391831b4dd06671fbb894f7e58",
+      "file": "desktop/06-018.79-mid.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "髌前纤维层牵开",
+      "why": "after",
+      "time": 20.24,
+      "caption": "拉钩牵开髌旁纤维层，边缘受压示意",
+      "tools": "双拉钩 · 髌旁区",
+      "sha256": "7df456a59255e04b696616893a7deec1c549eeaa258d0d1959fc3caaebec47bf",
+      "file": "desktop/06-020.24-after.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "髌旁囊显露",
+      "why": "before",
+      "time": 20.46,
+      "caption": "切开髌旁囊壁，液体沿切缘少量溢出示意",
+      "tools": "双拉钩 · 手术刀",
+      "sha256": "7dd8bf3b2a5073e70e559f47670333b865d48df358d7dd633439a40dee17974d",
+      "file": "desktop/07-020.46-before.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "髌旁囊显露",
+      "why": "incise",
+      "time": 21.79,
+      "caption": "切开髌旁囊壁，液体沿切缘少量溢出示意",
+      "tools": "双拉钩 · 手术刀",
+      "sha256": "ada152233f5db950c9e3c787a0c813be750165ce21f9bd2d8bd6b09ebda6f541",
+      "file": "desktop/07-021.79-incise.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "髌旁囊显露",
+      "why": "mid",
+      "time": 21.95,
+      "caption": "切开髌旁囊壁，液体沿切缘少量溢出示意",
+      "tools": "双拉钩 · 手术刀",
+      "sha256": "9c29bfcdf3c0286eda3d498e6b7c5f8d14d86b0dc4908d6763d3177e3da76bcc",
+      "file": "desktop/07-021.95-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "髌旁囊显露",
+      "why": "fluid",
+      "time": 22.53,
+      "caption": "切开髌旁囊壁，液体沿切缘少量溢出示意",
+      "tools": "双拉钩 · 手术刀",
+      "sha256": "4c18565457ec92b93aa0f7d7d2e0565655c9b23e12d0d7eb9631aa915ddceb6d",
+      "file": "desktop/07-022.53-fluid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "髌旁囊显露",
+      "why": "rim",
+      "time": 23.33,
+      "caption": "切开髌旁囊壁，液体沿切缘少量溢出示意",
+      "tools": "双拉钩 · 手术刀",
+      "sha256": "9256cf0e28a2762672542de9869fbc61da9628281caf0e0d9303f1fd07f50c51",
+      "file": "desktop/07-023.33-rim.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "髌旁囊显露",
+      "why": "after",
+      "time": 23.44,
+      "caption": "切开髌旁囊壁，液体沿切缘少量溢出示意",
+      "tools": "双拉钩 · 手术刀",
+      "sha256": "07c49bd6897998cdb69bdba0e2991f5ef95f5f0dfd576afb6766232abe5828d3",
+      "file": "desktop/07-023.44-after.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "清理血肿与间隙探查",
+      "why": "nozzle",
+      "time": 24.33,
+      "caption": "吸引管撤出后，球头探针从断端间隙进入",
+      "tools": "吸引管 · 清理少量血肿",
+      "sha256": "1adcf3a1444c257f8ee425f10cdda99c743ec38811107ab702a7b80481eeb3be",
+      "file": "desktop/08-024.33-nozzle.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "清理血肿与间隙探查",
+      "why": "clot",
+      "time": 24.72,
+      "caption": "吸引管撤出后，球头探针从断端间隙进入",
+      "tools": "吸引管 · 清理少量血肿",
+      "sha256": "0382cebe16381204f06bd49b141e931b2c0994cb91f302170fb6636fee5384d7",
+      "file": "desktop/08-024.72-clot.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "清理血肿与间隙探查",
+      "why": "clear",
+      "time": 25.05,
+      "caption": "吸引管撤出后，球头探针从断端间隙进入",
+      "tools": "吸引管 · 清理少量血肿",
+      "sha256": "8e7f5098f2e4b47a1482deb1ec009356791a2c67ad384406893cebd38a30bc10",
+      "file": "desktop/08-025.05-clear.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "清理血肿与间隙探查",
+      "why": "mid",
+      "time": 25.38,
+      "caption": "吸引管撤出后，球头探针从断端间隙进入",
+      "tools": "吸引管 · 清理少量血肿",
+      "sha256": "f88225db79e01d7c6517d96447d499ff2e1ca2a5eaab5489a7eb321a820a20a1",
+      "file": "desktop/08-025.38-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "清理血肿与间隙探查",
+      "why": "approach",
+      "time": 25.83,
+      "caption": "吸引管撤出后，球头探针从断端间隙进入",
+      "tools": "球头探针 · 经断端间隙观察",
+      "sha256": "8a426d3964a8d42b4738c0c304a99f627f2d1f3d4583c8181793459241ba3288",
+      "file": "desktop/08-025.83-approach.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "清理血肿与间隙探查",
+      "why": "key",
+      "time": 26.04,
+      "caption": "吸引管撤出后，球头探针从断端间隙进入",
+      "tools": "球头探针 · 经断端间隙观察",
+      "sha256": "ef2e9c7ad17ec520d47c5cb2a42c1be8655eb54bf3cde7d0d7cf2d93fc2bcbf0",
+      "file": "desktop/08-026.04-key.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "清理血肿与间隙探查",
+      "why": "examine",
+      "time": 26.4,
+      "caption": "吸引管撤出后，球头探针从断端间隙进入",
+      "tools": "球头探针 · 经断端间隙观察",
+      "sha256": "93a88a1aaaaa70708095cb4ef50cb2bfc10cc87a2dea870dce930c42971becdf",
+      "file": "desktop/08-026.40-examine.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "清理血肿与间隙探查",
+      "why": "tip",
+      "time": 26.7,
+      "caption": "吸引管撤出后，球头探针从断端间隙进入",
+      "tools": "球头探针 · 经断端间隙观察",
+      "sha256": "ade46390c054b988a9a30fc535feae6e2c8b108fb621611ca13e2553e740db1b",
+      "file": "desktop/08-026.70-tip.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "两极夹持与复位",
+      "why": "draw",
+      "time": 28.02,
+      "caption": "伸膝位牵引，纠正成角后逐步夹合上下两极",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "0871615c6192a2fab06996fe0e4fa582b2c211a3699ac2643985b95cfb4d41ca",
+      "file": "desktop/09-028.02-draw.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "两极夹持与复位",
+      "why": "angle",
+      "time": 28.58,
+      "caption": "伸膝位牵引，纠正成角后逐步夹合上下两极",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "3a59ee68853323976c805d874d004c5109f6c11f4b1ef4610e6212b2d4eb7902",
+      "file": "desktop/09-028.58-angle.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "两极夹持与复位",
+      "why": "grip",
+      "time": 28.93,
+      "caption": "伸膝位牵引，纠正成角后逐步夹合上下两极",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "fbdb8e709497539eb1dbb2808aeaf91066d8f5337e2fe5627d083f7f0f1c55c8",
+      "file": "desktop/09-028.93-grip.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "两极夹持与复位",
+      "why": "mid",
+      "time": 29.17,
+      "caption": "伸膝位牵引，纠正成角后逐步夹合上下两极",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "b750b1fba258483869be5ac441985329b99eb4663bc8c7bc3cd6e231d92b1fec",
+      "file": "desktop/09-029.17-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "两极夹持与复位",
+      "why": "key",
+      "time": 29.88,
+      "caption": "伸膝位牵引，纠正成角后逐步夹合上下两极",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "63c6d66cd06a9cf28cd1106797e13f15e5927b4c83274126679d7677d510a490",
+      "file": "desktop/09-029.88-key.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "两极夹持与复位",
+      "why": "compress",
+      "time": 29.91,
+      "caption": "伸膝位牵引，纠正成角后逐步夹合上下两极",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "f21cf33d630f77f68afc0ea49cb72d9cfe6cde889a8fa30dbaee48ef2568df42",
+      "file": "desktop/09-029.91-compress.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "两极夹持与复位",
+      "why": "reduced",
+      "time": 30.97,
+      "caption": "伸膝位牵引，纠正成角后逐步夹合上下两极",
+      "tools": "尖头复位钳 · 分段夹持示意",
+      "sha256": "fe096053e0ff9e153e4027c931f6bb5b43dfda06ce6a46476a817561d0c552f0",
+      "file": "desktop/09-030.97-reduced.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "髌后关节面对合",
+      "why": "contact",
+      "time": 32.03,
+      "caption": "经髌旁观察髌后缘，触诊及平整度待核",
+      "tools": "髌后缘探查示意 · 保持夹持",
+      "sha256": "afd06e978731d5f5639bcbdb4a54ac4cf133095b77154c55b5051c266e41ebc2",
+      "file": "desktop/10-032.03-contact.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "髌后关节面对合",
+      "why": "mid",
+      "time": 32.68,
+      "caption": "经髌旁观察髌后缘，触诊及平整度待核",
+      "tools": "髌后缘探查示意 · 保持夹持",
+      "sha256": "ec544c1568bf59128570c7f4adf5354a42ca989c2476f3200c6de984f736851e",
+      "file": "desktop/10-032.68-mid.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "髌后关节面对合",
+      "why": "edge",
+      "time": 32.74,
+      "caption": "经髌旁观察髌后缘，触诊及平整度待核",
+      "tools": "髌后缘探查示意 · 保持夹持",
+      "sha256": "886da36189a14176ace86dbce92a9e2c583cda5b36dcabfcd72448d33c0e43d1",
+      "file": "desktop/10-032.74-edge.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "髌后关节面对合",
+      "why": "key",
+      "time": 33.24,
+      "caption": "经髌旁观察髌后缘，触诊及平整度待核",
+      "tools": "髌后缘探查示意 · 保持夹持",
+      "sha256": "8e0dc602e63937f573efe081e26a99f202d3fbb0bbe0b17fa6e28b6d42b14af0",
+      "file": "desktop/10-033.24-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "髌后关节面对合",
+      "why": "lower",
+      "time": 33.41,
+      "caption": "经髌旁观察髌后缘，触诊及平整度待核",
+      "tools": "髌后缘探查示意 · 保持夹持",
+      "sha256": "3bd97a7cfdfa5f388fc3a860f352f8b16c865673b53632ee6fb5ac46f694e494",
+      "file": "desktop/10-033.41-lower.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "第一针纵行置入",
+      "why": "entry",
+      "time": 34.83,
+      "caption": "三爪夹头带针旋进，入点与深度待医学审核",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "ced9bedd47a3c6624cf7604d842740a8888d3bda2eec58d4fa8228b2e5577d0a",
+      "file": "desktop/11-034.83-entry.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "第一针纵行置入",
+      "why": "rotate",
+      "time": 35.28,
+      "caption": "三爪夹头带针旋进，入点与深度待医学审核",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "593b44aeb09902f9ec6505bccc980786995b67a949de424980162b2e03533f47",
+      "file": "desktop/11-035.28-rotate.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "第一针纵行置入",
+      "why": "mid",
+      "time": 35.86,
+      "caption": "三爪夹头带针旋进，入点与深度待医学审核",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "8c87e08e73d41cbbd5e518d3ebf1c4a5dde6732b79edc0ad91f8234b3586cc79",
+      "file": "desktop/11-035.86-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "第一针纵行置入",
+      "why": "cross",
+      "time": 35.93,
+      "caption": "三爪夹头带针旋进，入点与深度待医学审核",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "00802767a3b31039a19613ecaa284a1f815e03a598b502020577374c8a88624f",
+      "file": "desktop/11-035.93-cross.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "第一针纵行置入",
+      "why": "key",
+      "time": 36.45,
+      "caption": "三爪夹头带针旋进，入点与深度待医学审核",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "81e25138c3cea38a88d3a01b261c380e408611c25eb4ece7415670aa0c074b08",
+      "file": "desktop/11-036.45-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "第一针纵行置入",
+      "why": "tip",
+      "time": 36.57,
+      "caption": "三爪夹头带针旋进，入点与深度待医学审核",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "e55ab6162bbb33c11bb330a6ec8c817de4e2d71bc48423726cd174ef590c2018",
+      "file": "desktop/11-036.57-tip.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "第一针纵行置入",
+      "why": "loosen",
+      "time": 36.86,
+      "caption": "三爪夹头带针旋进，入点与深度待医学审核",
+      "tools": "夹头松开并退出",
+      "sha256": "52b0cf3f272d3e85939250faf6e3fe2206cce25ed7f43587a8e7f6e2a6e4eca7",
+      "file": "desktop/11-036.86-loosen.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "第一针纵行置入",
+      "why": "retreat",
+      "time": 37.35,
+      "caption": "三爪夹头带针旋进，入点与深度待医学审核",
+      "tools": "夹头松开并退出",
+      "sha256": "453e93e2db0a930a79c050551ec2490b9112fc94e01a35dee72183ce353abc90",
+      "file": "desktop/11-037.35-retreat.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "第二针平行置入",
+      "why": "entry",
+      "time": 38.13,
+      "caption": "两针平行示意，留针后松开复位钳",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "d659e855de4329526f267b085236504a2fd6b37fef01097ba18cafa73b93aebe",
+      "file": "desktop/12-038.13-entry.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "第二针平行置入",
+      "why": "rotate",
+      "time": 38.61,
+      "caption": "两针平行示意，留针后松开复位钳",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "25de39d4a7f89ddd2642fbd65b7109e4921b7fc3c30694f961cda34e7ee40b14",
+      "file": "desktop/12-038.61-rotate.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "第二针平行置入",
+      "why": "mid",
+      "time": 39.24,
+      "caption": "两针平行示意，留针后松开复位钳",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "92798fbe372d1e8a02dece523a202f0de083fb860abdf02d01d0c582a1917ca5",
+      "file": "desktop/12-039.24-mid.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "第二针平行置入",
+      "why": "cross",
+      "time": 39.3,
+      "caption": "两针平行示意，留针后松开复位钳",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "e820784762d8c8cc12ec515437ed3d76d9f527888a9a1c2b1067bfe8b5e2d858",
+      "file": "desktop/12-039.30-cross.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "第二针平行置入",
+      "why": "key",
+      "time": 39.86,
+      "caption": "两针平行示意，留针后松开复位钳",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "e764add07fd6948b8182001406bf07500ee5ff9313069dc48e90eb265e57787e",
+      "file": "desktop/12-039.86-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "第二针平行置入",
+      "why": "tip",
+      "time": 39.98,
+      "caption": "两针平行示意，留针后松开复位钳",
+      "tools": "克氏针与三爪夹头",
+      "sha256": "9a3d9552ad36b1622f22d3cab02874143d98b613a223974530cd206c3a0d8069",
+      "file": "desktop/12-039.98-tip.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "第二针平行置入",
+      "why": "loosen",
+      "time": 40.29,
+      "caption": "两针平行示意，留针后松开复位钳",
+      "tools": "克氏针留置 · 复位钳松开退出",
+      "sha256": "29a205f595c505028ffaf8383dee86b37c4ffb42b80d1761ea63f8d5211f88f5",
+      "file": "desktop/12-040.29-loosen.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "第二针平行置入",
+      "why": "retreat",
+      "time": 40.81,
+      "caption": "两针平行示意，留针后松开复位钳",
+      "tools": "克氏针留置 · 复位钳松开退出",
+      "sha256": "5bd1a25f524e4cf876e38100664bb8aaabc6e005079b385f87ce11c44b27efa5",
+      "file": "desktop/12-040.81-retreat.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "钢丝绕过下极",
+      "why": "start",
+      "time": 41.6,
+      "caption": "从上外侧斜过髌前，沿髌韧带深面绕针示意",
+      "tools": "张力带钢丝 · 绕过下极双针",
+      "sha256": "d6c17bc35b16e77f849243c447cfda834790a527cd23c8b1a2793ff894d00ba4",
+      "file": "desktop/13-041.60-start.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "钢丝绕过下极",
+      "why": "diagonal",
+      "time": 42.34,
+      "caption": "从上外侧斜过髌前，沿髌韧带深面绕针示意",
+      "tools": "张力带钢丝 · 绕过下极双针",
+      "sha256": "053cbfeb938f2134f714d1d3fb9c641dccc90f6660a90a43b5a0d86218337a73",
+      "file": "desktop/13-042.34-diagonal.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "钢丝绕过下极",
+      "why": "mid",
+      "time": 42.69,
+      "caption": "从上外侧斜过髌前，沿髌韧带深面绕针示意",
+      "tools": "张力带钢丝 · 绕过下极双针",
+      "sha256": "d92fcb1f80d91140d495505b3a65306df42a9da025d3acf42c0fd4b23b6ecec7",
+      "file": "desktop/13-042.69-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "钢丝绕过下极",
+      "why": "medial",
+      "time": 43.18,
+      "caption": "从上外侧斜过髌前，沿髌韧带深面绕针示意",
+      "tools": "张力带钢丝 · 绕过下极双针",
+      "sha256": "0fe34a7e90072dcbb089abd49e875a32a5b41b8c552fa4698155dc33a9f894e5",
+      "file": "desktop/13-043.18-medial.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "钢丝绕过下极",
+      "why": "key",
+      "time": 43.3,
+      "caption": "从上外侧斜过髌前，沿髌韧带深面绕针示意",
+      "tools": "张力带钢丝 · 绕过下极双针",
+      "sha256": "4a5ccb414360cb38989e82baddd1ea49e1c7d579dda682615cc899c0fbdca815",
+      "file": "desktop/13-043.30-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "钢丝绕过下极",
+      "why": "deep",
+      "time": 43.44,
+      "caption": "从上外侧斜过髌前，沿髌韧带深面绕针示意",
+      "tools": "张力带钢丝 · 绕过下极双针",
+      "sha256": "0e8616ba02b5afe4eb4455e180965503d172cec2dbcf2b84904e9424a13d3956",
+      "file": "desktop/13-043.44-deep.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "钢丝绕过下极",
+      "why": "lateral",
+      "time": 43.68,
+      "caption": "从上外侧斜过髌前，沿髌韧带深面绕针示意",
+      "tools": "张力带钢丝 · 绕过下极双针",
+      "sha256": "be52d910717fb8e917d92f68ca5d22033f6ddab17a6bc18fb3948b1ed82b941e",
+      "file": "desktop/13-043.68-lateral.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "钢丝绕过下极",
+      "why": "return",
+      "time": 44.3,
+      "caption": "从上外侧斜过髌前，沿髌韧带深面绕针示意",
+      "tools": "张力带钢丝 · 绕过下极双针",
+      "sha256": "db3414f21985e73800bde1aec4344347df42d3644cf8a68c633b91e25b198430",
+      "file": "desktop/13-044.30-return.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "交叉回绕上极",
+      "why": "cross",
+      "time": 45.16,
+      "caption": "沿前方交叉成 8 字，经两针后方回到上极",
+      "tools": "钢丝交叉 · 绕回上极针尾",
+      "sha256": "71eaed468019943109d91b4d4c8eca4f361db302fff43b1ac13e4ee4579b7544",
+      "file": "desktop/14-045.16-cross.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "交叉回绕上极",
+      "why": "medial",
+      "time": 46.1,
+      "caption": "沿前方交叉成 8 字，经两针后方回到上极",
+      "tools": "钢丝交叉 · 绕回上极针尾",
+      "sha256": "bf59a7db024d26d3468b0df434b4b4efceb4743b47795fd0f83cba1d174ce7d5",
+      "file": "desktop/14-046.10-medial.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "交叉回绕上极",
+      "why": "mid",
+      "time": 46.13,
+      "caption": "沿前方交叉成 8 字，经两针后方回到上极",
+      "tools": "钢丝交叉 · 绕回上极针尾",
+      "sha256": "cffe9b94c1cdd17d2024b1ea0c5d9d1a8fecb729cf816813e0a2c8ef0874eed8",
+      "file": "desktop/14-046.13-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "交叉回绕上极",
+      "why": "superior",
+      "time": 46.3,
+      "caption": "沿前方交叉成 8 字，经两针后方回到上极",
+      "tools": "钢丝交叉 · 绕回上极针尾",
+      "sha256": "f9a0881d107541625d843f8d3b553b6915dc0542aa25289df8eb1e4e333bf355",
+      "file": "desktop/14-046.30-superior.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "交叉回绕上极",
+      "why": "lateral",
+      "time": 46.5,
+      "caption": "沿前方交叉成 8 字，经两针后方回到上极",
+      "tools": "钢丝交叉 · 绕回上极针尾",
+      "sha256": "e7b13bad4f647fc33aed87ca2bcf62c0e69f9dfe17fe88b175e90f0784534d58",
+      "file": "desktop/14-046.50-lateral.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "交叉回绕上极",
+      "why": "key",
+      "time": 46.75,
+      "caption": "沿前方交叉成 8 字，经两针后方回到上极",
+      "tools": "钢丝交叉 · 绕回上极针尾",
+      "sha256": "fd69a5c5785e3f05dc992ee3c16cb4c53fe8761fd7b36ae91b50d4e8e00f172c",
+      "file": "desktop/14-046.75-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "交叉回绕上极",
+      "why": "return",
+      "time": 47.05,
+      "caption": "沿前方交叉成 8 字，经两针后方回到上极",
+      "tools": "钢丝交叉 · 绕回上极针尾",
+      "sha256": "d529ee1fceaa328d729cf2d1d5ca7ad905ae6b3363ab5bd613d0294257577956",
+      "file": "desktop/14-047.05-return.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "交叉回绕上极",
+      "why": "complete",
+      "time": 47.71,
+      "caption": "沿前方交叉成 8 字，经两针后方回到上极",
+      "tools": "钢丝交叉 · 绕回上极针尾",
+      "sha256": "d0260bd1a99bb22506935b9edde96ced742666144c8a6fd4c61cf68d8a4ac697",
+      "file": "desktop/14-047.71-complete.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "双股拧紧与加压",
+      "why": "catch",
+      "time": 48.45,
+      "caption": "两股交织收紧，下段同步靠拢，压力未模拟",
+      "tools": "钢丝拧紧器 · 夹住双股钢丝",
+      "sha256": "4b300a97d1bcae4404682c8f424cea5f197827af66926fc8b9901ddd9423bc1f",
+      "file": "desktop/15-048.45-catch.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "双股拧紧与加压",
+      "why": "engage",
+      "time": 48.92,
+      "caption": "两股交织收紧，下段同步靠拢，压力未模拟",
+      "tools": "钢丝拧紧器 · 双股绞紧与断端靠拢示意",
+      "sha256": "8164572cb56e5609de2b134d47d5a9a82cbb8c192618ee9c5fcbaa1ef34dd426",
+      "file": "desktop/15-048.92-engage.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "双股拧紧与加压",
+      "why": "mid",
+      "time": 49.69,
+      "caption": "两股交织收紧，下段同步靠拢，压力未模拟",
+      "tools": "钢丝拧紧器 · 双股绞紧与断端靠拢示意",
+      "sha256": "c7de22cacc29b178283edebe45db87ce099c412bb91e224ae2a964f36377c1f0",
+      "file": "desktop/15-049.69-mid.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "双股拧紧与加压",
+      "why": "wind",
+      "time": 50.09,
+      "caption": "两股交织收紧，下段同步靠拢，压力未模拟",
+      "tools": "钢丝拧紧器 · 双股绞紧与断端靠拢示意",
+      "sha256": "dafafe48fb1b766943f4be3886d7ad3a66800b696735f14cf4da9235e94b7463",
+      "file": "desktop/15-050.09-wind.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "双股拧紧与加压",
+      "why": "key",
+      "time": 50.35,
+      "caption": "两股交织收紧，下段同步靠拢，压力未模拟",
+      "tools": "钢丝拧紧器 · 双股绞紧与断端靠拢示意",
+      "sha256": "a27535ede44cce7127e88ad360c2e7d3d7034da3557a98f3b0084753dd44c5ec",
+      "file": "desktop/15-050.35-key.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "双股拧紧与加压",
+      "why": "pressure",
+      "time": 50.87,
+      "caption": "两股交织收紧，下段同步靠拢，压力未模拟",
+      "tools": "钢丝拧紧器 · 松开与退出",
+      "sha256": "a8146c927cd1490695186d7e58282c5ae8d014f2415441580d554ed0b249b017",
+      "file": "desktop/15-050.87-pressure.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "双股拧紧与加压",
+      "why": "release",
+      "time": 51.35,
+      "caption": "两股交织收紧，下段同步靠拢，压力未模拟",
+      "tools": "钢丝拧紧器 · 松开与退出",
+      "sha256": "debbf90bfe96553d9a02b5fa2111baf06e3173706cd715231418ff12bc247f22",
+      "file": "desktop/15-051.35-release.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "第一针剪短回弯",
+      "why": "bite",
+      "time": 51.97,
+      "caption": "剪断余尾并带离，弯折器沿芯轴回弯",
+      "tools": "钢丝剪与断尾夹片",
+      "sha256": "80c1d492608ca812292a55fc691a293747688cd0f4f6c91cf53970bd8d2e0739",
+      "file": "desktop/16-051.97-bite.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "第一针剪短回弯",
+      "why": "cut",
+      "time": 52.29,
+      "caption": "剪断余尾并带离，弯折器沿芯轴回弯",
+      "tools": "钢丝剪与断尾夹片",
+      "sha256": "715180a95ec400d9c5532d24e5e06ed4eb3ba7781c533a0653b860df031636c0",
+      "file": "desktop/16-052.29-cut.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "第一针剪短回弯",
+      "why": "remove",
+      "time": 52.67,
+      "caption": "剪断余尾并带离，弯折器沿芯轴回弯",
+      "tools": "钢丝剪与断尾夹片",
+      "sha256": "a898c3700a3c83dbf31174fdd927190635302952029af1548c9f4ee9d0fa1597",
+      "file": "desktop/16-052.67-remove.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "第一针剪短回弯",
+      "why": "mid",
+      "time": 53.19,
+      "caption": "剪断余尾并带离，弯折器沿芯轴回弯",
+      "tools": "双辊弯折器",
+      "sha256": "5b33f591672339a1e16733ed6da0c11a00e492e5eb97781ebb5e0d00b023d5f9",
+      "file": "desktop/16-053.19-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "第一针剪短回弯",
+      "why": "roller",
+      "time": 53.37,
+      "caption": "剪断余尾并带离，弯折器沿芯轴回弯",
+      "tools": "双辊弯折器",
+      "sha256": "a77146b45aee5583b5cc859f63874bb8837fda7d9a09cbbac23b0e59d48e1de1",
+      "file": "desktop/16-053.37-roller.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "第一针剪短回弯",
+      "why": "key",
+      "time": 53.78,
+      "caption": "剪断余尾并带离，弯折器沿芯轴回弯",
+      "tools": "双辊弯折器",
+      "sha256": "c3be63bf995bfa4ebedb57c62df30cd8c564eb6f9e33b0f58ffbebf4ece4a27a",
+      "file": "desktop/16-053.78-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "第一针剪短回弯",
+      "why": "bend",
+      "time": 53.97,
+      "caption": "剪断余尾并带离，弯折器沿芯轴回弯",
+      "tools": "双辊弯折器",
+      "sha256": "b998dacde52cde1e27a97fcd4c389e714abd6743da6160b6b4158b028bea0b91",
+      "file": "desktop/16-053.97-bend.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "第一针剪短回弯",
+      "why": "return",
+      "time": 54.54,
+      "caption": "剪断余尾并带离，弯折器沿芯轴回弯",
+      "tools": "弯折器退出",
+      "sha256": "3a9d3d08c414e71e25d79ba0c16c77875ea537eb308a5129c8ddc3b486447a70",
+      "file": "desktop/16-054.54-return.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "第一针剪短回弯",
+      "why": "seated",
+      "time": 54.82,
+      "caption": "剪断余尾并带离，弯折器沿芯轴回弯",
+      "tools": "弯折器退出",
+      "sha256": "621d4212ee44890994db3d5f84490714f88bd2b98c29554db6866479a821a8e1",
+      "file": "desktop/16-054.82-seated.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "第二针剪短回弯",
+      "why": "bite",
+      "time": 55.28,
+      "caption": "回弯贴近上极，埋入与软组织覆盖待核",
+      "tools": "钢丝剪与断尾夹片",
+      "sha256": "239fa116f1669f058a642d558e75f433aae44e7a22f9eb6048f1f52b6a3209ef",
+      "file": "desktop/17-055.28-bite.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "第二针剪短回弯",
+      "why": "cut",
+      "time": 55.6,
+      "caption": "回弯贴近上极，埋入与软组织覆盖待核",
+      "tools": "钢丝剪与断尾夹片",
+      "sha256": "4052227db568177e6bb5b30f65f395e7e77326362ac9df207c3234fe7f1e1e9e",
+      "file": "desktop/17-055.60-cut.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "第二针剪短回弯",
+      "why": "remove",
+      "time": 55.98,
+      "caption": "回弯贴近上极，埋入与软组织覆盖待核",
+      "tools": "钢丝剪与断尾夹片",
+      "sha256": "2d4eaefe3a580e47cb1756d4ffec9a98cc12c774b0895ab105da28c4c861b25d",
+      "file": "desktop/17-055.98-remove.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "第二针剪短回弯",
+      "why": "mid",
+      "time": 56.5,
+      "caption": "回弯贴近上极，埋入与软组织覆盖待核",
+      "tools": "双辊弯折器",
+      "sha256": "27d40e59877e9a53b6540ec3d2cb6ac1dda40cad86f88265a4509beee4e16aa5",
+      "file": "desktop/17-056.50-mid.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "第二针剪短回弯",
+      "why": "roller",
+      "time": 56.68,
+      "caption": "回弯贴近上极，埋入与软组织覆盖待核",
+      "tools": "双辊弯折器",
+      "sha256": "4399ccb951fd3fee6a1e570d7fdc67277df2712aa5e42915ea504d452eacccec",
+      "file": "desktop/17-056.68-roller.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "第二针剪短回弯",
+      "why": "key",
+      "time": 57.09,
+      "caption": "回弯贴近上极，埋入与软组织覆盖待核",
+      "tools": "双辊弯折器",
+      "sha256": "9f1396ae095ff99cfc94d33ed0db05aaf9a48d7c8aa932aca782f2a7d79271c9",
+      "file": "desktop/17-057.09-key.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "第二针剪短回弯",
+      "why": "bend",
+      "time": 57.28,
+      "caption": "回弯贴近上极，埋入与软组织覆盖待核",
+      "tools": "双辊弯折器",
+      "sha256": "a1ee782441980c139c91a367dbb8dc24874ed58a6d62262707e388dcaf49f68e",
+      "file": "desktop/17-057.28-bend.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "第二针剪短回弯",
+      "why": "return",
+      "time": 57.85,
+      "caption": "回弯贴近上极，埋入与软组织覆盖待核",
+      "tools": "弯折器退出",
+      "sha256": "150ec6fbfe3a32c968c0212e5dc12b927a480049e08c0f1603ec43ccebcede71",
+      "file": "desktop/17-057.85-return.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "第二针剪短回弯",
+      "why": "seated",
+      "time": 58.13,
+      "caption": "回弯贴近上极，埋入与软组织覆盖待核",
+      "tools": "弯折器退出",
+      "sha256": "28bd3686d5b5aa91b737daf515f39d0730b94b72f56cfe11c5d4e25314a3cc4d",
+      "file": "desktop/17-058.13-seated.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正侧位与屈膝复核",
+      "why": "initial",
+      "time": 58.79,
+      "caption": "同一固定物随膝活动，针位、关节面与稳定性待核",
+      "tools": "正侧位 · 小幅屈伸示意",
+      "sha256": "562f6f66efc77e4be2268fbac6af359a0812f61289a31b2cceebf5d9bfc10e3e",
+      "file": "desktop/18-058.79-initial.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正侧位与屈膝复核",
+      "why": "mid",
+      "time": 59.63,
+      "caption": "同一固定物随膝活动，针位、关节面与稳定性待核",
+      "tools": "正侧位 · 小幅屈伸示意",
+      "sha256": "f23de7d1376b4b831670c9fab802e86ab7690016ddbbd5ce8f995888d2946fa5",
+      "file": "desktop/18-059.63-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正侧位与屈膝复核",
+      "why": "flex",
+      "time": 59.73,
+      "caption": "同一固定物随膝活动，针位、关节面与稳定性待核",
+      "tools": "正侧位 · 小幅屈伸示意",
+      "sha256": "6e2beb70936ff3604460314917488aad91cd7e0aa6b5797932dcd6025fde8beb",
+      "file": "desktop/18-059.73-flex.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正侧位与屈膝复核",
+      "why": "key",
+      "time": 60.16,
+      "caption": "同一固定物随膝活动，针位、关节面与稳定性待核",
+      "tools": "正侧位 · 小幅屈伸示意",
+      "sha256": "9126aa1b79ca28b3831de9a50c264edfe8b50e7717442a1e7bc867d8fd8e49d8",
+      "file": "desktop/18-060.16-key.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正侧位与屈膝复核",
+      "why": "extended",
+      "time": 60.78,
+      "caption": "同一固定物随膝活动，针位、关节面与稳定性待核",
+      "tools": "正侧位 · 小幅屈伸示意",
+      "sha256": "fe41395636638b67bc39af8ac9ed75d64090247c7d18178609d102135bc4ba6f",
+      "file": "desktop/18-060.78-extended.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "髌旁修复示意",
+      "why": "before",
+      "time": 61.22,
+      "caption": "以囊壁缝合示意支持带修复次序，缺独立支持带",
+      "tools": "双拉钩 · 持针器 · 缝针 · 缝线",
+      "sha256": "2fcfc4e0dbf39dedb9b2d18906978eecb284944f0bdea95c3cd3b206f50e6709",
+      "file": "desktop/19-061.22-before.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "髌旁修复示意",
+      "why": "first",
+      "time": 62.09,
+      "caption": "以囊壁缝合示意支持带修复次序，缺独立支持带",
+      "tools": "双拉钩 · 持针器 · 缝针 · 缝线",
+      "sha256": "7435669c28a43f4c5dedabdef5fe3d6a082a737476162f8a646978b0c92c2b35",
+      "file": "desktop/19-062.09-first.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "髌旁修复示意",
+      "why": "mid",
+      "time": 62.75,
+      "caption": "以囊壁缝合示意支持带修复次序，缺独立支持带",
+      "tools": "双拉钩 · 持针器 · 缝针 · 缝线",
+      "sha256": "75ccf8e807cd58bf7499697489e5cca8d560bf051abb98ba2c30cc48e6eb8627",
+      "file": "desktop/19-062.75-mid.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "髌旁修复示意",
+      "why": "second",
+      "time": 63.17,
+      "caption": "以囊壁缝合示意支持带修复次序，缺独立支持带",
+      "tools": "双拉钩 · 持针器 · 缝针 · 缝线",
+      "sha256": "470cbbf9df4577be30c94dfd8551a05611bb84abd2a3af4677e3461373db68ed",
+      "file": "desktop/19-063.17-second.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "髌旁修复示意",
+      "why": "knot",
+      "time": 64.18,
+      "caption": "以囊壁缝合示意支持带修复次序，缺独立支持带",
+      "tools": "双拉钩 · 持针器 · 缝针 · 缝线",
+      "sha256": "57261796f27afc4ac240d340cb185f3ec3360f3c93164bfecc701160bbcee8a0",
+      "file": "desktop/19-064.18-knot.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "髌旁修复示意",
+      "why": "after",
+      "time": 64.27,
+      "caption": "以囊壁缝合示意支持带修复次序，缺独立支持带",
+      "tools": "双拉钩 · 持针器 · 缝针 · 缝线",
+      "sha256": "e160945c02f5b1bc8ed453306ed056f05c65e2f7571d3154613fd1eb368c85b0",
+      "file": "desktop/19-064.27-after.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "筋膜与皮下关闭",
+      "why": "before",
+      "time": 64.49,
+      "caption": "拉钩松开，筋膜针脚收拢后脂肪回落",
+      "tools": "双拉钩",
+      "sha256": "ab934177e7f4b55430236842fa92b25112c3f30c078626f58eff6a7bb925f90d",
+      "file": "desktop/20-064.49-before.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "筋膜与皮下关闭",
+      "why": "mid",
+      "time": 66,
+      "caption": "拉钩松开，筋膜针脚收拢后脂肪回落",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "b5b22e0c371f204739339e5b75a682a092fe0069c3100aa5bcacd46b7ec41c78",
+      "file": "desktop/20-066.00-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "筋膜与皮下关闭",
+      "why": "after",
+      "time": 67.51,
+      "caption": "拉钩松开，筋膜针脚收拢后脂肪回落",
+      "tools": "",
+      "sha256": "e01fd3cdda2b7427e3b7fe448561e0556f31c9378c131313a5da95e2e0267a68",
+      "file": "desktop/20-067.51-after.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针关闭",
+      "why": "before",
+      "time": 67.74,
+      "caption": "持针器带线，皮缘自上而下逐针靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "b327f6173ea9c00882764585e7bc0ed8cd55acf744f69114894479fc9ea23015",
+      "file": "desktop/21-067.74-before.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针关闭",
+      "why": "mid",
+      "time": 69.34,
+      "caption": "持针器带线，皮缘自上而下逐针靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "079f5981d30e35518627d659a2f8ee5a6cb89b60ddb96707271d8e3a4137f867",
+      "file": "desktop/21-069.34-mid.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "皮缘逐针关闭",
+      "why": "after",
+      "time": 70.94,
+      "caption": "持针器带线，皮缘自上而下逐针靠拢示意",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "21914fc084178424f19e4a15b6317a574e5f50c1ee9911ecc4a74c3b8a003a76",
+      "file": "desktop/21-070.94-after.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "屈伸与完成态",
+      "why": "start",
+      "time": 71.9,
+      "caption": "骨性固定随膝屈伸示意，不能判断负荷或康复时机",
+      "tools": "右膝 · 固定整体与屈伸示意",
+      "sha256": "9777b27c78491c64d98084a1a8c3d98c93bfeda4ef82c0077caf04f26a3b66bd",
+      "file": "desktop/22-071.90-start.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "屈伸与完成态",
+      "why": "mid",
+      "time": 72.98,
+      "caption": "骨性固定随膝屈伸示意，不能判断负荷或康复时机",
+      "tools": "右膝 · 固定整体与屈伸示意",
+      "sha256": "8a32cb6315d47829885e397aaa3da4817b3061cb4bf7fe0ea518cf40047f0c95",
+      "file": "desktop/22-072.98-mid.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "屈伸与完成态",
+      "why": "flex",
+      "time": 73.25,
+      "caption": "骨性固定随膝屈伸示意，不能判断负荷或康复时机",
+      "tools": "右膝 · 固定整体与屈伸示意",
+      "sha256": "a2ad8a530be30de9a9e3ede2d9313668160eb29815e6d9791ab6bd2511214b61",
+      "file": "desktop/22-073.25-flex.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "屈伸与完成态",
+      "why": "key",
+      "time": 73.67,
+      "caption": "骨性固定随膝屈伸示意，不能判断负荷或康复时机",
+      "tools": "右膝 · 固定整体与屈伸示意",
+      "sha256": "686007cbc0ba90e6ef66b2bd7d989dc1911789e81f8888e8b1f704a31a6d8a32",
+      "file": "desktop/22-073.67-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "屈伸与完成态",
+      "why": "turn",
+      "time": 74.11,
+      "caption": "骨性固定随膝屈伸示意，不能判断负荷或康复时机",
+      "tools": "右膝 · 固定整体与屈伸示意",
+      "sha256": "3f1debeb3ac317a2265da1154ce0bcb2192368742320b719ca59d78e1f46cc3c",
+      "file": "desktop/22-074.11-turn.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "屈伸与完成态",
+      "why": "extend",
+      "time": 74.83,
+      "caption": "骨性固定随膝屈伸示意，不能判断负荷或康复时机",
+      "tools": "右膝 · 固定整体与屈伸示意",
+      "sha256": "6746d3368bd1b013eeac54d5e9b0a22f2800d63aee6515dec2a8e6087aad6eba",
+      "file": "desktop/22-074.83-extend.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "屈伸与完成态",
+      "why": "final",
+      "time": 74.89,
+      "caption": "骨性固定随膝屈伸示意，不能判断负荷或康复时机",
+      "tools": "右膝 · 固定整体与屈伸示意",
+      "sha256": "72433894ffee6a89fd4ea0bf464294bd28174fa4e255513568682957198dc957",
+      "file": "desktop/22-074.89-final.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74906.3,
+    "writes": 4495,
+    "visibility": [
+      {
+        "ms": 0,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 2.2,
+        "time": 0,
+        "title": "横行骨折与伸膝链"
+      },
+      {
+        "shot": 2,
+        "ms": 5006.1,
+        "time": 5,
+        "title": "膝前正中定位"
+      },
+      {
+        "shot": 3,
+        "ms": 8010.9,
+        "time": 8,
+        "title": "正中皮肤切开"
+      },
+      {
+        "shot": 4,
+        "ms": 11107.2,
+        "time": 11.1,
+        "title": "皮下脂肪分离"
+      },
+      {
+        "shot": 5,
+        "ms": 14124.4,
+        "time": 14.12,
+        "title": "提起筋膜"
+      },
+      {
+        "shot": 6,
+        "ms": 17240.1,
+        "time": 17.24,
+        "title": "髌前纤维层牵开"
+      },
+      {
+        "shot": 7,
+        "ms": 20357.3,
+        "time": 20.35,
+        "title": "髌旁囊显露"
+      },
+      {
+        "shot": 8,
+        "ms": 23558.2,
+        "time": 23.55,
+        "title": "清理血肿与间隙探查"
+      },
+      {
+        "shot": 9,
+        "ms": 27223.3,
+        "time": 27.22,
+        "title": "两极夹持与复位"
+      },
+      {
+        "shot": 10,
+        "ms": 31140.7,
+        "time": 31.14,
+        "title": "髌后关节面对合"
+      },
+      {
+        "shot": 11,
+        "ms": 34240.8,
+        "time": 34.24,
+        "title": "第一针纵行置入"
+      },
+      {
+        "shot": 12,
+        "ms": 37506,
+        "time": 37.5,
+        "title": "第二针平行置入"
+      },
+      {
+        "shot": 13,
+        "ms": 40992.4,
+        "time": 40.99,
+        "title": "钢丝绕过下极"
+      },
+      {
+        "shot": 14,
+        "ms": 44409.3,
+        "time": 44.4,
+        "title": "交叉回绕上极"
+      },
+      {
+        "shot": 15,
+        "ms": 47859.7,
+        "time": 47.85,
+        "title": "双股拧紧与加压"
+      },
+      {
+        "shot": 16,
+        "ms": 51540.2,
+        "time": 51.54,
+        "title": "第一针剪短回弯"
+      },
+      {
+        "shot": 17,
+        "ms": 54856,
+        "time": 54.85,
+        "title": "第二针剪短回弯"
+      },
+      {
+        "shot": 18,
+        "ms": 58156.6,
+        "time": 58.15,
+        "title": "正侧位与屈膝复核"
+      },
+      {
+        "shot": 19,
+        "ms": 61125.9,
+        "time": 61.12,
+        "title": "髌旁修复示意"
+      },
+      {
+        "shot": 20,
+        "ms": 64390.1,
+        "time": 64.39,
+        "title": "筋膜与皮下关闭"
+      },
+      {
+        "shot": 21,
+        "ms": 67639.9,
+        "time": 67.64,
+        "title": "皮缘逐针关闭"
+      },
+      {
+        "shot": 22,
+        "ms": 71073.8,
+        "time": 71.07,
+        "title": "屈伸与完成态"
+      }
+    ],
+    "controlEnd": 74.9,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4494,
+    "fps": 59.984,
+    "target": 60,
+    "metTarget": false,
+    "effectiveFps": 59.995,
+    "firstFrameMs": 2.2,
+    "maxGapMs": 46.7,
+    "p95GapMs": 17.4,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5,
+        "seconds": 5,
+        "title": "横行骨折与伸膝链",
+        "frames": 301,
+        "fps": 60.2,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 2,
+        "start": 5,
+        "end": 8,
+        "seconds": 3,
+        "title": "膝前正中定位",
+        "frames": 179,
+        "fps": 59.667,
+        "maxGapMs": 42.2
+      },
+      {
+        "number": 3,
+        "start": 8,
+        "end": 11.09,
+        "seconds": 3.09,
+        "title": "正中皮肤切开",
+        "frames": 186,
+        "fps": 60.194,
+        "maxGapMs": 19.3
+      },
+      {
+        "number": 4,
+        "start": 11.09,
+        "end": 14.11,
+        "seconds": 3.02,
+        "title": "皮下脂肪分离",
+        "frames": 181,
+        "fps": 59.934,
+        "maxGapMs": 18.8
+      },
+      {
+        "number": 5,
+        "start": 14.11,
+        "end": 17.22,
+        "seconds": 3.11,
+        "title": "提起筋膜",
+        "frames": 187,
+        "fps": 60.129,
+        "maxGapMs": 20.1
+      },
+      {
+        "number": 6,
+        "start": 17.22,
+        "end": 20.35,
+        "seconds": 3.13,
+        "title": "髌前纤维层牵开",
+        "frames": 187,
+        "fps": 59.744,
+        "maxGapMs": 19.1
+      },
+      {
+        "number": 7,
+        "start": 20.35,
+        "end": 23.55,
+        "seconds": 3.2,
+        "title": "髌旁囊显露",
+        "frames": 192,
+        "fps": 60,
+        "maxGapMs": 20
+      },
+      {
+        "number": 8,
+        "start": 23.55,
+        "end": 27.21,
+        "seconds": 3.66,
+        "title": "清理血肿与间隙探查",
+        "frames": 220,
+        "fps": 60.109,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 9,
+        "start": 27.21,
+        "end": 31.13,
+        "seconds": 3.92,
+        "title": "两极夹持与复位",
+        "frames": 235,
+        "fps": 59.949,
+        "maxGapMs": 18.6
+      },
+      {
+        "number": 10,
+        "start": 31.13,
+        "end": 34.23,
+        "seconds": 3.1,
+        "title": "髌后关节面对合",
+        "frames": 185,
+        "fps": 59.677,
+        "maxGapMs": 46.7
+      },
+      {
+        "number": 11,
+        "start": 34.23,
+        "end": 37.5,
+        "seconds": 3.27,
+        "title": "第一针纵行置入",
+        "frames": 196,
+        "fps": 59.939,
+        "maxGapMs": 18
+      },
+      {
+        "number": 12,
+        "start": 37.5,
+        "end": 40.97,
+        "seconds": 3.47,
+        "title": "第二针平行置入",
+        "frames": 209,
+        "fps": 60.231,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 13,
+        "start": 40.97,
+        "end": 44.4,
+        "seconds": 3.43,
+        "title": "钢丝绕过下极",
+        "frames": 205,
+        "fps": 59.767,
+        "maxGapMs": 20.1
+      },
+      {
+        "number": 14,
+        "start": 44.4,
+        "end": 47.85,
+        "seconds": 3.45,
+        "title": "交叉回绕上极",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 18.1
+      },
+      {
+        "number": 15,
+        "start": 47.85,
+        "end": 51.53,
+        "seconds": 3.68,
+        "title": "双股拧紧与加压",
+        "frames": 221,
+        "fps": 60.054,
+        "maxGapMs": 19.7
+      },
+      {
+        "number": 16,
+        "start": 51.53,
+        "end": 54.84,
+        "seconds": 3.31,
+        "title": "第一针剪短回弯",
+        "frames": 199,
+        "fps": 60.121,
+        "maxGapMs": 18.8
+      },
+      {
+        "number": 17,
+        "start": 54.84,
+        "end": 58.15,
+        "seconds": 3.31,
+        "title": "第二针剪短回弯",
+        "frames": 198,
+        "fps": 59.819,
+        "maxGapMs": 18.2
+      },
+      {
+        "number": 18,
+        "start": 58.15,
+        "end": 61.11,
+        "seconds": 2.96,
+        "title": "正侧位与屈膝复核",
+        "frames": 178,
+        "fps": 60.135,
+        "maxGapMs": 18.3
+      },
+      {
+        "number": 19,
+        "start": 61.11,
+        "end": 64.38,
+        "seconds": 3.27,
+        "title": "髌旁修复示意",
+        "frames": 196,
+        "fps": 59.939,
+        "maxGapMs": 19.4
+      },
+      {
+        "number": 20,
+        "start": 64.38,
+        "end": 67.62,
+        "seconds": 3.24,
+        "title": "筋膜与皮下关闭",
+        "frames": 195,
+        "fps": 60.185,
+        "maxGapMs": 20.9
+      },
+      {
+        "number": 21,
+        "start": 67.62,
+        "end": 71.06,
+        "seconds": 3.44,
+        "title": "皮缘逐针关闭",
+        "frames": 206,
+        "fps": 59.884,
+        "maxGapMs": 20.9
+      },
+      {
+        "number": 22,
+        "start": 71.06,
+        "end": 74.9,
+        "seconds": 3.84,
+        "title": "屈伸与完成态",
+        "frames": 231,
+        "fps": 60.156,
+        "maxGapMs": 20
+      }
+    ]
+  }
+}

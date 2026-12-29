@@ -1,0 +1,13 @@
+numpy==2.2.6
+scipy==1.17.0
+trimesh==4.8.3
+fast-simplification==0.1.12
+Pillow==12.3.0
+pymeshlab==2025.7
+embreex==4.4.0.post1
+
+# Optional offline teaching-contact solver only
+libigl==2.6.1
+python-fcl==0.7.0.11
+networkx==3.7
+rtree==1.4.1
