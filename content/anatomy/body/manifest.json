@@ -34900,6 +34900,8 @@
       "triangles": 3040,
       "stage": "upper",
       "vein": true,
+      "routeShiftMm": 0.899992,
+      "displayTriangles": 3040,
       "bounds": [
         [
           0.145798,
@@ -34911,9 +34913,7 @@
           1.33081,
           0.105632
         ]
-      ],
-      "routeShiftMm": 0.899992,
-      "displayTriangles": 3040
+      ]
     },
     {
       "id": "FMA77954",
@@ -34951,6 +34951,8 @@
       "triangles": 3020,
       "stage": "upper",
       "vein": true,
+      "routeShiftMm": 0.940003,
+      "displayTriangles": 3020,
       "bounds": [
         [
           -0.19299,
@@ -34962,9 +34964,7 @@
           1.33081,
           0.105626
         ]
-      ],
-      "routeShiftMm": 0.940003,
-      "displayTriangles": 3020
+      ]
     },
     {
       "id": "FMA22656",
