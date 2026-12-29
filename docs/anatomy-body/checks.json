@@ -13,21 +13,21 @@
       "before": 1235,
       "after": 17,
       "trianglesBefore": 397342,
-      "trianglesAfter": 126040
+      "trianglesAfter": 125353
     },
     "肌肉-骨骼": {
       "tested": 79779,
       "before": 1525,
-      "after": 50,
+      "after": 49,
       "trianglesBefore": 304335,
-      "trianglesAfter": 42403
+      "trianglesAfter": 39043
     },
     "肌肉-血管神经": {
       "tested": 123009,
       "before": 800,
       "after": 12,
       "trianglesBefore": 207524,
-      "trianglesAfter": 85982
+      "trianglesAfter": 86022
     },
     "管-管": {
       "tested": 48828,
@@ -63,7 +63,7 @@
       },
       "肌肉-骨骼": {
         "before": 659,
-        "after": 44
+        "after": 43
       },
       "肌肉-血管神经": {
         "before": 79,

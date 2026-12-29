@@ -20081,8 +20081,8 @@
       "shapeFlags": [
         "源面未闭合，体积仅作诊断"
       ],
-      "displayTriangles": 205272,
-      "volumeRatio": 0.91626,
+      "displayTriangles": 207134,
+      "volumeRatio": 0.90716,
       "bounds": [
         [
           -0.132914,
@@ -74467,15 +74467,15 @@
       "parts": [
         "FMA9757"
       ],
-      "maxVertices": 102600,
-      "triangles": 205272,
-      "glbBytes": 3695312,
-      "glbSha256": "4a827bfc2cc202b938724c610dc18d22724160c5819b352916944f3e8e8ae9a3",
+      "maxVertices": 103531,
+      "triangles": 207134,
+      "glbBytes": 3728828,
+      "glbSha256": "191bd1d5b3f7911cae42972f6cb68121914ad6cee073a15615190c550e34ae38",
       "packed": true,
       "locality": false,
-      "bytes": 1229881,
-      "sha256": "92446f54c3a6198cca52e89e057355b037e1c3d4111725e6b35c14038e4f788f",
-      "key": "anatomy/v1/92446f54c3a6198cca52e89e057355b037e1c3d4111725e6b35c14038e4f788f.glb.pack.gz"
+      "bytes": 1241876,
+      "sha256": "d7e92bbd198c42bd07bbb3870a6f93f935fd76fc896352a681440baf80ae4c53",
+      "key": "anatomy/v1/d7e92bbd198c42bd07bbb3870a6f93f935fd76fc896352a681440baf80ae4c53.glb.pack.gz"
     },
     {
       "id": "thorax-both-muscle-deep-display-FMA9758",
