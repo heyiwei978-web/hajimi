@@ -97,9 +97,13 @@ export function createMonitor({storage, now = () => new Date(), pathname = PATHN
       if (daily && dayWrites >= LIMITS.dailyReports) return false;
       const existing = entries.find(e => e.id === item.id);
       const added = 1 + Math.max(0, Math.floor(Number(extra) || 0));
-      const merged = existing
-        ? {...existing, page: item.page || existing.page, count: (Number(existing.count) || 1) + added, last: at}
-        : {...item, count: added, first: at, last: at};
+      // A matching legacy row may still contain a full path or extra fields.
+      // Carry over only validated aggregate metadata, never the entire row.
+      const first = existing?.first;
+      const merged = {...item, page: item.page || cleanPath(existing?.page),
+        count: (existing ? Number(existing.count) || 1 : 0) + added,
+        first: typeof first === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(first) ? first : at,
+        last: at};
       merged.agent = agentLabel(header(req, 'user-agent'));
       const country = header(req, 'x-vercel-ip-country');
       merged.country = /^[A-Z]{2}$/.test(country) ? country : '';

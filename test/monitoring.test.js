@@ -192,6 +192,51 @@ test('public reports are filtered even when sent directly by a legacy client', a
   assert.ok(!JSON.stringify([...storage.files]).includes(marker));
 });
 
+test('repeat reports rebuild the matching legacy row without copying private fields', async () => {
+  const storage = memoryStorage();
+  const monitor = createMonitor({storage, pathname: 'fixture'});
+  const entry = report({message: 'Error'});
+  await monitor.record(entry, {});
+  const original = JSON.parse(storage.files.get('fixture'));
+  const [previous] = original.entries;
+  const unrelated = {...previous, id: 'unrelated', page: '/other/' + marker};
+  Object.assign(previous, {page: '/materials/' + marker, details: marker, count: 4});
+  original.entries.push(unrelated);
+  storage.files.set('fixture', JSON.stringify(original));
+
+  const req = post({...entry, page: '/unknown/' + marker, column: 17});
+  const res = response();
+  await createClientErrorHandler(monitor)(req, res);
+  assert.equal(res.statusCode, 204);
+  const {entries} = await monitor.read();
+  assert.equal(entries.length, 2);
+  const updated = entries.find(row => row.id === previous.id);
+  assert.ok(!JSON.stringify(updated).includes(marker));
+  assert.equal(updated.page, '/materials');
+  assert.equal(updated.count, 5);
+  assert.equal(updated.first, previous.first);
+  assert.equal(updated.column, 17);
+  assert.deepEqual(entries.find(row => row.id === unrelated.id), unrelated);
+});
+
+test('legacy timestamps and paths cannot inject text into the next aggregate', async () => {
+  const storage = memoryStorage();
+  const now = new Date('2026-12-01T00:00:00.000Z');
+  const monitor = createMonitor({storage, pathname: 'fixture', now: () => now});
+  const entry = report({page: ''});
+  await monitor.record(entry, {});
+  const raw = JSON.parse(storage.files.get('fixture'));
+  Object.assign(raw.entries[0], {first: marker, page: '/' + marker});
+  storage.files.set('fixture', JSON.stringify(raw));
+
+  assert.equal(await monitor.record(entry, {}), true);
+  const {entries: [updated]} = await monitor.read();
+  assert.equal(updated.first, now.toISOString());
+  assert.equal(updated.page, '');
+  assert.equal(updated.count, 2);
+  assert.ok(!JSON.stringify(updated).includes(marker));
+});
+
 test('server errors expose only fixed metadata, including for throwing getters', async t => {
   const log = t.mock.method(console, 'error', () => {});
   const recorded = [];
