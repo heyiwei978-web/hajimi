@@ -1,0 +1,1705 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "双踝骨折与踝穴增宽",
+      "why": "overview",
+      "time": 0.24,
+      "caption": "Lauge-Hansen、Weber 仅列名称，形态待医学审核",
+      "tools": "右小腿 · 踝穴与后足",
+      "sha256": "e2cd3d022191d409b2e8567e35261ab6f480b5ea63cc1c3c32c05222aff69ade",
+      "file": "desktop/01-000.24-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "双踝骨折与踝穴增宽",
+      "why": "trace",
+      "time": 1.71,
+      "caption": "Lauge-Hansen、Weber 仅列名称，形态待医学审核",
+      "tools": "内踝骨折线",
+      "sha256": "34719ae50648238f6219223f9e2305bd28adf583bc29ee3970af5f4fc6e8b057",
+      "file": "desktop/01-001.71-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "双踝骨折与踝穴增宽",
+      "why": "fractures",
+      "time": 2.05,
+      "caption": "Lauge-Hansen、Weber 仅列名称，形态待医学审核",
+      "tools": "内踝骨折线",
+      "sha256": "032a377adf0a5a452333ef657c28250a39cbf2da55a483d3101a8c2b9d515620",
+      "file": "desktop/01-002.05-fractures.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "双踝骨折与踝穴增宽",
+      "why": "mid",
+      "time": 2.63,
+      "caption": "Lauge-Hansen、Weber 仅列名称，形态待医学审核",
+      "tools": "内踝骨折线",
+      "sha256": "93d7a5c9364af153bb7dfa0e92a57a02eba83b5d50c53fa21c4676506b8a53c3",
+      "file": "desktop/01-002.63-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "双踝骨折与踝穴增宽",
+      "why": "shift",
+      "time": 3.52,
+      "caption": "Lauge-Hansen、Weber 仅列名称，形态待医学审核",
+      "tools": "移位 · 踝穴变化示意",
+      "sha256": "71b1e121b6e958e1673f70cbc5723ab999df2224076cde09fa9f080a1691a90a",
+      "file": "desktop/01-003.52-shift.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "双踝骨折与踝穴增宽",
+      "why": "key",
+      "time": 3.57,
+      "caption": "Lauge-Hansen、Weber 仅列名称，形态待医学审核",
+      "tools": "移位 · 踝穴变化示意",
+      "sha256": "cb8ed6e230168a4c3cb3ec04b81d07a95387aadae4c9f809d8a889b448f78080",
+      "file": "desktop/01-003.57-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "双踝骨折与踝穴增宽",
+      "why": "displacement",
+      "time": 4.73,
+      "caption": "Lauge-Hansen、Weber 仅列名称，形态待医学审核",
+      "tools": "移位 · 踝穴变化示意",
+      "sha256": "3bae2c3c49d6492c0a342a38691b754fe4b53701a9a9e545c733d7633d785cbc",
+      "file": "desktop/01-004.73-displacement.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "双踝骨折与踝穴增宽",
+      "why": "widening",
+      "time": 4.86,
+      "caption": "Lauge-Hansen、Weber 仅列名称，形态待医学审核",
+      "tools": "移位 · 踝穴变化示意",
+      "sha256": "a6d9810ef163a98254841723b81ca24218c15f664b41e86800bb1b40f1218a60",
+      "file": "desktop/01-004.86-widening.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "双侧入路与保护区",
+      "why": "nerve",
+      "time": 6.05,
+      "caption": "仰卧位示意，注意腓浅神经走行，三角韧带只示位置",
+      "tools": "腓浅神经 · 避开示意",
+      "sha256": "e82de43db35dcc1a94617f6ac05a738f5d162c873daf71fc433e8552450826d3",
+      "file": "desktop/02-006.05-nerve.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "双侧入路与保护区",
+      "why": "mid",
+      "time": 6.63,
+      "caption": "仰卧位示意，注意腓浅神经走行，三角韧带只示位置",
+      "tools": "腓浅神经 · 避开示意",
+      "sha256": "74a3f087ca0e4cb38beba24532d95db4207748292f3ef39870a9e3ca676a26e8",
+      "file": "desktop/02-006.63-mid.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "双侧入路与保护区",
+      "why": "key",
+      "time": 7.12,
+      "caption": "仰卧位示意，注意腓浅神经走行，三角韧带只示位置",
+      "tools": "腓浅神经 · 避开示意",
+      "sha256": "856ccd5bb2829537157108f6cf0196649331673312873559c588045c3848d1b9",
+      "file": "desktop/02-007.12-key.jpg"
+    },
+    {
+      "shot": 2,
+      "title": "双侧入路与保护区",
+      "why": "ligament",
+      "time": 7.56,
+      "caption": "仰卧位示意，注意腓浅神经走行，三角韧带只示位置",
+      "tools": "腓浅神经 · 避开示意",
+      "sha256": "35dc81b092fc1efe0d8d782e77443b5cb914356d80c115b0a89339b1f5db1bc2",
+      "file": "desktop/02-007.56-ligament.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "外侧皮肤切开",
+      "why": "before",
+      "time": 8.11,
+      "caption": "沿外踝显露皮缘，切口与腓浅神经关系待核",
+      "tools": "手术刀",
+      "sha256": "a46eefb4f217d89b1f2ddafe0498acbc81c5ed1dc5eb2ce21e425a2d50bfd79e",
+      "file": "desktop/03-008.11-before.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "外侧皮肤切开",
+      "why": "mid",
+      "time": 9.5,
+      "caption": "沿外踝显露皮缘，切口与腓浅神经关系待核",
+      "tools": "手术刀",
+      "sha256": "7da4310bb326a558e0a25967a1c0c4d486d2838d2b543647d5cf9ad09a5e45c8",
+      "file": "desktop/03-009.50-mid.jpg"
+    },
+    {
+      "shot": 3,
+      "title": "外侧皮肤切开",
+      "why": "after",
+      "time": 10.9,
+      "caption": "沿外踝显露皮缘，切口与腓浅神经关系待核",
+      "tools": "手术刀",
+      "sha256": "b39b630329191b80f9277e40ff1842760512b168ebd8f4f8d6f665011509c88b",
+      "file": "desktop/03-010.90-after.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "before",
+      "time": 11.14,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "钝性分离器",
+      "sha256": "39415671ed8ab4bd56a1f5b99b6c5d87640dace0516bd3f303a8500687834280",
+      "file": "desktop/04-011.14-before.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "fat-start",
+      "time": 11.24,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "钝性分离器",
+      "sha256": "e98d818ba4b94e65914e17429d6c2ffa132cd03d27150c3393a692ed5e9f8a79",
+      "file": "desktop/04-011.24-fat-start.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "fat",
+      "time": 11.68,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "钝性分离器",
+      "sha256": "ba205dbb69334228ffb7e1d99949b6a0639e286f7556486c221319a1537117a2",
+      "file": "desktop/04-011.68-fat.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "fat-end",
+      "time": 12.24,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "钝性分离器",
+      "sha256": "deadac6c6199b8dd245067ac560fc578b9bac6747642c06c2a35bf745d191072",
+      "file": "desktop/04-012.24-fat-end.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "fascia-start",
+      "time": 12.44,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "镊子 · 手术刀",
+      "sha256": "0e2ce744f4e5c26578a24a26d87aacb63a2e594dfa0cd35c8be4cdba427b1e10",
+      "file": "desktop/04-012.44-fascia-start.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "mid",
+      "time": 13,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "镊子 · 手术刀",
+      "sha256": "e4fccad340b2b7dd79a342f4a04a534f42091a46455e4f4bcc57b07b9966a26c",
+      "file": "desktop/04-013.00-mid.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "fascia-end",
+      "time": 13.52,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "镊子 · 手术刀",
+      "sha256": "7ec3295bf7bb0c5e078d3a9dd6234dfac7af84b93c87ac157d79ec3e013faa92",
+      "file": "desktop/04-013.52-fascia-end.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "muscle-start",
+      "time": 13.76,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "双拉钩",
+      "sha256": "e88fc681e0779420e86615a46ba91a299b674f1145d5b7088fa3223c3184530c",
+      "file": "desktop/04-013.76-muscle-start.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "muscle",
+      "time": 14.28,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "双拉钩",
+      "sha256": "a451804245a718da78f6770324f665fdae9efce9567dfa0870faa9792ec3aa49",
+      "file": "desktop/04-014.28-muscle.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "exposure",
+      "time": 14.76,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "双拉钩",
+      "sha256": "ff7aa454b841628e8293d2432bba4720ba21d4b2d558106ccd1135cc2b760dd0",
+      "file": "desktop/04-014.76-exposure.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "after",
+      "time": 14.86,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "双拉钩",
+      "sha256": "f957b1f43bcefd4084bbedd2e2b390c1c3254488d3bd5d0e82f7bf340896db2e",
+      "file": "desktop/04-014.86-after.jpg"
+    },
+    {
+      "shot": 4,
+      "title": "外侧逐层显露",
+      "why": "rim",
+      "time": 14.95,
+      "caption": "皮下、筋膜与深层牵开，注意腓浅神经",
+      "tools": "双拉钩",
+      "sha256": "59a5f649a508bfa4b8eb7fd1a80781b875c13398b914364dd56dee600b85c9af",
+      "file": "desktop/04-014.95-rim.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "内侧皮肤切开",
+      "why": "before",
+      "time": 15.11,
+      "caption": "内踝皮缘逐段打开，切口范围待审核",
+      "tools": "手术刀",
+      "sha256": "78f26af9ab7def2fba5a3a7ae0eca48f1f3a6e6d4a37c6fcba24329acf39e663",
+      "file": "desktop/05-015.11-before.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "内侧皮肤切开",
+      "why": "mid",
+      "time": 16.5,
+      "caption": "内踝皮缘逐段打开，切口范围待审核",
+      "tools": "手术刀",
+      "sha256": "1f32dc0d59d1de63849b28f5938143c0b6ad63282db08786f98c41603740c326",
+      "file": "desktop/05-016.50-mid.jpg"
+    },
+    {
+      "shot": 5,
+      "title": "内侧皮肤切开",
+      "why": "after",
+      "time": 17.9,
+      "caption": "内踝皮缘逐段打开，切口范围待审核",
+      "tools": "手术刀",
+      "sha256": "615fdf38e2897e6af8f6403fd6271d1fe1a3bf30439ceca03ce2045aa78bca8b",
+      "file": "desktop/05-017.90-after.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "before",
+      "time": 18.14,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "钝性分离器",
+      "sha256": "f458abfd34469621e3ba89e4737c54531b5f94ea729b4c2cfbc60690622e9466",
+      "file": "desktop/06-018.14-before.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "fat-start",
+      "time": 18.24,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "钝性分离器",
+      "sha256": "edec4bc87476deb5e0d677c2330d625e738db8caf3ad64e8367145c3d7ff3e47",
+      "file": "desktop/06-018.24-fat-start.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "fat",
+      "time": 18.68,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "钝性分离器",
+      "sha256": "fed10ddfe3da85c913be1644efeef2b18e83a2cb09e0f241f3f81dd5365d3229",
+      "file": "desktop/06-018.68-fat.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "fat-end",
+      "time": 19.24,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "钝性分离器",
+      "sha256": "f2fa61174988ac1a1a6bce7c13723dd9caff9816ec959895d5e4c12b8639cc45",
+      "file": "desktop/06-019.24-fat-end.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "fascia-start",
+      "time": 19.44,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "镊子 · 手术刀",
+      "sha256": "37b805b66681691a354ef9f91f6d6beaac0b534ee1b41adf905606de82fcce6f",
+      "file": "desktop/06-019.44-fascia-start.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "mid",
+      "time": 20,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "镊子 · 手术刀",
+      "sha256": "04916328d3f5dacd5da45d5ba93bf5c7c8538652ac485b5fd7d763d3017d7fc0",
+      "file": "desktop/06-020.00-mid.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "fascia-end",
+      "time": 20.52,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "镊子 · 手术刀",
+      "sha256": "f595ae729dc8d4200f75cf73b4c09efc9cc6e87c2834ac50b9caf52f35f91dc8",
+      "file": "desktop/06-020.52-fascia-end.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "muscle-start",
+      "time": 20.76,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "双拉钩",
+      "sha256": "7f36ad4a532c24f1339f891b2c548cd134327c79540b375d5617cfbdda4eb0ff",
+      "file": "desktop/06-020.76-muscle-start.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "muscle",
+      "time": 21.28,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "双拉钩",
+      "sha256": "fca3f699fac909b4b82847072fefd7ec752357518b1a255ae06d92d88df6d811",
+      "file": "desktop/06-021.28-muscle.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "exposure",
+      "time": 21.76,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "双拉钩",
+      "sha256": "e7698558c5a8afbd775e6565f221dca0caaf3a324fbb488c771c3e9846a274dc",
+      "file": "desktop/06-021.76-exposure.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "after",
+      "time": 21.86,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "双拉钩",
+      "sha256": "c28c3ba97f18fd4ca88cadbd68e094bd158cd56fc53eb7d7c383fc587df97795",
+      "file": "desktop/06-021.86-after.jpg"
+    },
+    {
+      "shot": 6,
+      "title": "内侧逐层显露",
+      "why": "rim",
+      "time": 21.95,
+      "caption": "显露内踝，三角韧带处理待医学审核",
+      "tools": "双拉钩",
+      "sha256": "4fbfab31e7e05bc024e23e855eee0c7ab02e4d1607639efaf5922e6a1d5a3e73",
+      "file": "desktop/06-021.95-rim.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "外踝长度与旋转",
+      "why": "turn",
+      "time": 22.54,
+      "caption": "复位钳贴合外踝，距骨回纳轨迹示意待核",
+      "tools": "尖头复位钳 · 辅助夹持示意",
+      "sha256": "c2db0645f44dd1cc8060dce10287480a7519c34194d3097ae498a410e804d342",
+      "file": "desktop/07-022.54-turn.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "外踝长度与旋转",
+      "why": "grip",
+      "time": 23.42,
+      "caption": "复位钳贴合外踝，距骨回纳轨迹示意待核",
+      "tools": "尖头复位钳 · 轻夹示意",
+      "sha256": "2c711cb0da9d920a536db3ca525208e3e673ec24906ebd1d1092e2368f19b6a6",
+      "file": "desktop/07-023.42-grip.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "外踝长度与旋转",
+      "why": "mid",
+      "time": 24.15,
+      "caption": "复位钳贴合外踝，距骨回纳轨迹示意待核",
+      "tools": "尖头复位钳 · 轻夹示意",
+      "sha256": "6523b06873bb3ccd9d48b5128e5d611dc68c8429fa04cc694c80f090cf95dbaf",
+      "file": "desktop/07-024.15-mid.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "外踝长度与旋转",
+      "why": "key",
+      "time": 24.92,
+      "caption": "复位钳贴合外踝，距骨回纳轨迹示意待核",
+      "tools": "尖头复位钳 · 轻夹示意",
+      "sha256": "92416e4966668439e25fa171261fda2e51500bba5fe12ca9ad4b0df4e1301b46",
+      "file": "desktop/07-024.92-key.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "外踝长度与旋转",
+      "why": "compress",
+      "time": 25.03,
+      "caption": "复位钳贴合外踝，距骨回纳轨迹示意待核",
+      "tools": "尖头复位钳 · 轻夹示意",
+      "sha256": "e67958e4659aa7ab6ead5164ca44cbc86eb8cad31005f1c498fc163fa2d9dc08",
+      "file": "desktop/07-025.03-compress.jpg"
+    },
+    {
+      "shot": 7,
+      "title": "外踝长度与旋转",
+      "why": "release",
+      "time": 26.04,
+      "caption": "复位钳贴合外踝，距骨回纳轨迹示意待核",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "9da25c43bff6c94a6577722349073fb985fe212ea161c5087a55f3934e8bf83d",
+      "file": "desktop/07-026.04-release.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "内踝骨块对位",
+      "why": "approach",
+      "time": 26.92,
+      "caption": "内踝骨块回位，踝穴关系待医学审核",
+      "tools": "对位过程示意",
+      "sha256": "151317f51ae07ef1f90f22633083412449d221f8bd48b38861e41d3b0f708bf9",
+      "file": "desktop/08-026.92-approach.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "内踝骨块对位",
+      "why": "mid",
+      "time": 27.85,
+      "caption": "内踝骨块回位，踝穴关系待医学审核",
+      "tools": "对位过程示意",
+      "sha256": "e328c6f5f311d60bb3a288e05fcec3c6a6dbb6d0bccc4fe54c836e13a8ddbc62",
+      "file": "desktop/08-027.85-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "内踝骨块对位",
+      "why": "key",
+      "time": 28.41,
+      "caption": "内踝骨块回位，踝穴关系待医学审核",
+      "tools": "对位过程示意",
+      "sha256": "0c12b509bc66426b66ca6fc4e0ae14ac2fd6951cf0543f1e5f1f3505955ddae8",
+      "file": "desktop/08-028.41-key.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "内踝骨块对位",
+      "why": "seated",
+      "time": 28.9,
+      "caption": "内踝骨块回位，踝穴关系待医学审核",
+      "tools": "对位过程示意",
+      "sha256": "4588628e42179af25e1d1dc6f6c3b83607ab90bb7fb8ab3e7fb053f8baade8bb",
+      "file": "desktop/08-028.90-seated.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "内踝克氏针暂固定",
+      "why": "wire-a",
+      "time": 30.25,
+      "caption": "两根克氏针先后置入示意，数量与方向待核",
+      "tools": "克氏针 · 临时固定",
+      "sha256": "c9aff3f8d12978dc64f0e71231d04c9848f50c0a8e8f4ef747d938fc7587e54d",
+      "file": "desktop/09-030.25-wire-a.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "内踝克氏针暂固定",
+      "why": "anchor-a",
+      "time": 30.73,
+      "caption": "两根克氏针先后置入示意，数量与方向待核",
+      "tools": "克氏针 · 临时固定",
+      "sha256": "cca1a6a05cbf12848253ef45cbcc4aaa4ed7372ec184ece6414e12f86811d0f8",
+      "file": "desktop/09-030.73-anchor-a.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "内踝克氏针暂固定",
+      "why": "mid",
+      "time": 30.95,
+      "caption": "两根克氏针先后置入示意，数量与方向待核",
+      "tools": "克氏针 · 临时固定",
+      "sha256": "754612dc81e21e7caf636a3b28e3097cc7603081cf77a68287df787b0cf23013",
+      "file": "desktop/09-030.95-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "内踝克氏针暂固定",
+      "why": "key",
+      "time": 31.51,
+      "caption": "两根克氏针先后置入示意，数量与方向待核",
+      "tools": "克氏针 · 临时固定",
+      "sha256": "4bc89675e1184a426bd3154846b3b9e23db57c38743017f686735483ff82f580",
+      "file": "desktop/09-031.51-key.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "内踝克氏针暂固定",
+      "why": "wire-b",
+      "time": 31.73,
+      "caption": "两根克氏针先后置入示意，数量与方向待核",
+      "tools": "克氏针 · 临时固定",
+      "sha256": "a1aeb114f5ad3a07180c8a3ed4dca25ed0b38328274d6a0147a7d06997810d16",
+      "file": "desktop/09-031.73-wire-b.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "内踝克氏针暂固定",
+      "why": "anchor-b",
+      "time": 32.34,
+      "caption": "两根克氏针先后置入示意，数量与方向待核",
+      "tools": "克氏针 · 临时固定",
+      "sha256": "b25ed13108db00cfbbc15cfb28b4174e7226af912c51bce1e5b42b6fdd1e01d9",
+      "file": "desktop/09-032.34-anchor-b.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "腓骨外侧板贴合",
+      "why": "approach",
+      "time": 33.35,
+      "caption": "随形钢板与暂固定示意，板型及高度待核",
+      "tools": "腓骨外侧钢板 · 随形贴合",
+      "sha256": "371f909d563ef4f2d67fc80f5bff22ad3cbb177503ea9f28370a61c22d5a069c",
+      "file": "desktop/10-033.35-approach.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "腓骨外侧板贴合",
+      "why": "mid",
+      "time": 34.08,
+      "caption": "随形钢板与暂固定示意，板型及高度待核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "41e3d3a75d8bf48f0df4406477e169d72b27bda773a21839c60cb19f7977960f",
+      "file": "desktop/10-034.08-mid.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "腓骨外侧板贴合",
+      "why": "seat",
+      "time": 34.19,
+      "caption": "随形钢板与暂固定示意，板型及高度待核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "5bd9f2b28c15c2b7ecec9012775c274c85ad58d15b4210d5b01a27b217a891ad",
+      "file": "desktop/10-034.19-seat.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "腓骨外侧板贴合",
+      "why": "key",
+      "time": 34.64,
+      "caption": "随形钢板与暂固定示意，板型及高度待核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "b58806413c1827e895f40c9133996725d4664248adb1f90a321aa52b9f2015d0",
+      "file": "desktop/10-034.64-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "腓骨外侧板贴合",
+      "why": "temporary",
+      "time": 35.05,
+      "caption": "随形钢板与暂固定示意，板型及高度待核",
+      "tools": "克氏针 · 临时固定钢板",
+      "sha256": "2d8abae85f087ff36fadde98ff9f7f2a3a95f7b17cf237326c1ae96159503ba1",
+      "file": "desktop/10-035.05-temporary.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "中孔拉力螺钉",
+      "why": "wire",
+      "time": 35.99,
+      "caption": "拉力螺钉跨过断面，光杆与螺纹分区示意",
+      "tools": "跨骨折线拉力钉 · 第1孔 · 旋转进针",
+      "sha256": "f777d1cbc1db77c6efc53dc3cc8ae5ec6dec9b40c1a7b0cff3eea5ec5b8c48c1",
+      "file": "desktop/11-035.99-wire.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "中孔拉力螺钉",
+      "why": "drill",
+      "time": 36.64,
+      "caption": "拉力螺钉跨过断面，光杆与螺纹分区示意",
+      "tools": "第1孔 · 空心钻沿针钻入",
+      "sha256": "d87cbf20f0678699b16a106200e2c62d1f2f140a2754257a2ea8156c9ec78cdb",
+      "file": "desktop/11-036.64-drill.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "中孔拉力螺钉",
+      "why": "gauge",
+      "time": 37.14,
+      "caption": "拉力螺钉跨过断面，光杆与螺纹分区示意",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "ea07adb279cc195e134d2f130ad15a031a2ab2656c53def6763439daa699471a",
+      "file": "desktop/11-037.14-gauge.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "中孔拉力螺钉",
+      "why": "mid",
+      "time": 37.2,
+      "caption": "拉力螺钉跨过断面，光杆与螺纹分区示意",
+      "tools": "第1孔 · 测深尺对照导针尾端",
+      "sha256": "d37d8d91dd412df7bf3568278dc86dde05fafc54dc86c6570f3f84733d74acfd",
+      "file": "desktop/11-037.20-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "中孔拉力螺钉",
+      "why": "key",
+      "time": 37.76,
+      "caption": "拉力螺钉跨过断面，光杆与螺纹分区示意",
+      "tools": "拉力螺钉 · 远段螺纹与加压示意",
+      "sha256": "4b92362b95b5f2e795f732d7101a9f3a231b1cfa9ecb29db184b49dc7370a427",
+      "file": "desktop/11-037.76-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "中孔拉力螺钉",
+      "why": "turn",
+      "time": 38.01,
+      "caption": "拉力螺钉跨过断面，光杆与螺纹分区示意",
+      "tools": "拉力螺钉 · 远段螺纹与加压示意",
+      "sha256": "3197cc74524fad3cdc55832b5baabe4bbcfcbb0ed209fa7510b20bc75d5b31d6",
+      "file": "desktop/11-038.01-turn.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "中孔拉力螺钉",
+      "why": "seat",
+      "time": 38.48,
+      "caption": "拉力螺钉跨过断面，光杆与螺纹分区示意",
+      "tools": "第1孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "97c93824465253c3bd0aa2fa56373b63735383ac82a142066ae793a98ee2b4ce",
+      "file": "desktop/11-038.48-seat.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "近侧第一孔",
+      "why": "wire",
+      "time": 39.09,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "腓骨板锁定 · 第2孔 · 旋转进针",
+      "sha256": "66fb7ca58ccaca23f7c44e4a62a3bb60ade6e05f545558231dbf019dfb8f5912",
+      "file": "desktop/12-039.09-wire.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "近侧第一孔",
+      "why": "drill",
+      "time": 39.74,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第2孔 · 空心钻沿针钻入",
+      "sha256": "55e342cb702bbed11c540492bcec4639a316bf0ba2a94a61e8797cac2194884e",
+      "file": "desktop/12-039.74-drill.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "近侧第一孔",
+      "why": "gauge",
+      "time": 40.24,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "3b5a2b00b1a3f6034a5e235416582ebf43dfa5605ece76aaad692928eb269c77",
+      "file": "desktop/12-040.24-gauge.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "近侧第一孔",
+      "why": "mid",
+      "time": 40.3,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第2孔 · 测深尺对照导针尾端",
+      "sha256": "082c20aac0f383b3615472289b07e8143b6f554142c0b4f1ae4ecd0bd829e5bb",
+      "file": "desktop/12-040.30-mid.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "近侧第一孔",
+      "why": "key",
+      "time": 40.86,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "885ba5fd205c3c547180b7f5c841bc574ef4017400f547855bcb2d867e7ad6c2",
+      "file": "desktop/12-040.86-key.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "近侧第一孔",
+      "why": "turn",
+      "time": 41.11,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第2孔 · 六角驱动旋入锁定钉",
+      "sha256": "3f2653152af0561a0241d97e0ad71a876a8512ea3f2d69c54dbd2a330fe0f8f5",
+      "file": "desktop/12-041.11-turn.jpg"
+    },
+    {
+      "shot": 12,
+      "title": "近侧第一孔",
+      "why": "seat",
+      "time": 41.58,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第2孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "ccf8a1dfb39dfa678eb7e7a78ef9e565cf076dcce37918168994c6529e971634",
+      "file": "desktop/12-041.58-seat.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远侧第一孔",
+      "why": "wire",
+      "time": 42.19,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "腓骨板锁定 · 第3孔 · 旋转进针",
+      "sha256": "5b6b5e87325555d2a241c99559f8c04b6d5c313fd766769a483cd18cf6a733d8",
+      "file": "desktop/13-042.19-wire.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远侧第一孔",
+      "why": "drill",
+      "time": 42.84,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第3孔 · 空心钻沿针钻入",
+      "sha256": "66b2b14b021c3a8d1c3ae8817a40fbd399d54b49e8f20de0e1ca266f31bb1963",
+      "file": "desktop/13-042.84-drill.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远侧第一孔",
+      "why": "gauge",
+      "time": 43.34,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "965600a650b19d517d5b157383d9375d075191725a297be608db25dc3867a004",
+      "file": "desktop/13-043.34-gauge.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远侧第一孔",
+      "why": "mid",
+      "time": 43.4,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第3孔 · 测深尺对照导针尾端",
+      "sha256": "3b2feab3f4d00b5e110d9a09204a8a82009e22643e87e13abff9436ce5ff01d0",
+      "file": "desktop/13-043.40-mid.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远侧第一孔",
+      "why": "key",
+      "time": 43.96,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "5bdb4b5d100e9bc0a1e43b60d27ebe6b5f8843c3cbbe33c79030252d024ed927",
+      "file": "desktop/13-043.96-key.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远侧第一孔",
+      "why": "turn",
+      "time": 44.21,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第3孔 · 六角驱动旋入锁定钉",
+      "sha256": "429737b00e05dbbd5c020325eae5ead63c490b5b29f8342e188f44b88606d2e0",
+      "file": "desktop/13-044.21-turn.jpg"
+    },
+    {
+      "shot": 13,
+      "title": "远侧第一孔",
+      "why": "seat",
+      "time": 44.68,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第3孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "6a2ea95e5814042cdee3cdde4c9829cee748f1d41a85128c4471ffd847a61cd8",
+      "file": "desktop/13-044.68-seat.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近侧末孔",
+      "why": "wire",
+      "time": 45.29,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "腓骨板锁定 · 第4孔 · 旋转进针",
+      "sha256": "85bb027d76a9bf691b84ef9d550ddc86c6abfa9c45b8bcfcdc01de315f63735f",
+      "file": "desktop/14-045.29-wire.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近侧末孔",
+      "why": "drill",
+      "time": 45.94,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第4孔 · 空心钻沿针钻入",
+      "sha256": "ff7fe1fbea5c47ad71bc5e428bb3c244123ae94bdba26b1b7d7622e10c244753",
+      "file": "desktop/14-045.94-drill.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近侧末孔",
+      "why": "gauge",
+      "time": 46.44,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "7f75e5d7089d8ca9fe11f7e3b00b33260d4670c8ee9181579f6d0bf13d84d922",
+      "file": "desktop/14-046.44-gauge.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近侧末孔",
+      "why": "mid",
+      "time": 46.5,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第4孔 · 测深尺对照导针尾端",
+      "sha256": "2e718f1906da76c995a45756a4fedc295ca0be0f4fe72e4433bf0dbe8d37ba40",
+      "file": "desktop/14-046.50-mid.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近侧末孔",
+      "why": "key",
+      "time": 47.06,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "bcf98cbb5e0e75360bbfe43590818ebc2023d91f886339f7f184c3a9dd5403a6",
+      "file": "desktop/14-047.06-key.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近侧末孔",
+      "why": "turn",
+      "time": 47.31,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第4孔 · 六角驱动旋入锁定钉",
+      "sha256": "c286131f89177e0036cd7a7b40f853b0263110d3c092312055799a784a923f8e",
+      "file": "desktop/14-047.31-turn.jpg"
+    },
+    {
+      "shot": 14,
+      "title": "近侧末孔",
+      "why": "seat",
+      "time": 47.78,
+      "caption": "导针、钻孔、测深与旋入示意，方向长度待核",
+      "tools": "第4孔 · 钉尾齐平 · 拔出导针",
+      "sha256": "32a8b0a2eae4f5aeb27eb8180996b7acd76311e029fdabd25b810fd085fa4295",
+      "file": "desktop/14-047.78-seat.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远侧末孔",
+      "why": "remove",
+      "time": 48.23,
+      "caption": "暂固定针撤出，末孔锁定位置待核",
+      "tools": "拔除临时克氏针 · 更换导针",
+      "sha256": "47812bc3c3038b1ff5031ff74e3e50f0e97f4a3e8128e6ce45ec0ecfe2023d54",
+      "file": "desktop/15-048.23-remove.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远侧末孔",
+      "why": "wire",
+      "time": 48.7,
+      "caption": "暂固定针撤出，末孔锁定位置待核",
+      "tools": "腓骨板锁定 · 第5孔 · 旋转进针",
+      "sha256": "612c6003f23202d3555c35dfcee7e97233d5f4b5a15dc99b38850c136618f357",
+      "file": "desktop/15-048.70-wire.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远侧末孔",
+      "why": "drill",
+      "time": 49.24,
+      "caption": "暂固定针撤出，末孔锁定位置待核",
+      "tools": "第5孔 · 空心钻沿针钻入",
+      "sha256": "3a1a4ff474a9b17c30ddc9c684c9f19cf0cb17553cf9ff10a3d117084dc483a1",
+      "file": "desktop/15-049.24-drill.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远侧末孔",
+      "why": "mid",
+      "time": 49.7,
+      "caption": "暂固定针撤出，末孔锁定位置待核",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "178d388a0f440bde2a9ce655fd6bd95731b82312658c6397b87f73a6b3c92eda",
+      "file": "desktop/15-049.70-mid.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远侧末孔",
+      "why": "gauge",
+      "time": 49.83,
+      "caption": "暂固定针撤出，末孔锁定位置待核",
+      "tools": "第5孔 · 测深尺对照导针尾端",
+      "sha256": "64f26dc42f6cdc6c8bdeb878ded9cfe11a70a72845835a1a29b801a4576ce4ad",
+      "file": "desktop/15-049.83-gauge.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远侧末孔",
+      "why": "key",
+      "time": 50.29,
+      "caption": "暂固定针撤出，末孔锁定位置待核",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "23f441f45e9dce91f992f709a3ab64a0b767066e88fe42cec38b39bfff2bb718",
+      "file": "desktop/15-050.29-key.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远侧末孔",
+      "why": "turn",
+      "time": 50.56,
+      "caption": "暂固定针撤出，末孔锁定位置待核",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "88da2d49511d1c741bd8c4e3d63ec271336da11f120553733e2b7cf2807bc809",
+      "file": "desktop/15-050.56-turn.jpg"
+    },
+    {
+      "shot": 15,
+      "title": "远侧末孔",
+      "why": "seat",
+      "time": 51.06,
+      "caption": "暂固定针撤出，末孔锁定位置待核",
+      "tools": "第5孔 · 六角驱动旋入锁定钉",
+      "sha256": "54521fe12675d78c381a353f77d0c412de194b37f3104b161c737ace202fd567",
+      "file": "desktop/15-051.06-seat.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "内踝后方空心钉",
+      "why": "drill",
+      "time": 51.94,
+      "caption": "导针引导下钻孔、测深与旋入示意",
+      "tools": "空心钻 · 沿针进退",
+      "sha256": "0907ad61fdce74159a7d495defe0ef865746a1f3f029c6c26e59b73d615115a1",
+      "file": "desktop/16-051.94-drill.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "内踝后方空心钉",
+      "why": "measure",
+      "time": 52.73,
+      "caption": "导针引导下钻孔、测深与旋入示意",
+      "tools": "测深尺 · 示意",
+      "sha256": "47217f7c058c3823e660eb71f5decf469493c1d97d3e9d2808c8f9466a3d64c7",
+      "file": "desktop/16-052.73-measure.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "内踝后方空心钉",
+      "why": "mid",
+      "time": 53.13,
+      "caption": "导针引导下钻孔、测深与旋入示意",
+      "tools": "空心钉 · 六角驱动",
+      "sha256": "9ff7347c4dbcb8586e606d4ef4c2bd45867677991dae5cd4ee096a901e31ddd6",
+      "file": "desktop/16-053.13-mid.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "内踝后方空心钉",
+      "why": "key",
+      "time": 53.76,
+      "caption": "导针引导下钻孔、测深与旋入示意",
+      "tools": "空心钉 · 六角驱动",
+      "sha256": "dee654910007ef9f5698e19e385c564e62585b9a2df05f6ab705e5b5b038efc4",
+      "file": "desktop/16-053.76-key.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "内踝后方空心钉",
+      "why": "turn",
+      "time": 53.9,
+      "caption": "导针引导下钻孔、测深与旋入示意",
+      "tools": "空心钉 · 六角驱动",
+      "sha256": "c5e7c3addbdcb4c5b29d83b539403c1575247f3fa47126735e6230308770bdc4",
+      "file": "desktop/16-053.90-turn.jpg"
+    },
+    {
+      "shot": 16,
+      "title": "内踝后方空心钉",
+      "why": "withdraw",
+      "time": 54.65,
+      "caption": "导针引导下钻孔、测深与旋入示意",
+      "tools": "退出导针",
+      "sha256": "dcb30771e28ac81ab7e813894ec5d31640f97fcb9ed1f54d77687a5f5daae7d0",
+      "file": "desktop/16-054.65-withdraw.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "内踝前方空心钉",
+      "why": "drill",
+      "time": 55.49,
+      "caption": "第二枚沿针旋入并退出导针，枚数待医学审核",
+      "tools": "空心钻 · 沿针进退",
+      "sha256": "eb6a17435de193a328390a035c5a90e1283677eb8586baca87fa9717fbb3dcfa",
+      "file": "desktop/17-055.49-drill.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "内踝前方空心钉",
+      "why": "measure",
+      "time": 56.28,
+      "caption": "第二枚沿针旋入并退出导针，枚数待医学审核",
+      "tools": "测深尺 · 示意",
+      "sha256": "1a59df58f990e7bd271a0ba521ebfc8b91f596e3f46126d3a8ab80e2510ba6e0",
+      "file": "desktop/17-056.28-measure.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "内踝前方空心钉",
+      "why": "mid",
+      "time": 56.68,
+      "caption": "第二枚沿针旋入并退出导针，枚数待医学审核",
+      "tools": "空心钉 · 六角驱动",
+      "sha256": "ebfa3d4709a7afe2b23eaa2bb1e162852db5a9b1597536250c24167e200134f1",
+      "file": "desktop/17-056.68-mid.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "内踝前方空心钉",
+      "why": "key",
+      "time": 57.31,
+      "caption": "第二枚沿针旋入并退出导针，枚数待医学审核",
+      "tools": "空心钉 · 六角驱动",
+      "sha256": "4c2fb7020d072d261f8283021a107743e19cac2831230d451328de1928bc2aec",
+      "file": "desktop/17-057.31-key.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "内踝前方空心钉",
+      "why": "turn",
+      "time": 57.45,
+      "caption": "第二枚沿针旋入并退出导针，枚数待医学审核",
+      "tools": "空心钉 · 六角驱动",
+      "sha256": "ee9876039192232f3fc4be8e2e7c7c85c6141dd7ca0d4b788183ec909aded388",
+      "file": "desktop/17-057.45-turn.jpg"
+    },
+    {
+      "shot": 17,
+      "title": "内踝前方空心钉",
+      "why": "withdraw",
+      "time": 58.2,
+      "caption": "第二枚沿针旋入并退出导针，枚数待医学审核",
+      "tools": "退出导针",
+      "sha256": "5537d2008248aca7cce52fb4192b552d420a6cf20e86aef42c908612715e9284",
+      "file": "desktop/17-058.20-withdraw.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正位与踝穴位",
+      "why": "mid",
+      "time": 59.68,
+      "caption": "评估下胫腓联合，是否另行固定待医学审核",
+      "tools": "下胫腓联合 · 处理待医学审核",
+      "sha256": "43af1c0035a21a93f6bed96555c8c2d0c55604bd8f5423c31fd8e629029cfbf2",
+      "file": "desktop/18-059.68-mid.jpg"
+    },
+    {
+      "shot": 18,
+      "title": "正位与踝穴位",
+      "why": "key",
+      "time": 60.12,
+      "caption": "评估下胫腓联合，是否另行固定待医学审核",
+      "tools": "下胫腓联合 · 处理待医学审核",
+      "sha256": "43ea04920f2fb2fee28927c1a396d78d578536b17b0a1d2c0ccc5ad486165225",
+      "file": "desktop/18-060.12-key.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "侧位复核",
+      "why": "mid",
+      "time": 62.33,
+      "caption": "距骨位置与螺钉方向示意，透视判读待医学审核",
+      "tools": "侧位 · 踝穴对照",
+      "sha256": "1c40776667eb2702c89a79dba100b9f02886dc8d85e4af63ff1b44d0058ff1c5",
+      "file": "desktop/19-062.33-mid.jpg"
+    },
+    {
+      "shot": 19,
+      "title": "侧位复核",
+      "why": "key",
+      "time": 62.84,
+      "caption": "距骨位置与螺钉方向示意，透视判读待医学审核",
+      "tools": "侧位 · 踝穴对照",
+      "sha256": "09f859fa47a25b549dc117994a81f9cf78423e98ed0eefde190695d6fc75c6b5",
+      "file": "desktop/19-062.84-key.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "内侧分层关闭",
+      "why": "before",
+      "time": 63.89,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "双拉钩",
+      "sha256": "bf86c35600d0ba32fa3f9b0f68e5b472324fe00dc5e8742e5ce96263fb338c56",
+      "file": "desktop/20-063.89-before.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "内侧分层关闭",
+      "why": "deep",
+      "time": 64.46,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "a648f813d27590b957dbf389df8576cdff8c0085aca5455fbbc156f611523622",
+      "file": "desktop/20-064.46-deep.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "内侧分层关闭",
+      "why": "subcutaneous",
+      "time": 65.41,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "3eb0cdfba82f47d2f95ac716f82339347b6f003b678795accff2fd39af14b14c",
+      "file": "desktop/20-065.41-subcutaneous.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "内侧分层关闭",
+      "why": "mid",
+      "time": 65.72,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "",
+      "sha256": "ccfd8ff68f6ab54efa393b6a0797c72792b70685d4386b966a0d640008238a17",
+      "file": "desktop/20-065.72-mid.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "内侧分层关闭",
+      "why": "stitch",
+      "time": 66.52,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "e024c8fecc47bc7ef2da45a2ba0d9a8d1fcd2f0d22fda5835b53f09133b2bce7",
+      "file": "desktop/20-066.52-stitch.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "内侧分层关闭",
+      "why": "skin",
+      "time": 67.34,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "a9f82cf517f28f3cb80f6e317e4d4479d8a98343648cdba9c0bccb6608a37635",
+      "file": "desktop/20-067.34-skin.jpg"
+    },
+    {
+      "shot": 20,
+      "title": "内侧分层关闭",
+      "why": "after",
+      "time": 67.56,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "f04cf4136e3a073c639a258d02af150647b63ea71c40a2f8a36a3e7feaaa0c55",
+      "file": "desktop/20-067.56-after.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "外侧分层关闭",
+      "why": "before",
+      "time": 67.84,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "双拉钩",
+      "sha256": "a1b43d6e855ea71ab33bfe38295e9f30ff76a8cb122c59db95565f1236078e96",
+      "file": "desktop/21-067.84-before.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "外侧分层关闭",
+      "why": "deep",
+      "time": 68.41,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "579ed790c0ca910a35e4197ff36e52e4526d74aa32669c7a4ff5a58554c5556b",
+      "file": "desktop/21-068.41-deep.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "外侧分层关闭",
+      "why": "subcutaneous",
+      "time": 69.36,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "4c0dc37552166870cb5f0a4b121f5f57362efd8d07da9508860a657949d83341",
+      "file": "desktop/21-069.36-subcutaneous.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "外侧分层关闭",
+      "why": "mid",
+      "time": 69.68,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "784026b6c758da192654b6b044f5360315f742410689fd871e6aa414ffc86980",
+      "file": "desktop/21-069.68-mid.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "外侧分层关闭",
+      "why": "stitch",
+      "time": 70.47,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "7b29b993a9a2324580833325fda586e9c3840b083c58c5a2e11283ad072a56b8",
+      "file": "desktop/21-070.47-stitch.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "外侧分层关闭",
+      "why": "skin",
+      "time": 71.29,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "ecdad94adf7e5e8b0ba12943d1b6fb4d91bf62c533347389183d28d5381cf702",
+      "file": "desktop/21-071.29-skin.jpg"
+    },
+    {
+      "shot": 21,
+      "title": "外侧分层关闭",
+      "why": "after",
+      "time": 71.51,
+      "caption": "深层回拢后缝合皮缘，顺序待医学审核",
+      "tools": "持针器 · 缝针 · 缝线",
+      "sha256": "5cb186a9b95c41404d0e35007812fb35b8d0f570f6623328a7f111e540e37f75",
+      "file": "desktop/21-071.51-after.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右踝完成态",
+      "why": "mid",
+      "time": 73.2,
+      "caption": "双踝固定示意，未展示联合螺钉，处理待医学审核",
+      "tools": "双踝内固定 · 待医学审核",
+      "sha256": "687b53de59fac1ed469cee8c7d396f819d40084dc2aa95581cfd9134094cd296",
+      "file": "desktop/22-073.20-mid.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右踝完成态",
+      "why": "key",
+      "time": 73.76,
+      "caption": "双踝固定示意，未展示联合螺钉，处理待医学审核",
+      "tools": "双踝内固定 · 待医学审核",
+      "sha256": "93f2339f5e23a0b032012651ebb9dfd0aefe42d556f082a88556e30c7d9e4437",
+      "file": "desktop/22-073.76-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右踝完成态",
+      "why": "final",
+      "time": 74.74,
+      "caption": "双踝固定示意，未展示联合螺钉，处理待医学审核",
+      "tools": "双踝内固定 · 待医学审核",
+      "sha256": "8252cab22e81423c58b7bd45e38747af2c55eab2dd192f473f157f20380bf68b",
+      "file": "desktop/22-074.74-final.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74759.9,
+    "writes": 4485,
+    "visibility": [
+      {
+        "ms": 0.1,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 9.6,
+        "time": 0.01,
+        "title": "双踝骨折与踝穴增宽"
+      },
+      {
+        "shot": 2,
+        "ms": 5262.4,
+        "time": 5.26,
+        "title": "双侧入路与保护区"
+      },
+      {
+        "shot": 3,
+        "ms": 8016,
+        "time": 8.01,
+        "title": "外侧皮肤切开"
+      },
+      {
+        "shot": 4,
+        "ms": 11011.7,
+        "time": 11.01,
+        "title": "外侧逐层显露"
+      },
+      {
+        "shot": 5,
+        "ms": 15014.7,
+        "time": 15.01,
+        "title": "内侧皮肤切开"
+      },
+      {
+        "shot": 6,
+        "ms": 18010.5,
+        "time": 18.01,
+        "title": "内侧逐层显露"
+      },
+      {
+        "shot": 7,
+        "ms": 22012,
+        "time": 22.01,
+        "title": "外踝长度与旋转"
+      },
+      {
+        "shot": 8,
+        "ms": 26311.9,
+        "time": 26.31,
+        "title": "内踝骨块对位"
+      },
+      {
+        "shot": 9,
+        "ms": 29412.2,
+        "time": 29.41,
+        "title": "内踝克氏针暂固定"
+      },
+      {
+        "shot": 10,
+        "ms": 32511.8,
+        "time": 32.51,
+        "title": "腓骨外侧板贴合"
+      },
+      {
+        "shot": 11,
+        "ms": 35662.1,
+        "time": 35.66,
+        "title": "中孔拉力螺钉"
+      },
+      {
+        "shot": 12,
+        "ms": 38762.6,
+        "time": 38.76,
+        "title": "近侧第一孔"
+      },
+      {
+        "shot": 13,
+        "ms": 41859.7,
+        "time": 41.86,
+        "title": "远侧第一孔"
+      },
+      {
+        "shot": 14,
+        "ms": 44959.7,
+        "time": 44.96,
+        "title": "近侧末孔"
+      },
+      {
+        "shot": 15,
+        "ms": 48059.8,
+        "time": 48.06,
+        "title": "远侧末孔"
+      },
+      {
+        "shot": 16,
+        "ms": 51360.5,
+        "time": 51.36,
+        "title": "内踝后方空心钉"
+      },
+      {
+        "shot": 17,
+        "ms": 54910.7,
+        "time": 54.91,
+        "title": "内踝前方空心钉"
+      },
+      {
+        "shot": 18,
+        "ms": 58460.4,
+        "time": 58.46,
+        "title": "正位与踝穴位"
+      },
+      {
+        "shot": 19,
+        "ms": 60909.4,
+        "time": 60.91,
+        "title": "侧位复核"
+      },
+      {
+        "shot": 20,
+        "ms": 63761.3,
+        "time": 63.76,
+        "title": "内侧分层关闭"
+      },
+      {
+        "shot": 21,
+        "ms": 67711.2,
+        "time": 67.71,
+        "title": "外侧分层关闭"
+      },
+      {
+        "shot": 22,
+        "ms": 71660.8,
+        "time": 71.66,
+        "title": "右踝完成态"
+      }
+    ],
+    "controlEnd": 74.75,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4484,
+    "fps": 59.973,
+    "target": 60,
+    "metTarget": false,
+    "effectiveFps": 59.979,
+    "firstFrameMs": 9.6,
+    "maxGapMs": 49.4,
+    "p95GapMs": 17.5,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.25,
+        "seconds": 5.25,
+        "title": "双踝骨折与踝穴增宽",
+        "frames": 315,
+        "fps": 60,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 2,
+        "start": 5.25,
+        "end": 8,
+        "seconds": 2.75,
+        "title": "双侧入路与保护区",
+        "frames": 164,
+        "fps": 59.636,
+        "maxGapMs": 45.4
+      },
+      {
+        "number": 3,
+        "start": 8,
+        "end": 11,
+        "seconds": 3,
+        "title": "外侧皮肤切开",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 19.1
+      },
+      {
+        "number": 4,
+        "start": 11,
+        "end": 15,
+        "seconds": 4,
+        "title": "外侧逐层显露",
+        "frames": 240,
+        "fps": 60,
+        "maxGapMs": 20.5
+      },
+      {
+        "number": 5,
+        "start": 15,
+        "end": 18,
+        "seconds": 3,
+        "title": "内侧皮肤切开",
+        "frames": 180,
+        "fps": 60,
+        "maxGapMs": 20.7
+      },
+      {
+        "number": 6,
+        "start": 18,
+        "end": 22,
+        "seconds": 4,
+        "title": "内侧逐层显露",
+        "frames": 240,
+        "fps": 60,
+        "maxGapMs": 20
+      },
+      {
+        "number": 7,
+        "start": 22,
+        "end": 26.3,
+        "seconds": 4.3,
+        "title": "外踝长度与旋转",
+        "frames": 257,
+        "fps": 59.767,
+        "maxGapMs": 49.4
+      },
+      {
+        "number": 8,
+        "start": 26.3,
+        "end": 29.4,
+        "seconds": 3.1,
+        "title": "内踝骨块对位",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 20.3
+      },
+      {
+        "number": 9,
+        "start": 29.4,
+        "end": 32.5,
+        "seconds": 3.1,
+        "title": "内踝克氏针暂固定",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 10,
+        "start": 32.5,
+        "end": 35.65,
+        "seconds": 3.15,
+        "title": "腓骨外侧板贴合",
+        "frames": 189,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 11,
+        "start": 35.65,
+        "end": 38.75,
+        "seconds": 3.1,
+        "title": "中孔拉力螺钉",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 12,
+        "start": 38.75,
+        "end": 41.85,
+        "seconds": 3.1,
+        "title": "近侧第一孔",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 13,
+        "start": 41.85,
+        "end": 44.95,
+        "seconds": 3.1,
+        "title": "远侧第一孔",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 14,
+        "start": 44.95,
+        "end": 48.05,
+        "seconds": 3.1,
+        "title": "近侧末孔",
+        "frames": 186,
+        "fps": 60,
+        "maxGapMs": 18
+      },
+      {
+        "number": 15,
+        "start": 48.05,
+        "end": 51.35,
+        "seconds": 3.3,
+        "title": "远侧末孔",
+        "frames": 198,
+        "fps": 60,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 16,
+        "start": 51.35,
+        "end": 54.9,
+        "seconds": 3.55,
+        "title": "内踝后方空心钉",
+        "frames": 213,
+        "fps": 60,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 17,
+        "start": 54.9,
+        "end": 58.45,
+        "seconds": 3.55,
+        "title": "内踝前方空心钉",
+        "frames": 213,
+        "fps": 60,
+        "maxGapMs": 17.6
+      },
+      {
+        "number": 18,
+        "start": 58.45,
+        "end": 60.9,
+        "seconds": 2.45,
+        "title": "正位与踝穴位",
+        "frames": 147,
+        "fps": 60,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 19,
+        "start": 60.9,
+        "end": 63.75,
+        "seconds": 2.85,
+        "title": "侧位复核",
+        "frames": 171,
+        "fps": 60,
+        "maxGapMs": 17.9
+      },
+      {
+        "number": 20,
+        "start": 63.75,
+        "end": 67.7,
+        "seconds": 3.95,
+        "title": "内侧分层关闭",
+        "frames": 237,
+        "fps": 60,
+        "maxGapMs": 21.2
+      },
+      {
+        "number": 21,
+        "start": 67.7,
+        "end": 71.65,
+        "seconds": 3.95,
+        "title": "外侧分层关闭",
+        "frames": 237,
+        "fps": 60,
+        "maxGapMs": 19.1
+      },
+      {
+        "number": 22,
+        "start": 71.65,
+        "end": 74.75,
+        "seconds": 3.1,
+        "title": "右踝完成态",
+        "frames": 187,
+        "fps": 60.323,
+        "maxGapMs": 18.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "baseBytes": 42239633,
+  "candidateBytes": 42569376,
+  "difference": 329743,
+  "sharedModules": [
+    {
+      "file": "anatomy-fracture-ankle-7c47c04e7e400f6c.js",
+      "bytes": 3010
+    },
+    {
+      "file": "anatomy-fracture-bone-ad54088bf4673da6.js",
+      "bytes": 12371
+    },
+    {
+      "file": "anatomy-fracture-capsule-686584621b3c4f27.js",
+      "bytes": 8394
+    },
+    {
+      "file": "anatomy-fracture-clamp-3648a930b1280a43.js",
+      "bytes": 4218
+    },
+    {
+      "file": "anatomy-fracture-elevation-ae3c4403c96be22b.js",
+      "bytes": 7410
+    },
+    {
+      "file": "anatomy-fracture-film-5bd3f216adef1529.js",
+      "bytes": 7408
+    },
+    {
+      "file": "anatomy-fracture-imn-f4e587a779203bb9.js",
+      "bytes": 3651
+    },
+    {
+      "file": "anatomy-fracture-labels-fcdedda2a0f27b78.js",
+      "bytes": 9743
+    },
+    {
+      "file": "anatomy-fracture-library-a478ebc71e0f1780.css",
+      "bytes": 1968
+    },
+    {
+      "file": "anatomy-fracture-nail-6591030bad2712f1.js",
+      "bytes": 33081
+    },
+    {
+      "file": "anatomy-fracture-plate-8228e7f43118f7d6.js",
+      "bytes": 17357
+    },
+    {
+      "file": "anatomy-fracture-plating-972e6bc0cc7120a6.js",
+      "bytes": 14534
+    },
+    {
+      "file": "anatomy-fracture-pocket-dbd58858cae29d8c.js",
+      "bytes": 6030
+    },
+    {
+      "file": "anatomy-fracture-ream-490b9b95bf8bba55.js",
+      "bytes": 18321
+    },
+    {
+      "file": "anatomy-fracture-rig-10d107ef8d50ed75.js",
+      "bytes": 17708
+    },
+    {
+      "file": "anatomy-fracture-screws-faa6c3b498d5c1e0.js",
+      "bytes": 21334
+    },
+    {
+      "file": "anatomy-fracture-stage-3a91cf6f21530b82.js",
+      "bytes": 9563
+    },
+    {
+      "file": "anatomy-fracture-temporary-15858b018baf6188.js",
+      "bytes": 6165
+    },
+    {
+      "file": "anatomy-fracture-window-93218530f360df79.js",
+      "bytes": 33039
+    }
+  ],
+  "sharedBytes": 235305,
+  "procedure": {
+    "file": "anatomy-procedure-fx-distal-radius-plate-4874334489e434ff.json",
+    "bytes": 16979
+  },
+  "procedureAllBytes": 92792,
+  "existingModuleDelta": 1646,
+  "additionalModelBytes": 0
+}
