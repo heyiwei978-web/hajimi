@@ -38,6 +38,7 @@
       <button data-view="body">全身骨架</button>
       <button data-view="right">右膝骨肌</button>
       <button data-view="left">左膝骨肌</button>
+      <!-- PROCEDURES -->
     </div>
   </div>
   <div class="ana-layout">
@@ -266,6 +267,42 @@
     <p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">官方许可</a> · <a href="https://dbarchive.biosciencedbc.jp/update_histories/180" target="_blank" rel="noreferrer">许可更正</a> · <a id="manifest" download href="MANIFEST_URL">轻量模型来源清单</a></p>
   </footer>
 </main>
+<dialog id="procedure" aria-labelledby="movieTitle" closedby="none">
+  <header>
+    <a href="/anatomy" id="exitMovie" aria-label="返回解剖图谱"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>解剖图谱</span></a>
+    <div><strong id="movieTitle">手术演示</strong><span id="approach"></span></div>
+    <button id="movieInfo" aria-label="演示来源与审核范围">待医学审核</button>
+  </header>
+  <section id="movieStage" aria-labelledby="shotTitle">
+    <canvas id="movieCanvas" aria-label="三维手术教学示意"></canvas>
+    <svg id="movieLabels" aria-hidden="true"></svg>
+    <div class="movie-heading"><span id="shotCount"></span><h2 id="shotTitle"></h2></div>
+    <div id="movieStatus" role="status">正在载入演示…</div>
+    <p id="shotMode"></p>
+    <button id="openShots" aria-controls="shots" aria-expanded="false">步骤目录</button>
+  </section>
+  <aside id="shots" aria-label="分镜目录">
+    <div>步骤目录 <button id="closeShots">收起</button></div>
+    <nav id="movieSteps" aria-label="手术步骤"></nav>
+  </aside>
+  <footer>
+    <p id="caption" aria-live="polite"></p>
+    <div class="movie-track"><time id="nowTime">00:00</time><input id="movieTime" type="range" min="0" step="0.01" value="0" aria-label="演示进度"><time id="endTime"></time></div>
+    <div class="movie-buttons">
+      <button id="prevShot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6v12M18 6 9 12l9 6Z"/></svg>上一步</button>
+      <button id="playMovie" aria-label="播放"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="playIcon" d="M7 4v16l13-8Z"/></svg></button>
+      <button id="nextShot">下一步<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6v12M6 6l9 6-9 6Z"/></svg></button>
+    </div>
+  </footer>
+  <dialog id="movieNotes" aria-labelledby="notesHeading">
+    <h2 id="notesHeading">演示范围与来源</h2>
+    <p id="movieSource"></p>
+    <p>右下肢原模型由 Jeevaraaj N Vivekanandan、Juliana Binti Usman 提供，Universiti Malaya（2026）。<a href="https://doi.org/10.22452/RD/5T6TZ7" target="_blank" rel="noreferrer">数据源</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>。经坐标转换、简化及演示用切分。皮肤和血管神经为现有图谱教学重建。</p>
+    <h3>待医学审核</h3><ol id="pendingList"></ol>
+    <p>仅供理解步骤，不得用于诊断、测量或手术规划。</p>
+    <form method="dialog"><button>返回演示</button></form>
+  </dialog>
+</dialog>
 <template id="anatomyData">ANATOMY_DATA</template>
 <script defer src="/anatomy.js?v=1"></script>
 </body>

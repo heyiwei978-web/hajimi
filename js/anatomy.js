@@ -1,7 +1,15 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const {parts, models, detailed, viewer, specimen, context, leg, plates} = JSON.parse($('anatomyData').content.textContent);
+  const {parts, models, detailed, viewer, specimen, context, leg, plates, player, procedures} = JSON.parse($('anatomyData').content.textContent);
+  const procedure = new URLSearchParams(location.search).get('procedure');
+  if (Object.hasOwn(procedures, procedure)) {
+    $('procedure').showModal();
+    import(player).then(module => module.start(procedures[procedure].url, leg)).catch(() => {
+      $('movieStatus').textContent = '演示加载失败，请刷新重试或返回解剖图谱。';
+    });
+    return;
+  }
   const originalLeg = {...leg, support: null, routes: null, skin: null};
   const byId = new Map(parts.map(p => [p.id, p]));
   const views = {leg: '右下肢', context: '右膝长段', spl: '左膝', body: '全身骨架', right: '右膝', left: '左膝'};

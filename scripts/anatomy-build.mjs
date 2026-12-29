@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {reorder} from '../js/anatomy-transport.mjs';
 import {gzipSync, gunzipSync} from 'node:zlib';
-import {existsSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -21,12 +21,17 @@ function publishViewer(emit) {
   const orbit = emit('orbit.js', addon('controls/OrbitControls.js'));
   const transport = emit('transport.js', read('../js/anatomy-transport.mjs'));
   const surface = emit('materials.js', read('../js/anatomy-materials.mjs').replace("from 'three'", "from '" + three + "'"));
-  return emit('viewer.js', read('../js/anatomy-viewer.mjs')
+  const viewer = emit('viewer.js', read('../js/anatomy-viewer.mjs')
     .replace('./anatomy-materials.mjs', surface)
     .replace('./anatomy-transport.mjs', transport)
     .replace("from 'three'", "from '" + three + "'")
     .replace('three/addons/loaders/GLTFLoader.js', loader)
     .replace('three/addons/controls/OrbitControls.js', orbit));
+  const stage = emit('stage.js', read('../js/anatomy-stage.mjs')
+    .replace('./anatomy-viewer.mjs', viewer)
+    .replace("from 'three'", "from '" + three + "'"));
+  const player = emit('player.js', read('../js/anatomy-player.mjs').replace('./anatomy-stage.mjs', stage));
+  return {viewer, player};
 }
 
 // The independent SPL atlas has its own label namespace and paired levels of detail.
@@ -211,7 +216,18 @@ export function publishAnatomy(directory) {
       Object.keys(manifest.models).sort().join() !== 'body,left,right') {
     throw new Error('Incomplete anatomy manifest');
   }
-  const viewer = publishViewer(emit);
+  const {viewer, player} = publishViewer(emit) || {};
+  const procedures = {};
+  const folder = '../content/anatomy/procedures/';
+  for (const file of readdirSync(new URL(folder, import.meta.url)).sort()) {
+    if (!/^[a-z][a-z0-9-]*\.json$/.test(file)) continue;
+    const id = file.split('.')[0];
+    const board = JSON.parse(read(folder + file));
+    if (board.review !== 'pending' || !board.shots.length || !/^[\u4e00-\u9fff]+$/.test(board.short)) {
+      throw new Error('Invalid storyboard ' + id);
+    }
+    procedures[id] = {title: board.short, url: emit('procedure-' + file, JSON.stringify(board))};
+  }
   const detail = JSON.parse(read('../content/anatomy/detail/manifest.json'));
   if (detail.archive !== '20110915' || detail.review !== 'pending' || detail.parts.length !== 34 ||
       !/^[0-9a-f]{64}$/.test(detail.inputs['BodyParts3D_3.0_obj_95.zip']) ||
@@ -265,11 +281,13 @@ export function publishAnatomy(directory) {
     else if (name === 'context') context.model.poster = poster;
     else for (const model of Object.values(knee.models)) model[name === 'original' ? 'poster' : 'illustration'] = poster;
   }
-  const data = JSON.stringify({viewer, plates: plates.plates, parts: [...parts, ...knee.parts, ...context.parts], models: manifest.models,
+  const data = JSON.stringify({viewer, player, procedures, plates: plates.plates, parts: [...parts, ...knee.parts, ...context.parts], models: manifest.models,
     context: context.model, leg: context.leg,
     detailed: detail.models, specimen: knee.models}).replaceAll('<', '\\u003c');
   const page = new URL('anatomy.html', directory);
   const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url)
+    .replace('<!-- PROCEDURES -->', Object.entries(procedures).map(([id, entry]) =>
+      '<a class="ana-movie" href="/anatomy?procedure=' + id + '" aria-label="播放' + entry.title + '手术演示">' + entry.title + '</a>').join(''))
     .replace('SPL_URL', knee.url)
     .replace('CONTEXT_URL', context.url)
     .replace('LIMB_URL', context.limbUrl)
