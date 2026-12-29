@@ -13,11 +13,12 @@ from atlas_tubes import fit_veins
 from atlas_refine import refine_fixed
 from atlas_restore import recover
 from atlas_thorax import fit_ribs
+from atlas_floor import fit_floor, other_contacts
 from atlas_mutual import refine_mutual
 from atlas_source import ARCHIVE, REFERENCE, ROOT, digest, load, table
 from convert import encode_glb
 
-STAGES = ("lower", "trunk", "upper", "head", "organs", "surface", "neuro")
+STAGES = ("lower", "trunk", "upper", "head", "organs", "surface", "neuro", "pelvic")
 EVIDENCE = BASE / "docs/anatomy-body"
 
 
@@ -234,6 +235,11 @@ def build(source, archive, stages, output):
         raise ValueError(f"Missing or duplicate regional names: {duplicates}")
     parts, raw = load(source, archive, stages)
     print("Pinned sources", len(parts), sum(len(m.faces) for m in raw.values()), flush=True)
+    # Keep the existing solver and all earlier meshes independent of the floor.
+    floor = {k: p for k, p in parts.items() if p["stage"] == "pelvic"}
+    extra = {k: raw.pop(k) for k in floor}
+    for k in floor:
+        parts.pop(k)
     before = scan(parts, raw)
     print("Source surface contacts", sizes(before), flush=True)
     models, rejected = solve(parts, raw, before, output / "cache")
@@ -242,6 +248,13 @@ def build(source, archive, stages, output):
     recover(parts, raw, models, EVIDENCE)
     refine_mutual(parts, raw, models, rejected, EVIDENCE)
     fit_ribs(parts, raw, models, rejected, EVIDENCE)
+    if floor:
+        parts.update(floor)
+        raw.update(extra)
+        models.update(extra)
+        fit_floor(parts, raw, models, EVIDENCE)
+        other_contacts(parts, raw, models, EVIDENCE)
+        before = scan(parts, raw, previous=before, changed=set(floor))
     audit_body(parts, raw, models, before, rejected, EVIDENCE)
     produce(parts, raw, models, output)
 

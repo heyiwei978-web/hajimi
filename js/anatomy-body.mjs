@@ -4,8 +4,9 @@ const params = new URLSearchParams(globalThis.location?.search);
 const neckRoot = new Set(['FMA7486','FMA13322','FMA13323','FMA7987','FMA7857','FMA8012','FMA7882']);
 const presets = [
   ['pelvis', '骨盆', p => p.region === 'pelvis'],
-  ['hips', '双髋', p => p.stage === 'lower' && (p.region === 'pelvis' || p.joint === 'hip' || p.layer === 'vessel' && p.bounds[1][1] > .7)],
-  ['lower', '骨盆与双腿', p => p.stage === 'lower'],
+  ['floor', '盆底与骨盆', p => p.region === 'pelvis' || p.stage === 'pelvic'],
+  ['hips', '双髋', p => p.stage === 'pelvic' || p.stage === 'lower' && (p.region === 'pelvis' || p.joint === 'hip' || p.layer === 'vessel' && p.bounds[1][1] > .7)],
+  ['lower', '骨盆与双腿', p => p.stage === 'lower' || p.stage === 'pelvic'],
   ['leftleg', '左下肢', p => p.stage === 'lower' && p.side !== 'right'],
   ['rightleg', '右下肢', p => p.stage === 'lower' && p.side !== 'left'],
   ['trunk', '躯干与脊柱', p => p.stage === 'trunk' || p.region === 'pelvis'],
@@ -62,7 +63,7 @@ const matches = {
   routes: p => ['vessel','nerve'].includes(p.layer),
   organ: p => p.layer === 'organ'
 };
-const stageName = {lower: '骨盆与下肢', trunk: '躯干', upper: '上肢', head: '头颈', organs: '内脏', neuro: '颅脑与眼部', surface: '体表', comparison: '3.0 对照'};
+const stageName = {lower: '骨盆与下肢', pelvic: '盆底', trunk: '躯干', upper: '上肢', head: '头颈', organs: '内脏', neuro: '颅脑与眼部', surface: '体表', comparison: '3.0 对照'};
 const nav = {spl: '', leg: '?atlas=leg', leftleg: '?atlas=leftleg', context: '?atlas=long',
   body: '?atlas=skeleton', right: '?structure=FMA24486', left: '?structure=FMA24487'};
 const metric = bytes => (bytes / 1e6).toFixed(2) + ' MB';
@@ -253,7 +254,11 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   $('sides').label = '侧面';
   orient.querySelector('[value="lateral"]').textContent = '右侧观';
   orient.querySelector('[value="medial"]').textContent = '左侧观';
-  orient.querySelector('[value="quarter"]').hidden = false;
+  for (const angle of ['quarter','top','bottom']) {
+    orient.querySelector('[value="' + angle + '"]').hidden = false;
+  }
+  orient.querySelector('[value="top"]').textContent = '上方观';
+  orient.querySelector('[value="bottom"]').textContent = '下方观';
   $('finishNote').textContent = '教学材质 · 肌肉纹理按形状主轴示意 · 待医学审核';
   $('orientation').textContent = '分区图谱';
   $('membrane').textContent = '膜';
@@ -340,6 +345,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     if (p.region === 'lungs3') notes.push('肺叶、气管与支气管按 3.0 版独立展示，未证实支气管各段的连通性。');
     if (p.region === 'hand' && p.side === 'both') notes.push('双侧血管共用一个源编号，合并显示。');
     if (p.stage === 'upper' && p.layer === 'bone') notes.push('臂丛主要分支未收录，手部肌腱不作独立止点标注。');
+    if (p.region === 'floor') notes.push('源库缺独立尾骨。腱弓与周围结构的交会及肌肉附着待核。');
     if (p.region === 'pelvis' && p.aliases) notes.push('髂骨、坐骨、耻骨与髋臼位于同一髋骨网格，不能单独剥离。');
     if (p.layer === 'muscle') {
       if (p.region === 'arm' && ['lefthand','righthand','hands'].includes(area.value)) {
@@ -512,6 +518,9 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     if (area.value === 'core') {
       for (const id of ['FMA260791','FMA260794']) state.opacity.set(id,16);
     }
+    if (area.value === 'floor' && name !== 'bone') {
+      for (const p of regional) if (p.layer === 'bone') state.opacity.set(p.id,24);
+    }
     if (name === 'routes') {
       for (const p of regional) if (p.layer === 'bone') state.opacity.set(p.id,20);
     }
@@ -562,7 +571,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
     if (p.stage === 'upper' && ['left','right'].includes(p.side)) return p.side + 'arm';
     if (p.region === 'orbit' || p.region === 'ocular') return 'orbit';
     if (p.region === 'skull') return 'skull';
-    if (p.region === 'pelvis') return 'pelvis';
+    if (p.region === 'pelvis' || p.region === 'floor') return p.region;
     if (p.region === 'leg') return p.side + 'leg';
     return p.stage;
   }
@@ -690,6 +699,6 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
   const id = initial && !regions.find(([id,,test]) => id === requested && test(initial)) ? where(initial) : requested;
   configure(id,params.get('layers'),initial);
   const angle = params.get('angle') || (area.value === 'dorsal3' ? 'back' : 'front');
-  if (['front','back','lateral','medial','quarter'].includes(angle)) requestedAngle = angle;
+  if (['front','back','lateral','medial','quarter','top','bottom'].includes(angle)) requestedAngle = angle;
   await load(true);
 }

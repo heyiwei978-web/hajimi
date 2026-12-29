@@ -248,3 +248,25 @@ test('the anatomical body outline and cranial layers are separately addressed an
   copy.parts[0].side = 'unspecified';
   assert.throws(() => regionalIndex(copy,reference));
 });
+
+test('paired pelvic floor surfaces use their own packs and preserve the default pelvic surfaces', () => {
+  if (!existsSync(file)) return;
+  const primary = regionalIndex(JSON.parse(readFileSync(file)), reference);
+  const extra = primary.parts.filter(p => p.stage === 'pelvic');
+  if (!extra.length) return;
+  assert.deepEqual(extra.find(p => p.id === 'FMA46442').elements, ['FJ2552','FJ2553']);
+  const muscles = extra.filter(p => p.layer === 'muscle');
+  assert.equal(muscles.length,8);
+  for (const side of ['left','right']) {
+    assert.equal(muscles.filter(p => p.side === side).length,4);
+  }
+  assert.ok(muscles.every(p => p.elements.length === 1 && p.volumeRatio >= .9 &&
+    !p.shapeFlags.length && p.depth === 'deep' && p.region === 'floor'));
+  const pelvic = new Set(primary.parts.filter(p => p.region === 'pelvis').map(p => p.id));
+  const initial = primary.packs.filter(p => p.parts.some(id => pelvic.has(id)));
+  assert.equal(pelvic.size,15);
+  assert.equal(initial.length,5);
+  assert.ok(initial.every(p => p.parts.every(k => pelvic.has(k))));
+  assert.equal(initial.reduce((n,p) => n + p.bytes,0),143534);
+  assert.deepEqual(new Set(initial.map(p => p.layer)),new Set(['bone','vessel']));
+});
