@@ -1,0 +1,34 @@
+{
+  "id": "lumbar-spinal-stenosis",
+  "name": "腰椎管狭窄症",
+  "english": "Lumbar Spinal Stenosis",
+  "category": "脊柱",
+  "site": "腰椎",
+  "aliases": [
+    "腰椎管狭窄",
+    "LSS"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "腰椎管狭窄症"
+}

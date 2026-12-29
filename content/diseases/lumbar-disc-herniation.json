@@ -1,0 +1,34 @@
+{
+  "id": "lumbar-disc-herniation",
+  "name": "腰椎间盘突出症",
+  "english": "Lumbar Disc Herniation",
+  "category": "脊柱",
+  "site": "腰椎",
+  "aliases": [
+    "腰椎间盘突出",
+    "LDH"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "腰椎间盘突出症"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "cervical-spondylosis",
+  "name": "颈椎病",
+  "english": "Cervical Spondylosis",
+  "category": "脊柱",
+  "site": "颈椎",
+  "aliases": [
+    "Cervical Osteoarthritis"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "颈椎病"
+}

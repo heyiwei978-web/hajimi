@@ -113,7 +113,7 @@
 .dx-fields dt { font-size: .9em }
 .dx-operation { display: block; margin-bottom: 6px }
 .dx-imaging { border: 1px dashed var(--ds-line-strong); border-radius: 10px; padding: 24px 12px; text-align: center }
-.dx-imaging p { margin-top: 6px }
+.dx-imaging p { margin-top: 6px; text-wrap: balance }
 @media (max-width: 1000px) {
   #dxGroups ul,.dx-fields { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .dx-layout { grid-template-columns: 184px minmax(0,1fr); gap: 16px }

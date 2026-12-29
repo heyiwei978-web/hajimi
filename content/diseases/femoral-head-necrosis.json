@@ -1,0 +1,48 @@
+{
+  "id": "femoral-head-necrosis",
+  "name": "股骨头坏死",
+  "english": "Osteonecrosis of the Femoral Head",
+  "category": "关节",
+  "site": "髋",
+  "aliases": [
+    "ONFH",
+    "股骨头缺血性坏死",
+    "股骨头无菌性坏死"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "tha",
+      "name": "全髋关节置换",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "tha",
+      "procedureId": "tha",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "股骨头坏死"
+}
