@@ -371,6 +371,22 @@ export function travel(pass, t) {
   return 0;
 }
 
+// Leave a slow, moving half-second at the end of a shot. Join the main
+// move to the final quadratic with a Hermite segment, matching both value
+// and velocity at each end. The preceding working pose stays unchanged.
+function cameraTravel(elapsed, duration) {
+  const left = duration - elapsed;
+  if (duration <= 1 || left >= 1) return smooth(elapsed/duration);
+  const drift = .006;
+  if (left <= .5) return 1 - drift*(2*left)**2;
+  const x = 2*left-1;
+  const s = 1/duration;
+  const from = 2*drift;
+  const to = 3*s*s*(1-s);
+  const residual = blend(drift, smooth(s), smooth(x)) + x*(1-x)*(from*(1-x)-to*x);
+  return 1 - residual;
+}
+
 export function cameraFrame(shots, index, t) {
   const shot = shots[index];
   const previous = shots[index-1];
@@ -380,7 +396,7 @@ export function cameraFrame(shots, index, t) {
   const entering = seconds < arrival;
   const a = entering ? start : shot.camera;
   const b = entering ? shot.camera : shot.to || a;
-  const u = entering ? smooth(seconds / arrival) : smooth((seconds-arrival)/(shot.seconds-arrival));
+  const u = entering ? smooth(seconds / arrival) : cameraTravel(seconds-arrival,shot.seconds-arrival);
   // Logarithmic field size gives a constant change of scale per unit of
   // eased travel. Couple centre and span so the hip stays in frame.
   const height = a[3] * (b[3]/a[3])**u;

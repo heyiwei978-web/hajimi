@@ -278,3 +278,38 @@ test('进出场边界在电脑和竖屏自动机位外，拖动回看与正放�
     }
   }
 });
+
+test('1 倍速讲解收尾半秒内，默认双机位的画面漂移不超过每秒画宽的 2%', () => {
+  // Compare fixed world points at the centre and eight corners of a
+  // view-sized box. Exclude intentional movement of the subject itself.
+  const camera = new OrthographicCamera(-1,1,1,-1,1,4800);
+  for (const [i,shot] of shots.entries()) for (const aspect of [390/634,1051/684]) {
+    const focus = new Vector3(...shot.to);
+    const probes = [focus];
+    let previous;
+    // Walk backwards from rest so the probes stay fixed in the final framing.
+    for (let k = 0; k <= 50; ++k) {
+      const [x,y,z,v,u,yaw,pitch] = cameraFrame(shots,i,1-k/100/shot.seconds);
+      const target = new Vector3(x,y,z);
+      camera.position.setFromSphericalCoords(1600,(90-pitch)*Math.PI/180,yaw*Math.PI/180).add(target);
+      camera.lookAt(target);
+      camera.updateMatrixWorld();
+      camera.top = Math.max(v,u/aspect)/2;
+      camera.bottom = -camera.top;
+      camera.right = camera.top*aspect;
+      camera.left = -camera.right;
+      camera.updateProjectionMatrix();
+      if (!k) {
+        for (const a of [-1,1]) for (const b of [-1,1]) for (const c of [-1,1]) {
+          probes.push(new Vector3(a*camera.right,b*camera.top,c*camera.right).applyQuaternion(camera.quaternion).add(focus));
+        }
+      }
+      const points = probes.map(p => p.clone().project(camera));
+      if (previous) points.forEach((p,j) => {
+        const rate = 50*Math.hypot(p.x-previous[j].x,(p.y-previous[j].y)/aspect);
+        assert.ok(rate <= .02,shot.title+' '+rate);
+      });
+      previous = points;
+    }
+  }
+});
