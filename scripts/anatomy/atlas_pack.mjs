@@ -16,9 +16,10 @@ for (const entry of entries) {
   const source = readFileSync(join(dir, entry.id + '.glb'));
   if (sha(source) !== entry.glbSha256) throw new Error('Input digest mismatch');
   const locality = entry.maxVertices <= 32752;
-  const packed = entry.maxVertices < 65535;
-  const encoded = packed ? reorder(source, false, locality) : source;
-  const bytes = gzipSync(encoded, {level: 9});
+  const encoded = gzipSync(reorder(source, false, locality), {level: 9});
+  const direct = entry.maxVertices < 65535 ? null : gzipSync(source, {level: 9});
+  const packed = !direct || encoded.length < direct.length;
+  const bytes = packed ? encoded : direct;
   const decoded = gunzipSync(bytes);
   if (sha(packed ? reorder(decoded, true, locality) : decoded) !== entry.glbSha256 ||
       bytes.length > 3800000) throw new Error('Transport or size check failed for ' + entry.id);

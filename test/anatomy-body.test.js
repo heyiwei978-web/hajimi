@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync} from 'node:fs';
 import {createAnatomyModelHandler} from '../api/anatomy-model.js';
+import {reorder} from '../js/anatomy-transport.mjs';
 import {checkedBytes, openBundle} from '../js/anatomy-body.mjs';
 import {regionalIndex, regionalJoints, publishRegional} from '../scripts/anatomy-body.mjs';
 
@@ -159,4 +160,28 @@ test('only explicitly marked comparison vein records can carry bounded display-o
     entry[field] = value;
     assert.throws(() => regionalIndex(broken,reference));
   }
+});
+
+test('regional 32-bit triangle deltas round trip at width boundaries and nonzero offsets', () => {
+  const vertices = new Float32Array([-0,1.75,-2,1,1e-35,-1,0,2,0]);
+  const tri = new Uint32Array([0,65534,65535,65536,730014,12,2,1,730013,0xffffffff,0x80000000,17]);
+  const meta = Buffer.from(JSON.stringify({
+    accessors: [{bufferView:0,type:'VEC3',componentType:5126,count:3},
+      {bufferView:1,type:'SCALAR',componentType:5125,count:tri.length}],
+    bufferViews: [{byteOffset:0,byteLength:vertices.byteLength},
+      {byteOffset:vertices.byteLength,byteLength:tri.byteLength}]
+  }));
+  const n = (meta.length+3)&~3;
+  const packet = Buffer.alloc(28+n+vertices.byteLength+tri.byteLength,32);
+  packet.writeUInt32LE(n,12);
+  meta.copy(packet,20);
+  Buffer.from(vertices.buffer).copy(packet,28+n);
+  Buffer.from(tri.buffer).copy(packet,28+n+vertices.byteLength);
+  const input = Buffer.concat([Buffer.alloc(11),packet,Buffer.alloc(13)]).subarray(11,11+packet.length);
+  for (const locality of [false,true]) {
+    const out = reorder(input,false,locality);
+    assert.notDeepEqual(Buffer.from(out),packet);
+    assert.deepEqual(Buffer.from(reorder(out,true,locality)),packet);
+  }
+  assert.throws(() => reorder(packet.subarray(0,packet.length-4),false));
 });
