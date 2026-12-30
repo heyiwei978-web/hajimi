@@ -22,7 +22,7 @@ const colors = {bone:0xeed9b9, muscle:0xb85140, tendon:0x9ab8d4, fascia:0x7ca8d6
   dental:0xf5e6ce, soft:0xc48677, organ:0xbb6962};
 const tissue = {bone:'骨骼', muscle:'肌肉', vessel:'动脉', vein:'静脉', nerve:'神经', tendon:'肌腱',
   fascia:'筋膜', membrane:'膜', ligament:'韧带', cartilage:'软骨', skin:'体表', dental:'牙', soft:'软组织', organ:'脏器'};
-const modes = {display:'既有展示', source:'原始面', trial:'本轮候选', primary:'补充分段', other:'对照分段'};
+const modes = {branchBefore:'补充前', branchAfter:'补充后', display:'既有展示', source:'原始面', trial:'本轮候选', primary:'补充分段', other:'对照分段'};
 const cases = new Map(), entries = [], groups = new Map(), byId = new Map(), refParts = new Map();
 const base = new Map(), variants = new Map(), refPacks = new Map();
 const type = p => p.vein ? 'vein' : p.layer;
@@ -78,6 +78,7 @@ function indexPacks(data, catalog) {
     variants.set(m.id,asset(m,[m.node],m.layer));
     byId.set(m.node,{...byId.get(m.id), id:m.node, change:m});
   }
+  if (data.branches) indexBranchPacks(data.branches);
   const conflicts = new Map(data.ref.network.sides.filter(r=>r.projection==='opposite').map(p=>[p.node,p]));
   for (const m of data.ref.models) {
     const layer = ['artery','vein'].includes(m.layer) ? 'vessel' : m.layer;
@@ -97,7 +98,7 @@ function add(tab,group,key,title,summary,parts,more = {}) {
   if (cases.has(key) || !parts.length || parts.some(k => !info(k) || version(k) !== version(parts[0]))) {
     throw Error('分组版本不符 ' + key);
   }
-  const terms = parts.flatMap(k => {const p = info(k);return [k,p.zh,p.en,p.fma,p.memberFMA,p.representation,p.aliases,p.rep,p.sameGeometry?.id,p.sameGeometry?.en,...(p.elements || [])]});
+  const terms = parts.flatMap(k => {const p = info(k);return [k,p.zh,p.en,p.fma,p.memberFMA,p.branch?.id,p.element,p.representation,p.aliases,p.rep,p.sameGeometry?.id,p.sameGeometry?.en,...(p.elements || [])]});
   const row = {tab, group, key, title, summary, parts, release:version(parts[0]), ...more};
   row.terms = [title,summary,...terms].join(' ').toLowerCase();
   cases.set(key,row);
@@ -109,9 +110,108 @@ function pair(tab,group,prefix,x,kind,summary,more = {}) {
   add(tab,group,prefix + '-' + x.a + '-' + x.b,zh(x.a) + ' · ' + zh(x.b),summary,[x.a,x.b],
     {kind, record:x, note:x.note || x.label, ...more});
 }
+const branchVariants = new Map();
+const branchStatus = {absent:'缺少对应段',gap:'表面有间距',partial:'部分分量相交',contact:'各分量均相交'};
+const sideName = {left:'左侧',right:'右侧',all:'全组'};
+const branchPick = (id,row) => {
+  const m = refParts.get(id);
+  if (!m) return [id];
+  const allowed = row.elements?.[id];
+  return m.objects.filter(o=>!o.isolated && (row.side==='all' || m.side!=='both' || o.side===row.side) &&
+    (!allowed || allowed.includes(o.element))).map(o=>o.id);
+};
+const branchSingle = (owner,node) => refPacks.has(node) ? node : owner;
+const routeKey = x => 'path-'+x.side+'-'+x.a+'-'+x.b;
+function indexBranchPacks({index,holds}) {
+  for (const m of index.variants) {
+    branchVariants.set(m.id,asset(m,[m.node],m.layer));
+    byId.set(m.node,{...byId.get(m.id),id:m.node,change:m,branchCut:true});
+  }
+  for (const m of [...index.models,...holds.results.map(h=>h.model)]) {
+    const pack = asset(m,m.objects.map(o=>o.id),m.layer);
+    refParts.set(m.id,m);
+    for (const [i,o] of m.objects.entries()) {
+      refPacks.set(o.id,pack);
+      const label = m.held ? o.element+' · 隔离分量 '+(i+1) :
+        m.zh+(m.objects.length>1?' · '+(o.isolated?'孤片 ':'分量 ')+(i+1):'');
+      byId.set(o.id,{...o,branch:m,layer:m.layer,vein:m.vein,en:m.en,zh:label,
+        bounds:o.bounds.map(v=>v.map(n=>n/1000))});
+    }
+  }
+}
+
+function indexBranchCases({index,evidence,routes,holds,scenes}) {
+  const branch = {branch:true,choices:['branchSet']};
+  for (const s of scenes) {
+    const nodes = s.parts.flatMap(k=>branchPick(k,s));
+    const n = s.parts.filter(k=>refParts.has(k)).length;
+    add('branch','分支区域',s.id,s.zh,s.parts.length+' 个分组 · '+n+' 组补充血管',nodes,
+      {...branch,kind:'branchRegion',orientation:s.orientation,bone:26,scene:s,note:s.note});
+  }
+  for (const x of routes.rows) {
+    const ends = [x.a,x.b].map(k=>branchPick(k,x));
+    const pieces = ends.flat(), label = branchStatus[x.status];
+    const title = zh(x.a)+' · '+zh(x.b);
+    const summary = sideName[x.side]+' · '+x.group+' · '+
+      (x.status==='gap'?mm(x.distance)+' mm':label)+(x.common.length?' · 有邻段':'');
+    const shared = x.common.map(p=>({node:branchSingle(p.id,p.component),component:p.component,
+      contacts:[{point:p.withA.points[0]},{point:p.withB.points[0]}]}));
+    const other = shared.length ? [...new Set([...pieces,...shared.map(p=>p.node)])] : null;
+    const key = routeKey(x);
+    const base = {...branch,url:routes.sources[x.source],note:x.note,route:x};
+    const options = [[key,'整组 · '+label]];
+    add('branch',label,key,title,summary,pieces,{...base,kind:'branchRoute',record:x,context:shared.length?{shared}:null,
+      choices:other?['branchSet','other']:branch.choices,other,options});
+    for (const p of x.pieces) {
+      const id = key+'-'+p.id, first = p.owner==='a';
+      const k = first?x.a:x.b, own = branchSingle(k,p.id);
+      const group = first?[own,...ends[1]]:[...ends[0],own];
+      const detail = p.hits ? fmt(p.hits)+' 对相交面' : mm(p.distance)+' mm';
+      options.push([id,p.owner.toUpperCase()+' · '+p.id+' · '+detail]);
+      add('branch','逐分量测量',id,title,sideName[x.side]+' · '+p.id+' · '+detail,group,
+        {...base,kind:'branchPiece',record:p,options,whole:own===k && x.counts[first?0:1]>1});
+    }
+  }
+  for (const x of evidence.pairs) {
+    if (!x.baseline) continue;
+    const label = {same:'同类管道',mixed:'动静脉',muscle:'肌肉',bone:'骨骼',skin:'体表',
+      organ:'脏器',cartilage:'软骨',ligament:'韧带',fascia:'筋膜'}[x.kind];
+    const group = x.fixed?'补充后已分离':label+' · 仍相交';
+    const choices = branchVariants.has(x.b)?['branchAfter','branchBefore']:branch.choices;
+    const s = x.fixed ? '已分离 · '+x.distance.toFixed(6)+' mm' : '仍相交';
+    pair('branch',group,'interface',{...x,beforePoints:x.originalPoints},'branchPair',
+      fmt(x.baseline)+' → '+fmt(x.hits)+' 对面 · '+s,{branch:true,choices});
+  }
+  for (const r of holds.results) {
+    const s = r.spec;
+    const peers = branchPick(s.other,{side:'right',elements:{[s.other]:[s.otherElement]}});
+    const guides = [s.leftControl,s.rightControl];
+    const key='disputed-'+s.element, options=[[key,'两侧原坐标 · 全部对照分量']];
+    add('branch','侧别冲突',key,s.zh,'仅供比较 · 未补接',[r.model.id,...peers,...guides],
+      {...branch,kind:'branchHeld',held:r,options,guides,note:s.note});
+    for (const [i,t] of r.samples.entries()) for (const [j,part] of ['left','right'].entries()) {
+      const id=key+'-'+part+'-'+(i+1), node=j?t.b:t.a;
+      const title=(j?s.otherElement:s.element)+' · '+sideName[part]+'坐标 · '+(i+1);
+      options.push([id,title+' · '+t[part].hits+' 对面']);
+      add('branch','冲突源逐段对照',id,title,zh(guides[j])+' · '+t[part].hits+' 对面',[node,guides[j]],
+        {...branch,kind:'heldPiece',record:t[part],sample:t,options,guides,note:s.note});
+    }
+  }
+  for (const m of index.models) {
+    for (const o of m.objects.filter(o=>o.isolated)) add('branch','血管孤片','island-'+o.id,zh(o.id),
+      o.id+' · '+o.faces+' 面',[o.id],{...branch,kind:'piece',note:'来源孤片。未计入分支区域、相交或间距测量。'});
+    add('find','4.0 补充 · '+tissue[type(m)],'part-'+m.id,m.zh,'4.0 补充 · '+m.id+' · '+m.en,[m.id],
+      {...branch,kind:'single',note:'按原始来源分组，已单列小片。分量编号仅在当前来源模型内有效。'});
+  }
+}
+
 function indexCases(data,catalog) {
   for (const r of data.scenes) add('source','区域图谱',r.id,r.zh,
     r.region + ' · ' + r.parts.length + ' 个源段' + (r.other ? ' · 可对照' : ''),r.parts,{...r,kind:'region'});
+  if (data.branches) {
+    $('branchTab').hidden = false;
+    indexBranchCases(data.branches);
+  }
   for (const x of data.ref.edges) {
     const context = data.ref.network.neighbours.find(t=>t.a===x.a && t.b===x.b);
     const shared = context?.shared || [];
@@ -193,7 +293,7 @@ function changeTab(target, group) {
   const list = [...groups.get(tab)];
   const opts = list.map(key=>new Option(key+'  ·  '+entries.filter(e=>e.tab===tab && e.group===key).length,key));
   $('group').replaceChildren(new Option('全部分组',''),...opts);
-  $('group').value = group ?? (tab === 'source' ? '区域图谱' : '');
+  $('group').value = group ?? (tab === 'source' ? '区域图谱' : tab==='branch' ? '分支区域' : '');
   $('search').value = '';
   filter();
 }
@@ -248,9 +348,10 @@ function openRail(open) {
   }
 }
 function renderIds(parts, mode) {
+  const useTrial = mode==='trial' || active.branch && mode!=='display';
   return parts.flatMap(k => refParts.has(k) ?
     refParts.get(k).objects.filter(o=>!o.isolated).map(o=>o.id) :
-    mode==='trial' && variants.has(k) ? ['TRY-'+k] : [k]);
+    (useTrial && variants.has(k) || mode==='branchAfter' && branchVariants.has(k)) ? ['TRY-'+k] : [k]);
 }
 function frame(nodes) {
   const bounds = nodes.flatMap(k=>byId.get(k).bounds);
@@ -260,7 +361,7 @@ function frame(nodes) {
   return {center:lo.map((n,i)=>(n+hi[i])/2),width:Math.max(.003,Math.hypot(x,z)*1.08),height:Math.max(.003,y*1.08)};
 }
 function assetFor(id) {
-  if (id.startsWith('TRY-')) return variants.get(code(id));
+  if (id.startsWith('TRY-')) return variants.get(code(id)) || branchVariants.get(code(id));
   if (refPacks.has(id)) return refPacks.get(id);
   return base.get((choice==='source'?'source':'display')+id);
 }
@@ -270,6 +371,7 @@ function measurement(r) {
   return r.record;
 }
 function getModes(r) {
+  if (r.choices) return r.choices;
   if (r.kind==='heads') return ['direct','heads','partner'];
   if (r.release==='4.3') return r.other ? ['primary','other'] : ['primary'];
   return r.parts.some(k=>variants.has(k)) ? ['source','display','trial'] : ['source','display'];
@@ -301,7 +403,8 @@ async function choose(r, mode, keep = false) {
     context = frame(renderIds([...r.parts,...(r.other || [])],'display'));
     for (const k of [...r.parts,...(r.other || [])]) {
       for (const id of renderIds([k],'display')) {
-        if (byId.get(id).layer === 'bone' && r.kind==='region') opacity.set(id,r.bone ?? 34);
+        if (byId.get(id).layer === 'bone' && ['region','branchRegion'].includes(r.kind)) opacity.set(id,r.bone ?? 34);
+        if (r.guides?.includes(id)) opacity.set(id,31);
       }
     }
     if (isSmall()) window.scrollTo(0,0);
@@ -315,7 +418,7 @@ async function choose(r, mode, keep = false) {
   $('busy').hidden = false;
   $('stage').dataset.state = 'loading';
   $('title').textContent = r.title;
-  $('release').textContent = 'BodyParts3D '+r.release+'  /  '+(r.release==='4.3'?'独立参考':r.release==='4.0'?'主版':'独立对照');
+  $('release').textContent = 'BodyParts3D '+r.release+'  /  '+(r.branch?'补充复核':r.release==='4.3'?'独立参考':r.release==='4.0'?'主版':'独立对照');
   $('versions').replaceChildren();
   if (kinds.length > 1) for (const k of kinds) {
     const label = r.kind==='heads' ? ({direct:zh(r.record.a).slice(-2)+'到骨',heads:'两头之间',partner:zh(r.partner.a).slice(-2)+'到骨'})[k] :
@@ -394,7 +497,65 @@ function describe() {
   };
   let note = r.note || '';
   points = x?.points;
-  if (r.kind==='region') {
+  const detail = $('component');
+  detail.hidden = !r.options || r.options.length<2;
+  if (!detail.hidden) {
+    detail.replaceChildren(...r.options.map(([value,label])=>new Option(label,value)));
+    detail.value = r.key;
+  }
+  if (r.kind==='branchRegion') {
+    fact('来源结构',r.scene.parts.length);
+    fact('可见对象',ids.length);
+    note += '\n仅显示已收录的源段，未补画缺段。';
+  } else if (r.kind==='branchRoute') {
+    fact('表面关系',branchStatus[x.status]);
+    fact('分量数 A / B',x.counts.join(' / '));
+    if (x.status==='absent') {
+      points = null;
+      $('units').textContent='';
+      note += '\n只显示有来源的一端。未计算跨侧或缺失段距离。';
+    } else {
+      fact('整组最小间距',mm(x.distance)); fact('相交面片对',fmt(x.hits));
+      const apart = x.pieces.filter(o=>!o.hits).length;
+      note += '\n各分量分别测到另一整组，有 '+apart+' 条测量未见相交。表面相交不能确认管腔相通。';
+      if (x.common.length && choice==='other') {
+        note += '\n方框为同一邻段与两端的交会样点。数字按 A、B 顺序列出样点距最近点的直线距离。';
+        for (const t of r.context.shared) {
+          const d = t.contacts.map((p,i)=>Math.hypot(...p.point.map((v,j)=>v-points[i][j])));
+          note += '\n'+zh(t.node)+' · '+t.component+' · '+d.map(mm).join(' / ')+' mm';
+        }
+      } else if (x.common.length) note += '\n另有 '+x.common.length+' 个同类分量同时接触两端，可切换查看。';
+      else if (x.status==='gap') note += '\n未见同一侧别范围内的单个同类分量同时接触两端。';
+    }
+  } else if (r.kind==='branchPiece') {
+    fact('到对组最小间距',mm(x.distance));fact('相交面片对',fmt(x.hits));
+    fact('分量面数',fmt(x.faces)); fact('所属端',x.owner.toUpperCase());
+    note = x.id+' 与另一整组实测。A、B 按标题排列。'+
+      (r.whole?'原版分包按整组显示，标记仅对应所选分量。':'')+'\n'+note;
+  } else if (r.kind==='branchPair') {
+    fact('补充前相交面片对',fmt(x.baseline));fact('补充后相交面片对',fmt(x.hits));
+    if (x.fixed) {
+      const s=byId.get('TRY-'+x.b).change.sections[x.a];
+      const minimum=Math.min(s.longest.minimum.fraction,s.longitudinal.minimum.fraction);
+      fact('分离后间距',x.distance.toFixed(6));
+      fact('最低截面积比例',(100*minimum).toFixed(2)+'%');
+      note += '。截面积比例只适用于该局部窗口的两方向采样。';
+    } else if (x.changes?.overlapMm3) {
+      const v=x.changes.overlapMm3;
+      fact('原重叠 mm³',v[0].toFixed(4));fact('现重叠 mm³',v[1].toFixed(4));
+      note += '。网格重新分面会改变相交面数。';
+    }
+    if (choice==='branchBefore') points=x.originalPoints;
+    note += '\n血管为同版补充原面。'+(r.choices.length>1?'前后切换只改变补充复核用的肌肉表面。':'');
+  } else if (r.kind==='branchHeld' || r.kind==='heldPiece') {
+    const s = r.held?.total || r.sample;
+    fact('反射测距样本数',fmt(s.counts[0]+s.counts[1]));
+    fact('第 95 百分位',s.p95Mm.toFixed(6));
+    fact('最大样本偏差',s.largestMm.toFixed(6));
+    if (x) fact('同侧相交面片对',fmt(x.hits));
+    note += '\n右侧对照为 FJ2192，按高度配对。圆点表示同侧股深静脉的表面交会，仅在逐段页标出。';
+    $('units').textContent='单位 mm';
+  } else if (r.kind==='region') {
     const pieces = (choice==='other'?r.other:r.parts);
     fact('来源文件',pieces.length);fact('可见分量',ids.length);
   } else if (r.kind==='fix') {
@@ -586,7 +747,13 @@ function refresh() {
     const node = byId.get(actual());
     const m = node.ref;
     const lines = [node.en];
-    if (m) {
+    if (node.branch) {
+      const p=node.branch;
+      lines.push(p.id+' · '+p.representation+' · '+node.element);
+      lines.push(node.id+' · '+fmt(node.faces)+' 面');
+      if (p.held) lines.push('原概念 '+p.concept+'，仅作侧别复核，仍处于隔离。');
+      if (node.isolated) lines.push('独立小片，未计入分组。');
+    } else if (m) {
       lines.push(m.element+' · '+m.rep+' · '+m.fma+(m.objects.length>1 ? '\n'+node.id : ''));
       if (m.memberFMA) lines.push('单段 is_a  '+m.memberFMA);
       if (m.sameGeometry) lines.push('4.0 同形  '+m.sameGeometry.id+' · '+m.sameGeometry.zh);
@@ -594,7 +761,8 @@ function refresh() {
       if (node.isolated) lines.push('来源孤片，未计入主体。');
     } else {
       lines.push(node.id + (node.elements?.length ? ' · '+node.elements.join(' / ') : ''));
-      if (node.held) lines.push('原版单列待核结构，未纳入默认组合。');
+      if (node.held) lines.push('该分组另有隔离部分，当前只显示已纳入的源段。');
+      if (node.branchCut) lines.push('分支复核专用的肌肉候选。');
       if (node.change?.routeShiftMm) lines.push('本轮局部位移不超过 '+node.change.routeShiftMm+' mm');
     }
     $('selectionTitle').textContent = node.zh;
@@ -633,7 +801,7 @@ function overlay(project) {
       const ratio = 10*Math.hypot(...inc.map(b=>b[0]-px[0]));
       const unit = [.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000].filter(x=>x*ratio<Math.min(94,w/4-12)).at(-1);
       if (unit && unit*ratio>18) {
-        ruler.querySelector('path').setAttribute('d','M0 -4v8M0 0h'+(unit*ratio)+'m0 -4v8');
+        ruler.querySelector('path').setAttribute('d','M0 -4v8M0 0h'+(unit*ratio).toFixed(6)+'m0 -4v8');
         ruler.querySelector('text').textContent = unit+' mm';
         position(ruler,15,h-16);
         ruler.setAttribute('visibility','visible');
@@ -669,7 +837,7 @@ function overlay(project) {
     for (const [k,v] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1]})) line.setAttribute(k,v);
     const r = measurement(active);
     const distance = choice==='display' && r.beforePoints ? r.baseline : r.distance;
-    label = (active.kind==='vessel' ? distance.toFixed(6) : mm(distance))+' mm';
+    label = (['vessel','branchPair'].includes(active.kind) ? distance.toFixed(6) : mm(distance))+' mm';
   }
   const x = b ? (a[0]+b[0])/2 : a[0], y = b ? (a[1]+b[1])/2 : a[1];
   const tag = $('markLabel');
@@ -704,6 +872,11 @@ function about(data) {
   paragraph(t.credit);
   paragraph('原始面、既有展示面和本轮候选使用相同的结构索引。候选包含局部展示面裁切、恢复和小范围位移。未将两个版本拼接。');
   link('CC BY 4.0',t.license);
+  if (data.branches) {
+    heading('4.0 分支复核');
+    paragraph(data.branches.index.credit);
+    paragraph('“分支”按部位列出补充模型。选择分组可查间距、逐段测量及补充后的相交情况。缺段和侧别冲突独立记录。“补充前”和“补充后”固定血管位置，只切换肌肉候选。');
+  }
   heading('4.3 独立参考');
   const ref = data.ref;
   paragraph(ref.credit);
@@ -721,6 +894,11 @@ function bind() {
     if (e.key==='Enter' && results.length) { openRail(false); choose(results[0]); }
   };
   $('group').onchange = filter;
+  $('component').onchange = ()=>{
+    const r=cases.get($('component').value);
+    if (r.group!==active.group) changeTab(r.tab,r.group);
+    choose(r);
+  };
   $('prev').onclick = ()=>{openRail(false);step(-1)};
   $('next').onclick = ()=>{openRail(false);step(1)};
   $('veil').onclick = $('closeRail').onclick = ()=>{openRail(false); $('directory').focus()};
@@ -768,7 +946,7 @@ async function boot() {
   bind();
   const params = new URLSearchParams(location.search);
   const r = cases.get(params.get('item')) || entries[0];
-  changeTab(r.tab,r.tab==='source' || r.tab==='cross' ? r.group : '');
+  changeTab(r.tab,['source','cross','branch'].includes(r.tab) ? r.group : '');
   await choose(r,params.get('mode'));
 }
 boot().catch(fault);

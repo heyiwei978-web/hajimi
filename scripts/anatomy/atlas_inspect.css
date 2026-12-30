@@ -32,6 +32,7 @@ h2{font-size:15px;line-height:1.5;font-weight:700}
 .tabs button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal);font-weight:600}
 #tabs{margin:13px 0 10px}
 #tabs button{padding:5px 2px}
+#component{max-width:100%;width:100%;margin-top:9px;font-size:12px;text-overflow:ellipsis}
 #group,.search{width:100%;font-size:13px;height:37px}
 #group{background:#fff;padding-right:7px}
 .search{margin-top:9px;gap:8px;border:1px solid var(--line);padding:0 10px;border-radius:var(--radius);color:var(--muted)}

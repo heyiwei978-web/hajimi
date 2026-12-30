@@ -285,6 +285,86 @@ async function verify(width,height,mobile) {
       await switchTo(id,'display'); await settle();
       assert.equal(await visible(),true);
     }
+    if (data.branches) {
+      const {index,routes,holds,evidence,scenes}=data.branches;
+      const stateOf = ()=>page.locator('#parts button').evaluateAll(ns=>ns.map(n=>n.dataset.id));
+      const group = page.locator('#group');
+      const component = page.locator('#component');
+      const key = x=>'path-'+x.side+'-'+x.a+'-'+x.b;
+      if (!mobile) {
+        const nodes=new Set();
+        await click('[data-tab="branch"]');
+        for (const r of scenes) {
+          await select(r.id,'branchSet');
+          const shown=await stateOf();
+          for (const id of shown) {
+            assert.ok(!id.startsWith('HOLD-'));
+            nodes.add(id);
+          }
+          for (const m of index.models) for (const o of m.objects) {
+            const allowed=r.elements?.[m.id];
+            const use=r.parts.includes(m.id) && !o.isolated &&
+              (!allowed || allowed.includes(o.element)) &&
+              (m.side!=='both' || r.side==='all' || r.side===o.side);
+            assert.equal(shown.includes(o.id),use);
+          }
+        }
+        for (const m of index.models) for (const o of m.objects) assert.notEqual(nodes.has(o.id),o.isolated);
+        await group.selectOption('表面有间距');
+        for (const r of routes.rows.filter(p=>p.status==='gap')) {
+          await select(key(r),'branchSet');
+          assert.equal(await visible(),true);
+          if (r.common.length) {
+            await switchTo(key(r),'other');
+            assert.equal(await page.locator('#nearMarks rect').count(),2*r.common.length);
+            await switchTo(key(r),'branchSet');
+          }
+        }
+        await group.selectOption('补充后已分离');
+        for (const x of evidence.pairs.filter(p=>p.fixed)) {
+          const id='interface-'+x.a+'-'+x.b;
+          await select(id,'branchAfter');
+          await click('#locate'); await settle();
+          const saved=await scale();
+          assert.equal(await visible(),true);
+          assert.equal(await page.locator('#pointTwo').getAttribute('visibility'),'inherit');
+          await switchTo(id,'branchBefore');
+          assert.deepEqual(await scale(),saved);
+          assert.equal(await page.locator('#pointTwo').getAttribute('visibility'),'hidden');
+        }
+      }
+      const absent=routes.rows.find(p=>p.status==='absent');
+      if (absent) {
+        await open(key(absent),'branchSet');
+        assert.equal(await visible(),false);
+        assert.equal(await page.locator('#locate').isVisible(),false);
+        assert.equal(await page.locator('#measures dd').first().textContent(),'缺少对应段');
+      }
+      const partial=routes.rows.find(p=>p.status==='partial' && p.pieces.some(t=>!t.hits));
+      const gap=partial.pieces.find(t=>!t.hits);
+      await open(key(partial),'branchSet');
+      const detail=key(partial)+'-'+gap.id;
+      await component.selectOption(detail);
+      await wait(detail,'branchSet');
+      assert.equal(await visible(),true);
+      assert.equal(await page.locator('#measures dd').first().textContent(),gap.distance.toFixed(gap.distance<.01?6:3));
+      await component.selectOption(key(partial));
+      await wait(key(partial),'branchSet');
+      assert.equal(await page.locator('#measures dd').first().textContent(),'部分分量相交');
+      const h=holds.results[0], tag='disputed-'+h.spec.element;
+      await open(tag,'branchSet');
+      assert.equal((await stateOf()).filter(id=>id.startsWith('HOLD-')).length,h.spec.counts);
+      assert.equal(await visible(),false);
+      await component.selectOption(tag+'-left-1');
+      await wait(tag+'-left-1','branchSet');
+      assert.deepEqual(await stateOf(),[h.samples[0].a,h.spec.leftControl]);
+      await component.selectOption(tag+'-right-1');
+      await wait(tag+'-right-1','branchSet');
+      assert.deepEqual(await stateOf(),[h.samples[0].b,h.spec.rightControl]);
+      assert.equal(await visible(),true);
+      await click('#parts button:first-child');
+      assert.ok((await page.locator('#selectionText').innerText()).includes(h.spec.otherElement));
+    } else assert.equal(await page.locator('#branchTab').isVisible(),false);
     console.log(width+'x'+height,models.size,'unique model URLs');
     assert.deepEqual(errors,[]);
   } finally {

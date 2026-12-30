@@ -29,7 +29,7 @@
     <div class="rail-head">
       <div class="row"><h2>复核目录</h2><span id="count" class="muted" aria-live="polite"></span><button id="closeRail">关闭</button></div>
       <div class="tabs" id="tabs" role="group" aria-label="复核内容">
-        <button data-tab="source">分段</button><button data-tab="repair">穿模</button>
+        <button data-tab="source">分段</button><button data-tab="branch" id="branchTab" hidden>分支</button><button data-tab="repair">穿模</button>
         <button data-tab="anchor">附着</button><button data-tab="cross">交叉</button><button data-tab="find">结构</button>
       </div>
       <select id="group" aria-label="筛选复核分组"></select>
@@ -76,6 +76,7 @@
   <aside id="detail">
     <section class="report">
       <div class="row"><h2>测量记录</h2><span class="muted" id="units"></span></div>
+      <select id="component" hidden aria-label="选择整组或分量测距"></select>
       <dl id="measures"></dl><p id="why"></p>
       <button id="compareHead" hidden>查看同侧两头对照</button>
       <div class="row">
