@@ -5,7 +5,7 @@ import {randomBytes} from 'node:crypto';
 import {PUBLIC_FILES} from '../scripts/public-assets.mjs';
 import {MODULES, NAV_SURFACES} from '../config/site-modules.mjs';
 import {createSession} from '../api/_auth.js';
-import {createNoteHandler, validateInput, buildMessages, findIdentifier, stripMarkdown, DOC_TYPES, maxDuration, AI_TIMEOUT_MS} from '../api/note-generate.js';
+import {aiConfig, createNoteHandler, validateInput, buildMessages, findIdentifier, stripMarkdown, DOC_TYPES, maxDuration, AI_TIMEOUT_MS} from '../api/note-generate.js';
 import {sourcePath} from '../scripts/public-assets.mjs';
 
 const read = file => fs.readFileSync(new URL('../'+sourcePath(file), import.meta.url), 'utf8');
@@ -112,6 +112,42 @@ test('note generation blocks common names, institutions and addresses before any
     assert.equal(validateInput({...BODY, history:value}).error, undefined, value);
   }
   assert.equal(validateInput({...BODY, extra:'虚构教学手术，2026年10月12日09:00至10:30。'}).error, undefined);
+});
+
+test('shared AI config rejects malformed bases before appending endpoint paths', () => {
+  const base = 'https://fixture.invalid/provider';
+  for (const value of ['https://', 'https://bad host.invalid', 'https:///fixture.invalid', base + '?',
+    base + '#', base + '?q=example', 'https://user@fixture.invalid', 'https://@fixture.invalid',
+    base + '\\alias', base + '/a\nb', 'http://fixture.invalid']) {
+    assert.ok(aiConfig({...ENV, NOTE_AI_BASE_URL: value}) === null);
+  }
+  const config = aiConfig({...ENV, NOTE_AI_BASE_URL: '  ' + base + '/// '});
+  assert.equal(config.url, base + '/chat/completions');
+  assert.ok(aiConfig(ENV).url.startsWith('https://'));
+});
+
+test('invalid AI bases do not consume quota, call a catalog or disclose configuration', async t => {
+  const cookie = auth(t);
+  const marker = 'SYNTHETIC_MARKER_ONLY';
+  let attempts = 0;
+  const counted = async () => { attempts++; throw new Error('unexpected call'); };
+  const handler = createNoteHandler({
+    fetchImpl: counted, modelCatalog: counted, quota: counted,
+    env: {...ENV, NOTE_AI_BASE_URL: 'https://fixture.invalid/?q=' + marker}
+  });
+  for (const method of ['GET', 'POST']) {
+    const response = res();
+    await handler({...req(cookie, BODY), method}, response);
+    assert.equal(response.code, 503);
+    assert.deepEqual(Object.keys(response.body), ['error']);
+    assert.match(response.body.error, /NOTE_AI_BASE_URL/);
+    assert.ok(!response.body.error.includes(marker));
+    const anonymous = res();
+    await handler({...req('', BODY), method}, anonymous);
+    assert.equal(anonymous.code, 401);
+    assert.doesNotMatch(anonymous.body.error, /NOTE_AI/);
+  }
+  assert.equal(attempts, 0);
 });
 
 test('note generator reports a missing key without calling out', async t => {
