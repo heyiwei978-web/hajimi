@@ -8,7 +8,8 @@ import trimesh
 from atlas_geometry import mesh
 from atlas_relax import stored
 from atlas_spine import store_model
-from atlas_spine_fit import view, validate, unpack
+from atlas_spine_geometry import surface_parts, describe_fragments
+from atlas_spine_fit import fragment_pack, view, validate, unpack
 from atlas_spine_pairs import compare_neural, examine, sample, screen_existing, state
 
 
@@ -69,6 +70,52 @@ class NeuralComparisons(unittest.TestCase):
         self.shapes["Y"]["original"] = self.control
         with self.assertRaisesRegex(ValueError, "clearance"):
             examine("X", "Y", self.shapes, self.index, dict(self.rule, targets=[]), self.parents)
+
+    def test_opposing_coincident_triangles_keep_geometry_and_a_nonzero_normal(self):
+        from convert import encode_glb
+        from atlas_spine_fit import sheet_normals
+        import io
+
+        vertices = np.array([[0., 0., 0.], [.012, .01, 0.], [0., .01, -.026]])
+        sheet = mesh(vertices, [[0, 2, 1], [2, 0, 1]])
+        group = {"sheet": sheet, "box": self.x}
+        normals = sheet_normals(group)
+        self.assertEqual(set(normals), {"sheet"})
+        payload = encode_glb(group, normals=normals)
+        scene = trimesh.load(io.BytesIO(payload), file_type="glb", process=False)
+        obj = scene.geometry[scene.graph["sheet"][1]]
+        np.testing.assert_array_equal(obj.faces, sheet.faces)
+        np.testing.assert_array_equal(obj.vertices, vertices.astype(np.float32))
+        np.testing.assert_allclose(obj.vertex_normals, sheet.face_normals[[0, 0, 0]], atol=1e-7)
+        self.assertEqual(encode_glb(group), encode_glb(group, normals={}))
+        with self.assertRaises(ValueError):
+            encode_glb(group, normals={"sheet": np.zeros((3, 3))})
+        with self.assertRaises(ValueError):
+            encode_glb(group, normals={"sheet": np.eye(3)[:2]})
+        with self.assertRaises(ValueError):
+            sheet_normals({"bad": mesh(vertices, [[0, 1, 2], [2, 0, 1]])})
+
+    def test_preserve_all_raw_fragments_as_named_nodes(self):
+        small = [trimesh.creation.box([.01]*3).apply_translation([i, 0., 0.]) for i in (3., 5.)]
+        parts = [mesh(stored(m.vertices), m.faces) for m in small]
+        item = self.index["X"]
+        group = trimesh.util.concatenate([self.x, *parts])
+        main, pieces = surface_parts(group)
+        rows, _ = describe_fragments(pieces, main)
+        for r in rows:
+            r["owner"] = item["id"]
+        data = dict(original=group, fragments=trimesh.util.concatenate(pieces))
+        with TemporaryDirectory() as d:
+            folder = Path(d)
+            (folder / "objects").mkdir()
+            meta = fragment_pack(folder, item, data, rows)
+            self.assertEqual([r["id"] for r in meta["objects"]], ["X-small-2", "X-small-3"])
+            with self.assertRaises(ValueError):
+                fragment_pack(folder, item, data, rows[::-1])
+            with self.assertRaises(ValueError):
+                fragment_pack(folder, item, data, rows[1:])
+            with self.assertRaises(FileExistsError):
+                fragment_pack(folder, item, data, rows)
 
     def test_reread_pack_by_representation_and_digest(self):
         item = self.index["X"]

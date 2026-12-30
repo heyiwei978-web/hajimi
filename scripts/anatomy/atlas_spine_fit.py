@@ -10,9 +10,10 @@ from atlas_bone_fit import tips
 from atlas_geometry import mesh
 from atlas_relax import stored
 from atlas_section_shift import layers, displacement, verify_shift, sections
-from atlas_segments import components, digest, parse_obj, read_glb
-from atlas_spine import result_hash, store_model
+from atlas_segments import CREDIT, TERMS, components, digest, parse_obj, read_glb
+from atlas_spine import NOTICE, result_hash, store_model
 from atlas_spine_geometry import surface_parts
+from convert import encode_glb
 
 
 def unpack(folder, record):
@@ -93,6 +94,58 @@ def read_spine(folder, item, blob, repair):
         raise ValueError("Changed principal repair")
     values["cleaned"] = q
     return values
+
+
+def sheet_normals(collection):
+    """Opposite copies of one triangle have zero area-weighted vertex normals.
+
+    Keep the source vertex order and both faces. Use the first face as a
+    lighting reference only. These sheets have no anatomical outward side.
+    """
+    values = {}
+    for k, obj in collection.items():
+        if len(obj.faces) != 2 or len(obj.vertices) != 3:
+            continue
+        triangles = obj.triangles
+        ab, ac = triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+        normals = np.cross(ab, ac)
+        norm = np.linalg.norm(normals[0])
+        if not norm or not np.allclose(normals[0], -normals[1], rtol=1e-10, atol=norm * 1e-10):
+            raise ValueError("Invalid two-sided fragment " + k)
+        values[k] = np.tile(normals[0] / norm, (3, 1))
+    return values
+
+
+def fragment_pack(destination, item, raw, rows):
+    """Expose every retained component in one pack without touching the grouped GLB."""
+    k = item["id"]
+    _, pieces = surface_parts(raw["original"])
+    if not pieces:
+        raise ValueError("Expected comparison fragments")
+    collection, table = {}, []
+    for order, (part, row) in enumerate(zip(pieces, rows, strict=True), 2):
+        name = k + "-small-" + str(order)
+        if (row["component"] != order or row["owner"] != k or row["review"] != "pending"
+                or row["faces"] != len(part.faces) or row["bounds"] != np.round(part.bounds, 6).tolist()):
+            raise ValueError("Unmatched fragment " + name)
+        table.append(dict(id=name, **row))
+        collection[name] = part
+    scaled = {name: mesh(m.vertices / 1000., m.faces) for name, m in collection.items()}
+    normals = sheet_normals(scaled)
+    credit = CREDIT + " " + TERMS + " " + NOTICE + " Unassigned fragments indexed separately."
+    glb = encode_glb(scaled, credit + " First-face normals on two-sided sheets.", normals=normals)
+    payload = gzip.compress(glb, compresslevel=9, mtime=0)
+    filename = digest(payload) + ".glb.gz"
+    record = dict(id=k, layer=item["layer"], objects=table, sheets=list(normals), review="pending", asset=filename,
+                  glbBytes=len(glb), glbSha256=digest(glb), gzipBytes=len(payload), gzipSha256=digest(payload))
+    with (destination / "objects" / filename).open("xb") as f:
+        f.write(payload)
+    decoded = read_glb(unpack(destination, record), collection)
+    aggregate = trimesh.util.concatenate(list(decoded.values()))
+    if (not np.array_equal(aggregate.vertices, raw["fragments"].vertices)
+            or not np.array_equal(aggregate.faces, raw["fragments"].faces)):
+        raise ValueError("Per-fragment view differs from grouped source")
+    return record
 
 
 def validate(rule, index):

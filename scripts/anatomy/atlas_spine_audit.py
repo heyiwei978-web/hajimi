@@ -7,7 +7,7 @@ from atlas_geometry import BASE, write_json, write_rows
 from atlas_recheck import read
 from atlas_segments import digest, parse_obj, validate_index
 from atlas_spine import verify_rules
-from atlas_spine_fit import fit, load_component, read_spine
+from atlas_spine_fit import fit, fragment_pack, load_component, read_spine
 from atlas_spine_pairs import pair_report, STATES
 
 
@@ -76,12 +76,15 @@ def run(selection, source, reference, spine, destination):
     print("Loaded views", len(index), len(shapes), flush=True)
     (destination / "objects").mkdir(parents=True)
     m, parents, obj, proof, slices = fit(rule, index, shapes, destination)
-    shapes[rule["subject"]]["adjusted"] = m
+    subject = rule["subject"]
+    extra = fragment_pack(destination, index[subject], shapes[subject],
+                          [r for r in report["fragments"] if r["owner"] == subject])
+    shapes[subject]["adjusted"] = m
     print("Decoded and resliced", obj["gzipBytes"], len(slices), flush=True)
     data = pair_report(index, shapes, rule, parents, additions, spec["repairs"])
     results = dict(review="pending", reference=report["reference"], source=report["definition"],
                    spine=digest((spine / "spine.json").read_bytes()), definition=digest(rules.read_bytes()),
-                   rule=rule, pack=obj, proof=proof, **data)
+                   rule=rule, pack=obj, pieces=extra, proof=proof, **data)
     tables(destination, index, results, slices)
     write_json(destination / "spine-audit.json", results)
     for mode in STATES:
