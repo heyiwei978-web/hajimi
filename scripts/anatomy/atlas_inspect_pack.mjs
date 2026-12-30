@@ -4,6 +4,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
+import {collectNeck} from './atlas_neck_pack.mjs';
 import {collectBranches} from './atlas_branch_pack.mjs';
 import {reviewServer} from './atlas_review_server.mjs';
 
@@ -347,7 +348,7 @@ export function validateScenes(ref, scenes) {
 }
 
 export function build(base, trials, study, evidence, selection, dest, ...folders) {
-  if (folders.length!==0 && folders.length!==3) throw new Error('Incomplete vessel folders');
+  if (![0,3,4].includes(folders.length)) throw new Error('Incomplete vessel folders');
   if (existsSync(dest) || [base,trials,study,evidence,selection,...folders,resolve(code,'../..')].some(d => under(d,dest))) {
     throw new Error('Specify a new, separate output directory');
   }
@@ -392,8 +393,11 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
   for (const m of ref.models) extra.set('/inspection/' + m.asset,validateObject(study,m));
   const index = {version:1, catalog, viewer, scenes, ref, variants};
   if (folders.length) {
-    index.branches = collectBranches({trials,selection,folders,indexed,primary:variants[0],
+    index.branches = collectBranches({trials,selection,folders:folders.slice(0,3),indexed,primary:variants[0],
       validateObject,validateMeasurement,extra});
+  }
+  if (folders.length === 4) {
+    index.neck = collectNeck({folder:folders[3],selection,indexed,variants,validateObject,validateMeasurement,extra});
   }
   extra.set('/inspection.json',Buffer.from(JSON.stringify(index)));
   for (const ext of ['html','css','js']) {
@@ -432,6 +436,10 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
       '“分支”展示独立的 4.0 补充对照。肌肉候选仅在“补充后”启用，原版及主候选分开保留。',
       '侧别存疑的 FJ2190 只在“侧别冲突”中展示。对侧反射仅用于离线测量，画面保留原坐标。',
       '补充分量、原出处、独立标识及压缩前后摘要见 site/inspection.json 中的 branches。'] : []),
+    ...(index.neck ? [index.neck.credit,
+      '“附着”下的中间腱观察保留原名。“前段”和“后段”按三角面中心沿前后轴的跨度各取 20%。',
+      '3.0 区分主片和全部分片。4.0 仅右侧有同名对象，画面保留原展示面。几何关系不证明归属。',
+      '20 个 3.0 对照结构及 3 个复用骨模型的来源见 site/inspection.json 中的 neck。'] : []),
     ref.credit, ref.licenseUrl, ref.source + '/tree/' + ref.commit, ref.changes,
     '4.3 各文件的名称、署名、版本、独立分量及文件摘要见 site/inspection.json 中的 ref.models。'
   ].join('\r\n') + '\r\n');
@@ -440,6 +448,6 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === file) {
-  if (![8,11].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated]');
+  if (![8,11,12].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck]]');
   build(...process.argv.slice(2).map(p => resolve(p)));
 }

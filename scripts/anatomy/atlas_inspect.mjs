@@ -79,6 +79,7 @@ function indexPacks(data, catalog) {
     byId.set(m.node,{...byId.get(m.id), id:m.node, change:m});
   }
   if (data.branches) indexBranchPacks(data.branches);
+  if (data.neck) indexNeckPacks(data.neck);
   const conflicts = new Map(data.ref.network.sides.filter(r=>r.projection==='opposite').map(p=>[p.node,p]));
   for (const m of data.ref.models) {
     const layer = ['artery','vein'].includes(m.layer) ? 'vessel' : m.layer;
@@ -205,6 +206,59 @@ function indexBranchCases({index,evidence,routes,holds,scenes}) {
   }
 }
 
+const neckPieces = new Map();
+const neckViews = {principal:'主片',anterior:'前段',posterior:'后段',whole:'含小片'};
+function indexNeckPacks(data) {
+  for (const m of data.models.filter(m=>!m.reuse)) {
+    const pack = asset(m,m.objects.map(o=>o.id),m.layer);
+    neckPieces.set(m.id,m.objects.map(o=>o.id));
+    for (const [i,o] of m.objects.entries()) {
+      refPacks.set(o.id,pack);
+      byId.set(o.id,{...o,neck:m,layer:m.layer,en:m.en,element:m.element,
+        zh:m.zh+(i ? ' · 小片 '+(i+1) : '')});
+    }
+  }
+}
+function indexNeckCases({groups,models,links,contacts}) {
+  const limited = '原名未注明中间腱所属肌。表面相交和间距无法确认归属或起止点。';
+  for (const g of groups) {
+    const side = sideName[g.side], tag = g.release+' · '+side;
+    const basic = g.neighbors.slice(0,g.release==='3.0'?4:3);
+    const center = basic.at(-1);
+    const label = '中间腱 · '+tag;
+    add('anchor','中间腱 · 区域','neck-'+g.subject,side+'中间腱与邻近结构',tag+' · '+(basic.length+1)+' 个结构',
+      [g.subject,...basic],{kind:'neckRegion',orientation:'lateral',note:limited,choices:['principal'],guides:[center],study:g,url:links[0]});
+    for (const x of g.rows) {
+      const name = 'neck-'+x.a+'-'+x.b;
+      const options = g.rows.map(p=>['neck-'+p.a+'-'+p.b,zh(p.b)]);
+      const rec = x.principal;
+      const summary = tag+' · '+(rec.hits ? '相交 '+fmt(rec.hits)+' 对面' : mm(rec.distance)+' mm');
+      add('anchor',label,name,side+'中间腱 · '+zh(x.b),summary,[x.a,x.b],
+        {kind:'neckWindow',orientation:'lateral',record:x,study:g,note:limited,options,choices:Object.keys(neckViews),
+          url:zh(x.b).includes('肩胛舌骨肌') ? links[2] : links[0]});
+    }
+    for (const x of g.comparisons) {
+      pair('anchor','中间腱 · 邻域对照','neck-neighbor',x,'neckNeighbor',tag+' · '+mm(x.distance)+' mm',
+        {note:'邻域几何参照，不能确认具体附着位置。',choices:['principal'],url:links[1]});
+    }
+  }
+  const full = new Map(contacts.whole.pairs.map(p=>[p.a+'-'+p.b,p]));
+  for (const x of contacts.principal.pairs) {
+    pair('cross','3.0 颈部对照 · '+x.category,'neck-pair',x,'neckPair','原面复核 · '+fmt(x.hits)+' 对三角面',
+      {note:'独立颈部原面与同版既有展示的交叉，未做分离。',choices:['principal','whole'],
+        all:full.get(x.a+'-'+x.b)});
+  }
+  for (const m of models.filter(p=>!p.reuse)) {
+    add('find','3.0 · 颈部对照','part-'+m.id,m.zh,'3.0 · '+m.id+' · '+m.en,[m.id],
+      {kind:'neckPart',choices:m.objects.length>1?['principal','whole']:['principal'],
+        note:'独立 3.0 颈部对照，源分量均保留。'});
+    for (const o of m.objects.filter(p=>p.isolated)) {
+      add('anchor','中间腱 · 单列小片','neck-piece-'+o.id,zh(o.id),o.id+' · '+o.faces+' 面',
+        [o.id],{kind:'piece',choices:['whole'],note:'按来源保留的小片，未计入主片测量。'});
+    }
+  }
+}
+
 function indexCases(data,catalog) {
   for (const r of data.scenes) add('source','区域图谱',r.id,r.zh,
     r.region + ' · ' + r.parts.length + ' 个源段' + (r.other ? ' · 可对照' : ''),r.parts,{...r,kind:'region'});
@@ -280,6 +334,7 @@ function indexCases(data,catalog) {
     if (m.mode === 'uncertain') add('source','侧别待核','side-'+m.id,m.zh,m.element+' · '+m.fma,[m.id],
       {kind:'piece',note:'名称未标明侧别，未放入任何一侧的路径。'});
   }
+  if (data.neck) indexNeckCases(data.neck);
   for (const p of [...catalog.parts,...data.ref.models]) {
     const tag = version(p.id);
     add('find',tag+' · '+(tissue[p.vein ? 'vein' : p.layer] || (p.layer === 'artery' ? '动脉' : p.layer)),
@@ -348,6 +403,7 @@ function openRail(open) {
   }
 }
 function renderIds(parts, mode) {
+  if (mode==='whole') return parts.flatMap(k=>neckPieces.get(k)||[k]);
   const useTrial = mode==='trial' || active.branch && mode!=='display';
   return parts.flatMap(k => refParts.has(k) ?
     refParts.get(k).objects.filter(o=>!o.isolated).map(o=>o.id) :
@@ -366,6 +422,8 @@ function assetFor(id) {
   return base.get((choice==='source'?'source':'display')+id);
 }
 function measurement(r) {
+  if (r.kind==='neckWindow') return r.record[choice];
+  if (r.kind==='neckPair' && choice==='whole') return r.all;
   if (r.kind==='heads' && choice!=='direct') return r[choice];
   if (choice==='source' && r.origin) return r.origin.raw;
   return r.record;
@@ -389,7 +447,7 @@ function fault(err) {
 async function choose(r, mode, keep = false) {
   if (!r) return;
   const pass = ++ticket;
-  const refocus = keep && localized && r.kind==='heads';
+  const refocus = keep && localized && ['heads','neckWindow','neckPair'].includes(r.kind);
   pending?.abort();
   pending = new AbortController();
   const signal = pending.signal;
@@ -401,9 +459,10 @@ async function choose(r, mode, keep = false) {
   if (!keep) {
     hidden.clear(); opacity.clear(); selected = undefined; solo = false; localized = null;
     context = frame(renderIds([...r.parts,...(r.other || [])],'display'));
+    if (r.kind==='neckWindow') context.width *= isSmall() ? 1.22 : 1.07;
     for (const k of [...r.parts,...(r.other || [])]) {
       for (const id of renderIds([k],'display')) {
-        if (byId.get(id).layer === 'bone' && ['region','branchRegion'].includes(r.kind)) opacity.set(id,r.bone ?? 34);
+        if (byId.get(id).layer === 'bone' && ['region','branchRegion','neckRegion'].includes(r.kind)) opacity.set(id,r.bone ?? 34);
         if (r.guides?.includes(id)) opacity.set(id,31);
       }
     }
@@ -421,13 +480,13 @@ async function choose(r, mode, keep = false) {
   $('release').textContent = 'BodyParts3D '+r.release+'  /  '+(r.branch?'补充复核':r.release==='4.3'?'独立参考':r.release==='4.0'?'主版':'独立对照');
   $('versions').replaceChildren();
   if (kinds.length > 1) for (const k of kinds) {
-    const label = r.kind==='heads' ? ({direct:zh(r.record.a).slice(-2)+'到骨',heads:'两头之间',partner:zh(r.partner.a).slice(-2)+'到骨'})[k] :
+    const label = r.kind.startsWith('neck') ? neckViews[k] : r.kind==='heads' ? ({direct:zh(r.record.a).slice(-2)+'到骨',heads:'两头之间',partner:zh(r.partner.a).slice(-2)+'到骨'})[k] :
       r.other && r.kind==='interval' ? k==='other' ? '加入邻段' : '源文件分量' :
       r.context && r.other ? k==='other' ? '加入邻段' : '两端源段' : modes[k];
     const b = btn(label,()=>switchVersion(k)); b.dataset.mode=k;
     press(b,k===choice); $('versions').append(b);
   }
-  if (keep && r.other && !ids.some(id=>!hidden.has(code(id)))) hidden.clear();
+  if (keep && (r.other || r.kind.startsWith('neck')) && !ids.some(id=>!hidden.has(code(id)))) hidden.clear();
   $('model').setAttribute('aria-label',r.title+'，可旋转、缩放、点选');
   syncList();
   describe();
@@ -503,7 +562,25 @@ function describe() {
     detail.replaceChildren(...r.options.map(([value,label])=>new Option(label,value)));
     detail.value = r.key;
   }
-  if (r.kind==='branchRegion') {
+  if (r.kind==='neckRegion') {
+    fact('中间腱主片',fmt(r.study.principalFaces)+' 面');
+    fact('中间腱全体',fmt(r.study.totalFaces)+' 面');
+    note += '\n从附着目录选择同侧对照，可分别定位主片、前段、后段和全体的实测点。';
+  } else if (r.kind==='neckWindow') {
+    const g = r.study, key = choice==='whole'?'totalFaces':'principalFaces';
+    fact('测量范围',neckViews[choice]);
+    fact('腱面片数',fmt(g.windowFaces[choice] || g[key]));
+    fact('表面间隔',mm(x.distance)); fact('相交面片对',fmt(x.hits));
+    note += '\n前、后段按主片三角面中心的前后轴跨度各取 20%。保留整片作背景，标记对应所选范围。';
+    if (g.release==='4.0') note += '\n4.0 展示面含 1 个孤立三角面。分区时只测中间腱主片，邻居始终取全体。';
+    else if (r.record.principal.hits!==r.record.whole.hits) {
+      note += '\n计入双方小片后额外检出 '+fmt(r.record.whole.hits-r.record.principal.hits)+' 对相交面。';
+    }
+  } else if (r.kind==='neckNeighbor' || r.kind==='neckPair') {
+    fact('表面间隔',mm(x.distance)); fact('相交面片对',fmt(x.hits));
+    note += r.release==='4.0' ? '\n使用既有 4.0 展示面。' :
+      choice==='whole' ? '\n计入独立对照中的小片。' : '\n独立对照只测主片，复用的旧模型保持原展示面。';
+  } else if (r.kind==='branchRegion') {
     fact('来源结构',r.scene.parts.length);
     fact('可见对象',ids.length);
     note += '\n仅显示已收录的源段，未补画缺段。';
@@ -747,7 +824,10 @@ function refresh() {
     const node = byId.get(actual());
     const m = node.ref;
     const lines = [node.en];
-    if (node.branch) {
+    if (node.neck) {
+      lines.push(node.id+' · '+fmt(node.faces)+' 面',node.isolated?'来源小片，单列待审核。':'独立 3.0 颈部对照主片。');
+      if (!node.closed || node.selfPairs) lines.push('源面'+(node.closed?'闭合':'未闭合')+'，自交 '+node.selfPairs+' 对面。');
+    } else if (node.branch) {
       const p=node.branch;
       lines.push(p.id+' · '+p.representation+' · '+node.element);
       lines.push(node.id+' · '+fmt(node.faces)+' 面');
@@ -872,6 +952,12 @@ function about(data) {
   paragraph(t.credit);
   paragraph('原始面、既有展示面和本轮候选使用相同的结构索引。候选包含局部展示面裁切、恢复和小范围位移。未将两个版本拼接。');
   link('CC BY 4.0',t.license);
+  if (data.neck) {
+    heading('中间腱与颈部对照');
+    paragraph('3.0 原表面另取 20 个结构，独立复用 3 个既有骨面。4.0 仅右侧有同名对象。将前后区取样与整面距离分开记录，不能指认特定腱束。');
+    paragraph(data.neck.credit);
+    data.neck.links.forEach((url,i)=>link(['二腹肌解剖','二腹肌变异','肩胛舌骨肌变异'][i],url));
+  }
   if (data.branches) {
     heading('4.0 分支复核');
     paragraph(data.branches.index.credit);

@@ -68,7 +68,7 @@ async function verify(width,height,mobile) {
     assert.equal(models.size,first.parts.length);
     assert.ok([...models].every(url=>url.endsWith('.glb.gz')));
     await click('#about');
-    assert.equal(await page.locator('dialog[open] a').count(),3);
+    assert.equal(await page.locator('dialog[open] a').count(),data.neck?6:3);
     await click('#close');
     const layers = page.locator('#layers button');
     const count = await layers.count();
@@ -365,6 +365,61 @@ async function verify(width,height,mobile) {
       await click('#parts button:first-child');
       assert.ok((await page.locator('#selectionText').innerText()).includes(h.spec.otherElement));
     } else assert.equal(await page.locator('#branchTab').isVisible(),false);
+    if (data.neck) {
+      const neck = data.neck;
+      const parts = ()=>page.locator('#parts button').evaluateAll(ns=>ns.map(n=>n.dataset.id));
+      const first = neck.groups[0];
+      const right = 'neck-'+first.subject+'-'+first.rows[0].b;
+      await open(right,'principal');
+      assert.equal(await visible(),true);
+      assert.equal(await page.locator('#versions button').count(),4);
+      const size = await scale();
+      for (const mode of ['posterior','anterior','whole','principal']) {
+        await switchTo(right,mode);
+        assert.deepEqual(await scale(),size);
+        assert.equal(await visible(),true);
+        const shown=await parts();
+        assert.equal(shown.length,mode==='whole'?10:2);
+        assert.ok(shown.includes(first.subject));
+      }
+      await click('#locate');
+      await switchTo(right,'posterior');
+      assert.equal(await visible(),true);
+      await click('#restore');
+      await wait(right,'posterior');
+      if (!mobile) {
+        const component = page.locator('#component');
+        for (const g of neck.groups) {
+          await open('neck-'+g.subject,'principal');
+          assert.ok((await parts()).every(k=>k.startsWith('BP3-')===(g.release==='3.0')));
+          await open('neck-'+g.subject+'-'+g.rows[0].b,'principal');
+          for (const row of g.rows) {
+            const key = 'neck-'+g.subject+'-'+row.b;
+            await component.selectOption(key);
+            await wait(key,'principal');
+            assert.deepEqual(await parts(),[row.a,row.b]);
+            for (const mode of ['principal','anterior','posterior','whole']) {
+              if (mode!=='principal') await switchTo(key,mode);
+              const values = await page.locator('#measures dd').allTextContents();
+              assert.equal(values.at(-1).replaceAll(',',''),String(row[mode].hits));
+              assert.equal(await visible(),true);
+            }
+          }
+        }
+        for (const m of neck.models.filter(p=>!p.reuse)) {
+          assert.ok(models.has(base+'/inspection/'+m.asset));
+        }
+        const item = neck.contacts.principal.pairs[0];
+        const key = 'neck-pair-'+item.a+'-'+item.b;
+        await open(key,'principal');
+        await switchTo(key,'whole');
+        assert.equal(await visible(),true);
+        const fragment = neck.models.find(m=>m.id===first.subject).objects.at(-1);
+        await open('neck-piece-'+fragment.id,'whole');
+        assert.deepEqual(await parts(),[fragment.id]);
+        assert.equal(await page.locator('#locate').isVisible(),false);
+      }
+    }
     console.log(width+'x'+height,models.size,'unique model URLs');
     assert.deepEqual(errors,[]);
   } finally {
