@@ -23,12 +23,14 @@
 
 从独立的 4.3 参考版新取 12 份来源，连同原 437 份来源读取 449 份记录。对 867 组神经与相邻结构作包围盒筛查，每组包围盒采用 8 mm 余量，112 组进一步计算。逐组保留原始面、源主片、修整后和避骨后四份[测量记录](spine-checks/comparisons.csv)。有自交的原表面不作实体体积判断。原始马尾与源主片有 8 组远距测量不同，供逐项复核。
 
-| 马尾主片与骨面 | 修整后交集 mm³ | 避骨后交集 mm³ | 避骨后间距 mm |
-|---|---:|---:|---:|
-| 第 2 腰椎 | 0.328426 | 0 | 0.049986 |
-| 第 3 腰椎 | 0.965892 | 0 | 0.054193 |
-| 第 4 腰椎 | 118.032855 | 0 | 0.083269 |
-| 第 5 腰椎 | 564.196683 | 0 | 0.055159 |
+| 马尾主片与骨面 | 修整后交集 mm³ | 避骨后交集 mm³ | 避骨后间距 mm | 原切面重叠 mm² | 图示 |
+|---|---:|---:|---:|---:|---|
+| 第 2 腰椎 | 0.328426 | 0 | 0.049986 | 0.267428 | [窗口](screens/desktop-l2-wide.png) · [放大](screens/mobile-l2-gap.png) |
+| 第 3 腰椎 | 0.965892 | 0 | 0.054193 | 0.330456 | [窗口](screens/desktop-l3-wide.png) · [放大](screens/mobile-l3-gap.png) |
+| 第 4 腰椎 | 118.032855 | 0 | 0.083269 | 12.634185 | [窗口](screens/desktop-l4-wide.png) · [放大](screens/mobile-l4-gap.png) |
+| 第 5 腰椎 | 564.196683 | 0 | 0.055159 | 27.419658 | [窗口](screens/desktop-l5-wide.png) · [放大](screens/mobile-l5-gap.png) |
+
+每组[切面](spine-checks/spine-profiles.json)经过调整后的两个测点与原交叠区中心，调整前后使用同一平面。表内面积只统计 12 mm × 12 mm 的局部窗口，体积统计整组交集。手机放大图用来查看测点间隙。
 
 [手机全段](screens/mobile-lumbar.png) · [第 5 腰椎调整前](screens/mobile-lumbar-near-before.png) · [调整后](screens/mobile-lumbar-near-after.png)
 
@@ -71,4 +73,4 @@
 | 4.3 马尾避骨及小片索引 2 包 | 91,815 |
 | 本机可选资源共 612 包 | 33,528,701 |
 
-以上离线资源未替换 R2 分包，也不进入站点部署包。复现时配套使用 [技术稿 858b05d](https://github.com/heyiwei978-web/hajimi/tree/858b05df5a8209b145a4242243a3881516bb0b8f/scripts/anatomy) 和本稿[选择参数](../../content/anatomy/refinement/)。[脊柱测量脚本](https://github.com/heyiwei978-web/hajimi/blob/858b05df5a8209b145a4242243a3881516bb0b8f/scripts/anatomy/atlas_spine_audit.py)逐项核对来源与解码面。[复核台打包入口](https://github.com/heyiwei978-web/hajimi/blob/858b05df5a8209b145a4242243a3881516bb0b8f/scripts/anatomy/atlas_inspect_pack.mjs)最后两项输入为脊柱原始导出目录与其测量目录。[浏览器检查](https://github.com/heyiwei978-web/hajimi/blob/858b05df5a8209b145a4242243a3881516bb0b8f/scripts/anatomy/atlas_inspect_test.mjs)需要完整复核包及 WebGL 2。保留每个来源的原始标识、对应摘要与审核状态。4.3 截图及其衍生资料遵循 [CC BY-SA 2.1 日本](https://creativecommons.org/licenses/by-sa/2.1/jp/)，4.0 与 3.0 沿用已登记的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。BodyParts3D, © The Database Center for Life Science (DBCLS)。
+以上离线资源未替换 R2 分包，也不进入站点部署包。复现时配套使用 [技术稿 60b3a7d](https://github.com/heyiwei978-web/hajimi/tree/60b3a7df76320e34c39abd593f5760cfa91db36f/scripts/anatomy) 和本稿[选择参数](../../content/anatomy/refinement/)。[脊柱测量脚本](https://github.com/heyiwei978-web/hajimi/blob/60b3a7df76320e34c39abd593f5760cfa91db36f/scripts/anatomy/atlas_spine_audit.py)逐项核对来源与解码面。[复核台打包入口](https://github.com/heyiwei978-web/hajimi/blob/60b3a7df76320e34c39abd593f5760cfa91db36f/scripts/anatomy/atlas_inspect_pack.mjs)最后三项输入依次为脊柱原始导出目录、测量目录和[同位切面脚本](https://github.com/heyiwei978-web/hajimi/blob/60b3a7df76320e34c39abd593f5760cfa91db36f/scripts/anatomy/atlas_spine_profiles.py)的输出目录。[浏览器检查](https://github.com/heyiwei978-web/hajimi/blob/60b3a7df76320e34c39abd593f5760cfa91db36f/scripts/anatomy/atlas_inspect_test.mjs)需要完整复核包及 WebGL 2。保留每个来源的原始标识、对应摘要与审核状态。4.3 截图及其衍生资料遵循 [CC BY-SA 2.1 日本](https://creativecommons.org/licenses/by-sa/2.1/jp/)，4.0 与 3.0 沿用已登记的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。BodyParts3D, © The Database Center for Life Science (DBCLS)。
