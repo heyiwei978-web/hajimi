@@ -35,10 +35,26 @@ export function validateClearance(proof, movement, control) {
     Math.abs(Math.min(...proof.parts.map(p=>p.after))-control.distance)<.000002,'guide minima');
 }
 
+export function validateSourceNode(model, variant, supplemental) {
+  const {sourceNode,originalAsset,rule,proof}=variant;
+  if (!supplemental) {
+    check(!sourceNode && !rule.sourceNode && !originalAsset && !model.objects && !proof.component,'primary source');
+    return;
+  }
+  const o=model.objects?.filter(t=>t.id===sourceNode);
+  const c=proof.component;
+  check(rule.sourceNode===sourceNode && model.stage==='branches' && !model.held &&
+    model.asset===originalAsset && model.id===variant.id && o?.length===1 &&
+    o[0].id.startsWith(model.id+'-'+o[0].element+'-') && !o[0].isolated && o[0].volume &&
+    o[0].selfIntersections===0 && variant.triangles[0]===o[0].faces && variant.components===1 &&
+    c?.principalStretch[0]>=.8 && c.principalStretch[1]<=1.2 && c.minimumCosine>=.9 &&
+    Math.abs(c.volumeRatio-1)<=.025,'original component');
+}
+
 export function validateBalance(m) {
   const r=m.rule, p=m.proof, b=p.balance, volumes=m.volumeMm3;
   check(volumes.length===3 && volumes.every(positive) && volumes[0]===volumes[1] &&
-    Math.abs(volumes[2]/volumes[0]-p.volumeRatio)<.000001,'volume ratio');
+    Math.abs(volumes[2]/volumes[0]-(p.component || p).volumeRatio)<.000001,'volume ratio');
   if (!r.recover) {
     check(!b && !r.guard_band && !r.padding,'unrequested balance');
     return;
@@ -93,8 +109,9 @@ export function validateBonePairs(report, index, models, validateMeasurement) {
       continue;
     }
     const m=variants.get(r.a), t=checks.get(k);
-    check(!fixed.has(r.a) && !r.supplemental && !r.shifted && !r.blocked && !r.insideFixed &&
-      r.layer==='vessel' && m?.layer==='vessel' && m.zh===p.zh && m.node==='TRY-'+r.a &&
+    validateSourceNode(p,m,r.supplemental);
+    check(!fixed.has(r.a) && !r.shifted && !r.blocked && !r.insideFixed &&
+      r.layer==='vessel' && m?.layer==='vessel' && m.zh===p.zh && m.node==='TRY-'+(m.sourceNode || r.a) &&
       m.rule.subject===r.a && m.rule.bone===r.b && m.rule.review==='pending' && m.rule.hits===r.beforeHits &&
       /^https:\/\/(?:www\.ncbi\.nlm\.nih\.gov\/books\/NBK|pubmed\.ncbi\.nlm\.nih\.gov\/)\d+\/$/.test(m.rule.url) &&
       r.step===m.routeShiftMm && positive(r.step) && r.step<=1.5 && r.step<=m.rule.step+.00015 &&

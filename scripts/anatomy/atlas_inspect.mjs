@@ -285,8 +285,9 @@ const bonePacks = new Map();
 function indexBoneCases({index,report,profiles}) {
   const moved = new Map(index.variants.map(m=>[m.id,m]));
   for (const m of index.variants) {
-    bonePacks.set(m.id,asset(m,[m.node],m.layer));
-    byId.set(m.node,{...byId.get(m.id),id:m.node,change:m});
+    const node=m.sourceNode || m.id;
+    bonePacks.set(node,asset(m,[m.node],m.layer));
+    byId.set(m.node,{...byId.get(node),id:m.node,change:m});
   }
   const compare = ['boneBefore','boneAfter'];
   for (const x of [...report.results].sort((a,b)=>Number(b.fixed)-Number(a.fixed) ||
@@ -459,7 +460,8 @@ function renderIds(parts, mode) {
   if (mode==='whole') return parts.flatMap(k=>neckPieces.get(k)||[k]);
   const useTrial = mode==='trial' || active.branch && mode!=='display';
   return parts.flatMap(k => refParts.has(k) ?
-    refParts.get(k).objects.filter(o=>!o.isolated).map(o=>o.id) :
+    refParts.get(k).objects.filter(o=>!o.isolated).map(o=>
+      mode==='boneAfter' && bonePacks.has(o.id) ? 'TRY-'+o.id : o.id) :
     (useTrial && variants.has(k) || ['branchAfter','boneBefore','boneAfter'].includes(mode) && branchVariants.has(k)
       || mode==='boneAfter' && bonePacks.has(k)) ? ['TRY-'+k] : [k]);
 }
@@ -625,7 +627,12 @@ function describe() {
       fact('最大移动 mm',x.step.toFixed(6));
       fact('原交集 mm³',x.overlapMm3.toFixed(6));
       fact('现交集 mm³','0');
-      fact('体积保留',(details.proof.volumeRatio*100).toFixed(4)+'%');
+      const volume = details.proof.component || details.proof;
+      fact(details.sourceNode?'单片体积比':'体积比',(volume.volumeRatio*100).toFixed(4)+'%');
+      if (details.sourceNode) {
+        const node=byId.get(details.sourceNode), n=node.branch.objects.filter(o=>!o.isolated).length;
+        note += '\n本次只替换 '+details.sourceNode+'。'+(n>1?'其余 '+(n-1)+' 个可见分量未动。':'');
+      }
       fact('移动顶点',fmt(details.movedVertices));
       const ratios = Object.values(r.sections);
       const low = Math.min(...ratios.map(t=>t.minimum.ratio));
@@ -954,6 +961,7 @@ function refresh() {
       const p=node.branch;
       lines.push(p.id+' · '+p.representation+' · '+node.element);
       lines.push(node.id+' · '+fmt(node.faces)+' 面');
+      if (node.change) lines.push('原分量 '+node.change.sourceNode+'，最大位移 '+node.change.routeShiftMm+' mm。');
       if (p.held) lines.push('原概念 '+p.concept+'，仅作侧别复核，仍处于隔离。');
       if (node.isolated) lines.push('独立小片，未计入分组。');
     } else if (m) {

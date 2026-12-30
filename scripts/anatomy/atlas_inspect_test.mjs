@@ -450,14 +450,33 @@ async function verify(width,height,mobile) {
     if (data.bones) {
       const {index,report} = data.bones;
       const adjust = report.results.filter(r=>r.fixed);
-      const chosen = mobile ? adjust.slice(-2) : adjust;
+      const chosen = mobile ? [...new Set([...adjust.slice(-2),...adjust.filter(r=>r.supplemental).slice(0,1)])] : adjust;
       for (const r of chosen) {
         const key='bone-'+r.a+'-'+r.b;
         await open(key,'boneBefore');
         await click('#locate'); await settle();
         assert.equal(await visible(),true);
         const scaleBefore=await scale();
+        const expanded=index.variants.find(v=>v.id===r.a);
+        let keys;
+        const listed=()=>page.locator('#parts button').evaluateAll(list=>list.map(b=>b.dataset.id));
+        if (expanded.sourceNode) {
+          keys=await listed();
+          const member=data.branches.index.models.find(m=>m.id===r.a);
+          const expected=member.objects.filter(o=>!o.isolated).map(o=>o.id);
+          assert.deepEqual(keys,[...expected,r.b]);
+          await click('#parts [data-id="'+expanded.sourceNode+'"]');
+          assert.ok((await page.locator('#selectionText').innerText()).includes(expanded.sourceNode));
+        }
         await switchTo(key,'boneAfter'); await settle();
+        if (expanded.sourceNode) {
+          assert.deepEqual(await listed(),keys);
+          const selection=page.locator('#parts [aria-current=true]');
+          assert.equal(await selection.getAttribute('data-id'),expanded.sourceNode);
+          assert.ok((await selection.getAttribute('title')).includes('TRY-'+expanded.sourceNode));
+          assert.ok((await page.locator('#selectionText').innerText()).includes('原分量 '+expanded.sourceNode));
+          assert.ok((await page.locator('#why').innerText()).includes(expanded.sourceNode));
+        }
         assert.deepEqual(await scale(),scaleBefore);
         assert.equal(await visible(),true);
         const values=await page.locator('#measures dd').allTextContents();

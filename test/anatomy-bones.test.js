@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateBonePairs,validateSection,validateClearance,validateBalance,validateProfile} from '../scripts/anatomy/atlas_bone_pack.mjs';
+import {validateBonePairs,validateSection,validateClearance,validateBalance,validateProfile,validateSourceNode} from '../scripts/anatomy/atlas_bone_pack.mjs';
 import {validateMeasurement} from '../scripts/anatomy/atlas_inspect_pack.mjs';
 
 const review='pending';
@@ -78,5 +78,23 @@ test('slice origins, contour area and gap witnesses are tied to the adjusted sur
     {span:8},{gap:.03},{errorMm:[0,.21]},{paths:{...paths,overlap:box(.2,.8)}},
     {paths:{...paths,after:box(-2,-.011)}},{paths:{...paths,bone:box(.01,9)}}]) {
     assert.throws(()=>validateProfile({...p,...patch},m));
+  }
+});
+
+test('only the selected non-isolated original component may be exchanged',()=>{
+  const k='V-FJ2037-1';
+  const part={id:k,element:'FJ2037',isolated:false,volume:true,selfIntersections:0,faces:48};
+  const orig={id:'V',asset:'v.glb.gz',stage:'branches',objects:[part]};
+  const variant={id:'V',sourceNode:k,originalAsset:orig.asset,components:1,triangles:[48,48],rule:{sourceNode:k},
+    proof:{component:{volumeRatio:.99,minimumCosine:.97,principalStretch:[.94,1.07]}}};
+  validateSourceNode(orig,variant,true);
+  assert.throws(()=>validateSourceNode(orig,variant,false));
+  for (const change of [{held:true},{asset:'other'},{objects:[{...part,isolated:true}]},
+    {objects:[{...part,faces:47}]},{objects:[{...part,selfIntersections:1}]}]) {
+    assert.throws(()=>validateSourceNode({...orig,...change},variant,true));
+  }
+  for (const change of [{components:2},{rule:{sourceNode:'V-FJ2037-2'}},
+    {proof:{component:{...variant.proof.component,volumeRatio:.94}}}]) {
+    assert.throws(()=>validateSourceNode(orig,{...variant,...change},true));
   }
 });
