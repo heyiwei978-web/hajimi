@@ -678,7 +678,29 @@ async function verify(width,height,mobile) {
           await settle();
           assert.deepEqual(await scale(),before);
           assert.equal(await page.locator('#markLabel text').textContent(),p.measurements.adjusted.distance.toFixed(6)+' mm');
+          if (data.spine.profiles) {
+            const section=data.spine.profiles[p.b];
+            await click('#viewSlice');
+            assert.match(await page.locator('#sliceRelease').innerText(),/4\.3/);
+            assert.match(await page.locator('#sliceLegend').innerText(),/神经/);
+            const captions=await page.locator('#sliceCharts figcaption').allTextContents();
+            assert.ok(captions[0].includes('修整后') && captions[0].includes(section.overlapMm2.toFixed(6)));
+            assert.ok(captions[1].includes('避骨后') && captions[1].includes(p.measurements.adjusted.distance.toFixed(6)));
+            for (const mode of ['wide','detail','gap']) {
+              await click('#sliceZoom button[data-zoom="'+mode+'"]');
+              const figures=await page.locator('#sliceCharts figure svg').evaluateAll(charts=>charts.map(c=>
+                [c.getAttribute('viewBox'),c.querySelector('g').getAttribute('transform'),
+                  c.querySelector('text').textContent,c.querySelector('g path:nth-child(2)').getAttribute('fill')]));
+              assert.deepEqual(figures[0],figures[1]);
+              assert.equal(figures[0][0],mode==='wide'?'0 -73 420 474':'0 0 420 274');
+              assert.equal(figures[0][3],'#ffe04e');
+              assert.equal(await page.locator('#sliceCharts circle').count(),mode==='gap'?2:0);
+            }
+            await click('#closeSlice');
+            assert.deepEqual(await scale(),before);
+          }
           await switchTo(where,'original');
+          assert.equal(await page.locator('#viewSlice').isVisible(),false);
           assert.match(await page.locator('#measures').innerText(),/未计算/);
           await switchTo(where,'principal');
           assert.ok(await visible());

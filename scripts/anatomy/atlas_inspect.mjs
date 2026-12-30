@@ -397,7 +397,7 @@ function indexSpineCases(spine) {
     const frameOther=info(b).layer==='bone' && !p.alternative && (target || close);
     add(target?'repair':q.original.hits?'cross':'source',label,key,zh(a)+' · '+zh(b),summary,ids,
       {kind:'spinePair',record:p,choices:choices(ids),audit,orientation:'lateral',bone:27,
-        focus:frameOther?[b]:ids,url:link(ids),sites:Object.values(q).flatMap(v=>v.points)});
+        profile:target && spine.profiles?.[b],focus:frameOther?[b]:ids,url:link(ids),sites:Object.values(q).flatMap(v=>v.points)});
   }
   for (const p of audit.fixedContacts) {
     pair('cross','脊柱 · 既有血管与新增骨面','spineExisting',p,'cross',fmt(p.hits)+' 对相交面',
@@ -1066,7 +1066,7 @@ function describe() {
   const url = r.url || r.record?.url;
   $('reference').hidden = !url?.startsWith('https://');
   if (!$('reference').hidden) $('reference').href=url;
-  $('viewSlice').hidden = !r.profile;
+  $('viewSlice').hidden = !r.profile || r.kind==='spinePair' && !['cleaned','adjusted'].includes(choice);
   $('viewSlice').onclick = ()=>{if (r.profile) openSlice(r)};
   $('compareHead').hidden = !r.comparison;
   $('compareHead').onclick = () => {
@@ -1308,13 +1308,14 @@ function about(data) {
     link('马尾解剖',data.spine.sources.cauda);
   }
 }
-function slicePlot(data, mode, before, vessel) {
+function slicePlot(data, mode, before, fill, edge, neural) {
   const {paths,gap,overlapMm2}=data;
   const [width,unit] = {wide:[data.span,2],detail:[2,.5],gap:[8*gap,gap<.015 ? .02 : .025]}[mode];
   const scale=420/width, left=210-gap*scale/2, right=210+gap*scale/2;
-  const samples=before ? '原交叠 '+overlapMm2.toFixed(6)+' mm²' : '最近间距 '+gap.toFixed(6)+' mm';
+  const samples=before ? '窗内交叠 '+overlapMm2.toFixed(6)+' mm²' : '最近间距 '+gap.toFixed(6)+' mm';
   const caption=el('figcaption');
-  caption.append(el('b',before?'调整前':'调整后'),el('span',samples));
+  const state=neural ? (before?'修整后':'避骨后') : (before?'调整前':'调整后');
+  caption.append(el('b',state),el('span',samples));
   const box=el('figure');
   const make=(parent,tag,values,txt)=>{
     const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -1324,10 +1325,13 @@ function slicePlot(data, mode, before, vessel) {
     return node;
   };
   box.append(caption);
-  const svg=make(box,'svg',{viewBox:'0 0 420 274',role:'img','aria-label':caption.textContent});
+  // The full window is square. Keep the ruler outside the anatomical region
+  // in wide mode so the original clipped area is fully visible.
+  const wide=mode==='wide';
+  const svg=make(box,'svg',{viewBox:wide?'0 -73 420 474':'0 0 420 274',role:'img','aria-label':caption.textContent});
   const grid=[];
-  for (let i=0;i<420;i+=35) grid.push('M'+i+' 0V274');
-  for (let i=32;i<274;i+=35) grid.push('M0 '+i+'H420');
+  for (let i=0;i<420;i+=35) grid.push('M'+i+(wide?' -73V347':' 0V274'));
+  for (let i=wide?-73:32;i<(wide?347:274);i+=35) grid.push('M0 '+i+'H420');
   make(svg,'path',{d:grid.join(''),stroke:'#dfe8e6','stroke-width':.75});
   const g=make(svg,'g',{transform:'translate(210 137) scale('+scale+' '+(-scale)+')'});
   function draw(key,fill,stroke) {
@@ -1335,7 +1339,7 @@ function slicePlot(data, mode, before, vessel) {
     make(g,'path',{d,fill,stroke,'stroke-width':1.05,'vector-effect':'non-scaling-stroke','fill-rule':'evenodd'});
   }
   draw('bone','#eed9b9','#977551');
-  draw(before?'before':'after',vessel,vessel==='#3367d6'?'#193e92':'#99343c');
+  draw(before?'before':'after',fill,edge);
   if (before) draw('overlap','#492852','#401d4b');
   const close=mode==='gap';
   if (!close || before) {
@@ -1345,27 +1349,32 @@ function slicePlot(data, mode, before, vessel) {
     make(svg,'line',{x1:left,x2:right,y1:137,y2:137,stroke:'#143638','stroke-width':2,'stroke-dasharray':'4 3'});
     for (const cx of [left,right]) make(svg,'circle',{cx,cy:137,r:4.3,fill:'#123f3b',stroke:'#fff','stroke-width':1.8});
   }
-  const end=23+scale*unit;
-  make(svg,'rect',{x:11,y:217,rx:6,width:Math.max(100,end),height:46,fill:'#fff','fill-opacity':.95});
-  make(svg,'text',{x:23,y:236,fill:'#123f3b','font-size':14,'font-weight':600},unit+' mm');
-  make(svg,'path',{d:'M23 244v8m0 -4H'+end+'m0 -4v8',stroke:'#123f3b','stroke-width':1.8});
+  const end=23+scale*unit, dy=wide?134:0;
+  make(svg,'rect',{x:11,y:217+dy,rx:6,width:Math.max(100,end),height:46,fill:'#fff','fill-opacity':.95});
+  make(svg,'text',{x:23,y:236+dy,fill:'#123f3b','font-size':14,'font-weight':600},unit+' mm');
+  make(svg,'path',{d:'M23 '+(244+dy)+'v8m0 -4H'+end+'m0 -4v8',stroke:'#123f3b','stroke-width':1.8});
   return box;
 }
 
 function openSlice(r) {
-  const k=r.record.a, vein=type(info(k))==='vein';
+  const k=r.record.a, layer=type(info(k)), neural=layer==='nerve';
+  const fill='#'+colors[layer].toString(16).padStart(6,'0');
+  const edge=neural?'#80600f':layer==='vein'?'#193e92':'#99343c';
+  $('sliceRelease').textContent='同位切面 · '+r.release+' · 待医学审核';
+  $('sliceNote').textContent=(neural?'比较修整后的马尾主片和避骨面，未计入原小分量。':'比较血管避骨前后表面。')+
+    '同一切面通过调整后的两个最近点，朝向原重叠区。交叠面积始终按 12 × 12 mm 窗口计算。两图标尺同步，未作解剖判断。';
   $('sliceTitle').textContent=zh(k)+' · '+zh(r.record.b);
   const label=(hex,word)=>{
     const row=el('span');
     row.append(swatch(hex),el('span',word));
     return row;
   };
-  $('sliceLegend').replaceChildren(label(vein?colors.vein:colors.vessel,vein?'静脉':'动脉'),
+  $('sliceLegend').replaceChildren(label(colors[layer],tissue[layer]),
     label(colors.bone,'骨骼'),label(0x492852,'原交叠区'));
   function zoom(mode) {
     for (const b of $('sliceZoom').children) press(b,b.dataset.zoom===mode);
     $('sliceCharts').replaceChildren(...[true,false].map(old=>
-      slicePlot(r.profile,mode,old,vein?'#3367d6':'#eb343f')));
+      slicePlot(r.profile,mode,old,fill,edge,neural)));
   }
   for (const b of $('sliceZoom').children) b.onclick=()=>zoom(b.dataset.zoom);
   zoom('detail');

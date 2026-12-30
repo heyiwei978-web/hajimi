@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateSpineView,validateSpinePair,validateShift,validatePieces} from '../scripts/anatomy/atlas_spine_pack.mjs';
+import {validateSpineView,validateSpinePair,validateShift,validatePieces,checkSpinalSections} from '../scripts/anatomy/atlas_spine_pack.mjs';
 import {validateMeasurement} from '../scripts/anatomy/atlas_inspect_pack.mjs';
 
 const review='pending', mode='primary';
@@ -81,4 +81,23 @@ test('spinal pieces must match the original components in order, including light
     const source=[{...rows[0],...row},rows[1]];
     assert.throws(()=>verify({objects:[{...objects[0],...row},objects[1]]},source));
   }
+});
+
+test('matched neural slice windows must correspond to the adjusted pair and fixed study',()=>{
+  const index='d'.repeat(64);
+  const audit={rule,comparisons:[pair]};
+  const rect=(a,b)=>[[[a,-1],[b,-1],[b,1],[a,1]]];
+  const p={bone:'B',span:12,gap:.12,origin:[0,.06,0],
+    axes:[[0,1,0],[-1,0,0],[0,0,1]],overlapMm2:1.88,errorMm:[0,0],
+    paths:{before:rect(-1,1),after:rect(-1,-.06),bone:rect(.06,2),overlap:rect(.06,1)}};
+  const data={subject:'A',review,items:{B:p},index};
+  const verify=(patch={},input=audit)=>checkSpinalSections({...data,...patch},input,index);
+  assert.deepEqual(verify(),data.items);
+  for (const patch of [{review:'approved'},{index:'x'},{subject:'B'},{items:{}},{items:{B:p,C:p}}]) {
+    assert.throws(()=>verify(patch));
+  }
+  for (const patch of [{bone:'C'},{origin:[0,0,0]},{gap:.17},{span:18},{overlapMm2:2}]) {
+    assert.throws(()=>verify({items:{B:{...p,...patch}}}));
+  }
+  assert.throws(()=>verify({}, {rule,comparisons:[{...pair,alternative:true}]}));
 });

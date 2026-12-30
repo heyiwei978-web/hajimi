@@ -409,7 +409,7 @@ export function validateLinks(rows, selection, ref) {
 }
 
 export function build(base, trials, study, evidence, selection, dest, ...folders) {
-  if (![0,3,4,6,9,10,12].includes(folders.length)) throw new Error('Incomplete vessel folders');
+  if (![0,3,4,6,9,10,12,13].includes(folders.length)) throw new Error('Incomplete vessel folders');
   if (existsSync(dest) || [base,trials,study,evidence,selection,...folders,resolve(code,'../..')].some(d => under(d,dest))) {
     throw new Error('Specify a new, separate output directory');
   }
@@ -480,7 +480,7 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
     index.bones = collectBones({folders:folders.slice(0,10),selection,indexed,variants,branches:index.branches,
       extra,validateObject,validateMeasurement});
   }
-  if (folders.length===12) {
+  if (folders.length>=12) {
     index.spine = collectSpine({folders:folders.slice(10),selection,study,ref,extra,validateObject,validateMeasurement});
   }
   extra.set('/inspection.json',Buffer.from(JSON.stringify(index)));
@@ -544,6 +544,9 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
       '原始面自交时不计算实体交集。第 5 颈椎、骶骨交会仍待审核，两份骶骨单独查看。',
       '模式与来源见 site/inspection.json 内的 spine。局部修整与位移均只供形态比较。'
     ] : []),
+    ...(index.spine?.profiles ? [
+      '第 2 至第 5 腰椎提供同位切面。两图比较修整后的马尾主片与避骨面，原小分量不参与。'
+    ] : []),
     ref.credit, ref.licenseUrl, ref.source + '/tree/' + ref.commit, ref.changes,
     '4.3 各文件的名称、署名、版本、独立分量及文件摘要见 site/inspection.json 中的 ref.models。'
   ].join('\r\n') + '\r\n');
@@ -552,6 +555,6 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === file) {
-  if (![8,11,12,14,17,18,20].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared [course audit survey [profiles [spinal study]]]]]]');
+  if (![8,11,12,14,17,18,20,21].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared [course audit survey [profiles [spinal study [spinal-sections]]]]]]]');
   build(...process.argv.slice(2).map(p => resolve(p)));
 }

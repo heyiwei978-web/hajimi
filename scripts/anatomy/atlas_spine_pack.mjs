@@ -3,6 +3,7 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import {validateProfile} from './atlas_bone_pack.mjs';
 
 const stages = ['original','principal','cleaned','adjusted'];
 const read = (dir,file)=>readFileSync(join(dir,file));
@@ -129,8 +130,23 @@ function validateOriginal(item,source,fragments) {
   }
 }
 
+export function checkSpinalSections(data,audit,link) {
+  const targets=audit.comparisons.filter(p=>p.target);
+  if (!pending(data) || data.subject!==audit.rule.subject || data.index!==link ||
+    !data.items || targets.length!==Object.keys(data.items).length ||
+    !unique(targets.map(p=>p.b))) throw new Error('Stale spinal profiles');
+  for (const {a,b,measurements,alternative} of targets) {
+    if (!Object.hasOwn(data.items,b) || alternative || a!==data.subject || !audit.rule.targets.includes(b)
+        || !positive(measurements.cleaned.overlapMm3) || measurements.adjusted.overlapMm3!==0) {
+      throw new Error('Invalid spinal section pair');
+    }
+    validateProfile(data.items[b],{rule:{bone:b},after:measurements.adjusted});
+  }
+  return data.items;
+}
+
 export function collectSpine({folders,selection,study,ref,validateObject,validateMeasurement,extra}) {
-  const [spine,out]=folders;
+  const [spine,out,sections]=folders;
   const spec=json(selection,'spine.json'), info=json(spine,'spine.json'), audit=json(out,'spine-audit.json');
   const scenes=json(selection,'spine-scenes.json'), rule=json(selection,'spine-shift.json');
   if (!pending(spec) || !pending(info) || !pending(audit) || info.definition!==hash(selection,'spine.json')
@@ -189,5 +205,7 @@ export function collectSpine({folders,selection,study,ref,validateObject,validat
       || audit.fixedTests!==tubes*info.models.filter(m=>m.layer==='bone').length
       || seen.size!==audit.comparisons.length+audit.fixedContacts.length
       || targets.size!==rule.targets.length) throw new Error('Incorrect spinal measurement coverage');
-  return {models:info.models, sources:info.sources, scenes, audit};
+  const profiles=sections && checkSpinalSections(json(sections,'spine-profiles.json'),audit,
+    hash(out,'spine-audit.json'));
+  return {models:info.models, sources:info.sources, scenes, audit, profiles};
 }
