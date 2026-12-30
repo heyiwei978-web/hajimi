@@ -61,6 +61,10 @@ async function verify(width,height,mobile) {
     };
     const first = data.scenes[0];
     await open(first.id,'primary');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
     assert.equal(models.size,first.parts.length);
     assert.ok([...models].every(url=>url.endsWith('.glb.gz')));
     await click('#about');

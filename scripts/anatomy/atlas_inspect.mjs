@@ -197,6 +197,7 @@ function step(delta) {
 function openRail(open) {
   $('rail').classList.toggle('open',open);
   $('veil').hidden = !open;
+  for (const region of document.querySelectorAll('header,.workspace,#detail,.skip-link')) region.inert = open;
   $('directory').setAttribute('aria-expanded',String(open));
   if (open) {
     $('group').focus({preventScroll:true});
@@ -564,7 +565,7 @@ function bind() {
   $('group').onchange = filter;
   $('prev').onclick = ()=>{openRail(false);step(-1)};
   $('next').onclick = ()=>{openRail(false);step(1)};
-  $('veil').onclick = ()=>openRail(false);
+  $('veil').onclick = $('closeRail').onclick = ()=>{openRail(false); $('directory').focus()};
   $('directory').onclick = ()=>openRail(true);
   $('close').onclick = ()=>$('info').close();
   $('about').onclick = ()=>$('info').showModal();
