@@ -285,7 +285,17 @@ test('第二次手术：病种包写 preop2、operation2、postop2、postday2-N�
   }
 });
 
-test('关节置换与创伤病种包：除侧别和术后首程的手术起止时间、术中诊断外全部预设，也不含病人身份信息', () => {
+const indicationInputs = {
+  'pack-guke-tibial-plateau': {preop: '本例平台移位或不稳依据'},
+  'pack-guke-tibial-plateau-peroneal': {preop: '本例平台移位或不稳依据'},
+  'pack-guke-fnf-tha': {preop: '本例股骨颈移位及置换方式依据'},
+  'pack-guke-fnf-hemi': {preop: '本例股骨颈移位及置换方式依据'},
+  'pack-guke-patella': {preop: '本例髌骨影像或伸膝功能依据'},
+  'pack-guke-pilon': {preop: '本例Pilon关节面移位依据'},
+  'pack-guke-pilon-staged': {preop: '本例一期不稳及软组织所见', preop2: '本例二期Pilon影像依据'}
+};
+
+test('关节置换与创伤病种包：除侧别及明确列出的本例字段外全部预设，不含病人身份信息', () => {
   const ids = ['pack-guke-tka', 'pack-guke-tha-onfh', 'pack-guke-tha-oa', 'pack-guke-tibial-plateau', 'pack-guke-tibial-plateau-peroneal', 'pack-guke-fnf-tha', 'pack-guke-fnf-hemi', 'pack-guke-intertrochanteric', 'pack-guke-tibial-spiral', 'pack-guke-tibial-spiral-pm', 'pack-guke-distal-radius', 'pack-guke-proximal-humerus', 'pack-guke-terrible-triad', 'pack-guke-patella', 'pack-guke-calcaneus', 'pack-guke-distal-radius-cts', 'pack-guke-proximal-humerus-axillary', 'pack-guke-calcaneus-lumbar', 'pack-guke-terrible-triad-orif', 'pack-guke-ac-joint', 'pack-guke-scapula', 'pack-guke-clavicle', 'pack-guke-shoulder-instability', 'pack-guke-humeral-shaft', 'pack-guke-distal-humerus', 'pack-guke-olecranon', 'pack-guke-radial-head', 'pack-guke-forearm-shaft', 'pack-guke-scaphoid', 'pack-guke-metacarpal', 'pack-guke-cervical', 'pack-guke-pelvic-ring', 'pack-guke-acetabulum', 'pack-guke-hip-dislocation', 'pack-guke-subtrochanteric', 'pack-guke-atypical-femur', 'pack-guke-femoral-shaft', 'pack-guke-distal-femur', 'pack-guke-periprosthetic-femur', 'pack-guke-quadriceps-tendon', 'pack-guke-knee-dislocation', 'pack-guke-pilon', 'pack-guke-ankle', 'pack-guke-talus', 'pack-guke-lisfranc',
     'pack-guke-humeral-shaft-radial', 'pack-guke-distal-humerus-ulnar', 'pack-guke-olecranon-plate', 'pack-guke-radial-head-arthroplasty', 'pack-guke-forearm-shaft-open', 'pack-guke-scaphoid-proximal', 'pack-guke-metacarpal-neck', 'pack-guke-clavicle-distal', 'pack-guke-ac-joint-button', 'pack-guke-scapula-floating', 'pack-guke-shoulder-latarjet',
     'pack-guke-cervical-traction', 'pack-guke-pelvic-ring-apc3', 'pack-guke-acetabulum-sciatic', 'pack-guke-hip-dislocation-pipkin', 'pack-guke-atypical-femur-incomplete', 'pack-guke-femoral-shaft-neck', 'pack-guke-distal-femur-hoffa', 'pack-guke-periprosthetic-knee', 'pack-guke-patellar-tendon', 'pack-guke-knee-dislocation-peroneal', 'pack-guke-pilon-staged', 'pack-guke-ankle-syndesmosis', 'pack-guke-talus-hawkins3', 'pack-guke-lisfranc-fusion'];
@@ -295,8 +305,8 @@ test('关节置换与创伤病种包：除侧别和术后首程的手术起止�
     assert.equal(pack.treatment.kind, 'surgery');
     const texts = [pack.diagnosis, pack.treatment.name, pack.treatment.second || '', ...Object.values(pack.docs).flatMap(Object.values)];
     for (const text of texts) {
-      // 只有手术起止时间和术中诊断按本例填写（术后首次病程记录，术中诊断与手术记录同一个空）。
-      for (const [, label] of text.matchAll(/\{\{\?([^}]*)\}\}/g)) assert.match(label, /^(二期)?(手术起止时间|术中诊断)$/, id + ' 不留要填写的空：' + text.slice(0, 30));
+      // 明确列出的医学依据由医生按本例填写，不增加其他必填字段。
+      for (const [, label] of text.matchAll(/\{\{\?([^}]*)\}\}/g)) assert.ok(/^(二期)?(手术起止时间|术中诊断)$/.test(label) || Object.values(indicationInputs[id] || {}).includes(label), id + ' 非预期必填：' + label);
       assert.doesNotMatch(text, /某某|床号|住院号|20\d\d-|\d+月\d+日/, id + '：' + text.slice(0, 30));
     }
     // 分期手术的病种包另有第二次手术的术前讨论、术前小结、手术记录、术后首程和术后第 1–3 天病程。
@@ -305,14 +315,13 @@ test('关节置换与创伤病种包：除侧别和术后首程的手术起止�
     assert.equal(pack.docs.operation.intraDiagnosis, '{{?术中诊断}}', '术中诊断不预填，按本例填写');
     if (pack.docs.operation2) assert.equal(pack.docs.operation2.intraDiagnosis, '{{?二期术中诊断}}', '第二次手术的术中诊断分开填');
     assert.equal(pack.docs.discussion.name, '{treatment}', '术前讨论的手术名称随术式');
-    // 只选侧别，生成的整套里没有任何【待填写】。
     const state = freshCase('左侧');
     Packs.apply(state, pack);
     const all = Object.values(state.docs).flatMap(doc => Object.values(doc.slots).flatMap(slot => slot.segments.map(segment => segment.text)));
     assert.ok(all.length >= 29, id + ' 生成整套：首程、查房、术前讨论、术前小结、手术记录、术后首程、术后 3 天、出院');
-    // 只选侧别，生成的整套里只有手术起止时间和术中诊断待填写。
+    // 整套仅包含明确列出的本例必填项。
     const blanks = new Set(all.flatMap(text => [...text.matchAll(/【待填写：([^】]*)】/g)].map(match => match[1])));
-    assert.deepEqual([...blanks].sort(), (second.length ? ['二期手术起止时间', '二期术中诊断', '手术起止时间', '术中诊断'] : ['手术起止时间', '术中诊断']).sort(), id + ' 待填写');
+    assert.deepEqual([...blanks].sort(), ['手术起止时间', '术中诊断', ...(second.length ? ['二期手术起止时间', '二期术中诊断'] : []), ...Object.values(indicationInputs[id] || {})].sort(), id + ' 待填写');
   }
   assert.deepEqual(Packs.relatedOf(Packs.byId('pack-guke-tha-onfh')).map(pack => pack.id), ['pack-guke-tha-oa']);
   const state = freshCase('右侧');
@@ -610,7 +619,7 @@ test('神经损伤病种包统一写营养神经治疗：入院诊疗计划、�
   }
 });
 
-test('院内格子写全：首次病程、术前讨论、术前小结生成后没有待补的格子，可整份复制', () => {
+test('院内格子写全：生成后仅术中诊断与指定手术指征依据需要实填', () => {
   // 负责人 2026-12-14：打开院内病历逐格粘贴，首次病程记录的中医各格、术前讨论意见、术前小结的手术禁忌都由病种包写好。
   const layout = Core.normalizeLayout(null);
   for (const pack of Packs.all().filter(item => /^pack-guke-/.test(item.id))) {
@@ -619,7 +628,42 @@ test('院内格子写全：首次病程、术前讨论、术前小结生成后�
     for (const key of ['first', 'discussion', 'preop', 'operation', 'discharge', ...(pack.docs.preop2 ? ['discussion2', 'preop2'] : [])]) {
       const missing = Core.checkAll(state, state.docs[key], Core.layoutFields(layout, state.docs[key].type)).map(item => item.label);
       // 手术记录的术中诊断按术中实际所见填写，不预填，与术后首次病程记录同一个空（docs/writer-pack-authoring.md）。
-      assert.deepEqual(missing.filter(label => label !== '术中诊断'), [], pack.id + ' ' + key + ' 还有待补：' + missing.join('、'));
+      assert.deepEqual(missing.filter(label => label !== '术中诊断'), indicationInputs[pack.id]?.[key] ? ['手术指征'] : [], pack.id + ' ' + key);
+    }
+  }
+});
+
+test('首批指征：逐栏复制先补本例依据；结构化填写不被保存到下一例，两期依据不串用', () => {
+  const fields = Core.layoutFields(Core.normalizeLayout(null), 'preop').filter(field => field.id === 'indication');
+  for (const [id, stages] of Object.entries(indicationInputs)) {
+    const state = freshCase('右侧');
+    const pack = Packs.byId(id);
+    Packs.apply(state, pack);
+    const own = {choices: {}, texts: {}};
+    for (const [key, label] of Object.entries(stages)) {
+      const doc = state.docs[key];
+      const segment = segmentOf(state, key, 'indication');
+      const blank = segment.parts.findIndex(part => part.t === 'blank' && part.label === label);
+      assert.ok(blank >= 0, id + ' ' + key);
+      assert.equal(Core.documentText(state, doc, fields, {}).text, '');
+      const phantom = key === 'preop2' ? '测试：二期复查影像所见' : '测试：本例初始评估所见';
+      Packs.setPart(state, segment, blank, phantom);
+      assert.deepEqual(Core.checkAll(state, doc, fields), []);
+      assert.ok(Core.documentText(state, doc, fields, {}).text.includes(phantom));
+      Packs.saveSlot(state, doc, 'indication', own);
+      if (key === 'preop' && stages.preop2) {
+        assert.match(segmentOf(state, 'preop2', 'indication').text, /【待填写：本例二期Pilon影像依据】/);
+        assert.doesNotMatch(segmentOf(state, 'preop2', 'indication').text, /初始评估/);
+        assert.match(segment.text, /一期跨踝关节外固定/);
+      }
+      if (key === 'preop2') assert.match(segment.text, /拆除外固定架|外固定架拆除/);
+    }
+    const next = freshCase('左侧');
+    Packs.apply(next, pack, own.texts);
+    for (const [key, label] of Object.entries(stages)) {
+      const text = segmentOf(next, key, 'indication').text;
+      assert.ok(text.includes(label));
+      assert.doesNotMatch(text, /测试：/);
     }
   }
 });
@@ -677,7 +721,7 @@ test('辅助检查在院内是一个格子：化验在前，影像居中，心�
 
 test('同一数值在多份文书里用同名选项，改一处全部跟着变', () => {
   const cases = [
-    ['pack-guke-fnf-tha', '髋臼软骨', '轻度退变', [['first', 'aux'], ['attending', 'record'], ['preop', 'indication']]],
+    ['pack-guke-fnf-tha', '髋臼软骨', '轻度退变', [['first', 'aux'], ['attending', 'record']]],
     ['pack-guke-intertrochanteric', '尖顶距', '18mm', [['operation', 'process'], ['postop', 'surgery']]]
   ];
   for (const [id, name, value, places] of cases) {
