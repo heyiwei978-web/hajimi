@@ -324,6 +324,43 @@ test('contact navigation is tied to its object inventory and cannot cross subjec
   assert.throws(() => crossingGroup(row,byId));
 });
 
+test('the 368-pack contact review covers every attachment target in its own release', () => {
+  const {index} = regionalCatalog(reference);
+  const receipt = JSON.parse(readFileSync(new URL('r2-verification.json',file)));
+  const crossings = JSON.parse(readFileSync(new URL('crossings.json',file)));
+  checkCrossings(crossings,index);
+  assert.equal(index.packs.length,368);
+  assert.deepEqual(receipt,{index:crossings.index,checked:index.packs.length});
+
+  const layers = new Map(index.parts.map(part => [part.id,part.layer]));
+  for (const [folder,prefix,count] of [['','FMA',472],['comparison/','BP3-FMA',233]]) {
+    const targets = readFileSync(new URL(folder+'targets.tsv',file),'utf8').trimEnd().split(/\r?\n/).slice(1);
+    const refs = JSON.parse(readFileSync(new URL(folder+'target-references.json',file)));
+    const pending = new Map();
+    for (const line of targets) {
+      const [source,target,region,key] = line.split('\t');
+      assert.ok(source.startsWith(prefix) && target.startsWith(prefix));
+      assert.equal(layers.get(source),'muscle');
+      assert.ok(['bone','cartilage','fascia'].includes(layers.get(target)));
+      assert.ok(region && refs[key]);
+      pending.set(source+'~'+target,[region,refs[key]]);
+    }
+    assert.equal(targets.length,count);
+    assert.equal(pending.size,count);
+    const report = new URL('../docs/anatomy-body/'+folder+'target-distances.csv',import.meta.url);
+    for (const line of readFileSync(report,'utf8').trimEnd().split(/\r?\n/).slice(1)) {
+      const [source,,target,,region,original,display,,,url] = line.split(',');
+      const pair = source+'~'+target;
+      assert.deepEqual(pending.get(pair),[region,url],pair);
+      for (const distance of [original,display]) {
+        assert.ok(distance && Number.isFinite(Number(distance)) && Number(distance) >= 0,pair);
+      }
+      pending.delete(pair);
+    }
+    assert.deepEqual([...pending.keys()],[]);
+  }
+});
+
 test('each exported crossing retains its original row and complete triangle-pair counts', () => {
   const path = new URL('crossings.json',file);
   if (!existsSync(path)) return;

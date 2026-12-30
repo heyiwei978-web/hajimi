@@ -1,7 +1,7 @@
 // Recheck the exact transport bytes through the same decoder as WebGL.
 // Read-only network mode. No account credentials or writes to R2.
 import {createHash} from 'node:crypto';
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, openAsBlob, readFileSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {regionalCatalog} from '../anatomy-body.mjs';
@@ -20,7 +20,11 @@ const prefix = Buffer.alloc(8);
 prefix.write('ABA1');
 prefix.writeUInt32LE(head.length,4);
 const inventory = [];
-const chunks = [];
+const bytesTotal = packs.reduce((sum, pack) => sum + pack.bytes, 0);
+// Keep just one bundle buffer. Copy each object only after verifying it.
+const checked = Buffer.alloc(prefix.length + head.length + bytesTotal);
+let offset = prefix.copy(checked);
+offset += head.copy(checked, offset);
 const byStage = {};
 for (const entry of models) {
   const {sha256,key,id,packed,locality,glbSha256,glbBytes,bytes,version} = entry;
@@ -57,12 +61,12 @@ for (const entry of models) {
   summary.objects++;
   summary.bytes += bytes;
   summary[version === 'shared' ? 'shared' : version+'Only'] += bytes;
-  chunks.push(blob);
+  offset += blob.copy(checked, offset);
   inventory.push({stage,key,file:'objects/' + name,bytes,sha256,glbSha256,
     contentType:'application/octet-stream',url:'https://assets.wdyxzl.icu/' + key});
 }
 
-const checked = Buffer.concat([prefix,head,...chunks]);
+if (offset !== checked.length) throw new Error('Bundle length mismatch');
 const digest = sha(checked);
 const bundle = 'atlas-' + digest.slice(0,16) + '.a3d';
 if (byStage.comparison && !existsSync(join(output,bundle))) {
@@ -70,14 +74,20 @@ if (byStage.comparison && !existsSync(join(output,bundle))) {
   // is still selected by release and region. Never overwrite old output.
   writeFileSync(join(output,bundle),checked,{flag:'wx'});
 }
-const file = readFileSync(join(output,bundle));
-if (sha(file) !== digest) throw new Error('Bundle digest mismatch');
-const blobs = await openBundle(new Blob([file]),packs);
+// Read the actual header and ordered slices back from disk through the viewer.
+// Hash in file order so a reordered bundle still fails the full digest check.
+const file = await openAsBlob(join(output,bundle));
+const blobs = await openBundle(file,packs);
+const readback = createHash('sha256');
+readback.update(new Uint8Array(await file.slice(0, prefix.length + head.length).arrayBuffer()));
 for (const [hash,blob] of blobs) {
-  if (sha(Buffer.from(await blob.arrayBuffer())) !== hash) throw new Error('Bundle slice mismatch');
+  const slice = Buffer.from(await blob.arrayBuffer());
+  readback.update(slice);
+  if (sha(slice) !== hash) throw new Error('Bundle slice mismatch');
 }
-const receipt = {index, bundle, sha256:digest, fileBytes:file.length, parts:parts.length, byStage,
-  count:inventory.length, bytes:chunks.reduce((n,b) => n+b.length,0)};
+if (readback.digest('hex') !== digest) throw new Error('Bundle digest mismatch');
+const receipt = {index, bundle, sha256:digest, fileBytes:file.size, parts:parts.length, byStage,
+  count:inventory.length, bytes:bytesTotal};
 console.log(JSON.stringify(receipt));
 writeFileSync(join(output,'r2-inventory.json'),JSON.stringify({...receipt,objects:inventory},null,2) + '\n');
 if (remote) {
