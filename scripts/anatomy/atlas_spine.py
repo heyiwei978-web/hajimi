@@ -37,6 +37,8 @@ def verify_rules(spec, reference, records):
 def store_model(folder, m, item, mode):
     k = item["id"]
     title = CREDIT + " " + TERMS + " " + NOTICE + " View: " + mode
+    if mode == "adjusted":
+        title += ". The principal sheet was subdivided and locally translated by axial section for bone clearance."
     glb = encode_glb({k: mesh(m.vertices / 1000., m.faces)}, title)
     data = gzip.compress(glb, compresslevel=9, mtime=0)
     dest = folder / (digest(data) + ".glb.gz")
