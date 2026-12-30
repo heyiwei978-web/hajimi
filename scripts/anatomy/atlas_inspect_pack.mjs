@@ -4,6 +4,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
+import {collectBranches} from './atlas_branch_pack.mjs';
 import {reviewServer} from './atlas_review_server.mjs';
 
 const file = fileURLToPath(import.meta.url);
@@ -345,8 +346,9 @@ export function validateScenes(ref, scenes) {
   for (const [id, mode] of modes) if (!used.has(id) && mode !== 'uncertain') throw new Error('Unused segment ' + id);
 }
 
-export function build(base, trials, study, evidence, selection, dest) {
-  if (existsSync(dest) || [base,trials,study,evidence,selection,resolve(code,'../..')].some(d => under(d,dest))) {
+export function build(base, trials, study, evidence, selection, dest, ...folders) {
+  if (folders.length!==0 && folders.length!==3) throw new Error('Incomplete vessel folders');
+  if (existsSync(dest) || [base,trials,study,evidence,selection,...folders,resolve(code,'../..')].some(d => under(d,dest))) {
     throw new Error('Specify a new, separate output directory');
   }
   const old = json(base,'review.json');
@@ -389,6 +391,10 @@ export function build(base, trials, study, evidence, selection, dest) {
   }
   for (const m of ref.models) extra.set('/inspection/' + m.asset,validateObject(study,m));
   const index = {version:1, catalog, viewer, scenes, ref, variants};
+  if (folders.length) {
+    index.branches = collectBranches({trials,selection,folders,indexed,primary:variants[0],
+      validateObject,validateMeasurement,extra});
+  }
   extra.set('/inspection.json',Buffer.from(JSON.stringify(index)));
   for (const ext of ['html','css','js']) {
     extra.set('/inspection.' + ext,read(code,'atlas_inspect.' + (ext === 'js' ? 'mjs' : ext)));
@@ -422,6 +428,10 @@ export function build(base, trials, study, evidence, selection, dest) {
     '圆点和虚线标记实测表面位置与距离，不能作为肌腱止点、血管通畅或神经连续的依据。',
     '', variants[0].trial.credit, variants[0].trial.license,
     '4.0 和 3.0 的改动包括变换坐标、索引、局部展示面分离和源面恢复。原包与试验分包分开保留。',
+    ...(index.branches ? [index.branches.index.credit,
+      '“分支”展示独立的 4.0 补充对照。肌肉候选仅在“补充后”启用，原版及主候选分开保留。',
+      '侧别存疑的 FJ2190 只在“侧别冲突”中展示。对侧反射仅用于离线测量，画面保留原坐标。',
+      '补充分量、原出处、独立标识及压缩前后摘要见 site/inspection.json 中的 branches。'] : []),
     ref.credit, ref.licenseUrl, ref.source + '/tree/' + ref.commit, ref.changes,
     '4.3 各文件的名称、署名、版本、独立分量及文件摘要见 site/inspection.json 中的 ref.models。'
   ].join('\r\n') + '\r\n');
@@ -430,6 +440,6 @@ export function build(base, trials, study, evidence, selection, dest) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === file) {
-  if (process.argv.length !== 8) throw new Error('Expected base variants reference evidence specs new-directory');
+  if (![8,11].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated]');
   build(...process.argv.slice(2).map(p => resolve(p)));
 }
