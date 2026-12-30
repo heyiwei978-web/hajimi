@@ -21,6 +21,10 @@
       "important": 3,
       "colorLiterals": 29
     },
+    "diseases.css": {
+      "important": 0,
+      "colorLiterals": 0
+    },
     "duty-orders.css": {
       "important": 6,
       "colorLiterals": 28

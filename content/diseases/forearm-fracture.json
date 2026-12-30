@@ -1,0 +1,47 @@
+{
+  "id": "forearm-fracture",
+  "name": "尺桡骨骨折",
+  "english": "Fractures of the Radius and Ulna",
+  "category": "骨折",
+  "site": "前臂",
+  "aliases": [
+    "前臂骨折",
+    "Forearm Fracture"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "forearm-both-bone-plate",
+      "name": "钢板内固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-forearm-both-bone-plate",
+      "procedureId": "forearm-both-bone-plate",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "尺桡骨骨折"
+}

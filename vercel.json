@@ -137,6 +137,18 @@
       "destination": "/duty.html"
     },
     {
+      "source": "/diseases",
+      "destination": "/diseases.html"
+    },
+    {
+      "source": "/diseases/",
+      "destination": "/diseases.html"
+    },
+    {
+      "source": "/diseases/:path*",
+      "destination": "/diseases.html"
+    },
+    {
       "source": "/labs",
       "destination": "/labs.html"
     },

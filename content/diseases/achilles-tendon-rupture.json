@@ -1,0 +1,34 @@
+{
+  "id": "achilles-tendon-rupture",
+  "name": "跟腱断裂",
+  "english": "Achilles Tendon Rupture",
+  "category": "运动医学",
+  "site": "踝",
+  "aliases": [
+    "跟腱破裂",
+    "Rupture of the Achilles Tendon"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "跟腱断裂"
+}

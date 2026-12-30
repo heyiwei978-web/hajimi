@@ -1,0 +1,35 @@
+{
+  "id": "acl-injury",
+  "name": "前交叉韧带损伤",
+  "english": "Anterior Cruciate Ligament Injury",
+  "category": "运动医学",
+  "site": "膝",
+  "aliases": [
+    "ACL 损伤",
+    "膝前交叉韧带损伤",
+    "ACL Injury"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "前交叉韧带损伤"
+}

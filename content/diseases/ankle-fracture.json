@@ -1,0 +1,47 @@
+{
+  "id": "ankle-fracture",
+  "name": "踝关节骨折",
+  "english": "Ankle Fracture",
+  "category": "骨折",
+  "site": "踝",
+  "aliases": [
+    "踝部骨折",
+    "踝骨折"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "ankle-orif",
+      "name": "钢板螺钉固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-ankle-orif",
+      "procedureId": "ankle-orif",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "踝关节骨折"
+}

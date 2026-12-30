@@ -1,0 +1,34 @@
+{
+  "id": "rotator-cuff-tear",
+  "name": "肩袖损伤",
+  "english": "Rotator Cuff Injury",
+  "category": "运动医学",
+  "site": "肩",
+  "aliases": [
+    "RCI",
+    "肩关节肩袖损伤"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "肩袖损伤"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "calcaneal-fracture",
+  "name": "跟骨骨折",
+  "english": "Calcaneal Fracture",
+  "category": "骨折",
+  "site": "足",
+  "aliases": [
+    "Calcaneus Fracture",
+    "Fracture of the Calcaneus"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "calcaneus-plate",
+      "name": "钢板内固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-calcaneus-plate",
+      "procedureId": "calcaneus-plate",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "跟骨骨折"
+}

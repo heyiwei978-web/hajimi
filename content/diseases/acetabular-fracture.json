@@ -1,0 +1,33 @@
+{
+  "id": "acetabular-fracture",
+  "name": "髋臼骨折",
+  "english": "Acetabular Fracture",
+  "category": "骨折",
+  "site": "髋",
+  "aliases": [
+    "Fracture of the Acetabulum"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "髋臼骨折"
+}
