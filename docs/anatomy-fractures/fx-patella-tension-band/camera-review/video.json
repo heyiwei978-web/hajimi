@@ -1,0 +1,66 @@
+{
+  "id": "fx-patella-tension-band",
+  "view": "desktop",
+  "fps": 30,
+  "board": {
+    "title": "髌骨骨折 · 张力带钢丝内固定",
+    "url": "/assets/anatomy-procedure-fx-patella-tension-band-a3573d5f397efb0e.json",
+    "sha256": "a3573d5f397efb0ebf9874dbd2fa84a725e9da47846fc1efe6681e73939cd082",
+    "shots": 22,
+    "duration": 74.9
+  },
+  "playwright": "1.65.1",
+  "videoEncoder": "ffmpeg-1013",
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "start": "2026-12-29T22:28:36.073Z",
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "media": [
+        {
+          "file": "desktop.webm",
+          "codec": "vp9",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2289,
+          "seconds": 76.3,
+          "bytes": 28494364,
+          "sha256": "55ee8e15b7bc0286c810988badcfdab08d43ee1ad0f240dba1d2dab06e6dc822"
+        },
+        {
+          "file": "desktop.mp4",
+          "codec": "h264",
+          "audio": false,
+          "width": 1366,
+          "height": 884,
+          "fps": 30,
+          "frames": 2289,
+          "seconds": 76.3,
+          "bytes": 25859640,
+          "sha256": "59cfe73b89c550ab7120eed19b38ae4c42ccab176d0f998470d4e6f838af68e5"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "shots": 22,
+      "elapsedMs": 74915
+    }
+  ],
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11",
+    "--mute-audio",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+  ],
+  "ok": true,
+  "method": "Playwright page.screencast (recordVideo encoder), isolated local UI only. Stable time zero, 1x until replay, silent. VP9 source plus optional H.264 copy, both fully decoded. Recorder FPS is not stage FPS. Touch viewport is simulated.",
+  "chrome": "159.0.8154.113",
+  "end": "2026-12-29T22:30:22.174Z"
+}

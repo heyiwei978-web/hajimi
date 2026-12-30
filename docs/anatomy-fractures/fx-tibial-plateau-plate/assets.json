@@ -1,0 +1,83 @@
+{
+  "baseBytes": 42239633,
+  "candidateBytes": 42510989,
+  "difference": 271356,
+  "sharedModules": [
+    {
+      "file": "anatomy-fracture-bone-6920d435fcb41a77.js",
+      "bytes": 10954
+    },
+    {
+      "file": "anatomy-fracture-capsule-686584621b3c4f27.js",
+      "bytes": 8394
+    },
+    {
+      "file": "anatomy-fracture-clamp-f9e527b2740b625e.js",
+      "bytes": 4218
+    },
+    {
+      "file": "anatomy-fracture-elevation-74b7d38ef05f9b74.js",
+      "bytes": 7410
+    },
+    {
+      "file": "anatomy-fracture-film-df42495ef7c555a2.js",
+      "bytes": 6362
+    },
+    {
+      "file": "anatomy-fracture-imn-f4e587a779203bb9.js",
+      "bytes": 3651
+    },
+    {
+      "file": "anatomy-fracture-labels-61c035a37e9e6de1.js",
+      "bytes": 6640
+    },
+    {
+      "file": "anatomy-fracture-library-13705e18dc837873.css",
+      "bytes": 1959
+    },
+    {
+      "file": "anatomy-fracture-nail-6591030bad2712f1.js",
+      "bytes": 33081
+    },
+    {
+      "file": "anatomy-fracture-plate-60222fa54de2faed.js",
+      "bytes": 15445
+    },
+    {
+      "file": "anatomy-fracture-plating-cea96b0a7c8ec603.js",
+      "bytes": 12788
+    },
+    {
+      "file": "anatomy-fracture-pocket-dbd58858cae29d8c.js",
+      "bytes": 6030
+    },
+    {
+      "file": "anatomy-fracture-ream-490b9b95bf8bba55.js",
+      "bytes": 18321
+    },
+    {
+      "file": "anatomy-fracture-rig-ccd9a1cc6400b008.js",
+      "bytes": 14617
+    },
+    {
+      "file": "anatomy-fracture-screws-11ae95981333be0d.js",
+      "bytes": 20525
+    },
+    {
+      "file": "anatomy-fracture-stage-807f2fbbd7b66c50.js",
+      "bytes": 9359
+    },
+    {
+      "file": "anatomy-fracture-window-3c7707493babcd4e.js",
+      "bytes": 32238
+    }
+  ],
+  "sharedBytes": 211992,
+  "procedure": {
+    "file": "anatomy-procedure-fx-tibial-plateau-plate-7dcaec158559506a.json",
+    "bytes": 14743
+  },
+  "procedureAllBytes": 57718,
+  "existingModuleDelta": 1646,
+  "additionalModelBytes": 0
+}

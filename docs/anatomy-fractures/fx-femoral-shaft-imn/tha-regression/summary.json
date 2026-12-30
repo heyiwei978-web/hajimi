@@ -1,0 +1,70 @@
+{
+  "id": "tha",
+  "mode": "all",
+  "startedAt": "2026-12-29T18:08:16.123Z",
+  "launch": [
+    "--enable-gpu",
+    "--use-angle=d3d11"
+  ],
+  "views": [
+    {
+      "view": "desktop",
+      "ok": true,
+      "board": {
+        "title": "全髋关节置换术",
+        "shots": 24,
+        "duration": 92.75,
+        "url": "/assets/anatomy-procedure-tha-c0bb9f3095d87faf.json",
+        "bytes": 44596,
+        "sha256": "c0bb9f3095d87fafd00392c43b8dee8e1607e48d380efd6fb10389ef5515840e"
+      },
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflowPx": 0,
+      "screenshots": 57,
+      "fps": 59.158,
+      "effectiveFps": 59.161,
+      "frames": 5488,
+      "maxGapMs": 203.3,
+      "over800ms": 0,
+      "metTarget": false,
+      "modelBytes": 4494388,
+      "transferBytes": 5995618,
+      "errors": [],
+      "warnings": [
+        "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'.",
+        "Measured update rate below target 60"
+      ]
+    },
+    {
+      "view": "mobile",
+      "ok": true,
+      "board": {
+        "title": "全髋关节置换术",
+        "shots": 24,
+        "duration": 92.75,
+        "url": "/assets/anatomy-procedure-tha-c0bb9f3095d87faf.json",
+        "bytes": 44596,
+        "sha256": "c0bb9f3095d87fafd00392c43b8dee8e1607e48d380efd6fb10389ef5515840e"
+      },
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflowPx": 0,
+      "screenshots": 57,
+      "fps": 59.22,
+      "effectiveFps": 59.229,
+      "frames": 5494,
+      "maxGapMs": 162.8,
+      "over800ms": 0,
+      "metTarget": true,
+      "modelBytes": 4494388,
+      "transferBytes": 5995618,
+      "errors": [],
+      "warnings": [
+        "Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'."
+      ]
+    }
+  ],
+  "method": "Visible 1x playback. FPS = (post-render data-frame batches - 1) over first-to-last interval, not physical display FPS. Effective FPS includes startup. Per-shot bins use storyboard seconds. Per-second bins use wall time. Device scale factor 1, touch viewport is simulated. Resource Timing transfer includes response overhead. Zero may indicate cache or missing timing permission. Screenshots run separately.",
+  "chrome": "159.0.8154.113",
+  "ok": true,
+  "endedAt": "2026-12-29T18:11:38.303Z"
+}

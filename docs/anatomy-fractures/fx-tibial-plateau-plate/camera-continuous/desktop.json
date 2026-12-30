@@ -1,0 +1,1115 @@
+{
+  "manifest": [
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p2",
+      "time": 0.01,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "膝与踝 · 右胫骨",
+      "sha256": "3266827a5afa4533c4a1bfc306aef0ad30b8803a466f3ff60650fefdfbe1ee1c",
+      "file": "desktop/01-000.01-p2.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p32",
+      "time": 0.18,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "膝与踝 · 右胫骨",
+      "sha256": "54bbdcdc5b19649edce6caeabc18b4f272869dfb29c823ae38924fe0740e0b6a",
+      "file": "desktop/01-000.18-p32.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "overview",
+      "time": 0.25,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "膝与踝 · 右胫骨",
+      "sha256": "f992d19fb06af9802e929174817d3111894b1273d8e1a233ff7e011144857df5",
+      "file": "desktop/01-000.25-overview.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p57",
+      "time": 0.31,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "膝与踝 · 右胫骨",
+      "sha256": "f27b3059c987ec87deb44a671f2a535ab294bfc53eeb7fdae1d043e05e58fa44",
+      "file": "desktop/01-000.31-p57.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p95",
+      "time": 0.52,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "膝与踝 · 右胫骨",
+      "sha256": "af060de9c55ab2b0e2330d7f45371525bd61e23bd8f634b6816382bbf86e1805",
+      "file": "desktop/01-000.52-p95.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "trace",
+      "time": 1.79,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "外侧平台骨折线",
+      "sha256": "e63b6f6e1eedf9b636b0d90cd13ce631ef458b02776eaa964e785e477d638b0a",
+      "file": "desktop/01-001.79-trace.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "mid",
+      "time": 2.76,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "劈裂示意",
+      "sha256": "b657e43feb9c7c40d251acbd373322b146fd49d9fdc411182523c05f902e1434",
+      "file": "desktop/01-002.76-mid.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "split",
+      "time": 3.37,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "劈裂示意",
+      "sha256": "951f2462e5d56d68266324b1d7258338670d5b1be97f7761e4e0f0ad824bf58b",
+      "file": "desktop/01-003.37-split.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "key",
+      "time": 3.75,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "c5435f9305b3849d9e64417434961e4e1473cb12cb959274214cc46ca09897c4",
+      "file": "desktop/01-003.75-key.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "depression",
+      "time": 4.69,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "b1ce8e4dfc6066369072352fc582f08e9975e792152da52561e8c44423620461",
+      "file": "desktop/01-004.69-depression.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p891",
+      "time": 4.92,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "791ae9d890461bbbfa6e53f0bd002e1555c7110e7f489972b56c4b0b94db9f61",
+      "file": "desktop/01-004.92-p891.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "displacement",
+      "time": 4.97,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "285b9f73f3768fb867b51350366df14d1c2f30dd64b86b4f975b2df7fe9dd78f",
+      "file": "desktop/01-004.97-displacement.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p941",
+      "time": 5.19,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "b7bf2f1cc83635cfe429017d6cb08073b8e4c7b73aefd503d4d3a7f1f495dfb4",
+      "file": "desktop/01-005.19-p941.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p973",
+      "time": 5.37,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "37a09fe17dc246a47775b5e22511e2781a81ed655455cc5b560b70fcffb4fbff",
+      "file": "desktop/01-005.37-p973.jpg"
+    },
+    {
+      "shot": 1,
+      "title": "外侧劈裂与塌陷",
+      "why": "p996",
+      "time": 5.5,
+      "caption": "Schatzker 分型示意，劈裂与下沉方向待医学审核",
+      "tools": "关节面塌陷示意",
+      "sha256": "bf061c690502f74b692607759c01c972b0489bdcc9df0ada6dc25b5c5a78f12b",
+      "file": "desktop/01-005.50-p996.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "p2",
+      "time": 23.8,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒 · 骨窗引入",
+      "sha256": "b5c7127d56c8306009e83694183ee9991c6861db1e6b3cf91bb773bf54542708",
+      "file": "desktop/08-023.80-p2.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "p32",
+      "time": 23.93,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒 · 骨窗引入",
+      "sha256": "74f9127ba7d67090a640c356120612366942a7c34e324180407326a79a29ea30",
+      "file": "desktop/08-023.93-p32.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "p57",
+      "time": 24.03,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒 · 骨窗引入",
+      "sha256": "74b2c832d47db92d17d31dc2371e808ab323e8ea52046d8a2dca6807b6b62fe1",
+      "file": "desktop/08-024.03-p57.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "p95",
+      "time": 24.2,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒 · 骨窗引入",
+      "sha256": "a1d75de6720745a54d1f5c7ef40c5929539218b66ab5624939635fbcafa8490d",
+      "file": "desktop/08-024.20-p95.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "approach",
+      "time": 24.8,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒 · 骨窗引入",
+      "sha256": "42e73a4e2f043f69f2ff49fdde722af7e774bf7f577e6432b30c2bcc3feab327",
+      "file": "desktop/08-024.80-approach.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "mid",
+      "time": 25.93,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒 · 缓慢抬升示意",
+      "sha256": "92757e5dd691962083244182824f62ba866d787b760d03b0189b4d1a28984a35",
+      "file": "desktop/08-025.93-mid.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "key",
+      "time": 26.7,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒 · 缓慢抬升示意",
+      "sha256": "51504d10b81945ecfb57eaeb131698757980a8f5911b7be411e8a4355f35a761",
+      "file": "desktop/08-026.70-key.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "lift",
+      "time": 26.94,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒 · 缓慢抬升示意",
+      "sha256": "eb9dfb320a6f02c45d2649bda411e00296fb3b5a62795f763db0cf92030e85ea",
+      "file": "desktop/08-026.94-lift.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "p891",
+      "time": 27.6,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒退出 · 骨缺损示意",
+      "sha256": "fa393b643783f30e6bf09bee10ed3ba83ef30424b65a70fcb7f706bf77e33631",
+      "file": "desktop/08-027.60-p891.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "cavity",
+      "time": 27.77,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒退出 · 骨缺损示意",
+      "sha256": "d93c6260d77b0920f7484b4fedac3ed5cbc81ab6bb1b20a0aebd664bc8eee267",
+      "file": "desktop/08-027.77-cavity.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "p941",
+      "time": 27.82,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒退出 · 骨缺损示意",
+      "sha256": "0fb6836da85bb68d191d6c2e4a28e2a926627e06624ccc19b61ec9bb61c0a84b",
+      "file": "desktop/08-027.82-p941.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "p973",
+      "time": 27.95,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒退出 · 骨缺损示意",
+      "sha256": "b27e5a81ca7d28b50084f2bddfbd9a68824d19830631d628ab902a5acb8c9e1e",
+      "file": "desktop/08-027.95-p973.jpg"
+    },
+    {
+      "shot": 8,
+      "title": "顶棒抬升关节面",
+      "why": "p996",
+      "time": 28.05,
+      "caption": "抬升塌陷骨块，半月板仅作位置示意，待医学审核",
+      "tools": "顶棒退出 · 骨缺损示意",
+      "sha256": "96906bab843a6cb82bc2312c90a42972e15e397357fa9340f6528f7c5ee5ca4a",
+      "file": "desktop/08-028.05-p996.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "p2",
+      "time": 28.08,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "f6085641eb8ad2526a61e3bc73ef1b9a653a8d1bb63f69dc299384a89bc17a86",
+      "file": "desktop/09-028.08-p2.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "p32",
+      "time": 28.18,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "f780a622ffc9856582a847942cb1f6c71ccc30f9ec3dc9d405f6181e66dce994",
+      "file": "desktop/09-028.18-p32.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "p57",
+      "time": 28.27,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "4dce896be7335a032aa43d64fdbf3448cf897c1e42f8249b7a152c69ed96a4ef",
+      "file": "desktop/09-028.27-p57.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "p95",
+      "time": 28.4,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "34d732dd202964c46852b4409ff25129846e2f41091b6cef83b915f94017d995",
+      "file": "desktop/09-028.40-p95.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "mid",
+      "time": 29.8,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "f7badabf430970b9949fb3fbe3cc1d52a8826fd15d9e8daa36c8c04999c3f8fa",
+      "file": "desktop/09-029.80-mid.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "key",
+      "time": 30.42,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "95423b545782cdbb252dbe8ee85d4ece3cf68e2c77896749222be177f1e8c1fe",
+      "file": "desktop/09-030.42-key.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "p891",
+      "time": 31.14,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "cca0d29719ff04418acdd20621708e7cddccbcdcda51b2a8ff02c82ab0474c75",
+      "file": "desktop/09-031.14-p891.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "filled",
+      "time": 31.18,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "bd34265829590f9da29bb0a47a65a2c2b0f6afbe5cd4dd88ca9381d56be0bede",
+      "file": "desktop/09-031.18-filled.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "p941",
+      "time": 31.32,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "98f0b44482048f2bf806646cda06c26a47d9f4937fd5a85e01e04757bf810955",
+      "file": "desktop/09-031.32-p941.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "p973",
+      "time": 31.43,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "4da8a195a3cb6d8822386687f0d9077b31de42bc0c2c6a9b269db8333562e9df",
+      "file": "desktop/09-031.43-p973.jpg"
+    },
+    {
+      "shot": 9,
+      "title": "骨缺损填充",
+      "why": "p996",
+      "time": 31.51,
+      "caption": "颗粒填充示意，是否植骨与材料待医学审核",
+      "tools": "填充器 · 颗粒示意",
+      "sha256": "ab6f5ab43d3c100c3261ebb2c55cda7eb369e52eba3ca3c8fa121193d55b3aee",
+      "file": "desktop/09-031.51-p996.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "p2",
+      "time": 31.53,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "f68f9d08886c2647b7d529e6487f1a602152d80c81f9c11355544de7b6cd3b50",
+      "file": "desktop/10-031.53-p2.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "p32",
+      "time": 31.63,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "da703cead396906825fc3ded79c20c87b44784bc2c218e99fe4726daa5e49d37",
+      "file": "desktop/10-031.63-p32.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "p57",
+      "time": 31.71,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "61840256c9bb40b74a2426cfab9c8631f11278e2d9d1b8b4e8883467c8baaa2b",
+      "file": "desktop/10-031.71-p57.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "p95",
+      "time": 31.83,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "9fa2ba5c35c0962c3a3ec80790dcd9b38fee0f38591f711b8854b046b73b4e3a",
+      "file": "desktop/10-031.83-p95.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "mid",
+      "time": 33.17,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "73f616fcbf305c06342410b5a8bc13c058c8577bbd0529f76a5b142fb1a9918a",
+      "file": "desktop/10-033.17-mid.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "key",
+      "time": 33.76,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "ecd0ad9b861ee830565f856587b1c531458d1a185928ab5d68af37eaa79cd7d6",
+      "file": "desktop/10-033.76-key.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "p891",
+      "time": 34.45,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "9cd83ffdb4236031592de62f76bf0dc1644783bf6dfe7fa4700a5d4dc68e2589",
+      "file": "desktop/10-034.45-p891.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "p941",
+      "time": 34.62,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "c2bbba4c7110f91150c9f22db67f3b69393eeedb5b9356b53aba1a65b63bd9a2",
+      "file": "desktop/10-034.62-p941.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "p973",
+      "time": 34.72,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "69f891095bc336d00392f8a6c801dbc9cdcd731afe9d062fde5bd04ee535a488",
+      "file": "desktop/10-034.72-p973.jpg"
+    },
+    {
+      "shot": 10,
+      "title": "克氏针临时固定",
+      "why": "p996",
+      "time": 34.8,
+      "caption": "临时针维持抬升，方向与深度示意待医学审核",
+      "tools": "克氏针 · 临时贯穿示意",
+      "sha256": "26067304252c59b6dbbb2bb4abaf5114393504bdb0bf1485904d012dec82c21c",
+      "file": "desktop/10-034.80-p996.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "p2",
+      "time": 34.82,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "临时克氏针",
+      "sha256": "b7ad93fd5dfe8f74549b87c8a41214c0d5bc120e8b5704108331cf5f4784e060",
+      "file": "desktop/11-034.82-p2.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "p32",
+      "time": 34.94,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 辅助夹持示意",
+      "sha256": "ab82276510ec5b54554757096ff7b2b062362ae24064a5ea6a8508da92610952",
+      "file": "desktop/11-034.94-p32.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "p57",
+      "time": 35.03,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 辅助夹持示意",
+      "sha256": "f27e903a45005edec0991a9d8823617099ee297457610de396f81995d868b81e",
+      "file": "desktop/11-035.03-p57.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "p95",
+      "time": 35.18,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 辅助夹持示意",
+      "sha256": "45d38ad4efff2af2706ec0ce1cf7bd4cd4f4f7d2d5e1c8255a9ebc9df58d580c",
+      "file": "desktop/11-035.18-p95.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "clamp",
+      "time": 35.97,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 轻夹示意",
+      "sha256": "1e5d147be81972d82ec9a02eca983b06bbad88deef6f482695734b2a429bbb5e",
+      "file": "desktop/11-035.97-clamp.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "mid",
+      "time": 36.78,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 轻夹示意",
+      "sha256": "2cf0eee582ebb597ba056cb52688d8cc71ffc43d85d074c4b82cffa25aa120c1",
+      "file": "desktop/11-036.78-mid.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "key",
+      "time": 37.49,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 轻夹示意",
+      "sha256": "c9d2883c7381b2835c61fb99499ce5a44d0424276054d41c1add02c0e22e265d",
+      "file": "desktop/11-037.49-key.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "press",
+      "time": 37.73,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 轻夹示意",
+      "sha256": "9f90756c33f239a48bdbb9238690332b267316aa60d3c56c881ca5892c43e220",
+      "file": "desktop/11-037.73-press.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "p891",
+      "time": 38.32,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "5bc2e648a2a12ef8e123bbb604cff171f4cd494c5ad09c40b70afb54c33cab61",
+      "file": "desktop/11-038.32-p891.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "release",
+      "time": 38.47,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "4900df43f4b7383772181a2d7cf495bff55af38bb7bbaf6096b11755dbb4ff48",
+      "file": "desktop/11-038.47-release.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "p941",
+      "time": 38.52,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "37cdbe9a85f5a14e4db28ff9df15d4749f66e113857e0f3c964e8a0d1932d408",
+      "file": "desktop/11-038.52-p941.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "p973",
+      "time": 38.64,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "尖头复位钳 · 松开与撤出",
+      "sha256": "42cb659a4c0b3701c2e0b8fdb2281158f59d090de7035f31e72fde1b9ffc1ea4",
+      "file": "desktop/11-038.64-p973.jpg"
+    },
+    {
+      "shot": 11,
+      "title": "劈裂块加压对合",
+      "why": "p996",
+      "time": 38.73,
+      "caption": "复位钳夹持并合拢外侧骨块示意，待医学审核",
+      "tools": "临时克氏针",
+      "sha256": "0e8e8b964a3a42484d1179f598c52ad5a330f5ac5547a3daa583da6a73dc049d",
+      "file": "desktop/11-038.73-p996.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p2",
+      "time": 71.71,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "2f43e2cf23404c59bab004f394e7133d257adbbaf245b2c5f2b8321718c35a59",
+      "file": "desktop/22-071.71-p2.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p32",
+      "time": 71.8,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "4e808f33c312ad2047bb47f7195cafdaaa62aa851d65034828958aac1f6798b0",
+      "file": "desktop/22-071.80-p32.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p57",
+      "time": 71.89,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "26a6e853781bbe8cf4497408e3e4680a25cfb2bf4ba7e2f6a6be689bf75f9fe7",
+      "file": "desktop/22-071.89-p57.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p95",
+      "time": 72.01,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "ebf494bef5e0d8c073bf050a34bb78051e0243d19c73eac9dcc0e4b3bdc5d87b",
+      "file": "desktop/22-072.01-p95.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "mid",
+      "time": 73.33,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "88ddb6ded5478c18b8f4334b93dd4ea1cfcb75d9cbdc82f9d88f25e5e9c15653",
+      "file": "desktop/22-073.33-mid.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "key",
+      "time": 73.91,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "5c6f242e281e8bc1b859dde6fb42a36214bce55ba72dc4b76c9222c67a4f7ca8",
+      "file": "desktop/22-073.91-key.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p891",
+      "time": 74.6,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "dd55cb37c2179983e6de35a761fefd61678d7975d42d73138244774d71317fa0",
+      "file": "desktop/22-074.60-p891.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p941",
+      "time": 74.76,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "00eb8eabe65769279fa7f8217b8cf0a77cfde607232b0c872b143df55b3e85b4",
+      "file": "desktop/22-074.76-p941.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p973",
+      "time": 74.86,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "fd71941d13030e7c3a16d8d30ea828eac3e2619db40c9189223592cfd8109004",
+      "file": "desktop/22-074.86-p973.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "final",
+      "time": 74.94,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "5992ecc295f12dfe39dda234c5a365ab442142bf185555b62c49689e7af88e4e",
+      "file": "desktop/22-074.94-final.jpg"
+    },
+    {
+      "shot": 22,
+      "title": "右膝完成态",
+      "why": "p996",
+      "time": 74.94,
+      "caption": "胫骨外侧平台钢板示意，非患者模型，待医学审核",
+      "tools": "外侧解剖型锁定钢板 · 近端排钉与干段锁定示意",
+      "sha256": "739d6a3029b55c368d3365766b5011b6d92d753452bb3abeb98c1e2fc2f3f728",
+      "file": "desktop/22-074.94-p996.jpg"
+    }
+  ],
+  "performance": {
+    "reason": "ended",
+    "elapsedMs": 74966.6,
+    "writes": 4269,
+    "visibility": [
+      {
+        "ms": 0.1,
+        "state": "visible"
+      }
+    ],
+    "changes": [
+      {
+        "shot": 1,
+        "ms": 14.5,
+        "time": 0.01,
+        "title": "外侧劈裂与塌陷"
+      },
+      {
+        "shot": 2,
+        "ms": 5532.5,
+        "time": 5.53,
+        "title": "膝外侧定位"
+      },
+      {
+        "shot": 3,
+        "ms": 8055.5,
+        "time": 8.05,
+        "title": "皮肤切开"
+      },
+      {
+        "shot": 4,
+        "ms": 11116.7,
+        "time": 11.11,
+        "title": "皮下分离"
+      },
+      {
+        "shot": 5,
+        "ms": 14149.8,
+        "time": 14.15,
+        "title": "筋膜显露"
+      },
+      {
+        "shot": 6,
+        "ms": 17233.4,
+        "time": 17.23,
+        "title": "钝性分离与牵开"
+      },
+      {
+        "shot": 7,
+        "ms": 20350.5,
+        "time": 20.35,
+        "title": "关节囊切开"
+      },
+      {
+        "shot": 8,
+        "ms": 23801.1,
+        "time": 23.8,
+        "title": "顶棒抬升关节面"
+      },
+      {
+        "shot": 9,
+        "ms": 28083.2,
+        "time": 28.08,
+        "title": "骨缺损填充"
+      },
+      {
+        "shot": 10,
+        "ms": 31533.5,
+        "time": 31.53,
+        "title": "克氏针临时固定"
+      },
+      {
+        "shot": 11,
+        "ms": 34815.5,
+        "time": 34.81,
+        "title": "劈裂块加压对合"
+      },
+      {
+        "shot": 12,
+        "ms": 38767,
+        "time": 38.76,
+        "title": "外侧板与暂固定"
+      },
+      {
+        "shot": 13,
+        "ms": 42204.7,
+        "time": 42.16,
+        "title": "近端排钉 · 后孔"
+      },
+      {
+        "shot": 14,
+        "ms": 45616.6,
+        "time": 45.61,
+        "title": "近端排钉 · 中孔"
+      },
+      {
+        "shot": 15,
+        "ms": 49065.7,
+        "time": 49.06,
+        "title": "近端排钉 · 前孔"
+      },
+      {
+        "shot": 16,
+        "ms": 52517.4,
+        "time": 52.51,
+        "title": "干段锁定 · 近孔"
+      },
+      {
+        "shot": 17,
+        "ms": 55966.1,
+        "time": 55.96,
+        "title": "干段锁定 · 远孔"
+      },
+      {
+        "shot": 18,
+        "ms": 59416,
+        "time": 59.41,
+        "title": "关节面双向复核"
+      },
+      {
+        "shot": 19,
+        "ms": 62221.9,
+        "time": 62.21,
+        "title": "关节囊缝合"
+      },
+      {
+        "shot": 20,
+        "ms": 65458.7,
+        "time": 65.41,
+        "title": "筋膜与皮下关闭"
+      },
+      {
+        "shot": 21,
+        "ms": 68567.4,
+        "time": 68.56,
+        "title": "皮缘逐针关闭"
+      },
+      {
+        "shot": 22,
+        "ms": 71718.5,
+        "time": 71.71,
+        "title": "右膝完成态"
+      }
+    ],
+    "controlEnd": 74.95,
+    "controlState": "重播",
+    "status": "",
+    "hidden": false,
+    "frameCount": 4268,
+    "fps": 56.93,
+    "target": 60,
+    "metTarget": false,
+    "effectiveFps": 56.932,
+    "firstFrameMs": 14.5,
+    "maxGapMs": 559.1,
+    "p95GapMs": 19.3,
+    "gapsOver800ms": [],
+    "hiddenFrames": 0,
+    "byShot": [
+      {
+        "number": 1,
+        "start": 0,
+        "end": 5.52,
+        "seconds": 5.52,
+        "title": "外侧劈裂与塌陷",
+        "frames": 331,
+        "fps": 59.964,
+        "maxGapMs": 17.8
+      },
+      {
+        "number": 2,
+        "start": 5.52,
+        "end": 8.04,
+        "seconds": 2.52,
+        "title": "膝外侧定位",
+        "frames": 150,
+        "fps": 59.524,
+        "maxGapMs": 42
+      },
+      {
+        "number": 3,
+        "start": 8.04,
+        "end": 11.11,
+        "seconds": 3.07,
+        "title": "皮肤切开",
+        "frames": 184,
+        "fps": 59.935,
+        "maxGapMs": 20.5
+      },
+      {
+        "number": 4,
+        "start": 11.11,
+        "end": 14.13,
+        "seconds": 3.02,
+        "title": "皮下分离",
+        "frames": 182,
+        "fps": 60.265,
+        "maxGapMs": 18.9
+      },
+      {
+        "number": 5,
+        "start": 14.13,
+        "end": 17.22,
+        "seconds": 3.09,
+        "title": "筋膜显露",
+        "frames": 185,
+        "fps": 59.871,
+        "maxGapMs": 19.4
+      },
+      {
+        "number": 6,
+        "start": 17.22,
+        "end": 20.34,
+        "seconds": 3.12,
+        "title": "钝性分离与牵开",
+        "frames": 187,
+        "fps": 59.936,
+        "maxGapMs": 19.6
+      },
+      {
+        "number": 7,
+        "start": 20.34,
+        "end": 23.79,
+        "seconds": 3.45,
+        "title": "关节囊切开",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 20.4
+      },
+      {
+        "number": 8,
+        "start": 23.79,
+        "end": 28.07,
+        "seconds": 4.28,
+        "title": "顶棒抬升关节面",
+        "frames": 257,
+        "fps": 60.047,
+        "maxGapMs": 43.2
+      },
+      {
+        "number": 9,
+        "start": 28.07,
+        "end": 31.52,
+        "seconds": 3.45,
+        "title": "骨缺损填充",
+        "frames": 207,
+        "fps": 60,
+        "maxGapMs": 18.4
+      },
+      {
+        "number": 10,
+        "start": 31.52,
+        "end": 34.81,
+        "seconds": 3.29,
+        "title": "克氏针临时固定",
+        "frames": 197,
+        "fps": 59.878,
+        "maxGapMs": 17.7
+      },
+      {
+        "number": 11,
+        "start": 34.81,
+        "end": 38.75,
+        "seconds": 3.94,
+        "title": "劈裂块加压对合",
+        "frames": 234,
+        "fps": 59.391,
+        "maxGapMs": 49.2
+      },
+      {
+        "number": 12,
+        "start": 38.75,
+        "end": 42.15,
+        "seconds": 3.4,
+        "title": "外侧板与暂固定",
+        "frames": 164,
+        "fps": 48.235,
+        "maxGapMs": 559.1
+      },
+      {
+        "number": 13,
+        "start": 42.15,
+        "end": 45.6,
+        "seconds": 3.45,
+        "title": "近端排钉 · 后孔",
+        "frames": 140,
+        "fps": 40.58,
+        "maxGapMs": 437
+      },
+      {
+        "number": 14,
+        "start": 45.6,
+        "end": 49.05,
+        "seconds": 3.45,
+        "title": "近端排钉 · 中孔",
+        "frames": 195,
+        "fps": 56.522,
+        "maxGapMs": 102.8
+      },
+      {
+        "number": 15,
+        "start": 49.05,
+        "end": 52.5,
+        "seconds": 3.45,
+        "title": "近端排钉 · 前孔",
+        "frames": 204,
+        "fps": 59.13,
+        "maxGapMs": 41.4
+      },
+      {
+        "number": 16,
+        "start": 52.5,
+        "end": 55.95,
+        "seconds": 3.45,
+        "title": "干段锁定 · 近孔",
+        "frames": 194,
+        "fps": 56.232,
+        "maxGapMs": 127.5
+      },
+      {
+        "number": 17,
+        "start": 55.95,
+        "end": 59.4,
+        "seconds": 3.45,
+        "title": "干段锁定 · 远孔",
+        "frames": 204,
+        "fps": 59.13,
+        "maxGapMs": 43.8
+      },
+      {
+        "number": 18,
+        "start": 59.4,
+        "end": 62.2,
+        "seconds": 2.8,
+        "title": "关节面双向复核",
+        "frames": 152,
+        "fps": 54.286,
+        "maxGapMs": 95.8
+      },
+      {
+        "number": 19,
+        "start": 62.2,
+        "end": 65.4,
+        "seconds": 3.2,
+        "title": "关节囊缝合",
+        "frames": 171,
+        "fps": 53.438,
+        "maxGapMs": 89.8
+      },
+      {
+        "number": 20,
+        "start": 65.4,
+        "end": 68.55,
+        "seconds": 3.15,
+        "title": "筋膜与皮下关闭",
+        "frames": 159,
+        "fps": 50.476,
+        "maxGapMs": 261.6
+      },
+      {
+        "number": 21,
+        "start": 68.55,
+        "end": 71.7,
+        "seconds": 3.15,
+        "title": "皮缘逐针关闭",
+        "frames": 180,
+        "fps": 57.143,
+        "maxGapMs": 78.1
+      },
+      {
+        "number": 22,
+        "start": 71.7,
+        "end": 74.95,
+        "seconds": 3.25,
+        "title": "右膝完成态",
+        "frames": 184,
+        "fps": 56.615,
+        "maxGapMs": 78.7
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "baseBytes": 42239633,
+  "candidateBytes": 42629057,
+  "difference": 389424,
+  "sharedModules": [
+    {
+      "file": "anatomy-fracture-ankle-7c47c04e7e400f6c.js",
+      "bytes": 3010
+    },
+    {
+      "file": "anatomy-fracture-bone-ad54088bf4673da6.js",
+      "bytes": 12371
+    },
+    {
+      "file": "anatomy-fracture-capsule-686584621b3c4f27.js",
+      "bytes": 8394
+    },
+    {
+      "file": "anatomy-fracture-clamp-bec979e81fd83b62.js",
+      "bytes": 5005
+    },
+    {
+      "file": "anatomy-fracture-elevation-ae3c4403c96be22b.js",
+      "bytes": 7410
+    },
+    {
+      "file": "anatomy-fracture-film-5bd3f216adef1529.js",
+      "bytes": 7408
+    },
+    {
+      "file": "anatomy-fracture-imn-f4e587a779203bb9.js",
+      "bytes": 3651
+    },
+    {
+      "file": "anatomy-fracture-labels-42a2bf565ae605a5.js",
+      "bytes": 11243
+    },
+    {
+      "file": "anatomy-fracture-lever-4a7a81b3fad48085.js",
+      "bytes": 3047
+    },
+    {
+      "file": "anatomy-fracture-library-a478ebc71e0f1780.css",
+      "bytes": 1968
+    },
+    {
+      "file": "anatomy-fracture-nail-6591030bad2712f1.js",
+      "bytes": 33081
+    },
+    {
+      "file": "anatomy-fracture-plate-b52f9a185b7971d0.js",
+      "bytes": 18971
+    },
+    {
+      "file": "anatomy-fracture-plating-d1a799e5f7912176.js",
+      "bytes": 19668
+    },
+    {
+      "file": "anatomy-fracture-pocket-dbd58858cae29d8c.js",
+      "bytes": 6030
+    },
+    {
+      "file": "anatomy-fracture-ream-490b9b95bf8bba55.js",
+      "bytes": 18321
+    },
+    {
+      "file": "anatomy-fracture-rig-c066051b2116b328.js",
+      "bytes": 19120
+    },
+    {
+      "file": "anatomy-fracture-screws-faa6c3b498d5c1e0.js",
+      "bytes": 21334
+    },
+    {
+      "file": "anatomy-fracture-stage-41fdf667d73d3a82.js",
+      "bytes": 9894
+    },
+    {
+      "file": "anatomy-fracture-suture-758c3b50487e63af.js",
+      "bytes": 11030
+    },
+    {
+      "file": "anatomy-fracture-temporary-15858b018baf6188.js",
+      "bytes": 6165
+    },
+    {
+      "file": "anatomy-fracture-window-93218530f360df79.js",
+      "bytes": 33039
+    }
+  ],
+  "sharedBytes": 260160,
+  "procedure": {
+    "file": "anatomy-procedure-fx-clavicle-plate-da46fbdc37fef058.json",
+    "bytes": 17743
+  },
+  "procedureAllBytes": 127618,
+  "existingModuleDelta": 1646,
+  "additionalModelBytes": 0
+}

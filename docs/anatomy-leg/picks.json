@@ -1,0 +1,1074 @@
+{
+  "UM1": {
+    "name": "股骨",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 7798,
+      "marker": true,
+      "selected": "UM1",
+      "hit": "UM1"
+    },
+    "desktop": {
+      "cssPixels": 17896,
+      "marker": true,
+      "selected": "UM1",
+      "hit": "UM1"
+    }
+  },
+  "UM2": {
+    "name": "胫骨",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 6724,
+      "marker": true,
+      "selected": "UM2",
+      "hit": "UM2"
+    },
+    "desktop": {
+      "cssPixels": 15436,
+      "marker": true,
+      "selected": "UM2",
+      "hit": "UM2"
+    }
+  },
+  "UM3": {
+    "name": "腓骨",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 1665,
+      "marker": true,
+      "selected": "UM3",
+      "hit": "UM3"
+    },
+    "desktop": {
+      "cssPixels": 3903,
+      "marker": true,
+      "selected": "UM3",
+      "hit": "UM3"
+    }
+  },
+  "UM4": {
+    "name": "髌骨",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 2242,
+      "marker": true,
+      "selected": "UM4",
+      "hit": "UM4"
+    },
+    "desktop": {
+      "cssPixels": 5157,
+      "marker": true,
+      "selected": "UM4",
+      "hit": "UM4"
+    }
+  },
+  "UM5": {
+    "name": "股骨远端软骨",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 3824,
+      "marker": true,
+      "selected": "UM5",
+      "hit": "UM5"
+    },
+    "desktop": {
+      "cssPixels": 8784,
+      "marker": true,
+      "selected": "UM5",
+      "hit": "UM5"
+    }
+  },
+  "UM6": {
+    "name": "髌骨软骨",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 1724,
+      "marker": true,
+      "selected": "UM6",
+      "hit": "UM6"
+    },
+    "desktop": {
+      "cssPixels": 3931,
+      "marker": true,
+      "selected": "UM6",
+      "hit": "UM6"
+    }
+  },
+  "UM7": {
+    "name": "胫骨软骨",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 431,
+      "marker": true,
+      "selected": "UM7",
+      "hit": "UM7"
+    },
+    "desktop": {
+      "cssPixels": 1000,
+      "marker": true,
+      "selected": "UM7",
+      "hit": "UM7"
+    }
+  },
+  "UM8": {
+    "name": "半月板（合并标签）",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 488,
+      "marker": true,
+      "selected": "UM8",
+      "hit": "UM8"
+    },
+    "desktop": {
+      "cssPixels": 1115,
+      "marker": true,
+      "selected": "UM8",
+      "hit": "UM8"
+    }
+  },
+  "UM9": {
+    "name": "前交叉韧带",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 450,
+      "marker": true,
+      "selected": "UM9",
+      "hit": "UM9"
+    },
+    "desktop": {
+      "cssPixels": 1039,
+      "marker": true,
+      "selected": "UM9",
+      "hit": "UM9"
+    }
+  },
+  "UM10": {
+    "name": "后交叉韧带",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 573,
+      "marker": true,
+      "selected": "UM10",
+      "hit": "UM10"
+    },
+    "desktop": {
+      "cssPixels": 1305,
+      "marker": true,
+      "selected": "UM10",
+      "hit": "UM10"
+    }
+  },
+  "UM11": {
+    "name": "腓侧副韧带",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 419,
+      "marker": true,
+      "selected": "UM11",
+      "hit": "UM11"
+    },
+    "desktop": {
+      "cssPixels": 961,
+      "marker": true,
+      "selected": "UM11",
+      "hit": "UM11"
+    }
+  },
+  "UM12": {
+    "name": "胫侧副韧带",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 557,
+      "marker": true,
+      "selected": "UM12",
+      "hit": "UM12"
+    },
+    "desktop": {
+      "cssPixels": 1308,
+      "marker": true,
+      "selected": "UM12",
+      "hit": "UM12"
+    }
+  },
+  "UM13": {
+    "name": "髌韧带",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 2814,
+      "marker": true,
+      "selected": "UM13",
+      "hit": "UM13"
+    },
+    "desktop": {
+      "cssPixels": 6516,
+      "marker": true,
+      "selected": "UM13",
+      "hit": "UM13"
+    }
+  },
+  "UM14": {
+    "name": "股四头肌腱",
+    "zone": "knee",
+    "phone": {
+      "cssPixels": 2522,
+      "marker": true,
+      "selected": "UM14",
+      "hit": "UM14"
+    },
+    "desktop": {
+      "cssPixels": 5811,
+      "marker": true,
+      "selected": "UM14",
+      "hit": "UM14"
+    }
+  },
+  "UM15": {
+    "name": "股二头肌长头",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 5174,
+      "marker": true,
+      "selected": "UM15",
+      "hit": "UM15"
+    },
+    "desktop": {
+      "cssPixels": 11857,
+      "marker": true,
+      "selected": "UM15",
+      "hit": "UM15"
+    }
+  },
+  "UM16": {
+    "name": "股二头肌短头",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 1254,
+      "marker": true,
+      "selected": "UM16",
+      "hit": "UM16"
+    },
+    "desktop": {
+      "cssPixels": 2907,
+      "marker": true,
+      "selected": "UM16",
+      "hit": "UM16"
+    }
+  },
+  "UM17": {
+    "name": "股直肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 6764,
+      "marker": true,
+      "selected": "UM17",
+      "hit": "UM17"
+    },
+    "desktop": {
+      "cssPixels": 15534,
+      "marker": true,
+      "selected": "UM17",
+      "hit": "UM17"
+    }
+  },
+  "UM18": {
+    "name": "股中间肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 9273,
+      "marker": true,
+      "selected": "UM18",
+      "hit": "UM18"
+    },
+    "desktop": {
+      "cssPixels": 21251,
+      "marker": true,
+      "selected": "UM18",
+      "hit": "UM18"
+    }
+  },
+  "UM19": {
+    "name": "股外侧肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 5401,
+      "marker": true,
+      "selected": "UM19",
+      "hit": "UM19"
+    },
+    "desktop": {
+      "cssPixels": 12391,
+      "marker": true,
+      "selected": "UM19",
+      "hit": "UM19"
+    }
+  },
+  "UM20": {
+    "name": "股内侧肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 5620,
+      "marker": true,
+      "selected": "UM20",
+      "hit": "UM20"
+    },
+    "desktop": {
+      "cssPixels": 12922,
+      "marker": true,
+      "selected": "UM20",
+      "hit": "UM20"
+    }
+  },
+  "UM21": {
+    "name": "大收肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 10790,
+      "marker": true,
+      "selected": "UM21",
+      "hit": "UM21"
+    },
+    "desktop": {
+      "cssPixels": 24713,
+      "marker": true,
+      "selected": "UM21",
+      "hit": "UM21"
+    }
+  },
+  "UM22": {
+    "name": "股薄肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 1140,
+      "marker": true,
+      "selected": "UM22",
+      "hit": "UM22"
+    },
+    "desktop": {
+      "cssPixels": 2624,
+      "marker": true,
+      "selected": "UM22",
+      "hit": "UM22"
+    }
+  },
+  "UM23": {
+    "name": "缝匠肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 4402,
+      "marker": true,
+      "selected": "UM23",
+      "hit": "UM23"
+    },
+    "desktop": {
+      "cssPixels": 10125,
+      "marker": true,
+      "selected": "UM23",
+      "hit": "UM23"
+    }
+  },
+  "UM24": {
+    "name": "半膜肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 4114,
+      "marker": true,
+      "selected": "UM24",
+      "hit": "UM24"
+    },
+    "desktop": {
+      "cssPixels": 9457,
+      "marker": true,
+      "selected": "UM24",
+      "hit": "UM24"
+    }
+  },
+  "UM25": {
+    "name": "半腱肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 2309,
+      "marker": true,
+      "selected": "UM25",
+      "hit": "UM25"
+    },
+    "desktop": {
+      "cssPixels": 5322,
+      "marker": true,
+      "selected": "UM25",
+      "hit": "UM25"
+    }
+  },
+  "UM26": {
+    "name": "腓肠肌外侧头",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 6801,
+      "marker": true,
+      "selected": "UM26",
+      "hit": "UM26"
+    },
+    "desktop": {
+      "cssPixels": 15615,
+      "marker": true,
+      "selected": "UM26",
+      "hit": "UM26"
+    }
+  },
+  "UM27": {
+    "name": "腓肠肌内侧头",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 3081,
+      "marker": true,
+      "selected": "UM27",
+      "hit": "UM27"
+    },
+    "desktop": {
+      "cssPixels": 7072,
+      "marker": true,
+      "selected": "UM27",
+      "hit": "UM27"
+    }
+  },
+  "UM28": {
+    "name": "腘肌",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 968,
+      "marker": true,
+      "selected": "UM28",
+      "hit": "UM28"
+    },
+    "desktop": {
+      "cssPixels": 2201,
+      "marker": true,
+      "selected": "UM28",
+      "hit": "UM28"
+    }
+  },
+  "UM29": {
+    "name": "比目鱼肌",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 3421,
+      "marker": true,
+      "selected": "UM29",
+      "hit": "UM29"
+    },
+    "desktop": {
+      "cssPixels": 7833,
+      "marker": true,
+      "selected": "UM29",
+      "hit": "UM29"
+    }
+  },
+  "UM30": {
+    "name": "胫骨前肌",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 4048,
+      "marker": true,
+      "selected": "UM30",
+      "hit": "UM30"
+    },
+    "desktop": {
+      "cssPixels": 9357,
+      "marker": true,
+      "selected": "UM30",
+      "hit": "UM30"
+    }
+  },
+  "UM31": {
+    "name": "腓骨长肌",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 802,
+      "marker": true,
+      "selected": "UM31",
+      "hit": "UM31"
+    },
+    "desktop": {
+      "cssPixels": 1834,
+      "marker": true,
+      "selected": "UM31",
+      "hit": "UM31"
+    }
+  },
+  "UM32": {
+    "name": "趾长伸肌",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 790,
+      "marker": true,
+      "selected": "UM32",
+      "hit": "UM32"
+    },
+    "desktop": {
+      "cssPixels": 1801,
+      "marker": true,
+      "selected": "UM32",
+      "hit": "UM32"
+    }
+  },
+  "UM33": {
+    "name": "骨盆（右侧）",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 13442,
+      "marker": true,
+      "selected": "UM33",
+      "hit": "UM33"
+    },
+    "desktop": {
+      "cssPixels": 36924,
+      "marker": true,
+      "selected": "UM33",
+      "hit": "UM33"
+    }
+  },
+  "UM34": {
+    "name": "距骨",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 2061,
+      "marker": true,
+      "selected": "UM34",
+      "hit": "UM34"
+    },
+    "desktop": {
+      "cssPixels": 6159,
+      "marker": true,
+      "selected": "UM34",
+      "hit": "UM34"
+    }
+  },
+  "UM35": {
+    "name": "跟骨",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 4027,
+      "marker": true,
+      "selected": "UM35",
+      "hit": "UM35"
+    },
+    "desktop": {
+      "cssPixels": 11985,
+      "marker": true,
+      "selected": "UM35",
+      "hit": "UM35"
+    }
+  },
+  "UM36": {
+    "name": "足舟骨",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 551,
+      "marker": true,
+      "selected": "UM36",
+      "hit": "UM36"
+    },
+    "desktop": {
+      "cssPixels": 1640,
+      "marker": true,
+      "selected": "UM36",
+      "hit": "UM36"
+    }
+  },
+  "UM37": {
+    "name": "骰骨",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 1071,
+      "marker": true,
+      "selected": "UM37",
+      "hit": "UM37"
+    },
+    "desktop": {
+      "cssPixels": 3174,
+      "marker": true,
+      "selected": "UM37",
+      "hit": "UM37"
+    }
+  },
+  "UM38": {
+    "name": "内侧楔骨",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 904,
+      "marker": true,
+      "selected": "UM38",
+      "hit": "UM38"
+    },
+    "desktop": {
+      "cssPixels": 2680,
+      "marker": true,
+      "selected": "UM38",
+      "hit": "UM38"
+    }
+  },
+  "UM39": {
+    "name": "中间楔骨",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 341,
+      "marker": true,
+      "selected": "UM39",
+      "hit": "UM39"
+    },
+    "desktop": {
+      "cssPixels": 1016,
+      "marker": true,
+      "selected": "UM39",
+      "hit": "UM39"
+    }
+  },
+  "UM40": {
+    "name": "外侧楔骨",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 461,
+      "marker": true,
+      "selected": "UM40",
+      "hit": "UM40"
+    },
+    "desktop": {
+      "cssPixels": 1359,
+      "marker": true,
+      "selected": "UM40",
+      "hit": "UM40"
+    }
+  },
+  "UM41": {
+    "name": "前足骨群（合并标签）",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 6765,
+      "marker": true,
+      "selected": "UM41",
+      "hit": "UM41"
+    },
+    "desktop": {
+      "cssPixels": 20147,
+      "marker": true,
+      "selected": "UM41",
+      "hit": "UM41"
+    }
+  },
+  "UM42": {
+    "name": "股骨头软骨",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 677,
+      "marker": true,
+      "selected": "UM42",
+      "hit": "UM42"
+    },
+    "desktop": {
+      "cssPixels": 1862,
+      "marker": true,
+      "selected": "UM42",
+      "hit": "UM42"
+    }
+  },
+  "UM43": {
+    "name": "臀大肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 44097,
+      "marker": true,
+      "selected": "UM43",
+      "hit": "UM43"
+    },
+    "desktop": {
+      "cssPixels": 120697,
+      "marker": true,
+      "selected": "UM43",
+      "hit": "UM43"
+    }
+  },
+  "UM44": {
+    "name": "臀中肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 8876,
+      "marker": true,
+      "selected": "UM44",
+      "hit": "UM44"
+    },
+    "desktop": {
+      "cssPixels": 24343,
+      "marker": true,
+      "selected": "UM44",
+      "hit": "UM44"
+    }
+  },
+  "UM45": {
+    "name": "臀小肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 8132,
+      "marker": true,
+      "selected": "UM45",
+      "hit": "UM45"
+    },
+    "desktop": {
+      "cssPixels": 22331,
+      "marker": true,
+      "selected": "UM45",
+      "hit": "UM45"
+    }
+  },
+  "UM46": {
+    "name": "髂肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 6182,
+      "marker": true,
+      "selected": "UM46",
+      "hit": "UM46"
+    },
+    "desktop": {
+      "cssPixels": 16948,
+      "marker": true,
+      "selected": "UM46",
+      "hit": "UM46"
+    }
+  },
+  "UM47": {
+    "name": "腰大肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 4271,
+      "marker": true,
+      "selected": "UM47",
+      "hit": "UM47"
+    },
+    "desktop": {
+      "cssPixels": 11735,
+      "marker": true,
+      "selected": "UM47",
+      "hit": "UM47"
+    }
+  },
+  "UM48": {
+    "name": "阔筋膜张肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 4194,
+      "marker": true,
+      "selected": "UM48",
+      "hit": "UM48"
+    },
+    "desktop": {
+      "cssPixels": 11520,
+      "marker": true,
+      "selected": "UM48",
+      "hit": "UM48"
+    }
+  },
+  "UM49": {
+    "name": "梨状肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 2233,
+      "marker": true,
+      "selected": "UM49",
+      "hit": "UM49"
+    },
+    "desktop": {
+      "cssPixels": 6122,
+      "marker": true,
+      "selected": "UM49",
+      "hit": "UM49"
+    }
+  },
+  "UM50": {
+    "name": "闭孔内肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 4947,
+      "marker": true,
+      "selected": "UM50",
+      "hit": "UM50"
+    },
+    "desktop": {
+      "cssPixels": 13569,
+      "marker": true,
+      "selected": "UM50",
+      "hit": "UM50"
+    }
+  },
+  "UM51": {
+    "name": "闭孔外肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 4210,
+      "marker": true,
+      "selected": "UM51",
+      "hit": "UM51"
+    },
+    "desktop": {
+      "cssPixels": 11572,
+      "marker": true,
+      "selected": "UM51",
+      "hit": "UM51"
+    }
+  },
+  "UM52": {
+    "name": "上孖肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 647,
+      "marker": true,
+      "selected": "UM52",
+      "hit": "UM52"
+    },
+    "desktop": {
+      "cssPixels": 1770,
+      "marker": true,
+      "selected": "UM52",
+      "hit": "UM52"
+    }
+  },
+  "UM53": {
+    "name": "下孖肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 539,
+      "marker": true,
+      "selected": "UM53",
+      "hit": "UM53"
+    },
+    "desktop": {
+      "cssPixels": 1477,
+      "marker": true,
+      "selected": "UM53",
+      "hit": "UM53"
+    }
+  },
+  "UM54": {
+    "name": "股方肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 4150,
+      "marker": true,
+      "selected": "UM54",
+      "hit": "UM54"
+    },
+    "desktop": {
+      "cssPixels": 11400,
+      "marker": true,
+      "selected": "UM54",
+      "hit": "UM54"
+    }
+  },
+  "UM55": {
+    "name": "耻骨肌",
+    "zone": "hip",
+    "phone": {
+      "cssPixels": 3018,
+      "marker": true,
+      "selected": "UM55",
+      "hit": "UM55"
+    },
+    "desktop": {
+      "cssPixels": 8295,
+      "marker": true,
+      "selected": "UM55",
+      "hit": "UM55"
+    }
+  },
+  "UM56": {
+    "name": "短收肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 4840,
+      "marker": true,
+      "selected": "UM56",
+      "hit": "UM56"
+    },
+    "desktop": {
+      "cssPixels": 11122,
+      "marker": true,
+      "selected": "UM56",
+      "hit": "UM56"
+    }
+  },
+  "UM57": {
+    "name": "长收肌",
+    "zone": "thigh",
+    "phone": {
+      "cssPixels": 2585,
+      "marker": true,
+      "selected": "UM57",
+      "hit": "UM57"
+    },
+    "desktop": {
+      "cssPixels": 5921,
+      "marker": true,
+      "selected": "UM57",
+      "hit": "UM57"
+    }
+  },
+  "UM58": {
+    "name": "胫骨后肌",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 4412,
+      "marker": true,
+      "selected": "UM58",
+      "hit": "UM58"
+    },
+    "desktop": {
+      "cssPixels": 10154,
+      "marker": true,
+      "selected": "UM58",
+      "hit": "UM58"
+    }
+  },
+  "UM59": {
+    "name": "拇长伸肌",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 1938,
+      "marker": true,
+      "selected": "UM59",
+      "hit": "UM59"
+    },
+    "desktop": {
+      "cssPixels": 4439,
+      "marker": true,
+      "selected": "UM59",
+      "hit": "UM59"
+    }
+  },
+  "UM60": {
+    "name": "拇长屈肌",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 3750,
+      "marker": true,
+      "selected": "UM60",
+      "hit": "UM60"
+    },
+    "desktop": {
+      "cssPixels": 8632,
+      "marker": true,
+      "selected": "UM60",
+      "hit": "UM60"
+    }
+  },
+  "UM61": {
+    "name": "趾长屈肌",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 1863,
+      "marker": true,
+      "selected": "UM61",
+      "hit": "UM61"
+    },
+    "desktop": {
+      "cssPixels": 4312,
+      "marker": true,
+      "selected": "UM61",
+      "hit": "UM61"
+    }
+  },
+  "UM62": {
+    "name": "小趾展肌",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 1903,
+      "marker": true,
+      "selected": "UM62",
+      "hit": "UM62"
+    },
+    "desktop": {
+      "cssPixels": 5648,
+      "marker": true,
+      "selected": "UM62",
+      "hit": "UM62"
+    }
+  },
+  "UM63": {
+    "name": "拇展肌",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 4743,
+      "marker": true,
+      "selected": "UM63",
+      "hit": "UM63"
+    },
+    "desktop": {
+      "cssPixels": 14128,
+      "marker": true,
+      "selected": "UM63",
+      "hit": "UM63"
+    }
+  },
+  "UM64": {
+    "name": "趾短伸肌",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 3230,
+      "marker": true,
+      "selected": "UM64",
+      "hit": "UM64"
+    },
+    "desktop": {
+      "cssPixels": 9624,
+      "marker": true,
+      "selected": "UM64",
+      "hit": "UM64"
+    }
+  },
+  "UM65": {
+    "name": "趾短屈肌",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 2533,
+      "marker": true,
+      "selected": "UM65",
+      "hit": "UM65"
+    },
+    "desktop": {
+      "cssPixels": 7514,
+      "marker": true,
+      "selected": "UM65",
+      "hit": "UM65"
+    }
+  },
+  "UM66": {
+    "name": "足底方肌",
+    "zone": "foot",
+    "phone": {
+      "cssPixels": 1797,
+      "marker": true,
+      "selected": "UM66",
+      "hit": "UM66"
+    },
+    "desktop": {
+      "cssPixels": 5357,
+      "marker": true,
+      "selected": "UM66",
+      "hit": "UM66"
+    }
+  },
+  "UM67": {
+    "name": "跟腱",
+    "zone": "calf",
+    "phone": {
+      "cssPixels": 3238,
+      "marker": true,
+      "selected": "UM67",
+      "hit": "UM67"
+    },
+    "desktop": {
+      "cssPixels": 7439,
+      "marker": true,
+      "selected": "UM67",
+      "hit": "UM67"
+    }
+  }
+}

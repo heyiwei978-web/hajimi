@@ -1,0 +1,359 @@
+{
+  "id": "fx-intertrochanteric-pfna",
+  "review": "pending",
+  "signedOff": false,
+  "scope": "可见教学网格的离散三角面接触检查。模型、分型、动作和允许接触仍待医学审核。",
+  "duration": 74.75,
+  "shots": 22,
+  "hz": 24,
+  "extraActionTimes": 145,
+  "sampling": "每镜从起点按固定间隔取样，另加中点、交界两侧、接触规则边界、动作时刻与末帧。重合时刻只计一次。",
+  "sampleCount": 2005,
+  "shotSamples": {
+    "1": 144,
+    "2": 70,
+    "3": 81,
+    "4": 81,
+    "5": 86,
+    "6": 86,
+    "7": 127,
+    "8": 76,
+    "9": 80,
+    "10": 81,
+    "11": 81,
+    "12": 140,
+    "13": 86,
+    "14": 112,
+    "15": 82,
+    "16": 85,
+    "17": 87,
+    "18": 81,
+    "19": 70,
+    "20": 96,
+    "21": 94,
+    "22": 79
+  },
+  "maxStepSeconds": 0.041666667,
+  "pairSamples": 111751,
+  "reusedPairSamples": 63399,
+  "assemblies": 51,
+  "members": 134,
+  "zeroAreaMembers": 29,
+  "excluded": "按 partOf 组装，保留面号并排除零面积三角形。四条无角色发光轮廓和仅用于投影的 SKTH 不作手术实体。",
+  "skipped": [
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.125,
+      "last": 5.808333333,
+      "samples": 123
+    },
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.125,
+      "last": 5.808333333,
+      "samples": 123
+    },
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.208333333,
+      "last": 5.891666667,
+      "samples": 123
+    },
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.208333333,
+      "last": 5.891666667,
+      "samples": 123
+    }
+  ],
+  "coverageFailures": [],
+  "missingCoreCategories": [],
+  "contactCheckPassed": true,
+  "counts": {
+    "expected": 6515,
+    "baseline": 4010,
+    "unclassified": 0,
+    "abnormal": 0
+  },
+  "categories": {
+    "bone-bone": {
+      "pairSamples": 1020,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-fragment": {
+      "pairSamples": 7035,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-instrument": {
+      "pairSamples": 3577,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-other": {
+      "pairSamples": 115,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-suture": {
+      "pairSamples": 284,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-tissue": {
+      "pairSamples": 7721,
+      "baselineEvents": 2005,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-fragment": {
+      "pairSamples": 6015,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-instrument": {
+      "pairSamples": 9711,
+      "baselineEvents": 0,
+      "expectedEvents": 1480,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-other": {
+      "pairSamples": 345,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-suture": {
+      "pairSamples": 852,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-tissue": {
+      "pairSamples": 19083,
+      "baselineEvents": 2005,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-bone": {
+      "pairSamples": 10832,
+      "baselineEvents": 0,
+      "expectedEvents": 4374,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-implant": {
+      "pairSamples": 3015,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-instrument": {
+      "pairSamples": 4223,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-other": {
+      "pairSamples": 64,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-suture": {
+      "pairSamples": 1136,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-tissue": {
+      "pairSamples": 6508,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-instrument": {
+      "pairSamples": 2371,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-other": {
+      "pairSamples": 241,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-suture": {
+      "pairSamples": 267,
+      "baselineEvents": 0,
+      "expectedEvents": 44,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-tissue": {
+      "pairSamples": 9024,
+      "baselineEvents": 0,
+      "expectedEvents": 351,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "other-tissue": {
+      "pairSamples": 115,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "suture-suture": {
+      "pairSamples": 164,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "suture-tissue": {
+      "pairSamples": 1704,
+      "baselineEvents": 0,
+      "expectedEvents": 266,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "tissue-tissue": {
+      "pairSamples": 16329,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    }
+  },
+  "counting": "pairSamples 为对象对在全部姿态中的检查组次。事件按时刻、对象对及规则类别计数。三角面对数另列。",
+  "references": [
+    {
+      "a": "cartilage",
+      "b": "head",
+      "trianglePairs": 21,
+      "samples": 2005,
+      "identicalEverySample": true,
+      "facePairsSha256": "24cf7d2b7c9ef38f6e08fa31910a2530f27bb0b3a87010b8192d81b1c2085d84",
+      "explanation": "UM42/UM1 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 21 对面。"
+    },
+    {
+      "a": "cartilage",
+      "b": "pelvis",
+      "trianglePairs": 1474,
+      "samples": 2005,
+      "identicalEverySample": true,
+      "facePairsSha256": "ca54fe6029cceb249ba004b79d5d8dfa1d8b0c0c1381ec9c1908664bfc8d840a",
+      "explanation": "UM42/UM33 既有接触，逐面精确匹配未切割原始三角形，仅保留列明的 1474 对面。"
+    }
+  ],
+  "requiredAndObserved": 37,
+  "forbidden": 38,
+  "reviewRules": 35,
+  "classification": {
+    "baseline": "原始 UM 接触，按顶点对应和面号逐对核验。",
+    "expected": "按阶段、器械工作端、组织条带或植入通道限制的教学接触，原因和时间逐行列在 contacts.csv。待医学审核。",
+    "unclassified": "实体对未登记，须检查。",
+    "abnormal": "禁碰、越过窗口、超出允许面区或基线面发生变化。"
+  },
+  "pairDetails": {
+    "file": "contacts.csv",
+    "rows": 135,
+    "note": "按镜号、实体对、规则与分类汇总。第一次和最后一次检出不能代表连续接触。规则序号按 known 后接 review，从零起。"
+  },
+  "method": "检查器按实际 GLB、校正数据、变形顶点和 Three.js 世界矩阵采样。使用包围盒筛选和 libigl / CGAL 表面三角形精检。",
+  "limitations": [
+    "只检查已建模且同一姿态可见的不同实体。近端单切口为局部放大示意，锁定阶段不含完整肢体软组织。",
+    "未判断完全包埋、同一实体内部、自交、两次采样之间的运动及着色器裁剪。",
+    "导针、开口、扩髓、主钉、刀片、锁钉和尾帽限定在指定通道。面交检测不能证明植入方向、深度或临床安全。"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "libigl": "2.6.1",
+    "numpy": "2.2.6",
+    "node": "v26.13.1",
+    "threeRevision": "180"
+  },
+  "inputs": {
+    "boardSha256": "69c44be7e86386ded66bc8a9e59995d1cbcc61a9b7df1d99b13b6f92bf63f43f",
+    "poseSha256": "fa0b4f2daa40b8a59c060a80cadcf24e174032ea1b67595fbf7d101a88840f25",
+    "overlaySha256": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03",
+    "modulesSha256": {
+      "anatomy-fracture-bone.mjs": "3a4ad0ed4f7e39031996cb4e942701bf7544e02045884fbebc138bf81419ffcc",
+      "anatomy-fracture-rig.mjs": "2cd84e58da6ffc3d58c7653aac14216c5af9e8e6761712a70587f2ca918a7009",
+      "anatomy-fracture-window.mjs": "87904b8db61e6c54c743bb6fc840e1c5e9d4866214eb672f4b425b42a6305843",
+      "anatomy-transport.mjs": "e09c69d7eb26518c25f2bb3f9359e6ffc6c2b4361e5a8bb6f2588d99951fdf97",
+      "anatomy-instruments.mjs": "340ed5bf4df5535825ac9ce8c1148c9264b5d337c1791e125d74029318b986c1",
+      "anatomy-fracture-nail.mjs": "9877d7ca5753a995ae1f3f0c83d7bed7c09e00f73776f8524648dd092c90b679",
+      "anatomy-fracture-ream.mjs": "76193a3c6562de676b3ccff97c8827c3d8ef4e5e4c003d6fb3b29bee114f3cf2"
+    },
+    "policies": [
+      {
+        "name": "pfna-known.json",
+        "sha256": "6ccebe8796b0513b4e4598cb38262c4aceffd40852c92516d0f9e596f26987b4",
+        "count": 40,
+        "changed": []
+      },
+      {
+        "name": "pfna-review.json",
+        "sha256": "a007fb1b28f44aac2fac830e6890ea4ce6bf26dbbdf9b60b596de684f0b8f392",
+        "count": 35,
+        "changed": []
+      }
+    ],
+    "sampleStreamSha256": "86f4799f4c4bd0b5650665bef5fec5d643096c9f501cedad9010278fac835d91"
+  },
+  "rerun": "按 scripts/anatomy/fractures/README.txt 复核。规则用 case-data/pfna_rules.py --prefix <临时目录>/pfna 生成。采样使用 --id fx-intertrochanteric-pfna、--hz 24、--all-faces 以及 case-data/pfna-known.json 和 pfna-review.json 两份规则。",
+  "tailCap": {
+    "firstFace": 648,
+    "lastFace": 5507,
+    "maxCoreRadius": 1.98,
+    "tip": 7.36,
+    "maxShoulderZ": -0.03,
+    "nominalBoreRadius": 2.1,
+    "minProjectedBoreRadius": 2.093526,
+    "minRadialGap": 0.113526,
+    "observedFaceRange": [
+      1343,
+      5507
+    ],
+    "events": 384,
+    "peakPairs": 125,
+    "method": "在主钉局部坐标中，取入口平面至落位帽芯尖端范围内的全部主钉三角面。投至横截面后，计算轴线到投影三角形的最短距离。数值均为模型坐标。",
+    "explanation": "已占据的入口骨皮质保留原始表面，仅限纵孔内的尾帽芯段通过。尾帽肩部、驱动器和主钉接触面不在许可范围内。"
+  }
+}

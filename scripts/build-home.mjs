@@ -1,4 +1,7 @@
 import {readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync} from 'node:fs';
+import {publishAnatomy} from './anatomy-build.mjs';
+import {publishFractures} from './anatomy-fractures.mjs';
+import {verifyAnatomyRelease} from './anatomy-delivery.mjs';
 import {publishLimbAtlas} from './lower-atlas.mjs';
 import {atlasImageUrl,normalizeAtlasAssetBaseUrl,patellaImageName} from './atlas-assets.mjs';
 import {writeErrorReporter} from './error-reporter.mjs';
@@ -119,7 +122,7 @@ export function publishPatellaCards(directory,{assetBaseUrl=null}={}) {
   writeFileSync(page, html);
 }
 
-export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_ENABLED,
+export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_ENABLED, externalModels = false,
   atlasAssetBaseUrl = process.env.ATLAS_ASSET_BASE_URL} = {}) {
   // Empty ATLAS_ASSET_BASE_URL keeps images in dist/assets/ (local mode).
   // Set it (Vercel Production and Preview) to serve atlas images from R2
@@ -140,8 +143,8 @@ export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_
   if (clinical) writeNoteCases(directory, manifest, clinical.publication);
   const ecg=compileEcg(directory);
   publishPatellaCards(directory,{assetBaseUrl});
-  publishLimbAtlas(directory,'lower',{assetBaseUrl});
-  publishLimbAtlas(directory,'upper',{assetBaseUrl});
+  publishLimbAtlas(directory,'lower',{assetBaseUrl,compress:externalModels});
+  publishLimbAtlas(directory,'upper',{assetBaseUrl,compress:externalModels});
   // Written before asset versioning so /search and /materials/library pick up content-hashed URLs.
   const search=writeSiteSearch(directory,manifest,clinical?.publication.published);
   writeDiseases(directory);
@@ -154,7 +157,11 @@ export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_
   if (!recordsEnabled) writePausedLibrary(directory);
   writeErrorReporter(directory);
   writeAssetVersions(directory);
-  assertPublicResources(directory,JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8')),manifest);
+  publishAnatomy(directory, {externalModels});
+  publishFractures(directory);
+  const config = JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
+  if (externalModels) verifyAnatomyRelease(directory, config);
+  assertPublicResources(directory,config,manifest);
   console.log('Built site in dist/ (record templates '+(recordsEnabled?'enabled':'paused')+')');
   console.log('Built site search index ('+search.documents.length+' entries)');
   if(pdfjs.copied)console.log('Copied PDF.js assets ('+pdfjs.files+' files)');
@@ -168,8 +175,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (readFileSync(target, 'utf8') !== output) throw new Error('Run npm run build to refresh home.html');
   } else {
     writeFileSync(target, output);
+    const recordsEnabled = RECORD_TEMPLATES_ENABLED || process.argv.includes('--with-record-templates');
+    // Both deployment CI and the weekly report request the external atlas on
+    // the CLI. Keep their build identical to Vercel, and the local tests offline.
+    const externalModels = process.argv.includes('--external-anatomy') ||
+      (!recordsEnabled && Boolean(normalizeAtlasAssetBaseUrl(process.env.ATLAS_ASSET_BASE_URL)));
     buildSite(new URL('../dist/',import.meta.url), output, {
-      recordsEnabled: RECORD_TEMPLATES_ENABLED || process.argv.includes('--with-record-templates')
+      recordsEnabled, externalModels
     });
   }
 }

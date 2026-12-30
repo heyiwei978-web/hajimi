@@ -1,0 +1,65 @@
+{
+  "beforeSha256": "f51384c6d7dbff7b0c9b85b0eac62b285540dec04aa3e621ef34c8bc2c5fd37a",
+  "afterSha256": "e092da06d128f5017bd6fea16854e63b2b59e70b3c37e6b6098c56578ef4b056",
+  "poseSha256": "ced89e4b0eee92c03fa4c4e9a8d20d0bb1ed5d063ca47f9689bfa988724e7b7d",
+  "changedShotFields": [
+    [
+      4,
+      [
+        "camera",
+        "to"
+      ]
+    ],
+    [
+      6,
+      [
+        "camera",
+        "to"
+      ]
+    ],
+    [
+      10,
+      [
+        "camera",
+        "to"
+      ]
+    ],
+    [
+      12,
+      [
+        "camera",
+        "to"
+      ]
+    ]
+  ],
+  "method": "Hash of JSON.stringify([plan,collector.objects,collector.meshes]) followed by JSON.stringify(frame) for each replay in order. Both runs match.",
+  "whole-24hz": {
+    "samples": 2028,
+    "members": 59338,
+    "sameSurfaceStreamSha256": "f0cc1d63dc908488cfc001ebfb3ac032d935c873563e093bccec4902cc67dd4c",
+    "events": 10363,
+    "faceSets": 251,
+    "counts": {
+      "expected": 8335,
+      "baseline": 2028,
+      "unclassified": 0,
+      "abnormal": 0
+    },
+    "sameEventsSha256": "58098715b0e118d7ca2acbaa1a4e2269fe15b883af30149825ee87ac1ecce9d5"
+  },
+  "extra-120hz": {
+    "samples": 5703,
+    "members": 182376,
+    "sameSurfaceStreamSha256": "76985fb1b8a994e4c41decc49bfd3a68bfe6750f5bace352a08ce0ac71df53c6",
+    "events": 26530,
+    "faceSets": 606,
+    "counts": {
+      "expected": 20827,
+      "baseline": 5703,
+      "unclassified": 0,
+      "abnormal": 0
+    },
+    "sameEventsSha256": "73c1a4d24446986226ba35ece48009416fce0aa52b234f2126d06c9ae2c1bbf1"
+  },
+  "scope": "最后一轮调整夹钳机位，两份分镜的动作清单、可见网格、世界矩阵和相交事件分别比较。只保留终版分镜和两轮核对摘要。"
+}

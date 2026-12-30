@@ -1,0 +1,849 @@
+{
+  "id": "fx-tibial-plateau-plate",
+  "review": "pending",
+  "signedOff": false,
+  "scope": "可见教学网格的离散三角面接触检查。模型、分型、动作和允许接触仍待医学审核。",
+  "duration": 74.95,
+  "shots": 22,
+  "hz": 24,
+  "extraActionTimes": 222,
+  "sampling": "每镜从起点按固定间隔取样，另加中点、交界两侧、接触规则边界、动作时刻与末帧。重合时刻只计一次。",
+  "sampleCount": 2096,
+  "shotSamples": {
+    "1": 140,
+    "2": 63,
+    "3": 84,
+    "4": 83,
+    "5": 86,
+    "6": 84,
+    "7": 102,
+    "8": 109,
+    "9": 93,
+    "10": 87,
+    "11": 110,
+    "12": 87,
+    "13": 106,
+    "14": 103,
+    "15": 103,
+    "16": 103,
+    "17": 106,
+    "18": 70,
+    "19": 112,
+    "20": 92,
+    "21": 94,
+    "22": 79
+  },
+  "maxStepSeconds": 0.041666667,
+  "pairSamples": 169760,
+  "reusedPairSamples": 117465,
+  "assemblies": 74,
+  "members": 216,
+  "zeroAreaMembers": 34,
+  "excluded": "按 partOf 组装，保留面号并排除零面积三角形。无角色的四条骨折轮廓标记、UM7 透视软骨底图与 SKKN 投影软组织不作手术实体。",
+  "skipped": [
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.041666667,
+      "last": 5.77,
+      "samples": 122
+    },
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.041666667,
+      "last": 5.77,
+      "samples": 122
+    },
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.125,
+      "last": 5.895,
+      "samples": 123
+    },
+    {
+      "name": "fracture-highlight",
+      "type": "Mesh",
+      "reason": "mesh without userData.role",
+      "first": 1.125,
+      "last": 5.895,
+      "samples": 123
+    }
+  ],
+  "coverageFailures": [],
+  "missingCoreCategories": [],
+  "contactCheckPassed": true,
+  "counts": {
+    "expected": 10393,
+    "baseline": 0,
+    "unclassified": 0,
+    "abnormal": 0
+  },
+  "categories": {
+    "bone-bone": {
+      "pairSamples": 2470,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-fragment": {
+      "pairSamples": 11967,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-instrument": {
+      "pairSamples": 6263,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-other": {
+      "pairSamples": 72,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-suture": {
+      "pairSamples": 2082,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "bone-tissue": {
+      "pairSamples": 9402,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-fragment": {
+      "pairSamples": 6288,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-instrument": {
+      "pairSamples": 10920,
+      "baselineEvents": 0,
+      "expectedEvents": 2459,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-other": {
+      "pairSamples": 108,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-suture": {
+      "pairSamples": 3123,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "fragment-tissue": {
+      "pairSamples": 19473,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-bone": {
+      "pairSamples": 24382,
+      "baselineEvents": 0,
+      "expectedEvents": 5793,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-implant": {
+      "pairSamples": 9363,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-instrument": {
+      "pairSamples": 8114,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-other": {
+      "pairSamples": 107,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-suture": {
+      "pairSamples": 6246,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "implant-tissue": {
+      "pairSamples": 9816,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-instrument": {
+      "pairSamples": 2799,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-other": {
+      "pairSamples": 108,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-suture": {
+      "pairSamples": 1421,
+      "baselineEvents": 0,
+      "expectedEvents": 110,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "instrument-tissue": {
+      "pairSamples": 10831,
+      "baselineEvents": 0,
+      "expectedEvents": 899,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "suture-suture": {
+      "pairSamples": 1701,
+      "baselineEvents": 0,
+      "expectedEvents": 0,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "suture-tissue": {
+      "pairSamples": 5205,
+      "baselineEvents": 0,
+      "expectedEvents": 1011,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    },
+    "tissue-tissue": {
+      "pairSamples": 17499,
+      "baselineEvents": 0,
+      "expectedEvents": 121,
+      "unclassifiedEvents": 0,
+      "abnormalEvents": 0
+    }
+  },
+  "counting": "pairSamples 为对象对在全部姿态中的检查组次。事件按时刻、对象对及规则类别计数。三角面对数另列。",
+  "references": [],
+  "requiredAndObserved": 62,
+  "forbidden": 62,
+  "reviewRules": 62,
+  "classification": {
+    "baseline": "实体原始直接接触为零。本例无继承豁免。",
+    "expected": "按阶段、器械工作端、组织条带或植入通道限制的教学接触，原因和时间逐行列在 contacts.csv。待医学审核。",
+    "unclassified": "实体对未登记，须检查。",
+    "abnormal": "禁碰、越过窗口、超出允许面区或基线面发生变化。"
+  },
+  "pairDetails": {
+    "file": "contacts.csv",
+    "rows": 146,
+    "note": "按镜号、实体对、规则与分类汇总。第一次和最后一次检出不能代表连续接触。规则序号按 known 后接 review，从零起。"
+  },
+  "method": "检查器按实际 GLB、校正数据、变形顶点和 Three.js 世界矩阵采样。使用包围盒筛选和 libigl / CGAL 表面三角形精检。",
+  "limitations": [
+    "只检查已建模且同一姿态可见的不同实体。关节囊窗为近端局部放大示意，钢板阶段未建模完整肢体软组织。",
+    "未判断完全包埋、同一实体内部、自交、两次采样之间的运动及着色器裁剪。",
+    "只允许顶棒、针、钻、钉、钳尖和术野器械的指定接触。植骨颗粒按同一网格计算，不判定颗粒间相交。几何结果不能证明轨迹、深度、功能或医疗安全。"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "libigl": "2.6.1",
+    "numpy": "2.2.6",
+    "node": "v26.13.1",
+    "threeRevision": "180"
+  },
+  "inputs": {
+    "boardSha256": "4f73280c0a49189292e0aaef74e1605420d3481a35ad68a1290217f6c477b4fa",
+    "poseSha256": "ba8ea2402edfa7b495b73c0653033205a3b2ce904c373e01c8b865128d310936",
+    "overlaySha256": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03",
+    "modulesSha256": {
+      "anatomy-fracture-rig.mjs": "288455b9c7600afcffd3ff0c27561a1d12ac1f040b00867d14a265c77a8b1544",
+      "anatomy-instruments.mjs": "340ed5bf4df5535825ac9ce8c1148c9264b5d337c1791e125d74029318b986c1",
+      "anatomy-fracture-bone.mjs": "517533f49301c1c97743d617755bf39679f14d785531e61be52c250d64d8bcc6",
+      "anatomy-studio.mjs": "b1f5a18ae1630fd49139f37e8c950adbad0ec121f4ca048a03e45c422a24321c",
+      "anatomy-materials.mjs": "05a4861fc8caff83ff0a6ba52f5a5f7fd78d15bb230357f0413a5d3fc826c038",
+      "anatomy-fracture-pocket.mjs": "d07691c921a9432fabc10d85c324fd1404d0b7dabfa4ce85f194789230d9758d",
+      "anatomy-fracture-screws.mjs": "7148b03fbea70b166826c62dfbb61efb0e753fa73278df93db82cba68c8baa20",
+      "anatomy-fracture-window.mjs": "598a9c4d25cc241f46c525e973b8f60f384e4305dad26063c818bc2a5e60c182",
+      "anatomy-tissue.mjs": "fef8779cea57bf4239c9f2510d3ad37041e3cd82df7f54b16d37d679e86b42f9",
+      "anatomy-fracture-capsule.mjs": "7c638a67358d72a1a275497fd86ccdad50992340189aee96a09ab763544be676",
+      "anatomy-fracture-ream.mjs": "1b9ec3e6e8ed8d06c3b68ecfb0f25d28c111c384bb4b98960e69804fe2af90bf",
+      "anatomy-fracture-imn.mjs": "f23a13c304e9f9114bab3d18acadb9553639a4dff0a035a25d469b007be529c0",
+      "anatomy-fracture-nail.mjs": "51a6de69ec625ff2e6888e416606f749138877510f10a1d1f9265651e4f99e2e",
+      "anatomy-fracture-clamp.mjs": "ed0ff40a7a53d47a778967fb89783d1dc507308f0775e1e2b6a098ebbc22af84",
+      "anatomy-fracture-elevation.mjs": "3ab65906f578ab32ead9a1725d9ef806da343026d3bcc1c1490df4934b52c4e2",
+      "anatomy-fracture-plate.mjs": "f2a646884c05325d0205473b525a61f514a8845a458fc546ed640ef2572c06fb",
+      "anatomy-fracture-plating.mjs": "41ccfabd45571a491065f968613e23cf6646600cb7736a2c5c8537495a5d2940",
+      "anatomy-fracture-ankle.mjs": "2569805b49826e85182899c35768d44ba7ef431a9d116a46c616d0f790dac2df",
+      "anatomy-fracture-temporary.mjs": "7c6a313b84a930bc42a209a3482311170a1b3d1d7b34ee27200dc77c05bcb636",
+      "anatomy-fracture-lever.mjs": "4455cd83947099977118cd057f29292affe25909dc29fbdd29ad25929be7c37f",
+      "anatomy-fracture-suture.mjs": "777508600151ed405eef9184fe2a5c2e627ac1b582b8b8c418995c2bf518e81d",
+      "anatomy-fracture-patella.mjs": "a5fd0c306037429a1de99a42ea988efd964e1a396b955a72243146d5f4886b82",
+      "anatomy-fracture-patella-pin.mjs": "6d17821d782cfcad6a10b00e7c0bdadb156e1b5fed7ad62d1af62fe40bf2d738",
+      "anatomy-fracture-band.mjs": "482ad3ff450b1117030339e241d470936f094d9cf6d95971aa841a63845b0953",
+      "anatomy-fracture-flap.mjs": "effba0c48dc2234fe7f118442f898a32c2037a3dba7619658b5ae27d70883fca",
+      "anatomy-fracture-heel.mjs": "318bc46279c28fa1b6a07aac29cd4702c45e046241a1462d810510c5f6971765",
+      "anatomy-fracture-pelvis-belt.mjs": "669f3d01e8af3b75c1c7349344e16d5e2e8d960db9592832bdc9f9d210eb5eee",
+      "anatomy-fracture-pelvis-pin.mjs": "f036ad6cd84252be32dd56aeea7707044ff7c4f9f2ba59408f00d5c325accd94",
+      "anatomy-fracture-pelvis-frame.mjs": "3b0d2e20e4f2487de4b4fd590c4dfe81ff7a06a4b2efa692a3a885e5af4420f8",
+      "anatomy-transport.mjs": "e09c69d7eb26518c25f2bb3f9359e6ffc6c2b4361e5a8bb6f2588d99951fdf97"
+    },
+    "policies": [
+      {
+        "name": "plateau-known.json",
+        "sha256": "b02414155ee7fa8b93bb0af1acd000e5719f50632607c43aa772c79be3df4504",
+        "count": 62,
+        "changed": [
+          "anatomy-fracture-rig.mjs",
+          "anatomy-fracture-bone.mjs",
+          "anatomy-fracture-pocket.mjs",
+          "anatomy-fracture-screws.mjs",
+          "anatomy-fracture-window.mjs",
+          "anatomy-fracture-clamp.mjs",
+          "anatomy-fracture-elevation.mjs",
+          "anatomy-fracture-plate.mjs",
+          "anatomy-fracture-plating.mjs"
+        ]
+      },
+      {
+        "name": "plateau-review.json",
+        "sha256": "bd65332be6dde8c0d8e2f88ce18d1ae7375427b327d0be675e14df814384cb70",
+        "count": 62,
+        "changed": [
+          "anatomy-fracture-rig.mjs",
+          "anatomy-fracture-bone.mjs",
+          "anatomy-fracture-pocket.mjs",
+          "anatomy-fracture-screws.mjs",
+          "anatomy-fracture-window.mjs",
+          "anatomy-fracture-clamp.mjs",
+          "anatomy-fracture-elevation.mjs",
+          "anatomy-fracture-plate.mjs",
+          "anatomy-fracture-plating.mjs"
+        ]
+      }
+    ],
+    "sampleStreamSha256": "1ff9e2c320075548ca5e8bd5b94c8961f06a9b65e5a77dc90500210db5f4aed4",
+    "presentationSha256": {
+      "anatomy-exposure.mjs": "a70a18e0ec90a4c5a0281cf8384250cd69f8ea360ff972552e82ddb64bdf4c35",
+      "anatomy-fracture-film.mjs": "61c1253dc54def5916aded778a677899edc057632a1bcd022a72bdce6dbd804b",
+      "anatomy-fracture-labels.mjs": "8f9a5bf9a5e6aa55c9410c8183388d1ebf424f7c17aadb611ccd8580d5140881",
+      "anatomy-fracture-stage.mjs": "63dbe5401630bf3fa18991e843051a5c2b5a95ff313a67c7fd4318303218da26",
+      "anatomy-player.mjs": "c76af8202c184cba185d5e7449923aa42a1ff44f80b2cf1d73faacce1f6f4206",
+      "anatomy-stage.mjs": "49701ab0cac8fe5c9b7a8cd09c98925f6436a0a56d451043f015a78194ab86f2",
+      "anatomy-viewer.mjs": "96f777719205d012a3f29c79f5bf2e9e4bba63052f100dd96774b82779190b92"
+    },
+    "ruleComparison": {
+      "times": 222,
+      "rules": 124,
+      "identical": true,
+      "method": "本轮加载原版 plateau-known.json 与 plateau-review.json。两份规则内的旧模块散列与现版有九处不同，名称记录在 changed。对现版运行 plateau_rules.py，逐项确认两份规则及额外时刻与原版完全相同。现版模块散列见 modulesSha256 及 presentationSha256。"
+    }
+  },
+  "rerun": "按 scripts/anatomy/fractures/README.txt 使用 --id fx-tibial-plateau-plate --hz 24 --all-faces 及原 case-data/plateau-known.json、plateau-review.json。加密检查使用 --shots 1,8-13,22 --hz 120。以 case-data/plateau_rules.py --prefix <临时目录>/plateau 对照两份原版的规则与时刻。可见性以 node case-data/plateau-motion.mjs <仓库目录> <分镜文件> <known 规则文件> <review 规则文件> 回放。",
+  "raw": {
+    "contextSha256": "6c9aa6b90d33a76ae8c939c53bdc65121bd8012e80d7521727a26c592ea81ebb",
+    "overlaySha256": "22125bc97796eab9c9cfc44ef777d4bb02b634ed67158ff23c6665d8cf225d03",
+    "pairs": {
+      "UM1/UM2": 0,
+      "UM1/UM3": 0,
+      "UM1/UM4": 0,
+      "UM1/UM7": 0,
+      "UM1/UM8": 0,
+      "UM2/UM3": 0,
+      "UM2/UM4": 0,
+      "UM2/UM7": 405,
+      "UM2/UM8": 0,
+      "UM3/UM4": 0,
+      "UM3/UM7": 0,
+      "UM3/UM8": 0,
+      "UM4/UM7": 0,
+      "UM4/UM8": 0,
+      "UM7/UM8": 729
+    },
+    "projectionOnly": [
+      "UM7"
+    ],
+    "facePairsSha256": {
+      "UM2/UM7": "6275971621671a1fc631d58bb511994f775bcca35ced72d4247b3cab25c7c1a5",
+      "UM7/UM8": "e892873a37fa6516339878cec7adca7afa0a2b2e8598d1da41c31dbe9f5f862a"
+    },
+    "method": "按 #248 来源摘要复核 UM1、UM2、UM3、UM4、UM7、UM8 的 15 组原始三角面交集。UM7 仅参与局部透视，保留其数字和面号散列备查。进入三维场景的五组原始表面两两均无相交。"
+  },
+  "plate": {
+    "axes": [
+      {
+        "index": 0,
+        "face": [
+          -96.5,
+          -353.4,
+          -36
+        ],
+        "tip": -28.8,
+        "cortex": [
+          -91.3134354,
+          -23.1635496
+        ],
+        "tipMinusFarX": -5.63645
+      },
+      {
+        "index": 1,
+        "face": [
+          -97.1,
+          -353.4,
+          -26
+        ],
+        "tip": -27,
+        "cortex": [
+          -93.3093309,
+          -21.6504118
+        ],
+        "tipMinusFarX": -5.349588
+      },
+      {
+        "index": 2,
+        "face": [
+          -95.3,
+          -353.4,
+          -16
+        ],
+        "tip": -31,
+        "cortex": [
+          -90.1970846,
+          -25.1270377
+        ],
+        "tipMinusFarX": -5.872962
+      },
+      {
+        "index": 3,
+        "face": [
+          -84.8,
+          -385,
+          -18
+        ],
+        "tip": -40.1,
+        "cortex": [
+          -80.6563877,
+          -41.7725756
+        ],
+        "tipMinusFarX": 1.672576
+      },
+      {
+        "index": 4,
+        "face": [
+          -79.6,
+          -417,
+          -20
+        ],
+        "tip": -44.9,
+        "cortex": [
+          -75.7281753,
+          -46.4551984
+        ],
+        "tipMinusFarX": 1.555198
+      }
+    ],
+    "method": "沿每个孔口的 +X 中心射线，与原始 UM2 三角面求两个交点。记录模型 X 坐标和钉尖减去内侧交点的差值。负值指钉尖位于对侧皮质以内，正值指伸出。该差值不代表医疗建议。",
+    "limits": "前 3 孔仅允许劈裂块入口与两侧劈裂面，干段 2 孔限定两侧皮质。钢板本体、孔壁、驱动器、测深尺、钉帽和夹头均不得穿过骨面或其他装配实体。",
+    "events": 7062
+  },
+  "visibility": {
+    "tibia": {
+      "samples": 2096,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 0,
+      "last": 74.95
+    },
+    "split": {
+      "samples": 2096,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 0,
+      "last": 74.95
+    },
+    "bed": {
+      "samples": 2096,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 0,
+      "last": 74.95
+    },
+    "fibula": {
+      "samples": 2096,
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 0,
+      "last": 74.95
+    },
+    "femur": {
+      "samples": 285,
+      "shots": [
+        1,
+        18,
+        22
+      ],
+      "first": 0,
+      "last": 74.95
+    },
+    "patella": {
+      "samples": 285,
+      "shots": [
+        1,
+        18,
+        22
+      ],
+      "first": 0,
+      "last": 74.95
+    },
+    "meniscus": {
+      "samples": 676,
+      "shots": [
+        1,
+        8,
+        9,
+        10,
+        11,
+        18,
+        22
+      ],
+      "first": 0,
+      "last": 74.95
+    },
+    "graft": {
+      "samples": 1323,
+      "shots": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 28.903333333,
+      "last": 74.95
+    },
+    "reduction-pin": {
+      "samples": 389,
+      "shots": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "first": 31.561666667,
+      "last": 45.599999
+    },
+    "plate-body": {
+      "samples": 1055,
+      "shots": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "first": 38.75,
+      "last": 74.95
+    }
+  },
+  "poseReuse": {
+    "distinctSurfacePoses": 1817,
+    "repeatedConsecutiveSurfacePoses": 228,
+    "method": "按实际几何回放比较可见网格、世界矩阵、变形顶点与激活面区。仅在一对实体的成员与全部几何状态均未变化时复用面号表，接触时间及规则仍逐时刻独立计数。"
+  },
+  "supplement": {
+    "shots": [
+      1,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      22
+    ],
+    "hz": 120,
+    "samples": 3742,
+    "counts": {
+      "expected": 10199,
+      "baseline": 0,
+      "unclassified": 0,
+      "abnormal": 0
+    },
+    "pairSamples": 138748,
+    "elevator": {
+      "events": 281,
+      "first": 24.815,
+      "last": 27.123333333,
+      "peakPairs": 79
+    },
+    "pin": {
+      "events": 4576,
+      "first": 32.636666667,
+      "last": 45.458333333,
+      "peakPairs": 120
+    },
+    "clamp": {
+      "events": 500,
+      "first": 35.91,
+      "last": 37.935,
+      "peakPairs": 34
+    },
+    "graftTriangles": 2640,
+    "note": "另加密检查起止两镜、抬升、植骨、临时穿针、复位、钢板就位和第一孔固定。顶棒球端仅接触岛底，临时穿针通过劈裂块外侧皮质、两段断面、坑缘和抬升岛侧壁。两侧钳尖分别接触外侧劈裂块与胫骨主干。植骨颗粒与填充器、骨片和内固定未检出表面相交。该组次不计入全片。",
+    "sampleStreamSha256": "2d0230236047e4d998875aea73db2a022ae6475dafb385d7caee0c071f755cfc",
+    "shotSamples": {
+      "1": 669,
+      "8": 520,
+      "9": 423,
+      "10": 403,
+      "11": 488,
+      "12": 412,
+      "13": 436,
+      "22": 391
+    },
+    "contactCheckPassed": true,
+    "coverageFailures": [],
+    "rulesOutsideFocusedScope": 71,
+    "selection": "仅选中 1、8 至 13、22 镜。超出所选镜次或涉及未出场实体的规则不作局部必检要求，完整 24 Hz 全片仍要求逐条覆盖。"
+  },
+  "endpointReview": {
+    "priorReportSha256": "cf53317abcc5cd7986d11586ee1af4590b6d507442bc4f274be05563e42f7825",
+    "priorStreamSha256": "aaef3eee567d670a92aecf6cb7431134de78b14db44d72f6b682e60dd6839fa4",
+    "additionalVisibleSamples": {
+      "femur/UM1": 2,
+      "patella/UM4": 2,
+      "meniscus/UM8": 2
+    },
+    "additionalPairSamples": 51,
+    "identical24HzEvents": 10393,
+    "identical24HzFaceSets": 1093,
+    "maxIdentityMatrixError": 0,
+    "secondsAtEachEnd": 0.4,
+    "hz24": {
+      "first": {
+        "first": 0,
+        "last": 0.375,
+        "poses": 10,
+        "parts": {
+          "UM1": {
+            "minOpacity": 0.18,
+            "maxOpacity": 0.18,
+            "poses": 10
+          },
+          "UM4": {
+            "minOpacity": 0.42,
+            "maxOpacity": 0.42,
+            "poses": 10
+          },
+          "UM8": {
+            "minOpacity": 0.38,
+            "maxOpacity": 0.38,
+            "poses": 10
+          }
+        }
+      },
+      "last": {
+        "first": 74.575,
+        "last": 74.95,
+        "poses": 10,
+        "parts": {
+          "UM1": {
+            "minOpacity": 0.18,
+            "maxOpacity": 0.18,
+            "poses": 10
+          },
+          "UM4": {
+            "minOpacity": 0.42,
+            "maxOpacity": 0.42,
+            "poses": 10
+          },
+          "UM8": {
+            "minOpacity": 0.38,
+            "maxOpacity": 0.38,
+            "poses": 10
+          }
+        }
+      }
+    },
+    "hz120": {
+      "first": {
+        "first": 0,
+        "last": 0.4,
+        "poses": 49,
+        "parts": {
+          "UM1": {
+            "minOpacity": 0.18,
+            "maxOpacity": 0.18,
+            "poses": 49
+          },
+          "UM4": {
+            "minOpacity": 0.42,
+            "maxOpacity": 0.42,
+            "poses": 49
+          },
+          "UM8": {
+            "minOpacity": 0.38,
+            "maxOpacity": 0.38,
+            "poses": 49
+          }
+        }
+      },
+      "last": {
+        "first": 74.55,
+        "last": 74.95,
+        "poses": 49,
+        "parts": {
+          "UM1": {
+            "minOpacity": 0.18,
+            "maxOpacity": 0.18,
+            "poses": 49
+          },
+          "UM4": {
+            "minOpacity": 0.42,
+            "maxOpacity": 0.42,
+            "poses": 49
+          },
+          "UM8": {
+            "minOpacity": 0.38,
+            "maxOpacity": 0.38,
+            "poses": 49
+          }
+        }
+      }
+    },
+    "method": "逐个比较首尾各 0.4 秒 UM1、UM4、UM8 的可见性与材质不透明度。三件均保持分镜设定值，所有可见时刻的世界矩阵与单位矩阵一致。对比原版 24 Hz 数据，三件各多首尾两帧，较原版多检查 51 组次。全部事件及完整相交面号集逐项相同。此处只核实体及材质，不判定屏幕构图或遮挡。"
+  }
+}
