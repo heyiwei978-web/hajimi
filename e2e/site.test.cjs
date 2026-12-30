@@ -4309,12 +4309,43 @@ test('orthopedic exam shows full editable tibial plateau text on selection and i
   }
 });
 
+// The local build serves the same paths as the production proxy. Verify each
+// file as binary data instead of navigating to a download as a document.
+test('all 40 anatomy resource routes deliver the registered bytes in the local build',async()=>{
+  const {checkAnatomyRoutes}=await import('../scripts/anatomy-delivery.mjs');
+  const {modelInventory}=await import('../scripts/anatomy-models.mjs');
+  const models=modelInventory();
+  const paths=checkAnatomyRoutes(config).map(rule=>rule.source);
+  assert.equal(paths.length,40);
+  const {page,context,errors}=await pageFor(390);
+  try{
+    await page.goto(base+'/study');
+    const delivered=await page.evaluate(async routes=>{
+      const result=[];
+      for(const route of routes){
+        const response=await fetch(route,{mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+        if(response.status!==200)throw new Error('Model did not load '+route);
+        const data=await response.arrayBuffer();
+        const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+        result.push({route,bytes:data.byteLength,sha256:Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')});
+      }
+      return result;
+    },paths);
+    assert.deepEqual(delivered,Array.from(models.values(),({name,bytes,sha256})=>({route:'/assets/'+name,bytes,sha256})));
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+
 // 每个页面在手机和平板宽度下都不能左右滚动，也不能有内容超出屏幕被切掉。
 // 页面清单取自 vercel.json 的路由，新增页面会自动纳入；另加几个由脚本渲染的子页面，等到对应内容出现再检查。
 // 三种宽度各开一个浏览器上下文同时检查：时间几乎都花在等每页网络静下来（networkidle），
 // 同时跑不改变检查内容，只是更快；CI 作业有时间上限（见 .github/workflows/security-smoke.yml）。
 test('every page fits phone and tablet widths: no sideways scrolling and nothing cut off at the edges',async()=>{
-  const pages=[...new Map(config.rewrites.filter(rule=>!/[:*]|.\/$/.test(rule.source)).map(rule=>[rule.destination,[rule.source]])).values()];
+  const {checkAnatomyRoutes}=await import('../scripts/anatomy-delivery.mjs');
+  const binary=new Set(checkAnatomyRoutes(config).map(rule=>rule.source));
+  const documents=config.rewrites.filter(rule=>!binary.has(rule.source));
+  assert.ok(documents.every(rule=>rule.destination.startsWith('/')&&rule.destination.endsWith('.html')));
+  const pages=[...new Map(documents.filter(rule=>!/[:*]|.\/$/.test(rule.source)).map(rule=>[rule.destination,[rule.source]])).values()];
   pages.push(['/anatomy', '#parts button'], ['/404.html'],['/bl/guke','.ortho-disease-card'],['/bl/guke/TKA','#caseWorkspace .record-book-section'],
     ['/classification/guke/femoral-neck','#class-types'],['/pathway?p=tha','#dynamicPathway .pathway-title-card'],
     ['/ecg/atlas'],['/search?q=房颤','section[aria-labelledby="site-search-ecg"] .site-search-hit']);
