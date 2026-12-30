@@ -67,6 +67,13 @@ class RefinedTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unsafe"):
             displacement(replace(self.task, fixed_original=True), self.a, base, q)
 
+    def test_limited_travel_is_separate_after_float_storage(self):
+        q, info = refine(replace(self.task, slope=.4), self.parts, self.scene, self.scene)
+        self.assertLess(max(abs(x - 1.) for x in info["stretch"]), .17)
+        self.assertGreater(edge_gap(q, self.b), .01)
+        self.assertIsNone(intersect(Sheet(q), Sheet(self.b)))
+        np.testing.assert_array_equal(q.vertices, stored(q.vertices))
+
     def test_do_not_edit_a_second_fragment_in_the_same_label(self):
         other = trimesh.util.concatenate([self.a, sphere(50.)])
         with self.assertRaisesRegex(ValueError, "Invalid"):

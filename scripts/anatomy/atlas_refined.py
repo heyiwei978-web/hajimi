@@ -13,6 +13,7 @@ from scipy.spatial import cKDTree
 from atlas_geometry import mesh
 from atlas_relax import Sheet, intersect, self_count, solid, stored, to_mesh
 from atlas_review import edge_gap
+from atlas_surface_limits import MAX_STEP, limited
 from atlas_tubes import nested, normals, plausible, unit
 from atlas_vascular_fit import neighbours
 
@@ -30,6 +31,7 @@ class Refined:
     protect: str = ""
     gap: float = 0.
     fixed_original: bool = True
+    slope: float = 0.
 
 
 def split(vertices, faces, parent, selected):
@@ -97,7 +99,7 @@ def graded(body, center, margin, precision):
 
 def setup(task, a, b):
     if (not .2 <= task.precision <= 1.5 or not .1 <= task.plateau < task.radius <= task.margin <= 3.
-            or not 0 < task.step <= .18 or type(task.fixed_original) is not bool
+            or not 0 < task.step <= MAX_STEP or type(task.fixed_original) is not bool
             or not (a.is_volume and b.is_volume) or a.body_count != 1 or self_count(a) or self_count(b)):
         raise ValueError("Invalid local refinement")
     hits = intersect(Sheet(a), Sheet(b))
@@ -161,7 +163,9 @@ def refine(task, parts, source, scene):
     locked = np.unique(base.faces[[i for pairs in links.values() for i, _ in pairs]])
     distance = np.linalg.norm(v - center, axis=1)
     weight = np.clip((task.radius - distance) / (task.radius - task.plateau), 0., 1.)
-    if len(locked):
+    if task.slope:
+        weight[locked] = 0.
+    elif len(locked):
         reserve = cKDTree(v[locked]).query(v)[0]
         weight *= np.clip(reserve / (.35 * task.radius), 0., 1.)
     if task.fixed_original:
@@ -186,6 +190,8 @@ def refine(task, parts, source, scene):
     elif task.gap:
         raise ValueError("Missing refinement guide")
     weight = weight * weight * (3. - 2. * weight)
+    if task.slope:
+        weight = limited(v, base.faces, weight, direction, task.slope)
     q = mesh(stored(v + weight[:, None] * direction * task.step), base.faces)
     displacement(task, a, base, q)
     if (not np.array_equal(q.vertices[locked], stored(v[locked]))
