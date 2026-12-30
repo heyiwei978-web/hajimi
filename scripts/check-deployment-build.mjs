@@ -1,5 +1,7 @@
 import {existsSync, lstatSync, readFileSync, readdirSync} from 'node:fs';
 import {basename, join, relative, sep} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {listAtlasAssets, normalizeAtlasAssetBaseUrl} from './atlas-assets.mjs';
 import {checkAnatomyRoutes, verifyAnatomyRelease} from './anatomy-delivery.mjs';
@@ -20,11 +22,20 @@ function checkAtlas(page, base, names, read) {
   const expected = new Set(names.map(name => base + '/' + name));
   const seen = new Set();
   for (const limb of ['upper', 'lower']) {
-    const pattern = new RegExp('<meta name="' + limb + '-atlas-index" content="/(assets/' + limb + '-atlas-[a-f0-9]{12}\\.json)">', 'g');
+    const pattern = new RegExp('<meta name="' + limb + '-atlas-index" content="/(assets/' + limb + '-atlas-[a-f0-9]{12}\\.json(?:\\.gz)?)">', 'g');
     const indexes = [...page.matchAll(pattern)];
     if (indexes.length !== 1) throw new DeploymentError('Missing or duplicate atlas index for ' + limb);
     let cards;
-    try { cards = JSON.parse(read(indexes[0][1])).cards; }
+    try {
+      const file = indexes[0][1];
+      let content = read(file);
+      if (file.endsWith('.gz')) {
+        content = gunzipSync(content, {maxOutputLength: 2_000_000});
+        const key = createHash('sha256').update(content).digest('hex').slice(0, 12);
+        if (!file.endsWith('-' + key + '.json.gz')) throw new Error('Catalog digest mismatch');
+      }
+      cards = JSON.parse(content).cards;
+    }
     catch { throw new DeploymentError('Unreadable atlas index for ' + limb); }
     if (!Array.isArray(cards) || !cards.length) throw new DeploymentError('Empty atlas index for ' + limb);
     for (const card of cards) {
@@ -91,7 +102,7 @@ function inspectDist() {
     baseUrl: process.env.ATLAS_ASSET_BASE_URL,
     names: listAtlasAssets().map(a => a.name), sizes,
     routes: deploymentPages(config),
-    read: file => readFileSync(join(dir, file), 'utf8')
+    read: file => readFileSync(join(dir, file), file.endsWith('.gz') ? null : 'utf8')
   });
 }
 

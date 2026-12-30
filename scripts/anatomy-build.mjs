@@ -50,8 +50,32 @@ function publishViewer(emit) {
   return {viewer, player};
 }
 
+// Each run packs its first pixel and a seven-bit label. Differences are per
+// plane, so no pixel or label is rounded and the first run stays absolute.
+function sagittalDeltas(bytes, spl) {
+  const {planes, ...header} = JSON.parse(bytes);
+  const labels = new Set([0, ...spl.parts.map(part => part.label)]);
+  if (header.notice !== spl.notice || header.width !== 512 || header.height !== 119 ||
+      header.spacingMm !== spl.labelSpacingMm[0] || planes.length !== 87 ||
+      JSON.stringify(header.columns) !== JSON.stringify(spl.sagittal.columns)) {
+    throw new Error('Invalid SPL sagittal metadata');
+  }
+  const planeDeltas = planes.map(plane => {
+    if (!plane.length) throw new Error('Empty SPL sagittal plane');
+    return plane.map((run, i) => {
+      const previous = i ? plane[i - 1] : 0;
+      if (!Number.isSafeInteger(run) || run < 0 || run >= header.width * header.height * 128 ||
+          !labels.has(run & 127) || (i ? (run >> 7) <= (previous >> 7) : (run >> 7) !== 0)) {
+        throw new Error('Invalid SPL sagittal run');
+      }
+      return run - previous;
+    });
+  });
+  return Buffer.from(JSON.stringify({...header, planeDeltas}));
+}
+
 // The independent SPL atlas has its own label namespace and paired levels of detail.
-function publishKnee(emit) {
+function publishKnee(emit, externalModels) {
   const root = '../content/anatomy/spl/';
   const spl = JSON.parse(read(root + 'manifest.json'));
   const notice = read(root + 'NOTICE.txt');
@@ -68,6 +92,13 @@ function publishKnee(emit) {
     if (bytes.length !== entry.bytes || digest(bytes) !== entry.sha256 ||
         (name.endsWith('.gz') && digest(gunzipSync(bytes)) !== entry.glbSha256)) {
       throw new Error('SPL digest mismatch: ' + name);
+    }
+    if (externalModels && name === 'sagittal.json') {
+      const packed = sagittalDeltas(bytes, spl);
+      const url = emit('spl-' + name, packed);
+      const codec = 'spl-run-delta-v1';
+      entry.transport = {url, bytes: packed.length, sha256: digest(packed), codec};
+      return {url, bytes: packed.length, transportSha256: entry.transport.sha256, codec};
     }
     entry.url = emit('spl-' + name, bytes);
     return {url: entry.url, bytes: entry.bytes, glbBytes: entry.glbBytes};
@@ -285,7 +316,7 @@ export function publishAnatomy(directory, {externalModels = false} = {}) {
     ({id, representation, en, zh, side, region, layer, key,
       elements: sources.length === 1 ? sources[0].element : sources.length + ' 个元素'}));
   for (const model of Object.values(detail.models)) model.fine = true;
-  const knee = publishKnee(emit);
+  const knee = publishKnee(emit, externalModels);
   const context = publishContext(emit);
   const plates = JSON.parse(read('../content/anatomy/plates.json'));
   if (plates.review !== 'pending' || plates.plates.some(p =>

@@ -143,8 +143,8 @@ export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_
   if (clinical) writeNoteCases(directory, manifest, clinical.publication);
   const ecg=compileEcg(directory);
   publishPatellaCards(directory,{assetBaseUrl});
-  publishLimbAtlas(directory,'lower',{assetBaseUrl});
-  publishLimbAtlas(directory,'upper',{assetBaseUrl});
+  publishLimbAtlas(directory,'lower',{assetBaseUrl,compress:externalModels});
+  publishLimbAtlas(directory,'upper',{assetBaseUrl,compress:externalModels});
   // Written before asset versioning so /search and /materials/library pick up content-hashed URLs.
   const search=writeSiteSearch(directory,manifest,clinical?.publication.published);
   writeDiseases(directory);

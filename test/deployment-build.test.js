@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
 import {checkDeployment} from '../scripts/check-deployment-build.mjs';
 
 const base = 'https://atlas.example.test/atlas';
@@ -33,6 +35,32 @@ test('complete paused external build at the exact budget passes, then one more b
   assert.deepEqual(run(), {bytes: 10444341, files: sizes.size, images: 4, references: 5});
   sizes.set('unrelated/file.dat', padding + 1);
   assert.throws(run, /budget.*10444342.*10444341/);
+});
+
+test('compressed external indexes still require all images, intact data and a matching digest', () => {
+  const {data, sizes, run} = fixture();
+  function pack(limb, json) {
+    const hash = createHash('sha256').update(json).digest('hex').slice(0, 12);
+    const file = 'assets/' + limb + '-atlas-' + hash + '.json.gz';
+    data[file] = gzipSync(json);
+    data['classification.html'] = data['classification.html'].replace(index(limb), file);
+    sizes.delete(index(limb));
+    sizes.set(file, data[file].length);
+    return file;
+  }
+  const file = pack('upper', data[index('upper')]);
+  pack('lower', data[index('lower')]);
+  assert.equal(run().references, 5);
+  data[file] = data[file].subarray(0, -1);
+  assert.throws(run, /Unreadable atlas/);
+  data[file] = gzipSync(data[index('lower')]);
+  assert.throws(run, /Unreadable atlas/);
+  const other = fixture();
+  const bad = card('unknown', 'arm-thumb');
+  const badName = 'assets/upper-atlas-' + createHash('sha256').update(bad).digest('hex').slice(0, 12) + '.json.gz';
+  other.data[badName] = gzipSync(bad);
+  other.data['classification.html'] = other.data['classification.html'].replace(index('upper'), badName);
+  assert.throws(other.run, /Unknown or duplicate atlas/);
 });
 
 test('reject missing routes, empty critical pages and reintroduced template assets', () => {

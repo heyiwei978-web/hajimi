@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,readdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {mkdtempSync,readdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -62,6 +63,31 @@ test('external mode: patella data-src points at R2 and dist gets no jpgs',()=>{
   const sources=[...html.matchAll(/data-src="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(sources.length,PATELLA_CARDS.length);
   assert.ok(sources.every(src=>new RegExp('^'+BASE.replaceAll('.','\\.')+'/patella-\\d\\d-[a-f0-9]{12}\\.jpg$').test(src)));
+});
+
+test('both limb indexes and all 17 dossier subsets survive gzip without a single byte changed',t=>{
+  const builds=[false,true].map(compress=>{
+    const dir=tempDir();
+    t.after(()=>rmSync(dir,{recursive:true,force:true}));
+    const page=new URL('classification.html',dir);
+    const html=['upper','lower'].map(limb=>'<meta name="'+limb+'-atlas-index" content="">').join('\n');
+    writeFileSync(page,html);
+    for(const limb of ['lower','upper'])publishLimbAtlas(dir,limb,{assetBaseUrl:BASE,compress});
+    const assets=new URL('assets/',dir);
+    const files=readdirSync(assets);
+    return {files,html:readFileSync(page,'utf8'),get:name=>readFileSync(new URL(name,assets))};
+  });
+  const [plain,packed]=builds;
+  assert.equal(plain.files.length,19);
+  assert.equal(packed.files.length,20);
+  const decoder=packed.files.find(name=>/^atlas-inflate-[a-f0-9]{12}\.js$/.test(name));
+  assert.ok(decoder && packed.html.includes('/assets/'+decoder));
+  assert.equal(packed.html.match(/name="atlas-inflate"/g).length,1);
+  assert.match(packed.get(decoder).toString(),/Copyright \(c\) 2023 Arjun Barrett/);
+  for(const file of plain.files){
+    assert.ok(packed.html.includes('/assets/'+file+'.gz"'));
+    assert.deepEqual(gunzipSync(packed.get(file+'.gz')),plain.get(file),file);
+  }
 });
 
 test('local mode unchanged: patella cards copied into dist/assets',()=>{

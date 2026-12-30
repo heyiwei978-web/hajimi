@@ -715,9 +715,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   }
   async function show(next, layers, signal, sectionRequested, teaching) {
     if (sectionRequested && !cutaway) {
-      const response = await fetch(next.sagittal.url, {signal});
-      if (!response.ok) throw new Error('Section unavailable');
-      const data = await response.json();
+      const data = await readSagittal(next.sagittal, signal);
       signal.throwIfAborted();
       cutaway = makeSection(data);
       scene.add(cutaway.sheet);
@@ -893,8 +891,7 @@ export function geometryLoader() {
   return new GLTFLoader(manager);
 }
 
-export async function readBytes(asset, signal) {
-  const name = /^\/assets\/anatomy-[a-z0-9-]+-([a-f0-9]{16})\.(?:glb(?:\.pack\.gz|\.gz)?|bin\.gz)$/.exec(asset.url);
+async function verifiedBytes(asset, signal, name) {
   if (!name || !/^[a-f0-9]{64}$/.test(asset.transportSha256) ||
       asset.transportSha256.slice(0, 16) !== name[1] ||
       !Number.isSafeInteger(asset.bytes) || asset.bytes <= 0 || asset.bytes > 8_000_000) {
@@ -921,11 +918,35 @@ export async function readBytes(asset, signal) {
     reader.releaseLock();
   }
   if (offset !== asset.bytes) throw new Error('Invalid anatomy model bytes');
-  let bytes = data.buffer;
+  const bytes = data.buffer;
   // Verify the exact transport before passing any geometry to the decoder.
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   const hex = Array.from(digest, n => n.toString(16).padStart(2, '0')).join('');
   if (hex !== asset.transportSha256) throw new Error('Invalid anatomy model bytes');
+  return bytes;
+}
+
+export async function readSagittal(asset, signal) {
+  if (asset.codec === undefined) {
+    const response = await fetch(asset.url, {signal});
+    if (!response.ok) throw new Error('Section unavailable');
+    return response.json();
+  }
+  if (asset.codec !== 'spl-run-delta-v1') throw new Error('Unknown SPL sagittal codec');
+  const name = /^\/assets\/anatomy-spl-sagittal-([a-f0-9]{16})\.json$/.exec(asset.url);
+  const bytes = await verifiedBytes(asset, signal, name);
+  signal.throwIfAborted();
+  const {planeDeltas, ...grid} = JSON.parse(new TextDecoder().decode(bytes));
+  grid.planes = planeDeltas.map(deltas => {
+    let run = 0;
+    return deltas.map(delta => (run += delta));
+  });
+  return grid;
+}
+
+export async function readBytes(asset, signal) {
+  const name = /^\/assets\/anatomy-[a-z0-9-]+-([a-f0-9]{16})\.(?:glb(?:\.pack\.gz|\.gz)?|bin\.gz)$/.exec(asset.url);
+  let bytes = await verifiedBytes(asset, signal, name);
   if (new DataView(bytes).getUint16(0) === 0x1f8b) {
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     bytes = await new Response(stream).arrayBuffer();
