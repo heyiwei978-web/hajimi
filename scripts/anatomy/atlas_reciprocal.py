@@ -4,17 +4,12 @@ from pathlib import Path
 
 import numpy as np
 
+from atlas_coincident import flat_mask
 from atlas_geometry import BASE, KINDS, tests, write_json, write_rows
 from atlas_recheck import RELEASES, load_trial, read
 from atlas_relax import Sheet, intersect
 from atlas_review import exported
 from atlas_source import digest
-
-
-def flat_mask(m):
-    """Only exact zero area in the stored coordinates. No size threshold."""
-    a, b, c = m.triangles.transpose(1, 0, 2)
-    return np.all(np.cross(b - a, c - a) == 0., axis=1)
 
 
 def classify(first, reverse, flat_a, flat_b):
@@ -34,7 +29,8 @@ def classify(first, reverse, flat_a, flat_b):
 
 
 def census(parts, meshes):
-    surfaces, degenerate, summaries, records = {}, {}, {}, {}
+    surfaces, summaries, records = {}, {}, {}
+    degenerate = {k: flat_mask(m) for k, m in meshes.items()}
     for name, pairs in zip(KINDS, tests(parts, meshes), strict=True):
         tested = front = back = regular = forward_faces = reverse_faces = 0
         for a, b in pairs:
@@ -42,7 +38,6 @@ def census(parts, meshes):
             for k in (a, b):
                 if k not in surfaces:
                     surfaces[k] = Sheet(meshes[k])
-                    degenerate[k] = flat_mask(meshes[k])
             x, y = surfaces[a], surfaces[b]
             if (x.hi < y.lo).any() or (x.lo > y.hi).any():
                 continue
@@ -77,7 +72,12 @@ def compare(snapshots, report):
             p for p in pairs.values() if p["flat"] or p["reverseFlat"]])
     before = snapshots["baseline"][1]
     current = snapshots["candidate"][1]
-    if set(before) - set(current) != fixed or set(current) - set(before):
+    # A reverse-only contact caused solely by an exact degenerate pair
+    # can vanish with that edge. It must never be counted as a repair.
+    removed = set(before) - set(current)
+    artifacts = {k for k in removed if before[k]["forward"] == 0 and not before[k]["regular"]
+                 and before[k]["reverse"] == before[k]["reverseFlat"] > 0}
+    if removed - artifacts != fixed or set(current) - set(before):
         raise ValueError("Unverified reverse-direction change")
     for item in report["pairs"]:
         key = (item["a"], item["b"])

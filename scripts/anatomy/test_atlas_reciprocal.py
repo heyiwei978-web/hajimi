@@ -25,6 +25,17 @@ class ReciprocalTests(unittest.TestCase):
         self.assertEqual(classify(x, other, a, b)["disagreement"], 2)
         self.assertEqual(classify(None, y, a, b)["reverseRegular"], 1)
 
+    def test_vanished_reverse_only_degeneracy_never_counts_as_separation(self):
+        flat = dict(forward=0, reverse=3, regular=0, flat=0, reverseFlat=3)
+        snapshots = {"baseline": ({}, {("a", "b"): flat}, {"a": [1, 2]}), "candidate": ({}, {}, {})}
+        report = dict(metrics={}, repairs=[], pairs=[])
+        self.assertEqual(len(compare(snapshots, report)["baseline"]["exceptions"]), 1)
+        with self.assertRaises(ValueError):
+            compare(snapshots, dict(report, repairs=[dict(a="a", b="b")]))
+        flat["reverseFlat"] = 2
+        with self.assertRaises(ValueError):
+            compare(snapshots, report)
+
     def test_separation_requires_two_directions_and_a_real_baseline(self):
         meta = {k: dict(layer="muscle") for k in "ab"}
         before = census(meta, {"a":ball(0.), "b":ball(3.8)})

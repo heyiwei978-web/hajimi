@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from atlas_clearance import Clearance, fit
+from atlas_coincident import CoincidentEdge, collapse
 from atlas_component_cut import ComponentCut, clip
 from atlas_coplanar import Retreat, retreat
 from atlas_geometry import BASE, mesh, write_json
@@ -27,7 +28,8 @@ from convert import encode_glb
 RELEASES = {"4.0": ROOT, "3.0": ROOT / "comparison"}
 METHODS = {"clearance": Clearance, "recovery": Recovery, "grazing": Grazing,
            "offset": Offset, "component": ComponentCut, "paired": PairedGrazing,
-           "retreat": Retreat, "refined": Refined, "partial": Partial, "local": LocalClearance}
+           "retreat": Retreat, "refined": Refined, "partial": Partial, "local": LocalClearance,
+           "coincident": CoincidentEdge}
 
 
 def selection(spec, version):
@@ -80,6 +82,11 @@ def process(rules, parts, raw, models):
             update = {k: obj}
         elif isinstance(task, LocalClearance):
             obj, details = apply_local(task, parts, scene)
+            update = {k: obj}
+        elif isinstance(task, CoincidentEdge):
+            if parts[k]["layer"] != "muscle":
+                raise ValueError("Protected layer " + k)
+            obj, details = collapse(scene[k], task.faces)
             update = {k: obj}
         elif isinstance(task, ComponentCut):
             obj, details = clip(task, parts, raw, scene)
