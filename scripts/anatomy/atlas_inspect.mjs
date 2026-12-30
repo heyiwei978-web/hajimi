@@ -41,7 +41,7 @@ function swatch(hex) {
 
 let viewer, tab, active, choice, view, context, pending, ids = [], selected, solo = false, oriented;
 let hidden = new Set(), opacity = new Map(), results = [], points, localized = null, ready = false;
-let listButtons = new Map(), ticket = 0;
+let listButtons = new Map(), ticket = 0, fullExtent, regionalExtent;
 const isSmall = () => matchMedia('(max-width:980px)').matches;
 const info = k => refParts.get(k) || byId.get(k);
 const zh = k => info(k).zh;
@@ -366,7 +366,7 @@ function indexFragmentCases(item,spine) {
   add('source',group,key,item.zh+' · 原小分量',
     fmt(item.fragments.components)+' 个分量 · '+fmt(item.fragments.faces)+' 面',[item.id],
     {kind:'spinePart',choices:['fragments','original','principal'],audit,options,orientation:'lateral',
-      fragmentOverview:true,focus:[largest.id],note:'当前聚焦表面积最大的分量。可从列表逐片查看。'+common,
+      fragmentOverview:true,focus:[largest.id],note:'可在最大片和全组间切换，也可从列表逐片查看。'+common,
       url:spine.sources.cauda});
   for (const p of ordered) {
     const title=item.zh+' · 小分量 '+p.component;
@@ -567,7 +567,11 @@ function renderIds(parts, mode) {
       || mode==='boneAfter' && bonePacks.has(k)) ? ['TRY-'+k] : [k]);
 }
 function frame(nodes) {
-  const bounds = nodes.flatMap(k=>byId.get(k).bounds);
+  // Include every comparison surface so a mode change keeps the same camera.
+  const bounds = nodes.flatMap(k=>{
+    const part=byId.get(k);
+    return part.spinal ? Object.values(part.spinal).flatMap(v=>v.bounds) : part.bounds;
+  });
   const lo = [0,1,2].map(i=>Math.min(...bounds.map(x=>x[i])));
   const hi = [0,1,2].map(i=>Math.max(...bounds.map(x=>x[i])));
   const [x,y,z] = lo.map((n,i)=>hi[i]-n);
@@ -622,7 +626,13 @@ async function choose(r, mode, keep = false) {
   ids = renderIds(parts,choice);
   if (!keep) {
     hidden.clear(); opacity.clear(); selected = undefined; solo = false; localized = null;
-    context = frame(renderIds(r.focus || [...r.parts,...(r.other || [])],'display'));
+    fullExtent=frame(renderIds([...r.parts,...(r.other || [])],'display'));
+    regionalExtent=r.focus ? frame(renderIds(r.focus,'display')) : fullExtent;
+    // A full cord can dwarf a single vertebra. Start with the local area in
+    // that case, but retain a full view for the lumbar and column scenes.
+    const wide=r.kind==='spineRegion' && fullExtent.height<=1.5*regionalExtent.height
+      && fullExtent.width<=1.5*regionalExtent.width;
+    context=wide?fullExtent:regionalExtent;
     if (r.kind==='neckWindow') context.width *= isSmall() ? 1.22 : 1.07;
     for (const k of [...r.parts,...(r.other || [])]) {
       for (const id of renderIds([k],'display')) {
@@ -689,25 +699,38 @@ async function choose(r, mode, keep = false) {
 function orient(direction) {
   if (!ready) return;
   localized = null;
-  if (active.fragmentOverview) $('locate').textContent='查看全部小片';
-  Object.assign(view,context);
+  updateLocator();
+  let box=context;
+  if (active.kind.startsWith('spine') && ['top','free'].includes(direction)) {
+    const side=direction==='free'?Math.hypot(context.width,context.height):context.width;
+    box={...context,width:side,height:side};
+  }
+  Object.assign(view,box);
   oriented = direction;
   const isRight = ids.some(id => byId.get(id).side==='right' || zh(id).startsWith('右'));
-  viewer.orient(direction,isRight?'right':'left',undefined,context);
+  viewer.orient(direction,isRight?'right':'left',undefined,box);
   for (const b of $('directions').children) press(b, b.dataset.dir===direction);
 }
+function updateLocator() {
+  const group=active.kind==='spineRegion', fragments=active.fragmentOverview;
+  const all=context===fullExtent;
+  $('locate').hidden = !group && !fragments && !points?.length;
+  $('locate').textContent = fragments ? all?'聚焦最大片':'查看全部小片' :
+    group ? all?'聚焦椎骨':'查看全段' : '定位测量处';
+}
+function fitAll() {
+  if (!ready) return;
+  context=fullExtent;
+  orient(oriented || 'free');
+}
 function locate() {
-  if (ready && active.fragmentOverview) {
-    if (localized) orient(oriented || 'free');
-    else {
-      localized=frame(active.parts);
-      Object.assign(view,{width:localized.width,height:localized.height});
-      viewer.orient('free',undefined,undefined,localized);
-    }
-    $('locate').textContent=localized?'聚焦最大片':'查看全部小片';
+  if (!ready) return;
+  if (active.fragmentOverview || active.kind==='spineRegion') {
+    context=context===fullExtent ? regionalExtent : fullExtent;
+    orient(oriented || 'free');
     return;
   }
-  if (!ready || !points?.length) return;
+  if (!points?.length) return;
   const x = measurement(active);
   // Frame both measured locations once. A version swap must not change
   // the view, even if the previous measurement was a single intersection.
@@ -1052,8 +1075,7 @@ function describe() {
     choose(cases.get('heads-'+r.comparison.subject+'-'+r.comparison.bone));
   };
   $('markSwitch').hidden = !points?.length;
-  $('locate').hidden = !r.fragmentOverview && !points?.length;
-  $('locate').textContent = r.fragmentOverview ? localized?'聚焦最大片':'查看全部小片' : '定位测量处';
+  updateLocator();
   $('measurement').setAttribute('visibility','hidden');
 }
 
@@ -1374,7 +1396,7 @@ function bind() {
   $('close').onclick = ()=>$('info').close();
   $('about').onclick = ()=>$('info').showModal();
   for (const b of $('directions').children) b.onclick = ()=>orient(b.dataset.dir);
-  $('fit').onclick = ()=>orient(oriented || 'free');
+  $('fit').onclick = fitAll;
   $('plus').onclick = ()=>ready && viewer.zoom(1.25);
   $('minus').onclick = ()=>ready && viewer.zoom(.8);
   $('locate').onclick = locate;

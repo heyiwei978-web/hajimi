@@ -650,6 +650,18 @@ async function verify(width,height,mobile) {
           await switchTo(scene.id,'cleaned');
           assert.equal(await page.locator('[data-mode="adjusted"]').count(),0);
         }
+        if (scene.id==='spine-lumbar') {
+          const toggle=page.locator('#locate');
+          assert.equal(await toggle.textContent(),'聚焦椎骨');
+          const rect=await neuralPixels(page);
+          assert.ok(rect.count>200 && rect.l>0 && rect.r<rect.w-1 && rect.t>0 && rect.b<rect.h-1);
+          await click('#locate');
+          assert.equal(await toggle.textContent(),'查看全段');
+          await click('#fit');
+          assert.equal(await toggle.textContent(),'聚焦椎骨');
+          await settle();
+          assert.deepEqual(await neuralPixels(page),rect);
+        }
       }
       const measured=audit.comparisons.filter(p=>p.target || p.alternative ||
         p.measurements.adjusted.hits && source.find(m=>m.id===p.b)?.layer==='bone');
