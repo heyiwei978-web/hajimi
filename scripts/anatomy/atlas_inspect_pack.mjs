@@ -5,6 +5,7 @@ import {dirname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {collectBones} from './atlas_bone_pack.mjs';
+import {collectSpine} from './atlas_spine_pack.mjs';
 import {collectNeck} from './atlas_neck_pack.mjs';
 import {collectBranches} from './atlas_branch_pack.mjs';
 import {reviewServer} from './atlas_review_server.mjs';
@@ -408,7 +409,7 @@ export function validateLinks(rows, selection, ref) {
 }
 
 export function build(base, trials, study, evidence, selection, dest, ...folders) {
-  if (![0,3,4,6,9,10].includes(folders.length)) throw new Error('Incomplete vessel folders');
+  if (![0,3,4,6,9,10,12].includes(folders.length)) throw new Error('Incomplete vessel folders');
   if (existsSync(dest) || [base,trials,study,evidence,selection,...folders,resolve(code,'../..')].some(d => under(d,dest))) {
     throw new Error('Specify a new, separate output directory');
   }
@@ -476,8 +477,11 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
     index.shared = shared;
   }
   if (folders.length>=9) {
-    index.bones = collectBones({folders,selection,indexed,variants,branches:index.branches,
+    index.bones = collectBones({folders:folders.slice(0,10),selection,indexed,variants,branches:index.branches,
       extra,validateObject,validateMeasurement});
+  }
+  if (folders.length===12) {
+    index.spine = collectSpine({folders:folders.slice(10),selection,study,ref,extra,validateObject,validateMeasurement});
   }
   extra.set('/inspection.json',Buffer.from(JSON.stringify(index)));
   for (const ext of ['html','css','js']) {
@@ -533,6 +537,13 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
       '同位切面通过调整后的两个最近点，另一个方向指向最近的原重叠分量体积中心。局部视野 12 mm。',
       '缩放同步，标尺以毫米计。切面位置不随显示状态改变。局部几何视图不对应医学影像或标准解剖切面。'
     ] : []),
+    ...(index.spine ? [
+      '“分段”内的脊柱与马尾使用独立 4.3 源，左侧神经按源片提供，未绘制缺段或推断神经根。',
+      '原始全部、原主片、自交修整面和局部位移分开复核。马尾另保留原来的小分量组。',
+      '马尾小分量可逐片切换。两张反向重合面的分量共用首面法线着色，微米标尺仅表示模型坐标换算。',
+      '原始面自交时不计算实体交集。第 5 颈椎、骶骨交会仍待审核，两份骶骨单独查看。',
+      '模式与来源见 site/inspection.json 内的 spine。局部修整与位移均只供形态比较。'
+    ] : []),
     ref.credit, ref.licenseUrl, ref.source + '/tree/' + ref.commit, ref.changes,
     '4.3 各文件的名称、署名、版本、独立分量及文件摘要见 site/inspection.json 中的 ref.models。'
   ].join('\r\n') + '\r\n');
@@ -541,6 +552,6 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === file) {
-  if (![8,11,12,14,17,18].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared [course audit survey [profiles]]]]]');
+  if (![8,11,12,14,17,18,20].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared [course audit survey [profiles [spinal study]]]]]]');
   build(...process.argv.slice(2).map(p => resolve(p)));
 }

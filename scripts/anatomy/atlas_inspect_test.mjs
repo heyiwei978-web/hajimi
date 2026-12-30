@@ -15,6 +15,39 @@ const base = 'http://127.0.0.1:'+server.address().port;
 let browser;
 const errors = [];
 
+// A loaded WebGL scene can still be edge-on or black. Inspect the actual
+// framebuffer, excluding the SVG measurement layer and the neutral background.
+async function neuralPixels(page) {
+  const png=await page.locator('#model').screenshot({animations:'disabled'});
+  return page.evaluate(async b64=>{
+    const raw=Uint8Array.from(atob(b64),x=>x.charCodeAt(0));
+    const frame=await createImageBitmap(new Blob([raw],{type:'image/png'}));
+    const c=new OffscreenCanvas(frame.width,frame.height), ctx=c.getContext('2d');
+    ctx.drawImage(frame,0,0);
+    const rgb=ctx.getImageData(0,0,c.width,c.height).data;
+    let count=0,l=c.width,t=c.height,r=-1,b=-1;
+    for(let i=0;i<rgb.length;i+=4){
+      if(rgb[i]-rgb[i+2]<38 || rgb[i+1]-rgb[i+2]<25 || rgb[i]<66) continue;
+      const x=(i/4)%c.width,y=Math.floor(i/4/c.width);
+      l=Math.min(l,x); r=Math.max(r,x); t=Math.min(t,y); b=Math.max(b,y); count++;
+    }
+    frame.close();
+    return {count,w:c.width,h:c.height,l,t,r,b};
+  },png.toString('base64'));
+}
+
+async function checkPieces(page,items,wait) {
+  for (const part of items.objects) {
+    await page.locator('#component').selectOption(part.id);
+    const state=await wait(part.id,'piece');
+    assert.equal(+state.bytes,items.gzipBytes);
+    const {count,l,t,r,b,w,h}=await neuralPixels(page);
+    assert.ok(count>30 && l>0 && t>0 && r<w-1 && b<h-1,'Invisible or clipped '+part.id);
+    assert.equal(await page.locator('#ruler').getAttribute('visibility'),'visible',part.id);
+  }
+  console.log('Visible neural components',items.objects.length);
+}
+
 async function verify(width,height,mobile) {
   const context = await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:mobile,isMobile:mobile});
   try {
@@ -68,7 +101,7 @@ async function verify(width,height,mobile) {
     assert.equal(models.size,first.parts.length);
     assert.ok([...models].every(url=>url.endsWith('.glb.gz')));
     await click('#about');
-    assert.equal(await page.locator('dialog[open] a').count(),data.neck?6:3);
+    assert.equal(await page.locator('dialog[open] a').count(),(data.neck?6:3)+(data.spine?2:0));
     await click('#close');
     const layers = page.locator('#layers button');
     const count = await layers.count();
@@ -267,11 +300,18 @@ async function verify(width,height,mobile) {
         data.variants[0].trial.models.some(p=>[openPair.a,openPair.b].includes(p.id))?'trial':'display');
       await click('[data-tab="source"]');
       // Two requests from the same event must leave only the last scene active.
-      const last = data.scenes.at(-1);
-      await page.evaluate(()=>{const all = document.querySelectorAll('#list button'); all[1].click(); all[all.length-1].click()});
-      await wait(last.id,'primary');
-      await settle();
-      assert.equal(await page.locator('#title').textContent(),last.zh);
+      const targets = [[data.scenes.at(-1),'primary']];
+      if (data.spine) targets.push([data.spine.scenes.at(-1),'original']);
+      for (const [last,mode] of targets) {
+        await page.evaluate(key=>{
+          const all=document.querySelectorAll('#list button');
+          all[1].click();
+          document.querySelector('#list [data-case="'+key+'"]').click();
+        },last.id);
+        await wait(last.id,mode);
+        await settle();
+        assert.equal(await page.locator('#title').textContent(),last.zh);
+      }
     }
     const guide = data.variants.flatMap(v=>v.vessels).find(x=>x.mode==='protected');
     if (guide) {
@@ -549,6 +589,97 @@ async function verify(width,height,mobile) {
           assert.equal(await visible(),true);
           assert.equal(await page.locator('#viewSlice').isVisible(),false);
           if (r.overlapMm3==null) assert.match(await page.locator('#why').innerText(),/未通过实体检查/);
+        }
+      }
+    }
+    if (data.spine) {
+      const {scenes,models:source,audit}=data.spine;
+      const k=audit.rule.subject;
+      const cauda=source.find(m=>m.id===k);
+      const modes=['original','principal','cleaned','adjusted'];
+      const key='part-'+k;
+      await open(key,'original');
+      for (const mode of modes) {
+        const state=mode==='original'?await wait(key,mode):await switchTo(key,mode);
+        const pack=mode==='adjusted'?audit.pack:cauda.views[mode];
+        assert.equal(+state.bytes,pack.gzipBytes);
+        assert.match(await page.locator('#measures').innerText(),/自交面片对/);
+        assert.ok(models.has(base+'/inspection/'+pack.asset));
+      }
+      const small='fragments-'+k;
+      const pieces=await open(small,'fragments');
+      assert.equal(+pieces.bytes,cauda.views.fragments.gzipBytes);
+      assert.match(await page.locator('#why').innerText(),/小片/);
+      const other=await switchTo(small,'original');
+      assert.equal(+other.bytes,cauda.views.original.gzipBytes);
+      if (audit.pieces) {
+        const {objects,sheets,asset,gzipBytes}=audit.pieces;
+        const horizontal=objects.find(p=>p.bounds[0][1]===p.bounds[1][1] && p.selfIntersections);
+        const sheet=objects.find(p=>sheets.includes(p.id));
+        const component=page.locator('#component');
+        assert.equal(await component.locator('option').count(),objects.length+1);
+        assert.ok(!models.has(base+'/inspection/'+asset));
+        for (const part of [horizontal,sheet,objects.at(-1)]) {
+          await component.selectOption(part.id);
+          const state=await wait(part.id,'piece');
+          assert.equal(+state.packs,1);
+          assert.equal(+state.bytes,gzipBytes);
+          assert.equal(+state.shown,1);
+          assert.ok(models.has(base+'/inspection/'+asset));
+          assert.equal((await scale())[0],'visible');
+          if (part===horizontal) {
+            assert.equal(await page.locator('#superior').getAttribute('aria-pressed'),'true');
+            assert.match((await scale())[2],/μm/);
+          }
+          if (part===sheet) assert.match(await page.locator('#why').innerText(),/首面法线/);
+        }
+        if (mobile) await checkPieces(page,audit.pieces,wait);
+        await component.selectOption(small);
+        await wait(small,'fragments');
+        await click('#locate');
+        await settle();
+        assert.equal((await scale())[0],'visible');
+      }
+      for (const scene of scenes) {
+        const v=await open(scene.id,'original');
+        assert.equal(+v.packs,scene.parts.length);
+        if (scene.parts.includes(k)) {
+          await switchTo(scene.id,'adjusted');
+          assert.match(await page.locator('#measures').innerText(),/最大位移/);
+        } else {
+          await switchTo(scene.id,'cleaned');
+          assert.equal(await page.locator('[data-mode="adjusted"]').count(),0);
+        }
+      }
+      const measured=audit.comparisons.filter(p=>p.target || p.alternative ||
+        p.measurements.adjusted.hits && source.find(m=>m.id===p.b)?.layer==='bone');
+      assert.ok(measured.length>audit.rule.targets.length);
+      for (const p of measured) {
+        const where='spinal-'+p.a+'-'+p.b;
+        await open(where,'cleaned');
+        assert.ok(await visible());
+        await click('#locate');
+        await settle();
+        const before=await scale();
+        if (p.target) {
+          await switchTo(where,'adjusted');
+          await settle();
+          assert.deepEqual(await scale(),before);
+          assert.equal(await page.locator('#markLabel text').textContent(),p.measurements.adjusted.distance.toFixed(6)+' mm');
+          await switchTo(where,'original');
+          assert.match(await page.locator('#measures').innerText(),/未计算/);
+          await switchTo(where,'principal');
+          assert.ok(await visible());
+        }
+        if (p.alternative) assert.match(await page.locator('#why').innerText(),/另一份骶骨/);
+      }
+      if (!mobile) {
+        for (const m of source) {
+          for (const v of Object.values(m.views)) assert.ok(models.has(base+'/inspection/'+v.asset),m.zh+v.view);
+        }
+        for (const p of audit.fixedContacts) {
+          await open('spineExisting-'+p.a+'-'+p.b,'original');
+          assert.equal(await visible(),true);
         }
       }
     }

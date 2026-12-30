@@ -79,6 +79,7 @@ function indexPacks(data, catalog) {
     byId.set(m.node,{...byId.get(m.id), id:m.node, change:m});
   }
   if (data.branches) indexBranchPacks(data.branches);
+  if (data.spine) indexSpinePacks(data.spine);
   if (data.neck) indexNeckPacks(data.neck);
   const conflicts = new Map(data.ref.network.sides.filter(r=>r.projection==='opposite').map(p=>[p.node,p]));
   for (const m of data.ref.models) {
@@ -326,6 +327,90 @@ function indexBoneCases({index,report,profiles},routes) {
   }
 }
 
+const spinePacks=new Map();
+const spinalNames={original:'原始面',principal:'源主片',cleaned:'修整后',adjusted:'避骨后',fragments:'仅小片'};
+function indexSpinePacks(spine) {
+  const {audit}=spine;
+  const fragments=audit.pieces;
+  const display=asset(fragments,fragments.objects.map(p=>p.id),fragments.layer);
+  const owner=spine.models.find(m=>m.id===fragments.id);
+  for (const piece of fragments.objects) {
+    byId.set(piece.id,{...piece,zh:owner.zh+' · 小分量 '+piece.component,en:owner.en,layer:owner.layer,
+      fragment:true,element:owner.element,fma:owner.fma,rep:owner.rep,bounds:piece.bounds.map(v=>v.map(x=>x/1000))});
+    refPacks.set(piece.id,display);
+  }
+  for (const item of spine.models) {
+    const views={...item.views};
+    if (item.id===audit.rule.subject) views.adjusted=audit.pack;
+    const packs={};
+    for (const [mode,m] of Object.entries(views)) packs[mode]=asset(m,[m.node],m.layer);
+    spinePacks.set(item.id,packs);
+    byId.set(item.id,{...item,bounds:views.original.bounds,spinal:views});
+  }
+}
+function spineMode(surfaces,mode) {
+  if (surfaces[mode]) return mode;
+  if (mode==='adjusted' && surfaces.cleaned) return 'cleaned';
+  return 'original';
+}
+function indexFragmentCases(item,spine) {
+  const {audit}=spine;
+  const group='脊柱 · 马尾小分量';
+  const ordered=[...audit.pieces.objects].sort((a,b)=>b.selfIntersections-a.selfIntersections ||
+    b.areaMm2-a.areaMm2 || a.component-b.component);
+  const key='fragments-'+item.id;
+  const common='保留原坐标，按源文件分量编号查看。小片未加入主片修整或避骨，不能据此命名神经根。';
+  const options=[[key,'全部小片 · '+ordered.length+' 个'],...ordered.map(p=>
+    [p.id,'分量 '+p.component+' · '+p.faces+' 面'+(p.selfIntersections?' · 自交 '+p.selfIntersections+' 对':'')])];
+  const largest=ordered.reduce((a,b)=>a.areaMm2>b.areaMm2?a:b);
+  add('source',group,key,item.zh+' · 原小分量',
+    fmt(item.fragments.components)+' 个分量 · '+fmt(item.fragments.faces)+' 面',[item.id],
+    {kind:'spinePart',choices:['fragments','original','principal'],audit,options,orientation:'lateral',
+      fragmentOverview:true,focus:[largest.id],note:'当前聚焦表面积最大的分量。可从列表逐片查看。'+common,
+      url:spine.sources.cauda});
+  for (const p of ordered) {
+    const title=item.zh+' · 小分量 '+p.component;
+    const summary=p.faces+' 面 · '+(p.selfIntersections?'自交 '+p.selfIntersections+' 对':'未见自交');
+    add('source',group,p.id,title,summary,[p.id],{kind:'spineFragment',options,fragment:p,
+      choices:['piece'],orientation:p.bounds[0][1]===p.bounds[1][1]?'top':'quarter',note:common,url:spine.sources.cauda});
+  }
+}
+function indexSpineCases(spine) {
+  const {audit,models,sources}=spine, subject=audit.rule.subject;
+  const choices=parts=>['original','principal','cleaned','adjusted'].filter(k=>parts.some(id=>spinePacks.get(id)?.[k]));
+  const link=ids=>ids.includes(subject)?sources.cauda:sources.spinal;
+  for (const scene of spine.scenes) {
+    const {id,zh:title,parts}=scene;
+    const focus=parts.filter(k=>info(k).layer==='bone');
+    add('source','区域图谱',id,title,'脊柱 · '+parts.length+' 个来源 · 同视角切换',parts,
+      {...scene,kind:'spineRegion',choices:choices(parts),focus,url:link(parts),audit});
+  }
+  for (const p of audit.comparisons) {
+    const {a,b,target,measurements:q}=p;
+    const ids=[a,b], key='spinal-'+a+'-'+b;
+    const close=Math.min(...Object.values(q).map(v=>v.distance))<=2;
+    const label=target?'脊柱 · 腰椎避骨':p.alternative?'脊柱 · 另片骶骨':
+      q.original.hits?'脊柱 · 原有交会':close?'脊柱 · 邻近参照':'脊柱 · 其他测距';
+    const summary=target?fmt(q.cleaned.hits)+' 对面 → '+mm(q.adjusted.distance)+' mm':
+      q.original.hits?fmt(q.original.hits)+' 对面 · '+(p.alternative?'单独对照':'保留交会'):
+      mm(q.original.distance)+' → '+mm(q.adjusted.distance)+' mm';
+    const frameOther=info(b).layer==='bone' && !p.alternative && (target || close);
+    add(target?'repair':q.original.hits?'cross':'source',label,key,zh(a)+' · '+zh(b),summary,ids,
+      {kind:'spinePair',record:p,choices:choices(ids),audit,orientation:'lateral',bone:27,
+        focus:frameOther?[b]:ids,url:link(ids),sites:Object.values(q).flatMap(v=>v.points)});
+  }
+  for (const p of audit.fixedContacts) {
+    pair('cross','脊柱 · 既有血管与新增骨面','spineExisting',p,'cross',fmt(p.hits)+' 对相交面',
+      {choices:['original'],orientation:'lateral',note:'同版源面，未作路径调整。'});
+  }
+  for (const m of models) {
+    const choicesForItem=choices([m.id]);
+    add('find','4.3 · 脊柱','part-'+m.id,m.zh,m.element+' · '+m.en,[m.id],
+      {kind:'spinePart',choices:choicesForItem,audit,note:m.note,url:link([m.id])});
+    if (m.views.fragments) indexFragmentCases(m,spine);
+  }
+}
+
 function indexCases(data,catalog) {
   for (const r of data.scenes) add('source','区域图谱',r.id,r.zh,
     r.region + ' · ' + r.parts.length + ' 个源段' + (r.other ? ' · 可对照' : ''),r.parts,{...r,kind:'region'});
@@ -401,6 +486,7 @@ function indexCases(data,catalog) {
     if (m.mode === 'uncertain') add('source','侧别待核','side-'+m.id,m.zh,m.element+' · '+m.fma,[m.id],
       {kind:'piece',note:'名称未标明侧别，未放入任何一侧的路径。'});
   }
+  if (data.spine) indexSpineCases(data.spine);
   if (data.neck) indexNeckCases(data.neck);
   if (data.shared) indexShared(data);
   if (data.bones) indexBoneCases(data.bones,data.branches?.routes);
@@ -485,14 +571,21 @@ function frame(nodes) {
   const lo = [0,1,2].map(i=>Math.min(...bounds.map(x=>x[i])));
   const hi = [0,1,2].map(i=>Math.max(...bounds.map(x=>x[i])));
   const [x,y,z] = lo.map((n,i)=>hi[i]-n);
+  if (nodes.length===1 && byId.get(nodes[0]).fragment) {
+    const span=Math.max(.000008,Math.hypot(x,y,z)*1.31);
+    return {center:lo.map((n,i)=>(n+hi[i])/2),width:span,height:span};
+  }
   return {center:lo.map((n,i)=>(n+hi[i])/2),width:Math.max(.003,Math.hypot(x,z)*1.08),height:Math.max(.003,y*1.08)};
 }
 function assetFor(id) {
+  const spine=spinePacks.get(id);
+  if (spine) return spine[spineMode(spine,choice)];
   if (id.startsWith('TRY-')) return variants.get(code(id)) || branchVariants.get(code(id)) || bonePacks.get(code(id));
   if (refPacks.has(id)) return refPacks.get(id);
   return base.get((choice==='source'?'source':'display')+id);
 }
 function measurement(r) {
+  if (r.kind==='spinePair') return {...r.record.measurements[choice],a:r.record.a,b:r.record.b};
   if (r.kind==='neckWindow') return r.record[choice];
   if (r.kind==='neckPair' && choice==='whole') return r.all;
   if (r.kind==='heads' && choice!=='direct') return r[choice];
@@ -529,11 +622,11 @@ async function choose(r, mode, keep = false) {
   ids = renderIds(parts,choice);
   if (!keep) {
     hidden.clear(); opacity.clear(); selected = undefined; solo = false; localized = null;
-    context = frame(renderIds([...r.parts,...(r.other || [])],'display'));
+    context = frame(renderIds(r.focus || [...r.parts,...(r.other || [])],'display'));
     if (r.kind==='neckWindow') context.width *= isSmall() ? 1.22 : 1.07;
     for (const k of [...r.parts,...(r.other || [])]) {
       for (const id of renderIds([k],'display')) {
-        if (byId.get(id).layer === 'bone' && ['region','branchRegion','neckRegion','bone','guard'].includes(r.kind)) opacity.set(id,r.bone ?? 34);
+        if (byId.get(id).layer === 'bone' && ['region','branchRegion','neckRegion','spineRegion','spinePair','bone','guard'].includes(r.kind)) opacity.set(id,r.bone ?? 34);
         if (r.guides?.includes(id)) opacity.set(id,31);
       }
     }
@@ -549,9 +642,10 @@ async function choose(r, mode, keep = false) {
   $('stage').dataset.state = 'loading';
   $('title').textContent = r.title;
   $('release').textContent = 'BodyParts3D '+r.release+'  /  '+(r.branch?'补充复核':r.release==='4.3'?'独立参考':r.release==='4.0'?'主版':'独立对照');
+  $('superior').hidden = !r.kind.startsWith('spine');
   $('versions').replaceChildren();
   if (kinds.length > 1) for (const k of kinds) {
-    const label = r.kind.startsWith('neck') ? neckViews[k] : r.kind==='heads' ? ({direct:zh(r.record.a).slice(-2)+'到骨',heads:'两头之间',partner:zh(r.partner.a).slice(-2)+'到骨'})[k] :
+    const label = r.kind.startsWith('spine') ? spinalNames[k] : r.kind.startsWith('neck') ? neckViews[k] : r.kind==='heads' ? ({direct:zh(r.record.a).slice(-2)+'到骨',heads:'两头之间',partner:zh(r.partner.a).slice(-2)+'到骨'})[k] :
       r.other && r.kind==='interval' ? k==='other' ? '加入邻段' : '源文件分量' :
       r.context && r.other ? k==='other' ? '加入邻段' : '两端源段' : modes[k];
     const b = btn(label,()=>switchVersion(k)); b.dataset.mode=k;
@@ -595,6 +689,7 @@ async function choose(r, mode, keep = false) {
 function orient(direction) {
   if (!ready) return;
   localized = null;
+  if (active.fragmentOverview) $('locate').textContent='查看全部小片';
   Object.assign(view,context);
   oriented = direction;
   const isRight = ids.some(id => byId.get(id).side==='right' || zh(id).startsWith('右'));
@@ -602,13 +697,23 @@ function orient(direction) {
   for (const b of $('directions').children) press(b, b.dataset.dir===direction);
 }
 function locate() {
+  if (ready && active.fragmentOverview) {
+    if (localized) orient(oriented || 'free');
+    else {
+      localized=frame(active.parts);
+      Object.assign(view,{width:localized.width,height:localized.height});
+      viewer.orient('free',undefined,undefined,localized);
+    }
+    $('locate').textContent=localized?'聚焦最大片':'查看全部小片';
+    return;
+  }
   if (!ready || !points?.length) return;
   const x = measurement(active);
   // Frame both measured locations once. A version swap must not change
   // the view, even if the previous measurement was a single intersection.
-  const pair = active.origin ?
+  const pair = active.sites || (active.origin ?
     [...active.origin.raw.points,...active.record.points,...(active.record.beforePoints || [])] :
-    [...x.points,...(x.beforePoints || (x.beforePoint ? [x.beforePoint] : []))];
+    [...x.points,...(x.beforePoints || (x.beforePoint ? [x.beforePoint] : []))]);
   const center = [0,1,2].map(i=>pair.reduce((n,p)=>n+p[i],0)/(1000*pair.length));
   const radius = Math.max(...pair.map(p=>Math.hypot(...p.map((mm,i)=>mm/1000-center[i]))));
   const minimum = active.kind==='heads' ? (choice==='heads' ? .135 : .078) : .018;
@@ -633,7 +738,49 @@ function describe() {
     detail.replaceChildren(...r.options.map(([value,label])=>new Option(label,value)));
     detail.value = r.key;
   }
-  if (r.kind==='bone') {
+  if (r.kind==='spineFragment') {
+    const p=r.fragment;
+    fact('原分量',p.component); fact('三角面',fmt(p.faces));
+    fact('自交面片对',fmt(p.selfIntersections)); fact('几何闭合体',p.closed?'是':'否');
+    fact('表面积 mm²',p.areaMm2.toFixed(9)); fact('最远样点 mm',p.maximum.toFixed(6));
+    if (p.faces===2 && p.vertices===3) note+=' 此片是两张朝向相反的重合面。两面共用首面法线着色，不代表组织厚度或解剖朝向。';
+    if (p.bounds[0][1]===p.bounds[1][1]) note+=' 此分量所有顶点同高。正面或侧面只能看到边缘，建议俯视。';
+    note+=' 最远样点指小片顶点、面中心及边中点到修整主片的最大取样距离。';
+  } else if (r.kind==='spinePair') {
+    const {measurements:q,target,alternative}=r.record;
+    fact('相交面片对',fmt(x.hits)); fact('最小间距 mm',x.distance.toFixed(6));
+    fact('交集 mm³',x.overlapMm3==null?'未计算':x.overlapMm3.toFixed(6));
+    fact('顶点取样最深 mm',x.maxDepthMm==null?'未计算':x.maxDepthMm.toFixed(6));
+    if (target) {
+      fact('修整后交集 mm³',q.cleaned.overlapMm3.toFixed(6));
+      fact('避骨后间距 mm',q.adjusted.distance.toFixed(6));
+      note='避骨只平移马尾主片的局部截面，未指定神经根走行。';
+    } else if (alternative) {
+      note='另一份骶骨单独对照，未用于替换原片。两份骶骨均与马尾有大范围交集。';
+    } else if (q.adjusted.hits) {
+      note=info(r.record.b).layer==='bone'?'仍有骨面交会，未调整该处。':'保留原有交会，不能据此推定神经连续或结构归属。';
+    } else {
+      note='最近点按当前表面重测。';
+      if (q.original.distance!==q.principal.distance) note+='原全部与主片的点位差异来自小分量。';
+      if (q.adjusted.distance!==q.cleaned.distance) note+='调整前后相距 '+mm(q.cleaned.distance)+' 和 '+mm(q.adjusted.distance)+' mm。';
+    }
+    if (x.overlapMm3==null) note+=' 原表面存在自交，未计算实体交集。';
+  } else if (r.kind==='spineRegion' || r.kind==='spinePart') {
+    const {rule,proof}=r.audit;
+    const t=info(r.kind==='spinePart'?r.parts[0]:r.parts.includes(rule.subject)?rule.subject:
+      r.parts.find(k=>info(k).repair));
+    const mode=spineMode(t.spinal,choice);
+    const state=mode==='adjusted'?proof.geometry:mode==='fragments'?t.fragments:t.repair?t.geometry[mode]:t.geometry;
+    fact(t.zh+' · 面数',fmt(state.faces)); fact('自交面片对',fmt(state.selfIntersections));
+    fact('连通分量',fmt(state.components)); fact('表面闭合体',state.closed?'是':'否');
+    if (mode==='adjusted') {
+      fact('最大位移 mm',proof.exportedMaximumMm.toFixed(6));fact('实际复测截面',fmt(proof.sections));
+      note+=' 只平移马尾主片，骶骨交集未变。';
+    } else if (mode==='cleaned') {
+      note+=' 仅修整主片自交。双向取样偏差最大 '+mm(Math.max(t.geometry.forward.maximum,t.geometry.reverse.maximum))+' mm。';
+    } else if (state.selfIntersections) note+=' 原表面自交，不作实体体积判断。';
+    if (r.kind==='spineRegion') note+=' 数值仅对应'+t.zh+'。';
+  } else if (r.kind==='bone') {
     const details = r.target;
     fact('原相交面片对',fmt(x.beforeHits)); fact('现相交面片对',fmt(x.hits));
     if (details) {
@@ -904,7 +1051,9 @@ function describe() {
     changeTab('anchor','同侧两头对照');
     choose(cases.get('heads-'+r.comparison.subject+'-'+r.comparison.bone));
   };
-  $('locate').hidden = $('markSwitch').hidden = !points?.length;
+  $('markSwitch').hidden = !points?.length;
+  $('locate').hidden = !r.fragmentOverview && !points?.length;
+  $('locate').textContent = r.fragmentOverview ? localized?'聚焦最大片':'查看全部小片' : '定位测量处';
   $('measurement').setAttribute('visibility','hidden');
 }
 
@@ -976,7 +1125,13 @@ function refresh() {
     const node = byId.get(actual());
     const m = node.ref;
     const lines = [node.en];
-    if (node.neck) {
+    if (node.fragment) {
+      lines.push(node.element+' · '+node.rep+' · '+node.fma,'原分量 '+node.component+' · '+node.faces+' 面，单列待审核。');
+    } else if (node.spinal) {
+      const mode=spineMode(node.spinal,choice);
+      lines.push(node.element+' · '+node.rep+' · '+node.fma,spinalNames[mode]+' · '+fmt(node.spinal[mode].faces)+' 面');
+      if (node.note && active.kind!=='spinePart') lines.push(node.note);
+    } else if (node.neck) {
       lines.push(node.id+' · '+fmt(node.faces)+' 面',node.isolated?'来源小片，单列待审核。':'独立 3.0 颈部对照主片。');
       if (!node.closed || node.selfPairs) lines.push('源面'+(node.closed?'闭合':'未闭合')+'，自交 '+node.selfPairs+' 对面。');
     } else if (node.branch) {
@@ -1029,13 +1184,15 @@ function overlay(project) {
   const anchor = localized?.center || view.center;
   const px = toScreen(anchor);
   if (px) {
-    const inc = [0,1,2].map(i=>toScreen(anchor.map((n,j)=>n+(j === i ? .0001 : 0))));
+    // Keep all reference projections on-screen even at microscopic scales.
+    const step=Math.min(.0001,view.width/1000);
+    const inc = [0,1,2].map(i=>toScreen(anchor.map((n,j)=>n+(j === i ? step : 0))));
     if (inc.every(Boolean)) {
-      const ratio = 10*Math.hypot(...inc.map(b=>b[0]-px[0]));
-      const unit = [.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000].filter(x=>x*ratio<Math.min(94,w/4-12)).at(-1);
+      const ratio = .001/step*Math.hypot(...inc.map(b=>b[0]-px[0]));
+      const unit = [.00001,.00002,.00005,.0001,.0002,.0005,.001,.002,.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000].filter(x=>x*ratio<Math.min(94,w/4-12)).at(-1);
       if (unit && unit*ratio>18) {
         ruler.querySelector('path').setAttribute('d','M0 -4v8M0 0h'+(unit*ratio).toFixed(6)+'m0 -4v8');
-        ruler.querySelector('text').textContent = unit+' mm';
+        ruler.querySelector('text').textContent = unit<.01 ? Number((unit*1000).toFixed(3))+' μm' : unit+' mm';
         position(ruler,15,h-16);
         ruler.setAttribute('visibility','visible');
       }
@@ -1070,7 +1227,7 @@ function overlay(project) {
     for (const [k,v] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1]})) line.setAttribute(k,v);
     const r = measurement(active);
     const distance = choice==='display' && r.beforePoints ? r.baseline : r.distance;
-    label = (['vessel','branchPair','bone','guard'].includes(active.kind) ? distance.toFixed(6) : mm(distance))+' mm';
+    label = (['vessel','branchPair','bone','guard','spinePair'].includes(active.kind) ? distance.toFixed(6) : mm(distance))+' mm';
   }
   const x = b ? (a[0]+b[0])/2 : a[0], y = b ? (a[1]+b[1])/2 : a[1];
   const tag = $('markLabel');
@@ -1122,6 +1279,12 @@ function about(data) {
   paragraph('按来源转换坐标与单位，重建索引并剔除重复顶点形成的退化三角形，拆分连通分量。参考版及其衍生模型遵循相同许可。对照分段和侧别存疑的结构单独列出。');
   link('CC BY-SA 2.1 JP',ref.licenseUrl);
   link('本轮参考来源',ref.source+'/tree/'+ref.commit);
+  if (data.spine) {
+    heading('独立脊柱对照');
+    paragraph('原始面含全部源片。源主片、修整后和避骨后只比较主片。马尾小分量可按原编号逐片放大。腰椎对照按整圈截面平移，未增补神经根。两种骶骨只作单独复核。');
+    link('脊髓解剖',data.spine.sources.spinal);
+    link('马尾解剖',data.spine.sources.cauda);
+  }
 }
 function slicePlot(data, mode, before, vessel) {
   const {paths,gap,overlapMm2}=data;
