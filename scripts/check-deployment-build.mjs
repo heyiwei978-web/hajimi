@@ -1,7 +1,8 @@
 import {existsSync, lstatSync, readFileSync, readdirSync} from 'node:fs';
 import {basename, join, relative, sep} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {listAtlasAssets, normalizeAtlasAssetBaseUrl} from './atlas-assets.mjs';
+import {checkAnatomyRoutes, verifyAnatomyRelease} from './anatomy-delivery.mjs';
 
 // The measured external bundle was 8,703,617 B. Leave 20% headroom, rounded up.
 const budget = 10_444_341;
@@ -65,6 +66,15 @@ export function checkDeployment({baseUrl, names, sizes, read, routes}) {
   return {bytes, files: sizes.size, ...checkAtlas(read('classification.html'), base, names, read)};
 }
 
+export function deploymentPages(config) {
+  const models = new Set(checkAnatomyRoutes(config).map(rule => rule.source));
+  const pages = config.rewrites.filter(rule => !models.has(rule.source)).map(rule => rule.destination);
+  if (pages.some(path => !path.startsWith('/') || !path.endsWith('.html'))) {
+    throw new DeploymentError('Unexpected deployment destination');
+  }
+  return [...pages, '/anatomy/index.html'];
+}
+
 function inspectDist() {
   const dir = fileURLToPath(new URL('../dist/', import.meta.url));
   if (!existsSync(dir) || !lstatSync(dir).isDirectory()) throw new DeploymentError('Missing deployment directory');
@@ -76,10 +86,11 @@ function inspectDist() {
     sizes.set(relative(dir, file).split(sep).join('/'), lstatSync(file).size);
   }
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  verifyAnatomyRelease(pathToFileURL(dir + sep), config);
   return checkDeployment({
     baseUrl: process.env.ATLAS_ASSET_BASE_URL,
     names: listAtlasAssets().map(a => a.name), sizes,
-    routes: config.rewrites.map(rule => rule.destination),
+    routes: deploymentPages(config),
     read: file => readFileSync(join(dir, file), 'utf8')
   });
 }

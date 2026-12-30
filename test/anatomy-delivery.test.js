@@ -9,9 +9,22 @@ import {publishFractures} from '../scripts/anatomy-fractures.mjs';
 import {checkAnatomyRoutes, verifyAnatomyRelease} from '../scripts/anatomy-delivery.mjs';
 import {digest, modelInventory} from '../scripts/anatomy-models.mjs';
 import {geometryLoader, readBytes} from '../js/anatomy-viewer.mjs';
+import {deploymentPages} from '../scripts/check-deployment-build.mjs';
 
 const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
 const models = modelInventory();
+
+test('deployment checks keep every existing page plus the atlas and validate every remote route', () => {
+  const expected = config.rewrites.filter(rule => rule.destination.startsWith('/')).map(rule => rule.destination);
+  assert.ok(expected.includes('/study.html') && expected.includes('/materials-books.html'));
+  assert.deepEqual(deploymentPages(config), [...expected, '/anatomy/index.html']);
+  const altered = structuredClone(config);
+  altered.rewrites.find(rule => rule.source === '/study').destination = 'https://example.invalid/study.html';
+  assert.throws(() => deploymentPages(altered), /Unexpected model proxy/);
+  const missing = structuredClone(config);
+  missing.rewrites.find(rule => rule.source.startsWith('/assets/anatomy-')).destination = '/study.html';
+  assert.throws(() => deploymentPages(missing), /Unexpected model proxy/);
+});
 
 test('only the 40 fixed teaching models use the R2 origin, without session or referrer headers', () => {
   assert.equal(config.buildCommand, 'npm run build -- --external-anatomy');

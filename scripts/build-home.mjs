@@ -173,9 +173,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (readFileSync(target, 'utf8') !== output) throw new Error('Run npm run build to refresh home.html');
   } else {
     writeFileSync(target, output);
+    const recordsEnabled = RECORD_TEMPLATES_ENABLED || process.argv.includes('--with-record-templates');
+    // Both deployment CI and the weekly report request the external atlas on
+    // the CLI. Keep their build identical to Vercel, and the local tests offline.
+    const externalModels = process.argv.includes('--external-anatomy') ||
+      (!recordsEnabled && Boolean(normalizeAtlasAssetBaseUrl(process.env.ATLAS_ASSET_BASE_URL)));
     buildSite(new URL('../dist/',import.meta.url), output, {
-      recordsEnabled: RECORD_TEMPLATES_ENABLED || process.argv.includes('--with-record-templates'),
-      externalModels: process.argv.includes('--external-anatomy')
+      recordsEnabled, externalModels
     });
   }
 }
