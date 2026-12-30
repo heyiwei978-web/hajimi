@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateMeasurement, validateNeighbours, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
+import {validateSides, validateIntervals, validateMeasurement, validateNeighbours, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
 
 const point = [10,12,17];
 const distance = {a:'x',b:'y',review:'pending',hits:0,distance:5,points:[point,[13,16,17]]};
@@ -68,4 +68,40 @@ test('disconnected, isolated and alternate pieces cannot enter the neighbour ove
     modify(edited);
     assert.throws(()=>validateNeighbours(edited));
   }
+});
+
+test('intra-file measurements preserve the parent, components, layer and neighbouring endpoint',()=>{
+  const model = (id, ids) => ({id,layer:'nerve',mode:'primary',en:'Nerve',
+    objects:ids.map(k=>({id:k,isolated:k==='hidden'}))});
+  const models = [model('u',['x','y','hidden']),model('v',['z'])];
+  const link = {endpoint:'x',node:'z',owner:'v',point,hits:6};
+  const row = {...distance,parent:'u',collection:false,adjacent:[link],note:'Review'};
+  const pairs = [{a:'u',b:'v',cohort:'primary',hits:6,category:'管-管'}];
+  const check = (intervals, list=pairs) => validateIntervals({models,network:{pairs:list,intervals}});
+  check([row]);
+  assert.throws(()=>check([]));
+  assert.throws(()=>check([row],[]));
+  for (const x of [{parent:'v'}, {a:'hidden'}, {b:'z'}, {collection:true},
+    {adjacent:[link,link]}, {adjacent:[{...link,endpoint:'z'}]}, {adjacent:[{...link,hits:0}]}]) {
+    assert.throws(()=>check([{...row,...x}]));
+  }
+  models[0].en = 'Set of vessels';
+  assert.throws(()=>check([row]));
+  check([{...row,collection:true,adjacent:[]}]);
+});
+
+test('opposite pieces require isolation and a distinct side record',()=>{
+  const base = (id,x,y,isolated) => ({id,bounds:[[x,1,0],[y,1,0]],isolated});
+  const models = [{id:'m',en:'Left nerve',note:'Review',mode:'primary',layer:'nerve',
+    objects:[base('x',-3,-1,true),base('y',4,5,false)]}];
+  const x = {parent:'m',node:'x',projection:'opposite',isolated:true,minX:-3,maxX:-1,
+    review:'pending',sameFile:[distance],otherFiles:[]};
+  const y = {...x,node:'y',projection:'consistent',isolated:false,minX:4,maxX:5,sameFile:[]};
+  const check = (sides) => validateSides({models,network:{sides}});
+  check([x,y]);
+  for (const patch of [{isolated:false},{sameFile:[]},{projection:'crossing'},{minX:0},{review:'done'}]) {
+    assert.throws(()=>check([{...x,...patch},y]));
+  }
+  models[0].objects[0].isolated = false;
+  assert.throws(()=>check([{...x,isolated:false},y]));
 });

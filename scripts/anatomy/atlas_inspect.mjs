@@ -78,14 +78,16 @@ function indexPacks(data, catalog) {
     variants.set(m.id,asset(m,[m.node],m.layer));
     byId.set(m.node,{...byId.get(m.id), id:m.node, change:m});
   }
+  const conflicts = new Map(data.ref.network.sides.filter(r=>r.projection==='opposite').map(p=>[p.node,p]));
   for (const m of data.ref.models) {
     const layer = ['artery','vein'].includes(m.layer) ? 'vessel' : m.layer;
     const pack = asset(m,m.objects.map(o => o.id),layer);
     refParts.set(m.id,m);
     for (const [i,o] of m.objects.entries()) {
       refPacks.set(o.id,pack);
-      byId.set(o.id,{...o, ref:m, layer, vein:m.layer === 'vein', en:m.en,
-        zh:m.zh + (m.objects.length > 1 ? ' · ' + (o.isolated ? '孤片 ' : '分量 ') + (i+1) : ''),
+      const conflict = conflicts.get(o.id);
+      byId.set(o.id,{...o, ref:m, conflict, layer, vein:m.layer === 'vein', en:m.en,
+        zh:conflict ? '侧别冲突 · '+o.id.replace('BP43-','') : m.zh + (m.objects.length > 1 ? ' · ' + (o.isolated ? '孤片 ' : '分量 ') + (i+1) : ''),
         bounds:o.bounds.map(v => v.map(x => x/1000))});
     }
   }
@@ -118,6 +120,15 @@ function indexCases(data,catalog) {
       x.group + ' · ' + (x.hits ? fmt(x.hits)+' 对三角面' : mm(x.distance)+' mm')+(other?' · 可看邻段':''),
       {context,other});
   }
+  for (const x of data.ref.network.intervals) {
+    const group = x.collection ? '集合内分量' : '单个源文件内分量';
+    const nodes = [...new Set(x.adjacent.map(h=>h.node))];
+    const other = nodes.length ? [x.a,x.b,...nodes] : null;
+    const order = k => k.split('-').at(-1);
+    const title = zh(x.parent)+' · 分量 '+ order(x.a) +' 与 '+order(x.b);
+    const summary = x.hits ? fmt(x.hits)+' 对相交面' : mm(x.distance)+' mm';
+    pair('source',group,'inside',x,'interval',summary + (other?' · 可看邻段':''),{title,other});
+  }
   for (const {target,report,anchors} of data.variants) {
     for (const x of report.repairs) pair('repair','已分离的结构对','fix',x,'fix',
       target+' · '+x.category+' · '+fmt(x.baseline)+' → 0 对三角面');
@@ -137,8 +148,14 @@ function indexCases(data,catalog) {
   }
   for (const m of data.ref.models) {
     for (const o of m.objects.filter(o=>o.isolated)) {
-      add('source','单列孤片','held-'+o.id,zh(o.id),o.id+' · '+fmt(o.faces)+' 面',[o.id],
-        {kind:'piece',note:'单独显示的来源孤片，不计入主分量的邻近测量。'});
+      const conflict = info(o.id).conflict;
+      const note = conflict ?
+        '来源标为“'+m.zh+'”，该分量完全在对侧，未计入任一侧的组合或路径。'+
+        '\n坐标 x 范围 '+conflict.minX+' 至 '+conflict.maxX+' mm。'+
+        conflict.sameFile.map(t=>'\n距同文件的'+zh(t.b)+' '+mm(t.distance)+' mm。').join('')+
+        conflict.otherFiles.map(t=>'\n与'+zh(t.b)+'有 '+fmt(t.hits)+' 对相交面，不能据此归属。').join('') :
+        '单独显示的来源孤片，不计入主分量的邻近测量。';
+      add('source','单列孤片','held-'+o.id,zh(o.id),o.id+' · '+fmt(o.faces)+' 面',[o.id],{kind:'piece',note});
     }
     if (m.mode === 'uncertain') add('source','侧别待核','side-'+m.id,m.zh,m.element+' · '+m.fma,[m.id],
       {kind:'piece',note:'名称未标明侧别，未放入任何一侧的路径。'});
@@ -274,7 +291,8 @@ async function choose(r, mode, keep = false) {
   $('release').textContent = 'BodyParts3D '+r.release+'  /  '+(r.release==='4.3'?'独立参考':r.release==='4.0'?'主版':'独立对照');
   $('versions').replaceChildren();
   if (kinds.length > 1) for (const k of kinds) {
-    const label = r.context && r.other ? k==='other' ? '加入邻段' : '两端源段' : modes[k];
+    const label = r.other && r.kind==='interval' ? k==='other' ? '加入邻段' : '源文件分量' :
+      r.context && r.other ? k==='other' ? '加入邻段' : '两端源段' : modes[k];
     const b = btn(label,()=>switchVersion(k)); b.dataset.mode=k;
     press(b,k===choice); $('versions').append(b);
   }
@@ -370,6 +388,20 @@ function describe() {
     if (r.kind==='cross' && choice==='display' && getModes(r).includes('trial')) {
       points = null;
       note += '。当前为既有展示，以上测量和标记对应本轮候选。';
+    }
+    if (r.kind==='interval') {
+      if (x.collection) {
+        note += ' 编号只在当前文件内有效。';
+      } else {
+        note += '\n同类结构的表面交会不能证明路径连续。';
+        if (r.other) {
+          if (choice==='other') note += '\n方框标出交会样点。';
+          for (const end of [x.a,x.b]) {
+            const names = x.adjacent.filter(t=>t.endpoint===end).map(t=>zh(t.node));
+            note += '\n分量 '+end.split('-').at(-1)+' · '+(names.join('、') || '未见同类交会');
+          }
+        }
+      }
     }
     if (r.context) {
       const c = r.context;
@@ -525,8 +557,9 @@ function overlay(project) {
   if (screen.some(p=>!p)) return;
   const dots = $('nearMarks'), protectedMarks = [...screen];
   dots.replaceChildren();
-  if (choice==='other' && active.context) {
-    for (const match of active.context.shared) for (const e of match.contacts) {
+  if (choice==='other' && (active.context || active.kind==='interval')) {
+    const markers = active.context ? active.context.shared.flatMap(m=>m.contacts) : active.record.adjacent;
+    for (const e of markers) {
       const p = toScreen(e.point.map(x=>x/1000));
       if (!p) continue;
       const box = document.createElementNS('http://www.w3.org/2000/svg','rect');

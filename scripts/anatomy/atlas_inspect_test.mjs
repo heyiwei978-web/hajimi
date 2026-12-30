@@ -168,10 +168,38 @@ async function verify(width,height,mobile) {
           assert.equal(await page.locator('#nearMarks rect').count(),0);
         } else assert.equal(await page.locator('[data-mode="other"]').count(),0);
       }
+      const intervals = data.ref.network.intervals;
+      for (const collection of [false,true]) {
+        const samples = intervals.filter(r=>r.collection===collection);
+        if (!samples.length) continue;
+        await group.selectOption(collection?'集合内分量':'单个源文件内分量');
+        for (const e of (collection ? samples.slice(0,1) : samples)) {
+          const key = 'inside-'+e.a+'-'+e.b;
+          const detail = await select(key,'primary');
+          assert.equal(detail.shown,'2');
+          assert.equal(detail.packs,'1');
+          assert.equal(await visible(),true);
+          if (e.adjacent.length) {
+            await switchTo(key,'other');
+            assert.equal(await page.locator('#nearMarks rect').count(),e.adjacent.length);
+            const parts = await page.locator('#parts button').evaluateAll(nodes=>nodes.map(n=>n.dataset.id));
+            assert.deepEqual(parts,[e.a,e.b,...new Set(e.adjacent.map(t=>t.node))]);
+          } else assert.equal(await page.locator('[data-mode="other"]').count(),0);
+        }
+      }
       await group.selectOption('单列孤片');
       for (const m of data.ref.models) for (const o of m.objects.filter(t=>t.isolated)) {
         const detail = await select('held-'+o.id,'primary');
         assert.equal(detail.shown,'1');
+        const opposite = data.ref.network.sides.find(r=>r.node===o.id && r.projection==='opposite');
+        if (opposite) {
+          assert.match(await page.locator('#title').innerText(),/侧别冲突/);
+          assert.ok((await page.locator('#why').innerText()).includes(m.zh));
+          await open('part-'+m.id,'primary');
+          assert.equal(await page.locator('[data-id="'+o.id+'"]').count(),0);
+          await click('[data-tab="source"]');
+          await group.selectOption('单列孤片');
+        }
       }
       await group.selectOption('侧别待核');
       for (const m of data.ref.models.filter(o=>o.mode==='uncertain')) {

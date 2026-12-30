@@ -16,7 +16,7 @@ from atlas_geometry import mesh, write_json, write_rows
 from atlas_relax import Sheet, intersect, self_count, stored
 from atlas_identity import compare
 from atlas_landmarks import witness
-from atlas_network import census
+from atlas_network import census, export_intervals, export_sides
 from atlas_neighbours import export_neighbours
 from atlas_review import edge_gap
 from convert import encode_glb
@@ -234,6 +234,8 @@ def study(spec_dir, src, dest, baseline=None):
     write_rows(dest / "components.csv", segments)
     network = census(index, scene, fragments, edges, dest)
     network["neighbours"] = export_neighbours(index, fragments, edges, network, dest)
+    network["intervals"] = export_intervals(index, fragments, network, dest)
+    network["sides"] = export_sides(index, fragments, network, dest)
     print("Surface census", network["totals"], flush=True)
     result = {**spec, "changes": MODIFICATIONS, "models": list(index.values()), "edges": edges,
               "network": network}

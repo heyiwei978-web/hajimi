@@ -84,7 +84,80 @@ export function validateNeighbours(ref) {
   }
 }
 
+export function validateIntervals(ref) {
+  const expected = new Map();
+  const nodes = new Map();
+  for (const m of ref.models) {
+    if (m.mode==='uncertain' || m.layer==='bone') continue;
+    const parts = m.objects.filter(o=>!o.isolated);
+    for (const [i,o] of parts.entries()) {
+      nodes.set(o.id,m);
+      for (const p of parts.slice(i+1)) expected.set(o.id+'|'+p.id,m);
+    }
+  }
+  const rows = ref.network.intervals;
+  if (!Array.isArray(rows) || rows.length!==expected.size) throw new Error('Incomplete intra-file check');
+  const touches = new Set(ref.network.pairs.filter(p=>p.hits && p.category==='管-管')
+    .map(p=>p.cohort+'|'+[p.a,p.b].sort().join('|')));
+  for (const r of rows) {
+    const key = r.a+'|'+r.b, m = expected.get(key);
+    if (!m || r.parent!==m.id || r.collection!==/^set of /i.test(m.en) ||
+        !Array.isArray(r.adjacent) || (r.collection && r.adjacent.length) || !r.note) {
+      throw new Error('Invalid intra-file pair');
+    }
+    expected.delete(key);
+    validateMeasurement(r);
+    const seen = new Set();
+    for (const h of r.adjacent) {
+      const f = nodes.get(h.node), mark = h.endpoint+'|'+h.node;
+      if (!f || f.layer!==m.layer || f.id===m.id || f.id!==h.owner ||
+          ![r.a,r.b].includes(h.endpoint) || seen.has(mark) ||
+          !touches.has(m.mode+'|'+[m.id,f.id].sort().join('|'))) throw new Error('Invalid intra-file neighbour');
+      validateMeasurement({a:h.endpoint,b:h.node,hits:h.hits,distance:0,points:[h.point],review:r.review});
+      seen.add(mark);
+    }
+  }
+}
+
+export function validateSides(ref) {
+  const rows = ref.network.sides;
+  const labels = new Map();
+  const all = new Map();
+  for (const m of ref.models) {
+    const match = /\b(left|right)\b/i.exec(m.en);
+    for (const o of m.objects) {
+      all.set(o.id,{m,o});
+      if (!match) continue;
+      const a = o.bounds[0][0], b = o.bounds[1][0], left = match[1].toLowerCase()==='left';
+      const projection = (left ? b<0 : a>0) ? 'opposite' : (left ? a<0 : b>0) ? 'crossing' : 'consistent';
+      labels.set(o.id,{m,o,a,b,projection});
+    }
+  }
+  if (!Array.isArray(rows) || rows.length!==labels.size) throw new Error('Incomplete side survey');
+  for (const r of rows) {
+    const result = labels.get(r.node);
+    if (!result || result.m.id!==r.parent || r.review!=='pending' || result.o.isolated!==r.isolated ||
+        result.a!==r.minX || result.b!==r.maxX || result.projection!==r.projection) throw new Error('Invalid side survey');
+    labels.delete(r.node);
+    if (r.projection!=='opposite') continue;
+    if (!r.isolated || !result.m.note || !r.sameFile?.length || !Array.isArray(r.otherFiles)) {
+      throw new Error('Opposite-side component in default view');
+    }
+    const checked = new Set();
+    for (const group of ['sameFile','otherFiles']) for (const x of r[group]) {
+      validateMeasurement(x);
+      const peer = all.get(x.b);
+      if (x.a!==r.node || checked.has(x.b) || !peer || peer.o.isolated || peer.m.layer!==result.m.layer ||
+          (group==='sameFile')!==(peer.m.id===result.m.id) || (group==='otherFiles' &&
+          (!x.hits || !ref.network.groups[result.m.mode].includes(peer.m.id)))) throw new Error('Invalid side comparison');
+      checked.add(x.b);
+    }
+  }
+}
+
 function validateReference(ref) {
+  validateSides(ref);
+  validateIntervals(ref);
   validateNeighbours(ref);
   const groups = Object.values(ref.network.groups);
   const objects = new Set(), ids = new Set();
