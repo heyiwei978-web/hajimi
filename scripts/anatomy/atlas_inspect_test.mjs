@@ -447,6 +447,42 @@ async function verify(width,height,mobile) {
         assert.match(await page.locator('#why').innerText(),/重合三角面/);
       }
     }
+    if (data.bones) {
+      const {index,report} = data.bones;
+      const adjust = report.results.filter(r=>r.fixed);
+      const chosen = mobile ? adjust.slice(-2) : adjust;
+      for (const r of chosen) {
+        const key='bone-'+r.a+'-'+r.b;
+        await open(key,'boneBefore');
+        await click('#locate'); await settle();
+        assert.equal(await visible(),true);
+        const scaleBefore=await scale();
+        await switchTo(key,'boneAfter'); await settle();
+        assert.deepEqual(await scale(),scaleBefore);
+        assert.equal(await visible(),true);
+        const values=await page.locator('#measures dd').allTextContents();
+        assert.deepEqual(values.slice(0,4),[String(r.beforeHits),'0',r.distance.toFixed(6),r.step.toFixed(6)]);
+        const item=index.variants.find(v=>v.id===r.a);
+        assert.ok(models.has(base+'/inspection/'+item.asset));
+      }
+      if (!mobile) {
+        for (const r of report.controls.filter(t=>t.mode==='protected')) {
+          const key='guard-'+r.a+'-'+r.b;
+          await open(key,'boneAfter');
+          assert.match(await page.locator('#why').innerText(),/直线移动/);
+          await switchTo(key,'boneBefore');
+          assert.equal(await visible(),true);
+        }
+        const remaining=report.results.filter(r=>!r.fixed);
+        for (const r of [remaining.find(x=>x.supplemental),remaining.find(x=>x.layer==='nerve'),
+          remaining.find(x=>x.overlapMm3==null),remaining.find(x=>x.a===adjust[0].a)||remaining[0]]) {
+          if (!r) continue;
+          await open('bone-'+r.a+'-'+r.b,'boneBefore');
+          assert.equal(await visible(),true);
+          if (r.overlapMm3==null) assert.match(await page.locator('#why').innerText(),/未通过实体检查/);
+        }
+      }
+    }
     console.log(width+'x'+height,models.size,'unique model URLs');
     assert.deepEqual(errors,[]);
   } finally {

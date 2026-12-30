@@ -22,7 +22,7 @@ const colors = {bone:0xeed9b9, muscle:0xb85140, tendon:0x9ab8d4, fascia:0x7ca8d6
   dental:0xf5e6ce, soft:0xc48677, organ:0xbb6962};
 const tissue = {bone:'骨骼', muscle:'肌肉', vessel:'动脉', vein:'静脉', nerve:'神经', tendon:'肌腱',
   fascia:'筋膜', membrane:'膜', ligament:'韧带', cartilage:'软骨', skin:'体表', dental:'牙', soft:'软组织', organ:'脏器'};
-const modes = {branchBefore:'补充前', branchAfter:'补充后', display:'既有展示', source:'原始面', trial:'本轮候选', primary:'补充分段', other:'对照分段'};
+const modes = {boneBefore:'避骨前', boneAfter:'避骨后', branchBefore:'补充前', branchAfter:'补充后', display:'既有展示', source:'原始面', trial:'本轮候选', primary:'补充分段', other:'对照分段'};
 const cases = new Map(), entries = [], groups = new Map(), byId = new Map(), refParts = new Map();
 const base = new Map(), variants = new Map(), refPacks = new Map();
 const type = p => p.vein ? 'vein' : p.layer;
@@ -281,6 +281,35 @@ function indexShared(data) {
 }
 const sharedPositions = new Map();
 
+const bonePacks = new Map();
+function indexBoneCases({index,report}) {
+  const moved = new Map(index.variants.map(m=>[m.id,m]));
+  for (const m of index.variants) {
+    bonePacks.set(m.id,asset(m,[m.node],m.layer));
+    byId.set(m.node,{...byId.get(m.id),id:m.node,change:m});
+  }
+  const compare = ['boneBefore','boneAfter'];
+  for (const x of [...report.results].sort((a,b)=>Number(b.fixed)-Number(a.fixed) ||
+      Number(b.closed.every(Boolean))-Number(a.closed.every(Boolean)) || b.maxDepth-a.maxDepth || b.hits-a.hits)) {
+    const detail=moved.get(x.a), target=x.fixed ? detail : null;
+    const label = x.fixed ? '避骨对照 · 已分离' : x.overlapMm3==null ? '骨面交会 · 仅表面' :
+      x.supplemental ? '骨面交会 · 补充血管' : x.layer==='nerve' ? '骨面交会 · 神经' : '骨面交会 · 血管';
+    const title = x.fixed ? '交叉 '+fmt(x.beforeHits)+' → 0 · '+mm(x.distance)+' mm' :
+      fmt(x.hits)+' 对三角面 · '+(x.inside?'最深样点 '+mm(x.maxDepth)+' mm':'未见骨内顶点');
+    pair(x.fixed?'repair':'cross',label,'bone',{...x,baseline:0},'bone',title,
+      {branch:true,choices:detail?compare:['boneBefore'],target,note:target?.rule.note,url:target?.rule.url,
+        sections:report.sections[x.a]});
+  }
+  for (const x of report.controls) {
+    if (x.mode==='separated' || x.layer==='bone' && x.mode==='contact') continue;
+    const label = x.mode==='protected' ? '避骨对照 · 参照动脉' :
+      x.mode==='contact' ? '避骨对照 · 保留的交会' : '避骨对照 · 其他近邻';
+    pair('repair',label,'guard',x,'guard',x.hits?fmt(x.hits)+' 对三角面 · 交会保留':
+      x.baseline.toFixed(6)+' → '+x.distance.toFixed(6)+' mm',
+      {branch:true,choices:compare,guide:x.mode==='protected' ? moved.get(x.a).proof.guide : undefined});
+  }
+}
+
 function indexCases(data,catalog) {
   for (const r of data.scenes) add('source','区域图谱',r.id,r.zh,
     r.region + ' · ' + r.parts.length + ' 个源段' + (r.other ? ' · 可对照' : ''),r.parts,{...r,kind:'region'});
@@ -358,6 +387,7 @@ function indexCases(data,catalog) {
   }
   if (data.neck) indexNeckCases(data.neck);
   if (data.shared) indexShared(data);
+  if (data.bones) indexBoneCases(data.bones);
   for (const p of [...catalog.parts,...data.ref.models]) {
     const tag = version(p.id);
     add('find',tag+' · '+(tissue[p.vein ? 'vein' : p.layer] || (p.layer === 'artery' ? '动脉' : p.layer)),
@@ -430,7 +460,8 @@ function renderIds(parts, mode) {
   const useTrial = mode==='trial' || active.branch && mode!=='display';
   return parts.flatMap(k => refParts.has(k) ?
     refParts.get(k).objects.filter(o=>!o.isolated).map(o=>o.id) :
-    (useTrial && variants.has(k) || mode==='branchAfter' && branchVariants.has(k)) ? ['TRY-'+k] : [k]);
+    (useTrial && variants.has(k) || ['branchAfter','boneBefore','boneAfter'].includes(mode) && branchVariants.has(k)
+      || mode==='boneAfter' && bonePacks.has(k)) ? ['TRY-'+k] : [k]);
 }
 function frame(nodes) {
   const bounds = nodes.flatMap(k=>byId.get(k).bounds);
@@ -440,7 +471,7 @@ function frame(nodes) {
   return {center:lo.map((n,i)=>(n+hi[i])/2),width:Math.max(.003,Math.hypot(x,z)*1.08),height:Math.max(.003,y*1.08)};
 }
 function assetFor(id) {
-  if (id.startsWith('TRY-')) return variants.get(code(id)) || branchVariants.get(code(id));
+  if (id.startsWith('TRY-')) return variants.get(code(id)) || branchVariants.get(code(id)) || bonePacks.get(code(id));
   if (refPacks.has(id)) return refPacks.get(id);
   return base.get((choice==='source'?'source':'display')+id);
 }
@@ -485,7 +516,7 @@ async function choose(r, mode, keep = false) {
     if (r.kind==='neckWindow') context.width *= isSmall() ? 1.22 : 1.07;
     for (const k of [...r.parts,...(r.other || [])]) {
       for (const id of renderIds([k],'display')) {
-        if (byId.get(id).layer === 'bone' && ['region','branchRegion','neckRegion'].includes(r.kind)) opacity.set(id,r.bone ?? 34);
+        if (byId.get(id).layer === 'bone' && ['region','branchRegion','neckRegion','bone','guard'].includes(r.kind)) opacity.set(id,r.bone ?? 34);
         if (r.guides?.includes(id)) opacity.set(id,31);
       }
     }
@@ -585,7 +616,51 @@ function describe() {
     detail.replaceChildren(...r.options.map(([value,label])=>new Option(label,value)));
     detail.value = r.key;
   }
-  if (r.kind==='shared') {
+  if (r.kind==='bone') {
+    const details = r.target;
+    fact('原相交面片对',fmt(x.beforeHits)); fact('现相交面片对',fmt(x.hits));
+    if (details) {
+      if (choice==='boneBefore') points=x.beforePoints;
+      fact('候选间距 mm',x.distance.toFixed(6));
+      fact('最大移动 mm',x.step.toFixed(6));
+      fact('原交集 mm³',x.overlapMm3.toFixed(6));
+      fact('现交集 mm³','0');
+      const ratios = Object.values(r.sections);
+      const low = Math.min(...ratios.map(t=>t.minimum.ratio));
+      const n=ratios.reduce((sum,t)=>sum+t.count,0);
+      fact('映射轮廓数',fmt(n)); fact('最低面积比',(low*100).toFixed(2)+'%');
+      note += '\n原测点是表面交会样点，新测点是最近点。轮廓取自整体和局部两个主轴方向，面积比不代表管腔通畅。';
+    } else {
+      fact('疑在骨内顶点',fmt(x.inside)); fact('最深样点 mm',x.inside?mm(x.maxDepth):'—');
+      fact('共用交会顶点',fmt(x.blocked)); fact('交集 mm³',x.overlapMm3==null?'未计':x.overlapMm3.toFixed(6));
+      note = x.overlapMm3==null ? '源面未通过实体检查，仅记录交会和绕数筛查。' :
+        '深度为骨内顶点样本至骨面的距离。即使没有骨内顶点，仍可能有三角面穿过骨面。';
+      note += '\n需结合骨孔、分支和来源分量核查。未将相交认定为正常或直接移开。';
+      if (r.choices.length>1) note += '\n该血管在另一处作了避骨调整，此处交会保留。';
+    }
+  } else if (r.kind==='guard') {
+    if (choice==='boneBefore') points=x.beforePoints;
+    if (x.hits) {
+      fact('原相交面片对',fmt(x.beforeHits)); fact('现相交面片对',fmt(x.hits));
+      if (x.overlapMm3) {
+        fact('原交集 mm³',x.overlapMm3[0].toFixed(6));
+        fact('现交集 mm³',x.overlapMm3[1].toFixed(6));
+      }
+      note = '原交会顶点固定。双向核对三角面编号，交会位置保留。'+
+        (x.overlapMm3?'':'未核算相交体积。');
+    } else {
+      fact('原间距 mm',x.baseline.toFixed(6)); fact('现间距 mm',x.distance.toFixed(6));
+      fact('原 A 点距新面',x.oldSitesMm[0].toFixed(6)); fact('原 B 点距新面',x.oldSitesMm[1].toFixed(6));
+      note = 'A、B 按标题顺序。两端表面最近点可随网格移动，原测点另外核对。';
+      if (r.guide) {
+        const guide = r.guide;
+        fact('动脉分量',guide.parts.length);
+        fact('移动全程下限',Math.min(...guide.parts.map(p=>p.lowerBound)).toFixed(6));
+        note += '\n参照动脉各分量分别闭合，组内有 '+fmt(guide.sourceIntersections)+
+          ' 对三角面相交。逐分量取原间距减去静脉最大移动量，作为直线移动中的间距下限。';
+      }
+    }
+  } else if (r.kind==='shared') {
     $('units').textContent = '精确坐标';
     fact('相同顶点',fmt(x.vertices)); fact('重合面',fmt(x.faces));
     if (x.faces) {
@@ -961,7 +1036,7 @@ function overlay(project) {
     for (const [k,v] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1]})) line.setAttribute(k,v);
     const r = measurement(active);
     const distance = choice==='display' && r.beforePoints ? r.baseline : r.distance;
-    label = (['vessel','branchPair'].includes(active.kind) ? distance.toFixed(6) : mm(distance))+' mm';
+    label = (['vessel','branchPair','bone','guard'].includes(active.kind) ? distance.toFixed(6) : mm(distance))+' mm';
   }
   const x = b ? (a[0]+b[0])/2 : a[0], y = b ? (a[1]+b[1])/2 : a[1];
   const tag = $('markLabel');

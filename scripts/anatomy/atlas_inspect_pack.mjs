@@ -4,6 +4,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
+import {collectBones} from './atlas_bone_pack.mjs';
 import {collectNeck} from './atlas_neck_pack.mjs';
 import {collectBranches} from './atlas_branch_pack.mjs';
 import {reviewServer} from './atlas_review_server.mjs';
@@ -407,7 +408,7 @@ export function validateLinks(rows, selection, ref) {
 }
 
 export function build(base, trials, study, evidence, selection, dest, ...folders) {
-  if (![0,3,4,6].includes(folders.length)) throw new Error('Incomplete vessel folders');
+  if (![0,3,4,6,9].includes(folders.length)) throw new Error('Incomplete vessel folders');
   if (existsSync(dest) || [base,trials,study,evidence,selection,...folders,resolve(code,'../..')].some(d => under(d,dest))) {
     throw new Error('Specify a new, separate output directory');
   }
@@ -458,7 +459,7 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
   if (folders.length >= 4) {
     index.neck = collectNeck({folder:folders[3],selection,indexed,variants,validateObject,validateMeasurement,extra});
   }
-  if (folders.length===6) {
+  if (folders.length>=6) {
     const links = json(folders[4],'matches.json');
     const shared = json(folders[5],'shared.json');
     if (links.review!=='pending' || links.tree!==ref.mapSHA256 || links.archive!==index.branches.index.archive ||
@@ -473,6 +474,10 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
     validateShared(shared.groups,ids,ref);
     index.links = links;
     index.shared = shared;
+  }
+  if (folders.length===9) {
+    index.bones = collectBones({folders,selection,indexed,variants,branches:index.branches,
+      extra,validateObject,validateMeasurement});
   }
   extra.set('/inspection.json',Buffer.from(JSON.stringify(index)));
   for (const ext of ['html','css','js']) {
@@ -519,6 +524,11 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
       '“交叉”下的同坐标核查按同一版本可见血管神经分组。仅计精确相同的坐标。标记位于最大同面三角形中心。',
       '“分段”下的下肢来源对照只显示 4.3 原面。版本间同一文件的编号差异及隔离记录见 site/inspection.json 中的 links。'
     ] : []),
+    ...(index.bones ? [
+      '“穿模”中的避骨对照只在 4.0 主候选和补充模型上比较少数血管。与骨的交会单列，未计入原来四类。',
+      '轮廓取两个主轴方向的切面，将每个交点按原三角形边内位置映射至候选表面，再计算向量面积比。',
+      '采样最深点并非连续曲面的最大深度。几何交会也可能涉及骨孔或邻近分支。'
+    ] : []),
     ref.credit, ref.licenseUrl, ref.source + '/tree/' + ref.commit, ref.changes,
     '4.3 各文件的名称、署名、版本、独立分量及文件摘要见 site/inspection.json 中的 ref.models。'
   ].join('\r\n') + '\r\n');
@@ -527,6 +537,6 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === file) {
-  if (![8,11,12,14].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared]]]');
+  if (![8,11,12,14,17].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared [course audit survey]]]]');
   build(...process.argv.slice(2).map(p => resolve(p)));
 }

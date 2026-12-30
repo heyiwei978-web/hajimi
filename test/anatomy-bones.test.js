@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateBonePairs,validateSection,validateClearance,validateBalance} from '../scripts/anatomy/atlas_bone_pack.mjs';
+import {validateMeasurement} from '../scripts/anatomy/atlas_inspect_pack.mjs';
+
+const review='pending';
+const contour = {beforeMm2:2,transportedMm2:1.8,ratio:.9,points:5,level:4,centre:[0,0,0]};
+const slice = {axis:[0,1,0],minimum:contour,maximum:contour,count:3};
+test('check both mapped area ratios, axes and sample counts',()=>{
+  validateSection(slice);
+  for (const patch of [{axis:[0,0,0]},{count:0},{minimum:{...contour,ratio:.89}},
+    {maximum:{...contour,points:1}},{minimum:{...contour,ratio:.79,transportedMm2:1.58}}]) {
+    assert.throws(()=>validateSection({...slice,...patch}));
+  }
+});
+test('guide motion has a positive bound for every component',()=>{
+  const fixed={mode:'protected',delta:0,baseline:.23,distance:.23};
+  const one={before:.23,after:.23,lowerBound:.03,faces:111};
+  const two={before:.52,after:.32,lowerBound:.32,faces:99};
+  const check=(piece,step=.2,control=fixed)=>validateClearance({sourceIntersections:5,parts:[one,piece]},step,control);
+  check(two);
+  assert.throws(()=>check({...two,lowerBound:.43}));
+  assert.throws(()=>check({...two,after:.12}));
+  assert.throws(()=>check(two,.25));
+  assert.throws(()=>check(two,.2,{...fixed,mode:'near'}));
+});
+test('stored volume reconciles with the constrained solution and the original volume',()=>{
+  const m={rule:{recover:.8},proof:{balance:{initialChangeMm3:-1,solvedChangeMm3:-.2},volumeRatio:.998},
+    volumeMm3:[100,100,99.8]};
+  validateBalance(m);
+  for (const patch of [{rule:{recover:1}},{rule:{}},{volumeMm3:[100,100,99.6]},{volumeMm3:[100,200,99.8]},
+    {proof:{volumeRatio:.998}},{rule:{recover:.8,guard_band:true}}]) {
+    assert.throws(()=>validateBalance({...m,...patch}));
+  }
+});
+
+const a='V',b='B',layer='vessel';
+const coords=[[0,0,0],[.02,0,0]],first=[[0,.1,0]];
+const models=new Map([[a,{layer,zh:'甲'}],[b,{layer:'bone'}]]);
+const fixed={a,b,review,fixed:true,hits:0,beforeHits:7,points:coords,beforePoints:first,layer,distance:.02,
+  seed:3,blocked:0,inside:1,insideFixed:0,baseline:7,step:.1,closed:[true,true],overlapMm3:.001,
+  maxDepth:.08,freeDepth:.08,lockedDepth:0};
+const control={...fixed,mode:'separated',baseline:0,delta:.02,overlapMm3:[.001,0]};
+const m={id:a,node:'TRY-V',zh:'甲',layer,rule:{subject:a,bone:b,hits:7,review,step:.1,
+  url:'https://pubmed.ncbi.nlm.nih.gov/2237308/'},routeShiftMm:.1,movedVertices:8,initialOverlapMm3:.001,
+  before:{hits:7,points:first},after:{hits:0,distance:.02,points:coords},euler:[2,2],triangles:[56,56],
+  selfIntersections:[0,0],volumeMm3:[10,10,9.9],
+  proof:{guards:6,tipVertices:3,principalStretch:[.93,1.01],minimumCosine:.96,volumeRatio:.99,protectedSites:[]}};
+const report={checked:1,prior:1,current:0,results:[fixed],controls:[control],sections:{V:{whole:slice,patch:slice}}};
+test('every claimed separation must be traceable to an exported model and control pair',()=>{
+  const check=(r={},p={})=>validateBonePairs({...report,...r},{variants:[{...m,...p}]},models,validateMeasurement);
+  check();
+  for (const patch of [{results:[]},{prior:2},{current:1},{checked:2},{controls:[]},{controls:[control,control]},
+    {controls:[{...control,overlapMm3:[.001,.00001]}]},{results:[{...fixed,insideFixed:1}]},
+    {sections:{}},{results:[{...fixed,shifted:true}]},{results:[{...fixed,closed:[false,true]}]}]) {
+    assert.throws(()=>check(patch));
+  }
+  for (const p of [{triangles:[55,56]},{routeShiftMm:1.51},{proof:{...m.proof,protectedSites:['C']}},
+    {rule:{...m.rule,bone:'Z'}},{rule:{...m.rule,review:'approved'}},{selfIntersections:[0,1]}]) {
+    assert.throws(()=>check({},p));
+  }
+});
+test('a remaining contact cannot change count or acquire a volume from a defective surface',()=>{
+  const r={...fixed,fixed:false,hits:7,points:first,closed:[false,true],overlapMm3:null,distance:0};
+  const run=patch=>validateBonePairs({...report,current:1,results:[{...r,...patch}],controls:[],sections:{}},
+    {variants:[]},models,validateMeasurement);
+  run({});
+  for (const p of [{hits:6},{overlapMm3:0},{layer:'bone'},{maxDepth:.1}]) assert.throws(()=>run(p));
+});
