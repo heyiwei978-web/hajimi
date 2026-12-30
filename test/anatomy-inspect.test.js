@@ -152,3 +152,21 @@ test('vessel controls retain both versions, near gaps and original site offsets'
   assert.throws(()=>check([{...fix,beforeHits:4},guard]));
   assert.throws(()=>check([fix,guard,{...stay,hits:0}]));
 });
+
+test('partial contact must match both the global residue and the measured local patch',()=>{
+  const indexed = new Map([['x',{layer:'vessel',vein:true}],['y',{layer:'muscle'}]]);
+  const action = {kind:'Partial',subject:'x',overlapComponents:[3,2],overlapMm3:[7,3],point};
+  const trial = {models:[{id:'x',layer:'vessel'}],actions:[action]};
+  const rule = {kind:'partial',subject:'x',neighbor:'y',expected:42,selected:10,window:[[0,0,0],[20,20,20]]};
+  const report = {repairs:[],pairs:[{a:'y',b:'x',baseline:42,hits:32}]};
+  const row = {...contact,mode:'reduced',layer:'muscle',same:false,beforeHits:42,baseline:0,delta:0,
+    beforePoints:[point],overlapComponents:[3,2],overlapMm3:[7,3],window:rule.window,
+    local:{hits:0,distance:5,points:distance.points}};
+  const check = rows=>validateVessels(rows,indexed,trial,report,[rule]);
+  check([row]);
+  for (const edit of [{hits:0},{local:contact},{overlapMm3:[7,8]},{overlapComponents:[3,1]},
+    {beforeHits:20},{mode:'contact'},{local:{...row.local,points:[[20,19,18],[23,23,18]]}}]) {
+    assert.throws(()=>check([{...row,...edit}]));
+  }
+  assert.throws(()=>check([]));
+});

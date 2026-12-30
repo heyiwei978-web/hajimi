@@ -132,11 +132,12 @@ function indexCases(data,catalog) {
   for (const {target,report,anchors,context:detail,vessels} of data.variants) {
     for (const x of report.repairs) pair('repair','已分离的结构对','fix',x,'fix',
       target+' · '+x.category+' · '+fmt(x.baseline)+' → 0 对三角面');
-    const vesselGroup = {contact:'血管原接触',protected:'血管间距保护',near:'血管其他近邻'};
+    const vesselGroup = {reduced:'局部分离 · 其余仍相交',contact:'血管原接触',protected:'血管间距保护',near:'血管其他近邻'};
     for (const x of vessels) if (x.mode !== 'separated') {
-      const values = x.mode==='contact' ? fmt(x.beforeHits)+' → '+fmt(x.hits)+' 对三角面' :
+      const values = x.mode==='contact' || x.mode==='reduced' ? fmt(x.beforeHits)+' → '+fmt(x.hits)+' 对三角面' :
         x.baseline.toFixed(6)+' → '+x.distance.toFixed(6)+' mm';
-      pair('repair',vesselGroup[x.mode],'vessel',x,'vessel',vesselGroup[x.mode]+' · '+values);
+      const display = x.mode==='reduced' ? {...x,points:x.local.points,distance:x.local.distance} : x;
+      pair('repair',vesselGroup[x.mode],'vessel',display,'vessel',vesselGroup[x.mode]+' · '+values);
     }
     for (const x of anchors.routes || []) pair('source',x.hits ? '4.0 主干交会' : '4.0 主干间距','route',x,'gap',
       '4.0 · ' + (x.hits ? fmt(x.hits)+' 对三角面' : mm(x.distance)+' mm'));
@@ -410,7 +411,13 @@ function describe() {
     if (x.method === 'ComponentCut') note += '部分远处参考距离变大，原最近点位于被修正的肋骨内部。';
     if (choice==='display') points=[x.beforePoint];
   } else if (r.kind==='vessel') {
-    if (x.mode==='contact') {
+    if (x.mode==='reduced') {
+      fact('整组相交面片对',fmt(x.beforeHits)+' → '+fmt(x.hits));
+      fact('重叠区域数',x.overlapComponents.join(' → '));
+      fact('重叠体积 mm³',x.overlapMm3.map(n=>n.toFixed(3)).join(' → '));
+      fact('局部间距 mm',x.local.distance.toFixed(6));
+      note = '标记仅指处理窗口内的接触或最近点。其他区域仍有相交，不能据此认定全段分离。';
+    } else if (x.mode==='contact') {
       fact('既有相交面片对',fmt(x.beforeHits)); fact('候选相交面片对',fmt(x.hits));
       note = '两版接触对应同一批原三角面，接触顶点已复核。标记为各版本的交会样点。';
       if (x.hits!==x.beforeHits) note += '\n局部细分改变了三角面数量。';

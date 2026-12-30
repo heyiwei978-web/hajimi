@@ -246,6 +246,8 @@ export function validateVessels(rows, indexed, trial, report, rules) {
   const key = (a,b)=>[a,b].sort().join('/');
   const changed = new Set(trial.models.filter(m=>m.layer==='vessel').map(m=>m.id));
   const fixes = new Map(report.repairs.filter(x=>changed.has(x.subject)).map(x=>[key(x.a,x.b),x]));
+  const partial = new Map(rules.filter(x=>x.kind==='partial' && changed.has(x.subject))
+    .map(x=>[key(x.subject,x.neighbor),x]));
   const guards = new Set(rules.filter(x=>changed.has(x.subject) && x.protect).map(x=>key(x.subject,x.protect)));
   const marks = new Set(), seen = new Set();
   for (const x of rows) {
@@ -265,6 +267,27 @@ export function validateVessels(rows, indexed, trial, report, rules) {
           || x.distance<.01) throw new Error('Unverified vessel separation');
       marks.add(x.a);
       fixes.delete(id);
+    } else if (x.mode==='reduced') {
+      const task = partial.get(id);
+      const record = report.pairs.find(row=>key(row.a,row.b)===id);
+      const action = trial.actions.find(row=>row.subject===x.a && row.kind==='Partial');
+      if (!task || !record || !action || x.a!==task.subject || x.b!==task.neighbor || !p.vein || q.layer!=='muscle'
+          || x.beforeHits!==record.baseline || x.hits!==record.hits || !x.hits || x.beforeHits!==task.expected
+          || x.beforeHits-x.hits!==task.selected || !x.local || x.local.hits || x.local.distance<=.001
+          || x.overlapMm3?.length!==2 || !x.overlapMm3.every(v=>Number.isFinite(v) && v>0)
+          || x.overlapMm3[0]<=x.overlapMm3[1] || x.overlapComponents?.length!==2
+          || !x.overlapComponents.every(n=>Number.isSafeInteger(n) && n>0)
+          || x.overlapComponents[0]!==x.overlapComponents[1]+1
+          || JSON.stringify(action.overlapMm3)!==JSON.stringify(x.overlapMm3)
+          || JSON.stringify(action.overlapComponents)!==JSON.stringify(x.overlapComponents)
+          || JSON.stringify(task.window)!==JSON.stringify(x.window)
+          || JSON.stringify(action.point)!==JSON.stringify(x.beforePoints[0])) throw new Error('Invalid partial contact');
+      validateMeasurement({...x,...x.local});
+      for (const pt of [...x.beforePoints,...x.local.points]) {
+        if (!pt.every((n,i)=>n>=x.window[0][i] && n<=x.window[1][i])) throw new Error('Point outside patch');
+      }
+      marks.add(x.a);
+      partial.delete(id);
     } else if (x.mode==='contact') {
       if (!x.hits || !x.beforeHits) throw new Error('Unverified retained contact');
     } else {
@@ -278,7 +301,7 @@ export function validateVessels(rows, indexed, trial, report, rules) {
       guards.delete(id);
     }
   }
-  if (guards.size || fixes.size || marks.size!==changed.size) throw new Error('Incomplete vessel evidence');
+  if (guards.size || fixes.size || partial.size || marks.size!==changed.size) throw new Error('Incomplete vessel evidence');
 }
 
 export function validateResults(trial, report, anchors) {

@@ -147,6 +147,14 @@ async function verify(width,height,mobile) {
         if (p.mode==='separated') continue;
         const id = 'vessel-'+p.a+'-'+p.b;
         await select(id,'trial');
+        if (p.mode==='reduced') {
+          await click('#locate'); await settle();
+          assert.equal(await visible(),true);
+          assert.equal(await page.locator('#markLabel text').textContent(),p.local.distance.toFixed(6)+' mm');
+          await switchTo(id,'display'); await settle();
+          assert.equal(await visible(),true);
+          await switchTo(id,'trial');
+        }
         if (!p.hits && (p.delta || p.mode==='protected')) {
           await click('#locate'); await settle();
           assert.equal(await visible(),true);
