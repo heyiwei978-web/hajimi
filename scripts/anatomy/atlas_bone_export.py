@@ -4,6 +4,7 @@ from dataclasses import fields
 from pathlib import Path
 import re
 
+from atlas_bone_component import sources as read_pieces, validate_origin
 from atlas_bone_context import measure, scenes
 from atlas_bone_fit import Course, assess, fit_all, validate
 from atlas_branch_fit import restore
@@ -28,9 +29,10 @@ def plan(rows, survey, parts):
         if (row["review"] != "pending" or not row["note"].strip() or not row["region"].strip()
                 or not re.fullmatch(r"https://(?:www\.ncbi\.nlm\.nih\.gov/books/NBK|pubmed\.ncbi\.nlm\.nih\.gov/)\d+/", row["url"])
                 or not target or target["hits"] != task.hits or not all(target["closed"])
-                or target["shifted"] or target["supplemental"] or target["insideFixed"] or target["blocked"]
+                or target["shifted"] or target["insideFixed"] or target["blocked"]
                 or task.guide in subjects or target["review"] != "pending" or not target["overlapMm3"]):
             raise ValueError("Unverified source or contact " + task.subject)
+        validate_origin(row, parts[task.subject], target["supplemental"])
         rules.append(task)
     return rules
 
@@ -44,14 +46,16 @@ def baseline(selection, models, trial, branches, survey):
                    definition=digest((selection / "bone-routes.json").read_bytes()))
     rows = read(selection / "bone-routes.json")
     rules = plan(rows, data, parts)
-    return sources, parts, raw, primary, combined, rows, rules, data
+    pieces = read_pieces(branches, parts, rows, combined)
+    raw.update({k: piece.original for k, piece in pieces.items()})
+    return sources, parts, raw, primary, combined, rows, rules, data, pieces
 
 
 def run(selection, models, trial, branches, survey, dest):
     if dest.exists() or any(dest.resolve().is_relative_to(d.resolve())
                             for d in [BASE, selection, models, trial, branches, survey]):
         raise ValueError("Use a new separate candidate directory")
-    sources, parts, raw, _, combined, rows, rules, data = baseline(selection, models, trial, branches, survey)
+    sources, parts, raw, _, combined, rows, rules, data, pieces = baseline(selection, models, trial, branches, survey)
     folder = dest / "objects"
     folder.mkdir(parents=True)
     catalog = read(ROOT / "manifest.json")
@@ -59,8 +63,16 @@ def run(selection, models, trial, branches, survey, dest):
     for row, (rule, q, proof, guards) in zip(rows, fit_all(rules, parts, raw, combined), strict=True):
         a, b = rule.subject, rule.bone
         m, bone = combined[a], combined[b]
-        item = export_one(folder, catalog, a, parts[a], raw[a], m, q)
-        out = restore(folder, item, q)
+        if a in pieces:
+            piece = pieces[a]
+            candidate = piece.isolate(q)
+            item = export_one(folder, catalog, piece.node, parts[a], piece.part, piece.part, candidate)
+            out = piece.combine(restore(folder, item, candidate))
+            proof["component"] = piece.metrics(out, bone)
+            item.update(id=a, sourceNode=piece.node, originalAsset=parts[a]["asset"])
+        else:
+            item = export_one(folder, catalog, a, parts[a], raw[a], m, q)
+            out = restore(folder, item, q)
         metrics = assess(m, bone, out, guards)
         if any(proof[key] != value for key, value in metrics.items()):
             raise ValueError("Changed triangle metrics in compressed model")

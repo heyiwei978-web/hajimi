@@ -22,11 +22,14 @@ from atlas_vessel_context import check_pair, nearby
 from atlas_vessel_sections import check_sections
 
 
-def read_candidate(folder, item, definition, m, bone):
+def read_candidate(folder, item, definition, m, bone, piece=None):
     k = definition["subject"]
-    if (not re.fullmatch("[0-9a-f]{64}", item["gzipSha256"])
+    node = piece.node if piece else k
+    if (item.get("sourceNode") != definition.get("sourceNode")
+            or definition.get("sourceNode") != (piece.node if piece else None)
+            or not re.fullmatch("[0-9a-f]{64}", item["gzipSha256"])
             or item["asset"] != item["gzipSha256"] + ".glb.gz" or item["rule"] != definition
-            or item["id"] != k or item["layer"] != "vessel" or item["node"] != "TRY-" + k
+            or item["id"] != k or item["layer"] != "vessel" or item["node"] != "TRY-" + node
             or item["review"] != "pending"):
         raise ValueError("Wrong adjustment")
     packed = (folder / "objects" / item["asset"]).read_bytes()
@@ -40,20 +43,27 @@ def read_candidate(folder, item, definition, m, bone):
     g = scene.geometry[name]
     if not np.array_equal(t, np.eye(4)) or set(scene.graph.nodes_geometry) != {item["node"]}:
         raise ValueError("Wrong scene")
-    q = mesh(g.vertices * 1000., g.faces)
+    stored = mesh(g.vertices * 1000., g.faces)
+    q = piece.combine(stored) if piece else stored
     stats = assess(m, bone, q, tips(m))
+    if piece:
+        stats["component"] = piece.metrics(q, bone)
+    src = piece.part if piece else m
+    volumes = [round(float(v.volume), 6) for v in (src, src, stored)]
+    if volumes != item["volumeMm3"] or item["triangles"] != [len(src.faces), len(stored.faces)]:
+        raise ValueError("Wrong component volume or face count")
     steps = np.linalg.norm(q.vertices - m.vertices, axis=1)
     if (int((steps > 0).sum()) != item["movedVertices"]
             or round(float(steps.max()), 6) != item["routeShiftMm"]
             or not 0 < steps.max() <= definition["step"] + .00015
             or any(item["proof"][key] != value for key, value in stats.items())
             or witness(m, bone) != item["before"] or witness(q, bone) != item["after"]
-            or not np.array_equal(np.round(q.bounds, 6), item["bounds"])):
+            or not np.array_equal(np.round(stored.bounds, 6), item["bounds"])):
         raise ValueError("Stored route metrics do not match")
     return q
 
 
-def changed(variants, folders, rules, parts, raw, prior):
+def changed(variants, folders, rules, parts, raw, prior, pieces):
     updates = {}
     for definition, v in zip(rules, variants, strict=True):
         k, j = definition["subject"], definition["bone"]
@@ -61,7 +71,9 @@ def changed(variants, folders, rules, parts, raw, prior):
                 or not np.array_equal(raw[k].vertices, prior[k].vertices)
                 or not np.array_equal(raw[k].faces, prior[k].faces)):
             raise ValueError("Stacked route changes")
-        updates[k] = read_candidate(folders, v, definition, prior[k], prior[j])
+        if k in pieces and v["originalAsset"] != parts[k]["asset"]:
+            raise ValueError("Unexpected source of supplemental vessel")
+        updates[k] = read_candidate(folders, v, definition, prior[k], prior[j], pieces.get(k))
         if definition.get("guide"):
             proof = guide_proof(prior[k], updates[k], prior[definition["guide"]])
             if v["proof"]["guide"] != proof:
@@ -174,15 +186,20 @@ def audit(selection, models, trial, branches, survey, folder, dest):
     if dest.exists() or any(dest.resolve().is_relative_to(d.resolve())
                             for d in [BASE, selection, models, trial, branches, survey, folder]):
         raise ValueError("Use a separate report directory")
-    sources, parts, raw, _, before, definitions, _, screen = baseline(selection, models, trial, branches, survey)
+    sources, parts, raw, _, before, definitions, _, screen, pieces = baseline(selection, models, trial, branches, survey)
     index = read(folder / "adjustments.json")
     if any(index[k] != v for k, v in sources.items()):
         raise ValueError("Unexpected input release")
     variants = index["variants"]
-    updates = changed(variants, folder, definitions, parts, raw, before)
+    updates = changed(variants, folder, definitions, parts, raw, before, pieces)
     after = before | updates
     print("Read back", len(variants), "objects", flush=True)
-    sections = {k: check_sections(before[k], after[k]) for k in sorted(updates)}
+    sections = {}
+    for k in sorted(updates):
+        if k in pieces:
+            sections[k] = check_sections(pieces[k].part, pieces[k].isolate(after[k]))
+        else:
+            sections[k] = check_sections(before[k], after[k])
     checks = all_layers(parts, before, after, variants)
     print("Rechecking bones", flush=True)
     rows = bone_rows(parts, screen, after, variants)
