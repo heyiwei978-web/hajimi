@@ -17,6 +17,27 @@
 | 独立 4.3 参考 | [分量](reference/components.csv) · [邻接](reference/edges.csv) · [共同邻段](reference/neighbours.csv) · [交会](reference/network.csv) | 437 份来源中分出 498 个分量。314 组邻接中 51 组有间距。未跨版本拼接或推断补线。 |
 | 独立脊柱试验 | [原片和修整面](spine/spine.json) · [小分量](spine/fragments.csv) | 12 份来源另列。脊髓神经组织和马尾主片的自交面片对从 77 和 19 降至 0。马尾全体原有 61 对，其余 162 个分量保留，仍有 42 对。 |
 
+## 腰椎、马尾和保留小片
+
+[全景](screens/desktop-column.png) · [腰椎正面](screens/desktop-lumbar-front-all.png) · [侧面](screens/desktop-lumbar.png) · [背面](screens/desktop-lumbar-back-all.png) · [斜 45°](screens/desktop-lumbar-quarter-all.png) · [手机左侧颈神经](screens/mobile-cervical.png)
+
+从独立的 4.3 参考版新取 12 份来源，连同原 437 份来源读取 449 份记录。对 867 组神经与相邻结构作包围盒筛查，每组包围盒采用 8 mm 余量，112 组进一步计算。逐组保留原始面、源主片、修整后和避骨后四份[测量记录](spine-checks/comparisons.csv)。有自交的原表面不作实体体积判断。原始马尾与源主片有 8 组远距测量不同，供逐项复核。
+
+| 马尾主片与骨面 | 修整后交集 mm³ | 避骨后交集 mm³ | 避骨后间距 mm |
+|---|---:|---:|---:|
+| 第 2 腰椎 | 0.328426 | 0 | 0.049986 |
+| 第 3 腰椎 | 0.965892 | 0 | 0.054193 |
+| 第 4 腰椎 | 118.032855 | 0 | 0.083269 |
+| 第 5 腰椎 | 564.196683 | 0 | 0.055159 |
+
+[手机全段](screens/mobile-lumbar.png) · [第 5 腰椎调整前](screens/mobile-lumbar-near-before.png) · [调整后](screens/mobile-lumbar-near-after.png)
+
+四处合计 683.523856 mm³。主片按高度分层细分后整体平移，最大位移 3.380003 mm。导出再解码检查 [434 个同高度截面](spine-checks/slices.csv)的 439 条轮廓，面积比 0.999999679 至 1.000000279。与降主动脉的间距从 34.135565 变为 34.275785 mm。调整只用于比较表面，不能推定神经根走行。
+
+**仍有两组主要骨面交会**，见[颈椎](screens/desktop-c5.png)和[骶骨](screens/desktop-sacrum.png)。脊髓与第 5 颈椎交集 0.199857 mm³，马尾与第一份骶骨 3,917.333114 mm³。另一份骶骨单独测得 3,918.949125 mm³，不与第一份同时展示或合并计数。另有 11 组神经间交会、3 组神经与其他组织交会保留。2,135 组既有管道与新增骨面筛查还见[降主动脉与第 1、2 腰椎的交会](spine-checks/other-bones.csv)。全部待医学审核。
+
+[逐片查看数据](spine-checks/spine-audit.json)包含原 162 个马尾小分量的独立节点、原序号、来源几何和文件摘要。11 片各有两张朝向相反的重合三角面，单独提供首面法线供着色，顶点和三角面未动。9 片同高分量初始采用俯视。390 × 844 像素下[逐片可见性、边界和标尺](spine-checks/pixels-mobile.json)均通过。微米标尺只是模型坐标换算。参见[水平薄片](screens/mobile-fragment-13.png)和[反向重合面](screens/mobile-fragment-22.png)。
+
 ## 同一批结构的交会对数
 
 每一格按原始面、原展示面、独立候选的顺序记录结构对数。新增分支改变了检查范围，表中没有把它们算进原版。
@@ -46,6 +67,8 @@
 | 3.0 颈部对照 20 包 | 1,544,073 |
 | 4.0 避骨试验 17 包 | 697,843 |
 | 4.3 独立参考 437 包 | 14,532,165 |
-| 4.3 脊柱独立试验 16 包 | 816,273 |
+| 4.3 脊柱原始及修整试验 16 包 | 816,273 |
+| 4.3 马尾避骨及小片索引 2 包 | 91,815 |
+| 本机可选资源共 612 包 | 33,528,701 |
 
-以上离线资源未替换 R2 分包，也不进入站点部署包。检查脚本在 [scripts/anatomy](../../scripts/anatomy/)，复核台打包入口为 [atlas_inspect_pack.mjs](../../scripts/anatomy/atlas_inspect_pack.mjs)。保留每个来源的原始标识、对应摘要与审核状态。4.3 截图及其衍生资料遵循 [CC BY-SA 2.1 日本](https://creativecommons.org/licenses/by-sa/2.1/jp/)，4.0 与 3.0 沿用已登记的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。BodyParts3D, © The Database Center for Life Science (DBCLS)。
+以上离线资源未替换 R2 分包，也不进入站点部署包。复现时配套使用 [技术稿 858b05d](https://github.com/heyiwei978-web/hajimi/tree/858b05df5a8209b145a4242243a3881516bb0b8f/scripts/anatomy) 和本稿[选择参数](../../content/anatomy/refinement/)。[脊柱测量脚本](https://github.com/heyiwei978-web/hajimi/blob/858b05df5a8209b145a4242243a3881516bb0b8f/scripts/anatomy/atlas_spine_audit.py)逐项核对来源与解码面。[复核台打包入口](https://github.com/heyiwei978-web/hajimi/blob/858b05df5a8209b145a4242243a3881516bb0b8f/scripts/anatomy/atlas_inspect_pack.mjs)最后两项输入为脊柱原始导出目录与其测量目录。[浏览器检查](https://github.com/heyiwei978-web/hajimi/blob/858b05df5a8209b145a4242243a3881516bb0b8f/scripts/anatomy/atlas_inspect_test.mjs)需要完整复核包及 WebGL 2。保留每个来源的原始标识、对应摘要与审核状态。4.3 截图及其衍生资料遵循 [CC BY-SA 2.1 日本](https://creativecommons.org/licenses/by-sa/2.1/jp/)，4.0 与 3.0 沿用已登记的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。BodyParts3D, © The Database Center for Life Science (DBCLS)。

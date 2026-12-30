@@ -186,6 +186,10 @@ and cervical gap views) and adapted data in this study are shared under
 [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/).
 Changes include selection, unit and axis conversion, vertex indexing,
 component separation, separate principal-surface repairs, GLB encoding,
-translated labels and rendered overlays. Original identifiers and SHA-256
+piecewise translation of the cauda equina display sections, lighting normals
+for coincident two-sided fragments, translated labels and rendered overlays.
+The [spinal measurements](docs/anatomy-refinement/spine-checks/) and
+[display parameters](content/anatomy/refinement/spine-shift.json) document
+the comparison. Original identifiers and SHA-256
 digests are retained. The study infers no missing paths, is independent of
 the earlier releases and implies no endorsement by DBCLS or the distributor.
