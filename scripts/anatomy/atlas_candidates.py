@@ -12,6 +12,7 @@ from atlas_coplanar import Retreat, retreat
 from atlas_geometry import BASE, mesh, write_json
 from atlas_grazing import Grazing, PairedGrazing, paired_shave, shave
 from atlas_margin import departures
+from atlas_local_clearance import LocalClearance, apply_local
 from atlas_local_retreat import Partial, apply_partial
 from atlas_refined import Refined, displacement, refine, setup
 from atlas_regain import Recovery, restore
@@ -26,7 +27,7 @@ from convert import encode_glb
 RELEASES = {"4.0": ROOT, "3.0": ROOT / "comparison"}
 METHODS = {"clearance": Clearance, "recovery": Recovery, "grazing": Grazing,
            "offset": Offset, "component": ComponentCut, "paired": PairedGrazing,
-           "retreat": Retreat, "refined": Refined, "partial": Partial}
+           "retreat": Retreat, "refined": Refined, "partial": Partial, "local": LocalClearance}
 
 
 def selection(spec, version):
@@ -76,6 +77,9 @@ def process(rules, parts, raw, models):
             update, details = apply_partial(task, parts, raw, scene)
         elif isinstance(task, Retreat):
             obj, details = retreat(task, parts, raw, scene)
+            update = {k: obj}
+        elif isinstance(task, LocalClearance):
+            obj, details = apply_local(task, parts, scene)
             update = {k: obj}
         elif isinstance(task, ComponentCut):
             obj, details = clip(task, parts, raw, scene)
