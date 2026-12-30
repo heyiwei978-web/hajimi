@@ -3,9 +3,12 @@ from dataclasses import dataclass
 
 import manifold3d as md
 import numpy as np
+import trimesh
 from scipy.optimize import linear_sum_assignment
 
+from atlas_geometry import mesh
 from atlas_margin import departures
+from atlas_segments import components
 from atlas_relax import Sheet, intersect, prisms, self_count, solid, to_mesh
 from atlas_tubes import nested
 
@@ -17,6 +20,7 @@ class Grazing:
     baseline: tuple
     padding: float
     tolerance: float
+    cavity_padding: float = 0.
 
 
 def match_components(previous, result, relative=.0001, span=.3):
@@ -34,6 +38,50 @@ def match_components(previous, result, relative=.0001, span=.3):
     if (changes[i, j].max() > span or
             (np.abs(v[i] - w[j]) > np.maximum(1e-10, np.abs(v[i]) * relative)).any()):
         raise ValueError("Component mismatch")
+
+
+def cavity_cut(base, obstacle, rule):
+    """Handle contact with the wall of a void without connecting its shells.
+
+    A small existing fragment may protrude very slightly out of a negative
+    shell. Intersect it with a reduced copy of that void. Never turn a void
+    into new solid material. All uninvolved connected surfaces are retained.
+    """
+    if len(rule.targets) != 1 or not .001 <= rule.cavity_padding <= .01:
+        raise ValueError("Unsupported cavity margin")
+    bodies, walls = components(base), components(obstacle)
+    result, inside_count = [], 0
+    for p in bodies:
+        local = Sheet(p)
+        hits = [(w, hit) for w in walls if (hit := intersect(local, Sheet(w))) is not None]
+        if not hits:
+            result.append(p)
+            continue
+        if len(hits) != 1 or not p.is_volume or self_count(p):
+            raise ValueError("Ambiguous shell contact")
+        w, (_, ids) = hits[0]
+        original = solid(p)
+        if w.volume < 0:
+            void = w.copy()
+            void.invert()
+            if (not void.is_volume or self_count(void) or
+                    (original ^ solid(void)).volume() < .9999 * p.volume):
+                raise ValueError("No verified grazing cavity")
+            reduced = mesh(void.vertices - rule.cavity_padding * void.vertex_normals, void.faces)
+            if not reduced.is_volume or self_count(reduced):
+                raise ValueError("Invalid reduced cavity")
+            part = to_mesh((original ^ solid(reduced)).simplify(.00001))
+            inside_count += 1
+        else:
+            cut = [original, *prisms(w, ids, rule.padding)]
+            part = to_mesh(md.Manifold.batch_boolean(cut, md.OpType.Subtract).simplify(rule.tolerance))
+        if (not part.is_volume or self_count(part) or len(components(part)) != 1
+                or part.euler_number < p.euler_number or not .9999 < part.volume / p.volume < 1.):
+            raise ValueError("Lost or perforated shell")
+        result.append(part)
+    if not inside_count:
+        raise ValueError("No intersecting cavity")
+    return trimesh.util.concatenate(result)
 
 
 def shave(rule, parts, scene):
@@ -54,11 +102,17 @@ def shave(rule, parts, scene):
         hits = intersect(Sheet(base), Sheet(scene[j]))
         if hits is None or len(hits[0]) != count or not 1 <= count <= 400:
             raise ValueError("Re-measure baseline")
-        tools.extend(prisms(scene[j], hits[1], rule.padding))
-    clipped = md.Manifold.batch_boolean([src, *tools], md.OpType.Subtract)
-    if not clipped.num_tri():
-        raise ValueError("Nothing retained")
-    q = to_mesh(clipped.simplify(rule.tolerance))
+        if not rule.cavity_padding:
+            tools.extend(prisms(scene[j], hits[1], rule.padding))
+    if rule.cavity_padding:
+        q = cavity_cut(base, scene[rule.targets[0]], rule)
+    else:
+        clipped = md.Manifold.batch_boolean([src, *tools], md.OpType.Subtract)
+        if not clipped.num_tri():
+            raise ValueError("Nothing retained")
+        q = to_mesh(clipped.simplify(rule.tolerance))
+    if len(components(base)) != len(components(q)) or q.euler_number < base.euler_number:
+        raise ValueError("Shell or opening count")
     if not q.is_volume or self_count(q) > self_count(base):
         raise ValueError("New open surface or self-intersection")
     if not .9999 < q.volume / base.volume <= 1.000001:
