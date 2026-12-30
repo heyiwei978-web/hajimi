@@ -46,7 +46,7 @@
     },
     preop: {
       preDiagnosis: '{diagnosis}',
-      indication: FRACTURE + '，伸膝装置中断，具备切开复位内固定指征。',
+      indication: '{side}髌骨骨折。支持手术的实际移位、关节面不平整或伸膝装置损伤证据：{{?本例髌骨影像或伸膝功能依据}}。拟行{treatment}，以恢复关节面及伸膝功能。',
       contraindication: '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉术前评估可耐受手术；膝前皮肤条件允许手术，无手术禁忌。',
       operation: '{treatment}',
       anesthesia: ANESTHESIA,

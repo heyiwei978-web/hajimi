@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {execFileSync} from 'node:child_process';
+import {LEGACY_COMMIT, readLegacy} from './legacy-chain.mjs';
 import {APP_MARKERS, markerIndex} from '../scripts/clinical-source.mjs';
 
 // 2026-11-21：app.js 已排版。构建和身份账本审核按 APP_MARKERS 切分 app.js，
@@ -17,9 +17,6 @@ test('app.js split markers match the formatted source', () => {
   check(fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8'), 'current');
 });
 
-test('app.js split markers still match the minified app.js of earlier commits', t => {
-  let old;
-  try { old = execFileSync('git', ['show', '540efe1:app.js'], {encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore']}); }
-  catch { t.skip('history not available in this checkout'); return; }
-  check(old, '540efe1');
+test('app.js split markers still match the minified app.js of earlier commits', () => {
+  check(readLegacy('app.js'), LEGACY_COMMIT.slice(0, 7));
 });

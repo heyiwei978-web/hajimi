@@ -3,18 +3,41 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {CLINICAL_SOURCE_DIR,loadClinicalJsonSource} from '../scripts/clinical-source.mjs';
 import {PLACEHOLDER,parseArgs,scaffoldDisease} from '../scripts/clinical-new-disease.mjs';
 import {sourcePath} from '../scripts/public-assets.mjs';
 
 const source=new URL('../'+sourcePath(CLINICAL_SOURCE_DIR),import.meta.url);
+// Node 22 on Windows can abort in cpSync when a parent path contains Chinese characters.
+function copyFixture(from,to){
+  for(const entry of fs.readdirSync(from,{withFileTypes:true})){
+    const input=path.join(from,entry.name),output=path.join(to,entry.name);
+    if(entry.isDirectory()){
+      fs.mkdirSync(output);
+      copyFixture(input,output);
+    }else if(entry.isFile())fs.copyFileSync(input,output);
+    else assert.fail('Unexpected fixture entry type');
+  }
+}
 function withCopy(run){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hajimi-new-'));
-  try{fs.cpSync(source,dir,{recursive:true});return run(pathToFileURL(dir+'/'),dir);}
+  try{copyFixture(fileURLToPath(source),dir);return run(pathToFileURL(dir+'/'),dir);}
   finally{fs.rmSync(dir,{recursive:true,force:true});}
 }
 const read=(dir,name)=>JSON.parse(fs.readFileSync(path.join(dir,name),'utf8'));
+
+test('fixture copy preserves the complete directory tree and every file before edits',()=>withCopy((directory,dir)=>{
+  const files=fs.readdirSync(source,{recursive:true}).sort();
+  const copied=fs.readdirSync(directory,{recursive:true}).sort();
+  assert.ok(files.length>0);
+  assert.deepEqual(copied,files);
+  for(const file of files){
+    const from=path.join(fileURLToPath(source),file),to=path.join(dir,file);
+    if(fs.statSync(from).isDirectory())assert.ok(fs.statSync(to).isDirectory());
+    else assert.ok(fs.readFileSync(from).equals(fs.readFileSync(to)),'Fixture bytes differ');
+  }
+}));
 
 test('a new disease copies the chapter structure of an existing complete case in reading order',()=>withCopy((directory,dir)=>{
   const like=read(dir,'guke/锁骨骨折.json');

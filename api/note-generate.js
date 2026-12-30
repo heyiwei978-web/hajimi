@@ -262,11 +262,22 @@ function classificationResult(text, candidates) {
   return {route:'uncertain'};
 }
 
+function aiKey(env) {
+  return typeof env.NOTE_AI_API_KEY === 'string' ? env.NOTE_AI_API_KEY.trim() : '';
+}
+
+function configError(env, missingKey) {
+  return aiKey(env) ? 'AI 接口地址无效，请检查 NOTE_AI_BASE_URL' : missingKey;
+}
+
 export function aiConfig(env) {
-  const key = typeof env.NOTE_AI_API_KEY === 'string' ? env.NOTE_AI_API_KEY.trim() : '';
+  const key = aiKey(env);
   const base = (typeof env.NOTE_AI_BASE_URL === 'string' && env.NOTE_AI_BASE_URL.trim()) || 'https://api.deepseek.com';
   const model = (typeof env.NOTE_AI_MODEL === 'string' && env.NOTE_AI_MODEL.trim()) || 'deepseek-chat';
-  if (!key || !/^https:\/\//.test(base)) return null;
+  // Both the catalog and chat endpoints append a path. Even an empty query
+  // or fragment would move that suffix out of the path.
+  if (!key || !/^https:\/\/[^/]/.test(base) || /^https:\/\/[^/]*@/.test(base) ||
+      /[?#\\\s\u0000-\u001f\u007f]/.test(base) || !URL.canParse(base)) return null;
   return {key, url: base.replace(/\/+$/, '') + '/chat/completions', model};
 }
 
@@ -283,7 +294,7 @@ export function createNoteHandler({fetchImpl = globalThis.fetch, env = process.e
     if (!guardRequest(req, res, {methods: ['GET','POST'], admin: true, json: req.method === 'POST', bodyLimit: 16384})) return;
     if (req.method === 'GET') {
       const config = aiConfig(env);
-      if (!config) return res.status(503).json({error:'AI 接口尚未配置，请设置 NOTE_AI_API_KEY'});
+      if (!config) return res.status(503).json({error: configError(env, 'AI 接口尚未配置，请设置 NOTE_AI_API_KEY')});
       try { return res.status(200).json({defaultModel:config.model,models:await modelCatalog(config)}); }
       catch { return res.status(503).json({error:'模型列表暂不可用，仍可使用原配置默认模型'}); }
     }
@@ -293,7 +304,7 @@ export function createNoteHandler({fetchImpl = globalThis.fetch, env = process.e
     const candidates = classify ? validateCandidates(req.body.candidates) : null;
     if (classify && !candidates) return res.status(400).json({error:'模板候选格式错误，请刷新页面重试'});
     const config = aiConfig(env);
-    if (!config) return res.status(503).json({error: 'AI 接口尚未配置，请在 Vercel 环境变量中设置 NOTE_AI_API_KEY'});
+    if (!config) return res.status(503).json({error: configError(env, 'AI 接口尚未配置，请在 Vercel 环境变量中设置 NOTE_AI_API_KEY')});
     const requestedModel = req.body.model;
     if (requestedModel !== undefined && (typeof requestedModel !== 'string' || requestedModel.length > 100
       || (requestedModel && !/^deepseek-[a-zA-Z0-9._:-]{1,90}$/.test(requestedModel)))) return res.status(400).json({error:'模型选择无效'});
