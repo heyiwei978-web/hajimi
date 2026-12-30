@@ -11,7 +11,7 @@ const self = fileURLToPath(import.meta.url);
 const here = dirname(self);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = path => JSON.parse(readFileSync(path,'utf8'));
-const pattern = /^\/(?:review-list\.(?:html|css|js|json|csv)|anatomy\/index\.html|(?:styles|theme|anatomy)\.css|(?:error-report|anatomy)\.js|assets\/anatomy-[a-zA-Z0-9_.-]+\.(?:js|json|webp|glb|gz))$/;
+const pattern = /^\/(?:inspection\.(?:html|js|css|json)|inspection\/[a-f0-9]{64}\.glb\.gz|review-list\.(?:html|css|js|json|csv)|anatomy\/index\.html|(?:styles|theme|anatomy)\.css|(?:error-report|anatomy)\.js|assets\/anatomy-[a-zA-Z0-9_.-]+\.(?:js|json|webp|glb|gz))$/;
 const types = {'.csv':'text/csv; charset=utf-8', '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.js':'application/javascript; charset=utf-8', '.json':'application/json; charset=utf-8',
   '.webp':'image/webp', '.gz':'application/gzip', '.glb':'model/gltf-binary'};
@@ -164,7 +164,9 @@ if (process.argv[1] && resolve(process.argv[1]) === self) {
     const site = reviewServer(here);
     site.listen(0,'127.0.0.1',() => {
       const list = process.argv.includes('--list');
-      const url = 'http://127.0.0.1:' + site.address().port + (list ? '/review-list.html' : '/anatomy?atlas=whole');
+      const route = process.argv.includes('--inspect') ? '/inspection.html' :
+        list ? '/review-list.html' : '/anatomy?atlas=whole';
+      const url = 'http://127.0.0.1:' + site.address().port + route;
       console.log('全身分层图谱 · 本地审核 · Ctrl+C 结束\n' + url);
       if (process.platform === 'win32' && process.argv.includes('--open')) {
         execFile('powershell.exe',['-NoProfile','-NonInteractive','-Command',

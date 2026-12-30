@@ -1,0 +1,202 @@
+// Run against a freshly built local review kit, with real Three.js/WebGL.
+import {once} from 'node:events';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {reviewServer} from './atlas_review_server.mjs';
+
+const folder = resolve(process.argv[2]);
+const data = JSON.parse(readFileSync(resolve(folder,'site/inspection.json')));
+const server = reviewServer(folder);
+server.listen(0,'127.0.0.1');
+await once(server,'listening');
+const base = 'http://127.0.0.1:'+server.address().port;
+let browser;
+const errors = [];
+
+async function verify(width,height,mobile) {
+  const context = await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:mobile,isMobile:mobile});
+  try {
+    const page = await context.newPage();
+    const models = new Set();
+    page.on('pageerror',err=>errors.push(err.message));
+    page.on('console',msg=>{if (msg.type()==='error') errors.push(msg.text())});
+    await context.route('**/*',route=>{
+      const r = route.request();
+      if (r.method() !== 'GET' || !r.url().startsWith(base+'/')) {
+        errors.push('Unexpected request');
+        return route.abort();
+      }
+      if (r.url().includes('/api/anatomy-model?') || r.url().endsWith('.glb.gz')) models.add(r.url());
+      return route.continue();
+    });
+    const click = selector=>page.locator(selector).click({timeout:8000});
+    const settle = ()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    const visible = async ()=>await page.locator('#measurement').getAttribute('visibility')==='visible';
+    const scale = ()=>page.locator('#ruler').evaluate(n=>[n.getAttribute('visibility'),n.querySelector('path').getAttribute('d'),n.textContent]);
+    const wait = async (name,mode)=>{
+      await page.waitForFunction(([name,mode])=>{
+        const d = document.querySelector('#stage').dataset;
+        return d.state==='error' || (d.state==='ready' && d.item===name && d.mode===mode);
+      },[name,mode],{timeout:40000});
+      const state = await page.locator('#stage').evaluate(n=>({...n.dataset}));
+      assert.equal(state.state,'ready',await page.locator('#busy').textContent());
+      assert.ok(+state.shown>0);
+      assert.equal(await page.locator('#parts button').count(),+state.shown);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'page overflow');
+      return state;
+    };
+    const open = async (name,mode)=>{
+      await page.goto(base+'/inspection.html?item='+name+'&mode='+mode,{waitUntil:'domcontentloaded'});
+      return wait(name,mode);
+    };
+    const switchTo = async (name,mode)=>{
+      await click('[data-mode="'+mode+'"]');
+      return wait(name,mode);
+    };
+    const select = async (name,mode)=>{
+      await click('[data-case="'+name+'"]');
+      return wait(name,mode);
+    };
+    const first = data.scenes[0];
+    await open(first.id,'primary');
+    assert.equal(models.size,first.parts.length);
+    assert.ok([...models].every(url=>url.endsWith('.glb.gz')));
+    await click('#about');
+    assert.equal(await page.locator('dialog[open] a').count(),3);
+    await click('#close');
+    const layers = page.locator('#layers button');
+    const count = await layers.count();
+    for (let i=0;i<count;i++) {
+      await layers.nth(i).click();
+      assert.equal(await layers.nth(i).getAttribute('aria-pressed'),'false');
+      await layers.nth(i).click();
+    }
+    await click('#parts button:first-child');
+    await click('#solo');
+    assert.equal(await page.locator('#parts button:not(.off)').count(),1);
+    await page.locator('#opacity').fill('53');
+    assert.equal(await page.locator('#opacityLabel').innerText(),'53%');
+    await click('#focus');
+    await click('#hide');
+    assert.equal(await page.locator('#parts button.off').count(),1);
+    await click('#restore');
+    await wait(first.id,'primary');
+    assert.equal(await page.locator('#parts button.off').count(),0);
+    await click('#plus'); await click('#minus'); await click('#fit');
+    for (const dir of ['lateral','back','quarter','front']) {
+      await click('[data-dir="'+dir+'"]');
+      assert.equal(await page.locator('[data-dir="'+dir+'"]').getAttribute('aria-pressed'),'true');
+    }
+    if (mobile) await click('#directory');
+    await click('[data-tab="find"]');
+    const same = data.ref.models.find(p=>p.sameGeometry && p.memberFMA);
+    await page.fill('#search',same.memberFMA);
+    await select('part-'+same.id,'primary');
+    const r = await page.locator('#model').boundingBox();
+    await page.mouse.click(r.x+r.width/2,r.y+r.height/2);
+    if (!await page.locator('#more').isVisible()) await click('#parts button:first-child');
+    const note = await page.locator('#selectionText').innerText();
+    for (const txt of [same.fma,same.memberFMA,same.sameGeometry.id,same.en]) assert.ok(note.includes(txt));
+    if (mobile) {
+      await click('#directory');
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#directory').getAttribute('aria-expanded'),'false');
+    }
+    const firstFix = data.variants[0].report.repairs[0];
+    const name = 'fix-'+firstFix.a+'-'+firstFix.b;
+    await open(name,'trial');
+    assert.equal(await visible(),true);
+    await click('#showMarks');
+    assert.equal(await visible(),false);
+    await click('#showMarks');
+    assert.equal(await visible(),true);
+    await click('#parts button:first-child');
+    await click('#solo'); await settle();
+    assert.equal(await visible(),false);
+    await click('#solo'); await settle();
+    assert.equal(await visible(),true);
+    await click('#locate'); await settle();
+    const before = await scale();
+    assert.equal(before[0],'visible');
+    await switchTo(name,'display');
+    assert.deepEqual(await scale(),before);
+    assert.equal(await page.locator('#pointTwo').getAttribute('visibility'),'hidden');
+    await switchTo(name,'source');
+    assert.equal(await visible(),false);
+    assert.deepEqual(await scale(),before);
+    await switchTo(name,'trial');
+    assert.deepEqual(await scale(),before);
+    assert.equal(await visible(),true);
+    assert.equal(await page.locator('#parts .entry[aria-current]').count(),1);
+    if (!mobile) {
+      const seen = new Set();
+      for (const {report} of data.variants) for (const p of report.repairs) {
+        await select('fix-'+p.a+'-'+p.b,'trial');
+        await click('#locate'); await settle();
+        assert.equal(await visible(),true,'Missing mark for '+p.a+' '+p.b);
+        seen.add(p.a);
+        seen.add(p.b);
+      }
+      for (const {trial} of data.variants) for (const p of trial.models) {
+        if (!seen.has(p.id)) await open('part-'+p.id,'trial');
+      }
+      await click('[data-tab="source"]');
+      for (const s of data.scenes) {
+        await select(s.id,'primary');
+        if (s.other) await switchTo(s.id,'other');
+      }
+      const group = page.locator('#group');
+      await group.selectOption('补充版间距');
+      for (const e of data.ref.edges.filter(x=>!x.hits)) {
+        await select('edge-'+e.a+'-'+e.b,'primary');
+        assert.equal(await visible(),true);
+      }
+      await group.selectOption('单列孤片');
+      for (const m of data.ref.models) for (const o of m.objects.filter(t=>t.isolated)) {
+        const detail = await select('held-'+o.id,'primary');
+        assert.equal(detail.shown,'1');
+      }
+      await group.selectOption('侧别待核');
+      for (const m of data.ref.models.filter(o=>o.mode==='uncertain')) {
+        await select('side-'+m.id,'primary');
+      }
+      const files = [...data.ref.models,...data.variants.flatMap(v=>v.trial.models)];
+      assert.equal(files.filter(p=>models.has(base+'/inspection/'+p.asset)).length,files.length);
+      await click('[data-tab="anchor"]');
+      await group.selectOption('专项超过 2 mm');
+      for (const {anchors} of data.variants) for (const entry of anchors.targets.filter(p=>p.distance>2)) {
+        const changed = data.variants.some(v=>v.trial.models.some(p=>[entry.a,entry.b].includes(p.id)));
+        await select('target-'+entry.a+'-'+entry.b,changed?'trial':'display');
+        assert.equal(await visible(),true,'Missing anchor '+entry.a+' '+entry.b);
+      }
+      await click('[data-tab="cross"]');
+      const openPair = data.variants[0].report.pairs.find(p=>p.hits);
+      await wait('open-'+openPair.a+'-'+openPair.b,
+        data.variants[0].trial.models.some(p=>[openPair.a,openPair.b].includes(p.id))?'trial':'display');
+      await click('[data-tab="source"]');
+      // Two requests from the same event must leave only the last scene active.
+      const last = data.scenes.at(-1);
+      await page.evaluate(()=>{const all = document.querySelectorAll('#list button'); all[1].click(); all[all.length-1].click()});
+      await wait(last.id,'primary');
+      await settle();
+      assert.equal(await page.locator('#title').textContent(),last.zh);
+    }
+    console.log(width+'x'+height,models.size,'unique model URLs');
+    assert.deepEqual(errors,[]);
+  } finally {
+    await context.close();
+  }
+}
+
+try {
+  browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+    headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-background-networking']});
+  await verify(1440,950,false);
+  await verify(390,844,true);
+} finally {
+  await browser?.close();
+  server.closeAllConnections();
+  server.close();
+}
