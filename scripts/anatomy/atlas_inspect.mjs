@@ -110,8 +110,14 @@ function pair(tab,group,prefix,x,kind,summary,more = {}) {
 function indexCases(data,catalog) {
   for (const r of data.scenes) add('source','区域图谱',r.id,r.zh,
     r.region + ' · ' + r.parts.length + ' 个源段' + (r.other ? ' · 可对照' : ''),r.parts,{...r,kind:'region'});
-  for (const x of data.ref.edges) pair('source',x.hits ? '补充版表面交会' : '补充版间距','edge',x,'gap',
-    x.group + ' · ' + (x.hits ? fmt(x.hits)+' 对三角面' : mm(x.distance)+' mm'));
+  for (const x of data.ref.edges) {
+    const context = data.ref.network.neighbours.find(t=>t.a===x.a && t.b===x.b);
+    const shared = context?.shared || [];
+    const other = shared.length ? [context.first,context.last,...shared.map(v=>v.node)] : null;
+    pair('source',x.hits ? '补充版表面交会' : '补充版间距','edge',x,'gap',
+      x.group + ' · ' + (x.hits ? fmt(x.hits)+' 对三角面' : mm(x.distance)+' mm')+(other?' · 可看邻段':''),
+      {context,other});
+  }
   for (const {target,report,anchors} of data.variants) {
     for (const x of report.repairs) pair('repair','已分离的结构对','fix',x,'fix',
       target+' · '+x.category+' · '+fmt(x.baseline)+' → 0 对三角面');
@@ -268,7 +274,8 @@ async function choose(r, mode, keep = false) {
   $('release').textContent = 'BodyParts3D '+r.release+'  /  '+(r.release==='4.3'?'独立参考':r.release==='4.0'?'主版':'独立对照');
   $('versions').replaceChildren();
   if (kinds.length > 1) for (const k of kinds) {
-    const b = btn(modes[k],()=>switchVersion(k)); b.dataset.mode=k;
+    const label = r.context && r.other ? k==='other' ? '加入邻段' : '两端源段' : modes[k];
+    const b = btn(label,()=>switchVersion(k)); b.dataset.mode=k;
     press(b,k===choice); $('versions').append(b);
   }
   if (keep && r.other && !ids.some(id=>!hidden.has(code(id)))) hidden.clear();
@@ -363,6 +370,21 @@ function describe() {
     if (r.kind==='cross' && choice==='display' && getModes(r).includes('trial')) {
       points = null;
       note += '。当前为既有展示，以上测量和标记对应本轮候选。';
+    }
+    if (r.context) {
+      const c = r.context;
+      if (c.shared.length) {
+        if (choice==='other') {
+          note += '\n虚线标原间距。以下两数是各交会样点（方块）到对应测量点（圆点）的三维距离，按标题先后排列。';
+          for (const t of c.shared) {
+            const offsets = t.contacts.map((p,i)=>Math.hypot(...p.point.map((n,j)=>n-points[i][j])));
+            note += '\n'+zh(t.node)+'  '+offsets.map(mm).join(' / ')+' mm';
+          }
+          note += '\n同一分量可在远处与两端相交。';
+        } else note += '\n可查看同时与两端相交的同类分量，共 '+c.shared.length+' 个。';
+      } else if (c.candidates.length) {
+        note += '\n相邻文件的两个接触分属不同分量，已排除。';
+      } else note += '\n未找到同时接触两个测量分量的同类邻段。';
     }
     if (r.kind==='gap') note += ' 表面交会不证明路径连续。';
   } else {
@@ -501,6 +523,21 @@ function overlay(project) {
   if (!points?.length || !$('showMarks').checked || solo || ids.some(k=>!visible(k))) return;
   const screen = points.map(p=>toScreen(p.map(x=>x/1000)));
   if (screen.some(p=>!p)) return;
+  const dots = $('nearMarks'), protectedMarks = [...screen];
+  dots.replaceChildren();
+  if (choice==='other' && active.context) {
+    for (const match of active.context.shared) for (const e of match.contacts) {
+      const p = toScreen(e.point.map(x=>x/1000));
+      if (!p) continue;
+      const box = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      const close = screen.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1]) < 15);
+      const d = close ? 11 : 5;
+      if (close) box.setAttribute('class','outline');
+      for (const [k,v] of Object.entries({x:p[0]-d,y:p[1]-d,width:2*d,height:2*d,rx:1.5})) box.setAttribute(k,v);
+      protectedMarks.push(p);
+      dots.append(box);
+    }
+  }
   const [a,b] = screen;
   position($('pointOne'),...a);
   for (const id of ['measuringLine','pointTwo']) $(id).setAttribute('visibility',b?'inherit':'hidden');
@@ -521,7 +558,7 @@ function overlay(project) {
     [x-57,y-45],[x-57,y+16],[7,60],[7,h-77]];
   const safe = ([left,t]) => left>=5 && left+119<=w && t>52 && t+77<h &&
     (left+114<w-60 || t+26<h/2-65 || t>h/2+65) &&
-    screen.every(([u,v])=>u<left-10 || u>left+124 || v<t-10 || v>t+36);
+    protectedMarks.every(([u,v])=>u<left-13 || u>left+127 || v<t-13 || v>t+39);
   position(tag,...(candidates.find(safe) || [7,56]));
   mark.setAttribute('visibility','visible');
 }

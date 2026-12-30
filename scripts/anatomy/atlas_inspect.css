@@ -62,6 +62,8 @@ h2{font-size:15px;line-height:1.5;font-weight:700}
 #model:active{cursor:grabbing}
 #marks{pointer-events:none;color:var(--ink)}
 #measurement{color:#0b4050}
+#nearMarks rect{fill:#76416f;stroke:#fff;stroke-width:1.6}
+#nearMarks rect.outline{fill:none;stroke:#76416f;stroke-width:2}
 #measurement circle:first-child{fill:#ffffffd9;stroke:#0c3f4d;stroke-width:1.35}
 #measurement circle:last-child{fill:#0e6876}
 #markLabel rect{fill:#123e43;opacity:.94}

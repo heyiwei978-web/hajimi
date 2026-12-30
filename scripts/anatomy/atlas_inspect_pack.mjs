@@ -56,7 +56,36 @@ export function validateMeasurement(p) {
   if (p.beforePoint) verify([p.beforePoint],0);
 }
 
+export function validateNeighbours(ref) {
+  const gaps = ref.edges.filter(e=>!e.hits);
+  const rows = ref.network.neighbours;
+  const index = new Map(ref.models.map(m=>[m.id,m]));
+  const displays = (id,k)=>index.get(id)?.objects.some(o=>o.id===k && !o.isolated);
+  if (!Array.isArray(rows) || gaps.length !== rows.length) throw new Error('Incomplete gap review');
+  for (const [i,r] of rows.entries()) {
+    const g = gaps[i], keys = ref.network.groups[r.cohort] || [];
+    if (r.a!==g.a || r.b!==g.b || r.distance!==g.distance || r.review!=='pending' ||
+        ![r.a,r.b].every(id=>keys.includes(id)) ||
+        !displays(g.a,r.first) || !displays(g.b,r.last)) throw new Error('Gap endpoints mixed');
+    const layer = index.get(g.a).layer;
+    const matches = new Set();
+    for (const m of r.shared) {
+      if (!keys.includes(m.id) || !r.candidates.includes(m.id) || [g.a,g.b].includes(m.id)
+          || !displays(m.id,m.node) || matches.has(m.node) || layer==='bone'
+          || index.get(g.b).layer!==layer || index.get(m.id).layer!==layer
+          || m.contacts.length!==2) throw new Error('Invalid adjacent component');
+      matches.add(m.node);
+      for (const [j,c] of m.contacts.entries()) {
+        const node = j===0 ? r.first : r.last;
+        if (c.node!==node) throw new Error('Invalid adjacent endpoint');
+        validateMeasurement({a:node,b:m.node,hits:c.hits,distance:0,points:[c.point],review:r.review});
+      }
+    }
+  }
+}
+
 function validateReference(ref) {
+  validateNeighbours(ref);
   const groups = Object.values(ref.network.groups);
   const objects = new Set(), ids = new Set();
   for (const m of ref.models) {

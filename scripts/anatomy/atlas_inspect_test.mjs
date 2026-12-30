@@ -154,8 +154,19 @@ async function verify(width,height,mobile) {
       const group = page.locator('#group');
       await group.selectOption('补充版间距');
       for (const e of data.ref.edges.filter(x=>!x.hits)) {
-        await select('edge-'+e.a+'-'+e.b,'primary');
+        const key = 'edge-'+e.a+'-'+e.b;
+        await select(key,'primary');
         assert.equal(await visible(),true);
+        const row = data.ref.network.neighbours.find(p=>p.a===e.a && p.b===e.b);
+        if (row.shared.length) {
+          await switchTo(key,'other');
+          assert.equal(await page.locator('#nearMarks rect').count(),row.shared.length*2);
+          const parts = await page.locator('#parts button').evaluateAll(nodes=>nodes.map(n=>n.dataset.id));
+          assert.deepEqual(parts,[row.first,row.last,...row.shared.map(m=>m.node)]);
+          assert.equal(await visible(),true);
+          await switchTo(key,'primary');
+          assert.equal(await page.locator('#nearMarks rect').count(),0);
+        } else assert.equal(await page.locator('[data-mode="other"]').count(),0);
       }
       await group.selectOption('单列孤片');
       for (const m of data.ref.models) for (const o of m.objects.filter(t=>t.isolated)) {

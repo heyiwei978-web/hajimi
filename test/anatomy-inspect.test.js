@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateMeasurement, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
+import {validateMeasurement, validateNeighbours, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
 
 const point = [10,12,17];
 const distance = {a:'x',b:'y',review:'pending',hits:0,distance:5,points:[point,[13,16,17]]};
@@ -47,4 +47,25 @@ test('reference scenes isolate alternate surfaces and uncertain sides',()=>{
     assert.throws(()=>validateScenes(ref,[{...scene,...change}]));
   }
   assert.throws(()=>validateScenes(ref,[scene,scene]),/Invalid scene ID/);
+});
+
+test('disconnected, isolated and alternate pieces cannot enter the neighbour overlay',()=>{
+  const ref = {models:['x','y','z'].map(id=>({id,layer:'vein',objects:[{id:id+'1',isolated:false}]})),
+    edges:[distance],network:{groups:{primary:['x','y','z']},neighbours:[{...distance,cohort:'primary',
+      first:'x1',last:'y1',candidates:['z'],shared:[{id:'z',node:'z1',contacts:[
+        {node:'x1',hits:3,point}, {node:'y1',hits:7,point:[0,2,1]}]}]}]}};
+  validateNeighbours(ref);
+  for (const modify of [
+    d=>d.network.neighbours.pop(),
+    d=>d.network.neighbours[0].shared[0].contacts[1].node='x1',
+    d=>d.network.neighbours[0].shared[0].contacts[1].hits=0,
+    d=>d.models[2].objects[0].isolated=true,
+    d=>d.models[2].layer='artery',
+    d=>d.network.groups.primary.pop(),
+    d=>d.network.neighbours[0].distance=99
+  ]) {
+    const edited = structuredClone(ref);
+    modify(edited);
+    assert.throws(()=>validateNeighbours(edited));
+  }
 });
