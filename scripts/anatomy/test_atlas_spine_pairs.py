@@ -45,6 +45,31 @@ class NeuralComparisons(unittest.TestCase):
         count, contacts = screen_existing(self.index, self.shapes, {"Y"})
         self.assertEqual((count, len(contacts)), (1, 1))
 
+    def test_matched_planes_only_accept_recomputed_spinal_geometry(self):
+        from atlas_spine_profiles import paired_plane
+        row = examine("X", "Y", self.shapes, self.index, self.rule, self.parents)
+        result = paired_plane(self.x, self.m, self.y, row)
+        self.assertEqual(result["bone"], "Y")
+        self.assertEqual(result["span"], 12.)
+        self.assertLessEqual(max(result["errorMm"]), .00001)
+        self.assertAlmostEqual(result["gap"], .05, places=6)
+        for patch in [dict(alternative=True), dict(target=False), dict(review="approved")]:
+            with self.assertRaises(ValueError):
+                paired_plane(self.x, self.m, self.y, dict(row, **patch))
+        for label in ("cleaned", "adjusted"):
+            altered = {**row["measurements"][label], "distance": .03}
+            series = {**row["measurements"], label: altered}
+            with self.assertRaisesRegex(ValueError, "measurements"):
+                paired_plane(self.x, self.m, self.y, dict(row, measurements=series))
+
+    def test_no_overwrite_of_spinal_sources_or_measured_directories(self):
+        from atlas_spine_profiles import build
+        with TemporaryDirectory() as d:
+            folder = Path(d)
+            for path in [folder, folder / "source" / "other", folder / "records" / "sub"]:
+                with self.assertRaisesRegex(ValueError, "fresh"):
+                    build(folder / "source", folder / "records", path)
+
     def test_no_volume_claim_for_unrepaired_sources(self):
         row = examine("X", "Y", self.shapes, self.index, self.rule, self.parents)
         data = row["measurements"]
