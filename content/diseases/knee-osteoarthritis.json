@@ -1,0 +1,58 @@
+{
+  "id": "knee-osteoarthritis",
+  "name": "膝骨关节炎",
+  "english": "Knee Osteoarthritis",
+  "category": "关节",
+  "site": "膝",
+  "aliases": [
+    "膝关节骨关节炎",
+    "KOA"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "tka",
+      "name": "全膝关节置换",
+      "source": "",
+      "status": "pending"
+    },
+    {
+      "id": "uka",
+      "name": "单髁置换",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "tka",
+      "procedureId": "tka",
+      "status": "not-connected"
+    },
+    {
+      "id": "uka",
+      "procedureId": "uka",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "膝骨关节炎"
+}

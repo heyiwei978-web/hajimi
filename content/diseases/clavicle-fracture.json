@@ -1,0 +1,47 @@
+{
+  "id": "clavicle-fracture",
+  "name": "锁骨骨折",
+  "english": "Clavicle Fracture",
+  "category": "骨折",
+  "site": "锁骨",
+  "aliases": [
+    "Clavicular Fracture",
+    "Collarbone Fracture"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "clavicle-plate",
+      "name": "钢板内固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-clavicle-plate",
+      "procedureId": "clavicle-plate",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "锁骨骨折"
+}

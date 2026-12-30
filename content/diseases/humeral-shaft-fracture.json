@@ -1,0 +1,34 @@
+{
+  "id": "humeral-shaft-fracture",
+  "name": "肱骨干骨折",
+  "english": "Humeral Shaft Fracture",
+  "category": "骨折",
+  "site": "上臂",
+  "aliases": [
+    "肱骨骨干骨折",
+    "Fracture of the Humeral Shaft"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "肱骨干骨折"
+}

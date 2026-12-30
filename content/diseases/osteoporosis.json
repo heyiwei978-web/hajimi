@@ -1,0 +1,34 @@
+{
+  "id": "osteoporosis",
+  "name": "骨质疏松症",
+  "english": "Osteoporosis",
+  "category": "代谢性骨病",
+  "site": "全身",
+  "aliases": [
+    "骨质疏松",
+    "OP"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "骨质疏松症"
+}

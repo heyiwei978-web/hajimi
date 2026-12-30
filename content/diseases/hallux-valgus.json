@@ -1,0 +1,34 @@
+{
+  "id": "hallux-valgus",
+  "name": "拇外翻",
+  "english": "Hallux Valgus",
+  "category": "足踝",
+  "site": "足",
+  "aliases": [
+    "足拇外翻",
+    "Hallux Abductovalgus"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "拇外翻"
+}

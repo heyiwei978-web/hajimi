@@ -1,0 +1,46 @@
+{
+  "id": "pelvic-fracture",
+  "name": "骨盆骨折",
+  "english": "Pelvic Fracture",
+  "category": "骨折",
+  "site": "骨盆",
+  "aliases": [
+    "Fracture of the Pelvis"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "pelvis-external-fixator",
+      "name": "外固定架",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-pelvis-external-fixator",
+      "procedureId": "pelvis-external-fixator",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "骨盆骨折"
+}
