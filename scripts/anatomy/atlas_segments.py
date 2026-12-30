@@ -35,7 +35,10 @@ def digest(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def validate_index(spec, data):
+def validate_index(spec, data, *, organ_context=False):
+    layers = {"bone", "artery", "vein", "nerve"}
+    if organ_context:
+        layers.add("organ")
     if (spec["source"] != SOURCE or spec["commit"] != COMMIT or spec["credit"] != CREDIT
             or spec["dataset"] != "BodyParts3D 4.3" or spec["relations"] != "FMA 3.0"
             or spec["license"] != "CC BY-SA 2.1 JP" or spec["licenseUrl"] != TERMS
@@ -66,7 +69,7 @@ def validate_index(spec, data):
         if (not re.fullmatch("FJ[0-9]+M?", fid) or item["id"] != "BP43-" + fid
                 or item["id"] in ids or item["zh"] in names or not item["zh"].strip()
                 or item["review"] != "pending" or not re.fullmatch("BP[0-9]+", item["rep"])
-                or item["layer"] not in {"bone", "artery", "vein", "nerve"}
+                or item["layer"] not in layers
                 or item["mode"] not in {"primary", "comparison", "uncertain"}
                 or fid not in by_concept.get(fma, set()) or not item["en"].strip()
                 or not re.fullmatch("[a-f0-9]{64}", item["sha256"])
