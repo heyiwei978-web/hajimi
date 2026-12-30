@@ -1,5 +1,23 @@
 # Third-party notices
 
+## Anatomy teaching models
+
+The anatomy preview uses adapted, non-patient teaching geometry. The SPL Knee Atlas
+is for research only. Its [complete terms and modification notice](content/anatomy/spl/NOTICE.txt)
+apply to all SPL derivatives, including the display corrections. Each SPL scene carries the notice.
+
+The right leg includes selected, reoriented, reduced and packed surfaces from
+Jeevaraaj N Vivekanandan and Juliana Binti Usman, Universiti Malaya (2026),
+[A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male](https://doi.org/10.22452/RD/5T6TZ7),
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The supplementary teaching contours and overlays are adaptations.
+
+BodyParts3D versions [3.0](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/)
+and [4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html),
+© The Database Center for Life Science, are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptations include
+structure selection, reduced meshes, orientation, shading and GLB export.
+
 The inline `typography`, `file-text`, and `chevron-right` SVG icons in
 `library-ui.js` come from [Tabler Icons](https://github.com/tabler/tabler-icons).
 The interface adapts selected layout patterns; it does not bundle Tabler Core

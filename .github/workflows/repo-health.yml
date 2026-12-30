@@ -1,0 +1,72 @@
+name: Repository health
+
+on:
+  schedule:
+    - cron: '0 1 * * 1' # Monday 09:00 UTC+8
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: repository-health
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build a public bundle using an external fixture
+        env:
+          ATLAS_ASSET_BASE_URL: https://atlas.example.org/atlas
+        run: npm run build
+      - uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/health-history.json
+          key: health-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: health-v1-
+      - name: Collect read-only metadata
+        id: collect
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/repo-health-report.mjs --json --strict --previous "$RUNNER_TEMP/health-history.json" > "$RUNNER_TEMP/report.json"
+      - name: Render the report even when a threshold fails
+        id: render
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          import {markdown,summary} from './scripts/repo-health-report.mjs';
+          const dir=process.env.RUNNER_TEMP;
+          const report=JSON.parse(readFileSync(dir+'/report.json','utf8'));
+          writeFileSync(dir+'/report.md',markdown(report));
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary(report));
+          writeFileSync(dir+'/health-history.json',JSON.stringify(report.snapshot));
+          JS
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
+        with:
+          name: repo-health-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/report.md
+            ${{ runner.temp }}/report.json
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/cache/save@v6
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
+        with:
+          path: ${{ runner.temp }}/health-history.json
+          key: health-v1-${{ github.run_id }}-${{ github.run_attempt }}

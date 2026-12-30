@@ -1,7 +1,7 @@
 // 清理过期的限流状态文件（2026-11-21，优化方案 P0-5）。
 // 登录失败、AI 生成、前端报错上报三处限流按网络地址摘要各存一个 Blob 文件，窗口最长 15 分钟，
-// 但文件本身从不删除，会一直累积。本脚本只在 GitHub Actions 中运行（.github/workflows/blob-backup.yml，
-// 每周备份成功之后），列出这三个前缀下的文件，删除超过 MIN_AGE_MS 未更新的那些。
+// 文件会持续累积。通过 .github/workflows/cleanup-rate-state.yml 单独手动预览，
+// 明确确认后才删除超过 MIN_AGE_MS 未更新的文件。备份流程不会调用此脚本。
 //
 // 安全边界：
 // - 只处理 RATE_STATE_PREFIXES 中的三个前缀；列表结果里出现其他前缀的文件也一律不删。
@@ -27,13 +27,17 @@ export async function cleanupRateState({sdk, token, apply = false, now = () => D
     let cursor;
     do {
       const page = await sdk.list({token, prefix, cursor, limit: 1000});
-      for (const item of page.blobs || []) {
+      if (typeof page.hasMore !== 'boolean' || (page.hasMore && (!page.cursor || page.cursor === cursor))) {
+        throw new Error('Invalid pagination cursor');
+      }
+      for (const item of page.blobs) {
         // 双重确认前缀：即使列表接口返回了范围外的文件，也绝不删除。
         if (typeof item.pathname !== 'string' || !item.pathname.startsWith(prefix) || !/^[a-f0-9]{64}\.json$/.test(item.pathname.slice(prefix.length))) { kept++; continue; }
         const updated = Date.parse(item.uploadedAt);
         if (!Number.isFinite(updated) || updated > cutoff) { kept++; continue; }
         if (stale.length >= MAX_DELETES) { capped = true; continue; }
-        stale.push(item.url || item.pathname);
+        // 删除目标必须是上面逐项校验过的路径。
+        stale.push(item.pathname);
       }
       cursor = page.hasMore ? page.cursor : undefined;
     } while (cursor && !capped);
@@ -45,6 +49,12 @@ export async function cleanupRateState({sdk, token, apply = false, now = () => D
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const sdk = await import('@vercel/blob');
-  await cleanupRateState({sdk, token: process.env.BLOB_READ_WRITE_TOKEN?.trim(), apply: process.argv.includes('--apply'), log: message => console.log(message)});
+  try {
+    const sdk = await import('@vercel/blob');
+    await cleanupRateState({sdk, token: process.env.BLOB_READ_WRITE_TOKEN?.trim(), apply: process.argv.includes('--apply'), log: message => console.log(message)});
+  } catch {
+    // SDK 错误可能包含私有 URL，不在公开日志中打印。
+    console.error('限流状态维护失败，请检查存储访问权限、分页和服务状态。');
+    process.exitCode = 1;
+  }
 }
