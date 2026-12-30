@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateBonePairs,validateSection,validateClearance,validateBalance,validateProfile,validateSourceNode} from '../scripts/anatomy/atlas_bone_pack.mjs';
+import {validateBonePairs,validateSection,validateClearance,validateBalance,validateProfile,validateSourceNode,validateRouteGuard} from '../scripts/anatomy/atlas_bone_pack.mjs';
 import {validateMeasurement} from '../scripts/anatomy/atlas_inspect_pack.mjs';
 
 const review='pending';
@@ -97,4 +97,24 @@ test('only the selected non-isolated original component may be exchanged',()=>{
     {proof:{component:{...variant.proof.component,volumeRatio:.94}}}]) {
     assert.throws(()=>validateSourceNode(orig,{...variant,...change},true));
   }
+});
+
+test('branch distances follow the selected side and preserve point order',()=>{
+  const g={owner:'W',side:'right',weight:.51,distance:3};
+  const result={owner:'W',side:'right',distance:3,priorPoints:[[0,0,0],[3,0,0]],points:[[0,2,0],[3,2,0]]};
+  const m={id:'V',sourceNode:'V1',rule:{routeGuard:g},proof:{component:{routeGuard:result}}};
+  const row={a:'W',b:'V',side:'right',review:'pending',pieces:[
+    {id:'V1',owner:'b',hits:0,distance:3,points:[[3,0,0],[0,0,0]]}]};
+  const active=new Set(['V']);
+  validateRouteGuard(m,[row],active);
+  assert.throws(()=>validateRouteGuard(m,[row],new Set(['W','V'])));
+  for (const invalid of [[],[row,row],[{...row,side:'left'}],[{...row,pieces:[]}],
+    [{...row,pieces:[{...row.pieces[0],points:result.priorPoints}]}]]) {
+    assert.throws(()=>validateRouteGuard(m,invalid,active));
+  }
+  for (const diff of [{owner:'other'},{distance:4},{side:'left'},{points:[[0,2,0],[3.2,2,0]]}]) {
+    assert.throws(()=>validateRouteGuard({...m,proof:{component:{routeGuard:{...result,...diff}}}},[row],active));
+  }
+  assert.throws(()=>validateRouteGuard({...m,proof:{}},[row],active));
+  assert.throws(()=>validateRouteGuard({...m,rule:{}},[row],active));
 });

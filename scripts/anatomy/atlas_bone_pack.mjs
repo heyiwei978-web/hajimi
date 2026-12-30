@@ -51,6 +51,24 @@ export function validateSourceNode(model, variant, supplemental) {
     Math.abs(c.volumeRatio-1)<=.025,'original component');
 }
 
+export function validateRouteGuard(m, rows, moving) {
+  const rule = m.rule.routeGuard, proof = m.proof.component?.routeGuard;
+  if (rule===undefined && proof===undefined) return;
+  check(rule && proof && m.sourceNode && !moving.has(rule.owner) && ['left','right'].includes(rule.side) &&
+    positive(rule.weight) && rule.weight<=.8 && rule.distance>2 &&
+    ['owner','side','distance'].every(k=>rule[k]===proof[k]),'branch guard');
+  const list=rows.filter(r=>r.side===rule.side && pair(r.a,r.b)===pair(m.id,rule.owner));
+  check(list.length===1 && list[0].review==='pending','missing branch relation');
+  const row=list[0], key=row.a===m.id?'a':'b';
+  const source=row.pieces.find(p=>p.id===m.sourceNode && p.owner===key);
+  check(source && source.hits===0 && source.distance===proof.distance &&
+    same(key==='a'?source.points:[...source.points].reverse(),proof.priorPoints),'original branch witness');
+  for (const points of [proof.priorPoints,proof.points]) {
+    check(points.length===2 && points.every(p=>p.length===3 && p.every(Number.isFinite)) &&
+      Math.abs(Math.hypot(...points[0].map((v,i)=>v-points[1][i]))-proof.distance)<.000002,'branch clearance');
+  }
+}
+
 export function validateBalance(m) {
   const r=m.rule, p=m.proof, b=p.balance, volumes=m.volumeMm3;
   check(volumes.length===3 && volumes.every(positive) && volumes[0]===volumes[1] &&
@@ -197,6 +215,12 @@ export function collectBones({folders,selection,indexed,variants,branches,extra,
   const models = new Map([...main,...branches.index.models].map(p=>[p.id,p]));
   const used = new Set([...variants[0].trial.models,...branches.index.variants].map(m=>m.id));
   validateBonePairs(report,index,models,validateMeasurement);
+  const moving=new Set(index.variants.map(m=>m.id));
+  if (index.variants.some(m=>m.rule.routeGuard)) {
+    check(report.branchRoutes===index.branchRoutes &&
+      index.branchRoutes===hash(selection,'branch-routes.json'),'branch definitions');
+  }
+  for (const m of index.variants) validateRouteGuard(m,branches.routes.rows,moving);
   for (const [kind,z] of Object.entries(branches.evidence.metrics)) {
     check(report.metrics[kind]?.pairs===z.combined[1],'unchanged interactions');
   }

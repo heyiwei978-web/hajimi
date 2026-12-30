@@ -282,7 +282,7 @@ function indexShared(data) {
 const sharedPositions = new Map();
 
 const bonePacks = new Map();
-function indexBoneCases({index,report,profiles}) {
+function indexBoneCases({index,report,profiles},routes) {
   const moved = new Map(index.variants.map(m=>[m.id,m]));
   for (const m of index.variants) {
     const node=m.sourceNode || m.id;
@@ -300,6 +300,20 @@ function indexBoneCases({index,report,profiles}) {
     pair(x.fixed?'repair':'cross',label,'bone',{...x,baseline:0},'bone',title,
       {branch:true,choices:detail?compare:['boneBefore'],target,note:target?.rule.note,url:target?.rule.url,
         sections:report.sections[x.a],profile:target && profiles?.[x.a]});
+  }
+  for (const m of index.variants) {
+    const proof = m.proof.component?.routeGuard;
+    if (!proof) continue;
+    const {owner,side,distance,points,priorPoints} = proof;
+    const key = 'branch-guard-'+m.sourceNode;
+    const row = routes?.rows.find(r=>r.side===side && [r.a,r.b].includes(m.id) && [r.a,r.b].includes(owner));
+    const ref = row?.pieces.find(p=>p.id===m.sourceNode);
+    if (!ref || ref.distance!==distance || ref.hits!==0) throw Error('分量参照与原测距不符');
+    const members = branchPick(owner,row);
+    const summary = sideName[side]+' · '+distance.toFixed(6)+' mm · 最近点复测';
+    add('repair','避骨对照 · 分支间距',key,zh(m.id)+' · '+zh(owner),summary,[m.sourceNode,...members],
+      {branch:true,kind:'branchGuard',choices:compare,url:routes.sources[row.source],
+        record:{distance,points,priorPoints,member:m.sourceNode,n:members.length,side}});
   }
   for (const x of report.controls) {
     if (x.mode==='separated' || x.layer==='bone' && x.mode==='contact') continue;
@@ -388,7 +402,7 @@ function indexCases(data,catalog) {
   }
   if (data.neck) indexNeckCases(data.neck);
   if (data.shared) indexShared(data);
-  if (data.bones) indexBoneCases(data.bones);
+  if (data.bones) indexBoneCases(data.bones,data.branches?.routes);
   for (const p of [...catalog.parts,...data.ref.models]) {
     const tag = version(p.id);
     add('find',tag+' · '+(tissue[p.vein ? 'vein' : p.layer] || (p.layer === 'artery' ? '动脉' : p.layer)),
@@ -647,6 +661,13 @@ function describe() {
       note += '\n需结合骨孔、分支和来源分量核查。未将相交认定为正常或直接移开。';
       if (r.choices.length>1) note += '\n该血管在另一处作了避骨调整，此处交会保留。';
     }
+  } else if (r.kind==='branchGuard') {
+    if (choice==='boneBefore') points=x.priorPoints;
+    fact('原间距 mm',x.distance.toFixed(6)); fact('现间距 mm',x.distance.toFixed(6));
+    const travel = x.points.map((p,i)=>Math.hypot(...p.map((v,j)=>v-x.priorPoints[i][j])));
+    fact('A 最近点变化 mm',travel[0].toFixed(6)); fact('B 最近点变化 mm',travel[1].toFixed(6));
+    note = 'A 为 '+x.member+'，B 为'+sideName[x.side]+'参照组的 '+x.n+' 个分量。'+
+      '比较两次最近点的位置，不能推断血管走行或实际缺段长度。';
   } else if (r.kind==='guard') {
     if (choice==='boneBefore') points=x.beforePoints;
     if (x.hits) {

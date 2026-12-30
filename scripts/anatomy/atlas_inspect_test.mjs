@@ -449,6 +449,25 @@ async function verify(width,height,mobile) {
     }
     if (data.bones) {
       const {index,report} = data.bones;
+      for (const m of index.variants.filter(v=>v.proof.component?.routeGuard)) {
+        const {owner,side,distance} = m.proof.component.routeGuard;
+        const key = 'branch-guard-'+m.sourceNode;
+        const branch = data.branches.index.models.find(g=>g.id===owner);
+        const row = data.branches.routes.rows.find(x=>x.side===side && [x.a,x.b].includes(m.id) && [x.a,x.b].includes(owner));
+        const expected = branch.objects.filter(o=>!o.isolated && (branch.side!=='both'||o.side===side) &&
+          (!row.elements?.[owner] || row.elements[owner].includes(o.element))).map(o=>o.id);
+        await open(key,'boneBefore'); await click('#locate'); await settle();
+        const prior = await scale();
+        await switchTo(key,'boneAfter'); await settle();
+        assert.deepEqual(await scale(),prior);
+        assert.equal(await visible(),true);
+        assert.deepEqual(await page.locator('#parts button').evaluateAll(list=>list.map(b=>b.dataset.id)),
+          [m.sourceNode,...expected]);
+        const numbers=await page.locator('#measures dd').allTextContents();
+        assert.deepEqual(numbers.slice(0,2),[distance.toFixed(6),distance.toFixed(6)]);
+        assert.equal(numbers[3],'0.000000');
+        assert.ok((await page.locator('#why').innerText()).includes(m.sourceNode));
+      }
       const adjust = report.results.filter(r=>r.fixed);
       const chosen = mobile ? [...new Set([...adjust.slice(-2),...adjust.filter(r=>r.supplemental).slice(0,1)])] : adjust;
       for (const r of chosen) {
