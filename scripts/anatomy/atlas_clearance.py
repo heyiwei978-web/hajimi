@@ -18,6 +18,7 @@ class Clearance:
     triangles: int
     offset: float
     tolerance: float
+    method: str = "normals"
 
 
 def validated_solid(m):
@@ -68,6 +69,34 @@ def subtract_margin(a, b, offset, tolerance):
     raise ValueError("Unresolved or enclosed interface")
 
 
+def subtract_overlap_hull(a, b, offset, tolerance):
+    """Alternative for a single small overlap with perforations after offsetting.
+
+    Only the intersection is used to build the cutting tool. Never fill a
+    hole by adding geometry. Reject all disconnected offcuts.
+    """
+    if not (.002 <= offset <= .2 and .00001 <= tolerance <= min(.002, offset / 8)):
+        raise ValueError("Invalid hull margin")
+    base, obstacle = validated_solid(a), validated_solid(b)
+    overlap = base ^ obstacle
+    if (not overlap.num_tri() or len(overlap.decompose()) != 1 or
+            overlap.genus() or not 0. < overlap.volume() < .02 * a.volume):
+        raise ValueError("Non-local overlap")
+    vertices = overlap.to_mesh64().vert_properties[:, :3]
+    axes = np.vstack([np.eye(3), -np.eye(3)]) * offset
+    cutter = md.Manifold.hull_points(np.concatenate([vertices + v for v in axes]))
+    result = base - cutter
+    if len(result.decompose()) != 1 or result.volume() < .975 * a.volume:
+        raise ValueError("Detached piece or excessive hull")
+    q = to_mesh(result.simplify(tolerance))
+    if not q.is_volume or self_count(q):
+        q = clean(q)
+    validated_solid(q)
+    if intersect(Sheet(q), Sheet(b)) is not None or nested(q, b):
+        raise ValueError("Unresolved hull contact")
+    return q
+
+
 def safeguards(raw, old, new):
     """Reject detached pieces, excessive losses and long surface departures.
 
@@ -82,6 +111,8 @@ def safeguards(raw, old, new):
         raise ValueError("Local volume or bounds")
     if metrics(old)[0] != metrics(new)[0]:
         raise ValueError("Changed number of components")
+    if new.euler_number < old.euler_number:
+        raise ValueError("New perforation")
     # A matching count alone could conceal the loss of one part and a new
     # sliver elsewhere. Check spatial ownership as well.
     pieces = solid(old).decompose()
@@ -109,6 +140,9 @@ def fit(rule, parts, raw, scene):
     pairs = intersect(Sheet(a), Sheet(b))
     if pairs is None or len(pairs[0]) != rule.triangles:
         raise ValueError("Baseline contact changed")
-    q = subtract_margin(a, b, rule.offset, rule.tolerance)
+    methods = {"normals": subtract_margin, "overlap": subtract_overlap_hull}
+    if rule.method not in methods:
+        raise ValueError("Unsupported margin")
+    q = methods[rule.method](a, b, rule.offset, rule.tolerance)
     safeguards(raw[k], a, q)
     return q

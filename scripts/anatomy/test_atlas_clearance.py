@@ -40,6 +40,25 @@ class ClearanceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "components"):
             safeguards(a, a, other)
 
+    def test_compact_hull_is_subtractive_and_bounded(self):
+        m = {"a": block(), "b": block(5., (1., 2., 2.))}
+        parts = {k: {"layer": "muscle"} for k in m}
+        n = len(intersect(Sheet(m["a"]), Sheet(m["b"]))[0])
+        q = fit(Clearance("a", "b", n, .05, .0002, "overlap"), parts, m, m)
+        self.assertIsNone(intersect(Sheet(q), Sheet(m["b"])))
+        self.assertEqual(q.euler_number, m["a"].euler_number)
+        self.assertLess(q.volume, m["a"].volume)
+        with self.assertRaises(ValueError):
+            fit(Clearance("a", "b", n, .35, .001, "overlap"), parts, m, m)
+
+    def test_reject_perforation_even_without_component_loss(self):
+        from atlas_relax import solid, to_mesh
+        a = block()
+        hole = block(0., (12., .5, .5))
+        drilled = to_mesh(solid(a) - solid(hole))
+        with self.assertRaisesRegex(ValueError, "perforation"):
+            safeguards(a, a, drilled)
+
     def test_no_automatic_processing_on_unexpected_release_or_layer(self):
         models = {"a": block(), "b": block(9.9)}
         spec = Clearance("a", "b", 987, .025, .0002)
