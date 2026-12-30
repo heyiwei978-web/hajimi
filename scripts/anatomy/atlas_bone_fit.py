@@ -22,6 +22,7 @@ from atlas_segments import components
 from atlas_surface_limits import bounded_travel
 from atlas_tubes import nested, normals, plausible, unit
 from atlas_vascular_fit import blend
+from atlas_vessel_balance import redistribute
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,9 @@ class Course:
     guide: str = ""
     initial: float = 0.
     weight: float = 0.
+    recover: float = 0.
+    padding: float = 0.
+    guard_band: bool = False
 
 
 def validate(rule, parts):
@@ -48,6 +52,10 @@ def validate(rule, parts):
             or not 1. <= rule.radius <= 30. or not 0 < rule.step <= 1.49
             or not .1 <= rule.slope <= .18):
         raise ValueError("Invalid vessel/bone rule")
+    if (not 0 <= rule.recover <= 1. or not 0 <= rule.padding <= 6.
+            or type(rule.guard_band) is not bool or (rule.guard_band and not rule.guide)
+            or (not rule.recover and (rule.padding or rule.guard_band))):
+        raise ValueError("Invalid volume target")
     if rule.guide:
         g = rule.guide
         if (g in (a, b) or g not in parts or g.startswith("BP3-")
@@ -216,9 +224,20 @@ def fit(rule, parts, source, scene, clean):
             raise ValueError("Guide does not protect a threatened gap")
         first, second = np.array(mark["points"])
         vector = unit(vector + rule.weight * unit(first - second))
-    q = offset(vector, rule.step)
+    if rule.recover:
+        surface = dijkstra(edges(a), indices=seed.astype(np.int32), min_only=True, directed=False)
+        initial = bounded_travel(a.vertices, a.faces, taper*rule.step, vector, rule.slope)
+        travel, volume = redistribute(a, vector, initial, fixed, seed, surface, rule, scene.get(rule.guide))
+        q = mesh(stored(a.vertices + travel[:, None]*vector), a.faces)
+        if (abs(q.volume-a.volume) > abs(volume["initialChangeMm3"])
+                or abs(q.volume-a.volume-volume["solvedChangeMm3"]) > .001):
+            raise ValueError("Stored volume exceeds the initial change or rounding budget")
+    else:
+        q = offset(vector, rule.step)
     detail = dict(**assess(a, b, q, fixed), guards=len(fixed), tipVertices=len(anchors),
                   protectedSites=controls, seeds=len(seed), vector=vector.tolist())
+    if rule.recover:
+        detail["balance"] = volume
     if rule.guide:
         detail["guide"] = guide_proof(a, q, vessel)
     return q, detail, fixed
