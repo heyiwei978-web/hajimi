@@ -1,6 +1,6 @@
 # 工作台协作规则与交接清单
 
-[根文件](../AGENTS.md)规定权限、医学审核和发布底线。本页解释怎样执行。修订期间继续沿用已批准的规则，负责人批准且合入后新条款才生效。技术方案见[架构与接入清单](architecture.md)。
+[根文件](../AGENTS.md)规定权限、医学审核和发布底线。本页解释怎样执行。修订须经负责人批准并合入后生效。技术方案见[架构与接入清单](architecture.md)。
 
 ## 开始一次改动
 
@@ -21,14 +21,16 @@
 
 | 级别 | 允许位置与访问者 | 日志及报告 | 备份和恢复责任 |
 | --- | --- | --- | --- |
-| 已审核公开内容 | 白名单静态资源和获准公开的 R2 教学图片 | 路径、版本、数量、体积与校验结论 | 源文件和目录由 Git 保留。对象同步仅补缺，负责人核对恢复 |
+| 公开教学资料 | 白名单静态资源与获准公开的 R2 图片、三维模型。待审草案须另获展示授权并显著标注 | 路径、版本、数量、体积与校验结论 | 源文件和清单由 Git 保留。对象同步仅补缺，负责人核对恢复 |
 | 私有资料 | 资料库、图库和管理数据经登录接口访问私有 Blob | 不记文件正文、标题、查询参数、凭据或可识别个人的路径 | 以加密备份清单为准。个人 PDF 大分块不在当前覆盖内，负责人保管原件 |
 | 书文本、分片、插图 | 本地受控输入与私有 Blob，登录后检索。回答明确确认后仅发送所需片段 | 禁止记录问题、命中、原文、图片及上游错误正文 | 书籍图包为现有排除项。负责人保留原始材料，核对可重建范围 |
 | 病例相关 | 只用允许的脱敏或合成资料，个人工作区经鉴权隔离。禁止收集真实患者信息 | 不记录正文、输入、截图、自由文本异常或身份信息 | 先核对备份清单和权限。医学身份账本受控追加，恢复需负责人另批 |
 
-密钥、密码、哈希、会话和 Cookie 跨越所有类别，不能作为排障材料。日志优先记录时间、固定路由、结果、耗时与固定错误类别。未知错误给可理解的通用提示，避免原文和堆栈。存储私有不代表日志可以带正文。不得擅改既有 API 响应结构。
+密钥、密码、密码哈希、会话和 Cookie 跨越所有类别，不能作为排障材料。日志优先记录时间、固定路由、结果、耗时与固定错误类别。未知错误给可理解的通用提示，避免原文和堆栈。存储私有不代表日志可以带正文。不得擅改既有 API 响应结构。
 
-基线 a245804 的 [备份工作流](../.github/workflows/blob-backup.yml) 在备份后另有限流状态清理作业。[备份脚本](../scripts/backup-blob.mjs) 排除了限流计数、个人资料大分块和书籍图包。它与仓库健康报告相互独立，不能据此推断所有对象均有备份，也不授予新的清理权限。#251 另行处理备份与清理隔离，执行前核实最新 main 和[恢复说明](backup.md)。会话不得试跑真实备份或恢复。
+[备份工作流](../.github/workflows/blob-backup.yml)与[限流清理](../.github/workflows/cleanup-rate-state.yml)已由 #251 分开。每周和手动备份都不会触发清理。独立清理只允许在 `main` 手动运行，默认仅预览。`a245804` 等拆分前的旧任务仍可能在备份成功后执行真实清理，禁止重跑。具体范围与恢复条件见[备份说明](backup.md)。
+
+[备份脚本](../scripts/backup-blob.mjs)排除限流计数、个人资料大分块和书籍图包。[仓库健康报告](repository-health.md)只列证据与建议，无权处置分支、PR 或存储对象。会话不得试跑真实备份、清理或恢复。
 
 ## PR 从草稿到可审
 
@@ -39,16 +41,18 @@
 - **如何验证**　列出命令、环境、前后结果和未验项。缺陷附回归用例。新 API 验证无会话、越权与合法请求。界面改动附脱敏截图。
 - **风险与回滚**　列出外部依赖、数据兼容、停止条件和负责人需决定的事项。不得通过改写历史恢复。
 
-开 PR 前同步最新 main，重跑相关检查。合并前核对当前头提交、失败及跳过原因、未解决意见和独立审核状态。没有评审不能写成已经审核。医学变更另需医学签字。
+开 PR 前同步最新 main，分支更新后重跑相关检查，旧提交结果单列。合并前核对当前头提交、失败及跳过原因、未解决意见和独立审核状态。没有评审不能写成已经审核。医学变更另需医学签字。
+
+历史入口检查在浅检出时也须读取固定历史版本（#269）。权限测试使用合成会话和内存存储，验证未登录、缺管理标识及跨站写入在访问存储前被拒绝（#272）。Windows 测试目录包含中文时仍须核对复制结果（#274）。
 
 ## 部署与恢复
 
 1. 构建前确认公开范围、依赖锁、资源白名单和图谱外置开关。只核对配置是否就绪，不读取实际凭据。预览、生产分开检查。
-2. 用 `npm run build` 检查默认公开范围。核对首页、工作台、分型、资料入口和 /bl 暂停页，重写目标齐全，跨书内容及原始文档未进入 dist。不得以 `build:local` 代替。图谱索引仍同源，图片和缩略图均应外置。
+2. 用 `npm run build` 检查默认公开范围。核对首页、工作台、分型、病种目录、资料入口和 /bl 暂停页，重写目标齐全，跨书内容及原始文档未进入 dist。不得以 `build:local` 代替。图谱索引仍同源，图片和缩略图均应外置。按外置模式构建后运行 `node scripts/check-deployment-build.mjs`。三维模型另按[独立同步流程](deployment-workflow.md#三维教学模型外置)核对。
 3. 预算为外置产物普通文件的未压缩字节总和。a245804 实测 8,703,617 B，上浮 20% 向上取整为 **10,444,341 B**。超过预算或图谱回流优先调查，禁止只调整阈值。若有充分理由，提交新基线和增量明细，走独立修订。这个指标不等于平台账单或函数包大小。
 4. 对照 PR 最新 SHA 与固定预览。用手机宽度和电脑宽度检查相关页面、导航、搜索、复制、打印与无障碍。预览跳到登录时记作未验，不改保护配置。检查 390px 与桌面不代替真机测试。
 5. 只有负责人授权合并后才发布。上线后按[发布流程](deployment-workflow.md)核对对应提交、READY、正式域名和页面。异常先报告，优先评估修复 PR。手动提升、回滚、DNS、别名或存储恢复均需单独授权。
-6. 重要资源迁移、公开范围变化或高影响发布前，提请负责人批准在已验证提交记录回滚标签。核对 `git ls-remote --tags origin 'refs/tags/rollback-*'`，例如 `rollback-2026-12-20-current`。按 SHA 对照当时构建、兼容性、数据修订和部署。标签只标识源码，不会恢复 Blob、配置或线上别名。本提案不建、不移动标签。
+6. 重要资源迁移、公开范围变化或高影响发布前，提请负责人批准在已验证提交记录回滚标签。核对 `git ls-remote --tags origin 'refs/tags/rollback-*'`，例如 `rollback-2026-12-20-current`。按 SHA 对照当时构建、兼容性、数据修订和部署。标签只标识源码，不会恢复 Blob、配置或线上别名。未经明确授权不得新建或移动标签。
 
 ## 如何修订
 
@@ -61,8 +65,10 @@
 | 导航、路由、公开资源 | package.json、vercel.json、config/site-modules.mjs、scripts/public-assets.mjs、scripts/navigation-build.mjs |
 | 代码与样式 | scripts/code-style.mjs、scripts/css-guard.mjs、config/*-budget.json、docs/interface-design.md |
 | 书写台 | js/writer-core.js、js/writer-modules.js、js/writer-packs.js、docs/writer-module-authoring.md、docs/writer-pack-authoring.md |
-| 图谱 | .agents/skills/hajimi-fracture-atlas/SKILL.md、scripts/atlas-assets.mjs、docs/deployment-workflow.md |
+| 图谱和三维模型 | .agents/skills/hajimi-fracture-atlas/SKILL.md、scripts/atlas-assets.mjs、scripts/anatomy-models.mjs、docs/deployment-workflow.md |
+| 病种目录 | scripts/disease-pages.mjs、docs/disease-pages-progress.md |
 | 医学源 | content/clinical-library/source/、docs/clinical-identity-ledger-update-plan.md、docs/new-disease-workflow.md |
 | API 与隐私 | FIREWALL.md、docs/error-monitoring.md、docs/private-gallery.md |
-| 发布与备份 | docs/deployment-workflow.md、docs/backup.md |
+| 运行配置、发布与备份 | docs/environment-variables.md、docs/deployment-workflow.md、docs/backup.md |
+| 周报与盘点 | docs/repository-health.md、docs/reports/architecture-audit-2026-12-30.md |
 | 文档清单 | config/agent-context.json、scripts/agent-context.mjs |

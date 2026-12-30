@@ -1,0 +1,34 @@
+{
+  "id": "tibiofibular-shaft-fracture",
+  "name": "胫腓骨干骨折",
+  "english": "Tibial and Fibular Shaft Fractures",
+  "category": "骨折",
+  "site": "小腿",
+  "aliases": [
+    "胫骨和腓骨骨干骨折",
+    "胫腓骨骨干骨折"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "胫腓骨干骨折"
+}

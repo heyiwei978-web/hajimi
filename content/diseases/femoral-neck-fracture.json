@@ -1,0 +1,47 @@
+{
+  "id": "femoral-neck-fracture",
+  "name": "股骨颈骨折",
+  "english": "Femoral Neck Fracture",
+  "category": "骨折",
+  "site": "髋",
+  "aliases": [
+    "股骨颈部骨折",
+    "Fracture of the Femoral Neck"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "femoral-neck-cannulated-screw",
+      "name": "空心钉固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-femoral-neck-cannulated-screw",
+      "procedureId": "femoral-neck-cannulated-screw",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "股骨颈骨折"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "gouty-arthritis",
+  "name": "痛风性关节炎",
+  "english": "Gouty Arthritis",
+  "category": "关节",
+  "site": "全身",
+  "aliases": [
+    "痛风关节炎"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "痛风性关节炎"
+}

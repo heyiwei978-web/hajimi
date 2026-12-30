@@ -26,6 +26,7 @@
   const NWB = '{{#不负重时间:8周|6周|10周}}';
   const BLOOD = '{{#出血量:约150mL|约100mL|约200mL}}';
   const VITALS = '{{体温正常，生命体征平稳|低热，余生命体征平稳}}';
+  const DEFINITIVE_INDICATION = '{side}胫骨Pilon骨折。支持关节面重建的影像所见：{{?本例Pilon关节面移位依据}}。拟行{treatment}，以恢复关节面及胫骨远端长度、力线。';
   const FRACTURE = '{side}胫骨Pilon骨折（AO/OTA 43C2型，关节面单一矢状面劈裂、台阶约4mm，干骺端粉碎）伴腓骨远端横形骨折，胫骨远端短缩移位';
   const FOOT = '{side}足背动脉及胫后动脉搏动可触及，足趾末梢血运良好，足趾背伸、跖屈有力，足背及足底感觉正常';
 
@@ -58,7 +59,7 @@
     },
     preop: {
       preDiagnosis: '{diagnosis}',
-      indication: FRACTURE + '，关节面移位，软组织条件已允许手术，具备切开复位内固定指征。',
+      indication: DEFINITIVE_INDICATION,
       contraindication: '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉术前评估可耐受手术；术前12小时已停用低分子肝素；{side}踝部皮肤皱褶征阳性，水疱已上皮化，无手术禁忌。',
       operation: '{treatment}',
       anesthesia: ANESTHESIA,
@@ -118,7 +119,6 @@
   const BLOOD1 = '{{#一期出血量:约10mL|约20mL}}';
   const BLOOD2 = '{{#二期出血量:约150mL|约100mL|约200mL}}';
   const TIMING2 = '{{#二期手术时机:第12天|第10天|第14天}}';
-  const FRACTURE_EF = '{side}胫骨Pilon骨折（AO/OTA 43C2型，关节面单一矢状面劈裂、台阶约4mm，干骺端粉碎）伴腓骨远端横形骨折，跨踝关节外固定架固定后胫骨远端长度恢复';
   const CT = '关节面为单一矢状面劈裂骨折线，内侧骨块向近端移位，关节面台阶约4mm，外侧骨块（含Chaput结节及Volkmann结节）完整，干骺端粉碎伴骨缺损';
   const FRAME = '外固定架固定牢固，针道清洁';
   const plan2 = '先固定腓骨恢复长度，再经前内侧入路以距骨穹窿为模板复位关节面，拉力螺钉固定，干骺端植骨，胫骨远端内侧锁定钢板支撑，前内侧切口与腓骨后外侧切口间保留宽皮桥';
@@ -136,7 +136,7 @@
   // 第一次手术：闭合复位跨踝关节外固定架固定。术前诊断、拟施手术名称、手术名称沿用基础包（{diagnosis}、{treatment}）。
   const exfix = {
     preop: {
-      indication: FRACTURE + '，伴软组织严重肿胀及张力性水疱，早期切开内固定切口并发症风险高，具备一期跨踝关节外固定架固定指征，以恢复胫骨长度及力线、稳定骨折并利于软组织消肿。',
+      indication: '{side}胫骨Pilon骨折。需要临时稳定且不宜一期切开内固定的依据：{{?本例一期不稳及软组织所见}}。拟一期跨踝关节外固定，维持患肢长度、力线及临时稳定。',
       contraindication: '术前检查{{无明显异常|异常项已处理，可耐受手术}}；麻醉术前评估可耐受手术，无手术禁忌。',
       anesthesia: ANESTHESIA1,
       prep: '已完成手术侧别标识、C臂及外固定架准备、禁食水及围手术期宣教；针道感染、螺纹针松动、血管神经损伤等风险及分期手术方案已沟通。\n张力性水疱处不置针；胫骨螺纹半针置于胫骨干前内侧面、骨折区近端，远离二期切口及钢板放置区域；跟骨贯穿针由内向外置入，保护胫后神经血管束；纵向牵引恢复胫骨长度及力线，距骨位于胫骨下方，踝关节置于中立位；连接杆避开二期切口及透视区域。'
@@ -175,7 +175,7 @@
     ['*', '', ANESTHESIA, ANESTHESIA2],
     ['*', '', BLOOD, BLOOD2],
     ['preop2', 'preDiagnosis', '{diagnosis}', '{diagnosis}（跨踝关节外固定架固定术后）'],
-    ['preop2', 'indication', FRACTURE + '，关节面移位，软组织条件已允许手术，具备切开复位内固定指征。', FRACTURE_EF + '，关节面移位，软组织条件已允许手术，具备二期切开复位内固定指征。'],
+    ['preop2', 'indication', DEFINITIVE_INDICATION.replace('{treatment}', '{secondTreatment}'), '{side}胫骨Pilon骨折跨踝外固定术后。复位后影像及支持二期关节面重建的依据：{{?本例二期Pilon影像依据}}。拟行{secondTreatment}，以恢复关节面并获得稳定固定。'],
     ['preop2', 'contraindication', '水疱已上皮化，无手术禁忌', '水疱已上皮化，针道清洁无感染，无手术禁忌'],
     ['preop2', 'prep', '先经后外侧切口', '外固定架及针道消毒后包入术野，术中利用外固定架维持胫骨长度；先经后外侧切口'],
     ['preop2', 'prep', '；无张力缝合切口。', '；内固定完成后拆除外固定架，针道刮除、冲洗；无张力缝合切口。'],

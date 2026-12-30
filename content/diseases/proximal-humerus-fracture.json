@@ -1,0 +1,47 @@
+{
+  "id": "proximal-humerus-fracture",
+  "name": "肱骨近端骨折",
+  "english": "Proximal Humerus Fracture",
+  "category": "骨折",
+  "site": "肩",
+  "aliases": [
+    "肱骨上端骨折",
+    "PHF"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "proximal-humerus-plate",
+      "name": "钢板内固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-proximal-humerus-plate",
+      "procedureId": "proximal-humerus-plate",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "肱骨近端骨折"
+}

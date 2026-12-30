@@ -1,0 +1,34 @@
+{
+  "id": "rheumatoid-arthritis",
+  "name": "类风湿关节炎",
+  "english": "Rheumatoid Arthritis",
+  "category": "关节",
+  "site": "全身",
+  "aliases": [
+    "RA",
+    "类风湿性关节炎"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [],
+  "demos": [],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "类风湿关节炎"
+}

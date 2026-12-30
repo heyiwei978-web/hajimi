@@ -8,7 +8,7 @@ import {createMemoryLimiter} from './_memory-limit.js';
 // 只有已登录的管理员能在 /admin「错误记录」中查看和清空。
 //
 // 从不记录：页面内容、输入框内容、请求正文、Cookie、会话、网址里的查询参数和片段。
-// 报错文字里 6 位以上的连续数字替换为 #，避免带出编号类信息。
+// 异常和请求头可能含自由文本，只保留固定类别、公开路径和必要定位字段。
 // @vercel/blob 在运行时才动态加载，未安装依赖的环境（本地单测）可注入内存存储。
 const PATHNAME = 'monitoring/errors.json';
 // dedupeMs：同一实例内，同一种前端报错在此时间内只写一次存储，其余次数先在内存累加，下次写入时并入。
@@ -23,22 +23,36 @@ const header = (req, name) => {
 };
 export const clean = (value, max) => String(value ?? '')
   .replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\d{6,}/g, '#').replace(/\s+/g, ' ').trim().slice(0, max);
-// 只保留以 / 开头的站内路径，去掉 ?查询 和 #片段。
+// 旧客户端或直接提交者也要经过与浏览器同样的公开名称限制。
 export const cleanPath = value => {
-  const text = String(value ?? '');
-  if (!text.startsWith('/') || text.startsWith('//')) return '';
-  return clean(text.split(/[?#]/)[0], LIMITS.path);
+  if (typeof value !== 'string') return '';
+  const path = clean(value.split(/[?#]/, 1)[0], LIMITS.path);
+  if (path === '/') return path;
+  return path.match(/^\/(?:admin|api|app|bl|classification|clinical|duty|duty-orders|ecg|error-report|home|index|labs|library|materials|materials-books|materials-library|note|pathway|personal|search|study|tools|writer)(?:\.(?:js|css|html))?(?=\/|$)/)?.[0] || '';
 };
+const TYPES = new Set(['Error', 'TypeError', 'RangeError', 'ReferenceError', 'SyntaxError', 'URIError']);
+const category = value => TYPES.has(value) ? value : 'Error';
+const agentLabel = ua => ['iPhone', 'iPad', 'Android', 'Windows', 'Macintosh', 'Mac OS X', 'Linux',
+  'MicroMessenger', 'Edg/', 'Firefox/', 'Chrome/', 'CriOS/', 'Safari/'].filter(label => ua.includes(label)).join(' ');
+const endpoint = file => typeof file === 'string' && /^\/api\/[a-z][a-z0-9-]{0,63}$/.test(file) ? file : '/api';
 const position = value => Number.isInteger(value) && value >= 0 && value < 10_000_000 ? value : 0;
 
 // 校验并清理一条前端上报；不合格返回 null。
 export function normalizeReport(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
-  const kind = String(body.kind || '');
+  const kind = body.kind;
   if (!KINDS.has(kind) || kind === 'server') return null;
-  const message = clean(body.message, LIMITS.message);
-  if (!message) return null;
+  if (typeof body.message !== 'string' || !clean(body.message, LIMITS.message)) return null;
+  const message = kind === 'resource' ? 'Resource load failed' : kind === 'rejection' ? 'Promise rejected' : category(body.message);
   return {kind, message, file: cleanPath(body.file), line: position(body.line), column: position(body.column), page: cleanPath(body.page)};
+}
+
+// record() 也供内部调用。单独挑选字段，避免把调用方附带的数据写入存储。
+function storedEntry(entry) {
+  if (entry?.kind !== 'server') return normalizeReport(entry);
+  const file = endpoint(entry.file);
+  const message = typeof entry.message === 'string' && /^HTTP 5\d\d$/.test(entry.message) ? entry.message : category(entry.message);
+  return {kind: 'server', message, file, line: 0, column: 0, page: file};
 }
 
 const fingerprint = entry => crypto.createHash('sha256')
@@ -74,18 +88,25 @@ export function createMonitor({storage, now = () => new Date(), pathname = PATHN
     try {
       const date = now();
       const at = date.toISOString(), day = at.slice(0, 10);
-      const item = {...entry, id: fingerprint(entry)};
+      const safe = storedEntry(entry);
+      if (!safe) return false;
+      const item = {...safe, id: fingerprint(safe)};
       const document = await readJson(pathname);
       const entries = entriesOf(document);
       const dayWrites = document?.day === day ? Number(document.dayWrites) || 0 : 0;
       if (daily && dayWrites >= LIMITS.dailyReports) return false;
       const existing = entries.find(e => e.id === item.id);
       const added = 1 + Math.max(0, Math.floor(Number(extra) || 0));
-      const merged = existing
-        ? {...existing, page: item.page || existing.page, count: (Number(existing.count) || 1) + added, last: at}
-        : {...item, count: added, first: at, last: at};
-      merged.agent = clean(header(req, 'user-agent'), 200);
-      merged.country = clean(header(req, 'x-vercel-ip-country'), 8);
+      // A matching legacy row may still contain a full path or extra fields.
+      // Carry over only validated aggregate metadata, never the entire row.
+      const first = existing?.first;
+      const merged = {...item, page: item.page || cleanPath(existing?.page),
+        count: (existing ? Number(existing.count) || 1 : 0) + added,
+        first: typeof first === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(first) ? first : at,
+        last: at};
+      merged.agent = agentLabel(header(req, 'user-agent'));
+      const country = header(req, 'x-vercel-ip-country');
+      merged.country = /^[A-Z]{2}$/.test(country) ? country : '';
       const next = [merged, ...entries.filter(e => e.id !== item.id)]
         .sort((a, b) => String(b.last).localeCompare(String(a.last))).slice(0, LIMITS.entries);
       return await writeJson(pathname, {version: 1, entries: next, day, dayWrites: dayWrites + (daily ? 1 : 0)});
@@ -134,24 +155,43 @@ export function createMonitor({storage, now = () => new Date(), pathname = PATHN
 
 export const monitor = createMonitor();
 
-// 包住接口：返回 5xx 或抛出异常时记一条 server 记录。只记录接口名、状态码和异常类型/简短说明。
+function exceptionType(error) {
+  // 不读取对象上的 name、message 或 stack，它们可能包含输入，也可能是抛错的 getter。
+  try {
+    for (const Type of [TypeError, RangeError, ReferenceError, SyntaxError, URIError]) {
+      if (error instanceof Type) return Type.name;
+    }
+  } catch { /* A thrown proxy can reject prototype access. */ }
+  return 'Error';
+}
+
 export function withMonitoring(name, handler, target = monitor) {
+  const api = endpoint('/api/' + name);
   return async function monitored(req, res) {
+    const started = Date.now();
     let pending = null;
+    function capture(status, code) {
+      if (pending) return;
+      const entry = {kind: 'server', message: code, file: api, line: 0, column: 0, page: api};
+      // 日志和监控存储都只是辅助，失败时保留原接口的响应。
+      try {
+        console.error(JSON.stringify({at: new Date().toISOString(), api, status, code, durationMs: Math.max(0, Date.now() - started)}));
+      } catch { /* best effort */ }
+      try { pending = Promise.resolve(target.record(entry, req)).catch(() => false); }
+      catch { pending = Promise.resolve(false); }
+    }
     const status = typeof res?.status === 'function' ? res.status.bind(res) : null;
     if (status) {
       res.status = code => {
-        if (Number(code) >= 500 && !pending) {
-          pending = target.record({kind: 'server', message: 'HTTP ' + Number(code), file: '/api/' + name, line: 0, column: 0, page: cleanPath(String(req?.url || ''))}, req);
-        }
+        const number = Number(code);
+        if (Number.isInteger(number) && number >= 500 && number <= 599) capture(number, 'HTTP ' + number);
         return status(code);
       };
     }
     try {
       return await handler(req, res);
     } catch (error) {
-      const message = clean((error?.name || 'Error') + ': ' + (error?.message || ''), LIMITS.message);
-      pending = target.record({kind: 'server', message, file: '/api/' + name, line: 0, column: 0, page: cleanPath(String(req?.url || ''))}, req);
+      capture(500, exceptionType(error));
       if (status && !res.headersSent) status(500).json({error: '服务器暂时出错，请稍后重试'});
     } finally {
       if (pending) await pending;

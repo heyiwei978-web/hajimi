@@ -1,0 +1,47 @@
+{
+  "id": "distal-radius-fracture",
+  "name": "桡骨远端骨折",
+  "english": "Distal Radius Fracture",
+  "category": "骨折",
+  "site": "腕",
+  "aliases": [
+    "桡骨下端骨折",
+    "DRF"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "distal-radius-plate",
+      "name": "钢板内固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-distal-radius-plate",
+      "procedureId": "distal-radius-plate",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "桡骨远端骨折"
+}

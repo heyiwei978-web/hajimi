@@ -1,0 +1,47 @@
+{
+  "id": "hip-osteoarthritis",
+  "name": "髋骨关节炎",
+  "english": "Hip Osteoarthritis",
+  "category": "关节",
+  "site": "髋",
+  "aliases": [
+    "髋关节骨关节炎",
+    "Coxarthrosis"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "tha",
+      "name": "全髋关节置换",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "tha",
+      "procedureId": "tha",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "髋骨关节炎"
+}

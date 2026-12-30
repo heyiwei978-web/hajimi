@@ -1,0 +1,47 @@
+{
+  "id": "patella-fracture",
+  "name": "髌骨骨折",
+  "english": "Patellar Fracture",
+  "category": "骨折",
+  "site": "膝",
+  "aliases": [
+    "Patella Fracture",
+    "Fracture of the Patella"
+  ],
+  "cases": [
+    {
+      "isExample": true,
+      "ageGroup": "",
+      "sex": "",
+      "complaint": "",
+      "examination": "",
+      "imagingFindings": "",
+      "diagnosis": "",
+      "treatment": "",
+      "followUp": ""
+    }
+  ],
+  "indications": [],
+  "contraindications": [],
+  "procedures": [
+    {
+      "id": "patella-tension-band",
+      "name": "张力带固定",
+      "source": "",
+      "status": "pending"
+    }
+  ],
+  "demos": [
+    {
+      "id": "fx-patella-tension-band",
+      "procedureId": "patella-tension-band",
+      "status": "not-connected"
+    }
+  ],
+  "imaging": [],
+  "staging": [],
+  "classification": [],
+  "differentialDiagnosis": [],
+  "references": [],
+  "bookQuery": "髌骨骨折"
+}
