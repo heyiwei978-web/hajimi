@@ -16,6 +16,7 @@ from atlas_geometry import mesh, write_json, write_rows
 from atlas_relax import Sheet, intersect, self_count, stored
 from atlas_identity import compare
 from atlas_landmarks import witness
+from atlas_network import census
 from atlas_review import edge_gap
 from convert import encode_glb
 
@@ -230,7 +231,10 @@ def study(spec_dir, src, dest, baseline=None):
                              int(part["volume"]), part["selfIntersections"], int(part["isolated"]),
                              m["note"], "待医学审核"])
     write_rows(dest / "components.csv", segments)
-    result = {**spec, "changes": MODIFICATIONS, "models": list(index.values()), "edges": edges}
+    network = census(index, scene, fragments, edges, dest)
+    print("Surface census", network["totals"], flush=True)
+    result = {**spec, "changes": MODIFICATIONS, "models": list(index.values()), "edges": edges,
+              "network": network}
     write_json(dest / "segments.json", result)
     return result, scene, fragments
 
