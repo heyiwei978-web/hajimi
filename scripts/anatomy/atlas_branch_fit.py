@@ -5,6 +5,7 @@ from pathlib import Path
 from atlas_branch_surfaces import build_surfaces
 from atlas_candidates import export_one
 from atlas_clearance import safeguards, validated_solid
+from atlas_cut_sections import assess
 from atlas_geometry import BASE, mesh
 from atlas_recheck import load_trial, read
 from atlas_relax import Sheet, difference, intersect
@@ -100,6 +101,10 @@ def prepare(selection, source, archive, models, trial, dest):
         item = export_one(output, catalog, k, parts[k], raw[k], primary[k], candidate)
         modified[k] = restore(output, item, candidate)
         check(rule, raw[k], primary[k], modified[k], vessels)
+        item["sections"] = {
+            t["id"]: assess(primary[k], modified[k], vessels[t["id"]], parts[k]["direction"], minimum=.80)
+            for t in rule["targets"]
+        }
         index["variants"].append(item)
     print("Supplemental vessels, variants, bytes", len(vessels), len(modified),
           sum(r["gzipBytes"] for r in index["models"] + index["variants"]), flush=True)
