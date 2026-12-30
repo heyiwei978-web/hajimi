@@ -143,6 +143,20 @@ async function verify(width,height,mobile) {
         seen.add(p.a);
         seen.add(p.b);
       }
+      for (const {vessels} of data.variants) for (const p of vessels) {
+        if (p.mode==='separated') continue;
+        const id = 'vessel-'+p.a+'-'+p.b;
+        await select(id,'trial');
+        if (!p.hits && (p.delta || p.mode==='protected')) {
+          await click('#locate'); await settle();
+          assert.equal(await visible(),true);
+          for (const mode of ['display','trial']) {
+            await switchTo(id,mode); await settle();
+            const value = mode==='display' ? p.baseline : p.distance;
+            assert.equal(await page.locator('#markLabel text').textContent(),value.toFixed(6)+' mm');
+          }
+        }
+      }
       for (const {trial} of data.variants) for (const p of trial.models) {
         if (!seen.has(p.id)) await open('part-'+p.id,'trial');
       }
@@ -250,6 +264,18 @@ async function verify(width,height,mobile) {
       await wait(last.id,'primary');
       await settle();
       assert.equal(await page.locator('#title').textContent(),last.zh);
+    }
+    const guide = data.variants.flatMap(v=>v.vessels).find(x=>x.mode==='protected');
+    if (guide) {
+      const id = 'vessel-'+guide.a+'-'+guide.b;
+      await open(id,'trial');
+      await click('#locate'); await settle();
+      assert.equal(await visible(),true);
+      assert.match(await page.locator('#why').innerText(),/保护原间距/);
+      await switchTo(id,'source');
+      assert.equal(await visible(),false);
+      await switchTo(id,'display'); await settle();
+      assert.equal(await visible(),true);
     }
     console.log(width+'x'+height,models.size,'unique model URLs');
     assert.deepEqual(errors,[]);

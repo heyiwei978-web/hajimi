@@ -241,6 +241,46 @@ export function validateContext(ctx,anchors,indexed,changed) {
   }
 }
 
+export function validateVessels(rows, indexed, trial, report, rules) {
+  const layer = p => p.layer==='vessel' ? p.vein ? 'vein' : 'artery' : p.layer;
+  const key = (a,b)=>[a,b].sort().join('/');
+  const changed = new Set(trial.models.filter(m=>m.layer==='vessel').map(m=>m.id));
+  const fixes = new Map(report.repairs.filter(x=>changed.has(x.subject)).map(x=>[key(x.a,x.b),x]));
+  const guards = new Set(rules.filter(x=>changed.has(x.subject) && x.protect).map(x=>key(x.subject,x.protect)));
+  const marks = new Set(), seen = new Set();
+  for (const x of rows) {
+    validateMeasurement(x);
+    const p = indexed.get(x.a), q = indexed.get(x.b), id = key(x.a,x.b);
+    if (!p || !q || p.layer!=='vessel' || !changed.has(x.a) || seen.has(id)
+        || x.a.startsWith('BP3-')!==x.b.startsWith('BP3-') || x.layer!==layer(q)
+        || x.same!==(layer(p)===layer(q)) || !Array.isArray(x.beforePoints)
+        || !Number.isSafeInteger(x.beforeHits) || x.beforeHits<0 || (x.beforeHits>0)!==(x.baseline===0)
+        || !Number.isFinite(x.delta) || Math.abs(x.distance-x.baseline-x.delta)>.0000001) {
+      throw new Error('Invalid vessel evidence');
+    }
+    seen.add(id);
+    const fix = fixes.get(id);
+    if (x.mode==='separated') {
+      if (!fix || fix.subject!==x.a || x.hits || x.beforeHits!==fix.baseline || x.distance!==fix.distance
+          || x.distance<.01) throw new Error('Unverified vessel separation');
+      marks.add(x.a);
+      fixes.delete(id);
+    } else if (x.mode==='contact') {
+      if (!x.hits || !x.beforeHits) throw new Error('Unverified retained contact');
+    } else {
+      if (x.mode!== (guards.has(id)?'protected':'near') || x.hits || x.beforeHits
+          || Math.min(x.baseline,x.distance)>2 || x.same && Math.abs(x.delta)>.00015
+          || x.mode==='protected' && !x.same
+          || x.oldSitesMm?.length!==2 || !x.oldSitesMm.every(v=>Number.isFinite(v)&&v>=0)
+          || ['artery','vein','nerve'].includes(x.layer) && !['screened','unverified'].includes(x.enclosure)) {
+        throw new Error('Unverified vessel proximity');
+      }
+      guards.delete(id);
+    }
+  }
+  if (guards.size || fixes.size || marks.size!==changed.size) throw new Error('Incomplete vessel evidence');
+}
+
 export function validateResults(trial, report, anchors) {
   const changed = new Set(trial.models.map(m=>m.id));
   const expected = new Set(trial.actions.flatMap(a=>a.changed));
@@ -320,7 +360,9 @@ export function build(base, trials, study, evidence, selection, dest) {
     validateContext(context,anchors,indexed,new Set(trial.models.map(p=>p.id)));
     if (target==='4.0' && JSON.stringify(context.comparisons.map(({measures,...g})=>g))!==
         JSON.stringify(json(selection,'attachment-groups.json'))) throw new Error('Unverified comparison list');
-    variants.push({target,trial,report,anchors,context});
+    const vessels = json(evidence,'vessels-' + target + '.json');
+    validateVessels(vessels,indexed,trial,report,json(selection,'candidates.json').rules);
+    variants.push({target,trial,report,anchors,context,vessels});
   }
   for (const m of ref.models) extra.set('/inspection/' + m.asset,validateObject(study,m));
   const index = {version:1, catalog, viewer, scenes, ref, variants};

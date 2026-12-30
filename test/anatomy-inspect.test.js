@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateContext, validateSides, validateIntervals, validateMeasurement, validateNeighbours, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
+import {validateVessels, validateContext, validateSides, validateIntervals, validateMeasurement, validateNeighbours, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
 
 const point = [10,12,17];
 const distance = {a:'x',b:'y',review:'pending',hits:0,distance:5,points:[point,[13,16,17]]};
@@ -125,4 +125,30 @@ test('remote measurements cannot be removed or reassigned to the closer muscle h
   assert.throws(()=>check({islands:{limit:32,tested:1,rows:[]}}));
   layers.get('h').side = 'right';
   assert.throws(()=>check());
+});
+
+test('vessel controls retain both versions, near gaps and original site offsets', () => {
+  const artery = {layer:'vessel',vein:false};
+  const indexed = new Map([['x',artery],['z',artery],['y',{layer:'vessel',vein:true}],['w',{layer:'bone'}]]);
+  const trial = {models:[{id:'x',layer:'vessel'}]};
+  const repairs = [{...distance,subject:'x',baseline:32}];
+  const rules = [{subject:'x',protect:'z'}];
+  const fix = {...distance,mode:'separated',layer:'vein',same:false,
+    beforePoints:[point],beforeHits:32,baseline:0,delta:5};
+  const guard = {...distance,mode:'protected',layer:'artery',same:true,b:'z',
+    distance:1,points:[point,[11,12,17]],baseline:1,beforePoints:[point,[11,12,17]],
+    beforeHits:0,delta:0,oldSitesMm:[.15,0],enclosure:'screened'};
+  const stay = {...contact,b:'w',layer:'bone',same:false,mode:'contact',
+    beforeHits:24,beforePoints:[point],baseline:0,delta:0};
+  const check = rows=>validateVessels(rows,indexed,trial,{repairs},rules);
+  check([fix,guard,stay]);
+  for (const edit of [{same:false},{layer:'vein'},{beforePoints:null},{delta:1},
+    {oldSitesMm:[0,-1]},{mode:'near'},{enclosure:undefined},{mode:'contact'}]) {
+    assert.throws(()=>check([fix,{...guard,...edit}]));
+  }
+  assert.throws(()=>check([fix,stay]));
+  assert.throws(()=>check([guard]));
+  assert.throws(()=>check([fix,guard,guard]));
+  assert.throws(()=>check([{...fix,beforeHits:4},guard]));
+  assert.throws(()=>check([fix,guard,{...stay,hits:0}]));
 });

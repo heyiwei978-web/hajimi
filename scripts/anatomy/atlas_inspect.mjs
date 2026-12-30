@@ -129,9 +129,15 @@ function indexCases(data,catalog) {
     const summary = x.hits ? fmt(x.hits)+' 对相交面' : mm(x.distance)+' mm';
     pair('source',group,'inside',x,'interval',summary + (other?' · 可看邻段':''),{title,other});
   }
-  for (const {target,report,anchors,context:detail} of data.variants) {
+  for (const {target,report,anchors,context:detail,vessels} of data.variants) {
     for (const x of report.repairs) pair('repair','已分离的结构对','fix',x,'fix',
       target+' · '+x.category+' · '+fmt(x.baseline)+' → 0 对三角面');
+    const vesselGroup = {contact:'血管原接触',protected:'血管间距保护',near:'血管其他近邻'};
+    for (const x of vessels) if (x.mode !== 'separated') {
+      const values = x.mode==='contact' ? fmt(x.beforeHits)+' → '+fmt(x.hits)+' 对三角面' :
+        x.baseline.toFixed(6)+' → '+x.distance.toFixed(6)+' mm';
+      pair('repair',vesselGroup[x.mode],'vessel',x,'vessel',vesselGroup[x.mode]+' · '+values);
+    }
     for (const x of anchors.routes || []) pair('source',x.hits ? '4.0 主干交会' : '4.0 主干间距','route',x,'gap',
       '4.0 · ' + (x.hits ? fmt(x.hits)+' 对三角面' : mm(x.distance)+' mm'));
     for (const x of anchors.tendons || []) pair('anchor',x.type,'tendon',x,'tendon',x.type+' · '+x.label);
@@ -397,8 +403,25 @@ function describe() {
     if (move) fact('最大位移',mm(move));
     else if (x.overlapMm3) fact('原重叠 mm³',mm(x.overlapMm3[0]));
     note = (x.distance<.01 ? '两面仍极近。' : '')+'仅在导出坐标下分离，不能据此确认临床间隙。';
+    if (x.method === 'Refined') {
+      const m = byId.get('TRY-'+x.subject).change;
+      note += '\n'+zh(x.subject)+'局部细分增加 '+fmt(m.insertedVertices)+' 个顶点，原顶点移动 '+fmt(m.movedOriginalVertices)+' 个。相邻接触按原三角面复核。';
+    }
     if (x.method === 'ComponentCut') note += '部分远处参考距离变大，原最近点位于被修正的肋骨内部。';
     if (choice==='display') points=[x.beforePoint];
+  } else if (r.kind==='vessel') {
+    if (x.mode==='contact') {
+      fact('既有相交面片对',fmt(x.beforeHits)); fact('候选相交面片对',fmt(x.hits));
+      note = '两版接触对应同一批原三角面，接触顶点已复核。标记为各版本的交会样点。';
+      if (x.hits!==x.beforeHits) note += '\n局部细分改变了三角面数量。';
+    } else {
+      fact('既有间距',x.baseline.toFixed(6)); fact('候选间距',x.distance.toFixed(6));
+      fact('原测点 A 距新面',mm(x.oldSitesMm[0])); fact('原测点 B 距新面',mm(x.oldSitesMm[1]));
+      note = 'A、B 按标题顺序。按原测点分别量到对应新表面，最近点可随调整改变。';
+      if (x.mode==='protected') note += '\n保护原间距。两段仍有间隔，不能据此确认连通。';
+      if (x.enclosure==='unverified') note += '\n邻近网格有限制，包含关系未核定。';
+    }
+    if (choice==='display') points=x.beforePoints;
   } else if (r.kind==='heads') {
     fact('当前距离',mm(x.distance));
     if (choice==='direct') fact('另一头到骨',mm(r.partner.distance));
@@ -639,7 +662,7 @@ function overlay(project) {
     for (const [k,v] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1]})) line.setAttribute(k,v);
     const r = measurement(active);
     const distance = choice==='display' && r.beforePoints ? r.baseline : r.distance;
-    label = mm(distance)+' mm';
+    label = (active.kind==='vessel' ? distance.toFixed(6) : mm(distance))+' mm';
   }
   const x = b ? (a[0]+b[0])/2 : a[0], y = b ? (a[1]+b[1])/2 : a[1];
   const tag = $('markLabel');
