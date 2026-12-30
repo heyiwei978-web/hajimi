@@ -14,6 +14,7 @@ from scipy.sparse.csgraph import connected_components
 
 from atlas_geometry import mesh, write_json, write_rows
 from atlas_relax import Sheet, intersect, self_count, stored
+from atlas_identity import compare
 from atlas_landmarks import witness
 from atlas_review import edge_gap
 from convert import encode_glb
@@ -38,15 +39,28 @@ def validate_index(spec, data):
             or spec["license"] != "CC BY-SA 2.1 JP" or spec["licenseUrl"] != TERMS
             or spec["mapSHA256"] != INDEX or digest(data) != INDEX):
         raise ValueError("Unexpected source, terms or mapping version")
-    by_concept = {}
+    by_concept, parts_of, standalone = {}, {}, {}
     for line in data.decode("utf-8").splitlines():
         if line and not line.startswith("#"):
             code, scheme, elements = line.split("\t")
             if scheme == "is_a":
                 by_concept.setdefault(code, set()).update(elements.split("+"))
+                if "+" not in elements:
+                    standalone.setdefault(elements, set()).add(code)
+            elif scheme == "part_of":
+                parts_of.setdefault(code, set()).update(elements.split("+"))
     ids, names = set(), set()
     for item in spec["models"]:
         fid, fma = item["element"], item["fma"]
+        if "memberFMA" in item:
+            # A collective part_of header may name a parent. Require the
+            # original header AND a unique is_a singleton AND an exact
+            # comparison with the separately indexed 4.0 source geometry.
+            if (fid not in parts_of.get(fma, set()) or not item.get("compareWith")
+                    or standalone.get(fid) != {item["memberFMA"]} or not item.get("note")
+                    or item["memberFMA"] == fma or item["layer"] != "artery"):
+                raise ValueError("Unsupported part_of cross-reference " + fid)
+            fma = item["memberFMA"]
         if (not re.fullmatch("FJ[0-9]+M?", fid) or item["id"] != "BP43-" + fid
                 or item["id"] in ids or item["zh"] in names or not item["zh"].strip()
                 or item["review"] != "pending" or not re.fullmatch("BP[0-9]+", item["rep"])
@@ -54,7 +68,7 @@ def validate_index(spec, data):
                 or item["mode"] not in {"primary", "comparison", "uncertain"}
                 or fid not in by_concept.get(fma, set()) or not item["en"].strip()
                 or not re.fullmatch("[a-f0-9]{64}", item["sha256"])
-                or not item["file"].startswith("meshes/" + fid + "_" + item["rep"] + "_" + fma + "_")
+                or not item["file"].startswith("meshes/" + fid + "_" + item["rep"] + "_" + item["fma"] + "_")
                 or ".." in item["file"] or item["file"].count("/") != 1):
             raise ValueError("Invalid, repeated or unlinked entry " + fid)
         for side, initial in (("left", "左"), ("right", "右")):
@@ -122,8 +136,11 @@ def read_glb(data, inputs):
     return result
 
 
-def segment_file(item, data, dest):
+def segment_file(item, data, dest, baseline=None):
     m, skipped, scheme = parse_obj(item, data)
+    if "memberFMA" in item and scheme != "FMA 3.0 part_of":
+        raise ValueError("Expected collective source header")
+    agreement = compare(item, m, baseline) if "compareWith" in item else None
     pieces = components(m)
     isolated = list(item["isolateFaces"])
     rows, nodes = [], {}
@@ -158,6 +175,8 @@ def segment_file(item, data, dest):
     info = dict(**item, objects=rows, scheme=scheme, repeatedIndexFaces=skipped,
                 glbSha256=digest(glb), glbBytes=len(glb), gzipSha256=digest(encoded),
                 gzipBytes=len(encoded), asset=file)
+    if agreement is not None:
+        info["sameGeometry"] = agreement
     return info, trimesh.util.concatenate(approved), values
 
 
@@ -182,7 +201,7 @@ def measure_edges(links, info, scene):
     return checks
 
 
-def study(spec_dir, src, dest):
+def study(spec_dir, src, dest, baseline=None):
     spec = json.loads((spec_dir / "segments.json").read_text(encoding="utf-8"))
     validate_index(spec, (src / "FMA2Obj.txt").read_bytes())
     out = dest / "objects"
@@ -190,7 +209,7 @@ def study(spec_dir, src, dest):
     index, scene, fragments = {}, {}, {}
     for item in spec["models"]:
         data = (src / "obj" / (item["element"] + ".obj")).read_bytes()
-        profile, visible, nodes = segment_file(item, data, out)
+        profile, visible, nodes = segment_file(item, data, out, baseline)
         k = item["id"]
         index[k], scene[k] = profile, visible
         fragments.update(nodes)
@@ -222,7 +241,8 @@ if __name__ == "__main__":
     parser.add_argument("selection", type=Path)
     parser.add_argument("folder", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--baseline", type=Path)
     args = parser.parse_args()
     if args.destination.resolve().is_relative_to(Path(__file__).resolve().parents[2]):
         parser.error("Export outside the site checkout")
-    study(args.selection, args.folder, args.destination)
+    study(args.selection, args.folder, args.destination, args.baseline)
