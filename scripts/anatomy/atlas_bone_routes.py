@@ -34,6 +34,14 @@ def compare(prior, active):
     return diffs
 
 
+def unchanged(prior, active):
+    """Report moved witnesses but fail the release check on changed distances."""
+    diffs = compare(prior, active)
+    if any(d["delta"] != 0 for d in diffs):
+        raise ValueError("A registered branch distance changed")
+    return diffs
+
+
 def run(selection, models, trial, branches, survey, folder, routes, destination):
     if destination.exists() or any(destination.resolve().is_relative_to(d.resolve())
                                    for d in [BASE, models, selection, trial, branches, survey, folder, routes]):
@@ -58,7 +66,7 @@ def run(selection, models, trial, branches, survey, folder, routes, destination)
         else:
             primary[k] = m
     new = check_pairs(spec, parts, primary, nodes)
-    diffs = compare(old, new)
+    diffs = unchanged(old, new)
     result = dict(**refs, index=digest((folder / "adjustments.json").read_bytes()),
                   previous=digest((routes / "routes.json").read_bytes()), rows=len(new),
                   pieceRows=sum(len(r["pieces"]) for r in new), status=dict(Counter(r["status"] for r in new)),

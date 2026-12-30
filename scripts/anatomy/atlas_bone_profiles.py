@@ -88,7 +88,9 @@ def profile(a, q, b, expected, span=12.):
                 overlapMm2=round(overlap.area(), 9))
 
 
-def generate(models, folder, destination, branches=None):
+def generate(models, folder, destination, branches=None, routes=None):
+    if routes and destination.resolve().is_relative_to(routes.parent.resolve()):
+        raise ValueError("Keep route rules separate")
     if branches and destination.resolve().is_relative_to(branches.resolve()):
         raise ValueError("Keep branch objects separate")
     if destination.exists() or any(destination.resolve().is_relative_to(d.resolve())
@@ -105,7 +107,12 @@ def generate(models, folder, destination, branches=None):
         if not branches or digest((branches / "index.json").read_bytes()) != index["branches"]:
             raise ValueError("Missing or incompatible original branch objects")
         parts = {p["id"]: p for p in read(branches / "index.json")["models"]}
-        pieces = read_pieces(branches, parts, rules, {})
+        specification = {}
+        if any("routeGuard" in row for row in rules):
+            if not routes or digest(routes.read_bytes()) != index["branchRoutes"]:
+                raise ValueError("Missing or incompatible branch relations")
+            specification = read(routes)
+        pieces = read_pieces(branches, parts, rules, {}, specification)
         raw.update({k: p.original for k, p in pieces.items()})
     items = {}
     for m in index["variants"]:
@@ -128,4 +135,5 @@ if __name__ == "__main__":
     for name in ("models", "folder", "destination"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--branches", type=Path)
+    parser.add_argument("--routes", type=Path)
     generate(**vars(parser.parse_args()))

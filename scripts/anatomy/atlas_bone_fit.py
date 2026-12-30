@@ -168,7 +168,7 @@ def guide_proof(a, q, vessel):
     return dict(parts=details, sourceIntersections=self_count(vessel))
 
 
-def fit(rule, parts, source, scene, clean):
+def fit(rule, parts, source, scene, clean, piece=None):
     validate(rule, parts)
     k, j = rule.subject, rule.bone
     a, b = scene[k], scene[j]
@@ -206,6 +206,8 @@ def fit(rule, parts, source, scene, clean):
     seed = np.union1d(a.faces[hit[0]], ids)
     u, v = -normals(a, hit[0]), normals(b, hit[1])
     vector = [v, unit(v+u), u][rule.direction]
+    if piece and piece.guard:
+        vector = piece.guard.direction(piece.part, vector)
     field = blend if rule.field == "graph" else compact_weight
     taper = field(a, seed, fixed, rule.radius)
 
@@ -243,11 +245,11 @@ def fit(rule, parts, source, scene, clean):
     return q, detail, fixed
 
 
-def fit_all(rules, parts, raw, scene):
+def fit_all(rules, parts, raw, scene, pieces=None):
     clean = lru_cache(maxsize=None)(lambda k: valid(scene[k]))
     used = set()
     for rule in rules:
         if rule.subject in used:
             raise ValueError("Only one active adjustment per tube")
         used.add(rule.subject)
-        yield rule, *fit(rule, parts, raw, scene, clean)
+        yield rule, *fit(rule, parts, raw, scene, clean, (pieces or {}).get(rule.subject))

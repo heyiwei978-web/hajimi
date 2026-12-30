@@ -25,7 +25,8 @@ from atlas_vessel_sections import check_sections
 def read_candidate(folder, item, definition, m, bone, piece=None):
     k = definition["subject"]
     node = piece.node if piece else k
-    if (item.get("sourceNode") != definition.get("sourceNode")
+    if (("routeGuard" in definition) != bool(piece and piece.guard)
+            or item.get("sourceNode") != definition.get("sourceNode")
             or definition.get("sourceNode") != (piece.node if piece else None)
             or not re.fullmatch("[0-9a-f]{64}", item["gzipSha256"])
             or item["asset"] != item["gzipSha256"] + ".glb.gz" or item["rule"] != definition

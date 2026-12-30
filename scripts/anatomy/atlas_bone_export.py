@@ -46,7 +46,12 @@ def baseline(selection, models, trial, branches, survey):
                    definition=digest((selection / "bone-routes.json").read_bytes()))
     rows = read(selection / "bone-routes.json")
     rules = plan(rows, data, parts)
-    pieces = read_pieces(branches, parts, rows, combined)
+    routes = {}
+    if any("routeGuard" in row for row in rows):
+        path = selection / "branch-routes.json"
+        routes = read(path)
+        sources["branchRoutes"] = digest(path.read_bytes())
+    pieces = read_pieces(branches, parts, rows, combined, routes)
     raw.update({k: piece.original for k, piece in pieces.items()})
     return sources, parts, raw, primary, combined, rows, rules, data, pieces
 
@@ -60,7 +65,7 @@ def run(selection, models, trial, branches, survey, dest):
     folder.mkdir(parents=True)
     catalog = read(ROOT / "manifest.json")
     exported = []
-    for row, (rule, q, proof, guards) in zip(rows, fit_all(rules, parts, raw, combined), strict=True):
+    for row, (rule, q, proof, guards) in zip(rows, fit_all(rules, parts, raw, combined, pieces), strict=True):
         a, b = rule.subject, rule.bone
         m, bone = combined[a], combined[b]
         if a in pieces:
