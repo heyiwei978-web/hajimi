@@ -122,6 +122,43 @@ export function validateBonePairs(report, index, models, validateMeasurement) {
   check(fixed.size===variants.size && controls.filter(r=>r.mode==='protected').length===stations.size,'links');
 }
 
+function loopStats(paths, width, x) {
+  let area=0, nearest=Infinity;
+  check(Array.isArray(paths) && paths.length>0,'empty slice');
+  for (const path of paths) {
+    check(Array.isArray(path) && path.length>=3 && path.every(p=>Array.isArray(p) && p.length===2 &&
+      p.every(k=>Number.isFinite(k) && Math.abs(k)<=width/2+.000001)),'slice window');
+    for (let i=0;i<path.length;i++) {
+      const [a,b]=path[i], [c,d]=path[(i+1)%path.length], u=c-a, v=d-b;
+      area+=(a*d-b*c)/2;
+      const t=Math.min(1,Math.max(0,((x-a)*u-b*v)/Math.max(1e-24,u*u+v*v)));
+      nearest=Math.min(nearest,Math.hypot((a-x)+u*t,b+v*t));
+    }
+  }
+  check(positive(area),'slice area');
+  return {area,nearest};
+}
+
+export function validateProfile(p, m) {
+  const {axes,span,gap,origin,paths,errorMm}=p;
+  const dot = (a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+  check(m.rule.bone===p.bone && positive(gap) && Math.abs(m.after.distance-gap)<.00000051 &&
+    span===12 && gap>=.01 && gap<span/4 && axes?.length===3 && [origin,...axes].every(v=>
+      Array.isArray(v) && v.length===3 && v.every(Number.isFinite)) && axes.every((u,i)=>
+      axes.every((v,j)=>Math.abs(dot(u,v)-(i===j?1:0))<1e-8)),'slice frame');
+  const [u,v,w]=axes;
+  check(dot(w,u.map((_,i)=>u[(i+1)%3]*v[(i+2)%3]-u[(i+2)%3]*v[(i+1)%3]))>.999999,'orientation');
+  check(errorMm.length===2 && errorMm.every(x=>x>=0 && x<=.00001),'trace bounds');
+  for (const [i,name] of ['after','bone'].entries()) {
+    const x=gap*(i-.5);
+    check(origin.every((c,j)=>Math.abs(c+x*u[j]-m.after.points[i][j])<.000001) &&
+      Math.abs(loopStats(paths[name],span,x).nearest-errorMm[i])<.000001,'slice witness');
+  }
+  const old=loopStats(paths.before,span,0), overlap=loopStats(paths.overlap,span,0);
+  check(positive(p.overlapMm2) && Math.abs(overlap.area-p.overlapMm2)<.000001 &&
+    overlap.area<=old.area+.000001 && overlap.area<=loopStats(paths.bone,span,0).area+.000001,'slice overlap');
+}
+
 export function collectBones({folders,selection,indexed,variants,branches,extra,validateObject,validateMeasurement}) {
   const [folder,reportDir,survey] = folders.slice(6,9);
   const index = parse(folder,'adjustments.json'), report=parse(reportDir,'course.json');
@@ -150,6 +187,13 @@ export function collectBones({folders,selection,indexed,variants,branches,extra,
     const key='/inspection/'+m.asset;
     check(!used.has(m.id) && !extra.has(key),'stacked change or asset');
     extra.set(key,validateObject(folder,m));
+  }
+  if (folders.length===10) {
+    const slices = parse(folders[9],'profiles.json');
+    check(slices.review==='pending' && slices.index===report.index &&
+      Object.keys(slices.items).length===index.variants.length,'matched slices');
+    for (const m of index.variants) validateProfile(slices.items[m.id],m);
+    return {index,report,profiles:slices.items};
   }
   return {index,report};
 }

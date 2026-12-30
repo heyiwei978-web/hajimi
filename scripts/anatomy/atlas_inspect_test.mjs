@@ -462,6 +462,34 @@ async function verify(width,height,mobile) {
         assert.equal(await visible(),true);
         const values=await page.locator('#measures dd').allTextContents();
         assert.deepEqual(values.slice(0,4),[String(r.beforeHits),'0',r.distance.toFixed(6),r.step.toFixed(6)]);
+        if (data.bones.profiles) {
+          const saved=await scale();
+          await click('#viewSlice');
+          for (const mode of ['wide','detail','gap']) {
+            await click('#sliceZoom button[data-zoom="'+mode+'"]');
+            const stats=await page.locator('#slice').evaluate(d=>{
+              const read=s=>[...d.querySelectorAll(s)];
+              const charts=read('figure svg');
+              return {
+                labels:read('figcaption').map(t=>t.innerText),width:d.scrollWidth-d.clientWidth,
+                marks:read('figure svg circle').length,
+                transforms:charts.map(e=>e.querySelector('g').getAttribute('transform')),
+                sizes:charts.map(e=>e.getBoundingClientRect().width)
+              };
+            });
+            assert.deepEqual(stats.transforms[0],stats.transforms[1]);
+            assert.ok(stats.transforms[0].startsWith('translate'));
+            assert.ok(stats.sizes[0]>200 && Math.abs(stats.sizes[0]-stats.sizes[1])<1);
+            assert.ok(stats.width<=1);
+            assert.equal(stats.marks,mode==='gap'?2:0);
+            assert.ok(stats.labels[1].includes(r.distance.toFixed(6)));
+            assert.ok(stats.labels[0].includes(data.bones.profiles[r.a].overlapMm2.toFixed(6)));
+          }
+          if (mobile) await click('#closeSlice');
+          else await page.keyboard.press('Escape');
+          assert.equal(await page.locator('#slice').isVisible(),false);
+          assert.deepEqual(await scale(),saved);
+        }
         const item=index.variants.find(v=>v.id===r.a);
         assert.ok(models.has(base+'/inspection/'+item.asset));
       }
@@ -479,6 +507,7 @@ async function verify(width,height,mobile) {
           if (!r) continue;
           await open('bone-'+r.a+'-'+r.b,'boneBefore');
           assert.equal(await visible(),true);
+          assert.equal(await page.locator('#viewSlice').isVisible(),false);
           if (r.overlapMm3==null) assert.match(await page.locator('#why').innerText(),/未通过实体检查/);
         }
       }

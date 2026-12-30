@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateBonePairs,validateSection,validateClearance,validateBalance} from '../scripts/anatomy/atlas_bone_pack.mjs';
+import {validateBonePairs,validateSection,validateClearance,validateBalance,validateProfile} from '../scripts/anatomy/atlas_bone_pack.mjs';
 import {validateMeasurement} from '../scripts/anatomy/atlas_inspect_pack.mjs';
 
 const review='pending';
@@ -66,4 +66,17 @@ test('a remaining contact cannot change count or acquire a volume from a defecti
     {variants:[]},models,validateMeasurement);
   run({});
   for (const p of [{hits:6},{overlapMm3:0},{layer:'bone'},{maxDepth:.1}]) assert.throws(()=>run(p));
+});
+
+test('slice origins, contour area and gap witnesses are tied to the adjusted surface',()=>{
+  const box=(a,b)=>[[[a,-1],[b,-1],[b,1],[a,1]]];
+  const paths={before:box(-2,.21),bone:box(.01,2),overlap:box(.01,.21),after:box(-2,-.01)};
+  const p={bone:b,origin:[.01,0,0],axes:[[1,0,0],[0,1,0],[0,0,1]],span:12,gap:.02,errorMm:[0,0],
+    overlapMm2:.4,paths};
+  validateProfile(p,m);
+  for (const patch of [{origin:[-.01,0,0]},{bone:'other'},{axes:[[1,0,0],[0,1,0],[0,0,-1]]},
+    {span:8},{gap:.03},{errorMm:[0,.21]},{paths:{...paths,overlap:box(.2,.8)}},
+    {paths:{...paths,after:box(-2,-.011)}},{paths:{...paths,bone:box(.01,9)}}]) {
+    assert.throws(()=>validateProfile({...p,...patch},m));
+  }
 });

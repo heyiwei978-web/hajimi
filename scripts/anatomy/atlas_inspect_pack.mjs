@@ -408,7 +408,7 @@ export function validateLinks(rows, selection, ref) {
 }
 
 export function build(base, trials, study, evidence, selection, dest, ...folders) {
-  if (![0,3,4,6,9].includes(folders.length)) throw new Error('Incomplete vessel folders');
+  if (![0,3,4,6,9,10].includes(folders.length)) throw new Error('Incomplete vessel folders');
   if (existsSync(dest) || [base,trials,study,evidence,selection,...folders,resolve(code,'../..')].some(d => under(d,dest))) {
     throw new Error('Specify a new, separate output directory');
   }
@@ -475,7 +475,7 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
     index.links = links;
     index.shared = shared;
   }
-  if (folders.length===9) {
+  if (folders.length>=9) {
     index.bones = collectBones({folders,selection,indexed,variants,branches:index.branches,
       extra,validateObject,validateMeasurement});
   }
@@ -529,6 +529,10 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
       '轮廓取两个主轴方向的切面，将每个交点按原三角形边内位置映射至候选表面，再计算向量面积比。',
       '采样最深点并非连续曲面的最大深度。几何交会也可能涉及骨孔或邻近分支。'
     ] : []),
+    ...(index.bones?.profiles ? [
+      '同位切面通过调整后的两个最近点，另一个方向指向最近的原重叠分量体积中心。局部视野 12 mm。',
+      '缩放同步，标尺以毫米计。切面位置不随显示状态改变。局部几何视图不对应医学影像或标准解剖切面。'
+    ] : []),
     ref.credit, ref.licenseUrl, ref.source + '/tree/' + ref.commit, ref.changes,
     '4.3 各文件的名称、署名、版本、独立分量及文件摘要见 site/inspection.json 中的 ref.models。'
   ].join('\r\n') + '\r\n');
@@ -537,6 +541,6 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === file) {
-  if (![8,11,12,14,17].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared [course audit survey]]]]');
+  if (![8,11,12,14,17,18].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared [course audit survey [profiles]]]]]');
   build(...process.argv.slice(2).map(p => resolve(p)));
 }

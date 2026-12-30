@@ -78,6 +78,7 @@
       <div class="row"><h2>测量记录</h2><span class="muted" id="units"></span></div>
       <select id="component" hidden aria-label="选择整组或分量测距"></select>
       <dl id="measures"></dl><p id="why"></p>
+      <button id="viewSlice" hidden>放大查看同位切面</button>
       <button id="compareHead" hidden>查看同侧两头对照</button>
       <div class="row">
         <label id="markSwitch" hidden><input type="checkbox" id="showMarks" checked>测量标记</label>
@@ -102,6 +103,20 @@
 <dialog id="info">
   <div class="row"><h2>复核范围与来源</h2><button id="close">关闭</button></div>
   <div id="scope"></div>
+</dialog>
+<dialog id="slice" aria-labelledby="sliceTitle" aria-describedby="sliceNote">
+  <div class="row">
+    <div><span class="muted">同位切面 · 4.0 · 待医学审核</span><h2 id="sliceTitle"></h2></div>
+    <button id="closeSlice">关闭</button>
+  </div>
+  <div class="row sliceTools">
+    <div id="sliceLegend"></div>
+    <div id="sliceZoom" role="group" aria-label="同步放大切面" class="tabs">
+      <button data-zoom="wide">局部全貌</button><button data-zoom="detail">放大 6 倍</button><button data-zoom="gap">看间距</button>
+    </div>
+  </div>
+  <div id="sliceCharts" aria-live="polite"></div>
+  <p id="sliceNote">两图切在同一位置，标尺同步。切面穿过调整后的两处最近点，沿原重叠区域取向。面积按 12 mm 见方的窗口计算。仅供网格复核，不能据此判断解剖位置或管腔通畅。</p>
 </dialog>
 </body>
 </html>

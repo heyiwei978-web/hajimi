@@ -282,7 +282,7 @@ function indexShared(data) {
 const sharedPositions = new Map();
 
 const bonePacks = new Map();
-function indexBoneCases({index,report}) {
+function indexBoneCases({index,report,profiles}) {
   const moved = new Map(index.variants.map(m=>[m.id,m]));
   for (const m of index.variants) {
     bonePacks.set(m.id,asset(m,[m.node],m.layer));
@@ -298,7 +298,7 @@ function indexBoneCases({index,report}) {
       fmt(x.hits)+' 对三角面 · '+(x.inside?'最深样点 '+mm(x.maxDepth)+' mm':'未见骨内顶点');
     pair(x.fixed?'repair':'cross',label,'bone',{...x,baseline:0},'bone',title,
       {branch:true,choices:detail?compare:['boneBefore'],target,note:target?.rule.note,url:target?.rule.url,
-        sections:report.sections[x.a]});
+        sections:report.sections[x.a],profile:target && profiles?.[x.a]});
   }
   for (const x of report.controls) {
     if (x.mode==='separated' || x.layer==='bone' && x.mode==='contact') continue;
@@ -625,6 +625,8 @@ function describe() {
       fact('最大移动 mm',x.step.toFixed(6));
       fact('原交集 mm³',x.overlapMm3.toFixed(6));
       fact('现交集 mm³','0');
+      fact('体积保留',(details.proof.volumeRatio*100).toFixed(4)+'%');
+      fact('移动顶点',fmt(details.movedVertices));
       const ratios = Object.values(r.sections);
       const low = Math.min(...ratios.map(t=>t.minimum.ratio));
       const n=ratios.reduce((sum,t)=>sum+t.count,0);
@@ -865,6 +867,8 @@ function describe() {
   const url = r.url || r.record?.url;
   $('reference').hidden = !url?.startsWith('https://');
   if (!$('reference').hidden) $('reference').href=url;
+  $('viewSlice').hidden = !r.profile;
+  $('viewSlice').onclick = ()=>{if (r.profile) openSlice(r)};
   $('compareHead').hidden = !r.comparison;
   $('compareHead').onclick = () => {
     if (!r.comparison) return;
@@ -1089,6 +1093,71 @@ function about(data) {
   link('CC BY-SA 2.1 JP',ref.licenseUrl);
   link('本轮参考来源',ref.source+'/tree/'+ref.commit);
 }
+function slicePlot(data, mode, before, vessel) {
+  const {paths,gap,overlapMm2}=data;
+  const [width,unit] = {wide:[data.span,2],detail:[2,.5],gap:[8*gap,gap<.015 ? .02 : .025]}[mode];
+  const scale=420/width, left=210-gap*scale/2, right=210+gap*scale/2;
+  const samples=before ? '原交叠 '+overlapMm2.toFixed(6)+' mm²' : '最近间距 '+gap.toFixed(6)+' mm';
+  const caption=el('figcaption');
+  caption.append(el('b',before?'调整前':'调整后'),el('span',samples));
+  const box=el('figure');
+  const make=(parent,tag,values,txt)=>{
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for (const [k,v] of Object.entries(values)) node.setAttribute(k,v);
+    if (txt) node.textContent=txt;
+    parent.append(node);
+    return node;
+  };
+  box.append(caption);
+  const svg=make(box,'svg',{viewBox:'0 0 420 274',role:'img','aria-label':caption.textContent});
+  const grid=[];
+  for (let i=0;i<420;i+=35) grid.push('M'+i+' 0V274');
+  for (let i=32;i<274;i+=35) grid.push('M0 '+i+'H420');
+  make(svg,'path',{d:grid.join(''),stroke:'#dfe8e6','stroke-width':.75});
+  const g=make(svg,'g',{transform:'translate(210 137) scale('+scale+' '+(-scale)+')'});
+  function draw(key,fill,stroke) {
+    const d=paths[key].map(row=>'M'+row.map(([x,y])=>x+' '+y).join('L')+'Z').join('');
+    make(g,'path',{d,fill,stroke,'stroke-width':1.05,'vector-effect':'non-scaling-stroke','fill-rule':'evenodd'});
+  }
+  draw('bone','#eed9b9','#977551');
+  draw(before?'before':'after',vessel,vessel==='#3367d6'?'#193e92':'#99343c');
+  if (before) draw('overlap','#492852','#401d4b');
+  const close=mode==='gap';
+  if (!close || before) {
+    const d=close ? 'M201 137H219M210 128V146' : 'M195 137H205M215 137H225M210 122V132M210 142V152';
+    for (const [stroke,size] of [['#ffffff',3.5],['#153533',1.2]]) make(svg,'path',{d,stroke,'stroke-width':size});
+  } else {
+    make(svg,'line',{x1:left,x2:right,y1:137,y2:137,stroke:'#143638','stroke-width':2,'stroke-dasharray':'4 3'});
+    for (const cx of [left,right]) make(svg,'circle',{cx,cy:137,r:4.3,fill:'#123f3b',stroke:'#fff','stroke-width':1.8});
+  }
+  const end=23+scale*unit;
+  make(svg,'rect',{x:11,y:217,rx:6,width:Math.max(100,end),height:46,fill:'#fff','fill-opacity':.95});
+  make(svg,'text',{x:23,y:236,fill:'#123f3b','font-size':14,'font-weight':600},unit+' mm');
+  make(svg,'path',{d:'M23 244v8m0 -4H'+end+'m0 -4v8',stroke:'#123f3b','stroke-width':1.8});
+  return box;
+}
+
+function openSlice(r) {
+  const k=r.record.a, vein=type(info(k))==='vein';
+  $('sliceTitle').textContent=zh(k)+' · '+zh(r.record.b);
+  const label=(hex,word)=>{
+    const row=el('span');
+    row.append(swatch(hex),el('span',word));
+    return row;
+  };
+  $('sliceLegend').replaceChildren(label(vein?colors.vein:colors.vessel,vein?'静脉':'动脉'),
+    label(colors.bone,'骨骼'),label(0x492852,'原交叠区'));
+  function zoom(mode) {
+    for (const b of $('sliceZoom').children) press(b,b.dataset.zoom===mode);
+    $('sliceCharts').replaceChildren(...[true,false].map(old=>
+      slicePlot(r.profile,mode,old,vein?'#3367d6':'#eb343f')));
+  }
+  for (const b of $('sliceZoom').children) b.onclick=()=>zoom(b.dataset.zoom);
+  zoom('detail');
+  $('slice').showModal();
+  $('slice').scrollTop=0;
+}
+
 function bind() {
   for (const b of $('tabs').children) b.onclick = ()=>{
     changeTab(b.dataset.tab);
@@ -1108,6 +1177,7 @@ function bind() {
   $('next').onclick = ()=>{openRail(false);step(1)};
   $('veil').onclick = $('closeRail').onclick = ()=>{openRail(false); $('directory').focus()};
   $('directory').onclick = ()=>openRail(true);
+  $('closeSlice').onclick = ()=>$('slice').close();
   $('close').onclick = ()=>$('info').close();
   $('about').onclick = ()=>$('info').showModal();
   for (const b of $('directions').children) b.onclick = ()=>orient(b.dataset.dir);
@@ -1129,7 +1199,7 @@ function bind() {
   };
   addEventListener('resize',()=>{if (!isSmall() && !$('veil').hidden) openRail(false)});
   addEventListener('keydown',e=>{
-    if ($('info').open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if ($('info').open || $('slice').open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key==='Escape' && !$('veil').hidden) { openRail(false); $('directory').focus(); return; }
     if (e.target.matches('input,select,button,a')) return;
     if (e.key==='Escape') pick();
