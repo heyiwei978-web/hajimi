@@ -14,6 +14,7 @@ from scipy.sparse.csgraph import connected_components
 
 from atlas_geometry import mesh, write_json, write_rows
 from atlas_relax import Sheet, intersect, self_count, stored
+from atlas_landmarks import witness
 from atlas_review import edge_gap
 from convert import encode_glb
 
@@ -177,8 +178,7 @@ def measure_edges(links, info, scene):
         if {info[a]["mode"], info[b]["mode"]} & {"uncertain"}:
             raise ValueError("Do not attribute a side to unassigned files")
         seen.add(key)
-        mm, n = pair_measure(scene[a], scene[b])
-        checks.append(dict(**row, distance=mm, hits=n))
+        checks.append(dict(**row, **witness(scene[a], scene[b])))
     return checks
 
 
