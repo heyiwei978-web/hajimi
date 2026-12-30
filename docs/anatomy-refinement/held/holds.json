@@ -1,0 +1,329 @@
+{
+  "review": "pending",
+  "manifest": "de54a1719bd1595d3a647fabe4f8934ed2d1927b3c6407d9547c7741d85c3bc2",
+  "results": [
+    {
+      "spec": {
+        "id": "HOLD-FJ2190",
+        "element": "FJ2190",
+        "source": "FMA44885",
+        "other": "FMA70922",
+        "otherElement": "FJ2192",
+        "leftControl": "FMA51043",
+        "rightControl": "FMA51042",
+        "zh": "FJ2190 · 原名右腓静脉（侧别冲突）",
+        "counts": 4,
+        "review": "pending",
+        "note": "FJ2190 源名为右腓静脉，坐标在左侧大腿。本项仅对照两种来源名称和原坐标，反射只用于离线测距，不改标、不归入左侧穿静脉组。"
+      },
+      "model": {
+        "id": "HOLD-FJ2190",
+        "zh": "FJ2190 · 原名右腓静脉（侧别冲突）",
+        "en": "right fibular vein",
+        "concept": "FMA44885",
+        "sourceSide": "right",
+        "layer": "vessel",
+        "vein": true,
+        "side": "unconfirmed",
+        "representation": "BP5858",
+        "sources": [
+          {
+            "element": "FJ2190",
+            "file": "isa_BP3D_4.0_obj_99/FJ2190.obj",
+            "sha256": "dd16aef9a8fe3ba8424710c60cc007013336f48c4bb6ba7ad602d65fcc7b28a5",
+            "headerVersion": "4.0",
+            "concept": "FMA44885",
+            "representation": "BP5858",
+            "triangles": 1238,
+            "bounds": [
+              [
+                63.8955,
+                -131.36,
+                539.707
+              ],
+              [
+                90.8965,
+                -109.764,
+                717.512
+              ]
+            ],
+            "held": "IS-A 与 OBJ 标注为右腓静脉。整个元素的 X 为 +63.87 至 +90.92 mm，位于左侧，Z 为 539.66 至 717.53 mm，明显高于同组右小腿段。未改标或镜像。其余 FJ2194、FJ2200 单独保留。待医学审核。"
+          }
+        ],
+        "held": true,
+        "review": "pending",
+        "objects": [
+          {
+            "id": "HOLD-FJ2190-FJ2190-1",
+            "element": "FJ2190",
+            "isolated": false,
+            "faces": 388,
+            "side": "left",
+            "volume": true,
+            "selfIntersections": 0,
+            "bounds": [
+              [
+                67.501903,
+                570.971012,
+                118.621998
+              ],
+              [
+                77.935599,
+                585.901976,
+                131.359994
+              ]
+            ]
+          },
+          {
+            "id": "HOLD-FJ2190-FJ2190-2",
+            "element": "FJ2190",
+            "isolated": false,
+            "faces": 348,
+            "side": "left",
+            "volume": true,
+            "selfIntersections": 0,
+            "bounds": [
+              [
+                73.664099,
+                650.564015,
+                109.764002
+              ],
+              [
+                89.089103,
+                663.595974,
+                121.007003
+              ]
+            ]
+          },
+          {
+            "id": "HOLD-FJ2190-FJ2190-3",
+            "element": "FJ2190",
+            "isolated": false,
+            "faces": 274,
+            "side": "left",
+            "volume": true,
+            "selfIntersections": 0,
+            "bounds": [
+              [
+                73.602401,
+                704.096973,
+                111.098997
+              ],
+              [
+                90.896502,
+                717.512012,
+                127.465993
+              ]
+            ]
+          },
+          {
+            "id": "HOLD-FJ2190-FJ2190-4",
+            "element": "FJ2190",
+            "isolated": false,
+            "faces": 228,
+            "side": "left",
+            "volume": true,
+            "selfIntersections": 0,
+            "bounds": [
+              [
+                63.895501,
+                539.707005,
+                117.715999
+              ],
+              [
+                73.729098,
+                547.052026,
+                128.861994
+              ]
+            ]
+          }
+        ],
+        "asset": "97bd7e2d6594ee40fe3afb9cffb439f668677fef86d64d143974083d45d216d5.glb.gz",
+        "glbSha256": "0e002ebc689144f8d5dbc1c444f46bdf6482072c2751e825b68f6c4aa130cae3",
+        "glbBytes": 17496,
+        "gzipSha256": "97bd7e2d6594ee40fe3afb9cffb439f668677fef86d64d143974083d45d216d5",
+        "gzipBytes": 12414,
+        "elements": [
+          "FJ2190"
+        ],
+        "bounds": [
+          [
+            0.063895501,
+            0.539707005,
+            0.109764002
+          ],
+          [
+            0.090896502,
+            0.717512012,
+            0.131359994
+          ]
+        ],
+        "groupIntersections": 0
+      },
+      "samples": [
+        {
+          "counts": [
+            686,
+            842
+          ],
+          "largestMm": 0.148222,
+          "p95Mm": 0.091067,
+          "volumeMm3": [
+            91.575624,
+            92.674612
+          ],
+          "a": "HOLD-FJ2190-FJ2190-4",
+          "b": "FMA70922-FJ2192-4",
+          "left": {
+            "hits": 67,
+            "distance": 0.0,
+            "points": [
+              [
+                65.922,
+                546.885,
+                126.623
+              ]
+            ]
+          },
+          "right": {
+            "hits": 61,
+            "distance": 0.0,
+            "points": [
+              [
+                -65.712,
+                543.632,
+                126.756
+              ]
+            ]
+          },
+          "review": "pending"
+        },
+        {
+          "counts": [
+            1166,
+            1130
+          ],
+          "largestMm": 0.161639,
+          "p95Mm": 0.096094,
+          "volumeMm3": [
+            181.912174,
+            181.251861
+          ],
+          "a": "HOLD-FJ2190-FJ2190-1",
+          "b": "FMA70922-FJ2192-1",
+          "left": {
+            "hits": 68,
+            "distance": 0.0,
+            "points": [
+              [
+                69.269,
+                581.891,
+                128.058
+              ]
+            ]
+          },
+          "right": {
+            "hits": 78,
+            "distance": 0.0,
+            "points": [
+              [
+                -69.385,
+                585.832,
+                128.495
+              ]
+            ]
+          },
+          "review": "pending"
+        },
+        {
+          "counts": [
+            1046,
+            842
+          ],
+          "largestMm": 0.177325,
+          "p95Mm": 0.105997,
+          "volumeMm3": [
+            204.718037,
+            202.070355
+          ],
+          "a": "HOLD-FJ2190-FJ2190-2",
+          "b": "FMA70922-FJ2192-3",
+          "left": {
+            "hits": 150,
+            "distance": 0.0,
+            "points": [
+              [
+                78.283,
+                663.327,
+                118.273
+              ]
+            ]
+          },
+          "right": {
+            "hits": 147,
+            "distance": 0.0,
+            "points": [
+              [
+                -76.04,
+                660.161,
+                116.768
+              ]
+            ]
+          },
+          "review": "pending"
+        },
+        {
+          "counts": [
+            824,
+            920
+          ],
+          "largestMm": 0.206009,
+          "p95Mm": 0.103212,
+          "volumeMm3": [
+            237.875553,
+            241.971212
+          ],
+          "a": "HOLD-FJ2190-FJ2190-3",
+          "b": "FMA70922-FJ2192-2",
+          "left": {
+            "hits": 79,
+            "distance": 0.0,
+            "points": [
+              [
+                78.463,
+                716.676,
+                124.248
+              ]
+            ]
+          },
+          "right": {
+            "hits": 74,
+            "distance": 0.0,
+            "points": [
+              [
+                -77.31,
+                712.501,
+                122.397
+              ]
+            ]
+          },
+          "review": "pending"
+        }
+      ],
+      "total": {
+        "counts": [
+          3722,
+          3734
+        ],
+        "largestMm": 0.206009,
+        "p95Mm": 0.099101,
+        "volumeMm3": [
+          716.081388,
+          717.96804
+        ]
+      },
+      "review": "pending"
+    }
+  ],
+  "branches": "66e0fb3a5f02334144992aeb2f57b7f146167cf4e9cb3c575af1c1167c49016d"
+}

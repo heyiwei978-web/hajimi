@@ -1,0 +1,126 @@
+{
+  "review": "pending",
+  "groups": [
+    {
+      "side": "right",
+      "release": "3.0",
+      "subject": "BP3-FMA258850",
+      "neighbors": [
+        "BP3-FMA46304",
+        "BP3-FMA46306",
+        "BP3-FMA45826",
+        "BP3-FMA52749",
+        "BP3-FMA13348",
+        "BP3-FMA46321",
+        "BP3-FMA46326",
+        "BP3-FMA13346",
+        "BP3-FMA13352",
+        "BP3-FMA55099",
+        "BP3-FMA52748",
+        "BP3-FMA52738"
+      ],
+      "controls": [
+        [
+          "BP3-FMA46304",
+          "BP3-FMA52748"
+        ],
+        [
+          "BP3-FMA46306",
+          "BP3-FMA52738"
+        ],
+        [
+          "BP3-FMA46304",
+          "BP3-FMA46306"
+        ],
+        [
+          "BP3-FMA45826",
+          "BP3-FMA52749"
+        ],
+        [
+          "BP3-FMA13348",
+          "BP3-FMA52749"
+        ]
+      ],
+      "review": "pending"
+    },
+    {
+      "side": "left",
+      "release": "3.0",
+      "subject": "BP3-FMA264840",
+      "neighbors": [
+        "BP3-FMA46305",
+        "BP3-FMA46307",
+        "BP3-FMA45827",
+        "BP3-FMA52749",
+        "BP3-FMA13349",
+        "BP3-FMA46322",
+        "BP3-FMA46327",
+        "BP3-FMA13347",
+        "BP3-FMA13353",
+        "BP3-FMA55099",
+        "BP3-FMA52748",
+        "BP3-FMA52739"
+      ],
+      "controls": [
+        [
+          "BP3-FMA46305",
+          "BP3-FMA52748"
+        ],
+        [
+          "BP3-FMA46307",
+          "BP3-FMA52739"
+        ],
+        [
+          "BP3-FMA46305",
+          "BP3-FMA46307"
+        ],
+        [
+          "BP3-FMA45827",
+          "BP3-FMA52749"
+        ],
+        [
+          "BP3-FMA13349",
+          "BP3-FMA52749"
+        ]
+      ],
+      "review": "pending"
+    },
+    {
+      "side": "right",
+      "release": "4.0",
+      "subject": "FMA258850",
+      "neighbors": [
+        "FMA46292",
+        "FMA45826",
+        "FMA52749",
+        "FMA13348",
+        "FMA46321",
+        "FMA46326",
+        "FMA13346",
+        "FMA13352",
+        "FMA55099",
+        "FMA52748",
+        "FMA52738"
+      ],
+      "controls": [
+        [
+          "FMA46292",
+          "FMA52748"
+        ],
+        [
+          "FMA46292",
+          "FMA52738"
+        ],
+        [
+          "FMA45826",
+          "FMA52749"
+        ],
+        [
+          "FMA13348",
+          "FMA52749"
+        ]
+      ],
+      "review": "pending"
+    }
+  ]
+}

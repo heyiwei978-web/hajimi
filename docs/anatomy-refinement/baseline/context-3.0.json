@@ -1,0 +1,6054 @@
+{
+  "comparisons": [],
+  "islands": {
+    "limit": 32,
+    "tested": 233,
+    "rows": [
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA8093",
+        "distance": 0.700202,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA8202",
+        "distance": 0.619958,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA8256",
+        "distance": 0.611964,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA8310",
+        "distance": 0.835676,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA8391",
+        "distance": 0.786879,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA8472",
+        "distance": 0.505042,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA8532",
+        "distance": 0.0,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13337",
+          "b": "BP3-FMA8532",
+          "hits": 235,
+          "distance": 0.0,
+          "points": [
+            [
+              98.507,
+              1044.055,
+              58.022
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA8534",
+        "distance": 0.0,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13337",
+          "b": "BP3-FMA8534",
+          "hits": 164,
+          "distance": 0.0,
+          "points": [
+            [
+              76.053,
+              1030.436,
+              46.626
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA16587",
+        "distance": 0.0,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13337",
+          "b": "BP3-FMA16587",
+          "hits": 1110,
+          "distance": 0.0,
+          "points": [
+            [
+              116.889,
+              956.897,
+              102.379
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13337",
+        "b": "BP3-FMA11336",
+        "distance": 0.0,
+        "small": [
+          [
+            24,
+            20,
+            18,
+            16,
+            14,
+            16,
+            12,
+            12,
+            20,
+            12,
+            16,
+            8,
+            14,
+            16,
+            6,
+            8,
+            6,
+            8,
+            1,
+            4,
+            8,
+            8,
+            6,
+            8,
+            8,
+            6,
+            8,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13337",
+          "b": "BP3-FMA11336",
+          "hits": 695,
+          "distance": 0.0,
+          "points": [
+            [
+              5.602,
+              1124.566,
+              208.121
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13382",
+        "b": "BP3-FMA9187",
+        "distance": 0.137705,
+        "small": [
+          [
+            26,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13382",
+        "b": "BP3-FMA9209",
+        "distance": 0.028823,
+        "small": [
+          [
+            26,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13382",
+        "b": "BP3-FMA9248",
+        "distance": 0.345832,
+        "small": [
+          [
+            26,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13382",
+        "b": "BP3-FMA9922",
+        "distance": 9.108123,
+        "small": [
+          [
+            26,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13382",
+        "b": "BP3-FMA13396",
+        "distance": 0.055991,
+        "small": [
+          [
+            26,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33587",
+        "b": "BP3-FMA13323",
+        "distance": 0.060814,
+        "small": [
+          [
+            28
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33585",
+        "b": "BP3-FMA13396",
+        "distance": 0.062226,
+        "small": [
+          [
+            26,
+            12,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA13396",
+        "distance": 0.043555,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9248",
+        "distance": 2.859787,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9922",
+        "distance": 5.083642,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9945",
+        "distance": 8.177108,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9968",
+        "distance": 9.409422,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9991",
+        "distance": 4.547336,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA10014",
+        "distance": 3.764605,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA10037",
+        "distance": 3.690522,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA10059",
+        "distance": 2.666909,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA10081",
+        "distance": 2.138467,
+        "small": [
+          [
+            26,
+            28,
+            20,
+            20,
+            20,
+            4,
+            4,
+            8,
+            10,
+            8,
+            6,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13376",
+        "b": "BP3-FMA8039",
+        "distance": 0.559309,
+        "small": [
+          [
+            8,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13376",
+        "b": "BP3-FMA8148",
+        "distance": 0.570824,
+        "small": [
+          [
+            8,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13376",
+        "b": "BP3-FMA8093",
+        "distance": 0.515909,
+        "small": [
+          [
+            8,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13376",
+        "b": "BP3-FMA13396",
+        "distance": 0.061732,
+        "small": [
+          [
+            8,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA8066",
+        "distance": 0.060896,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA8175",
+        "distance": 0.060873,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA8229",
+        "distance": 0.059431,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA8283",
+        "distance": 0.060125,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA8364",
+        "distance": 0.060088,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA8445",
+        "distance": 0.05587,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA8531",
+        "distance": 0.060091,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA8533",
+        "distance": 0.061316,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA16586",
+        "distance": 0.059129,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13336",
+        "b": "BP3-FMA11336",
+        "distance": 0.0,
+        "small": [
+          [
+            12,
+            10,
+            12,
+            4,
+            14,
+            14,
+            12,
+            10,
+            12,
+            4,
+            6,
+            8,
+            10,
+            6,
+            4,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13336",
+          "b": "BP3-FMA11336",
+          "hits": 874,
+          "distance": 0.0,
+          "points": [
+            [
+              -6.969,
+              1121.01,
+              207.815
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13381",
+        "b": "BP3-FMA9187",
+        "distance": 0.055545,
+        "small": [
+          [
+            28
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13381",
+        "b": "BP3-FMA9209",
+        "distance": 0.057855,
+        "small": [
+          [
+            28
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13381",
+        "b": "BP3-FMA9248",
+        "distance": 0.059567,
+        "small": [
+          [
+            28
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13381",
+        "b": "BP3-FMA9922",
+        "distance": 10.647554,
+        "small": [
+          [
+            28
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13383",
+        "b": "BP3-FMA12525",
+        "distance": 2.478323,
+        "small": [
+          [
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13383",
+        "b": "BP3-FMA9165",
+        "distance": 6.440193,
+        "small": [
+          [
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13381",
+        "b": "BP3-FMA13395",
+        "distance": 0.040742,
+        "small": [
+          [
+            28
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13383",
+        "b": "BP3-FMA13395",
+        "distance": 0.055017,
+        "small": [
+          [
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33586",
+        "b": "BP3-FMA13322",
+        "distance": 0.053537,
+        "small": [
+          [
+            6,
+            12,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33584",
+        "b": "BP3-FMA13395",
+        "distance": 0.058991,
+        "small": [
+          [
+            30,
+            22,
+            24,
+            22,
+            14,
+            12,
+            26,
+            20,
+            20,
+            8,
+            16,
+            8,
+            8,
+            8,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA13395",
+        "distance": 0.056963,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9248",
+        "distance": 2.033022,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9922",
+        "distance": 5.108251,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9945",
+        "distance": 7.313312,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9968",
+        "distance": 8.866281,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9991",
+        "distance": 3.632913,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA10014",
+        "distance": 3.176182,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA10037",
+        "distance": 1.937283,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA10059",
+        "distance": 2.479257,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA10081",
+        "distance": 2.037872,
+        "small": [
+          [
+            14,
+            28,
+            8,
+            22,
+            20,
+            10,
+            18,
+            22,
+            28,
+            18,
+            8,
+            10,
+            8,
+            30,
+            6,
+            10,
+            10,
+            6,
+            22,
+            8,
+            8,
+            14,
+            10,
+            6,
+            10,
+            14,
+            10,
+            14,
+            4,
+            6,
+            4,
+            14,
+            8,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13375",
+        "b": "BP3-FMA7909",
+        "distance": 0.014386,
+        "small": [
+          [
+            18,
+            8,
+            6,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13375",
+        "b": "BP3-FMA7957",
+        "distance": 0.013409,
+        "small": [
+          [
+            18,
+            8,
+            6,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13375",
+        "b": "BP3-FMA8066",
+        "distance": 0.014494,
+        "small": [
+          [
+            18,
+            8,
+            6,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13375",
+        "b": "BP3-FMA13395",
+        "distance": 0.0,
+        "small": [
+          [
+            18,
+            8,
+            6,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13375",
+          "b": "BP3-FMA13395",
+          "hits": 507,
+          "distance": 0.0,
+          "points": [
+            [
+              -124.922,
+              1340.835,
+              91.21
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA79980",
+        "b": "BP3-FMA23131",
+        "distance": 0.061592,
+        "small": [
+          [
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13399",
+        "b": "BP3-FMA13396",
+        "distance": 0.058509,
+        "small": [
+          [
+            24
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13399",
+        "b": "BP3-FMA7987",
+        "distance": 0.032912,
+        "small": [
+          [
+            24
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13399",
+        "b": "BP3-FMA8012",
+        "distance": 0.059789,
+        "small": [
+          [
+            24
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13399",
+        "b": "BP3-FMA8039",
+        "distance": 0.622582,
+        "small": [
+          [
+            24
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13399",
+        "b": "BP3-FMA8148",
+        "distance": 0.54686,
+        "small": [
+          [
+            24
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13399",
+        "b": "BP3-FMA8093",
+        "distance": 0.434548,
+        "small": [
+          [
+            24
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13399",
+        "b": "BP3-FMA8202",
+        "distance": 0.434911,
+        "small": [
+          [
+            24
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13399",
+        "b": "BP3-FMA8256",
+        "distance": 0.58906,
+        "small": [
+          [
+            24
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13399",
+        "b": "BP3-FMA8310",
+        "distance": 0.632355,
+        "small": [
+          [
+            24
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA34690",
+        "b": "BP3-FMA23130",
+        "distance": 0.061049,
+        "small": [
+          [
+            12,
+            10,
+            10,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA79979",
+        "b": "BP3-FMA23130",
+        "distance": 0.06055,
+        "small": [
+          [
+            14,
+            10
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13398",
+        "b": "BP3-FMA13395",
+        "distance": 0.060057,
+        "small": [
+          [
+            14,
+            4,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13398",
+        "b": "BP3-FMA7857",
+        "distance": 0.062894,
+        "small": [
+          [
+            14,
+            4,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13398",
+        "b": "BP3-FMA7882",
+        "distance": 0.061343,
+        "small": [
+          [
+            14,
+            4,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13398",
+        "b": "BP3-FMA7909",
+        "distance": 0.060754,
+        "small": [
+          [
+            14,
+            4,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13398",
+        "b": "BP3-FMA7957",
+        "distance": 0.060575,
+        "small": [
+          [
+            14,
+            4,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13398",
+        "b": "BP3-FMA8066",
+        "distance": 0.061009,
+        "small": [
+          [
+            14,
+            4,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13398",
+        "b": "BP3-FMA8175",
+        "distance": 0.06211,
+        "small": [
+          [
+            14,
+            4,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13398",
+        "b": "BP3-FMA8229",
+        "distance": 0.060515,
+        "small": [
+          [
+            14,
+            4,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13398",
+        "b": "BP3-FMA8283",
+        "distance": 0.062712,
+        "small": [
+          [
+            14,
+            4,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13377",
+        "b": "BP3-FMA16586",
+        "distance": 0.029222,
+        "small": [
+          [
+            26,
+            6,
+            16,
+            16,
+            8,
+            20,
+            16,
+            4,
+            12,
+            8,
+            4,
+            8,
+            10,
+            4,
+            4,
+            4,
+            10,
+            6,
+            4,
+            4,
+            6,
+            6,
+            4,
+            10,
+            12
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13377",
+        "b": "BP3-FMA7488",
+        "distance": 0.030468,
+        "small": [
+          [
+            26,
+            6,
+            16,
+            16,
+            8,
+            20,
+            16,
+            4,
+            12,
+            8,
+            4,
+            8,
+            10,
+            4,
+            4,
+            4,
+            10,
+            6,
+            4,
+            4,
+            6,
+            6,
+            4,
+            10,
+            12
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13377",
+        "b": "BP3-FMA8070",
+        "distance": 0.0,
+        "small": [
+          [
+            26,
+            6,
+            16,
+            16,
+            8,
+            20,
+            16,
+            4,
+            12,
+            8,
+            4,
+            8,
+            10,
+            4,
+            4,
+            4,
+            10,
+            6,
+            4,
+            4,
+            6,
+            6,
+            4,
+            10,
+            12
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13377",
+          "b": "BP3-FMA8070",
+          "hits": 532,
+          "distance": 0.0,
+          "points": [
+            [
+              -60.406,
+              1190.401,
+              201.751
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13377",
+        "b": "BP3-FMA8194",
+        "distance": 0.0,
+        "small": [
+          [
+            26,
+            6,
+            16,
+            16,
+            8,
+            20,
+            16,
+            4,
+            12,
+            8,
+            4,
+            8,
+            10,
+            4,
+            4,
+            4,
+            10,
+            6,
+            4,
+            4,
+            6,
+            6,
+            4,
+            10,
+            12
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13377",
+          "b": "BP3-FMA8194",
+          "hits": 1029,
+          "distance": 0.0,
+          "points": [
+            [
+              -53.327,
+              1178.129,
+              200.162
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13377",
+        "b": "BP3-FMA8248",
+        "distance": 0.0,
+        "small": [
+          [
+            26,
+            6,
+            16,
+            16,
+            8,
+            20,
+            16,
+            4,
+            12,
+            8,
+            4,
+            8,
+            10,
+            4,
+            4,
+            4,
+            10,
+            6,
+            4,
+            4,
+            6,
+            6,
+            4,
+            10,
+            12
+          ],
+          [
+            8,
+            12,
+            8,
+            8,
+            8,
+            6,
+            1,
+            6,
+            6,
+            6,
+            8,
+            8,
+            1
+          ]
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13377",
+          "b": "BP3-FMA8248",
+          "hits": 1707,
+          "distance": 0.0,
+          "points": [
+            [
+              -44.947,
+              1157.517,
+              205.275
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13378",
+        "b": "BP3-FMA16587",
+        "distance": 0.060283,
+        "small": [
+          [
+            6,
+            8,
+            4,
+            10,
+            14,
+            6,
+            18,
+            4,
+            12,
+            10
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13378",
+        "b": "BP3-FMA7488",
+        "distance": 0.060264,
+        "small": [
+          [
+            6,
+            8,
+            4,
+            10,
+            14,
+            6,
+            18,
+            4,
+            12,
+            10
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13378",
+        "b": "BP3-FMA8112",
+        "distance": 0.0,
+        "small": [
+          [
+            6,
+            8,
+            4,
+            10,
+            14,
+            6,
+            18,
+            4,
+            12,
+            10
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13378",
+          "b": "BP3-FMA8112",
+          "hits": 453,
+          "distance": 0.0,
+          "points": [
+            [
+              58.407,
+              1190.308,
+              201.544
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13378",
+        "b": "BP3-FMA8221",
+        "distance": 0.0,
+        "small": [
+          [
+            6,
+            8,
+            4,
+            10,
+            14,
+            6,
+            18,
+            4,
+            12,
+            10
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13378",
+          "b": "BP3-FMA8221",
+          "hits": 915,
+          "distance": 0.0,
+          "points": [
+            [
+              52.172,
+              1178.038,
+              200.164
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13378",
+        "b": "BP3-FMA8275",
+        "distance": 0.0,
+        "small": [
+          [
+            6,
+            8,
+            4,
+            10,
+            14,
+            6,
+            18,
+            4,
+            12,
+            10
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13378",
+          "b": "BP3-FMA8275",
+          "hits": 1577,
+          "distance": 0.0,
+          "points": [
+            [
+              46.203,
+              1153.848,
+              205.009
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13892",
+        "b": "BP3-FMA16586",
+        "distance": 0.060269,
+        "small": [
+          [
+            18,
+            16
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13892",
+        "b": "BP3-FMA11336",
+        "distance": 0.0,
+        "small": [
+          [
+            18,
+            16
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13892",
+          "b": "BP3-FMA11336",
+          "hits": 4183,
+          "distance": 0.0,
+          "points": [
+            [
+              -9.378,
+              1006.703,
+              196.247
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13892",
+        "b": "BP3-FMA8445",
+        "distance": 0.051007,
+        "small": [
+          [
+            18,
+            16
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13892",
+        "b": "BP3-FMA8531",
+        "distance": 0.060956,
+        "small": [
+          [
+            18,
+            16
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13892",
+        "b": "BP3-FMA8533",
+        "distance": 0.061175,
+        "small": [
+          [
+            18,
+            16
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22344",
+        "b": "BP3-FMA16586",
+        "distance": 0.058752,
+        "small": [
+          [
+            32,
+            16,
+            24,
+            14,
+            20,
+            20,
+            4,
+            14,
+            4,
+            4,
+            10,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22344",
+        "b": "BP3-FMA11336",
+        "distance": 0.0,
+        "small": [
+          [
+            32,
+            16,
+            24,
+            14,
+            20,
+            20,
+            4,
+            14,
+            4,
+            4,
+            10,
+            8,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA22344",
+          "b": "BP3-FMA11336",
+          "hits": 2572,
+          "distance": 0.0,
+          "points": [
+            [
+              -7.7,
+              952.062,
+              176.031
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA22344",
+        "b": "BP3-FMA8248",
+        "distance": 0.0,
+        "small": [
+          [
+            32,
+            16,
+            24,
+            14,
+            20,
+            20,
+            4,
+            14,
+            4,
+            4,
+            10,
+            8,
+            4,
+            4,
+            4
+          ],
+          [
+            8,
+            12,
+            8,
+            8,
+            8,
+            6,
+            1,
+            6,
+            6,
+            6,
+            8,
+            8,
+            1
+          ]
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA22344",
+          "b": "BP3-FMA8248",
+          "hits": 619,
+          "distance": 0.0,
+          "points": [
+            [
+              -25.788,
+              1158.851,
+              197.364
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA22345",
+        "b": "BP3-FMA16587",
+        "distance": 0.06078,
+        "small": [
+          [
+            28,
+            30,
+            16,
+            12,
+            18,
+            22,
+            4,
+            4,
+            12,
+            10,
+            6,
+            8,
+            8,
+            8,
+            10,
+            8,
+            4,
+            4,
+            6,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22345",
+        "b": "BP3-FMA11336",
+        "distance": 0.0,
+        "small": [
+          [
+            28,
+            30,
+            16,
+            12,
+            18,
+            22,
+            4,
+            4,
+            12,
+            10,
+            6,
+            8,
+            8,
+            8,
+            10,
+            8,
+            4,
+            4,
+            6,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA22345",
+          "b": "BP3-FMA11336",
+          "hits": 1655,
+          "distance": 0.0,
+          "points": [
+            [
+              5.999,
+              952.517,
+              175.573
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA22345",
+        "b": "BP3-FMA8275",
+        "distance": 0.0,
+        "small": [
+          [
+            28,
+            30,
+            16,
+            12,
+            18,
+            22,
+            4,
+            4,
+            12,
+            10,
+            6,
+            8,
+            8,
+            8,
+            10,
+            8,
+            4,
+            4,
+            6,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA22345",
+          "b": "BP3-FMA8275",
+          "hits": 426,
+          "distance": 0.0,
+          "points": [
+            [
+              24.573,
+              1158.707,
+              197.362
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA22347",
+        "b": "BP3-FMA16587",
+        "distance": 0.063094,
+        "small": [
+          [
+            20
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22347",
+        "b": "BP3-FMA11336",
+        "distance": 0.0,
+        "small": [
+          [
+            20
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA22347",
+          "b": "BP3-FMA11336",
+          "hits": 1011,
+          "distance": 0.0,
+          "points": [
+            [
+              2.82,
+              835.57,
+              154.86
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA22348",
+        "b": "BP3-FMA16586",
+        "distance": 0.057085,
+        "small": [
+          [
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22348",
+        "b": "BP3-FMA8533",
+        "distance": 0.058872,
+        "small": [
+          [
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22348",
+        "b": "BP3-FMA13072",
+        "distance": 0.06082,
+        "small": [
+          [
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22348",
+        "b": "BP3-FMA13073",
+        "distance": 0.04761,
+        "small": [
+          [
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22348",
+        "b": "BP3-FMA13074",
+        "distance": 0.061571,
+        "small": [
+          [
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22348",
+        "b": "BP3-FMA13075",
+        "distance": 0.989004,
+        "small": [
+          [
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22342",
+        "b": "BP3-FMA10081",
+        "distance": 0.0539,
+        "small": [
+          [
+            14,
+            20,
+            12,
+            26,
+            16,
+            14,
+            8,
+            8,
+            18,
+            8,
+            4,
+            14,
+            8,
+            12,
+            14,
+            8,
+            6,
+            6,
+            10,
+            8,
+            8,
+            8,
+            4,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22342",
+        "b": "BP3-FMA13072",
+        "distance": 0.059659,
+        "small": [
+          [
+            14,
+            20,
+            12,
+            26,
+            16,
+            14,
+            8,
+            8,
+            18,
+            8,
+            4,
+            14,
+            8,
+            12,
+            14,
+            8,
+            6,
+            6,
+            10,
+            8,
+            8,
+            8,
+            4,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22342",
+        "b": "BP3-FMA13073",
+        "distance": 0.051446,
+        "small": [
+          [
+            14,
+            20,
+            12,
+            26,
+            16,
+            14,
+            8,
+            8,
+            18,
+            8,
+            4,
+            14,
+            8,
+            12,
+            14,
+            8,
+            6,
+            6,
+            10,
+            8,
+            8,
+            8,
+            4,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22342",
+        "b": "BP3-FMA13074",
+        "distance": 0.059753,
+        "small": [
+          [
+            14,
+            20,
+            12,
+            26,
+            16,
+            14,
+            8,
+            8,
+            18,
+            8,
+            4,
+            14,
+            8,
+            12,
+            14,
+            8,
+            6,
+            6,
+            10,
+            8,
+            8,
+            8,
+            4,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22342",
+        "b": "BP3-FMA13075",
+        "distance": 0.058708,
+        "small": [
+          [
+            14,
+            20,
+            12,
+            26,
+            16,
+            14,
+            8,
+            8,
+            18,
+            8,
+            4,
+            14,
+            8,
+            12,
+            14,
+            8,
+            6,
+            6,
+            10,
+            8,
+            8,
+            8,
+            4,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22342",
+        "b": "BP3-FMA13076",
+        "distance": 0.060036,
+        "small": [
+          [
+            14,
+            20,
+            12,
+            26,
+            16,
+            14,
+            8,
+            8,
+            18,
+            8,
+            4,
+            14,
+            8,
+            12,
+            14,
+            8,
+            6,
+            6,
+            10,
+            8,
+            8,
+            8,
+            4,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22343",
+        "b": "BP3-FMA10081",
+        "distance": 0.054343,
+        "small": [
+          [
+            10,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22343",
+        "b": "BP3-FMA13072",
+        "distance": 0.061262,
+        "small": [
+          [
+            10,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22343",
+        "b": "BP3-FMA13073",
+        "distance": 0.05811,
+        "small": [
+          [
+            10,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22343",
+        "b": "BP3-FMA13074",
+        "distance": 0.059966,
+        "small": [
+          [
+            10,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22343",
+        "b": "BP3-FMA13075",
+        "distance": 0.060282,
+        "small": [
+          [
+            10,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22343",
+        "b": "BP3-FMA13076",
+        "distance": 0.060632,
+        "small": [
+          [
+            10,
+            8,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22322",
+        "b": "BP3-FMA16586",
+        "distance": 0.053921,
+        "small": [
+          [
+            14,
+            16,
+            14,
+            10,
+            8,
+            8,
+            14,
+            4,
+            8,
+            6,
+            8,
+            6,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22323",
+        "b": "BP3-FMA16587",
+        "distance": 0.062166,
+        "small": [
+          [
+            16,
+            10,
+            8,
+            8,
+            6,
+            8,
+            6,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13295",
+        "b": "BP3-FMA8248",
+        "distance": 0.0,
+        "small": [
+          [],
+          [
+            8,
+            12,
+            8,
+            8,
+            8,
+            6,
+            1,
+            6,
+            6,
+            6,
+            8,
+            8,
+            1
+          ]
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13295",
+          "b": "BP3-FMA8248",
+          "hits": 227,
+          "distance": 0.0,
+          "points": [
+            [
+              -34.082,
+              1160.66,
+              194.426
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13358",
+        "b": "BP3-FMA16586",
+        "distance": 0.0,
+        "small": [
+          [
+            8,
+            6,
+            8,
+            6,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13358",
+          "b": "BP3-FMA16586",
+          "hits": 808,
+          "distance": 0.0,
+          "points": [
+            [
+              -55.225,
+              939.412,
+              29.813
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13358",
+        "b": "BP3-FMA23130",
+        "distance": 0.0,
+        "small": [
+          [
+            8,
+            6,
+            8,
+            6,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13358",
+          "b": "BP3-FMA23130",
+          "hits": 989,
+          "distance": 0.0,
+          "points": [
+            [
+              -172.21,
+              1267.677,
+              73.49
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13358",
+        "b": "BP3-FMA8445",
+        "distance": 0.0,
+        "small": [
+          [
+            8,
+            6,
+            8,
+            6,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13358",
+          "b": "BP3-FMA8445",
+          "hits": 1395,
+          "distance": 0.0,
+          "points": [
+            [
+              -108.628,
+              1089.472,
+              47.513
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13358",
+        "b": "BP3-FMA8531",
+        "distance": 0.0,
+        "small": [
+          [
+            8,
+            6,
+            8,
+            6,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13358",
+          "b": "BP3-FMA8531",
+          "hits": 478,
+          "distance": 0.0,
+          "points": [
+            [
+              -94.212,
+              1061.359,
+              46.129
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13358",
+        "b": "BP3-FMA8533",
+        "distance": 0.0,
+        "small": [
+          [
+            8,
+            6,
+            8,
+            6,
+            8,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13358",
+          "b": "BP3-FMA8533",
+          "hits": 782,
+          "distance": 0.0,
+          "points": [
+            [
+              -73.798,
+              1040.826,
+              41.839
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13359",
+        "b": "BP3-FMA16587",
+        "distance": 0.028255,
+        "small": [
+          [
+            32,
+            18,
+            26,
+            16,
+            8,
+            28,
+            8,
+            8,
+            10,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13359",
+        "b": "BP3-FMA23131",
+        "distance": 0.0,
+        "small": [
+          [
+            32,
+            18,
+            26,
+            16,
+            8,
+            28,
+            8,
+            8,
+            10,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA13359",
+          "b": "BP3-FMA23131",
+          "hits": 451,
+          "distance": 0.0,
+          "points": [
+            [
+              172.832,
+              1261.134,
+              70.993
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA13359",
+        "b": "BP3-FMA8472",
+        "distance": 0.026789,
+        "small": [
+          [
+            32,
+            18,
+            26,
+            16,
+            8,
+            28,
+            8,
+            8,
+            10,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13359",
+        "b": "BP3-FMA8532",
+        "distance": 0.729,
+        "small": [
+          [
+            32,
+            18,
+            26,
+            16,
+            8,
+            28,
+            8,
+            8,
+            10,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA13359",
+        "b": "BP3-FMA8534",
+        "distance": 0.027313,
+        "small": [
+          [
+            32,
+            18,
+            26,
+            16,
+            8,
+            28,
+            8,
+            8,
+            10,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22878",
+        "b": "BP3-FMA16202",
+        "distance": 0.0,
+        "small": [
+          [
+            26,
+            22,
+            20,
+            26,
+            18,
+            12,
+            18,
+            6,
+            8,
+            10,
+            8,
+            8,
+            12,
+            6,
+            8,
+            8,
+            8,
+            8,
+            6,
+            10,
+            8,
+            8,
+            4,
+            8,
+            8,
+            1,
+            10,
+            8,
+            8,
+            1,
+            8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA22878",
+          "b": "BP3-FMA16202",
+          "hits": 1193,
+          "distance": 0.0,
+          "points": [
+            [
+              -12.864,
+              884.234,
+              22.178
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA22878",
+        "b": "BP3-FMA16586",
+        "distance": 5.260756,
+        "small": [
+          [
+            26,
+            22,
+            20,
+            26,
+            18,
+            12,
+            18,
+            6,
+            8,
+            10,
+            8,
+            8,
+            12,
+            6,
+            8,
+            8,
+            8,
+            8,
+            6,
+            10,
+            8,
+            8,
+            4,
+            8,
+            8,
+            1,
+            10,
+            8,
+            8,
+            1,
+            8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA22879",
+        "b": "BP3-FMA16202",
+        "distance": 0.0,
+        "small": [
+          [
+            24,
+            28,
+            18,
+            18,
+            10,
+            16,
+            8,
+            10,
+            6,
+            10,
+            20,
+            10,
+            8,
+            8,
+            8,
+            8,
+            8,
+            1,
+            8,
+            8,
+            8,
+            8,
+            8,
+            1,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA22879",
+          "b": "BP3-FMA16202",
+          "hits": 1027,
+          "distance": 0.0,
+          "points": [
+            [
+              13.978,
+              876.322,
+              17.554
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA22879",
+        "b": "BP3-FMA16587",
+        "distance": 8.180822,
+        "small": [
+          [
+            24,
+            28,
+            18,
+            18,
+            10,
+            16,
+            8,
+            10,
+            6,
+            10,
+            20,
+            10,
+            8,
+            8,
+            8,
+            8,
+            8,
+            1,
+            8,
+            8,
+            8,
+            8,
+            8,
+            1,
+            4,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49004",
+        "b": "BP3-FMA52892",
+        "distance": 0.048421,
+        "small": [
+          [
+            8,
+            4,
+            4,
+            4,
+            6,
+            4,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49004",
+        "b": "BP3-FMA52738",
+        "distance": 0.054214,
+        "small": [
+          [
+            8,
+            4,
+            4,
+            4,
+            6,
+            4,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49004",
+        "b": "BP3-FMA52748",
+        "distance": 0.061347,
+        "small": [
+          [
+            8,
+            4,
+            4,
+            4,
+            6,
+            4,
+            8,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49005",
+        "b": "BP3-FMA52893",
+        "distance": 0.052229,
+        "small": [
+          [
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49005",
+        "b": "BP3-FMA52739",
+        "distance": 0.055862,
+        "small": [
+          [
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49005",
+        "b": "BP3-FMA52748",
+        "distance": 0.056938,
+        "small": [
+          [
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49007",
+        "b": "BP3-FMA52738",
+        "distance": 0.0,
+        "small": [
+          [
+            28,
+            22,
+            20,
+            18,
+            22,
+            18,
+            16,
+            10,
+            8,
+            14,
+            8,
+            24,
+            6,
+            6,
+            6,
+            8,
+            10,
+            8,
+            6,
+            20,
+            6,
+            6,
+            6,
+            6,
+            6,
+            1,
+            6,
+            6,
+            1,
+            6,
+            6,
+            6,
+            1,
+            1,
+            8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            8,
+            1,
+            1,
+            8,
+            8,
+            8,
+            8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA49007",
+          "b": "BP3-FMA52738",
+          "hits": 2520,
+          "distance": 0.0,
+          "points": [
+            [
+              -62.75,
+              1536.358,
+              99.397
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA49007",
+        "b": "BP3-FMA52748",
+        "distance": 0.0,
+        "small": [
+          [
+            28,
+            22,
+            20,
+            18,
+            22,
+            18,
+            16,
+            10,
+            8,
+            14,
+            8,
+            24,
+            6,
+            6,
+            6,
+            8,
+            10,
+            8,
+            6,
+            20,
+            6,
+            6,
+            6,
+            6,
+            6,
+            1,
+            6,
+            6,
+            1,
+            6,
+            6,
+            6,
+            1,
+            1,
+            8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            8,
+            1,
+            1,
+            8,
+            8,
+            8,
+            8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA49007",
+          "b": "BP3-FMA52748",
+          "hits": 1754,
+          "distance": 0.0,
+          "points": [
+            [
+              -42.386,
+              1495.577,
+              140.148
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA49008",
+        "b": "BP3-FMA52739",
+        "distance": 0.005389,
+        "small": [
+          [
+            26,
+            26,
+            26,
+            12,
+            16,
+            8,
+            4,
+            8,
+            6,
+            6,
+            6,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49008",
+        "b": "BP3-FMA52748",
+        "distance": 0.049258,
+        "small": [
+          [
+            26,
+            26,
+            26,
+            12,
+            16,
+            8,
+            4,
+            8,
+            6,
+            6,
+            6,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49012",
+        "b": "BP3-FMA52736",
+        "distance": 0.058765,
+        "small": [
+          [
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49012",
+        "b": "BP3-FMA52748",
+        "distance": 0.061885,
+        "small": [
+          [
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49024",
+        "b": "BP3-FMA52736",
+        "distance": 0.056448,
+        "small": [
+          [
+            30
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA49024",
+        "b": "BP3-FMA52748",
+        "distance": 0.250069,
+        "small": [
+          [
+            30
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA49024",
+          "b": "BP3-FMA52748",
+          "hits": 0,
+          "distance": 0.307412,
+          "points": [
+            [
+              -39.792173,
+              1513.263941,
+              108.224533
+            ],
+            [
+              -39.813277,
+              1513.096672,
+              107.967478
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA46812",
+        "b": "BP3-FMA52892",
+        "distance": 0.057047,
+        "small": [
+          [
+            20,
+            14,
+            24,
+            18,
+            14,
+            10,
+            14,
+            10,
+            8,
+            10,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46813",
+        "b": "BP3-FMA52893",
+        "distance": 0.059481,
+        "small": [
+          [
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46807",
+        "b": "BP3-FMA53650",
+        "distance": 0.056917,
+        "small": [
+          [
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46823",
+        "b": "BP3-FMA53649",
+        "distance": 0.061193,
+        "small": [
+          [
+            24,
+            14,
+            18,
+            18,
+            12
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46824",
+        "b": "BP3-FMA53650",
+        "distance": 0.059255,
+        "small": [
+          [
+            16,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA55606",
+        "b": "BP3-FMA53649",
+        "distance": 0.045461,
+        "small": [
+          [
+            14,
+            18,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA55607",
+        "b": "BP3-FMA53650",
+        "distance": 0.037478,
+        "small": [
+          [
+            28,
+            16,
+            16,
+            6,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46817",
+        "b": "BP3-FMA52748",
+        "distance": 0.05578,
+        "small": [
+          [
+            24,
+            14,
+            14,
+            12,
+            8,
+            10,
+            10,
+            10,
+            14,
+            10,
+            14,
+            14,
+            10,
+            8,
+            4,
+            8,
+            8,
+            12,
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46826",
+        "b": "BP3-FMA52748",
+        "distance": 0.06107,
+        "small": [
+          [
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46829",
+        "b": "BP3-FMA52748",
+        "distance": 0.0,
+        "small": [
+          [
+            14,
+            8,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA46829",
+          "b": "BP3-FMA52748",
+          "hits": 535,
+          "distance": 0.0,
+          "points": [
+            [
+              -29.331,
+              1444.591,
+              151.522
+            ]
+          ],
+          "review": "pending"
+        }
+      },
+      {
+        "a": "BP3-FMA46835",
+        "b": "BP3-FMA53649",
+        "distance": 0.062329,
+        "small": [
+          [
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46835",
+        "b": "BP3-FMA52748",
+        "distance": 0.06107,
+        "small": [
+          [
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46836",
+        "b": "BP3-FMA53650",
+        "distance": 0.059886,
+        "small": [
+          [
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46836",
+        "b": "BP3-FMA52748",
+        "distance": 0.056838,
+        "small": [
+          [
+            6
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46796",
+        "b": "BP3-FMA52734",
+        "distance": 0.050114,
+        "small": [
+          [
+            16,
+            4
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "retainedWitness"
+      },
+      {
+        "a": "BP3-FMA46797",
+        "b": "BP3-FMA52734",
+        "distance": 0.0,
+        "small": [
+          [
+            6,
+            8,
+            8,
+            8
+          ],
+          []
+        ],
+        "review": "pending",
+        "status": "measured",
+        "filtered": {
+          "a": "BP3-FMA46797",
+          "b": "BP3-FMA52734",
+          "hits": 648,
+          "distance": 0.0,
+          "points": [
+            [
+              21.127,
+              1548.469,
+              175.442
+            ]
+          ],
+          "review": "pending"
+        }
+      }
+    ]
+  },
+  "provenance": [
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9922",
+      "raw": {
+        "a": "BP3-FMA13382",
+        "b": "BP3-FMA9922",
+        "hits": 0,
+        "distance": 9.108123,
+        "points": [
+          [
+            30.856443,
+            1308.370034,
+            6.546044
+          ],
+          [
+            29.107699,
+            1305.209994,
+            14.9075
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 48372,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9834,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 52592,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9834,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 9.108123,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA13384",
+      "b": "BP3-FMA9165",
+      "raw": {
+        "a": "BP3-FMA13384",
+        "b": "BP3-FMA9165",
+        "hits": 0,
+        "distance": 7.663133,
+        "points": [
+          [
+            2.945,
+            1378.000021,
+            14.6578
+          ],
+          [
+            -0.814197,
+            1373.52419,
+            19.613503
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 15062,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5614,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 15370,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5614,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 7.663133,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9248",
+      "raw": {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9248",
+        "hits": 0,
+        "distance": 2.859787,
+        "points": [
+          [
+            0.833659,
+            1304.270029,
+            -2.13696
+          ],
+          [
+            -0.660476,
+            1304.307675,
+            0.30118
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 67556,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 8930,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68268,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 8930,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 2.859787,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9922",
+      "raw": {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9922",
+        "hits": 0,
+        "distance": 5.083642,
+        "points": [
+          [
+            1.77966,
+            1273.370028,
+            -3.72071
+          ],
+          [
+            0.283395,
+            1273.387087,
+            1.137717
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 67556,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9834,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68268,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9834,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 5.083642,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9945",
+      "raw": {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9945",
+        "hits": 0,
+        "distance": 8.177108,
+        "points": [
+          [
+            2.93812,
+            1232.030034,
+            -6.31073
+          ],
+          [
+            -0.805843,
+            1232.830048,
+            0.914768
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 67556,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 4896,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68268,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 4896,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 8.177108,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9968",
+      "raw": {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9968",
+        "hits": 0,
+        "distance": 9.409422,
+        "points": [
+          [
+            2.413293,
+            1211.879738,
+            -6.040926
+          ],
+          [
+            -0.915593,
+            1212.565605,
+            2.733202
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 67556,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 10740,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68268,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 10740,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 9.409422,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9991",
+      "raw": {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA9991",
+        "hits": 0,
+        "distance": 4.547336,
+        "points": [
+          [
+            1.756927,
+            1181.208447,
+            -2.824664
+          ],
+          [
+            -0.849509,
+            1182.010055,
+            0.814317
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 67556,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5206,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68268,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5206,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 4.547336,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10014",
+      "raw": {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA10014",
+        "hits": 0,
+        "distance": 3.764605,
+        "points": [
+          [
+            2.0041,
+            1158.830047,
+            1.40744
+          ],
+          [
+            -0.05053,
+            1159.123897,
+            4.548203
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 67556,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 11286,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68268,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 11286,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 3.764605,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10037",
+      "raw": {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA10037",
+        "hits": 0,
+        "distance": 3.690522,
+        "points": [
+          [
+            1.899232,
+            1118.858816,
+            7.680824
+          ],
+          [
+            -0.815824,
+            1119.77005,
+            10.0085
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 67556,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 11928,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68268,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 11928,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 3.690522,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10059",
+      "raw": {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA10059",
+        "hits": 0,
+        "distance": 2.666909,
+        "points": [
+          [
+            0.529462,
+            1093.230009,
+            15.0615
+          ],
+          [
+            -0.072814,
+            1093.910808,
+            17.568726
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 67556,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5652,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68268,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5652,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 2.666909,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10081",
+      "raw": {
+        "a": "BP3-FMA33583",
+        "b": "BP3-FMA10081",
+        "hits": 0,
+        "distance": 2.138467,
+        "points": [
+          [
+            0.320352,
+            1072.260022,
+            21.153999
+          ],
+          [
+            0.006373,
+            1072.146082,
+            23.26622
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 67556,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 6038,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68268,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 6038,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 2.138467,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9922",
+      "raw": {
+        "a": "BP3-FMA13381",
+        "b": "BP3-FMA9922",
+        "hits": 0,
+        "distance": 10.647554,
+        "points": [
+          [
+            -5.385137,
+            1294.164135,
+            -0.263842
+          ],
+          [
+            -0.13879,
+            1290.079951,
+            8.05275
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 48226,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9834,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 51920,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9834,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 10.647554,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA12525",
+      "raw": {
+        "a": "BP3-FMA13383",
+        "b": "BP3-FMA12525",
+        "hits": 0,
+        "distance": 2.472725,
+        "points": [
+          [
+            -0.086093,
+            1391.563111,
+            23.682982
+          ],
+          [
+            -0.381788,
+            1390.220887,
+            25.738552
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 15070,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5222,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 15898,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5222,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 2.478323,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA9165",
+      "raw": {
+        "a": "BP3-FMA13383",
+        "b": "BP3-FMA9165",
+        "hits": 0,
+        "distance": 6.440193,
+        "points": [
+          [
+            -4.4,
+            1376.399994,
+            13.9035
+          ],
+          [
+            -2.658795,
+            1372.701639,
+            18.880092
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 15070,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5614,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 15898,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5614,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 6.440193,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9248",
+      "raw": {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9248",
+        "hits": 0,
+        "distance": 2.033022,
+        "points": [
+          [
+            -0.963031,
+            1304.126689,
+            -1.915504
+          ],
+          [
+            -1.279234,
+            1304.308663,
+            0.084517
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 69022,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 8930,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 71140,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 8930,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 2.033022,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9922",
+      "raw": {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9922",
+        "hits": 0,
+        "distance": 5.108251,
+        "points": [
+          [
+            -1.23165,
+            1273.509979,
+            -3.77815
+          ],
+          [
+            0.181559,
+            1273.47218,
+            1.130581
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 69022,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9834,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 71140,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9834,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 5.108251,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9945",
+      "raw": {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9945",
+        "hits": 0,
+        "distance": 7.313312,
+        "points": [
+          [
+            -2.678135,
+            1236.802716,
+            -5.979604
+          ],
+          [
+            -1.67119,
+            1236.359954,
+            1.25051
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 69022,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 4896,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 71140,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 4896,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 7.313312,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9968",
+      "raw": {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9968",
+        "hits": 0,
+        "distance": 8.866281,
+        "points": [
+          [
+            -2.12467,
+            1211.979985,
+            -6.03095
+          ],
+          [
+            -0.915969,
+            1212.569952,
+            2.73272
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 69022,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 10740,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 71140,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 10740,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 8.866281,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9991",
+      "raw": {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA9991",
+        "hits": 0,
+        "distance": 3.632913,
+        "points": [
+          [
+            -1.874885,
+            1180.800396,
+            -2.594311
+          ],
+          [
+            -1.3446,
+            1181.509972,
+            0.928949
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 69022,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5206,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 71140,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5206,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 3.632913,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10014",
+      "raw": {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA10014",
+        "hits": 0,
+        "distance": 3.176182,
+        "points": [
+          [
+            -1.87249,
+            1158.769965,
+            1.56672
+          ],
+          [
+            -0.576493,
+            1159.129977,
+            4.44403
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 69022,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 11286,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 71140,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 11286,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 3.176182,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10059",
+      "raw": {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA10059",
+        "hits": 0,
+        "distance": 2.479257,
+        "points": [
+          [
+            -0.153499,
+            1092.990041,
+            15.203
+          ],
+          [
+            -0.325117,
+            1093.538638,
+            17.614702
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 69022,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5652,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 71140,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 5652,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 2.479257,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10081",
+      "raw": {
+        "a": "BP3-FMA33581",
+        "b": "BP3-FMA10081",
+        "hits": 0,
+        "distance": 2.037872,
+        "points": [
+          [
+            0.155584,
+            1072.139978,
+            21.2301
+          ],
+          [
+            -0.028038,
+            1072.028923,
+            23.256642
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 69022,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 6038,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 71140,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 6038,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 2.037872,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA22878",
+      "b": "BP3-FMA16586",
+      "raw": {
+        "a": "BP3-FMA22878",
+        "b": "BP3-FMA16586",
+        "hits": 0,
+        "distance": 5.260756,
+        "points": [
+          [
+            -37.999999,
+            896.475017,
+            33.750001
+          ],
+          [
+            -42.461274,
+            899.058331,
+            32.701633
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 71168,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9716,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 78412,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9716,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 5.260756,
+      "review": "pending"
+    },
+    {
+      "a": "BP3-FMA22879",
+      "b": "BP3-FMA16587",
+      "raw": {
+        "a": "BP3-FMA22879",
+        "b": "BP3-FMA16587",
+        "hits": 0,
+        "distance": 8.180822,
+        "points": [
+          [
+            35.927702,
+            896.749973,
+            35.500001
+          ],
+          [
+            42.889327,
+            900.633251,
+            33.661042
+          ]
+        ],
+        "review": "pending"
+      },
+      "rawSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 68548,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9470,
+            "closed": true
+          }
+        ]
+      ],
+      "trialSupport": [
+        [
+          {
+            "index": 1,
+            "faces": 73824,
+            "closed": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "faces": 9470,
+            "closed": true
+          }
+        ]
+      ],
+      "distance": 8.180822,
+      "review": "pending"
+    }
+  ],
+  "review": "pending"
+}

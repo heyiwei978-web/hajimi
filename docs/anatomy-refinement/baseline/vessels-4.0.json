@@ -1,0 +1,5354 @@
+[
+  {
+    "a": "FMA14765",
+    "b": "FMA10951",
+    "layer": "vein",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -4.134342,
+        952.380001,
+        121.43085
+      ],
+      [
+        -4.6496,
+        952.691051,
+        120.882928
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.813917,
+    "delta": 1.2e-05,
+    "hits": 0,
+    "distance": 0.813929,
+    "points": [
+      [
+        -4.134323,
+        952.379994,
+        121.430845
+      ],
+      [
+        -4.64959,
+        952.691046,
+        120.882915
+      ]
+    ],
+    "oldSitesMm": [
+      1.3e-05,
+      0.0
+    ],
+    "enclosure": "unverified"
+  },
+  {
+    "a": "FMA14765",
+    "b": "FMA14766",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        2.96,
+        960.44,
+        119.725
+      ]
+    ],
+    "beforeHits": 64,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 72,
+    "distance": 0.0,
+    "points": [
+      [
+        2.805,
+        959.78,
+        119.532
+      ]
+    ]
+  },
+  {
+    "a": "FMA14765",
+    "b": "FMA15571",
+    "layer": "organ",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -33.904,
+        912.764,
+        113.93
+      ]
+    ],
+    "beforeHits": 43,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 44,
+    "distance": 0.0,
+    "points": [
+      [
+        -33.904,
+        912.764,
+        113.93
+      ]
+    ]
+  },
+  {
+    "a": "FMA14765",
+    "b": "FMA18806",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -30.416,
+        908.001,
+        112.706
+      ]
+    ],
+    "beforeHits": 67,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 67,
+    "distance": 0.0,
+    "points": [
+      [
+        -30.416,
+        908.001,
+        112.706
+      ]
+    ]
+  },
+  {
+    "a": "FMA14765",
+    "b": "FMA18809",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -31.863,
+        904.72,
+        105.453
+      ]
+    ],
+    "beforeHits": 40,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 40,
+    "distance": 0.0,
+    "points": [
+      [
+        -31.863,
+        904.72,
+        105.453
+      ]
+    ]
+  },
+  {
+    "a": "FMA14765",
+    "b": "FMA21387",
+    "layer": "vein",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -17.279191,
+        930.816779,
+        114.96291
+      ],
+      [
+        -17.295579,
+        930.920091,
+        114.701479
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.281581,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.281581,
+    "points": [
+      [
+        -17.279191,
+        930.816779,
+        114.96291
+      ],
+      [
+        -17.295579,
+        930.920091,
+        114.701479
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA14765",
+    "b": "FMA21388",
+    "layer": "vein",
+    "same": false,
+    "mode": "separated",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -4.168,
+        948.615,
+        119.765
+      ]
+    ],
+    "beforeHits": 10,
+    "baseline": 0.0,
+    "delta": 0.014364,
+    "hits": 0,
+    "distance": 0.014364,
+    "points": [
+      [
+        -4.154835,
+        948.676002,
+        119.796964
+      ],
+      [
+        -4.160971,
+        948.679607,
+        119.784487
+      ]
+    ]
+  },
+  {
+    "a": "FMA14765",
+    "b": "FMA3789",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        6.74,
+        951.507,
+        125.392
+      ]
+    ],
+    "beforeHits": 117,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 136,
+    "distance": 0.0,
+    "points": [
+      [
+        6.74,
+        951.507,
+        125.392
+      ]
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA22733",
+    "layer": "artery",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -277.918011,
+        809.581995,
+        127.634004
+      ],
+      [
+        -276.992969,
+        809.722531,
+        126.490959
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.477161,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.477161,
+    "points": [
+      [
+        -277.918011,
+        809.581995,
+        127.634004
+      ],
+      [
+        -276.992969,
+        809.722531,
+        126.490959
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA22797",
+    "layer": "artery",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -240.491607,
+        818.404204,
+        130.566733
+      ],
+      [
+        -240.407285,
+        818.336374,
+        130.187374
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.394493,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.394493,
+    "points": [
+      [
+        -240.491607,
+        818.404204,
+        130.566733
+      ],
+      [
+        -240.407285,
+        818.336374,
+        130.187374
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA22835",
+    "layer": "artery",
+    "same": false,
+    "mode": "separated",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -237.795,
+        780.408,
+        132.808
+      ]
+    ],
+    "beforeHits": 28,
+    "baseline": 0.0,
+    "delta": 0.013702,
+    "hits": 0,
+    "distance": 0.013702,
+    "points": [
+      [
+        -237.769004,
+        781.035513,
+        132.682281
+      ],
+      [
+        -237.774792,
+        781.037315,
+        132.694569
+      ]
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA22839",
+    "layer": "artery",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -240.74,
+        779.83,
+        131.117
+      ]
+    ],
+    "beforeHits": 199,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 209,
+    "distance": 0.0,
+    "points": [
+      [
+        -240.47,
+        779.872,
+        131.396
+      ]
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA22864",
+    "layer": "artery",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -267.375,
+        774.968,
+        131.868
+      ]
+    ],
+    "beforeHits": 145,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 145,
+    "distance": 0.0,
+    "points": [
+      [
+        -267.375,
+        774.968,
+        131.868
+      ]
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA22905",
+    "layer": "artery",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -276.999,
+        811.497,
+        128.625
+      ]
+    ],
+    "beforeHits": 90,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 90,
+    "distance": 0.0,
+    "points": [
+      [
+        -276.999,
+        811.497,
+        128.625
+      ]
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA22915",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -249.36,
+        774.228,
+        129.582
+      ]
+    ],
+    "beforeHits": 82,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 82,
+    "distance": 0.0,
+    "points": [
+      [
+        -249.36,
+        774.228,
+        129.582
+      ]
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA22920",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -276.416,
+        812.511,
+        130.534
+      ]
+    ],
+    "beforeHits": 172,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 172,
+    "distance": 0.0,
+    "points": [
+      [
+        -276.416,
+        812.511,
+        130.534
+      ]
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA22951",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -239.995,
+        818.084,
+        131.669
+      ]
+    ],
+    "beforeHits": 66,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 66,
+    "distance": 0.0,
+    "points": [
+      [
+        -239.995,
+        818.084,
+        131.669
+      ]
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA24441",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -240.47545,
+        791.813496,
+        134.637394
+      ],
+      [
+        -239.691828,
+        792.306837,
+        134.611559
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.926346,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.926346,
+    "points": [
+      [
+        -240.47545,
+        791.813496,
+        134.637394
+      ],
+      [
+        -239.691828,
+        792.306837,
+        134.611559
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA24464",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -282.660329,
+        784.220022,
+        126.138914
+      ],
+      [
+        -282.717849,
+        784.403769,
+        126.293027
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.246623,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.246623,
+    "points": [
+      [
+        -282.660329,
+        784.220022,
+        126.138914
+      ],
+      [
+        -282.717849,
+        784.403769,
+        126.293027
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA24466",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -266.095753,
+        774.335237,
+        130.116182
+      ],
+      [
+        -266.990567,
+        775.301302,
+        128.815528
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.850857,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.850857,
+    "points": [
+      [
+        -266.095753,
+        774.335237,
+        130.116182
+      ],
+      [
+        -266.990567,
+        775.301302,
+        128.815528
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA24468",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -259.440988,
+        772.337019,
+        127.174005
+      ],
+      [
+        -259.194564,
+        772.638564,
+        125.715351
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.509743,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.509743,
+    "points": [
+      [
+        -259.440988,
+        772.337019,
+        127.174005
+      ],
+      [
+        -259.194564,
+        772.638564,
+        125.715351
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA24472",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -241.447658,
+        779.062056,
+        130.396435
+      ],
+      [
+        -241.285874,
+        779.21556,
+        129.733691
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.699262,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.699262,
+    "points": [
+      [
+        -241.447658,
+        779.062056,
+        130.396435
+      ],
+      [
+        -241.285874,
+        779.21556,
+        129.733691
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA37396",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -238.273368,
+        788.187794,
+        134.862197
+      ],
+      [
+        -237.060259,
+        788.725351,
+        136.229268
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.90512,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.90512,
+    "points": [
+      [
+        -238.273368,
+        788.187794,
+        134.862197
+      ],
+      [
+        -237.060259,
+        788.725351,
+        136.229268
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA37398",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -239.919017,
+        788.540106,
+        134.232595
+      ],
+      [
+        -240.778908,
+        787.934952,
+        133.961423
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.085891,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.085891,
+    "points": [
+      [
+        -239.919017,
+        788.540106,
+        134.232595
+      ],
+      [
+        -240.778908,
+        787.934952,
+        133.961423
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA37400",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -238.289121,
+        780.902201,
+        132.461757
+      ],
+      [
+        -238.339269,
+        780.931842,
+        132.468887
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.058688,
+    "delta": 0.001579,
+    "hits": 0,
+    "distance": 0.060267,
+    "points": [
+      [
+        -239.901455,
+        779.542281,
+        132.29313
+      ],
+      [
+        -239.929686,
+        779.574052,
+        132.335858
+      ]
+    ],
+    "oldSitesMm": [
+      0.045744,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA38470",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -250.757309,
+        773.657095,
+        130.456367
+      ],
+      [
+        -250.753542,
+        773.647348,
+        130.517082
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.061608,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.061608,
+    "points": [
+      [
+        -250.757309,
+        773.657095,
+        130.456367
+      ],
+      [
+        -250.753542,
+        773.647348,
+        130.517082
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA38479",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -258.313547,
+        771.605596,
+        128.663088
+      ],
+      [
+        -258.330654,
+        771.606612,
+        128.716714
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.056299,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.056299,
+    "points": [
+      [
+        -258.313547,
+        771.605596,
+        128.663088
+      ],
+      [
+        -258.330654,
+        771.606612,
+        128.716714
+      ]
+    ],
+    "oldSitesMm": [
+      1e-06,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA38516",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -284.038681,
+        794.899811,
+        123.98465
+      ],
+      [
+        -284.019245,
+        794.879155,
+        124.033755
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.056708,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.056708,
+    "points": [
+      [
+        -284.038681,
+        794.899811,
+        123.98465
+      ],
+      [
+        -284.019245,
+        794.879155,
+        124.033755
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA38519",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -284.224839,
+        793.604233,
+        122.113333
+      ],
+      [
+        -285.637076,
+        793.655356,
+        121.097798
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.740212,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.740212,
+    "points": [
+      [
+        -284.224839,
+        793.604233,
+        122.113333
+      ],
+      [
+        -285.637076,
+        793.655356,
+        121.097798
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA38522",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -283.678823,
+        788.54276,
+        121.69438
+      ],
+      [
+        -283.732907,
+        788.559242,
+        121.705214
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.057568,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.057568,
+    "points": [
+      [
+        -283.678823,
+        788.54276,
+        121.69438
+      ],
+      [
+        -283.732907,
+        788.559242,
+        121.705214
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA38617",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -242.398518,
+        797.760299,
+        133.90368
+      ],
+      [
+        -242.343833,
+        797.760835,
+        133.910403
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.055099,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.055099,
+    "points": [
+      [
+        -242.398518,
+        797.760299,
+        133.90368
+      ],
+      [
+        -242.343833,
+        797.760835,
+        133.910403
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA40120",
+    "layer": "ligament",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -243.837,
+        800.158,
+        133.963
+      ]
+    ],
+    "beforeHits": 79,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 79,
+    "distance": 0.0,
+    "points": [
+      [
+        -243.837,
+        800.158,
+        133.963
+      ]
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA42398",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -259.877879,
+        771.710835,
+        128.262865
+      ],
+      [
+        -259.878349,
+        771.674392,
+        128.309897
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.059501,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.059501,
+    "points": [
+      [
+        -259.877879,
+        771.710835,
+        128.262865
+      ],
+      [
+        -259.878349,
+        771.674392,
+        128.309897
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA42404",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -282.654024,
+        784.222777,
+        126.137629
+      ],
+      [
+        -282.654213,
+        784.275634,
+        126.163804
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.058983,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.058983,
+    "points": [
+      [
+        -282.654024,
+        784.222777,
+        126.137629
+      ],
+      [
+        -282.654213,
+        784.275634,
+        126.163804
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA46121",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -276.602954,
+        776.77277,
+        136.845136
+      ],
+      [
+        -276.565188,
+        776.748612,
+        136.817082
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.052885,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.052885,
+    "points": [
+      [
+        -276.602954,
+        776.77277,
+        136.845136
+      ],
+      [
+        -276.565188,
+        776.748612,
+        136.817082
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA46123",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -262.410382,
+        772.749173,
+        127.750694
+      ],
+      [
+        -262.52515,
+        772.676553,
+        127.516462
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.270758,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.270758,
+    "points": [
+      [
+        -262.410382,
+        772.749173,
+        127.750694
+      ],
+      [
+        -262.52515,
+        772.676553,
+        127.516462
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22912",
+    "b": "FMA7163",
+    "layer": "skin",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -276.744992,
+        813.839018,
+        130.569994
+      ],
+      [
+        -277.068016,
+        814.805667,
+        131.266721
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.234578,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.234578,
+    "points": [
+      [
+        -276.744992,
+        813.839018,
+        130.569994
+      ],
+      [
+        -277.068016,
+        814.805667,
+        131.266721
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA22734",
+    "layer": "artery",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        277.814725,
+        809.764483,
+        127.742304
+      ],
+      [
+        276.948005,
+        809.913993,
+        126.552001
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.479993,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.479993,
+    "points": [
+      [
+        277.814725,
+        809.764483,
+        127.742304
+      ],
+      [
+        276.948005,
+        809.913993,
+        126.552001
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA22798",
+    "layer": "artery",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        240.391999,
+        818.570971,
+        130.544007
+      ],
+      [
+        240.313338,
+        818.500211,
+        130.166873
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.391695,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.391695,
+    "points": [
+      [
+        240.391999,
+        818.570971,
+        130.544007
+      ],
+      [
+        240.313338,
+        818.500211,
+        130.166873
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA22837",
+    "layer": "artery",
+    "same": false,
+    "mode": "separated",
+    "review": "pending",
+    "beforePoints": [
+      [
+        237.95,
+        781.319,
+        132.579
+      ]
+    ],
+    "beforeHits": 22,
+    "baseline": 0.0,
+    "delta": 0.012156,
+    "hits": 0,
+    "distance": 0.012156,
+    "points": [
+      [
+        237.78753,
+        781.62814,
+        132.58453
+      ],
+      [
+        237.793974,
+        781.629212,
+        132.594781
+      ]
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA22840",
+    "layer": "artery",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        240.321,
+        779.881,
+        131.514
+      ]
+    ],
+    "beforeHits": 197,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 225,
+    "distance": 0.0,
+    "points": [
+      [
+        239.17,
+        780.311,
+        131.979
+      ]
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA22865",
+    "layer": "artery",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        267.374,
+        774.964,
+        131.922
+      ]
+    ],
+    "beforeHits": 141,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 141,
+    "distance": 0.0,
+    "points": [
+      [
+        267.374,
+        774.964,
+        131.922
+      ]
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA22907",
+    "layer": "artery",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        277.887,
+        810.368,
+        129.461
+      ]
+    ],
+    "beforeHits": 86,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 86,
+    "distance": 0.0,
+    "points": [
+      [
+        277.887,
+        810.368,
+        129.461
+      ]
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA22916",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        250.408,
+        773.238,
+        129.657
+      ]
+    ],
+    "beforeHits": 68,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 68,
+    "distance": 0.0,
+    "points": [
+      [
+        250.408,
+        773.238,
+        129.657
+      ]
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA22921",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        276.679,
+        812.271,
+        130.434
+      ]
+    ],
+    "beforeHits": 176,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 176,
+    "distance": 0.0,
+    "points": [
+      [
+        276.679,
+        812.271,
+        130.434
+      ]
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA22952",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        239.936,
+        817.991,
+        131.385
+      ]
+    ],
+    "beforeHits": 75,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 75,
+    "distance": 0.0,
+    "points": [
+      [
+        239.936,
+        817.991,
+        131.385
+      ]
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA24442",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        240.152686,
+        791.233095,
+        134.888121
+      ],
+      [
+        239.383996,
+        791.746974,
+        135.018006
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.933716,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.933716,
+    "points": [
+      [
+        240.152686,
+        791.233095,
+        134.888121
+      ],
+      [
+        239.383996,
+        791.746974,
+        135.018006
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA24465",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        282.391703,
+        784.039276,
+        126.466413
+      ],
+      [
+        282.423688,
+        784.147853,
+        126.551134
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.141385,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.141385,
+    "points": [
+      [
+        282.391703,
+        784.039276,
+        126.466413
+      ],
+      [
+        282.423688,
+        784.147853,
+        126.551134
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA24467",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        266.206073,
+        774.329838,
+        130.247275
+      ],
+      [
+        267.120081,
+        775.286038,
+        128.79623
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.963481,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.963481,
+    "points": [
+      [
+        266.206073,
+        774.329838,
+        130.247275
+      ],
+      [
+        267.120081,
+        775.286038,
+        128.79623
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA24469",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        259.730011,
+        772.44401,
+        127.159998
+      ],
+      [
+        259.701448,
+        772.593552,
+        125.631929
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.535635,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.535635,
+    "points": [
+      [
+        259.730011,
+        772.44401,
+        127.159998
+      ],
+      [
+        259.701448,
+        772.593552,
+        125.631929
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA24473",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        240.136352,
+        779.350904,
+        130.752467
+      ],
+      [
+        240.010746,
+        779.492585,
+        130.113061
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.666851,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.666851,
+    "points": [
+      [
+        240.136352,
+        779.350904,
+        130.752467
+      ],
+      [
+        240.010746,
+        779.492585,
+        130.113061
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA37397",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        238.334998,
+        788.546979,
+        134.757996
+      ],
+      [
+        237.093941,
+        789.084894,
+        136.117777
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.917963,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.917963,
+    "points": [
+      [
+        238.334998,
+        788.546979,
+        134.757996
+      ],
+      [
+        237.093941,
+        789.084894,
+        136.117777
+      ]
+    ],
+    "oldSitesMm": [
+      1e-06,
+      1e-06
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA37399",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        239.7928,
+        788.284947,
+        134.368335
+      ],
+      [
+        240.656835,
+        787.691244,
+        134.118191
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.07778,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.07778,
+    "points": [
+      [
+        239.7928,
+        788.284947,
+        134.368335
+      ],
+      [
+        240.656835,
+        787.691244,
+        134.118191
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA37401",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        237.614477,
+        780.419971,
+        131.391018
+      ],
+      [
+        237.610557,
+        780.439102,
+        131.33745
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.057017,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.057017,
+    "points": [
+      [
+        237.614477,
+        780.419971,
+        131.391018
+      ],
+      [
+        237.610557,
+        780.439102,
+        131.33745
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA38471",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        250.663749,
+        773.669642,
+        130.479444
+      ],
+      [
+        250.652254,
+        773.64959,
+        130.534039
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.059286,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.059286,
+    "points": [
+      [
+        250.663749,
+        773.669642,
+        130.479444
+      ],
+      [
+        250.652254,
+        773.64959,
+        130.534039
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA38480",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        250.463027,
+        773.198044,
+        129.633415
+      ],
+      [
+        250.428252,
+        773.161342,
+        129.60507
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.057962,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.057962,
+    "points": [
+      [
+        250.463027,
+        773.198044,
+        129.633415
+      ],
+      [
+        250.428252,
+        773.161342,
+        129.60507
+      ]
+    ],
+    "oldSitesMm": [
+      1e-06,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA38517",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        284.747005,
+        796.957016,
+        124.407999
+      ],
+      [
+        284.807135,
+        796.960449,
+        124.410463
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.060279,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.060279,
+    "points": [
+      [
+        284.747005,
+        796.957016,
+        124.407999
+      ],
+      [
+        284.807135,
+        796.960449,
+        124.410463
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA38520",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        284.334198,
+        793.436922,
+        122.29319
+      ],
+      [
+        285.755334,
+        793.472148,
+        121.251837
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.762182,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.762182,
+    "points": [
+      [
+        284.334198,
+        793.436922,
+        122.29319
+      ],
+      [
+        285.755334,
+        793.472148,
+        121.251837
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA38523",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        284.064867,
+        786.177511,
+        122.876216
+      ],
+      [
+        284.124613,
+        786.179991,
+        122.869817
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.060138,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.060138,
+    "points": [
+      [
+        284.064867,
+        786.177511,
+        122.876216
+      ],
+      [
+        284.124613,
+        786.179991,
+        122.869817
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA38618",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        242.059834,
+        795.548576,
+        134.204226
+      ],
+      [
+        242.008781,
+        795.55751,
+        134.227647
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.056875,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.056875,
+    "points": [
+      [
+        242.059834,
+        795.548576,
+        134.204226
+      ],
+      [
+        242.008781,
+        795.55751,
+        134.227647
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      1e-06
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA40121",
+    "layer": "ligament",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        243.807,
+        800.02,
+        134.153
+      ]
+    ],
+    "beforeHits": 87,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 87,
+    "distance": 0.0,
+    "points": [
+      [
+        243.807,
+        800.02,
+        134.153
+      ]
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA42399",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        259.919335,
+        773.101266,
+        128.159448
+      ],
+      [
+        259.898197,
+        773.14038,
+        128.199206
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.059644,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.059644,
+    "points": [
+      [
+        259.919335,
+        773.101266,
+        128.159448
+      ],
+      [
+        259.898197,
+        773.14038,
+        128.199206
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA42405",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        282.560351,
+        782.968414,
+        125.601178
+      ],
+      [
+        282.569067,
+        782.915713,
+        125.577003
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.058633,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.058633,
+    "points": [
+      [
+        282.560351,
+        782.968414,
+        125.601178
+      ],
+      [
+        282.569067,
+        782.915713,
+        125.577003
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA46122",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        276.419806,
+        776.553806,
+        137.074692
+      ],
+      [
+        276.39934,
+        776.55217,
+        137.026326
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.052543,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.052543,
+    "points": [
+      [
+        276.419806,
+        776.553806,
+        137.074692
+      ],
+      [
+        276.39934,
+        776.55217,
+        137.026326
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      1e-06
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA46124",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        262.632269,
+        772.823613,
+        127.847767
+      ],
+      [
+        262.752804,
+        772.731582,
+        127.610947
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.281216,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.281216,
+    "points": [
+      [
+        262.632269,
+        772.823613,
+        127.847767
+      ],
+      [
+        262.752804,
+        772.731582,
+        127.610947
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA22913",
+    "b": "FMA7163",
+    "layer": "skin",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        276.731014,
+        813.878,
+        130.508006
+      ],
+      [
+        276.880064,
+        814.342408,
+        130.707387
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.526919,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.526919,
+    "points": [
+      [
+        276.731014,
+        813.878,
+        130.508006
+      ],
+      [
+        276.880064,
+        814.342408,
+        130.707387
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA11359",
+    "layer": "organ",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -4.685374,
+        1273.490394,
+        120.225314
+      ],
+      [
+        -4.748585,
+        1273.4812,
+        120.203615
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.067461,
+    "delta": -9e-06,
+    "hits": 0,
+    "distance": 0.067452,
+    "points": [
+      [
+        -4.685383,
+        1273.490383,
+        120.225316
+      ],
+      [
+        -4.748585,
+        1273.48119,
+        120.20362
+      ]
+    ],
+    "oldSitesMm": [
+      8e-06,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA13884",
+    "layer": "organ",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        20.711,
+        1250.817,
+        130.847
+      ]
+    ],
+    "beforeHits": 142,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 142,
+    "distance": 0.0,
+    "points": [
+      [
+        20.711,
+        1250.817,
+        130.847
+      ]
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA3768",
+    "layer": "artery",
+    "same": true,
+    "mode": "protected",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -4.05018,
+        1281.8998,
+        121.460982
+      ],
+      [
+        -4.050174,
+        1281.903148,
+        121.460968
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.003347,
+    "delta": 1e-06,
+    "hits": 0,
+    "distance": 0.003348,
+    "points": [
+      [
+        -3.878386,
+        1281.899594,
+        121.490887
+      ],
+      [
+        -3.878379,
+        1281.902942,
+        121.490872
+      ]
+    ],
+    "oldSitesMm": [
+      1.1e-05,
+      0.000358
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA4720",
+    "layer": "vein",
+    "same": false,
+    "mode": "separated",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -5.877,
+        1281.503,
+        120.855
+      ]
+    ],
+    "beforeHits": 10,
+    "baseline": 0.0,
+    "delta": 0.013717,
+    "hits": 0,
+    "distance": 0.013717,
+    "points": [
+      [
+        -6.107788,
+        1281.446099,
+        121.315695
+      ],
+      [
+        -6.11986,
+        1281.445813,
+        121.30919
+      ]
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA7249",
+    "layer": "organ",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        17.285893,
+        1258.969613,
+        132.957697
+      ],
+      [
+        17.7135,
+        1258.939981,
+        133.765996
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.914917,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.914917,
+    "points": [
+      [
+        17.285893,
+        1258.969613,
+        132.957697
+      ],
+      [
+        17.7135,
+        1258.939981,
+        133.765996
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA7252",
+    "layer": "organ",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        17.02,
+        1239.828,
+        108.939
+      ]
+    ],
+    "beforeHits": 114,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 114,
+    "distance": 0.0,
+    "points": [
+      [
+        17.02,
+        1239.828,
+        108.939
+      ]
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA7253",
+    "layer": "organ",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        17.233,
+        1242.392,
+        130.645
+      ]
+    ],
+    "beforeHits": 189,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 189,
+    "distance": 0.0,
+    "points": [
+      [
+        17.233,
+        1242.392,
+        130.645
+      ]
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA7254",
+    "layer": "organ",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        28.485,
+        1243.644,
+        120.493
+      ]
+    ],
+    "beforeHits": 161,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 161,
+    "distance": 0.0,
+    "points": [
+      [
+        28.485,
+        1243.644,
+        120.493
+      ]
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA9291",
+    "layer": "organ",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        17.4005,
+        1256.607338,
+        132.810467
+      ],
+      [
+        17.95293,
+        1256.528146,
+        134.047908
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.357464,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.357464,
+    "points": [
+      [
+        17.4005,
+        1256.607338,
+        132.810467
+      ],
+      [
+        17.95293,
+        1256.528146,
+        134.047908
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA9457",
+    "layer": "organ",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -5.768,
+        1278.95,
+        121.077
+      ]
+    ],
+    "beforeHits": 95,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 142,
+    "distance": 0.0,
+    "points": [
+      [
+        -4.971,
+        1278.71,
+        119.66
+      ]
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA9466",
+    "layer": "organ",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        8.213,
+        1238.028,
+        122.088
+      ]
+    ],
+    "beforeHits": 127,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 127,
+    "distance": 0.0,
+    "points": [
+      [
+        8.213,
+        1238.028,
+        122.088
+      ]
+    ]
+  },
+  {
+    "a": "FMA3736",
+    "b": "FMA9531",
+    "layer": "organ",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        19.195,
+        1258.411,
+        111.78
+      ]
+    ],
+    "beforeHits": 40,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 40,
+    "distance": 0.0,
+    "points": [
+      [
+        19.195,
+        1258.411,
+        111.78
+      ]
+    ]
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA13351",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        10.0147,
+        1308.210015,
+        124.583997
+      ],
+      [
+        10.035762,
+        1308.844836,
+        125.158246
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.856273,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.856273,
+    "points": [
+      [
+        10.0147,
+        1308.210015,
+        124.583997
+      ],
+      [
+        10.035762,
+        1308.844836,
+        125.158246
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA3932",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        10.664,
+        1312.664,
+        118.394
+      ]
+    ],
+    "beforeHits": 45,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 45,
+    "distance": 0.0,
+    "points": [
+      [
+        10.664,
+        1312.664,
+        118.394
+      ]
+    ]
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA4058",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        16.427,
+        1316.896,
+        97.172
+      ]
+    ],
+    "beforeHits": 30,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 30,
+    "distance": 0.0,
+    "points": [
+      [
+        16.427,
+        1316.896,
+        97.172
+      ]
+    ]
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA4694",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        19.164,
+        1316.151,
+        89.006
+      ]
+    ],
+    "beforeHits": 51,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 51,
+    "distance": 0.0,
+    "points": [
+      [
+        19.164,
+        1316.151,
+        89.006
+      ]
+    ]
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA4720",
+    "layer": "vein",
+    "same": false,
+    "mode": "separated",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -5.495,
+        1282.528,
+        120.088
+      ]
+    ],
+    "beforeHits": 26,
+    "baseline": 0.0,
+    "delta": 0.01836,
+    "hits": 0,
+    "distance": 0.01836,
+    "points": [
+      [
+        -5.468523,
+        1286.757226,
+        119.869176
+      ],
+      [
+        -5.48507,
+        1286.7568,
+        119.86123
+      ]
+    ]
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA4761",
+    "layer": "vein",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -3.645133,
+        1299.323839,
+        119.262617
+      ],
+      [
+        -4.843643,
+        1299.828805,
+        119.082422
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.312969,
+    "delta": 0.074184,
+    "hits": 0,
+    "distance": 1.387153,
+    "points": [
+      [
+        -2.72546,
+        1301.456731,
+        119.603795
+      ],
+      [
+        -3.996962,
+        1301.983194,
+        119.429694
+      ]
+    ],
+    "oldSitesMm": [
+      0.121018,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA5011",
+    "layer": "vein",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        27.516703,
+        1302.369435,
+        63.311306
+      ],
+      [
+        27.717237,
+        1302.707913,
+        62.96701
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.522801,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.522801,
+    "points": [
+      [
+        27.516703,
+        1302.369435,
+        63.311306
+      ],
+      [
+        27.717237,
+        1302.707913,
+        62.96701
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA63822",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        23.552,
+        1292.35,
+        54.63
+      ]
+    ],
+    "beforeHits": 39,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 39,
+    "distance": 0.0,
+    "points": [
+      [
+        23.552,
+        1292.35,
+        54.63
+      ]
+    ]
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA7394",
+    "layer": "organ",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        9.617,
+        1304.495,
+        86.824
+      ]
+    ],
+    "beforeHits": 59,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 59,
+    "distance": 0.0,
+    "points": [
+      [
+        9.617,
+        1304.495,
+        86.824
+      ]
+    ]
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA7396",
+    "layer": "organ",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        13.004072,
+        1296.557988,
+        81.377291
+      ],
+      [
+        12.812516,
+        1296.434814,
+        81.387736
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.22798,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.22798,
+    "points": [
+      [
+        13.004072,
+        1296.557988,
+        81.377291
+      ],
+      [
+        12.812516,
+        1296.434814,
+        81.387736
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA3768",
+    "b": "FMA87217",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        14.97,
+        1281.909,
+        58.993
+      ]
+    ],
+    "beforeHits": 138,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 138,
+    "distance": 0.0,
+    "points": [
+      [
+        14.97,
+        1281.909,
+        58.993
+      ]
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA21379",
+    "layer": "vein",
+    "same": false,
+    "mode": "separated",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -90.349,
+        -23.221,
+        148.316
+      ]
+    ],
+    "beforeHits": 73,
+    "baseline": 0.0,
+    "delta": 0.016432,
+    "hits": 0,
+    "distance": 0.016432,
+    "points": [
+      [
+        -90.624353,
+        -22.557511,
+        147.991049
+      ],
+      [
+        -90.613089,
+        -22.555548,
+        148.002851
+      ]
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA22546",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -83.857732,
+        -9.720609,
+        123.25162
+      ],
+      [
+        -83.80769,
+        -9.684561,
+        123.277314
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.066812,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.066812,
+    "points": [
+      [
+        -83.857732,
+        -9.720609,
+        123.25162
+      ],
+      [
+        -83.80769,
+        -9.684561,
+        123.277314
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      1e-06
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA24477",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -68.951,
+        6.783,
+        92.414
+      ]
+    ],
+    "beforeHits": 60,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 60,
+    "distance": 0.0,
+    "points": [
+      [
+        -68.951,
+        6.783,
+        92.414
+      ]
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA24482",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -78.585,
+        -5.298,
+        103.127
+      ]
+    ],
+    "beforeHits": 8,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 8,
+    "distance": 0.0,
+    "points": [
+      [
+        -78.585,
+        -5.298,
+        103.127
+      ]
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA24500",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -81.786,
+        -8.944,
+        113.093
+      ]
+    ],
+    "beforeHits": 41,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 41,
+    "distance": 0.0,
+    "points": [
+      [
+        -81.786,
+        -8.944,
+        113.093
+      ]
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA24507",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -90.032186,
+        -23.165756,
+        145.810205
+      ],
+      [
+        -89.852441,
+        -23.545293,
+        145.608834
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.465732,
+    "delta": 0.108654,
+    "hits": 0,
+    "distance": 0.574386,
+    "points": [
+      [
+        -90.416113,
+        -22.997453,
+        145.382624
+      ],
+      [
+        -90.112798,
+        -23.4416,
+        145.181
+      ]
+    ],
+    "oldSitesMm": [
+      0.204154,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA24521",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -86.428,
+        -15.042,
+        129.309
+      ]
+    ],
+    "beforeHits": 12,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 12,
+    "distance": 0.0,
+    "points": [
+      [
+        -86.428,
+        -15.042,
+        129.309
+      ]
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA24523",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -86.326509,
+        -12.154501,
+        122.577134
+      ],
+      [
+        -87.194253,
+        -13.30256,
+        121.978432
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.558673,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.558673,
+    "points": [
+      [
+        -86.326509,
+        -12.154501,
+        122.577134
+      ],
+      [
+        -87.194253,
+        -13.30256,
+        121.978432
+      ]
+    ],
+    "oldSitesMm": [
+      1e-06,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA43896",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -72.853,
+        5.513,
+        92.191
+      ]
+    ],
+    "beforeHits": 210,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 210,
+    "distance": 0.0,
+    "points": [
+      [
+        -72.853,
+        5.513,
+        92.191
+      ]
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA51144",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -91.311259,
+        -23.628697,
+        146.843016
+      ],
+      [
+        -91.656918,
+        -23.998389,
+        146.65623
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.539482,
+    "delta": -0.448128,
+    "hits": 0,
+    "distance": 0.091354,
+    "points": [
+      [
+        -91.885589,
+        -23.669872,
+        146.581456
+      ],
+      [
+        -91.934952,
+        -23.737818,
+        146.545509
+      ]
+    ],
+    "oldSitesMm": [
+      0.297229,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA69490",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -75.256,
+        0.811,
+        95.311
+      ]
+    ],
+    "beforeHits": 74,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 74,
+    "distance": 0.0,
+    "points": [
+      [
+        -75.256,
+        0.811,
+        95.311
+      ]
+    ]
+  },
+  {
+    "a": "FMA43916",
+    "b": "FMA69514",
+    "layer": "artery",
+    "same": true,
+    "mode": "protected",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -91.010789,
+        -23.299067,
+        148.274288
+      ],
+      [
+        -91.061695,
+        -23.400015,
+        148.397195
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.166998,
+    "delta": -3e-06,
+    "hits": 0,
+    "distance": 0.166995,
+    "points": [
+      [
+        -91.413623,
+        -23.51507,
+        147.948358
+      ],
+      [
+        -91.441961,
+        -23.63231,
+        148.063854
+      ]
+    ],
+    "oldSitesMm": [
+      0.207333,
+      1e-06
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA21380",
+    "layer": "vein",
+    "same": false,
+    "mode": "separated",
+    "review": "pending",
+    "beforePoints": [
+      [
+        90.411,
+        -21.891,
+        148.082
+      ]
+    ],
+    "beforeHits": 71,
+    "baseline": 0.0,
+    "delta": 0.014693,
+    "hits": 0,
+    "distance": 0.014693,
+    "points": [
+      [
+        90.557764,
+        -22.689276,
+        147.949283
+      ],
+      [
+        90.548202,
+        -22.6862,
+        147.960007
+      ]
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA22547",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        83.897965,
+        -10.190542,
+        123.999549
+      ],
+      [
+        83.850705,
+        -10.156796,
+        124.023626
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.062865,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.062865,
+    "points": [
+      [
+        83.897965,
+        -10.190542,
+        123.999549
+      ],
+      [
+        83.850705,
+        -10.156796,
+        124.023626
+      ]
+    ],
+    "oldSitesMm": [
+      1e-06,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA24478",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        67.807,
+        5.525,
+        90.855
+      ]
+    ],
+    "beforeHits": 59,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 59,
+    "distance": 0.0,
+    "points": [
+      [
+        67.807,
+        5.525,
+        90.855
+      ]
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA24483",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        78.148,
+        -4.986,
+        102.375
+      ]
+    ],
+    "beforeHits": 11,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 11,
+    "distance": 0.0,
+    "points": [
+      [
+        78.148,
+        -4.986,
+        102.375
+      ]
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA24501",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        81.647,
+        -8.751,
+        112.606
+      ]
+    ],
+    "beforeHits": 34,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 34,
+    "distance": 0.0,
+    "points": [
+      [
+        81.647,
+        -8.751,
+        112.606
+      ]
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA24508",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        89.509684,
+        -22.565,
+        145.292192
+      ],
+      [
+        89.2611,
+        -23.053899,
+        145.061001
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.595203,
+    "delta": 0.113752,
+    "hits": 0,
+    "distance": 0.708955,
+    "points": [
+      [
+        89.9561,
+        -22.286491,
+        144.49054
+      ],
+      [
+        89.651381,
+        -22.866619,
+        144.219957
+      ]
+    ],
+    "oldSitesMm": [
+      0.334925,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA24522",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        87.244,
+        -14.906,
+        129.344
+      ]
+    ],
+    "beforeHits": 19,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 19,
+    "distance": 0.0,
+    "points": [
+      [
+        87.244,
+        -14.906,
+        129.344
+      ]
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA24524",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        86.223201,
+        -11.712461,
+        121.680695
+      ],
+      [
+        87.1673,
+        -12.7093,
+        121.119
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.483413,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.483413,
+    "points": [
+      [
+        86.223201,
+        -11.712461,
+        121.680695
+      ],
+      [
+        87.1673,
+        -12.7093,
+        121.119
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA43897",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        72.804,
+        5.562,
+        90.847
+      ]
+    ],
+    "beforeHits": 210,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 210,
+    "distance": 0.0,
+    "points": [
+      [
+        72.804,
+        5.562,
+        90.847
+      ]
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA51145",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        91.329726,
+        -23.709402,
+        146.981379
+      ],
+      [
+        91.64164,
+        -24.080271,
+        146.79002
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.521012,
+    "delta": -0.447271,
+    "hits": 0,
+    "distance": 0.073741,
+    "points": [
+      [
+        91.829255,
+        -23.799654,
+        146.704644
+      ],
+      [
+        91.869101,
+        -23.8545,
+        146.675628
+      ]
+    ],
+    "oldSitesMm": [
+      0.255734,
+      1e-06
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA69491",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        74.97,
+        0.259,
+        95.03
+      ]
+    ],
+    "beforeHits": 75,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 75,
+    "distance": 0.0,
+    "points": [
+      [
+        74.97,
+        0.259,
+        95.03
+      ]
+    ]
+  },
+  {
+    "a": "FMA43917",
+    "b": "FMA69515",
+    "layer": "artery",
+    "same": true,
+    "mode": "protected",
+    "review": "pending",
+    "beforePoints": [
+      [
+        91.101645,
+        -23.374437,
+        148.189825
+      ],
+      [
+        91.148265,
+        -23.467912,
+        148.301435
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.152865,
+    "delta": -1.5e-05,
+    "hits": 0,
+    "distance": 0.15285,
+    "points": [
+      [
+        91.549389,
+        -23.632932,
+        147.786379
+      ],
+      [
+        91.593822,
+        -23.728602,
+        147.896995
+      ]
+    ],
+    "oldSitesMm": [
+      0.162028,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA49870",
+    "b": "FMA256194",
+    "layer": "organ",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        11.860645,
+        1536.086041,
+        127.861766
+      ],
+      [
+        11.710894,
+        1536.55748,
+        127.876022
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.494857,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.494857,
+    "points": [
+      [
+        11.860645,
+        1536.086041,
+        127.861766
+      ],
+      [
+        11.710894,
+        1536.55748,
+        127.876022
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA49870",
+    "b": "FMA4062",
+    "layer": "artery",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        13.325,
+        1529.849,
+        113.214
+      ]
+    ],
+    "beforeHits": 73,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 73,
+    "distance": 0.0,
+    "points": [
+      [
+        13.325,
+        1529.849,
+        113.214
+      ]
+    ]
+  },
+  {
+    "a": "FMA49870",
+    "b": "FMA50086",
+    "layer": "artery",
+    "same": true,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        12.3109,
+        1530.750036,
+        111.395001
+      ],
+      [
+        11.92168,
+        1531.69527,
+        110.390383
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.433254,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.433254,
+    "points": [
+      [
+        12.3109,
+        1530.750036,
+        111.395001
+      ],
+      [
+        11.92168,
+        1531.69527,
+        110.390383
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA49870",
+    "b": "FMA50878",
+    "layer": "nerve",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        11.973,
+        1531.564,
+        115.599
+      ]
+    ],
+    "beforeHits": 30,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 30,
+    "distance": 0.0,
+    "points": [
+      [
+        11.973,
+        1531.564,
+        115.599
+      ]
+    ]
+  },
+  {
+    "a": "FMA49870",
+    "b": "FMA52577",
+    "layer": "nerve",
+    "same": false,
+    "mode": "separated",
+    "review": "pending",
+    "beforePoints": [
+      [
+        13.194,
+        1530.759,
+        114.552
+      ]
+    ],
+    "beforeHits": 15,
+    "baseline": 0.0,
+    "delta": 0.016457,
+    "hits": 0,
+    "distance": 0.016457,
+    "points": [
+      [
+        13.185028,
+        1530.786538,
+        114.477018
+      ],
+      [
+        13.1984,
+        1530.779958,
+        114.483997
+      ]
+    ]
+  },
+  {
+    "a": "FMA49870",
+    "b": "FMA52734",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        11.291,
+        1540.456,
+        148.975
+      ]
+    ],
+    "beforeHits": 195,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 195,
+    "distance": 0.0,
+    "points": [
+      [
+        11.291,
+        1540.456,
+        148.975
+      ]
+    ]
+  },
+  {
+    "a": "FMA49870",
+    "b": "FMA52736",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        11.382,
+        1533.056,
+        116.001
+      ]
+    ],
+    "beforeHits": 204,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 204,
+    "distance": 0.0,
+    "points": [
+      [
+        11.382,
+        1533.056,
+        116.001
+      ]
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA13325",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -278.07,
+        774.609,
+        114.042
+      ]
+    ],
+    "beforeHits": 145,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 145,
+    "distance": 0.0,
+    "points": [
+      [
+        -278.07,
+        774.609,
+        114.042
+      ]
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA22821",
+    "layer": "artery",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -235.413676,
+        788.33911,
+        115.603728
+      ],
+      [
+        -235.775313,
+        788.510234,
+        115.854628
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.472245,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.472245,
+    "points": [
+      [
+        -235.413676,
+        788.33911,
+        115.603728
+      ],
+      [
+        -235.775313,
+        788.510234,
+        115.854628
+      ]
+    ],
+    "oldSitesMm": [
+      1e-06,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA22909",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -232.964,
+        790.391,
+        114.078
+      ]
+    ],
+    "beforeHits": 137,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 137,
+    "distance": 0.0,
+    "points": [
+      [
+        -232.964,
+        790.391,
+        114.078
+      ]
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA24448",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -235.638335,
+        783.901867,
+        117.918605
+      ],
+      [
+        -237.076998,
+        784.401,
+        118.851997
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.786086,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.786086,
+    "points": [
+      [
+        -235.638335,
+        783.901867,
+        117.918605
+      ],
+      [
+        -237.076998,
+        784.401,
+        118.851997
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA24466",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -280.298,
+        750.352,
+        122.734
+      ]
+    ],
+    "beforeHits": 58,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 58,
+    "distance": 0.0,
+    "points": [
+      [
+        -280.298,
+        750.352,
+        122.734
+      ]
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA24468",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -261.382,
+        723.353,
+        132.556
+      ]
+    ],
+    "beforeHits": 63,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 63,
+    "distance": 0.0,
+    "points": [
+      [
+        -261.382,
+        723.353,
+        132.556
+      ]
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA24470",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -246.476,
+        728.425,
+        131.396
+      ]
+    ],
+    "beforeHits": 72,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 72,
+    "distance": 0.0,
+    "points": [
+      [
+        -246.476,
+        728.425,
+        131.396
+      ]
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA24472",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -232.695997,
+        737.764001,
+        130.656004
+      ],
+      [
+        -232.637029,
+        738.289115,
+        131.99264
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.437296,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.437296,
+    "points": [
+      [
+        -232.695997,
+        737.764001,
+        130.656004
+      ],
+      [
+        -232.637029,
+        738.289115,
+        131.99264
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA38501",
+    "layer": "muscle",
+    "same": false,
+    "mode": "reduced",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -283.689,
+        726.426,
+        126.632
+      ]
+    ],
+    "beforeHits": 627,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "window": [
+      [
+        -293,
+        719,
+        121
+      ],
+      [
+        -279,
+        734,
+        133
+      ]
+    ],
+    "local": {
+      "hits": 0,
+      "distance": 0.015553,
+      "points": [
+        [
+          -285.43627,
+          725.484968,
+          126.59306
+        ],
+        [
+          -285.436885,
+          725.49446,
+          126.605365
+        ]
+      ]
+    },
+    "hits": 501,
+    "distance": 0.0,
+    "points": [
+      [
+        -246.917,
+        726.418,
+        129.818
+      ]
+    ],
+    "overlapMm3": [
+      70.19134,
+      56.007151
+    ],
+    "overlapComponents": [
+      4,
+      3
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA38504",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -232.849814,
+        737.618126,
+        130.714262
+      ],
+      [
+        -232.849666,
+        737.640765,
+        130.771338
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.061402,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.061402,
+    "points": [
+      [
+        -232.849814,
+        737.618126,
+        130.714262
+      ],
+      [
+        -232.849666,
+        737.640765,
+        130.771338
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA38507",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -235.46621,
+        781.980212,
+        118.958873
+      ],
+      [
+        -235.509241,
+        781.994604,
+        119.001617
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.062337,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.062337,
+    "points": [
+      [
+        -235.46621,
+        781.980212,
+        118.958873
+      ],
+      [
+        -235.509241,
+        781.994604,
+        119.001617
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA38525",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -284.584445,
+        724.439674,
+        128.060154
+      ],
+      [
+        -284.604024,
+        724.419265,
+        128.114849
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.061575,
+    "delta": 0.886363,
+    "hits": 0,
+    "distance": 0.947938,
+    "points": [
+      [
+        -282.562011,
+        723.689941,
+        127.407856
+      ],
+      [
+        -282.941729,
+        723.543823,
+        128.26404
+      ]
+    ],
+    "oldSitesMm": [
+      1.210149,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA42404",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -278.822169,
+        761.028118,
+        121.405936
+      ],
+      [
+        -278.805449,
+        761.043103,
+        121.463266
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.061571,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.061571,
+    "points": [
+      [
+        -278.822169,
+        761.028118,
+        121.405936
+      ],
+      [
+        -278.805449,
+        761.043103,
+        121.463266
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      1e-06
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA70800",
+    "layer": "artery",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -254.056729,
+        726.00288,
+        130.723256
+      ],
+      [
+        -254.121484,
+        726.332674,
+        130.523963
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.390737,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.390737,
+    "points": [
+      [
+        -254.056729,
+        726.00288,
+        130.723256
+      ],
+      [
+        -254.121484,
+        726.332674,
+        130.523963
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA70801",
+    "layer": "artery",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -254.775,
+        725.817,
+        131.976
+      ]
+    ],
+    "beforeHits": 137,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 137,
+    "distance": 0.0,
+    "points": [
+      [
+        -254.775,
+        725.817,
+        131.976
+      ]
+    ]
+  },
+  {
+    "a": "FMA62506",
+    "b": "FMA7163",
+    "layer": "skin",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        -232.179,
+        743.46,
+        125.011
+      ]
+    ],
+    "beforeHits": 219,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 219,
+    "distance": 0.0,
+    "points": [
+      [
+        -232.179,
+        743.46,
+        125.011
+      ]
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA13326",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        277.563,
+        774.534,
+        114.002
+      ]
+    ],
+    "beforeHits": 115,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 115,
+    "distance": 0.0,
+    "points": [
+      [
+        277.563,
+        774.534,
+        114.002
+      ]
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA22822",
+    "layer": "artery",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        235.391922,
+        788.643701,
+        115.419068
+      ],
+      [
+        235.763605,
+        788.824467,
+        115.678694
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.488088,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.488088,
+    "points": [
+      [
+        235.391922,
+        788.643701,
+        115.419068
+      ],
+      [
+        235.763605,
+        788.824467,
+        115.678694
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA22910",
+    "layer": "vein",
+    "same": true,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        233.051,
+        790.303,
+        112.746
+      ]
+    ],
+    "beforeHits": 133,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 133,
+    "distance": 0.0,
+    "points": [
+      [
+        233.051,
+        790.303,
+        112.746
+      ]
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA24449",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        235.631911,
+        785.395429,
+        117.11569
+      ],
+      [
+        237.009683,
+        785.782445,
+        117.746618
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.564004,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.564004,
+    "points": [
+      [
+        235.631911,
+        785.395429,
+        117.11569
+      ],
+      [
+        237.009683,
+        785.782445,
+        117.746618
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA24467",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        280.903,
+        748.58,
+        123.583
+      ]
+    ],
+    "beforeHits": 60,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 60,
+    "distance": 0.0,
+    "points": [
+      [
+        280.903,
+        748.58,
+        123.583
+      ]
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA24469",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        260.753,
+        724.955,
+        131.897
+      ]
+    ],
+    "beforeHits": 73,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 73,
+    "distance": 0.0,
+    "points": [
+      [
+        260.753,
+        724.955,
+        131.897
+      ]
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA24471",
+    "layer": "bone",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        245.9,
+        726.537,
+        132.39
+      ]
+    ],
+    "beforeHits": 82,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 82,
+    "distance": 0.0,
+    "points": [
+      [
+        245.9,
+        726.537,
+        132.39
+      ]
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA24473",
+    "layer": "bone",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        234.656648,
+        775.392174,
+        120.767297
+      ],
+      [
+        235.098179,
+        775.551942,
+        122.178606
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 1.48737,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 1.48737,
+    "points": [
+      [
+        234.656648,
+        775.392174,
+        120.767297
+      ],
+      [
+        235.098179,
+        775.551942,
+        122.178606
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA38502",
+    "layer": "muscle",
+    "same": false,
+    "mode": "reduced",
+    "review": "pending",
+    "beforePoints": [
+      [
+        285.134,
+        727.028,
+        126.071
+      ]
+    ],
+    "beforeHits": 624,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "window": [
+      [
+        279,
+        719,
+        121
+      ],
+      [
+        293,
+        734,
+        133
+      ]
+    ],
+    "local": {
+      "hits": 0,
+      "distance": 0.016412,
+      "points": [
+        [
+          285.224503,
+          724.94602,
+          126.698418
+        ],
+        [
+          285.226894,
+          724.950067,
+          126.714143
+        ]
+      ]
+    },
+    "hits": 495,
+    "distance": 0.0,
+    "points": [
+      [
+        245.875,
+        726.936,
+        129.768
+      ]
+    ],
+    "overlapMm3": [
+      70.236097,
+      56.025826
+    ],
+    "overlapComponents": [
+      4,
+      3
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA38505",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        230.824112,
+        740.76636,
+        128.901372
+      ],
+      [
+        230.783833,
+        740.781164,
+        128.945179
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.061324,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.061324,
+    "points": [
+      [
+        230.824112,
+        740.76636,
+        128.901372
+      ],
+      [
+        230.783833,
+        740.781164,
+        128.945179
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA38508",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        233.408274,
+        788.58948,
+        115.6646
+      ],
+      [
+        233.368039,
+        788.61169,
+        115.704754
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.061028,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.061028,
+    "points": [
+      [
+        233.408274,
+        788.58948,
+        115.6646
+      ],
+      [
+        233.368039,
+        788.61169,
+        115.704754
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA38526",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        284.760211,
+        724.881022,
+        128.130923
+      ],
+      [
+        284.778845,
+        724.865147,
+        128.187572
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.061712,
+    "delta": 0.642638,
+    "hits": 0,
+    "distance": 0.70435,
+    "points": [
+      [
+        282.606355,
+        723.716623,
+        127.667689
+      ],
+      [
+        282.941014,
+        723.545671,
+        128.263414
+      ]
+    ],
+    "oldSitesMm": [
+      1.289805,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA42405",
+    "layer": "muscle",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        284.01926,
+        747.775401,
+        124.359143
+      ],
+      [
+        284.053981,
+        747.796655,
+        124.404281
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.060785,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.060785,
+    "points": [
+      [
+        284.01926,
+        747.775401,
+        124.359143
+      ],
+      [
+        284.053981,
+        747.796655,
+        124.404281
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA70800",
+    "layer": "artery",
+    "same": false,
+    "mode": "near",
+    "review": "pending",
+    "beforePoints": [
+      [
+        254.145602,
+        725.998056,
+        130.72428
+      ],
+      [
+        254.202008,
+        726.318002,
+        130.535007
+      ]
+    ],
+    "beforeHits": 0,
+    "baseline": 0.375994,
+    "delta": 0.0,
+    "hits": 0,
+    "distance": 0.375994,
+    "points": [
+      [
+        254.145602,
+        725.998056,
+        130.72428
+      ],
+      [
+        254.202008,
+        726.318002,
+        130.535007
+      ]
+    ],
+    "oldSitesMm": [
+      0.0,
+      0.0
+    ],
+    "enclosure": "screened"
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA70801",
+    "layer": "artery",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        256.35,
+        724.904,
+        132.583
+      ]
+    ],
+    "beforeHits": 136,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 136,
+    "distance": 0.0,
+    "points": [
+      [
+        256.35,
+        724.904,
+        132.583
+      ]
+    ]
+  },
+  {
+    "a": "FMA62507",
+    "b": "FMA7163",
+    "layer": "skin",
+    "same": false,
+    "mode": "contact",
+    "review": "pending",
+    "beforePoints": [
+      [
+        232.592,
+        746.274,
+        125.198
+      ]
+    ],
+    "beforeHits": 196,
+    "baseline": 0.0,
+    "delta": 0.0,
+    "hits": 196,
+    "distance": 0.0,
+    "points": [
+      [
+        232.592,
+        746.274,
+        125.198
+      ]
+    ]
+  }
+]

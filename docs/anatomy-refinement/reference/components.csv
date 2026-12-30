@@ -1,0 +1,499 @@
+源文件,部件,名称,英文原名,来源标识,三角面,几何闭合体,自交面数对,单列孤片,说明,审核
+FJ3411,BP43-FJ3411-1,主动脉弓,Arch of aorta,FMA3768,670,1,0,0,,待医学审核
+FJ4715,BP43-FJ4715-1,头臂干,Trunk of brachiocephalic artery,FMA69316,430,1,0,0,,待医学审核
+FJ4986,BP43-FJ4986-1,右颈总动脉干,Trunk of right common carotid artery,FMA69325,3506,1,0,0,右颈总动脉干的另一表示在对照组，不能叠加计算。,待医学审核
+FJ4989,BP43-FJ4989-1,右颈外动脉干,Trunk of right external carotid artery,FMA66531,1282,1,0,0,,待医学审核
+FJ4993,BP43-FJ4993-1,右颈内动脉干,Trunk of right internal carotid artery,FMA75866,792,1,0,0,,待医学审核
+FJ5061,BP43-FJ5061-1,右颈动脉窦,Right carotid sinus,FMA50099,124,1,0,0,,待医学审核
+FJ5006,BP43-FJ5006-1,右锁骨下动脉干本部,Trunk proper of right subclavian artery,FMA82595,1304,1,0,0,与右椎动脉源面接触。距右腋动脉仍有明显间隔。另一个同区源段只在对照组出现。,待医学审核
+FJ5015,BP43-FJ5015-1,右椎动脉干,Trunk of right vertebral artery,FMA76261,1096,1,0,0,,待医学审核
+FJ1844,BP43-FJ1844-1,基底动脉干,Trunk of basilar artery,FMA76647,244,1,0,0,,待医学审核
+FJ1725M,BP43-FJ1725M-1,左椎动脉干,Trunk of left vertebral artery,FMA76262,800,1,0,0,,待医学审核
+FJ3479,BP43-FJ3479-1,左锁骨下动脉干,Trunk of left subclavian artery,FMA69319,646,1,0,0,,待医学审核
+FJ5008,BP43-FJ5008-1,右颈内静脉上球,Superior bulb of right internal jugular vein,FMA50816,174,1,0,0,,待医学审核
+FJ5105,BP43-FJ5105-1,右颈内静脉本部,Right internal jugular vein proper,FMA50818,1550,1,0,0,,待医学审核
+FJ5092,BP43-FJ5092-1,右颈内静脉下球,Inferior bulb of right internal jugular vein,FMA50820,680,1,0,0,,待医学审核
+FJ5025,BP43-FJ5025-1,右颈前静脉,Right anterior jugular vein,FMA13319,3902,1,0,0,,待医学审核
+FJ5082,BP43-FJ5082-1,右颈外静脉,Right external jugular vein,FMA13111,4348,1,0,0,颈外静脉仅有右侧独立对象，本页不作镜像。,待医学审核
+FJ5189,BP43-FJ5189-1,右锁骨下静脉干,Trunk of right subclavian vein,FMA66650,576,1,0,0,,待医学审核
+FJ4984,BP43-FJ4984-1,右头臂静脉干,Trunk of right brachiocephalic vein,FMA66647,8564,1,0,0,与右颈内静脉下球相接。与上腔静脉之间仍有间隔。,待医学审核
+FJ3645,BP43-FJ3645-1,上腔静脉,Superior vena cava,FMA4720,598,1,0,0,,待医学审核
+FJ3482,BP43-FJ3482-1,左头臂静脉,Left brachiocephalic vein,FMA4761,748,1,0,0,,待医学审核
+FJ3485,BP43-FJ3485-1,左颈内静脉,Left internal jugular vein,FMA4762,280,1,0,0,此左侧源段止于颈下部，上段缺失。,待医学审核
+FJ3486,BP43-FJ3486-1,左锁骨下静脉,Left subclavian vein,FMA4763,434,1,0,0,,待医学审核
+FJ3926,BP43-FJ3926-1,左迷走神经干,Trunk of left vagus nerve,FMA18157,29372,1,0,0,独立源段。近端和远端范围待核。,待医学审核
+FJ4024,BP43-FJ4024-1,右迷走神经干,Trunk of right vagus nerve,FMA18151,24790,1,0,0,全程保留源面。包围框跨过中线，尾端归属和范围待核。,待医学审核
+FJ4157,BP43-FJ4157-1,左膈神经干（源段 FJ4157）,Trunk of left phrenic nerve,FMA65387,1106,1,0,0,,待医学审核
+FJ4279,BP43-FJ4279-1,左膈神经干（源段 FJ4279）,Trunk of left phrenic nerve,FMA65387,716,1,0,0,,待医学审核
+FJ4173,BP43-FJ4173-1,左耳大神经干,Trunk of left great auricular nerve,FMA65396,1258,1,0,0,,待医学审核
+FJ4221,BP43-FJ4221-1,左枕小神经,Left lesser occipital nerve,FMA65389,1262,1,0,0,,待医学审核
+FJ4244,BP43-FJ4244-1,左锁骨上神经,Left supraclavicular nerve,FMA65416,1698,1,0,0,,待医学审核
+FJ4257,BP43-FJ4257-1,左颈横神经,Left transverse cervical nerve,FMA55173,854,1,0,0,,待医学审核
+FJ4260,BP43-FJ4260-1,左第 1 颈神经,Left first cervical nerve,FMA6442,2166,1,0,0,,待医学审核
+FJ4261,BP43-FJ4261-1,左第 2 颈神经干,Trunk of left second cervical nerve,FMA7003,1100,1,0,0,,待医学审核
+FJ4262,BP43-FJ4262-1,左第 3 颈神经干,Trunk of left third cervical nerve,FMA7005,1364,1,0,0,,待医学审核
+FJ4263,BP43-FJ4263-1,左第 4 颈神经干,Trunk of left fourth cervical nerve,FMA7007,934,1,0,0,,待医学审核
+FJ4245,BP43-FJ4245-1,左第 1 胸神经干,Trunk of left first thoracic nerve,FMA7023,344,1,0,0,,待医学审核
+FJ4248,BP43-FJ4248-1,左第 2 胸神经干,Trunk of left second thoracic nerve,FMA7025,440,1,0,0,,待医学审核
+FJ4174,BP43-FJ4174-1,左第 1 肋间神经干,Trunk of left first intercostal nerve,FMA85332,774,1,0,0,,待医学审核
+FJ4178,BP43-FJ4178-1,左第 2 肋间神经干,Trunk of left second intercostal nerve,FMA85334,1132,1,0,0,,待医学审核
+FJ4159,BP43-FJ4159-1,左第 1 肋间神经前皮支（源段 FJ4159）,Anterior cutaneous branch of left first intercostal nerve,FMA8922,620,1,0,0,,待医学审核
+FJ4209,BP43-FJ4209-1,左第 1 肋间神经前皮支（源段 FJ4209）,Anterior cutaneous branch of left first intercostal nerve,FMA8922,776,1,0,0,,待医学审核
+FJ4163,BP43-FJ4163-1,左第 2 肋间神经前皮支（源段 FJ4163）,Anterior cutaneous branch of left second intercostal nerve,FMA6115,446,1,0,0,,待医学审核
+FJ4213,BP43-FJ4213-1,左第 2 肋间神经前皮支（源段 FJ4213）,Anterior cutaneous branch of left second intercostal nerve,FMA6115,824,1,0,0,,待医学审核
+FJ4185,BP43-FJ4185-1,左第 2 肋间臂神经,Left second intercostobrachial nerve,FMA65908,962,1,0,0,含两个分量，不能凭接触猜测哪一段属于目标神经。,待医学审核
+FJ4185,BP43-FJ4185-2,左第 2 肋间臂神经,Left second intercostobrachial nerve,FMA65908,606,1,0,0,含两个分量，不能凭接触猜测哪一段属于目标神经。,待医学审核
+FJ4197,BP43-FJ4197-1,左第 1 肋间神经外侧皮支,Lateral cutaneous branch of left first intercostal nerve,FMA6752,1188,1,0,0,,待医学审核
+FJ4264,BP43-FJ4264-1,左第 5 颈神经干,Trunk of left fifth cervical nerve,FMA24105,1926,1,0,0,,待医学审核
+FJ4265,BP43-FJ4265-1,左第 6 颈神经干,Trunk of left sixth cervical nerve,FMA7011,1106,1,0,0,,待医学审核
+FJ4266,BP43-FJ4266-1,左第 7 颈神经干,Trunk of left seventh cervical nerve,FMA7013,956,1,0,0,,待医学审核
+FJ4267,BP43-FJ4267-1,左第 8 颈神经干,Trunk of left eighth cervical nerve,FMA7015,970,1,0,0,,待医学审核
+FJ4290,BP43-FJ4290-1,左臂丛上干,Superior trunk of left brachial nerve plexus,FMA65362,428,1,0,0,神经股缺少独立网格，干和束接触仅作源面记录。,待医学审核
+FJ4276,BP43-FJ4276-1,左臂丛中干,Middle trunk of left brachial nerve plexus,FMA65366,350,1,0,0,神经股缺少独立网格，干和束接触仅作源面记录。,待医学审核
+FJ4273,BP43-FJ4273-1,左臂丛下干,Inferior trunk of left brachial nerve plexus,FMA65364,314,1,0,0,另有 2 个小片。第一胸神经干与本源段仍分离。,待医学审核
+FJ4273,BP43-FJ4273-2,左臂丛下干,Inferior trunk of left brachial nerve plexus,FMA65364,8,0,0,1,另有 2 个小片。第一胸神经干与本源段仍分离。,待医学审核
+FJ4273,BP43-FJ4273-3,左臂丛下干,Inferior trunk of left brachial nerve plexus,FMA65364,8,0,0,1,另有 2 个小片。第一胸神经干与本源段仍分离。,待医学审核
+FJ4274,BP43-FJ4274-1,左臂丛外侧束,Lateral cord of left brachial nerve plexus,FMA45239,348,1,0,0,,待医学审核
+FJ4275,BP43-FJ4275-1,左臂丛内侧束,Medial cord of left brachial nerve plexus,FMA45241,1700,1,0,0,另有 8 面非实体小片。源文件连通性待核。,待医学审核
+FJ4275,BP43-FJ4275-2,左臂丛内侧束,Medial cord of left brachial nerve plexus,FMA45241,8,0,0,1,另有 8 面非实体小片。源文件连通性待核。,待医学审核
+FJ4280,BP43-FJ4280-1,左臂丛后束,Posterior cord of left brachial nerve plexus,FMA45243,1130,1,0,0,,待医学审核
+FJ4222,BP43-FJ4222-1,左胸长神经干,Trunk of left long thoracic nerve,FMA79667,1560,1,0,0,,待医学审核
+FJ4223,BP43-FJ4223-1,左胸内侧神经,Left medial pectoral nerve,FMA65295,1070,1,0,0,含两个分量。到内侧束的直接间隔仍需复核。,待医学审核
+FJ4223,BP43-FJ4223-2,左胸内侧神经,Left medial pectoral nerve,FMA65295,1230,1,0,0,含两个分量。到内侧束的直接间隔仍需复核。,待医学审核
+FJ4241,BP43-FJ4241-1,左锁骨下肌神经干,Trunk of left subclavian nerve,FMA79671,488,1,0,0,,待医学审核
+FJ4242,BP43-FJ4242-1,左上肩胛下神经,Left superior subscapular nerve,FMA65306,916,1,0,0,,待医学审核
+FJ4256,BP43-FJ4256-1,左胸背神经,Left thoracodorsal nerve,FMA65292,2068,1,0,0,,待医学审核
+FJ4224,BP43-FJ4224-1,左正中神经,Left median nerve,FMA37068,4058,1,0,0,主干之外另有 314 面颈部孤片，单独保留，不能算作延伸。,待医学审核
+FJ4224,BP43-FJ4224-2,左正中神经,Left median nerve,FMA37068,314,1,0,1,主干之外另有 314 面颈部孤片，单独保留，不能算作延伸。,待医学审核
+FJ4258,BP43-FJ4258-1,左尺神经,Left ulnar nerve,FMA37321,4406,1,0,0,主干有源面。未找到可独立核实的完整手内分支。,待医学审核
+FJ4240,BP43-FJ4240-1,左桡神经（源段 FJ4240）,Left radial nerve,FMA37071,4472,1,0,0,另有两面零体积小片。与腋神经相交，须核对边界。,待医学审核
+FJ4240,BP43-FJ4240-2,左桡神经（源段 FJ4240）,Left radial nerve,FMA37071,2,0,0,1,另有两面零体积小片。与腋神经相交，须核对边界。,待医学审核
+FJ4172,BP43-FJ4172-1,左桡神经（源段 FJ4172）,Left radial nerve,FMA37071,576,1,0,0,与同名 FJ4240 相接，不能据此确认全程和每个终支。,待医学审核
+FJ4225,BP43-FJ4225-1,左肌皮神经,Left musculocutaneous nerve,FMA37066,3264,1,0,0,,待医学审核
+FJ4171,BP43-FJ4171-1,左腋神经（源段 FJ4171）,Left axillary nerve,FMA37074,654,1,0,0,与后束有明显缺口。与桡神经源面接触不能证明正确分支关系。,待医学审核
+FJ4243,BP43-FJ4243-1,左腋神经（源段 FJ4243）,Left axillary nerve,FMA37074,360,1,0,0,与同名 FJ4171 相接，近端走向仍不完整。,待医学审核
+FJ4158,BP43-FJ4158-1,左骨间前神经,Left anterior interosseous nerve,FMA65326,404,1,0,0,,待医学审核
+FJ2216,BP43-FJ2216-1,左腋动脉,Left axillary artery,FMA22656,1800,1,0,0,,待医学审核
+FJ2219,BP43-FJ2219-1,左肱动脉,Left brachial artery,FMA22692,3470,1,0,0,,待医学审核
+FJ2242,BP43-FJ2242-1,左桡动脉干,Trunk of left radial artery,FMA66626,7764,1,0,0,,待医学审核
+FJ2258,BP43-FJ2258-1,左尺动脉干,Trunk of left ulnar artery,FMA66624,7114,1,0,0,,待医学审核
+FJ2268,BP43-FJ2268-1,右腋动脉,Right axillary artery,FMA22655,1826,1,0,0,,待医学审核
+FJ2217,BP43-FJ2217-1,左腋静脉,Left axillary vein,FMA13331,2110,1,0,0,,待医学审核
+FJ2218,BP43-FJ2218-1,左贵要静脉,Left basilic vein,FMA22910,18338,1,0,0,,待医学审核
+FJ2220,BP43-FJ2220-1,左头静脉,Left cephalic vein,FMA13326,22874,1,0,0,,待医学审核
+FJ4268,BP43-FJ4268-1,左桡神经至中指的内侧指背支,Medial dorsal digital branch of left radial nerve to left middle finger,FMA44997,782,1,0,0,,待医学审核
+FJ4270,BP43-FJ4270-1,左桡神经第 1 指背支,First dorsal digital branch of left radial nerve,FMA44979,582,1,0,0,整组含 3 个分量。不可将不同分量的相邻关系合计为连续通路。,待医学审核
+FJ4270,BP43-FJ4270-2,左桡神经第 1 指背支,First dorsal digital branch of left radial nerve,FMA44979,410,1,0,0,整组含 3 个分量。不可将不同分量的相邻关系合计为连续通路。,待医学审核
+FJ4270,BP43-FJ4270-3,左桡神经第 1 指背支,First dorsal digital branch of left radial nerve,FMA44979,322,1,0,0,整组含 3 个分量。不可将不同分量的相邻关系合计为连续通路。,待医学审核
+FJ4271,BP43-FJ4271-1,左桡神经至示指内侧的指背支,Dorsal digital branch of left radial nerve to medial side of left index finger,FMA44986,466,1,0,0,与已收录桡神经主干有明显间隔。,待医学审核
+FJ4281,BP43-FJ4281-1,左正中神经至拇指的外侧指掌侧固有支,Lateral proper palmar digital branch of left median nerve to left thumb,FMA65338,670,1,0,0,,待医学审核
+FJ4282,BP43-FJ4282-1,左正中神经至示指的内侧指掌侧固有支,Medial proper palmar digital branch of left median nerve to left index finger,FMA65344,762,1,0,0,,待医学审核
+FJ4283,BP43-FJ4283-1,左正中神经至中指的内侧指掌侧固有支,Medial proper palmar digital branch of left median nerve to left middle finger,FMA65348,668,1,0,0,,待医学审核
+FJ4284,BP43-FJ4284-1,左正中神经至示指的外侧指掌侧固有支,Lateral proper palmar digital branch of left median nerve to left index finger,FMA65342,640,1,0,0,,待医学审核
+FJ4286,BP43-FJ4286-1,左正中神经至环指的外侧指掌侧固有支,Lateral proper palmar digital branch of left median nerve to left ring finger,FMA44871,694,1,0,0,与已收录正中神经主干有明显间隔。,待医学审核
+FJ4287,BP43-FJ4287-1,左正中神经至拇指的内侧指掌侧固有支,Medial proper palmar digital branch of left median nerve to left thumb,FMA65340,366,1,0,0,与已收录正中神经主干有明显间隔。,待医学审核
+FJ2227,BP43-FJ2227-1,左掌深弓,Left deep palmar arch,FMA22840,1764,1,0,0,,待医学审核
+FJ2229,BP43-FJ2229-1,左掌深静脉弓,Left deep palmar venous arch,FMA22913,1940,1,0,0,,待医学审核
+FJ2249,BP43-FJ2249-1,左掌浅静脉弓,Left superficial palmar venous arch,FMA22916,2424,1,0,0,,待医学审核
+FJ3309,BP43-FJ3309-1,枕骨,Occipital bone,FMA52735,12450,1,0,0,,待医学审核
+FJ3176,BP43-FJ3176-1,寰椎,Atlas,FMA12519,2094,1,0,0,,待医学审核
+FJ3177,BP43-FJ3177-1,枢椎,Axis,FMA12520,2288,1,0,0,,待医学审核
+FJ3161,BP43-FJ3161-1,第 3 颈椎,Third cervical vertebra,FMA12521,2030,1,0,0,,待医学审核
+FJ3164,BP43-FJ3164-1,第 4 颈椎,Fourth cervical vertebra,FMA12522,2410,1,0,0,,待医学审核
+FJ3167,BP43-FJ3167-1,第 5 颈椎,Fifth cervical vertebra,FMA12523,2196,1,0,0,,待医学审核
+FJ3170,BP43-FJ3170-1,第 6 颈椎,Sixth cervical vertebra,FMA12524,2374,1,0,0,,待医学审核
+FJ3172,BP43-FJ3172-1,第 7 颈椎,Seventh cervical vertebra,FMA12525,1820,1,0,0,,待医学审核
+FJ3201,BP43-FJ3201-1,舌骨,Hyoid bone,FMA52749,1196,1,0,0,,待医学审核
+FJ3158,BP43-FJ3158-1,第 1 胸椎,First thoracic vertebra,FMA9165,1700,1,0,0,,待医学审核
+FJ3160,BP43-FJ3160-1,第 2 胸椎,Second thoracic vertebra,FMA9187,1938,1,0,0,,待医学审核
+FJ3228,BP43-FJ3228-1,左第 1 肋骨,Left first rib,FMA7987,3276,1,0,0,,待医学审核
+FJ3229,BP43-FJ3229-1,左第 2 肋骨,Left second rib,FMA8012,5594,1,0,0,,待医学审核
+FJ3334,BP43-FJ3334-1,右第 1 肋骨,Right first rib,FMA7857,3276,1,0,0,,待医学审核
+FJ3336,BP43-FJ3336-1,右第 2 肋骨,Right second rib,FMA7882,5594,1,0,0,,待医学审核
+FJ3290,BP43-FJ3290-1,胸骨柄,Manubrium,FMA7486,2546,1,0,0,,待医学审核
+FJ3237,BP43-FJ3237-1,左锁骨,Left clavicle,FMA13323,1176,1,0,0,,待医学审核
+FJ3362,BP43-FJ3362-1,右锁骨,Right clavicle,FMA13322,1146,1,0,0,,待医学审核
+FJ3279,BP43-FJ3279-1,左肩胛骨,Left scapula,FMA13396,28106,1,0,0,,待医学审核
+FJ3262,BP43-FJ3262-1,左肱骨,Left humerus,FMA23131,3844,1,0,0,,待医学审核
+FJ3277,BP43-FJ3277-1,左桡骨,Left radius,FMA23465,632,1,0,0,,待医学审核
+FJ3286,BP43-FJ3286-1,左尺骨,Left ulna,FMA23468,824,1,0,0,,待医学审核
+FJ3240,BP43-FJ3240-1,左第 1 掌骨,Left first metacarpal bone,FMA24465,578,1,0,0,,待医学审核
+FJ3243,BP43-FJ3243-1,左第 2 掌骨,Left second metacarpal bone,FMA24467,774,1,0,0,,待医学审核
+FJ3246,BP43-FJ3246-1,左第 3 掌骨,Left third metacarpal bone,FMA24469,708,1,0,0,,待医学审核
+FJ3249,BP43-FJ3249-1,左第 4 掌骨,Left fourth metacarpal bone,FMA24471,528,1,0,0,,待医学审核
+FJ3252,BP43-FJ3252-1,左第 5 掌骨,Left fifth metacarpal bone,FMA24473,500,1,0,0,,待医学审核
+FJ3257,BP43-FJ3257-1,左头状骨,Left capitate,FMA24447,402,1,0,0,,待医学审核
+FJ3261,BP43-FJ3261-1,左钩骨,Left hamate,FMA24449,452,1,0,0,,待医学审核
+FJ3268,BP43-FJ3268-1,左月骨,Left lunate,FMA24438,314,1,0,0,,待医学审核
+FJ3276,BP43-FJ3276-1,左豌豆骨,Left pisiform,FMA24442,210,1,0,0,,待医学审核
+FJ3278,BP43-FJ3278-1,左手舟骨,Left scaphoid,FMA24436,312,1,0,0,,待医学审核
+FJ3283,BP43-FJ3283-1,左大多角骨,Left trapezium,FMA24444,356,1,0,0,,待医学审核
+FJ3284,BP43-FJ3284-1,左小多角骨,Left trapezoid,FMA24445,398,1,0,0,,待医学审核
+FJ3285,BP43-FJ3285-1,左三角骨,Left triquetral,FMA24440,304,1,0,0,,待医学审核
+FJ3183,BP43-FJ3183-1,左示指远节指骨,Distal phalanx of left index finger,FMA23953,328,1,0,0,,待医学审核
+FJ3184,BP43-FJ3184-1,左小指远节指骨,Distal phalanx of left little finger,FMA23959,198,1,0,0,,待医学审核
+FJ3186,BP43-FJ3186-1,左中指远节指骨,Distal phalanx of left middle finger,FMA23955,266,1,0,0,,待医学审核
+FJ3187,BP43-FJ3187-1,左环指远节指骨,Distal phalanx of left ring finger,FMA23957,196,1,0,0,,待医学审核
+FJ3188,BP43-FJ3188-1,左拇指远节指骨,Distal phalanx of left thumb,FMA23951,268,1,0,0,另有两面零体积小片。,待医学审核
+FJ3188,BP43-FJ3188-2,左拇指远节指骨,Distal phalanx of left thumb,FMA23951,2,0,0,1,另有两面零体积小片。,待医学审核
+FJ3291,BP43-FJ3291-1,左环指中节指骨,Middle phalanx of left ring finger,FMA23942,340,1,0,0,,待医学审核
+FJ3296,BP43-FJ3296-1,左示指中节指骨,Middle phalanx of left index finger,FMA23938,306,1,0,0,,待医学审核
+FJ3297,BP43-FJ3297-1,左小指中节指骨,Middle phalanx of left little finger,FMA23944,254,1,0,0,,待医学审核
+FJ3299,BP43-FJ3299-1,左中指中节指骨,Middle phalanx of left middle finger,FMA23940,384,1,0,0,,待医学审核
+FJ3313,BP43-FJ3313-1,左示指近节指骨,Proximal phalanx of left index finger,FMA71915,392,1,0,0,,待医学审核
+FJ3314,BP43-FJ3314-1,左小指近节指骨,Proximal phalanx of left little finger,FMA66791,274,1,0,0,,待医学审核
+FJ3316,BP43-FJ3316-1,左中指近节指骨,Proximal phalanx of left middle finger,FMA71908,460,1,0,0,,待医学审核
+FJ3317,BP43-FJ3317-1,左环指近节指骨,Proximal phalanx of left ring finger,FMA71916,376,1,0,0,,待医学审核
+FJ3318,BP43-FJ3318-1,左拇指近节指骨,Proximal phalanx of left thumb,FMA65470,346,1,0,0,,待医学审核
+FJ4269,BP43-FJ4269-1,桡神经第 1 指背支（侧别待核）,First dorsal digital branch of radial nerve,FMA44977,644,1,0,0,名称未注明侧别。与带侧别的同类源段隔离。,待医学审核
+FJ4278,BP43-FJ4278-1,桡神经至示指的外侧指背支（侧别待核）,Lateral dorsal digital branch of radial nerve to index finger,FMA44984,604,1,0,0,名称未注明侧别，单独复核，未接到任何一侧。,待医学审核
+FJ4285,BP43-FJ4285-1,正中神经至中指的外侧指掌侧固有支（侧别待核）,Lateral proper palmar digital branch of median nerve to middle finger,FMA44867,516,1,0,0,名称未注明侧别，单独复核，未接到任何一侧。,待医学审核
+FJ3417,BP43-FJ3417-1,头臂干（对照源段）,Trunk of brachiocephalic artery,FMA69316,262,1,0,0,独立对照源段，不与另一表示叠加。,待医学审核
+FJ3564,BP43-FJ3564-1,右颈总动脉干（对照源段）,Trunk of right common carotid artery,FMA69325,884,1,0,0,独立对照源段，不与另一表示叠加。,待医学审核
+FJ1682,BP43-FJ1682-1,右颈内动脉干（对照源段）,Trunk of right internal carotid artery,FMA75866,1272,1,0,0,独立对照源段，不与另一表示叠加。,待医学审核
+FJ3579,BP43-FJ3579-1,右锁骨下动脉干（对照源段）,Trunk of right subclavian artery,FMA69318,452,1,0,0,独立对照源段，不与另一表示叠加。,待医学审核
+FJ1725,BP43-FJ1725-1,右椎动脉干（对照源段）,Trunk of right vertebral artery,FMA76261,800,1,0,0,独立对照源段，不与另一表示叠加。,待医学审核
+FJ3583,BP43-FJ3583-1,右头臂静脉干（对照源段）,Trunk of right brachiocephalic vein,FMA66647,546,1,0,0,独立对照源段，不与另一表示叠加。,待医学审核
+FJ3585,BP43-FJ3585-1,右颈内静脉（对照源段）,Right internal jugular vein,FMA4754,226,1,0,0,独立对照源段，不与另一表示叠加。,待医学审核
+FJ3587,BP43-FJ3587-1,右锁骨下静脉（对照源段）,Right subclavian vein,FMA4755,368,1,0,0,独立对照源段，不与另一表示叠加。,待医学审核
+FJ1935,BP43-FJ1935-1,右最上肋间动脉,Right superior intercostal artery,FMA5042,184,1,0,0,,待医学审核
+FJ1937,BP43-FJ1937-1,右胸廓内动脉干,Trunk of right internal thoracic artery,FMA76303,3546,1,0,0,,待医学审核
+FJ1939,BP43-FJ1939-1,右第 1 肋间后动脉,Right first posterior intercostal artery,FMA66242,1508,1,0,0,,待医学审核
+FJ1950,BP43-FJ1950-1,右第 2 肋间后动脉,Right second posterior intercostal artery,FMA5041,2656,1,0,0,,待医学审核
+FJ1961,BP43-FJ1961-1,肋间后动脉群（源段 FJ1961）,Set of posterior intercostal arteries,FMA63822,4932,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1961,BP43-FJ1961-2,肋间后动脉群（源段 FJ1961）,Set of posterior intercostal arteries,FMA63822,4636,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1961,BP43-FJ1961-3,肋间后动脉群（源段 FJ1961）,Set of posterior intercostal arteries,FMA63822,4492,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1961,BP43-FJ1961-4,肋间后动脉群（源段 FJ1961）,Set of posterior intercostal arteries,FMA63822,4536,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1961,BP43-FJ1961-5,肋间后动脉群（源段 FJ1961）,Set of posterior intercostal arteries,FMA63822,4360,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1961,BP43-FJ1961-6,肋间后动脉群（源段 FJ1961）,Set of posterior intercostal arteries,FMA63822,4210,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1961,BP43-FJ1961-7,肋间后动脉群（源段 FJ1961）,Set of posterior intercostal arteries,FMA63822,4508,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1961,BP43-FJ1961-8,肋间后动脉群（源段 FJ1961）,Set of posterior intercostal arteries,FMA63822,3666,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1961,BP43-FJ1961-9,肋间后动脉群（源段 FJ1961）,Set of posterior intercostal arteries,FMA63822,2624,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1970,BP43-FJ1970-1,左最上肋间动脉,Left superior intercostal artery,FMA4088,206,1,0,0,,待医学审核
+FJ1972,BP43-FJ1972-1,左胸廓内动脉干,Trunk of left internal thoracic artery,FMA76304,3642,1,0,0,,待医学审核
+FJ1973,BP43-FJ1973-1,左第 1 肋间后动脉,Left first posterior intercostal artery,FMA66243,1538,1,0,0,,待医学审核
+FJ1974,BP43-FJ1974-1,左第 2 肋间后动脉,Left second posterior intercostal artery,FMA4112,2724,1,0,0,,待医学审核
+FJ1975,BP43-FJ1975-1,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,4418,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-2,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,4196,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-3,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,3934,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-4,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,4560,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-5,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,3882,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-6,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,3850,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-7,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,4408,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-8,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,3468,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-9,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,2324,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-10,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,2,0,0,1,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-11,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,2,0,0,1,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-12,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,2,0,0,1,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-13,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,2,0,0,1,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1975,BP43-FJ1975-14,肋间后动脉群（源段 FJ1975）,Set of posterior intercostal arteries,FMA63822,2,0,0,1,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-1,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,4346,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-2,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,3978,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-3,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,4182,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-4,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,4120,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-5,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,5030,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-6,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,3954,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-7,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,3384,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-8,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,3590,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-9,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,3344,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-10,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,1936,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-11,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,8,1,0,1,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1985,BP43-FJ1985-12,肋间前静脉群（源段 FJ1985）,Set of anterior intercostal veins,FMA70839,2,0,0,1,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1986,BP43-FJ1986-1,左上肋间静脉,Left superior intercostal vein,FMA4797,786,1,0,0,,待医学审核
+FJ1991,BP43-FJ1991-1,右上肋间静脉,Right superior intercostal vein,FMA4877,1094,1,0,0,,待医学审核
+FJ1993,BP43-FJ1993-1,右胸廓内静脉,Right internal thoracic vein,FMA4758,3038,1,0,0,,待医学审核
+FJ1994,BP43-FJ1994-1,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,4666,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1994,BP43-FJ1994-2,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,4280,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1994,BP43-FJ1994-3,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,4574,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1994,BP43-FJ1994-4,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,3970,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1994,BP43-FJ1994-5,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,4994,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1994,BP43-FJ1994-6,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,3774,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1994,BP43-FJ1994-7,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,3640,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1994,BP43-FJ1994-8,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,3470,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1994,BP43-FJ1994-9,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,3250,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ1994,BP43-FJ1994-10,肋间前静脉群（源段 FJ1994）,Set of anterior intercostal veins,FMA70839,2196,1,0,0,源名称为集合，不按方位猜测侧别或将各段指派给具体肋间隙。,待医学审核
+FJ2224,BP43-FJ2224-1,左肋颈干,Left costocervical trunk,FMA4086,242,1,0,0,,待医学审核
+FJ2276,BP43-FJ2276-1,右肋颈干,Right costocervical trunk,FMA5039,244,1,0,0,,待医学审核
+FJ3416,BP43-FJ3416-1,奇静脉,Azygos vein,FMA4838,18260,1,0,0,,待医学审核
+FJ3434,BP43-FJ3434-1,半奇静脉,Hemiazygos vein,FMA4944,4266,1,0,0,,待医学审核
+FJ1981,BP43-FJ1981-1,副半奇静脉,Accessory hemiazygos vein,FMA5011,4532,1,0,0,,待医学审核
+FJ3923,BP43-FJ3923-1,左喉返神经干,Trunk of left recurrent laryngeal nerve,FMA80695,4420,1,0,0,原文件含两个分量。588 面的分量全在右侧，单独展示、侧别待核，不连入任何神经。,待医学审核
+FJ3923,BP43-FJ3923-2,左喉返神经干,Trunk of left recurrent laryngeal nerve,FMA80695,588,1,0,1,原文件含两个分量。588 面的分量全在右侧，单独展示、侧别待核，不连入任何神经。,待医学审核
+FJ4021,BP43-FJ4021-1,右喉返神经干,Trunk of right recurrent laryngeal nerve,FMA80694,2596,1,0,0,,待医学审核
+FJ2225,BP43-FJ2225-1,左肱深动脉,Left deep brachial artery,FMA22697,2506,1,0,0,,待医学审核
+FJ2228,BP43-FJ2228-1,左手背静脉网,Dorsal venous network of left hand,FMA62507,4304,1,0,0,,待医学审核
+FJ2231,BP43-FJ2231-1,左桡动脉腕背支,Dorsal carpal branch of left radial artery,FMA22773,320,1,0,0,,待医学审核
+FJ2234,BP43-FJ2234-1,左前臂正中静脉,Left median antebrachial vein,FMA22969,5314,1,0,0,,待医学审核
+FJ2235,BP43-FJ2235-1,左肘正中静脉,Left median cubital vein,FMA22965,2502,1,0,0,,待医学审核
+FJ2236,BP43-FJ2236-1,左尺动脉腕背支,Left dorsal carpal branch of ulnar artery,FMA22822,724,1,0,0,,待医学审核
+FJ2244,BP43-FJ2244-1,左桡静脉,Left radial vein,FMA22949,4932,1,0,0,,待医学审核
+FJ2248,BP43-FJ2248-1,左掌浅弓,Left superficial palmar arterial arch,FMA22837,2956,1,0,0,,待医学审核
+FJ2260,BP43-FJ2260-1,左尺静脉,Left ulnar vein,FMA22952,5918,1,0,0,,待医学审核
+FJ2269,BP43-FJ2269-1,右腋静脉,Right axillary vein,FMA13330,2146,1,0,0,,待医学审核
+FJ2270,BP43-FJ2270-1,右贵要静脉,Right basilic vein,FMA22909,18150,1,0,0,,待医学审核
+FJ2271,BP43-FJ2271-1,右肱动脉,Right brachial artery,FMA22691,3112,1,0,0,,待医学审核
+FJ2272,BP43-FJ2272-1,右头静脉,Right cephalic vein,FMA13325,22622,1,0,0,,待医学审核
+FJ2275,BP43-FJ2275-1,右骨间总动脉（4.0 同形对照）,Right brachial artery,FMA22691,430,1,0,0,4.3 头信息采用右肱动脉的整体 part_of 名，单段 is_a 编号另列。中文参照 4.0 同文件编号且顶点与有向面逐项相同的分段，仍待医学审核。,待医学审核
+FJ2277,BP43-FJ2277-1,右肱深动脉,Right deep brachial artery,FMA22696,2346,1,0,0,,待医学审核
+FJ2279,BP43-FJ2279-1,右掌深弓,Right deep palmar arch,FMA22839,1736,1,0,0,,待医学审核
+FJ2280,BP43-FJ2280-1,右手背静脉网,Dorsal venous network of right hand,FMA62506,4330,1,0,0,,待医学审核
+FJ2281,BP43-FJ2281-1,右掌深静脉弓,Right deep palmar venous arch,FMA22912,1942,1,0,0,,待医学审核
+FJ2283,BP43-FJ2283-1,右桡动脉腕背支,Dorsal carpal branch of right radial artery,FMA22772,312,1,0,0,,待医学审核
+FJ2286,BP43-FJ2286-1,右前臂正中静脉,Right median antebrachial vein,FMA22968,5386,1,0,0,,待医学审核
+FJ2287,BP43-FJ2287-1,右肘正中静脉,Right median cubital vein,FMA22964,2502,1,0,0,,待医学审核
+FJ2288,BP43-FJ2288-1,右尺动脉腕背支,Right dorsal carpal branch of ulnar artery,FMA22821,730,1,0,0,,待医学审核
+FJ2294,BP43-FJ2294-1,右桡动脉（4.0 同形对照）,Right brachial artery,FMA22691,7472,1,0,0,4.3 头信息采用右肱动脉的整体 part_of 名，单段 is_a 编号另列。中文参照 4.0 同文件编号且顶点与有向面逐项相同的分段，仍待医学审核。,待医学审核
+FJ2296,BP43-FJ2296-1,右桡静脉,Right radial vein,FMA22948,5282,1,0,0,,待医学审核
+FJ2300,BP43-FJ2300-1,右掌浅弓,Right superficial palmar arterial arch,FMA22835,3008,1,0,0,,待医学审核
+FJ2301,BP43-FJ2301-1,右掌浅静脉弓,Right superficial palmar venous arch,FMA22915,2434,1,0,0,,待医学审核
+FJ2310,BP43-FJ2310-1,右尺动脉（4.0 同形对照）,Right brachial artery,FMA22691,6876,1,0,0,4.3 头信息采用右肱动脉的整体 part_of 名，单段 is_a 编号另列。中文参照 4.0 同文件编号且顶点与有向面逐项相同的分段，仍待医学审核。,待医学审核
+FJ2312,BP43-FJ2312-1,右尺静脉,Right ulnar vein,FMA22951,6076,1,0,0,,待医学审核
+FJ2313,BP43-FJ2313-1,左肱内侧静脉,Left medial brachial vein,FMA22936,2852,1,0,0,,待医学审核
+FJ2341,BP43-FJ2341-1,右肱内侧静脉,Right medial brachial vein,FMA22935,2570,1,0,0,,待医学审核
+FJ2223,BP43-FJ2223-1,左骨间总动脉干,Trunk of left common interosseous artery,FMA76470,436,1,0,0,,待医学审核
+FJ3413,BP43-FJ3413-1,升主动脉,Ascending aorta,FMA3736,396,1,0,0,,待医学审核
+FJ3427,BP43-FJ3427-1,降主动脉,Descending aorta,FMA3784,4562,1,0,0,,待医学审核
+FJ2209,BP43-FJ2209-1,右甲状腺下动脉,Right inferior thyroid artery,FMA10697,482,1,0,0,,待医学审核
+FJ2210,BP43-FJ2210-1,左甲状腺下动脉,Left inferior thyroid artery,FMA10680,480,1,0,0,,待医学审核
+FJ3153,BP43-FJ3153-1,剑突,Xiphoid process,FMA7488,922,1,0,0,,待医学审核
+FJ3154,BP43-FJ3154-1,第 10 胸椎,Tenth thoracic vertebra,FMA10037,2790,1,0,0,,待医学审核
+FJ3155,BP43-FJ3155-1,第 11 胸椎,Eleventh thoracic vertebra,FMA10059,2674,1,0,0,,待医学审核
+FJ3156,BP43-FJ3156-1,第 12 胸椎,Twelfth thoracic vertebra,FMA10081,2772,1,0,0,,待医学审核
+FJ3163,BP43-FJ3163-1,第 3 胸椎,Third thoracic vertebra,FMA9209,2038,1,0,0,,待医学审核
+FJ3166,BP43-FJ3166-1,第 4 胸椎,Fourth thoracic vertebra,FMA9248,2066,1,0,0,,待医学审核
+FJ3169,BP43-FJ3169-1,第 5 胸椎,Fifth thoracic vertebra,FMA9922,2280,1,0,0,,待医学审核
+FJ3171,BP43-FJ3171-1,第 6 胸椎,Sixth thoracic vertebra,FMA9945,2248,1,0,0,,待医学审核
+FJ3173,BP43-FJ3173-1,第 7 胸椎,Seventh thoracic vertebra,FMA9968,2574,1,0,0,,待医学审核
+FJ3174,BP43-FJ3174-1,第 8 胸椎,Eighth thoracic vertebra,FMA9991,2424,1,0,0,,待医学审核
+FJ3175,BP43-FJ3175-1,第 9 胸椎,Ninth thoracic vertebra,FMA10014,2586,1,0,0,,待医学审核
+FJ3225,BP43-FJ3225-1,左第 10 肋骨,Left tenth rib,FMA8472,6826,1,0,0,,待医学审核
+FJ3226,BP43-FJ3226-1,左第 11 肋骨,Left eleventh rib,FMA8532,4866,1,0,0,,待医学审核
+FJ3227,BP43-FJ3227-1,左第 12 肋骨,Left twelfth rib,FMA8534,2818,1,0,0,,待医学审核
+FJ3230,BP43-FJ3230-1,左第 3 肋骨,Left third rib,FMA8039,7254,1,0,0,,待医学审核
+FJ3231,BP43-FJ3231-1,左第 4 肋骨,Left fourth rib,FMA8148,8850,1,0,0,,待医学审核
+FJ3232,BP43-FJ3232-1,左第 5 肋骨,Left fifth rib,FMA8093,9710,1,0,0,,待医学审核
+FJ3233,BP43-FJ3233-1,左第 6 肋骨,Left sixth rib,FMA8202,10264,1,0,0,,待医学审核
+FJ3234,BP43-FJ3234-1,左第 7 肋骨,Left seventh rib,FMA8256,10032,1,0,0,,待医学审核
+FJ3235,BP43-FJ3235-1,左第 8 肋骨,Left eighth rib,FMA8310,8336,1,0,0,,待医学审核
+FJ3236,BP43-FJ3236-1,左第 9 肋骨,Left ninth rib,FMA8391,7576,1,0,0,,待医学审核
+FJ3330,BP43-FJ3330-1,右第 10 肋骨,Right tenth rib,FMA8445,6820,1,0,0,,待医学审核
+FJ3331,BP43-FJ3331-1,右第 11 肋骨,Right eleventh rib,FMA8531,4866,1,0,0,,待医学审核
+FJ3332,BP43-FJ3332-1,右第 12 肋骨,Right twelfth rib,FMA8533,2818,1,0,0,,待医学审核
+FJ3338,BP43-FJ3338-1,右第 3 肋骨,Right third rib,FMA7909,7254,1,0,0,,待医学审核
+FJ3340,BP43-FJ3340-1,右第 4 肋骨,Right fourth rib,FMA7957,8832,1,0,0,,待医学审核
+FJ3342,BP43-FJ3342-1,右第 5 肋骨,Right fifth rib,FMA8066,9710,1,0,0,,待医学审核
+FJ3344,BP43-FJ3344-1,右第 6 肋骨,Right sixth rib,FMA8175,10246,1,0,0,,待医学审核
+FJ3346,BP43-FJ3346-1,右第 7 肋骨,Right seventh rib,FMA8229,10032,1,0,0,,待医学审核
+FJ3347,BP43-FJ3347-1,右第 8 肋骨,Right eighth rib,FMA8283,8336,1,0,0,,待医学审核
+FJ3348,BP43-FJ3348-1,右第 9 肋骨,Right ninth rib,FMA8364,7576,1,0,0,,待医学审核
+FJ3349,BP43-FJ3349-1,右桡骨,Right radius,FMA23464,672,1,0,0,,待医学审核
+FJ3350,BP43-FJ3350-1,右第 1 掌骨,Right first metacarpal bone,FMA24464,566,1,0,0,,待医学审核
+FJ3352,BP43-FJ3352-1,右第 2 掌骨,Right second metacarpal bone,FMA24466,748,1,0,0,,待医学审核
+FJ3354,BP43-FJ3354-1,右第 3 掌骨,Right third metacarpal bone,FMA24468,702,1,0,0,,待医学审核
+FJ3356,BP43-FJ3356-1,右第 4 掌骨,Right fourth metacarpal bone,FMA24470,536,1,0,0,,待医学审核
+FJ3358,BP43-FJ3358-1,右第 5 掌骨,Right fifth metacarpal bone,FMA24472,506,1,0,0,,待医学审核
+FJ3361,BP43-FJ3361-1,右头状骨,Right capitate,FMA24446,428,1,0,0,,待医学审核
+FJ3367,BP43-FJ3367-1,右钩骨,Right hamate,FMA24448,522,1,0,0,,待医学审核
+FJ3368,BP43-FJ3368-1,右肱骨,Right humerus,FMA23130,3784,1,0,0,,待医学审核
+FJ3374,BP43-FJ3374-1,右月骨,Right lunate,FMA24437,332,1,0,0,,待医学审核
+FJ3382,BP43-FJ3382-1,右豌豆骨,Right pisiform,FMA24441,190,1,0,0,,待医学审核
+FJ3383,BP43-FJ3383-1,右手舟骨,Right scaphoid,FMA24435,322,1,0,0,,待医学审核
+FJ3384,BP43-FJ3384-1,右肩胛骨,Right scapula,FMA13395,26172,1,0,0,,待医学审核
+FJ3388,BP43-FJ3388-1,右大多角骨,Right trapezium,FMA24443,434,1,0,0,,待医学审核
+FJ3389,BP43-FJ3389-1,右小多角骨,Right trapezoid,FMA23725,360,1,0,0,,待医学审核
+FJ3390,BP43-FJ3390-1,右三角骨,Right triquetral,FMA24439,170,1,0,0,,待医学审核
+FJ3391,BP43-FJ3391-1,右尺骨,Right ulna,FMA23467,834,1,0,0,,待医学审核
+FJ3891,BP43-FJ3891-1,右展神经,Right abducens nerve,FMA50886,1090,1,0,0,,待医学审核
+FJ3927,BP43-FJ3927-1,左展神经,Left abducens nerve,FMA50887,1146,1,0,0,,待医学审核
+FJ3928,BP43-FJ3928-1,左副神经干,Trunk of left accessory nerve,FMA81015,8018,1,0,0,,待医学审核
+FJ4025,BP43-FJ4025-1,右副神经干,Trunk of right accessory nerve,FMA81014,7822,1,0,0,,待医学审核
+FJ3941,BP43-FJ3941-1,左舌下神经干,Trunk of left hypoglossal nerve,FMA80483,1682,1,0,0,,待医学审核
+FJ4027,BP43-FJ4027-1,右舌下神经干,Trunk of right hypoglossal nerve,FMA80482,4878,1,0,0,,待医学审核
+FJ3939,BP43-FJ3939-1,左舌咽神经（源段 FJ3939）,Left glossopharyngeal nerve,FMA50894,7100,1,0,0,只显示左侧源段。另一同名 FJ3901 位于模型右侧，已隔离，不能认定是右舌咽神经。,待医学审核
+FJ3894,BP43-FJ3894-1,右前庭蜗神经,Right vestibulocochlear nerve,FMA50890,1672,1,0,0,,待医学审核
+FJ3932,BP43-FJ3932-1,左前庭蜗神经,Left vestibulocochlear nerve,FMA50891,1714,1,0,0,,待医学审核
+FJ3968,BP43-FJ3968-1,左动眼神经干,Trunk of left oculomotor nerve,FMA65426,648,1,0,0,,待医学审核
+FJ4033,BP43-FJ4033-1,右动眼神经干（源段 FJ4033）,Trunk of right oculomotor nerve,FMA65425,648,1,0,0,只显示近端源段。同名 FJ4034 位于眶内，主干与分支边界不明，另列待核。,待医学审核
+FJ3981,BP43-FJ3981-1,左滑车神经,Left trochlear nerve,FMA50882,4856,1,0,0,,待医学审核
+FJ4039,BP43-FJ4039-1,右滑车神经,Right trochlear nerve,FMA50881,4826,1,0,0,,待医学审核
+FJ3980,BP43-FJ3980-1,左三叉神经干,Trunk of left trigeminal nerve,FMA65424,246,1,0,0,,待医学审核
+FJ4038,BP43-FJ4038-1,右三叉神经干,Trunk of right trigeminal nerve,FMA65423,244,1,0,0,,待医学审核
+FJ3899,BP43-FJ3899-1,右面神经干,Trunk of right facial nerve,FMA65421,4672,1,0,0,,待医学审核
+FJ3938,BP43-FJ3938-1,左面神经干,Trunk of left facial nerve,FMA65422,4790,1,0,0,,待医学审核
+FJ3921,BP43-FJ3921-1,左眼神经,Left ophthalmic nerve,FMA52623,1000,1,0,0,,待医学审核
+FJ4019,BP43-FJ4019-1,右眼神经,Right ophthalmic nerve,FMA52622,994,1,0,0,,待医学审核
+FJ3954,BP43-FJ3954-1,左上颌神经干,Trunk of left maxillary nerve,FMA80595,1360,1,0,0,,待医学审核
+FJ3988,BP43-FJ3988-1,右上颌神经干,Trunk of right maxillary nerve,FMA80594,1336,1,0,0,,待医学审核
+FJ3951,BP43-FJ3951-1,左下颌神经,Left mandibular nerve,FMA52998,668,1,0,0,,待医学审核
+FJ3985,BP43-FJ3985-1,右下颌神经,Right mandibular nerve,FMA52997,656,1,0,0,,待医学审核
+FJ3898,BP43-FJ3898-1,右面神经颈支,Cervical branch of right facial nerve,FMA53398,2840,1,0,0,,待医学审核
+FJ3936,BP43-FJ3936-1,左面神经颈支,Cervical branch of left facial nerve,FMA53399,2912,1,0,0,,待医学审核
+FJ3896,BP43-FJ3896-1,右面神经颊支,Buccal branch of right facial nerve,FMA53311,4180,1,0,0,,待医学审核
+FJ3934,BP43-FJ3934-1,左面神经颊支,Buccal branch of left facial nerve,FMA53312,4284,1,0,0,,待医学审核
+FJ3952,BP43-FJ3952-1,左面神经下颌缘支,Marginal mandibular branch of left facial nerve,FMA53367,4052,1,0,0,,待医学审核
+FJ3986,BP43-FJ3986-1,右面神经下颌缘支,Marginal mandibular branch of right facial nerve,FMA53366,3952,1,0,0,,待医学审核
+FJ3979,BP43-FJ3979-1,左面神经颞支干,Trunk of temporal branch of left facial nerve,FMA80828,5466,1,0,0,,待医学审核
+FJ4040,BP43-FJ4040-1,右面神经颞支干,Trunk of temporal branch of right facial nerve,FMA80827,5332,1,0,0,,待医学审核
+FJ3982,BP43-FJ3982-1,左面神经颧支干,Trunk of zygomatic branch of left facial nerve,FMA80847,4126,1,0,0,,待医学审核
+FJ4041,BP43-FJ4041-1,右面神经颧支干,Trunk of zygomatic branch of right facial nerve,FMA80846,4026,1,0,0,,待医学审核
+FJ3973,BP43-FJ3973-1,左耳后神经干,Trunk of left posterior auricular nerve,FMA80806,3328,1,0,0,,待医学审核
+FJ4001,BP43-FJ4001-1,右耳后神经干,Trunk of right posterior auricular nerve,FMA80805,3246,1,0,0,,待医学审核
+FJ3964,BP43-FJ3964-1,左耳后神经枕支,Occipital branch of left posterior auricular nerve,FMA53287,3744,1,0,0,,待医学审核
+FJ3998,BP43-FJ3998-1,右耳后神经枕支,Occipital branch of right posterior auricular nerve,FMA53286,3652,1,0,0,,待医学审核
+FJ3966,BP43-FJ3966-1,左下直肌神经支,Nerve to left inferior rectus,FMA52606,554,1,0,0,,待医学审核
+FJ3967,BP43-FJ3967-1,左上直肌神经支,Nerve to left superior rectus,FMA52584,330,1,0,0,,待医学审核
+FJ3969,BP43-FJ3969-1,左下斜肌神经支,Nerve to left inferior oblique,FMA52604,706,1,0,0,,待医学审核
+FJ3970,BP43-FJ3970-1,左内直肌神经支,Nerve to left medial rectus,FMA52602,288,1,0,0,,待医学审核
+FJ3977,BP43-FJ3977-1,左上睑提肌神经支,Nerve to left levator palpebrae superioris,FMA52596,344,1,0,0,,待医学审核
+FJ4031,BP43-FJ4031-1,右下直肌神经支,Nerve to right inferior rectus,FMA52605,628,1,0,0,,待医学审核
+FJ4032,BP43-FJ4032-1,右上直肌神经支,Nerve to right superior rectus,FMA52583,324,1,0,0,,待医学审核
+FJ4035,BP43-FJ4035-1,右内直肌神经支,Nerve to right medial rectus,FMA52601,358,1,0,0,,待医学审核
+FJ4037,BP43-FJ4037-1,右上睑提肌神经支,Nerve to right levator palpebrae superioris,FMA52595,304,1,0,0,,待医学审核
+FJ7501,BP43-FJ7501-1,右视神经,Right optic nerve,FMA50875,1506,1,0,0,,待医学审核
+FJ7501M,BP43-FJ7501M-1,左视神经,Left optic nerve,FMA50878,1506,1,0,0,,待医学审核
+FJ4156,BP43-FJ4156-1,膈神经心包支（源段 FJ4156，侧别待核）,Pericardial branch of phrenic nerve,FMA6201,442,1,0,0,源名未标明侧别，按原坐标单列。未用坐标推定左右。,待医学审核
+FJ4226,BP43-FJ4226-1,膈神经心包支（源段 FJ4226，侧别待核）,Pericardial branch of phrenic nerve,FMA6201,408,1,0,0,源名未标明侧别，按原坐标单列。未用坐标推定左右。,待医学审核
+FJ4291,BP43-FJ4291-1,膈神经膈腹支群（侧别待核）,Set of phrenico-abdominal branches of phrenic nerve,FMA75533,632,1,0,0,源名未标明侧别，按原坐标单列。未用坐标推定左右。,待医学审核
+FJ4718,BP43-FJ4718-1,右颈静脉弓（源名）,Right jugular venous arch,FMA50856,1256,1,0,0,按源名列出。表面横跨中线，不能仅据此核定侧别和汇入点。,待医学审核
+FJ4983,BP43-FJ4983-1,右椎前静脉,Right anterior vertebral vein,FMA14297,2180,1,0,0,,待医学审核
+FJ4987,BP43-FJ4987-1,右颈深静脉,Right deep cervical vein,FMA4760,3210,1,0,0,,待医学审核
+FJ4990,BP43-FJ4990-1,右面静脉,Right facial vein,FMA50876,4498,1,0,0,,待医学审核
+FJ4996,BP43-FJ4996-1,右舌静脉,Right lingual vein,FMA52565,1632,1,0,0,,待医学审核
+FJ4999,BP43-FJ4999-1,右甲状腺中静脉,Right middle thyroid vein,FMA50824,574,1,0,0,,待医学审核
+FJ5002,BP43-FJ5002-1,右耳后静脉,Right posterior auricular vein,FMA50852,5912,1,0,0,,待医学审核
+FJ5014,BP43-FJ5014-1,右颈横静脉,Right transverse cervical vein,FMA50861,1240,1,0,0,,待医学审核
+FJ5016,BP43-FJ5016-1,右椎静脉,Right vertebral vein,FMA4756,1406,1,0,0,,待医学审核
+FJ5099,BP43-FJ5099-1,右甲状腺下静脉（源名）,Right inferior thyroid vein,FMA4757,6176,1,0,0,按源名列出。网格部分横跨中线，侧别、分支及汇入点待核。,待医学审核
+FJ5155,BP43-FJ5155-1,右咽静脉,Right pharyngeal vein,FMA50846,1264,1,0,0,,待医学审核
+FJ5183,BP43-FJ5183-1,右下颌后静脉,Right retromandibular vein,FMA50929,4360,1,0,0,,待医学审核
+FJ5198,BP43-FJ5198-1,右颞浅静脉,Right superficial temporal vein,FMA50933,14932,1,0,0,,待医学审核
+FJ5205,BP43-FJ5205-1,右喉上静脉,Right superior laryngeal vein,FMA50812,668,1,0,0,,待医学审核
+FJ5231,BP43-FJ5231-1,右甲状腺上静脉,Right superior thyroid vein,FMA50808,3022,1,0,0,,待医学审核
+FJ5123,BP43-FJ5123-1,右上颌静脉干,Trunk of right maxillary vein,FMA77908,1398,1,0,0,,待医学审核
+FJ5011,BP43-FJ5011-1,右甲状腺上动脉干,Trunk of right superior thyroid artery,FMA66472,666,1,0,0,,待医学审核
+FJ5024,BP43-FJ5024-1,右甲状腺上动脉腺前支,Anterior glandular branch of right superior thyroid artery,FMA49489,394,1,0,0,另有 4 个面的孤片，独立显示，测距只取主体。,待医学审核
+FJ5024,BP43-FJ5024-2,右甲状腺上动脉腺前支,Anterior glandular branch of right superior thyroid artery,FMA49489,4,1,0,1,另有 4 个面的孤片，独立显示，测距只取主体。,待医学审核
+FJ5072,BP43-FJ5072-1,右环甲动脉,Right cricothyroid artery,FMA49484,254,1,0,0,,待医学审核
+FJ5084,BP43-FJ5084-1,右面动脉干,Trunk of right facial artery,FMA66450,2132,1,0,0,,待医学审核
+FJ5112,BP43-FJ5112-1,右甲状腺上动脉腺外侧支,Lateral glandular branch of right superior thyroid artery,FMA49495,262,1,0,0,,待医学审核
+FJ5117,BP43-FJ5117-1,右舌动脉干,Trunk of right lingual artery,FMA66447,654,1,0,0,,待医学审核
+FJ5139,BP43-FJ5139-1,右枕动脉干,Trunk of right occipital artery,FMA66453,3718,1,0,0,,待医学审核
+FJ5163,BP43-FJ5163-1,右甲状腺上动脉腺后支,Posterior glandular branch of right superior thyroid artery,FMA49492,304,1,0,0,,待医学审核
+FJ5197,BP43-FJ5197-1,右颞浅动脉干,Trunk of right superficial temporal artery,FMA79429,2056,1,0,0,,待医学审核
+FJ5204,BP43-FJ5204-1,右喉上动脉,Right superior laryngeal artery,FMA49481,582,1,0,0,,待医学审核
+FJ5122,BP43-FJ5122-1,右上颌动脉干,Trunk of right maxillary artery,FMA66456,852,1,0,0,,待医学审核
+FJ5074,BP43-FJ5074-1,右舌动脉第 3 段,Third part of right lingual artery,FMA49535,308,1,0,0,,待医学审核
+FJ3281,BP43-FJ3281-1,左颞骨,Left temporal bone,FMA52739,4936,1,0,0,,待医学审核
+FJ3386,BP43-FJ3386-1,右颞骨,Right temporal bone,FMA52738,4928,1,0,0,,待医学审核
+FJ3394,BP43-FJ3394-1,蝶骨,Sphenoid bone,FMA52736,8154,1,0,0,,待医学审核
+FJ3289,BP43-FJ3289-1,下颌骨,Mandible,FMA52748,5576,1,0,0,,待医学审核
+FJ3200,BP43-FJ3200-1,额骨,Frontal bone,FMA52734,14430,1,0,0,另有 80 个面的独立小片，单列核对。未将其作为神经或血管的邻近目标。,待医学审核
+FJ3200,BP43-FJ3200-2,额骨,Frontal bone,FMA52734,80,1,0,1,另有 80 个面的独立小片，单列核对。未将其作为神经或血管的邻近目标。,待医学审核
+FJ3287,BP43-FJ3287-1,左颧骨,Left zygomatic bone,FMA52893,1434,1,0,0,,待医学审核
+FJ3392,BP43-FJ3392-1,右颧骨,Right zygomatic bone,FMA52892,1556,1,0,0,,待医学审核
+FJ2055,BP43-FJ2055-1,右足背动脉,Right dorsalis pedis artery,FMA43916,1102,1,0,0,,待医学审核
+FJ2057,BP43-FJ2057-1,右旋股外侧动脉降支,Descending branch of right lateral circumflex femoral artery,FMA21422,5234,1,0,0,,待医学审核
+FJ2063,BP43-FJ2063-1,左旋股外侧动脉降支,Descending branch of left lateral circumflex femoral artery,FMA21423,5230,1,0,0,,待医学审核
+FJ2065,BP43-FJ2065-1,左胫前动脉主干,Trunk of left anterior tibial artery,FMA66425,17412,1,0,0,4.0 同号文件头为 FMA43897（Left anterior tibial artery），4.3 为 FMA66425。不得跨版本自动更名或拼接。,待医学审核
+FJ2066,BP43-FJ2066-1,左胫前返动脉,Left anterior tibial recurrent artery,FMA43908,6040,1,0,0,,待医学审核
+FJ2067,BP43-FJ2067-1,左弓状动脉,Left arcuate artery,FMA69495,642,1,0,0,,待医学审核
+FJ2068,BP43-FJ2068-1,左足底深动脉,Left deep plantar artery,FMA69515,480,1,0,0,,待医学审核
+FJ2069,BP43-FJ2069-1,左膝降动脉,Left descending genicular artery,FMA22508,6530,1,0,0,,待医学审核
+FJ2073,BP43-FJ2073-1,左足背动脉,Left dorsalis pedis artery,FMA43917,1148,1,0,0,,待医学审核
+FJ2074,BP43-FJ2074-1,左股动脉主干,Trunk of left femoral artery,FMA20732,740,1,0,0,4.0 同号文件头为 FMA70250（Left femoral artery），4.3 为 FMA20732。不得跨版本自动更名或拼接。,待医学审核
+FJ2076,BP43-FJ2076-1,左膝下外侧动脉,Left inferior lateral genicular artery,FMA43893,2226,1,0,0,,待医学审核
+FJ2077,BP43-FJ2077-1,左膝下内侧动脉,Left inferior medial genicular artery,FMA43891,2290,1,0,0,,待医学审核
+FJ2078,BP43-FJ2078-1,左旋股外侧动脉（源段 FJ2078）,Left lateral circumflex femoral artery,FMA20802,1102,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2079,BP43-FJ2079-1,左足底外侧动脉主干,Trunk of left lateral plantar artery,FMA69567,900,1,0,0,4.0 同号文件头为 FMA43932（Left lateral plantar artery），4.3 为 FMA69567。不得跨版本自动更名或拼接。,待医学审核
+FJ2080,BP43-FJ2080-1,左膝上外侧动脉,Left lateral superior genicular artery,FMA22589,2234,1,0,0,,待医学审核
+FJ2081,BP43-FJ2081-1,左跗外侧动脉,Left lateral tarsal artery,FMA69491,1608,1,0,0,,待医学审核
+FJ2082,BP43-FJ2082-1,左足底内侧动脉主干,Trunk of left medial plantar artery,FMA69757,764,1,0,0,4.0 同号文件头为 FMA43930（Left medial plantar artery），4.3 为 FMA69757。不得跨版本自动更名或拼接。,待医学审核
+FJ2083,BP43-FJ2083-1,左膝上内侧动脉,Left medial superior genicular artery,FMA22587,1766,1,0,0,,待医学审核
+FJ2084,BP43-FJ2084-1,左膝中动脉,Left middle genicular artery,FMA22563,1340,1,0,0,,待医学审核
+FJ2084,BP43-FJ2084-2,左膝中动脉,Left middle genicular artery,FMA22563,1020,1,0,0,,待医学审核
+FJ2085,BP43-FJ2085-1,左足底弓,Left plantar arch,FMA43944,1200,1,0,0,,待医学审核
+FJ2086,BP43-FJ2086-1,左腘动脉,Left popliteal artery,FMA77381,16732,1,0,0,,待医学审核
+FJ2087,BP43-FJ2087-1,左胫后动脉主干,Trunk of left posterior tibial artery,FMA66427,13218,1,0,0,4.0 同号文件头为 FMA43899（Left posterior tibial artery），4.3 为 FMA66427。不得跨版本自动更名或拼接。,待医学审核
+FJ2089,BP43-FJ2089-1,左足底内侧浅动脉,Left superficial medial plantar artery,FMA43938,948,1,0,0,,待医学审核
+FJ2090,BP43-FJ2090-1,左股深动脉（源段 FJ2090）,Left deep femoral artery,FMA20797,262,1,0,0,同名源文件分开保留，编号不表示分段顺序。4.0 同号文件头为 FMA70815（Set of perforating arteries），4.3 为 FMA20797。不得跨版本自动更名或拼接。同文件有 4 个分量，不据此推定相连。,待医学审核
+FJ2090,BP43-FJ2090-2,左股深动脉（源段 FJ2090）,Left deep femoral artery,FMA20797,310,1,0,0,同名源文件分开保留，编号不表示分段顺序。4.0 同号文件头为 FMA70815（Set of perforating arteries），4.3 为 FMA20797。不得跨版本自动更名或拼接。同文件有 4 个分量，不据此推定相连。,待医学审核
+FJ2090,BP43-FJ2090-3,左股深动脉（源段 FJ2090）,Left deep femoral artery,FMA20797,370,1,0,0,同名源文件分开保留，编号不表示分段顺序。4.0 同号文件头为 FMA70815（Set of perforating arteries），4.3 为 FMA20797。不得跨版本自动更名或拼接。同文件有 4 个分量，不据此推定相连。,待医学审核
+FJ2090,BP43-FJ2090-4,左股深动脉（源段 FJ2090）,Left deep femoral artery,FMA20797,286,1,0,0,同名源文件分开保留，编号不表示分段顺序。4.0 同号文件头为 FMA70815（Set of perforating arteries），4.3 为 FMA20797。不得跨版本自动更名或拼接。同文件有 4 个分量，不据此推定相连。,待医学审核
+FJ2091,BP43-FJ2091-1,左旋股外侧动脉（源段 FJ2091）,Left lateral circumflex femoral artery,FMA20802,2502,1,0,0,同名源文件分开保留，编号不表示分段顺序。4.0 同号文件头为 FMA71562（Set of calcaneal branches of posterior tibial artery），4.3 为 FMA20802。不得跨版本自动更名或拼接。,待医学审核
+FJ2093,BP43-FJ2093-1,左腓动脉,Left peroneal artery,FMA43923,12108,1,0,0,4.0 同号文件头为 FMA70801（Set of dorsal digital arteries），4.3 为 FMA43923。不得跨版本自动更名或拼接。4.0 对应元素仍隔离。,待医学审核
+FJ2094,BP43-FJ2094-1,左股深动脉（源段 FJ2094）,Left deep femoral artery,FMA20797,6138,1,0,0,同名源文件分开保留，编号不表示分段顺序。4.0 同号文件头为 FMA70815（Set of perforating arteries），4.3 为 FMA20797。不得跨版本自动更名或拼接。,待医学审核
+FJ2097,BP43-FJ2097-1,左胫前静脉（源段 FJ2097）,Left anterior tibial vein,FMA44337,2840,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2099,BP43-FJ2099-1,左股深静脉,Left deep femoral vein,FMA51043,6338,1,0,0,,待医学审核
+FJ2102,BP43-FJ2102-1,左股静脉,Left femoral vein,FMA21189,658,1,0,0,,待医学审核
+FJ2103,BP43-FJ2103-1,左大隐静脉,Left great saphenous vein,FMA21380,30040,1,0,0,,待医学审核
+FJ2107,BP43-FJ2107-1,左膝静脉（源段 FJ2107）,Left genicular vein,FMA44888,1894,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2108,BP43-FJ2108-1,左膝静脉（源段 FJ2108）,Left genicular vein,FMA44888,2232,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2117,BP43-FJ2117-1,左腘静脉,Left popliteal vein,FMA44329,16592,1,0,0,,待医学审核
+FJ2118,BP43-FJ2118-1,左胫后静脉,Left posterior tibial vein,FMA44339,13826,1,0,0,,待医学审核
+FJ2121,BP43-FJ2121-1,左小隐静脉,Left small saphenous vein,FMA44335,16336,1,0,0,,待医学审核
+FJ2122,BP43-FJ2122-1,左腹壁浅静脉,Left superficial epigastric vein,FMA44341,1470,1,0,0,,待医学审核
+FJ2124,BP43-FJ2124-1,左膝静脉（源段 FJ2124）,Left genicular vein,FMA44888,2316,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2125,BP43-FJ2125-1,左膝静脉（源段 FJ2125）,Left genicular vein,FMA44888,1604,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2130,BP43-FJ2130-1,右胫前动脉主干,Trunk of right anterior tibial artery,FMA66424,17334,1,0,0,4.0 同号文件头为 FMA43896（Right anterior tibial artery），4.3 为 FMA66424。不得跨版本自动更名或拼接。,待医学审核
+FJ2131,BP43-FJ2131-1,右胫前返动脉,Right anterior tibial recurrent artery,FMA43907,6060,1,0,0,,待医学审核
+FJ2132,BP43-FJ2132-1,右胫前静脉（源段 FJ2132）,Right anterior tibial vein,FMA44336,2840,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2133,BP43-FJ2133-1,右弓状动脉,Right arcuate artery,FMA69494,634,1,0,0,,待医学审核
+FJ2135,BP43-FJ2135-1,右股深静脉,Right deep femoral vein,FMA51042,6346,1,0,0,,待医学审核
+FJ2136,BP43-FJ2136-1,右足底深动脉,Right deep plantar artery,FMA69514,484,1,0,0,,待医学审核
+FJ2137,BP43-FJ2137-1,右膝降动脉,Right descending genicular artery,FMA22507,6536,1,0,0,,待医学审核
+FJ2143,BP43-FJ2143-1,右股动脉主干,Trunk of right femoral artery,FMA20731,752,1,0,0,4.0 同号文件头为 FMA70249（Right femoral artery），4.3 为 FMA20731。不得跨版本自动更名或拼接。,待医学审核
+FJ2144,BP43-FJ2144-1,右股静脉,Right femoral vein,FMA21188,658,1,0,0,,待医学审核
+FJ2145,BP43-FJ2145-1,右大隐静脉,Right great saphenous vein,FMA21379,30036,1,0,0,,待医学审核
+FJ2150,BP43-FJ2150-1,右膝下外侧动脉,Right inferior lateral genicular artery,FMA43892,2226,1,0,0,,待医学审核
+FJ2151,BP43-FJ2151-1,右膝静脉（源段 FJ2151）,Right genicular vein,FMA44887,1926,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2152,BP43-FJ2152-1,右膝下内侧动脉,Right inferior medial genicular artery,FMA43890,2280,1,0,0,,待医学审核
+FJ2153,BP43-FJ2153-1,右膝静脉（源段 FJ2153）,Right genicular vein,FMA44887,2230,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2158,BP43-FJ2158-1,右旋股外侧动脉（源段 FJ2158）,Right lateral circumflex femoral artery,FMA20801,1110,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2159,BP43-FJ2159-1,右足底外侧动脉主干,Trunk of right lateral plantar artery,FMA69566,936,1,0,0,4.0 同号文件头为 FMA43931（Right lateral plantar artery），4.3 为 FMA69566。不得跨版本自动更名或拼接。,待医学审核
+FJ2162,BP43-FJ2162-1,右膝上外侧动脉,Right lateral superior genicular artery,FMA22588,2192,1,0,0,,待医学审核
+FJ2163,BP43-FJ2163-1,右跗外侧动脉,Right lateral tarsal artery,FMA69490,1700,1,0,0,,待医学审核
+FJ2164,BP43-FJ2164-1,右足底内侧动脉主干,Trunk of right medial plantar artery,FMA69756,772,1,0,0,4.0 同号文件头为 FMA43929（Right medial plantar artery），4.3 为 FMA69756。不得跨版本自动更名或拼接。,待医学审核
+FJ2166,BP43-FJ2166-1,右膝上内侧动脉,Right medial superior genicular artery,FMA22586,1764,1,0,0,,待医学审核
+FJ2167,BP43-FJ2167-1,右膝中动脉,Right middle genicular artery,FMA22562,1328,1,0,0,,待医学审核
+FJ2167,BP43-FJ2167-2,右膝中动脉,Right middle genicular artery,FMA22562,1020,1,0,0,,待医学审核
+FJ2169,BP43-FJ2169-1,右足底弓,Right plantar arch,FMA43943,1230,1,0,0,,待医学审核
+FJ2170,BP43-FJ2170-1,右腘动脉,Right popliteal artery,FMA77380,16778,1,0,0,,待医学审核
+FJ2171,BP43-FJ2171-1,右腘静脉,Right popliteal vein,FMA44328,16660,1,0,0,,待医学审核
+FJ2172,BP43-FJ2172-1,右胫后动脉主干,Trunk of right posterior tibial artery,FMA66426,13130,1,0,0,4.0 同号文件头为 FMA43898（Right posterior tibial artery），4.3 为 FMA66426。不得跨版本自动更名或拼接。,待医学审核
+FJ2173,BP43-FJ2173-1,右胫后静脉,Right posterior tibial vein,FMA44338,13782,1,0,0,,待医学审核
+FJ2176,BP43-FJ2176-1,右小隐静脉,Right small saphenous vein,FMA44334,16332,1,0,0,,待医学审核
+FJ2178,BP43-FJ2178-1,右腹壁浅静脉,Right superficial epigastric vein,FMA44340,1486,1,0,0,,待医学审核
+FJ2179,BP43-FJ2179-1,右足底内侧浅动脉,Right superficial medial plantar artery,FMA43937,898,1,0,0,,待医学审核
+FJ2181,BP43-FJ2181-1,右膝静脉（源段 FJ2181）,Right genicular vein,FMA44887,2296,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2182,BP43-FJ2182-1,右膝静脉（源段 FJ2182）,Right genicular vein,FMA44887,1636,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2183,BP43-FJ2183-1,左胫前静脉（源段 FJ2183）,Left anterior tibial vein,FMA44337,12794,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2184,BP43-FJ2184-1,左腓静脉（源段 FJ2184）,Left fibular vein,FMA44886,216,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2184,BP43-FJ2184-2,左腓静脉（源段 FJ2184）,Left fibular vein,FMA44886,314,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2187,BP43-FJ2187-1,左腓静脉（源段 FJ2187）,Left fibular vein,FMA44886,10618,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2188,BP43-FJ2188-1,左旋股外侧静脉,Left lateral circumflex femoral vein,FMA44922,2958,1,0,0,,待医学审核
+FJ2189,BP43-FJ2189-1,左旋股内侧静脉,Left medial circumflex femoral vein,FMA44919,1100,1,0,0,,待医学审核
+FJ2193,BP43-FJ2193-1,右胫前静脉（源段 FJ2193）,Right anterior tibial vein,FMA44336,12756,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2194,BP43-FJ2194-1,右腓静脉（源段 FJ2194）,Right fibular vein,FMA44885,300,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2194,BP43-FJ2194-2,右腓静脉（源段 FJ2194）,Right fibular vein,FMA44885,274,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2195,BP43-FJ2195-1,右旋股外侧动脉（源段 FJ2195）,Right lateral circumflex femoral artery,FMA20801,2506,1,0,0,同名源文件分开保留，编号不表示分段顺序。4.0 同号文件头为 FMA71562（Set of calcaneal branches of posterior tibial artery），4.3 为 FMA20801。不得跨版本自动更名或拼接。,待医学审核
+FJ2197,BP43-FJ2197-1,右腓动脉,Right peroneal artery,FMA43922,12088,1,0,0,4.0 同号文件头为 FMA70801（Set of dorsal digital arteries），4.3 为 FMA43922。不得跨版本自动更名或拼接。4.0 对应元素仍隔离。,待医学审核
+FJ2200,BP43-FJ2200-1,右腓静脉（源段 FJ2200）,Right fibular vein,FMA44885,10564,1,0,0,同名源文件分开保留，编号不表示分段顺序。,待医学审核
+FJ2201,BP43-FJ2201-1,右旋股外侧静脉,Right lateral circumflex femoral vein,FMA44920,2960,1,0,0,,待医学审核
+FJ2202,BP43-FJ2202-1,右旋股内侧静脉,Right medial circumflex femoral vein,FMA44918,1110,1,0,0,,待医学审核
+FJ2203,BP43-FJ2203-1,右股深动脉,Right deep femoral artery,FMA20796,6132,1,0,0,4.0 同号文件头为 FMA70815（Set of perforating arteries），4.3 为 FMA20796。不得跨版本自动更名或拼接。同组的 FJ2127 文件头与组合层级不同，未自动归入。,待医学审核
+FJ3152,BP43-FJ3152-1,右髋骨,Right hip bone,FMA16586,2374,1,0,0,,待医学审核
+FJ3256,BP43-FJ3256-1,左跟骨,Left calcaneus,FMA24498,1288,1,0,0,,待医学审核
+FJ3259,BP43-FJ3259-1,左股骨,Left femur,FMA24475,3204,1,0,0,,待医学审核
+FJ3260,BP43-FJ3260-1,左腓骨,Left fibula,FMA24481,1124,1,0,0,,待医学审核
+FJ3275,BP43-FJ3275-1,左髌骨,Left patella,FMA24487,310,1,0,0,,待医学审核
+FJ3280,BP43-FJ3280-1,左距骨,Left talus,FMA24483,1356,1,0,0,,待医学审核
+FJ3282,BP43-FJ3282-1,左胫骨,Left tibia,FMA24478,1692,1,0,0,,待医学审核
+FJ3288,BP43-FJ3288-1,左髋骨,Left hip bone,FMA16587,2332,1,0,0,,待医学审核
+FJ3360,BP43-FJ3360-1,右跟骨,Right calcaneus,FMA24497,1262,1,0,0,,待医学审核
+FJ3365,BP43-FJ3365-1,右股骨,Right femur,FMA24474,3102,1,0,0,,待医学审核
+FJ3366,BP43-FJ3366-1,右腓骨,Right fibula,FMA24480,1142,1,0,0,,待医学审核
+FJ3381,BP43-FJ3381-1,右髌骨,Right patella,FMA24486,306,1,0,0,,待医学审核
+FJ3385,BP43-FJ3385-1,右距骨,Right talus,FMA24482,1380,1,0,0,,待医学审核
+FJ3387,BP43-FJ3387-1,右胫骨,Right tibia,FMA24477,1664,1,0,0,,待医学审核
+FJ4272,BP43-FJ4272-1,左颈袢下根,Inferior root of left ansa cervicalis,FMA55150,2070,1,0,0,分段汇入区仅作源面复核，不能由相交推定神经纤维连续。,待医学审核
+FJ4289,BP43-FJ4289-1,左颈袢上根,Superior root of left ansa cervicalis,FMA55148,3178,1,0,0,原模型与左舌下神经干间仍有空隙。未补画伴行段。,待医学审核

@@ -1,0 +1,2358 @@
+[
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ3411",
+    "b": "BP43-FJ4715",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ4715",
+    "b": "BP43-FJ4986",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ4715",
+    "b": "BP43-FJ5006",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ4986",
+    "b": "BP43-FJ4989",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ4986",
+    "b": "BP43-FJ4993",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ4986",
+    "b": "BP43-FJ5061",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ4993",
+    "b": "BP43-FJ5061",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ4989",
+    "b": "BP43-FJ5061",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ5006",
+    "b": "BP43-FJ5015",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ5015",
+    "b": "BP43-FJ1844",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ1725M",
+    "b": "BP43-FJ1844",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ3411",
+    "b": "BP43-FJ3479",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ3479",
+    "b": "BP43-FJ1725M",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "头颈动脉",
+    "a": "BP43-FJ5006",
+    "b": "BP43-FJ2268",
+    "review": "pending",
+    "note": "核对来源表面及分叉区，间隙处不补线。"
+  },
+  {
+    "group": "右颈源段对照",
+    "a": "BP43-FJ3411",
+    "b": "BP43-FJ3417",
+    "review": "pending",
+    "note": "另一组右侧源段。不可和同一区域的替代表面叠加。"
+  },
+  {
+    "group": "右颈源段对照",
+    "a": "BP43-FJ3417",
+    "b": "BP43-FJ3564",
+    "review": "pending",
+    "note": "另一组右侧源段。不可和同一区域的替代表面叠加。"
+  },
+  {
+    "group": "右颈源段对照",
+    "a": "BP43-FJ3417",
+    "b": "BP43-FJ3579",
+    "review": "pending",
+    "note": "另一组右侧源段。不可和同一区域的替代表面叠加。"
+  },
+  {
+    "group": "右颈源段对照",
+    "a": "BP43-FJ3564",
+    "b": "BP43-FJ1682",
+    "review": "pending",
+    "note": "另一组右侧源段。不可和同一区域的替代表面叠加。"
+  },
+  {
+    "group": "右颈源段对照",
+    "a": "BP43-FJ3579",
+    "b": "BP43-FJ1725",
+    "review": "pending",
+    "note": "另一组右侧源段。不可和同一区域的替代表面叠加。"
+  },
+  {
+    "group": "右颈源段对照",
+    "a": "BP43-FJ1725",
+    "b": "BP43-FJ1844",
+    "review": "pending",
+    "note": "另一组右侧源段。不可和同一区域的替代表面叠加。"
+  },
+  {
+    "group": "右颈源段对照",
+    "a": "BP43-FJ3579",
+    "b": "BP43-FJ2268",
+    "review": "pending",
+    "note": "另一组右侧源段。不可和同一区域的替代表面叠加。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ5008",
+    "b": "BP43-FJ5105",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ5105",
+    "b": "BP43-FJ5092",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ5092",
+    "b": "BP43-FJ4984",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ5189",
+    "b": "BP43-FJ4984",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ5082",
+    "b": "BP43-FJ5189",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ5025",
+    "b": "BP43-FJ5082",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ4984",
+    "b": "BP43-FJ3645",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ3485",
+    "b": "BP43-FJ3482",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ3486",
+    "b": "BP43-FJ3482",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ3482",
+    "b": "BP43-FJ3645",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ3486",
+    "b": "BP43-FJ2217",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ2217",
+    "b": "BP43-FJ2218",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "颈胸静脉",
+    "a": "BP43-FJ2217",
+    "b": "BP43-FJ2220",
+    "review": "pending",
+    "note": "静脉邻接筛查。近接和相交均不证明管腔通畅。"
+  },
+  {
+    "group": "静脉源段对照",
+    "a": "BP43-FJ3585",
+    "b": "BP43-FJ3583",
+    "review": "pending",
+    "note": "右侧对照组。原段的近接未必代表全长覆盖。"
+  },
+  {
+    "group": "静脉源段对照",
+    "a": "BP43-FJ3587",
+    "b": "BP43-FJ3583",
+    "review": "pending",
+    "note": "右侧对照组。原段的近接未必代表全长覆盖。"
+  },
+  {
+    "group": "静脉源段对照",
+    "a": "BP43-FJ3583",
+    "b": "BP43-FJ3645",
+    "review": "pending",
+    "note": "右侧对照组。原段的近接未必代表全长覆盖。"
+  },
+  {
+    "group": "左臂丛近端",
+    "a": "BP43-FJ4264",
+    "b": "BP43-FJ4290",
+    "review": "pending",
+    "note": "比较颈胸神经干与臂丛。来源没有单列前支的边界。"
+  },
+  {
+    "group": "左臂丛近端",
+    "a": "BP43-FJ4265",
+    "b": "BP43-FJ4290",
+    "review": "pending",
+    "note": "比较颈胸神经干与臂丛。来源没有单列前支的边界。"
+  },
+  {
+    "group": "左臂丛近端",
+    "a": "BP43-FJ4266",
+    "b": "BP43-FJ4276",
+    "review": "pending",
+    "note": "比较颈胸神经干与臂丛。来源没有单列前支的边界。"
+  },
+  {
+    "group": "左臂丛近端",
+    "a": "BP43-FJ4267",
+    "b": "BP43-FJ4273",
+    "review": "pending",
+    "note": "比较颈胸神经干与臂丛。来源没有单列前支的边界。"
+  },
+  {
+    "group": "左臂丛近端",
+    "a": "BP43-FJ4245",
+    "b": "BP43-FJ4273",
+    "review": "pending",
+    "note": "比较颈胸神经干与臂丛。来源没有单列前支的边界。"
+  },
+  {
+    "group": "左臂丛干与束",
+    "a": "BP43-FJ4290",
+    "b": "BP43-FJ4274",
+    "review": "pending",
+    "note": "源面未分出独立的前股和后股。接触不能证明中间分段已齐全。"
+  },
+  {
+    "group": "左臂丛干与束",
+    "a": "BP43-FJ4276",
+    "b": "BP43-FJ4274",
+    "review": "pending",
+    "note": "源面未分出独立的前股和后股。接触不能证明中间分段已齐全。"
+  },
+  {
+    "group": "左臂丛干与束",
+    "a": "BP43-FJ4273",
+    "b": "BP43-FJ4275",
+    "review": "pending",
+    "note": "源面未分出独立的前股和后股。接触不能证明中间分段已齐全。"
+  },
+  {
+    "group": "左臂丛干与束",
+    "a": "BP43-FJ4290",
+    "b": "BP43-FJ4280",
+    "review": "pending",
+    "note": "源面未分出独立的前股和后股。接触不能证明中间分段已齐全。"
+  },
+  {
+    "group": "左臂丛干与束",
+    "a": "BP43-FJ4276",
+    "b": "BP43-FJ4280",
+    "review": "pending",
+    "note": "源面未分出独立的前股和后股。接触不能证明中间分段已齐全。"
+  },
+  {
+    "group": "左臂丛干与束",
+    "a": "BP43-FJ4273",
+    "b": "BP43-FJ4280",
+    "review": "pending",
+    "note": "源面未分出独立的前股和后股。接触不能证明中间分段已齐全。"
+  },
+  {
+    "group": "左臂丛主要分支",
+    "a": "BP43-FJ4274",
+    "b": "BP43-FJ4224",
+    "review": "pending",
+    "note": "按来源逐段测量。未把相交处认定为神经分支点。"
+  },
+  {
+    "group": "左臂丛主要分支",
+    "a": "BP43-FJ4275",
+    "b": "BP43-FJ4224",
+    "review": "pending",
+    "note": "按来源逐段测量。未把相交处认定为神经分支点。"
+  },
+  {
+    "group": "左臂丛主要分支",
+    "a": "BP43-FJ4275",
+    "b": "BP43-FJ4258",
+    "review": "pending",
+    "note": "按来源逐段测量。未把相交处认定为神经分支点。"
+  },
+  {
+    "group": "左臂丛主要分支",
+    "a": "BP43-FJ4274",
+    "b": "BP43-FJ4225",
+    "review": "pending",
+    "note": "按来源逐段测量。未把相交处认定为神经分支点。"
+  },
+  {
+    "group": "左臂丛主要分支",
+    "a": "BP43-FJ4280",
+    "b": "BP43-FJ4171",
+    "review": "pending",
+    "note": "按来源逐段测量。未把相交处认定为神经分支点。"
+  },
+  {
+    "group": "左臂丛主要分支",
+    "a": "BP43-FJ4280",
+    "b": "BP43-FJ4240",
+    "review": "pending",
+    "note": "按来源逐段测量。未把相交处认定为神经分支点。"
+  },
+  {
+    "group": "左臂丛主要分支",
+    "a": "BP43-FJ4171",
+    "b": "BP43-FJ4243",
+    "review": "pending",
+    "note": "按来源逐段测量。未把相交处认定为神经分支点。"
+  },
+  {
+    "group": "左臂丛主要分支",
+    "a": "BP43-FJ4172",
+    "b": "BP43-FJ4240",
+    "review": "pending",
+    "note": "按来源逐段测量。未把相交处认定为神经分支点。"
+  },
+  {
+    "group": "左臂丛主要分支",
+    "a": "BP43-FJ4224",
+    "b": "BP43-FJ4158",
+    "review": "pending",
+    "note": "按来源逐段测量。未把相交处认定为神经分支点。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4280",
+    "b": "BP43-FJ4242",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4280",
+    "b": "BP43-FJ4256",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4275",
+    "b": "BP43-FJ4223",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4290",
+    "b": "BP43-FJ4241",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4222",
+    "b": "BP43-FJ4264",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4222",
+    "b": "BP43-FJ4265",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4222",
+    "b": "BP43-FJ4266",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4244",
+    "b": "BP43-FJ4262",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4244",
+    "b": "BP43-FJ4263",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4157",
+    "b": "BP43-FJ4279",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4157",
+    "b": "BP43-FJ4262",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4157",
+    "b": "BP43-FJ4263",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "其他左侧邻接",
+    "a": "BP43-FJ4157",
+    "b": "BP43-FJ4264",
+    "review": "pending",
+    "note": "只记录分段与相邻网格的空间关系。"
+  },
+  {
+    "group": "左上肢动脉",
+    "a": "BP43-FJ3479",
+    "b": "BP43-FJ2216",
+    "review": "pending",
+    "note": "干、分支和掌弓的来源邻接，未拟合血流。"
+  },
+  {
+    "group": "左上肢动脉",
+    "a": "BP43-FJ2216",
+    "b": "BP43-FJ2219",
+    "review": "pending",
+    "note": "干、分支和掌弓的来源邻接，未拟合血流。"
+  },
+  {
+    "group": "左上肢动脉",
+    "a": "BP43-FJ2219",
+    "b": "BP43-FJ2242",
+    "review": "pending",
+    "note": "干、分支和掌弓的来源邻接，未拟合血流。"
+  },
+  {
+    "group": "左上肢动脉",
+    "a": "BP43-FJ2219",
+    "b": "BP43-FJ2258",
+    "review": "pending",
+    "note": "干、分支和掌弓的来源邻接，未拟合血流。"
+  },
+  {
+    "group": "左上肢动脉",
+    "a": "BP43-FJ2242",
+    "b": "BP43-FJ2227",
+    "review": "pending",
+    "note": "干、分支和掌弓的来源邻接，未拟合血流。"
+  },
+  {
+    "group": "左上肢动脉",
+    "a": "BP43-FJ2258",
+    "b": "BP43-FJ2227",
+    "review": "pending",
+    "note": "干、分支和掌弓的来源邻接，未拟合血流。"
+  },
+  {
+    "group": "左侧第 1、2 肋间",
+    "a": "BP43-FJ4174",
+    "b": "BP43-FJ4245",
+    "review": "pending",
+    "note": "同名皮支保留原来的独立文件，未向其他肋间隙镜像。"
+  },
+  {
+    "group": "左侧第 1、2 肋间",
+    "a": "BP43-FJ4178",
+    "b": "BP43-FJ4248",
+    "review": "pending",
+    "note": "同名皮支保留原来的独立文件，未向其他肋间隙镜像。"
+  },
+  {
+    "group": "左侧第 1、2 肋间",
+    "a": "BP43-FJ4174",
+    "b": "BP43-FJ4159",
+    "review": "pending",
+    "note": "同名皮支保留原来的独立文件，未向其他肋间隙镜像。"
+  },
+  {
+    "group": "左侧第 1、2 肋间",
+    "a": "BP43-FJ4178",
+    "b": "BP43-FJ4163",
+    "review": "pending",
+    "note": "同名皮支保留原来的独立文件，未向其他肋间隙镜像。"
+  },
+  {
+    "group": "左侧第 1、2 肋间",
+    "a": "BP43-FJ4159",
+    "b": "BP43-FJ4209",
+    "review": "pending",
+    "note": "同名皮支保留原来的独立文件，未向其他肋间隙镜像。"
+  },
+  {
+    "group": "左侧第 1、2 肋间",
+    "a": "BP43-FJ4163",
+    "b": "BP43-FJ4213",
+    "review": "pending",
+    "note": "同名皮支保留原来的独立文件，未向其他肋间隙镜像。"
+  },
+  {
+    "group": "左侧第 1、2 肋间",
+    "a": "BP43-FJ4174",
+    "b": "BP43-FJ4197",
+    "review": "pending",
+    "note": "同名皮支保留原来的独立文件，未向其他肋间隙镜像。"
+  },
+  {
+    "group": "左侧第 1、2 肋间",
+    "a": "BP43-FJ4178",
+    "b": "BP43-FJ4185",
+    "review": "pending",
+    "note": "同名皮支保留原来的独立文件，未向其他肋间隙镜像。"
+  },
+  {
+    "group": "左手末梢筛查",
+    "a": "BP43-FJ4224",
+    "b": "BP43-FJ4281",
+    "review": "pending",
+    "note": "主干到末梢的直接距离，可能隔有其他分支。不能据此推断断裂或完整。"
+  },
+  {
+    "group": "左手末梢筛查",
+    "a": "BP43-FJ4224",
+    "b": "BP43-FJ4282",
+    "review": "pending",
+    "note": "主干到末梢的直接距离，可能隔有其他分支。不能据此推断断裂或完整。"
+  },
+  {
+    "group": "左手末梢筛查",
+    "a": "BP43-FJ4224",
+    "b": "BP43-FJ4283",
+    "review": "pending",
+    "note": "主干到末梢的直接距离，可能隔有其他分支。不能据此推断断裂或完整。"
+  },
+  {
+    "group": "左手末梢筛查",
+    "a": "BP43-FJ4224",
+    "b": "BP43-FJ4284",
+    "review": "pending",
+    "note": "主干到末梢的直接距离，可能隔有其他分支。不能据此推断断裂或完整。"
+  },
+  {
+    "group": "左手末梢筛查",
+    "a": "BP43-FJ4224",
+    "b": "BP43-FJ4286",
+    "review": "pending",
+    "note": "主干到末梢的直接距离，可能隔有其他分支。不能据此推断断裂或完整。"
+  },
+  {
+    "group": "左手末梢筛查",
+    "a": "BP43-FJ4224",
+    "b": "BP43-FJ4287",
+    "review": "pending",
+    "note": "主干到末梢的直接距离，可能隔有其他分支。不能据此推断断裂或完整。"
+  },
+  {
+    "group": "左手末梢筛查",
+    "a": "BP43-FJ4240",
+    "b": "BP43-FJ4268",
+    "review": "pending",
+    "note": "主干到末梢的直接距离，可能隔有其他分支。不能据此推断断裂或完整。"
+  },
+  {
+    "group": "左手末梢筛查",
+    "a": "BP43-FJ4240",
+    "b": "BP43-FJ4270",
+    "review": "pending",
+    "note": "主干到末梢的直接距离，可能隔有其他分支。不能据此推断断裂或完整。"
+  },
+  {
+    "group": "左手末梢筛查",
+    "a": "BP43-FJ4240",
+    "b": "BP43-FJ4271",
+    "review": "pending",
+    "note": "主干到末梢的直接距离，可能隔有其他分支。不能据此推断断裂或完整。"
+  },
+  {
+    "a": "BP43-FJ3413",
+    "b": "BP43-FJ3411",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ3411",
+    "b": "BP43-FJ3427",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ5006",
+    "b": "BP43-FJ2276",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ3479",
+    "b": "BP43-FJ2224",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2276",
+    "b": "BP43-FJ1935",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2224",
+    "b": "BP43-FJ1970",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ1935",
+    "b": "BP43-FJ1939",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ1935",
+    "b": "BP43-FJ1950",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ1970",
+    "b": "BP43-FJ1973",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ1970",
+    "b": "BP43-FJ1974",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ5006",
+    "b": "BP43-FJ1937",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ3479",
+    "b": "BP43-FJ1972",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ3427",
+    "b": "BP43-FJ1961",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ3427",
+    "b": "BP43-FJ1975",
+    "group": "主动脉与肋间血管",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ3416",
+    "b": "BP43-FJ3645",
+    "group": "胸部静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ3434",
+    "b": "BP43-FJ3416",
+    "group": "胸部静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ1981",
+    "b": "BP43-FJ3416",
+    "group": "胸部静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ1986",
+    "b": "BP43-FJ3482",
+    "group": "胸部静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ1991",
+    "b": "BP43-FJ3416",
+    "group": "胸部静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ1993",
+    "b": "BP43-FJ4984",
+    "group": "胸部静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ1993",
+    "b": "BP43-FJ1994",
+    "group": "胸部静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ3926",
+    "b": "BP43-FJ3923",
+    "group": "迷走神经与喉返神经",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ4024",
+    "b": "BP43-FJ4021",
+    "group": "迷走神经与喉返神经",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2268",
+    "b": "BP43-FJ2271",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2271",
+    "b": "BP43-FJ2294",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2271",
+    "b": "BP43-FJ2310",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2271",
+    "b": "BP43-FJ2277",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2219",
+    "b": "BP43-FJ2225",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2310",
+    "b": "BP43-FJ2275",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2258",
+    "b": "BP43-FJ2223",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2294",
+    "b": "BP43-FJ2279",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2310",
+    "b": "BP43-FJ2279",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2294",
+    "b": "BP43-FJ2300",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2310",
+    "b": "BP43-FJ2300",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2242",
+    "b": "BP43-FJ2248",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2258",
+    "b": "BP43-FJ2248",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2294",
+    "b": "BP43-FJ2283",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2310",
+    "b": "BP43-FJ2288",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2242",
+    "b": "BP43-FJ2231",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2258",
+    "b": "BP43-FJ2236",
+    "group": "上肢动脉与掌弓",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ5189",
+    "b": "BP43-FJ2269",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2269",
+    "b": "BP43-FJ2270",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2269",
+    "b": "BP43-FJ2272",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2269",
+    "b": "BP43-FJ2341",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2217",
+    "b": "BP43-FJ2313",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2341",
+    "b": "BP43-FJ2296",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2341",
+    "b": "BP43-FJ2312",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2313",
+    "b": "BP43-FJ2244",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2313",
+    "b": "BP43-FJ2260",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2272",
+    "b": "BP43-FJ2287",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2287",
+    "b": "BP43-FJ2270",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2220",
+    "b": "BP43-FJ2235",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2235",
+    "b": "BP43-FJ2218",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2286",
+    "b": "BP43-FJ2287",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2234",
+    "b": "BP43-FJ2235",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2272",
+    "b": "BP43-FJ2280",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2270",
+    "b": "BP43-FJ2280",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2220",
+    "b": "BP43-FJ2228",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2218",
+    "b": "BP43-FJ2228",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2296",
+    "b": "BP43-FJ2281",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2312",
+    "b": "BP43-FJ2281",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2244",
+    "b": "BP43-FJ2229",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ2260",
+    "b": "BP43-FJ2229",
+    "group": "上肢静脉",
+    "review": "pending",
+    "note": "仅检查同版来源的表面邻近情况，未核定分支变异、管腔连续性或连接顺序。"
+  },
+  {
+    "a": "BP43-FJ3968",
+    "b": "BP43-FJ3966",
+    "group": "动眼神经与眶内分支",
+    "review": "pending",
+    "note": "核对源段间最近表面。未把末梢与主干的距离当作分支长度，也不补齐未知分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/"
+  },
+  {
+    "a": "BP43-FJ3968",
+    "b": "BP43-FJ3967",
+    "group": "动眼神经与眶内分支",
+    "review": "pending",
+    "note": "核对源段间最近表面。未把末梢与主干的距离当作分支长度，也不补齐未知分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/"
+  },
+  {
+    "a": "BP43-FJ3968",
+    "b": "BP43-FJ3969",
+    "group": "动眼神经与眶内分支",
+    "review": "pending",
+    "note": "核对源段间最近表面。未把末梢与主干的距离当作分支长度，也不补齐未知分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/"
+  },
+  {
+    "a": "BP43-FJ3968",
+    "b": "BP43-FJ3970",
+    "group": "动眼神经与眶内分支",
+    "review": "pending",
+    "note": "核对源段间最近表面。未把末梢与主干的距离当作分支长度，也不补齐未知分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/"
+  },
+  {
+    "a": "BP43-FJ3968",
+    "b": "BP43-FJ3977",
+    "group": "动眼神经与眶内分支",
+    "review": "pending",
+    "note": "核对源段间最近表面。未把末梢与主干的距离当作分支长度，也不补齐未知分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/"
+  },
+  {
+    "a": "BP43-FJ4033",
+    "b": "BP43-FJ4031",
+    "group": "动眼神经与眶内分支",
+    "review": "pending",
+    "note": "核对源段间最近表面。未把末梢与主干的距离当作分支长度，也不补齐未知分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/"
+  },
+  {
+    "a": "BP43-FJ4033",
+    "b": "BP43-FJ4032",
+    "group": "动眼神经与眶内分支",
+    "review": "pending",
+    "note": "核对源段间最近表面。未把末梢与主干的距离当作分支长度，也不补齐未知分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/"
+  },
+  {
+    "a": "BP43-FJ4033",
+    "b": "BP43-FJ4035",
+    "group": "动眼神经与眶内分支",
+    "review": "pending",
+    "note": "核对源段间最近表面。未把末梢与主干的距离当作分支长度，也不补齐未知分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/"
+  },
+  {
+    "a": "BP43-FJ4033",
+    "b": "BP43-FJ4037",
+    "group": "动眼神经与眶内分支",
+    "review": "pending",
+    "note": "核对源段间最近表面。未把末梢与主干的距离当作分支长度，也不补齐未知分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/"
+  },
+  {
+    "a": "BP43-FJ3980",
+    "b": "BP43-FJ3921",
+    "group": "三叉神经主要分支",
+    "review": "pending",
+    "note": "逐对比较主干与三个主要分支，未推断神经节边界。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482283/"
+  },
+  {
+    "a": "BP43-FJ3980",
+    "b": "BP43-FJ3954",
+    "group": "三叉神经主要分支",
+    "review": "pending",
+    "note": "逐对比较主干与三个主要分支，未推断神经节边界。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482283/"
+  },
+  {
+    "a": "BP43-FJ3980",
+    "b": "BP43-FJ3951",
+    "group": "三叉神经主要分支",
+    "review": "pending",
+    "note": "逐对比较主干与三个主要分支，未推断神经节边界。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482283/"
+  },
+  {
+    "a": "BP43-FJ4038",
+    "b": "BP43-FJ4019",
+    "group": "三叉神经主要分支",
+    "review": "pending",
+    "note": "逐对比较主干与三个主要分支，未推断神经节边界。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482283/"
+  },
+  {
+    "a": "BP43-FJ4038",
+    "b": "BP43-FJ3988",
+    "group": "三叉神经主要分支",
+    "review": "pending",
+    "note": "逐对比较主干与三个主要分支，未推断神经节边界。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482283/"
+  },
+  {
+    "a": "BP43-FJ4038",
+    "b": "BP43-FJ3985",
+    "group": "三叉神经主要分支",
+    "review": "pending",
+    "note": "逐对比较主干与三个主要分支，未推断神经节边界。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482283/"
+  },
+  {
+    "a": "BP43-FJ3899",
+    "b": "BP43-FJ3898",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3899",
+    "b": "BP43-FJ3896",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3899",
+    "b": "BP43-FJ3986",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3899",
+    "b": "BP43-FJ4040",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3899",
+    "b": "BP43-FJ4041",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3899",
+    "b": "BP43-FJ4001",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ4001",
+    "b": "BP43-FJ3998",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3938",
+    "b": "BP43-FJ3936",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3938",
+    "b": "BP43-FJ3934",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3938",
+    "b": "BP43-FJ3952",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3938",
+    "b": "BP43-FJ3979",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3938",
+    "b": "BP43-FJ3982",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3938",
+    "b": "BP43-FJ3973",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ3973",
+    "b": "BP43-FJ3964",
+    "group": "面神经与分支",
+    "review": "pending",
+    "note": "筛查供复核的相邻源段，不能从最近点推定分出位置或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "a": "BP43-FJ4989",
+    "b": "BP43-FJ5011",
+    "group": "右颈外动脉与分支",
+    "review": "pending",
+    "note": "分段沿用右侧源文件。相交不证明管腔连通，未另造左侧分支。",
+    "url": "https://www.kenhub.com/en/library/anatomy/the-external-carotid-artery-and-its-branches"
+  },
+  {
+    "a": "BP43-FJ4989",
+    "b": "BP43-FJ5117",
+    "group": "右颈外动脉与分支",
+    "review": "pending",
+    "note": "分段沿用右侧源文件。相交不证明管腔连通，未另造左侧分支。",
+    "url": "https://www.kenhub.com/en/library/anatomy/the-external-carotid-artery-and-its-branches"
+  },
+  {
+    "a": "BP43-FJ4989",
+    "b": "BP43-FJ5084",
+    "group": "右颈外动脉与分支",
+    "review": "pending",
+    "note": "分段沿用右侧源文件。相交不证明管腔连通，未另造左侧分支。",
+    "url": "https://www.kenhub.com/en/library/anatomy/the-external-carotid-artery-and-its-branches"
+  },
+  {
+    "a": "BP43-FJ4989",
+    "b": "BP43-FJ5139",
+    "group": "右颈外动脉与分支",
+    "review": "pending",
+    "note": "分段沿用右侧源文件。相交不证明管腔连通，未另造左侧分支。",
+    "url": "https://www.kenhub.com/en/library/anatomy/the-external-carotid-artery-and-its-branches"
+  },
+  {
+    "a": "BP43-FJ4989",
+    "b": "BP43-FJ5122",
+    "group": "右颈外动脉与分支",
+    "review": "pending",
+    "note": "分段沿用右侧源文件。相交不证明管腔连通，未另造左侧分支。",
+    "url": "https://www.kenhub.com/en/library/anatomy/the-external-carotid-artery-and-its-branches"
+  },
+  {
+    "a": "BP43-FJ4989",
+    "b": "BP43-FJ5197",
+    "group": "右颈外动脉与分支",
+    "review": "pending",
+    "note": "分段沿用右侧源文件。相交不证明管腔连通，未另造左侧分支。",
+    "url": "https://www.kenhub.com/en/library/anatomy/the-external-carotid-artery-and-its-branches"
+  },
+  {
+    "a": "BP43-FJ5117",
+    "b": "BP43-FJ5074",
+    "group": "右颈外动脉与分支",
+    "review": "pending",
+    "note": "分段沿用右侧源文件。相交不证明管腔连通，未另造左侧分支。",
+    "url": "https://www.kenhub.com/en/library/anatomy/the-external-carotid-artery-and-its-branches"
+  },
+  {
+    "a": "BP43-FJ5011",
+    "b": "BP43-FJ5024",
+    "group": "甲状腺及喉部动脉",
+    "review": "pending",
+    "note": "按源名核对甲状腺上动脉所在区域的源段近接。源文件中的孤片单列。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470452/"
+  },
+  {
+    "a": "BP43-FJ5011",
+    "b": "BP43-FJ5072",
+    "group": "甲状腺及喉部动脉",
+    "review": "pending",
+    "note": "按源名核对甲状腺上动脉所在区域的源段近接。源文件中的孤片单列。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470452/"
+  },
+  {
+    "a": "BP43-FJ5011",
+    "b": "BP43-FJ5112",
+    "group": "甲状腺及喉部动脉",
+    "review": "pending",
+    "note": "按源名核对甲状腺上动脉所在区域的源段近接。源文件中的孤片单列。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470452/"
+  },
+  {
+    "a": "BP43-FJ5011",
+    "b": "BP43-FJ5163",
+    "group": "甲状腺及喉部动脉",
+    "review": "pending",
+    "note": "按源名核对甲状腺上动脉所在区域的源段近接。源文件中的孤片单列。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470452/"
+  },
+  {
+    "a": "BP43-FJ5011",
+    "b": "BP43-FJ5204",
+    "group": "甲状腺及喉部动脉",
+    "review": "pending",
+    "note": "按源名核对甲状腺上动脉所在区域的源段近接。源文件中的孤片单列。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470452/"
+  },
+  {
+    "a": "BP43-FJ5105",
+    "b": "BP43-FJ4990",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5105",
+    "b": "BP43-FJ4996",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5105",
+    "b": "BP43-FJ4999",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5105",
+    "b": "BP43-FJ5155",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5105",
+    "b": "BP43-FJ5231",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5205",
+    "b": "BP43-FJ5231",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5099",
+    "b": "BP43-FJ4984",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5183",
+    "b": "BP43-FJ5198",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5183",
+    "b": "BP43-FJ5123",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5183",
+    "b": "BP43-FJ4990",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5183",
+    "b": "BP43-FJ5082",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5082",
+    "b": "BP43-FJ5002",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5082",
+    "b": "BP43-FJ5014",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5025",
+    "b": "BP43-FJ4718",
+    "group": "右颈静脉与属支邻域",
+    "review": "pending",
+    "note": "核对静脉源段的几何邻近。分支路径可能有中间段或变异，表面相交不代表汇入。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK513258/"
+  },
+  {
+    "a": "BP43-FJ5016",
+    "b": "BP43-FJ4983",
+    "group": "椎静脉与颈根部",
+    "review": "pending",
+    "note": "筛查颈部静脉与相邻源段，未推断吻合或骨孔通行。",
+    "url": "https://www.kenhub.com/en/library/anatomy/vertebral-vein"
+  },
+  {
+    "a": "BP43-FJ5016",
+    "b": "BP43-FJ4987",
+    "group": "椎静脉与颈根部",
+    "review": "pending",
+    "note": "筛查颈部静脉与相邻源段，未推断吻合或骨孔通行。",
+    "url": "https://www.kenhub.com/en/library/anatomy/vertebral-vein"
+  },
+  {
+    "a": "BP43-FJ5016",
+    "b": "BP43-FJ4984",
+    "group": "椎静脉与颈根部",
+    "review": "pending",
+    "note": "筛查颈部静脉与相邻源段，未推断吻合或骨孔通行。",
+    "url": "https://www.kenhub.com/en/library/anatomy/vertebral-vein"
+  },
+  {
+    "group": "右股动脉与股深动脉",
+    "a": "BP43-FJ2143",
+    "b": "BP43-FJ2203",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "右股动脉与股深动脉",
+    "a": "BP43-FJ2143",
+    "b": "BP43-FJ2158",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "右股动脉与股深动脉",
+    "a": "BP43-FJ2203",
+    "b": "BP43-FJ2158",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "右股动脉与股深动脉",
+    "a": "BP43-FJ2203",
+    "b": "BP43-FJ2195",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "右股动脉与股深动脉",
+    "a": "BP43-FJ2158",
+    "b": "BP43-FJ2195",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "右股动脉与股深动脉",
+    "a": "BP43-FJ2158",
+    "b": "BP43-FJ2057",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "右股动脉与股深动脉",
+    "a": "BP43-FJ2195",
+    "b": "BP43-FJ2057",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "右股动脉与股深动脉",
+    "a": "BP43-FJ2143",
+    "b": "BP43-FJ2137",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "右膝周动脉",
+    "a": "BP43-FJ2143",
+    "b": "BP43-FJ2170",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "右膝周动脉",
+    "a": "BP43-FJ2170",
+    "b": "BP43-FJ2162",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "右膝周动脉",
+    "a": "BP43-FJ2170",
+    "b": "BP43-FJ2150",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "右膝周动脉",
+    "a": "BP43-FJ2170",
+    "b": "BP43-FJ2166",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "右膝周动脉",
+    "a": "BP43-FJ2170",
+    "b": "BP43-FJ2152",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "右膝周动脉",
+    "a": "BP43-FJ2170",
+    "b": "BP43-FJ2167",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "右膝周动脉",
+    "a": "BP43-FJ2130",
+    "b": "BP43-FJ2131",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "右膝周动脉",
+    "a": "BP43-FJ2131",
+    "b": "BP43-FJ2150",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "右胫前、胫后及腓动脉",
+    "a": "BP43-FJ2170",
+    "b": "BP43-FJ2130",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "右胫前、胫后及腓动脉",
+    "a": "BP43-FJ2170",
+    "b": "BP43-FJ2172",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "右胫前、胫后及腓动脉",
+    "a": "BP43-FJ2170",
+    "b": "BP43-FJ2197",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "右胫前、胫后及腓动脉",
+    "a": "BP43-FJ2172",
+    "b": "BP43-FJ2197",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "右胫前、胫后及腓动脉",
+    "a": "BP43-FJ2130",
+    "b": "BP43-FJ2055",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "右足背及足底动脉",
+    "a": "BP43-FJ2055",
+    "b": "BP43-FJ2133",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "右足背及足底动脉",
+    "a": "BP43-FJ2055",
+    "b": "BP43-FJ2163",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "右足背及足底动脉",
+    "a": "BP43-FJ2055",
+    "b": "BP43-FJ2136",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "右足背及足底动脉",
+    "a": "BP43-FJ2172",
+    "b": "BP43-FJ2164",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "右足背及足底动脉",
+    "a": "BP43-FJ2172",
+    "b": "BP43-FJ2159",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "右足背及足底动脉",
+    "a": "BP43-FJ2164",
+    "b": "BP43-FJ2179",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "右足背及足底动脉",
+    "a": "BP43-FJ2159",
+    "b": "BP43-FJ2169",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "右足背及足底动脉",
+    "a": "BP43-FJ2136",
+    "b": "BP43-FJ2169",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "右股静脉及邻近属支",
+    "a": "BP43-FJ2144",
+    "b": "BP43-FJ2135",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "右股静脉及邻近属支",
+    "a": "BP43-FJ2144",
+    "b": "BP43-FJ2145",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "右股静脉及邻近属支",
+    "a": "BP43-FJ2145",
+    "b": "BP43-FJ2178",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "右股静脉及邻近属支",
+    "a": "BP43-FJ2135",
+    "b": "BP43-FJ2201",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "右股静脉及邻近属支",
+    "a": "BP43-FJ2135",
+    "b": "BP43-FJ2202",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "右股静脉及邻近属支",
+    "a": "BP43-FJ2144",
+    "b": "BP43-FJ2171",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "右腘静脉与膝静脉",
+    "a": "BP43-FJ2171",
+    "b": "BP43-FJ2151",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右腘静脉与膝静脉",
+    "a": "BP43-FJ2171",
+    "b": "BP43-FJ2153",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右腘静脉与膝静脉",
+    "a": "BP43-FJ2171",
+    "b": "BP43-FJ2181",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右腘静脉与膝静脉",
+    "a": "BP43-FJ2171",
+    "b": "BP43-FJ2182",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右腘静脉与膝静脉",
+    "a": "BP43-FJ2171",
+    "b": "BP43-FJ2176",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右小腿深静脉",
+    "a": "BP43-FJ2171",
+    "b": "BP43-FJ2132",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右小腿深静脉",
+    "a": "BP43-FJ2171",
+    "b": "BP43-FJ2193",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右小腿深静脉",
+    "a": "BP43-FJ2132",
+    "b": "BP43-FJ2193",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右小腿深静脉",
+    "a": "BP43-FJ2171",
+    "b": "BP43-FJ2173",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右小腿深静脉",
+    "a": "BP43-FJ2200",
+    "b": "BP43-FJ2194",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右小腿深静脉",
+    "a": "BP43-FJ2173",
+    "b": "BP43-FJ2200",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "右小腿深静脉",
+    "a": "BP43-FJ2173",
+    "b": "BP43-FJ2194",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左股动脉与股深动脉",
+    "a": "BP43-FJ2074",
+    "b": "BP43-FJ2094",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "左股动脉与股深动脉",
+    "a": "BP43-FJ2094",
+    "b": "BP43-FJ2090",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "左股动脉与股深动脉",
+    "a": "BP43-FJ2074",
+    "b": "BP43-FJ2078",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "左股动脉与股深动脉",
+    "a": "BP43-FJ2094",
+    "b": "BP43-FJ2078",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "左股动脉与股深动脉",
+    "a": "BP43-FJ2094",
+    "b": "BP43-FJ2091",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "左股动脉与股深动脉",
+    "a": "BP43-FJ2078",
+    "b": "BP43-FJ2091",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "左股动脉与股深动脉",
+    "a": "BP43-FJ2078",
+    "b": "BP43-FJ2063",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "左股动脉与股深动脉",
+    "a": "BP43-FJ2091",
+    "b": "BP43-FJ2063",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "左股动脉与股深动脉",
+    "a": "BP43-FJ2074",
+    "b": "BP43-FJ2069",
+    "review": "pending",
+    "note": "保留两版名称差异。4.3 同名文件分开，右侧 FJ2127 有分类冲突，未放入组合。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538262/"
+  },
+  {
+    "group": "左膝周动脉",
+    "a": "BP43-FJ2074",
+    "b": "BP43-FJ2086",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "左膝周动脉",
+    "a": "BP43-FJ2086",
+    "b": "BP43-FJ2080",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "左膝周动脉",
+    "a": "BP43-FJ2086",
+    "b": "BP43-FJ2076",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "左膝周动脉",
+    "a": "BP43-FJ2086",
+    "b": "BP43-FJ2083",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "左膝周动脉",
+    "a": "BP43-FJ2086",
+    "b": "BP43-FJ2077",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "左膝周动脉",
+    "a": "BP43-FJ2086",
+    "b": "BP43-FJ2084",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "左膝周动脉",
+    "a": "BP43-FJ2065",
+    "b": "BP43-FJ2066",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "左膝周动脉",
+    "a": "BP43-FJ2066",
+    "b": "BP43-FJ2076",
+    "review": "pending",
+    "note": "动脉与髌骨、股骨及胫腓骨作为空间参照，分量交会不能确认管腔相通。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532891/"
+  },
+  {
+    "group": "左胫前、胫后及腓动脉",
+    "a": "BP43-FJ2086",
+    "b": "BP43-FJ2065",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "左胫前、胫后及腓动脉",
+    "a": "BP43-FJ2086",
+    "b": "BP43-FJ2087",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "左胫前、胫后及腓动脉",
+    "a": "BP43-FJ2086",
+    "b": "BP43-FJ2093",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "左胫前、胫后及腓动脉",
+    "a": "BP43-FJ2087",
+    "b": "BP43-FJ2093",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "左胫前、胫后及腓动脉",
+    "a": "BP43-FJ2065",
+    "b": "BP43-FJ2073",
+    "review": "pending",
+    "note": "4.0 保留原归组及隔离记录。4.3 单列腓动脉，不据邻近关系推断有无共干或变异。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/"
+  },
+  {
+    "group": "左足背及足底动脉",
+    "a": "BP43-FJ2073",
+    "b": "BP43-FJ2067",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "左足背及足底动脉",
+    "a": "BP43-FJ2073",
+    "b": "BP43-FJ2081",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "左足背及足底动脉",
+    "a": "BP43-FJ2073",
+    "b": "BP43-FJ2068",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "左足背及足底动脉",
+    "a": "BP43-FJ2087",
+    "b": "BP43-FJ2082",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "左足背及足底动脉",
+    "a": "BP43-FJ2087",
+    "b": "BP43-FJ2079",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "左足背及足底动脉",
+    "a": "BP43-FJ2082",
+    "b": "BP43-FJ2089",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "左足背及足底动脉",
+    "a": "BP43-FJ2079",
+    "b": "BP43-FJ2085",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "左足背及足底动脉",
+    "a": "BP43-FJ2068",
+    "b": "BP43-FJ2085",
+    "review": "pending",
+    "note": "未标侧别的足趾集合未按坐标强行归侧。含踝上胫动脉源段，可单独隐藏。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27342/"
+  },
+  {
+    "group": "左股静脉及邻近属支",
+    "a": "BP43-FJ2102",
+    "b": "BP43-FJ2099",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "左股静脉及邻近属支",
+    "a": "BP43-FJ2102",
+    "b": "BP43-FJ2103",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "左股静脉及邻近属支",
+    "a": "BP43-FJ2103",
+    "b": "BP43-FJ2122",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "左股静脉及邻近属支",
+    "a": "BP43-FJ2099",
+    "b": "BP43-FJ2188",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "左股静脉及邻近属支",
+    "a": "BP43-FJ2099",
+    "b": "BP43-FJ2189",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "左股静脉及邻近属支",
+    "a": "BP43-FJ2102",
+    "b": "BP43-FJ2117",
+    "review": "pending",
+    "note": "不同来源显示口径分别保留。FJ2190 仍在原版隔离记录中，未配成左侧穿支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK27332/"
+  },
+  {
+    "group": "左腘静脉与膝静脉",
+    "a": "BP43-FJ2117",
+    "b": "BP43-FJ2107",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左腘静脉与膝静脉",
+    "a": "BP43-FJ2117",
+    "b": "BP43-FJ2108",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左腘静脉与膝静脉",
+    "a": "BP43-FJ2117",
+    "b": "BP43-FJ2124",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左腘静脉与膝静脉",
+    "a": "BP43-FJ2117",
+    "b": "BP43-FJ2125",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左腘静脉与膝静脉",
+    "a": "BP43-FJ2117",
+    "b": "BP43-FJ2121",
+    "review": "pending",
+    "note": "膝静脉使用来源文件编号区分，不以编号指定具体分支。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左小腿深静脉",
+    "a": "BP43-FJ2117",
+    "b": "BP43-FJ2097",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左小腿深静脉",
+    "a": "BP43-FJ2117",
+    "b": "BP43-FJ2183",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左小腿深静脉",
+    "a": "BP43-FJ2097",
+    "b": "BP43-FJ2183",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左小腿深静脉",
+    "a": "BP43-FJ2117",
+    "b": "BP43-FJ2118",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左小腿深静脉",
+    "a": "BP43-FJ2187",
+    "b": "BP43-FJ2184",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左小腿深静脉",
+    "a": "BP43-FJ2118",
+    "b": "BP43-FJ2187",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左小腿深静脉",
+    "a": "BP43-FJ2118",
+    "b": "BP43-FJ2184",
+    "review": "pending",
+    "note": "胫前及腓静脉有同名源段。不同分量的最近点不代表近端或远端。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK541078/"
+  },
+  {
+    "group": "左颈袢与相邻神经",
+    "a": "BP43-FJ4260",
+    "b": "BP43-FJ4289",
+    "review": "pending",
+    "note": "上、下根与颈神经、舌下神经干分开测量。表面间隙不代表缺段长度。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538136/"
+  },
+  {
+    "group": "左颈袢与相邻神经",
+    "a": "BP43-FJ4289",
+    "b": "BP43-FJ4272",
+    "review": "pending",
+    "note": "上、下根与颈神经、舌下神经干分开测量。表面间隙不代表缺段长度。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538136/"
+  },
+  {
+    "group": "左颈袢与相邻神经",
+    "a": "BP43-FJ4261",
+    "b": "BP43-FJ4272",
+    "review": "pending",
+    "note": "上、下根与颈神经、舌下神经干分开测量。表面间隙不代表缺段长度。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538136/"
+  },
+  {
+    "group": "左颈袢与相邻神经",
+    "a": "BP43-FJ4262",
+    "b": "BP43-FJ4272",
+    "review": "pending",
+    "note": "上、下根与颈神经、舌下神经干分开测量。表面间隙不代表缺段长度。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538136/"
+  },
+  {
+    "group": "左颈袢与相邻神经",
+    "a": "BP43-FJ4289",
+    "b": "BP43-FJ3941",
+    "review": "pending",
+    "note": "上、下根与颈神经、舌下神经干分开测量。表面间隙不代表缺段长度。",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538136/"
+  }
+]

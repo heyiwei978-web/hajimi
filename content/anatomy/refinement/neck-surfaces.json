@@ -1,0 +1,244 @@
+{
+  "review": "pending",
+  "manifests": {
+    "4.0": "de54a1719bd1595d3a647fabe4f8934ed2d1927b3c6407d9547c7741d85c3bc2",
+    "3.0": "908504ce33f21b90cb3cc5d95e310e78d955b52c1f89722cd9360e455b094156"
+  },
+  "links": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK544352/",
+    "https://pubmed.ncbi.nlm.nih.gov/31669207/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2664130/"
+  ],
+  "models": [
+    {
+      "id": "BP3-FMA258850",
+      "element": "FMA258850",
+      "zh": "右中间腱（原名未注明所属肌）",
+      "en": "right intermediate tendon",
+      "side": "right",
+      "layer": "tendon",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA264840",
+      "element": "FMA264840",
+      "zh": "左中间腱（原名未注明所属肌）",
+      "en": "left intermediate tendon",
+      "side": "left",
+      "layer": "tendon",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA46304",
+      "element": "FMA46304",
+      "zh": "右二腹肌前腹",
+      "en": "anterior belly of right digastric",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA46305",
+      "element": "FMA46305",
+      "zh": "左二腹肌前腹",
+      "en": "anterior belly of left digastric",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA46306",
+      "element": "FMA46306",
+      "zh": "右二腹肌后腹",
+      "en": "posterior belly of right digastric",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA46307",
+      "element": "FMA46307",
+      "zh": "左二腹肌后腹",
+      "en": "posterior belly of left digastric",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA45826",
+      "element": "FMA45826",
+      "zh": "右茎突舌骨肌",
+      "en": "right stylohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA45827",
+      "element": "FMA45827",
+      "zh": "左茎突舌骨肌",
+      "en": "left stylohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA52749",
+      "element": "FMA52749",
+      "zh": "舌骨",
+      "en": "hyoid bone",
+      "side": "midline",
+      "layer": "bone",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA13348",
+      "element": "FMA13348",
+      "zh": "右肩胛舌骨肌",
+      "en": "right omohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA13349",
+      "element": "FMA13349",
+      "zh": "左肩胛舌骨肌",
+      "en": "left omohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA46321",
+      "element": "FMA46321",
+      "zh": "右下颌舌骨肌",
+      "en": "right mylohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA46322",
+      "element": "FMA46322",
+      "zh": "左下颌舌骨肌",
+      "en": "left mylohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA46326",
+      "element": "FMA46326",
+      "zh": "右颏舌骨肌",
+      "en": "right geniohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA46327",
+      "element": "FMA46327",
+      "zh": "左颏舌骨肌",
+      "en": "left geniohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA13346",
+      "element": "FMA13346",
+      "zh": "右胸骨舌骨肌",
+      "en": "right sternohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA13347",
+      "element": "FMA13347",
+      "zh": "左胸骨舌骨肌",
+      "en": "left sternohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA13352",
+      "element": "FMA13352",
+      "zh": "右甲状舌骨肌",
+      "en": "right thyrohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA13353",
+      "element": "FMA13353",
+      "zh": "左甲状舌骨肌",
+      "en": "left thyrohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA55099",
+      "element": "FMA55099",
+      "zh": "甲状软骨",
+      "en": "thyroid cartilage",
+      "side": "midline",
+      "layer": "cartilage",
+      "reuse": false,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA52748",
+      "element": "FMA52748",
+      "zh": "下颌骨",
+      "en": "mandible",
+      "side": "midline",
+      "layer": "bone",
+      "reuse": true,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA52738",
+      "element": "FMA52738",
+      "zh": "右颞骨",
+      "en": "right temporal bone",
+      "side": "right",
+      "layer": "bone",
+      "reuse": true,
+      "review": "pending"
+    },
+    {
+      "id": "BP3-FMA52739",
+      "element": "FMA52739",
+      "zh": "左颞骨",
+      "en": "left temporal bone",
+      "side": "left",
+      "layer": "bone",
+      "reuse": true,
+      "review": "pending"
+    }
+  ]
+}

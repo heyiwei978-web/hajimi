@@ -1,0 +1,51 @@
+id	representation	en	zh	side	layer	region	joint	depth	aliases	elements
+FMA21422	BP6042	descending branch of right lateral circumflex femoral artery	右旋股外侧动脉降支	right	vessel	leg	hip			FJ2057
+FMA21423	BP6043	descending branch of left lateral circumflex femoral artery	左旋股外侧动脉降支	left	vessel	leg	hip			FJ2063
+FMA44920	BP5867	right lateral circumflex femoral vein	右旋股外侧静脉	right	vessel	leg	hip			FJ2201
+FMA44922	BP5868	left lateral circumflex femoral vein	左旋股外侧静脉	left	vessel	leg	hip			FJ2188
+FMA44918	BP5864	right medial circumflex femoral vein	右旋股内侧静脉	right	vessel	leg	hip			FJ2202
+FMA44919	BP5865	left medial circumflex femoral vein	左旋股内侧静脉	left	vessel	leg	hip			FJ2189
+FMA43907	BP6057	right anterior tibial recurrent artery	右胫前返动脉	right	vessel	leg	knee			FJ2131
+FMA43908	BP6058	left anterior tibial recurrent artery	左胫前返动脉	left	vessel	leg	knee			FJ2066
+FMA44887	BP5855	right genicular vein	右膝静脉组	right	vessel	leg	knee			FJ2151,FJ2153,FJ2181,FJ2182
+FMA44888	BP5856	left genicular vein	左膝静脉组	left	vessel	leg	knee			FJ2107,FJ2108,FJ2124,FJ2125
+FMA69494	BP6054	right arcuate artery	右足弓状动脉	right	vessel	leg	ankle			FJ2133
+FMA69495	BP6055	left arcuate artery	左足弓状动脉	left	vessel	leg	ankle			FJ2067
+FMA43937	BP6436	right superficial medial plantar artery	右足底内侧浅动脉	right	vessel	leg	ankle			FJ2179
+FMA43938	BP6437	left superficial medial plantar artery	左足底内侧浅动脉	left	vessel	leg	ankle			FJ2089
+FMA69517	BP6439	distal perforating artery	双侧远端穿支动脉（源分组）	both	vessel	leg	ankle			FJ2058,FJ2064
+FMA44660	BP6049	dorsal digital artery of foot	双侧趾背动脉组	both	vessel	leg	ankle			FJ2072,FJ2141
+FMA70821	BP6652	set of common plantar digital arteries	双侧趾底总动脉组	both	vessel	leg	ankle			FJ2092,FJ2196
+FMA71564	BP6649	set of plantar digital arteries proper	双侧趾底固有动脉组	both	vessel	leg	ankle			FJ2095,FJ2204,FJ2205
+FMA43956	BP6060	plantar metatarsal artery	双侧跖底动脉组	both	vessel	leg	ankle			FJ2096,FJ2206
+FMA70922	BP6658	set of perforating veins	双侧穿静脉组（源分组）	both	vessel	leg				FJ2100,FJ2119,FJ2138,FJ2174,FJ2192
+FMA70919	BP6657	set of plantar digital veins	双侧趾底静脉组	both	vessel	leg	ankle			FJ2120,FJ2175
+FMA70917	BP6656	set of dorsal digital veins	双侧趾背静脉组	both	vessel	leg	ankle			FJ2185,FJ2198
+FMA44504	BP5822	plantar metatarsal vein	双侧跖底静脉组	both	vessel	leg	ankle			FJ2191,FJ2207
+FMA44499	BP5821	tributary of plantar venous arch	双侧足底静脉弓属支（源分组）	both	vessel	leg	ankle			FJ2113,FJ2115,FJ2160,FJ2165
+FMA44340	BP5841	right superficial epigastric vein	右腹壁浅静脉	right	vessel	abdomen				FJ2178
+FMA44341	BP5842	left superficial epigastric vein	左腹壁浅静脉	left	vessel	abdomen				FJ2122
+FMA20735	BP10307	right superficial epigastric artery	右腹壁浅动脉	right	vessel	abdomen				FJ3614
+FMA20736	BP10261	left superficial epigastric artery	左腹壁浅动脉	left	vessel	abdomen				FJ3529
+FMA20688	BP10340	right inferior epigastric artery	右腹壁下动脉	right	vessel	abdomen				FJ3604
+FMA20689	BP10368	left inferior epigastric artery	左腹壁下动脉	left	vessel	abdomen				FJ3511
+FMA21163	BP10271	right inferior epigastric vein	右腹壁下静脉	right	vessel	abdomen				FJ3605
+FMA21164	BP10283	left inferior epigastric vein	左腹壁下静脉	left	vessel	abdomen				FJ3512
+FMA18903	BP10351	right iliolumbar vein	右髂腰静脉	right	vessel	pelvis	hip			FJ3603
+FMA18904	BP10343	left iliolumbar vein	左髂腰静脉	left	vessel	pelvis	hip			FJ3510
+FMA18912	BP10276	right inferior gluteal vein	右臀下静脉	right	vessel	pelvis	hip			FJ3606
+FMA18913	BP10359	left inferior gluteal vein	左臀下静脉	left	vessel	pelvis	hip			FJ3513
+FMA18909	BP10304	right superior gluteal vein	右臀上静脉	right	vessel	pelvis	hip			FJ3616
+FMA18910	BP10357	left superior gluteal vein	左臀上静脉	left	vessel	pelvis	hip			FJ3531
+FMA18915	BP10254	right obturator vein	右闭孔静脉	right	vessel	pelvis	hip			FJ3612
+FMA18916	BP10362	left obturator vein	左闭孔静脉	left	vessel	pelvis	hip			FJ3527
+FMA18906	BP10278	right lateral sacral vein	右骶外侧静脉	right	vessel	pelvis				FJ3611
+FMA18907	BP10349	left lateral sacral vein	左骶外侧静脉	left	vessel	pelvis				FJ3526
+FMA18918	BP10365	right internal pudendal vein	右阴部内静脉	right	vessel	pelvis				FJ3610
+FMA18919	BP10251	left internal pudendal vein	左阴部内静脉	left	vessel	pelvis				FJ3525
+FMA77168	BP10348	median sacral vein	骶正中静脉	midline	vessel	pelvis				FJ3541
+FMA15370	BP10565	lumbar vein	双侧腰静脉组	both	vessel	abdomen				FJ3631,FJ3635
+FMA14735	BP10584	lumbar artery	双侧腰动脉组	both	vessel	abdomen				FJ3632,FJ3636
+FMA50532	BP7600	right anterior spinal artery	右脊髓前动脉（按源名分侧）	right	vessel	cranial				FJ1657
+FMA50533	BP9243	left anterior spinal artery	左脊髓前动脉（按源名分侧）	left	vessel	cranial				FJ1657M
+FMA14177	BP10558	bronchial branch of arch of aorta	主动脉弓支气管支（源名）	midline	vessel	thorax				FJ3418

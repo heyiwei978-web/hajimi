@@ -1,0 +1,173 @@
+{
+  "edition": "4.0",
+  "review": "pending",
+  "report": "7f4869249abd3d1fe8010dafcdc38e70eff1a03fb04530af641d8a547673dc77",
+  "checks": {
+    "source": {
+      "metrics": {
+        "肌肉-肌肉": {
+          "tested": 77028,
+          "forward": 1235,
+          "reverse": 1235,
+          "regular": 1235,
+          "forwardFaces": 397342,
+          "reverseFaces": 397342
+        },
+        "肌肉-骨骼": {
+          "tested": 79779,
+          "forward": 1525,
+          "reverse": 1525,
+          "regular": 1525,
+          "forwardFaces": 304335,
+          "reverseFaces": 304335
+        },
+        "肌肉-血管神经": {
+          "tested": 123009,
+          "forward": 800,
+          "reverse": 800,
+          "regular": 800,
+          "forwardFaces": 207524,
+          "reverseFaces": 207524
+        },
+        "管-管": {
+          "tested": 48828,
+          "forward": 591,
+          "reverse": 591,
+          "regular": 591,
+          "forwardFaces": 73831,
+          "reverseFaces": 73831
+        }
+      },
+      "zeroAreaIndices": {},
+      "exceptions": []
+    },
+    "baseline": {
+      "metrics": {
+        "肌肉-肌肉": {
+          "tested": 77028,
+          "forward": 17,
+          "reverse": 18,
+          "regular": 17,
+          "forwardFaces": 125353,
+          "reverseFaces": 125356
+        },
+        "肌肉-骨骼": {
+          "tested": 79779,
+          "forward": 49,
+          "reverse": 51,
+          "regular": 49,
+          "forwardFaces": 39043,
+          "reverseFaces": 39048
+        },
+        "肌肉-血管神经": {
+          "tested": 123009,
+          "forward": 12,
+          "reverse": 12,
+          "regular": 12,
+          "forwardFaces": 86022,
+          "reverseFaces": 86022
+        },
+        "管-管": {
+          "tested": 48828,
+          "forward": 578,
+          "reverse": 578,
+          "regular": 578,
+          "forwardFaces": 72955,
+          "reverseFaces": 72955
+        }
+      },
+      "zeroAreaIndices": {
+        "FMA22323": [
+          83,
+          85
+        ],
+        "FMA38455": [
+          2015,
+          2018
+        ]
+      },
+      "exceptions": [
+        {
+          "category": "肌肉-肌肉",
+          "a": "FMA38455",
+          "b": "FMA38484",
+          "review": "pending",
+          "forward": 0,
+          "reverse": 3,
+          "regular": 0,
+          "reverseRegular": 0,
+          "disagreement": 0,
+          "flat": 0,
+          "reverseFlat": 3,
+          "flatDisagreement": 3
+        },
+        {
+          "category": "肌肉-骨骼",
+          "a": "FMA22323",
+          "b": "FMA24475",
+          "review": "pending",
+          "forward": 0,
+          "reverse": 2,
+          "regular": 0,
+          "reverseRegular": 0,
+          "disagreement": 0,
+          "flat": 0,
+          "reverseFlat": 2,
+          "flatDisagreement": 2
+        },
+        {
+          "category": "肌肉-骨骼",
+          "a": "FMA38455",
+          "b": "FMA23465",
+          "review": "pending",
+          "forward": 0,
+          "reverse": 3,
+          "regular": 0,
+          "reverseRegular": 0,
+          "disagreement": 0,
+          "flat": 0,
+          "reverseFlat": 3,
+          "flatDisagreement": 3
+        }
+      ]
+    },
+    "candidate": {
+      "metrics": {
+        "肌肉-肌肉": {
+          "tested": 77028,
+          "forward": 13,
+          "reverse": 13,
+          "regular": 13,
+          "forwardFaces": 121224,
+          "reverseFaces": 121224
+        },
+        "肌肉-骨骼": {
+          "tested": 79779,
+          "forward": 46,
+          "reverse": 46,
+          "regular": 46,
+          "forwardFaces": 35254,
+          "reverseFaces": 35254
+        },
+        "肌肉-血管神经": {
+          "tested": 123009,
+          "forward": 12,
+          "reverse": 12,
+          "regular": 12,
+          "forwardFaces": 85758,
+          "reverseFaces": 85758
+        },
+        "管-管": {
+          "tested": 48828,
+          "forward": 570,
+          "reverse": 570,
+          "regular": 570,
+          "forwardFaces": 72765,
+          "reverseFaces": 72765
+        }
+      },
+      "zeroAreaIndices": {},
+      "exceptions": []
+    }
+  }
+}

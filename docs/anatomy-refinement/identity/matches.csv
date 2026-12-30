@@ -1,0 +1,108 @@
+来源号,4.0 编号,4.0 英文名,4.0 表示号,主版使用,主版隔离,4.3 编号,4.3 英文名,4.3 表示号,中文对照,4.3 is_a 包含,4.3 part_of 包含,版本间编号变化,原始索引面一致,存储精度一致,4.0 重复索引面,4.3 重复索引面,对照范围,状态
+FJ2055,FMA43916,Right dorsalis pedis artery,BP6027,FMA43916,False,FMA43916,Right dorsalis pedis artery,BP23450,右足背动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2057,FMA21422,Descending branch of right lateral circumflex femoral artery,BP6042,,False,FMA21422,Descending branch of right lateral circumflex femoral artery,BP21176,右旋股外侧动脉降支,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2058,FMA69517,Distal perforating artery,BP6439,,False,FMA69517,Distal perforating artery,BP22204,远端穿动脉,True,True,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2063,FMA21423,Descending branch of left lateral circumflex femoral artery,BP6043,,False,FMA21423,Descending branch of left lateral circumflex femoral artery,BP21192,左旋股外侧动脉降支,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2064,FMA69517,Distal perforating artery,BP6439,,False,FMA69517,Distal perforating artery,BP22204,远端穿动脉,True,True,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2065,FMA43897,Left anterior tibial artery,BP6073,FMA43897,False,FMA66425,Trunk of left anterior tibial artery,BP23463,左胫前动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2066,FMA43908,Left anterior tibial recurrent artery,BP6058,,False,FMA43908,Left anterior tibial recurrent artery,BP20881,左胫前返动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2067,FMA69495,Left arcuate artery,BP6055,,False,FMA69495,Left arcuate artery,BP23789,左弓状动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2068,FMA69515,Left deep plantar artery,BP6013,FMA69515,False,FMA69515,Left deep plantar artery,BP20498,左足底深动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2069,FMA22508,Left descending genicular artery,BP6039,FMA22508,False,FMA22508,Left descending genicular artery,BP22722,左膝降动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2072,FMA44660,Dorsal digital artery of foot,BP6049,,False,FMA44660,Dorsal digital artery of foot,BP20937,趾背动脉,True,True,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2073,FMA43917,Left dorsalis pedis artery,BP6028,FMA43917,False,FMA43917,Left dorsalis pedis artery,BP23420,左足背动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2074,FMA70250,Left femoral artery,BP6082,FMA70250,False,FMA20732,Trunk of left femoral artery,BP22862,左股动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2076,FMA43893,Left inferior lateral genicular artery,BP6149,FMA43893,False,FMA43893,Left inferior lateral genicular artery,BP20356,左膝下外侧动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2077,FMA43891,Left inferior medial genicular artery,BP6146,FMA43891,False,FMA43891,Left inferior medial genicular artery,BP20365,左膝下内侧动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2078,FMA20802,Left lateral circumflex femoral artery,BP6036,FMA20802,False,FMA20802,Left lateral circumflex femoral artery,BP21103,左旋股外侧动脉（源段 FJ2078）,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2079,FMA43932,Left lateral plantar artery,BP6066,FMA43932,False,FMA69567,Trunk of left lateral plantar artery,BP23390,左足底外侧动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2080,FMA22589,Left lateral superior genicular artery,BP6156,FMA22589,False,FMA22589,Left lateral superior genicular artery,BP20385,左膝上外侧动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2081,FMA69491,Left lateral tarsal artery,BP6052,FMA69491,False,FMA69491,Left lateral tarsal artery,BP22142,左跗外侧动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2082,FMA43930,Left medial plantar artery,BP6063,FMA43930,False,FMA69757,Trunk of left medial plantar artery,BP23388,左足底内侧动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2083,FMA22587,Left medial superior genicular artery,BP6153,FMA22587,False,FMA22587,Left medial superior genicular artery,BP20379,左膝上内侧动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2084,FMA22563,Left middle genicular artery,BP6085,FMA22563,False,FMA22563,Left middle genicular artery,BP20271,左膝中动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2085,FMA43944,Left plantar arch,BP6015,FMA43944,False,FMA43944,Left plantar arch,BP22250,左足底弓,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2086,FMA77381,Left popliteal artery,BP6079,FMA77381,False,FMA77381,Left popliteal artery,BP22017,左腘动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2087,FMA43899,Left posterior tibial artery,BP6076,FMA43899,False,FMA66427,Trunk of left posterior tibial artery,BP23421,左胫后动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2089,FMA43938,Left superficial medial plantar artery,BP6437,,False,FMA43938,Left superficial medial plantar artery,BP22174,左足底内侧浅动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2090,FMA70815,Set of perforating arteries,BP6650,,False,FMA20797,Left deep femoral artery,BP29051,左股深动脉（源段 FJ2090）,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2091,FMA71562,Set of calcaneal branches of posterior tibial artery,BP6653,,False,FMA20802,Left lateral circumflex femoral artery,BP21103,左旋股外侧动脉（源段 FJ2091）,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2092,FMA70821,Set of common plantar digital arteries,BP6652,,False,FMA70821,Set of common plantar digital arteries,BP23224,趾底总动脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2093,FMA70801,Set of dorsal digital arteries,BP6647,FMA70801,True,FMA43923,Left peroneal artery,BP29771,左腓动脉,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2094,FMA70815,Set of perforating arteries,BP6650,,False,FMA20797,Left deep femoral artery,BP29051,左股深动脉（源段 FJ2094）,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2095,FMA71564,Set of plantar digital arteries proper,BP6649,,False,FMA71564,Set of plantar digital arteries proper,BP22636,趾底固有动脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2096,FMA43956,Plantar metatarsal artery,BP6060,,False,FMA69715,Trunk of plantar metatarsal artery,BP23345,跖底动脉主干,True,True,True,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2097,FMA44337,Left anterior tibial vein,BP5850,FMA44337,False,FMA44337,Left anterior tibial vein,BP21228,左胫前静脉（源段 FJ2097）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2099,FMA51043,Left deep femoral vein,BP5874,FMA51043,False,FMA51043,Left deep femoral vein,BP21065,左股深静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2100,FMA70922,Set of perforating veins,BP6658,,False,FMA70922,Set of perforating veins,BP22625,穿静脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2102,FMA21189,Left femoral vein,BP5880,FMA21189,False,FMA21189,Left femoral vein,BP20856,左股静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2103,FMA21380,Left great saphenous vein,BP5871,FMA21380,False,FMA21380,Left great saphenous vein,BP21070,左大隐静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2107,FMA44888,Left genicular vein,BP5856,,False,FMA44888,Left genicular vein,BP21251,左膝静脉（源段 FJ2107）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2108,FMA44888,Left genicular vein,BP5856,,False,FMA44888,Left genicular vein,BP21251,左膝静脉（源段 FJ2108）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2117,FMA44329,Left popliteal vein,BP5862,FMA44329,False,FMA44329,Left popliteal vein,BP21201,左腘静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2118,FMA44339,Left posterior tibial vein,BP5847,FMA44339,False,FMA44339,Left posterior tibial vein,BP21236,左胫后静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2119,FMA70922,Set of perforating veins,BP6658,,False,FMA70922,Set of perforating veins,BP22625,穿静脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2120,FMA70919,Set of plantar digital veins,BP6657,,False,FMA70919,Set of plantar digital veins,BP21296,趾底静脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2121,FMA44335,Left small saphenous vein,BP5853,FMA44335,False,FMA44335,Left small saphenous vein,BP21258,左小隐静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2122,FMA44341,Left superficial epigastric vein,BP5842,,False,FMA44341,Left superficial epigastric vein,BP21197,左腹壁浅静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2124,FMA44888,Left genicular vein,BP5856,,False,FMA44888,Left genicular vein,BP21251,左膝静脉（源段 FJ2124）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2125,FMA44888,Left genicular vein,BP5856,,False,FMA44888,Left genicular vein,BP21251,左膝静脉（源段 FJ2125）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2127,FMA70815,Set of perforating arteries,BP6650,,False,FMA20731,Trunk of right femoral artery,BP23446,右股动脉主干（文件头，归属冲突）,False,True,True,True,True,0,0,文件头与组合层级不同，隔离,待医学审核
+FJ2130,FMA43896,Right anterior tibial artery,BP6072,FMA43896,False,FMA66424,Trunk of right anterior tibial artery,BP23419,右胫前动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2131,FMA43907,Right anterior tibial recurrent artery,BP6057,,False,FMA43907,Right anterior tibial recurrent artery,BP20767,右胫前返动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2132,FMA44336,Right anterior tibial vein,BP5849,FMA44336,False,FMA44336,Right anterior tibial vein,BP21257,右胫前静脉（源段 FJ2132）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2133,FMA69494,Right arcuate artery,BP6054,,False,FMA69494,Right arcuate artery,BP22162,右弓状动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2135,FMA51042,Right deep femoral vein,BP5873,FMA51042,False,FMA51042,Right deep femoral vein,BP21089,右股深静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2136,FMA69514,Right deep plantar artery,BP6012,FMA69514,False,FMA69514,Right deep plantar artery,BP20307,右足底深动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2137,FMA22507,Right descending genicular artery,BP6038,FMA22507,False,FMA22507,Right descending genicular artery,BP22206,右膝降动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2138,FMA70922,Set of perforating veins,BP6658,,False,FMA70922,Set of perforating veins,BP22625,穿静脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2141,FMA44660,Dorsal digital artery of foot,BP6049,,False,FMA44660,Dorsal digital artery of foot,BP20937,趾背动脉,True,True,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2143,FMA70249,Right femoral artery,BP6081,FMA70249,False,FMA20731,Trunk of right femoral artery,BP23446,右股动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2144,FMA21188,Right femoral vein,BP5879,FMA21188,False,FMA21188,Right femoral vein,BP20797,右股静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2145,FMA21379,Right great saphenous vein,BP5870,FMA21379,False,FMA21379,Right great saphenous vein,BP21061,右大隐静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2150,FMA43892,Right inferior lateral genicular artery,BP6148,FMA43892,False,FMA43892,Right inferior lateral genicular artery,BP22510,右膝下外侧动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2151,FMA44887,Right genicular vein,BP5855,,False,FMA44887,Right genicular vein,BP21264,右膝静脉（源段 FJ2151）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2152,FMA43890,Right inferior medial genicular artery,BP6145,FMA43890,False,FMA43890,Right inferior medial genicular artery,BP22440,右膝下内侧动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2153,FMA44887,Right genicular vein,BP5855,,False,FMA44887,Right genicular vein,BP21264,右膝静脉（源段 FJ2153）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2158,FMA20801,Right lateral circumflex femoral artery,BP6035,FMA20801,False,FMA20801,Right lateral circumflex femoral artery,BP21128,右旋股外侧动脉（源段 FJ2158）,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2159,FMA43931,Right lateral plantar artery,BP6065,FMA43931,False,FMA69566,Trunk of right lateral plantar artery,BP23343,右足底外侧动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2162,FMA22588,Right lateral superior genicular artery,BP6155,FMA22588,False,FMA22588,Right lateral superior genicular artery,BP19748,右膝上外侧动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2163,FMA69490,Right lateral tarsal artery,BP6051,FMA69490,False,FMA69490,Right lateral tarsal artery,BP22207,右跗外侧动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2164,FMA43929,Right medial plantar artery,BP6062,FMA43929,False,FMA69756,Trunk of right medial plantar artery,BP23398,右足底内侧动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2166,FMA22586,Right medial superior genicular artery,BP6152,FMA22586,False,FMA22586,Right medial superior genicular artery,BP20434,右膝上内侧动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2167,FMA22562,Right middle genicular artery,BP6084,FMA22562,False,FMA22562,Right middle genicular artery,BP20312,右膝中动脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2169,FMA43943,Right plantar arch,BP6014,FMA43943,False,FMA43943,Right plantar arch,BP21656,右足底弓,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2170,FMA77380,Right popliteal artery,BP6078,FMA77380,False,FMA77380,Right popliteal artery,BP20536,右腘动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2171,FMA44328,Right popliteal vein,BP5861,FMA44328,False,FMA44328,Right popliteal vein,BP21198,右腘静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2172,FMA43898,Right posterior tibial artery,BP6075,FMA43898,False,FMA66426,Trunk of right posterior tibial artery,BP23477,右胫后动脉主干,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2173,FMA44338,Right posterior tibial vein,BP5846,FMA44338,False,FMA44338,Right posterior tibial vein,BP21252,右胫后静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2174,FMA70922,Set of perforating veins,BP6658,,False,FMA70922,Set of perforating veins,BP22625,穿静脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2175,FMA70919,Set of plantar digital veins,BP6657,,False,FMA70919,Set of plantar digital veins,BP21296,趾底静脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2176,FMA44334,Right small saphenous vein,BP5852,FMA44334,False,FMA44334,Right small saphenous vein,BP21219,右小隐静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2178,FMA44340,Right superficial epigastric vein,BP5841,,False,FMA44340,Right superficial epigastric vein,BP21153,右腹壁浅静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2179,FMA43937,Right superficial medial plantar artery,BP6436,,False,FMA43937,Right superficial medial plantar artery,BP21206,右足底内侧浅动脉,True,True,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2181,FMA44887,Right genicular vein,BP5855,,False,FMA44887,Right genicular vein,BP21264,右膝静脉（源段 FJ2181）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2182,FMA44887,Right genicular vein,BP5855,,False,FMA44887,Right genicular vein,BP21264,右膝静脉（源段 FJ2182）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2183,FMA44337,Left anterior tibial vein,BP5850,FMA44337,False,FMA44337,Left anterior tibial vein,BP21228,左胫前静脉（源段 FJ2183）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2184,FMA44886,Left fibular vein,BP5859,FMA44886,False,FMA44886,Left fibular vein,BP21229,左腓静脉（源段 FJ2184）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2185,FMA70917,Set of dorsal digital veins,BP6656,,False,FMA70917,Set of dorsal digital veins,BP22641,指或趾背静脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2187,FMA44886,Left fibular vein,BP5859,FMA44886,False,FMA44886,Left fibular vein,BP21229,左腓静脉（源段 FJ2187）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2188,FMA44922,Left lateral circumflex femoral vein,BP5868,,False,FMA44922,Left lateral circumflex femoral vein,BP21127,左旋股外侧静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2189,FMA44919,Left medial circumflex femoral vein,BP5865,,False,FMA44919,Left medial circumflex femoral vein,BP21120,左旋股内侧静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2190,FMA44885,Right fibular vein,BP5858,FMA44885,True,FMA44885,Right fibular vein,BP21243,右腓静脉（原名，坐标在对侧）,True,False,False,True,True,0,0,侧别冲突，隔离,待医学审核
+FJ2191,FMA44504,Plantar metatarsal vein,BP5822,,False,FMA44504,Plantar metatarsal vein,BP22530,跖底静脉,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2192,FMA70922,Set of perforating veins,BP6658,,False,FMA70922,Set of perforating veins,BP22625,穿静脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2193,FMA44336,Right anterior tibial vein,BP5849,FMA44336,False,FMA44336,Right anterior tibial vein,BP21257,右胫前静脉（源段 FJ2193）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2194,FMA44885,Right fibular vein,BP5858,FMA44885,False,FMA44885,Right fibular vein,BP21243,右腓静脉（源段 FJ2194）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2195,FMA71562,Set of calcaneal branches of posterior tibial artery,BP6653,,False,FMA20801,Right lateral circumflex femoral artery,BP21128,右旋股外侧动脉（源段 FJ2195）,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2196,FMA70821,Set of common plantar digital arteries,BP6652,,False,FMA70821,Set of common plantar digital arteries,BP23224,趾底总动脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2197,FMA70801,Set of dorsal digital arteries,BP6647,FMA70801,True,FMA43922,Right peroneal artery,BP29774,右腓动脉,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2198,FMA70917,Set of dorsal digital veins,BP6656,,False,FMA70917,Set of dorsal digital veins,BP22641,指或趾背静脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2200,FMA44885,Right fibular vein,BP5858,FMA44885,False,FMA44885,Right fibular vein,BP21243,右腓静脉（源段 FJ2200）,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2201,FMA44920,Right lateral circumflex femoral vein,BP5867,,False,FMA44920,Right lateral circumflex femoral vein,BP22938,右旋股外侧静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2202,FMA44918,Right medial circumflex femoral vein,BP5864,,False,FMA44918,Right medial circumflex femoral vein,BP21148,右旋股内侧静脉,True,False,False,True,True,0,0,4.3 独立参照,待医学审核
+FJ2203,FMA70815,Set of perforating arteries,BP6650,,False,FMA20796,Right deep femoral artery,BP29028,右股深动脉,True,True,True,True,True,0,0,4.3 独立参照,待医学审核
+FJ2204,FMA71564,Set of plantar digital arteries proper,BP6649,,False,FMA71564,Set of plantar digital arteries proper,BP22636,趾底固有动脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2205,FMA71564,Set of plantar digital arteries proper,BP6649,,False,FMA71564,Set of plantar digital arteries proper,BP22636,趾底固有动脉组,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2206,FMA43956,Plantar metatarsal artery,BP6060,,False,FMA69715,Trunk of plantar metatarsal artery,BP23345,跖底动脉主干,True,True,True,True,True,0,0,未注明侧别，不归侧,待医学审核
+FJ2207,FMA44504,Plantar metatarsal vein,BP5822,,False,FMA44504,Plantar metatarsal vein,BP22530,跖底静脉,True,False,False,True,True,0,0,未注明侧别，不归侧,待医学审核

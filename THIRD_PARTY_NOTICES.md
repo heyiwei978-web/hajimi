@@ -167,3 +167,25 @@ vertices, selective simplification for the web, display-only adjustments of
 muscle surfaces, bilingual labels, materials and shading. The web reference
 is distinct from both the source archive and the adjusted surface. The two
 releases are rendered separately without cross-release registration.
+
+## Regional anatomical surface review
+
+The additional [4.0 and 3.0 studies](docs/anatomy-refinement/) and the
+4.0 toe-comparison images use the releases and CC BY 4.0 attribution above.
+Changes include disconnected-component indexing, local separation and
+partial restoration of display surfaces, surface measurements, color,
+lighting, projection, Chinese labels and comparison marks. Source selection
+and this study's variants are separate from the published model manifests.
+
+The independent [4.3 reference](content/anatomy/refinement/segments.json)
+and [spinal study](content/anatomy/refinement/spine.json) use BodyParts3D,
+© The Database Center for Life Science (DBCLS), obtained from the
+[archived revision of the 4.3 mesh collection](https://github.com/olivercase/body_parts_3d_api/tree/fd527e6f4daf732fd814314d9257df5877b844bc).
+The 4.3 surface derivatives, their images (including the ansa cervicalis
+and cervical gap views) and adapted data in this study are shared under
+[CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/).
+Changes include selection, unit and axis conversion, vertex indexing,
+component separation, separate principal-surface repairs, GLB encoding,
+translated labels and rendered overlays. Original identifiers and SHA-256
+digests are retained. The study infers no missing paths, is independent of
+the earlier releases and implies no endorsement by DBCLS or the distributor.
