@@ -10,6 +10,7 @@ import numpy as np
 import trimesh
 
 from atlas_candidates import RELEASES, selection
+from atlas_grazing import PairedGrazing
 from atlas_geometry import BASE, KINDS, mesh, write_json, write_rows
 from atlas_landmarks import witness
 from atlas_relax import Sheet, counts, intersect, scan, self_count, solid
@@ -27,6 +28,7 @@ def load_trial(directory, current, tag, spec):
     summary = read(directory / ("candidates-" + tag + ".json"))
     _, tasks = selection(spec, tag)
     expected = {r.subject for r in tasks} | {r.neighbor for r in tasks if getattr(r, "neighbor", "")}
+    expected.update(r.targets[0] for r in tasks if isinstance(r, PairedGrazing))
     if (summary["manifest"] != spec["manifests"][tag] or summary["review"] != "pending"
             or len(summary["models"]) != len(expected)
             or {v["id"] for v in summary["models"]} != expected):

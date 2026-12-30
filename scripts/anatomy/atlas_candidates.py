@@ -9,7 +9,7 @@ import numpy as np
 from atlas_clearance import Clearance, fit
 from atlas_component_cut import ComponentCut, clip
 from atlas_geometry import BASE, mesh, write_json
-from atlas_grazing import Grazing, shave
+from atlas_grazing import Grazing, PairedGrazing, paired_shave, shave
 from atlas_margin import departures
 from atlas_regain import Recovery, restore
 from atlas_relax import self_count
@@ -22,7 +22,7 @@ from convert import encode_glb
 
 RELEASES = {"4.0": ROOT, "3.0": ROOT / "comparison"}
 METHODS = {"clearance": Clearance, "recovery": Recovery, "grazing": Grazing,
-           "offset": Offset, "component": ComponentCut}
+           "offset": Offset, "component": ComponentCut, "paired": PairedGrazing}
 
 
 def selection(spec, version):
@@ -59,6 +59,8 @@ def process(rules, parts, raw, models):
             update = {k: fit(task, parts, raw, scene)}
         elif isinstance(task, Recovery):
             update = restore(task, parts, raw, scene)
+        elif isinstance(task, PairedGrazing):
+            update = paired_shave(task, parts, scene)
         elif isinstance(task, Grazing):
             update = {k: shave(task, parts, scene)}
         elif isinstance(task, Offset):

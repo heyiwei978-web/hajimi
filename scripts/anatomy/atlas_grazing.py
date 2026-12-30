@@ -40,7 +40,7 @@ def match_components(previous, result, relative=.0001, span=.3):
         raise ValueError("Component mismatch")
 
 
-def cavity_cut(base, obstacle, rule):
+def cavity_cut(base, obstacle, rule, *, walls_only=False):
     """Handle contact with the wall of a void without connecting its shells.
 
     A small existing fragment may protrude very slightly out of a negative
@@ -54,7 +54,7 @@ def cavity_cut(base, obstacle, rule):
     for p in bodies:
         local = Sheet(p)
         hits = [(w, hit) for w in walls if (hit := intersect(local, Sheet(w))) is not None]
-        if not hits:
+        if not hits or (walls_only and all(w.volume > 0 for w, _ in hits)):
             result.append(p)
             continue
         if len(hits) != 1 or not p.is_volume or self_count(p):
@@ -82,6 +82,36 @@ def cavity_cut(base, obstacle, rule):
     if not inside_count:
         raise ValueError("No intersecting cavity")
     return trimesh.util.concatenate(result)
+
+
+@dataclass(frozen=True)
+class PairedGrazing(Grazing):
+    remaining: int = 0
+
+
+def paired_shave(rule, parts, scene):
+    """Cut the protruding fragment within the cavity. On the exterior,
+    change the opposing surface, preserving the nearest point to the bone.
+    """
+    if (len(rule.targets) != 1 or len(rule.baseline) != 1 or
+            not 0 < rule.remaining < rule.baseline[0] <= 400):
+        raise ValueError("Invalid dual contact")
+    a, b = rule.subject, rule.targets[0]
+    if (a == b or a.startswith("BP3-") != b.startswith("BP3-") or
+            any(parts[k]["layer"] != "muscle" or not scene[k].is_volume for k in (a, b))):
+        raise ValueError("Invalid paired muscles")
+    x, y = scene[a], scene[b]
+    hit = intersect(Sheet(x), Sheet(y))
+    if hit is None or len(hit[0]) != rule.baseline[0]:
+        raise ValueError("Unexpected contact count")
+    q = cavity_cut(x, y, rule, walls_only=True)
+    match_components(solid(x), solid(q))
+    if (not q.is_volume or self_count(q) > self_count(x) or q.euler_number < x.euler_number
+            or max(departures(x, q)[1], departures(q, x)[1]) > .3):
+        raise ValueError("Unstable cavity correction")
+    back = Grazing(b, [a], [rule.remaining], rule.padding, rule.tolerance)
+    r = shave(back, parts, {b: y, a: q})
+    return {a: q, b: r}
 
 
 def shave(rule, parts, scene):
