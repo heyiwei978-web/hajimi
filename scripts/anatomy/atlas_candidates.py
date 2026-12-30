@@ -12,6 +12,7 @@ from atlas_coplanar import Retreat, retreat
 from atlas_geometry import BASE, mesh, write_json
 from atlas_grazing import Grazing, PairedGrazing, paired_shave, shave
 from atlas_margin import departures
+from atlas_refined import Refined, displacement, refine, setup
 from atlas_regain import Recovery, restore
 from atlas_relax import self_count
 from atlas_review import exported
@@ -24,7 +25,7 @@ from convert import encode_glb
 RELEASES = {"4.0": ROOT, "3.0": ROOT / "comparison"}
 METHODS = {"clearance": Clearance, "recovery": Recovery, "grazing": Grazing,
            "offset": Offset, "component": ComponentCut, "paired": PairedGrazing,
-           "retreat": Retreat}
+           "retreat": Retreat, "refined": Refined}
 
 
 def selection(spec, version):
@@ -67,6 +68,9 @@ def process(rules, parts, raw, models):
             update = {k: shave(task, parts, scene)}
         elif isinstance(task, Offset):
             update = {k: adjust(task, parts, raw, scene)}
+        elif isinstance(task, Refined):
+            obj, details = refine(task, parts, raw, scene)
+            update = {k: obj}
         elif isinstance(task, Retreat):
             obj, details = retreat(task, parts, raw, scene)
             update = {k: obj}
@@ -83,7 +87,7 @@ def process(rules, parts, raw, models):
     return {k: scene[k] for k in sorted(changed)}, actions
 
 
-def export_one(directory, catalog, k, item, original, before, result):
+def export_one(directory, catalog, k, item, original, before, result, *, refinement=None):
     if (not result.is_volume or self_count(result) > self_count(before)
             or result.euler_number < before.euler_number
             or len(components(result)) != len(components(before))):
@@ -104,11 +108,20 @@ def export_one(directory, catalog, k, item, original, before, result):
     verified = read_glb(gzip.decompress(old), {node: result})[node]
     change = {}
     if item["layer"] == "vessel":
-        if (not np.array_equal(verified.faces, original.faces)
+        if (not np.array_equal(original.faces, before.faces)
                 or not np.array_equal(original.vertices, before.vertices)):
             raise ValueError("No stacked vessel edits")
-        delta = np.linalg.norm(verified.vertices - original.vertices, axis=1)
-        change = dict(routeShiftMm=round(float(delta.max()), 6), movedVertices=int((delta > 0).sum()))
+        if refinement is None:
+            if not np.array_equal(verified.faces, original.faces):
+                raise ValueError("Unexpected vessel remesh")
+            delta = np.linalg.norm(verified.vertices - original.vertices, axis=1)
+            change = dict(routeShiftMm=round(float(delta.max()), 6), movedVertices=int((delta > 0).sum()))
+        else:
+            task, obstacle = refinement
+            if not isinstance(task, Refined) or task.subject != k:
+                raise ValueError("Unexpected refinement")
+            base, _, _, _ = setup(task, original, obstacle)
+            change = displacement(task, original, base, verified)
     elif item["layer"] != "muscle":
         raise ValueError("Protected layer " + k)
     return dict(id=k, node=node, zh=item["zh"], en=item["en"], asset=asset, layer=item["layer"],
@@ -131,7 +144,8 @@ def compile_candidates(spec, source, dest, versions):
         catalog, rules = selection(spec, version)
         parts, raw, models = exported(source, root)
         candidates, log = process(rules, parts, raw, models)
-        results = [export_one(out, catalog, k, parts[k], raw[k], models[k], q)
+        refined = {r.subject: (r, models[r.obstacle]) for r in rules if isinstance(r, Refined)}
+        results = [export_one(out, catalog, k, parts[k], raw[k], models[k], q, refinement=refined.get(k))
                    for k, q in candidates.items()]
         summary = dict(dataset=catalog["dataset"], credit=catalog["credit"], license=catalog["license"],
                        review="pending", manifest=spec["manifests"][version], models=results, actions=log)
