@@ -24,6 +24,45 @@ class ComponentCut:
     tolerance: float
 
 
+def source_measure(m):
+    """Compare signed volume integrals. Never write caps back to the source.
+
+    Some open sources lack isolated, submillimetre triangles. Only permit
+    directed, disjoint 3-edge loops. Account for their planar contribution
+    numerically on all three axes. This does not resolve self-intersections.
+    """
+    if not m.is_winding_consistent or not np.isfinite(m.volume) or m.volume <= 0:
+        raise ValueError("Invalid winding or volume")
+    if m.is_volume:
+        return dict(loops=0, estimateMm3=float(m.volume))
+    _, first, times = np.unique(m.edges_unique_inverse, return_index=True, return_counts=True)
+    edges = m.edges[first[times == 1]]
+    if times.max() > 2 or len(edges) % 3 or not len(edges) or len(np.unique(edges)) != len(edges):
+        raise ValueError("Unverified open boundaries")
+    step = dict(edges)
+    if len(step) != len(edges) or set(step) != set(step.values()):
+        raise ValueError("Non-manifold open boundary")
+    triangles = []
+    for a, b in edges:
+        c = step[b]
+        if step[c] != a or len({a, b, c}) != 3:
+            raise ValueError("Non-triangular opening")
+        if a < b and a < c:
+            triangles.append((a, c, b))
+    x, y = m.vertices[edges].transpose(1, 0, 2)
+    length = float(np.linalg.norm(y-x, axis=1).max())
+    if length > .25:
+        raise ValueError("Large open boundary")
+    tri = np.concatenate((m.triangles, m.vertices[triangles]))
+    tri = tri - m.bounds.mean(0)
+    flux = np.cross(tri[:, 1]-tri[:, 0], tri[:, 2]-tri[:, 0])*tri.mean(1)*.5
+    estimates = flux.sum(0)
+    if (not np.isfinite(estimates).all() or np.ptp(estimates) > 1.e-6
+            or abs(estimates.mean()/m.volume - 1.) > .001):
+        raise ValueError("Unstable volume estimate")
+    return dict(loops=len(triangles), maxEdgeMm=round(length, 6), estimateMm3=float(estimates.mean()))
+
+
 def cut_piece(piece, cutters, tolerance):
     src = validated_solid(piece)
     carved = md.Manifold.batch_boolean([src, *cutters], md.OpType.Subtract)
@@ -73,6 +112,7 @@ def clip(rule, parts, raw, scene):
             or not .005 <= rule.offset <= .05 or not .00001 <= rule.tolerance <= .002):
         raise ValueError("Unsupported local bone cut")
     base = scene[k]
+    estimate = source_measure(raw[k])
     source = Sheet(base)
     shells = {t: Sheet(scene[t]) for t in targets}
     cutters = {}
@@ -102,10 +142,11 @@ def clip(rule, parts, raw, scene):
     if (not q.is_volume or self_count(q) > self_count(base)
             or len(components(q)) != len(old) or metrics(q)[0] != metrics(base)[0]
             or not .90 <= q.volume / raw[k].volume <= 1. or q.volume < .99 * base.volume
+            or not .90 <= q.volume / estimate["estimateMm3"] <= 1.
             or max(departures(base, q)[1], departures(q, base)[1]) > 4.1):
         raise ValueError("Group topology, source volume or surface bound")
     for t in targets:
         if intersect(Sheet(q), shells[t]) is not None or nested(q, scene[t]):
             raise ValueError("Unresolved target")
     report = {t: screen(base, q, scene[t]) for t in rule.probes}
-    return q, dict(components=edited, tubes=report)
+    return q, dict(components=edited, tubes=report, sourceMeasure=estimate)

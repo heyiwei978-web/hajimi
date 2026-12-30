@@ -8,6 +8,7 @@ import numpy as np
 
 from atlas_clearance import Clearance, fit
 from atlas_component_cut import ComponentCut, clip
+from atlas_coplanar import Retreat, retreat
 from atlas_geometry import BASE, mesh, write_json
 from atlas_grazing import Grazing, PairedGrazing, paired_shave, shave
 from atlas_margin import departures
@@ -22,7 +23,8 @@ from convert import encode_glb
 
 RELEASES = {"4.0": ROOT, "3.0": ROOT / "comparison"}
 METHODS = {"clearance": Clearance, "recovery": Recovery, "grazing": Grazing,
-           "offset": Offset, "component": ComponentCut, "paired": PairedGrazing}
+           "offset": Offset, "component": ComponentCut, "paired": PairedGrazing,
+           "retreat": Retreat}
 
 
 def selection(spec, version):
@@ -39,7 +41,7 @@ def selection(spec, version):
             raise ValueError("Unknown candidate method")
         if row["subject"].startswith("BP3-") != (version == "3.0"):
             continue
-        keys = [row.get(k) for k in ("subject", "obstacle", "neighbor", "bone")]
+        keys = [row.get(k) for k in ("subject", "obstacle", "neighbor", "bone", "peer")]
         for field in ("targets", "probes", "fixed"):
             keys.extend(row.get(field, []))
         if not all(k in ids for k in keys if k):
@@ -65,6 +67,9 @@ def process(rules, parts, raw, models):
             update = {k: shave(task, parts, scene)}
         elif isinstance(task, Offset):
             update = {k: adjust(task, parts, raw, scene)}
+        elif isinstance(task, Retreat):
+            obj, details = retreat(task, parts, raw, scene)
+            update = {k: obj}
         elif isinstance(task, ComponentCut):
             obj, details = clip(task, parts, raw, scene)
             update = {k: obj}

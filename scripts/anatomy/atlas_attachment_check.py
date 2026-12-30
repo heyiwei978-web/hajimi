@@ -59,7 +59,7 @@ def check_targets(tag, root, parts, current, trial, edits, spec):
                 raise ValueError("Unexplained change " + a + " " + b)
             entry.update(occlusion(current[a], current[b], current[obstacle], d1, d2))
             entry["obstacle"] = obstacle
-        if a in edits and abs(d2 - d1) > .00001:
+        if a in edits and d2 != d1:
             old = witness(current[a], current[b])
             if abs(old["distance"] - d1) > .00001:
                 raise ValueError("Baseline distance mismatch")
