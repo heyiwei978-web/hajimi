@@ -10,6 +10,7 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
 from atlas_geometry import mesh
+from atlas_landmarks import witness
 from atlas_relax import Sheet, intersect, self_count, stored
 from atlas_review import edge_gap
 from atlas_tubes import contacts, nested, normals, plausible, unit
@@ -23,6 +24,9 @@ class Offset:
     radius: float
     direction: int
     step: float
+    protect: str = ""
+    lift: float = 0.
+    correction: float = 0.
 
 
 def blend(body, seed, fixed, radius):
@@ -55,6 +59,35 @@ def neighbours(k, j, body, scene):
     return result
 
 
+def guided(rule, parts, scene, a, direction, weights):
+    """Compensate along a measured near gap. Never bridge an existing gap."""
+    peer = rule.protect
+    if not peer:
+        if rule.lift or rule.correction:
+            raise ValueError("Unanchored correction")
+        return mesh(stored(a.vertices + (weights[:, None] * direction) * rule.step), a.faces)
+    if (peer in (rule.subject, rule.obstacle) or peer not in scene or peer.startswith("BP3-")
+            or parts[peer]["layer"] != "vessel" or parts[peer].get("vein") is not False
+            or not abs(rule.correction) <= .7 * rule.step or not abs(rule.lift) <= .45):
+        raise ValueError("Invalid arterial guide")
+    guard = scene[peer]
+    original = witness(a, guard)
+    if (original["hits"] or not .0002 <= original["distance"] <= 2.
+            or not guard.is_volume or self_count(guard) or nested(a, guard)):
+        raise ValueError("Guide requires a nearby disjoint surface")
+    p, q = np.array(original["points"])
+    line = unit(p - q)
+    cross = np.cross(direction, line)
+    if rule.lift and np.linalg.norm(cross) < 1.e-5:
+        raise ValueError("Degenerate arterial guide")
+    vector = rule.step * (direction + rule.lift * unit(cross)) + line * rule.correction
+    result = mesh(stored(a.vertices + weights[:, None] * vector), a.faces)
+    if (intersect(Sheet(result), Sheet(guard)) is not None or nested(result, guard)
+            or abs(edge_gap(result, guard) - original["distance"]) > .00015):
+        raise ValueError("Protected arterial gap changed")
+    return result
+
+
 def adjust(rule, parts, source, scene):
     k, j = rule.subject, rule.obstacle
     if (k == j or k.startswith("BP3-") or j.startswith("BP3-")
@@ -79,7 +112,7 @@ def adjust(rule, parts, source, scene):
     w = blend(a, seed, frozen, rule.radius)
     u, v = -normals(a, hit[0]), normals(b, hit[1])
     direction = (unit(u + v), u, v)[rule.direction]
-    q = mesh(stored(a.vertices + (w[:, None] * direction) * rule.step), a.faces)
+    q = guided(rule, parts, scene, a, direction, w)
     if (not np.array_equal(q.vertices[frozen], a.vertices[frozen])
             or not np.array_equal(a.faces, q.faces) or not plausible(a, q)):
         raise ValueError("Junction or deformation limit")

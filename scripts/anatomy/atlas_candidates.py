@@ -41,7 +41,7 @@ def selection(spec, version):
             raise ValueError("Unknown candidate method")
         if row["subject"].startswith("BP3-") != (version == "3.0"):
             continue
-        keys = [row.get(k) for k in ("subject", "obstacle", "neighbor", "bone", "peer")]
+        keys = [row.get(k) for k in ("subject", "obstacle", "neighbor", "bone", "peer", "protect")]
         for field in ("targets", "probes", "fixed"):
             keys.extend(row.get(field, []))
         if not all(k in ids for k in keys if k):

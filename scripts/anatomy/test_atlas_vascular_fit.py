@@ -5,6 +5,7 @@ import numpy as np
 import trimesh
 
 from atlas_relax import Sheet, intersect, stored
+from atlas_review import edge_gap
 from atlas_vascular_fit import Offset, adjust, blend
 
 
@@ -38,6 +39,34 @@ class VascularFitTests(unittest.TestCase):
         self.scene["c"] = sphere(7.98)
         with self.assertRaisesRegex(ValueError, "separation"):
             adjust(self.rule, self.parts, self.scene, self.scene)
+
+    def test_signed_compensation_retains_a_disjoint_arterial_gap(self):
+        self.parts["d"] = {"layer": "vessel", "vein": False}
+        neighbor = sphere(0.)
+        neighbor.vertices = stored(neighbor.vertices + [0., 8.1, 0.])
+        self.scene["d"] = neighbor
+        rule = replace(self.rule, protect="d", lift=.12, correction=-.003)
+        q = adjust(rule, self.parts, self.scene, self.scene)
+        self.assertAlmostEqual(edge_gap(q, neighbor), edge_gap(self.a, neighbor), delta=.00015)
+        self.assertIsNone(intersect(Sheet(q), Sheet(self.scene["b"])))
+        self.scene["d"] = sphere(8.1)
+        with self.assertRaisesRegex(ValueError, "Degenerate"):
+            adjust(rule, self.parts, self.scene, self.scene)
+        with self.assertRaisesRegex(ValueError, "gap changed"):
+            adjust(replace(rule, lift=0.), self.parts, self.scene, self.scene)
+
+    def test_guides_never_close_a_gap_or_claim_a_junction(self):
+        for change in ({"protect": "b"}, {"protect": "c"}, {"protect": "missing"},
+                       {"lift": .06}, {"correction": .03}, {"protect": "a"}):
+            with self.assertRaises(ValueError):
+                adjust(replace(self.rule, **change), self.parts, self.scene, self.scene)
+        self.parts["d"] = {"layer": "vessel", "vein": False}
+        self.scene["d"] = sphere(-7.)
+        with self.assertRaisesRegex(ValueError, "disjoint"):
+            adjust(replace(self.rule, protect="d"), self.parts, self.scene, self.scene)
+        for change in ({"correction": .7}, {"lift": np.nan}, {"lift": -.46}):
+            with self.assertRaisesRegex(ValueError, "Invalid"):
+                adjust(replace(self.rule, protect="d", **change), self.parts, self.scene, self.scene)
 
     def test_disconnected_components_do_not_move_together(self):
         m = trimesh.util.concatenate([self.a, sphere(.01)])
