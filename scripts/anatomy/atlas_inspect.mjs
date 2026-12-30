@@ -129,7 +129,7 @@ function indexCases(data,catalog) {
     const summary = x.hits ? fmt(x.hits)+' 对相交面' : mm(x.distance)+' mm';
     pair('source',group,'inside',x,'interval',summary + (other?' · 可看邻段':''),{title,other});
   }
-  for (const {target,report,anchors} of data.variants) {
+  for (const {target,report,anchors,context:detail} of data.variants) {
     for (const x of report.repairs) pair('repair','已分离的结构对','fix',x,'fix',
       target+' · '+x.category+' · '+fmt(x.baseline)+' → 0 对三角面');
     for (const x of anchors.routes || []) pair('source',x.hits ? '4.0 主干交会' : '4.0 主干间距','route',x,'gap',
@@ -137,8 +137,21 @@ function indexCases(data,catalog) {
     for (const x of anchors.tendons || []) pair('anchor',x.type,'tendon',x,'tendon',x.type+' · '+x.label);
     for (const x of anchors.nearby) pair('anchor',x.distance < x.baseline-.0001 ? '近接距离缩小' : '专项外近接待核','near',x,'near',
       target+' · '+mm(x.baseline)+' → '+mm(x.distance)+' mm');
-    for (const x of anchors.targets) pair('anchor',x.distance > 2 ? '专项超过 2 mm' : '专项 2 mm 内','target',x,'target',
-      target+' · '+mm(x.distance)+' mm · '+x.label);
+    for (const g of detail.comparisons) {
+      const [direct,heads,partner] = g.measures;
+      add('anchor','同侧两头对照','heads-'+g.subject+'-'+g.bone,g.group,
+        zh(direct.a)+' · '+mm(direct.distance)+' mm',[g.subject,g.companion,g.bone],
+        {kind:'heads',record:direct,heads,partner,note:g.note,url:g.url});
+    }
+    for (const x of anchors.targets) {
+      const matches = t=>t.a===x.a && t.b===x.b;
+      const origin = detail.provenance.find(matches);
+      const small = detail.islands.rows.find(matches);
+      const c = detail.comparisons.find(t=>t.subject===x.a && t.bone===x.b);
+      const suffix = origin?.largestSource ? ' · 原点位于孤片' : c ? ' · 可对照另一头' : '';
+      pair('anchor',x.distance > 2 ? '专项超过 2 mm' : '专项 2 mm 内','target',x,'target',
+        target+' · '+mm(x.distance)+' mm · '+x.label+suffix,{origin,small,comparison:c});
+    }
     for (const x of report.pairs) if (x.hits) pair('cross',target+' · '+x.category,'open',x,'cross',
       target+' · '+x.category+' · '+fmt(x.hits)+' 对三角面');
   }
@@ -244,7 +257,13 @@ function assetFor(id) {
   if (refPacks.has(id)) return refPacks.get(id);
   return base.get((choice==='source'?'source':'display')+id);
 }
+function measurement(r) {
+  if (r.kind==='heads' && choice!=='direct') return r[choice];
+  if (choice==='source' && r.origin) return r.origin.raw;
+  return r.record;
+}
 function getModes(r) {
+  if (r.kind==='heads') return ['direct','heads','partner'];
   if (r.release==='4.3') return r.other ? ['primary','other'] : ['primary'];
   return r.parts.some(k=>variants.has(k)) ? ['source','display','trial'] : ['source','display'];
 }
@@ -261,6 +280,7 @@ function fault(err) {
 async function choose(r, mode, keep = false) {
   if (!r) return;
   const pass = ++ticket;
+  const refocus = keep && localized && r.kind==='heads';
   pending?.abort();
   pending = new AbortController();
   const signal = pending.signal;
@@ -291,7 +311,8 @@ async function choose(r, mode, keep = false) {
   $('release').textContent = 'BodyParts3D '+r.release+'  /  '+(r.release==='4.3'?'独立参考':r.release==='4.0'?'主版':'独立对照');
   $('versions').replaceChildren();
   if (kinds.length > 1) for (const k of kinds) {
-    const label = r.other && r.kind==='interval' ? k==='other' ? '加入邻段' : '源文件分量' :
+    const label = r.kind==='heads' ? ({direct:zh(r.record.a).slice(-2)+'到骨',heads:'两头之间',partner:zh(r.partner.a).slice(-2)+'到骨'})[k] :
+      r.other && r.kind==='interval' ? k==='other' ? '加入邻段' : '源文件分量' :
       r.context && r.other ? k==='other' ? '加入邻段' : '两端源段' : modes[k];
     const b = btn(label,()=>switchVersion(k)); b.dataset.mode=k;
     press(b,k===choice); $('versions').append(b);
@@ -312,6 +333,7 @@ async function choose(r, mode, keep = false) {
     view = set;
     ready = true;
     if (!keep) orient(r.orientation || 'front');
+    if (refocus) locate();
     refresh();
     const bytes = packs.reduce((n,p)=>n+p.bytes,0);
     $('stamp').textContent = packs.length+' 包 · '+weight(bytes);
@@ -341,20 +363,23 @@ function orient(direction) {
 }
 function locate() {
   if (!ready || !points?.length) return;
-  const x = active.record;
+  const x = measurement(active);
   // Frame both measured locations once. A version swap must not change
   // the view, even if the previous measurement was a single intersection.
-  const pair = [...x.points,...(x.beforePoints || (x.beforePoint ? [x.beforePoint] : []))];
+  const pair = active.origin ?
+    [...active.origin.raw.points,...active.record.points,...(active.record.beforePoints || [])] :
+    [...x.points,...(x.beforePoints || (x.beforePoint ? [x.beforePoint] : []))];
   const center = [0,1,2].map(i=>pair.reduce((n,p)=>n+p[i],0)/(1000*pair.length));
   const radius = Math.max(...pair.map(p=>Math.hypot(...p.map((mm,i)=>mm/1000-center[i]))));
-  const size = Math.min(Math.max(.018,radius*3.25),Math.max(context.width,context.height));
+  const minimum = active.kind==='heads' ? (choice==='heads' ? .135 : .078) : .018;
+  const size = Math.min(Math.max(minimum,radius*3.25),Math.max(context.width,context.height));
   localized = {center,width:size,height:size};
   Object.assign(view,{width:size,height:size});
   viewer.orient('free',undefined,undefined,localized);
   $('showMarks').checked = true;
 }
 function describe() {
-  const r = active, x = r.record;
+  const r = active, x = measurement(r);
   $('units').textContent = r.kind==='region' || !x ? '' : '单位 mm';
   $('measures').replaceChildren();
   const fact = (label,value)=>{
@@ -374,11 +399,32 @@ function describe() {
     note = (x.distance<.01 ? '两面仍极近。' : '')+'仅在导出坐标下分离，不能据此确认临床间隙。';
     if (x.method === 'ComponentCut') note += '部分远处参考距离变大，原最近点位于被修正的肋骨内部。';
     if (choice==='display') points=[x.beforePoint];
+  } else if (r.kind==='heads') {
+    fact('当前距离',mm(x.distance));
+    if (choice==='direct') fact('另一头到骨',mm(r.partner.distance));
+    else fact('原超限项',mm(r.record.distance));
+    note = zh(x.a)+' 到 '+zh(x.b)+'。\n'+note+'\n三次测量均取整面最短距离，落点可以不同，不能把距离相加或当作共腱证据。';
   } else if (r.kind==='target' || r.kind==='near') {
-    fact('既有展示面',mm(x.baseline));fact('候选面',mm(x.distance));
+    if (r.kind==='target') note='参考组织为'+tissue[type(info(r.record.b))]+'。'+note;
+    if (r.origin) fact('原始面',mm(r.origin.raw.distance));
+    fact('既有展示面',mm(r.record.baseline));fact('候选面',mm(r.record.distance));
     if (choice==='display' && x.beforePoints) points=x.beforePoints;
     note += '。整面最近距离不能确定逐束起止点。';
-    if (x.obstacle) note += '原最近点位于'+zh(x.obstacle)+'内，纠正穿插后距离增大。';
+    if (r.record.obstacle) note += '原最近点位于'+zh(r.record.obstacle)+'内，纠正穿插后距离增大。';
+    if (r.origin?.largestSource) {
+      fact('原主分量',mm(r.origin.largestSource.distance));
+      note += '\n原始最近点在单张三角面上。另测原始两侧面积最大的分量，距离见“原主分量”。';
+    }
+    if (r.origin) {
+      const matches = choice==='source' ? r.origin.rawSupport :
+        choice==='trial' || !getModes(r).includes('trial') ? r.origin.trialSupport : null;
+      if (matches) note += '\n测量点所在分量的面数按标题顺序为 '+matches.map(g=>g.map(t=>fmt(t.faces)).join('、')).join(' / ')+'。';
+    }
+    if (r.small?.filtered && r.small.distance!==r.small.filtered.distance) {
+      fact('排除小片试算',mm(r.small.filtered.distance));
+      note += '\n仅在计算中排除不超过 32 面的小片，图中仍保留完整模型。';
+    }
+    if (r.small?.status==='noLargePart') note += '\n一侧只有小分量，无法排除小片再测。';
   } else if (r.kind==='tendon') {
     fact('取样面间距',mm(x.distance)); fact('交叉面片对',fmt(x.hits));
     note = x.type+' · '+x.label+'。未核定肌腱附着点。';
@@ -424,13 +470,20 @@ function describe() {
     fact('可见分量',ids.length);fact('组织',tissue[type(byId.get(ids[0]))] || '结构');
     note ||= p.reviewNote || '按来源展示，命名、形态及邻近关系仍需医学审核。';
   }
-  if (choice==='source' && x) {
+  if (choice==='source' && x && !r.origin) {
     points = null;
     note += ' 当前显示原始面，测量标记仅用于对应展示版本。';
   }
   $('why').textContent = note.replaceAll('。。','。');
-  $('reference').hidden = !x?.url?.startsWith('https://');
-  if (!$('reference').hidden) $('reference').href=x.url;
+  const url = r.url || r.record?.url;
+  $('reference').hidden = !url?.startsWith('https://');
+  if (!$('reference').hidden) $('reference').href=url;
+  $('compareHead').hidden = !r.comparison;
+  $('compareHead').onclick = () => {
+    if (!r.comparison) return;
+    changeTab('anchor','同侧两头对照');
+    choose(cases.get('heads-'+r.comparison.subject+'-'+r.comparison.bone));
+  };
   $('locate').hidden = $('markSwitch').hidden = !points?.length;
   $('measurement').setAttribute('visibility','hidden');
 }
@@ -448,10 +501,15 @@ function pick(id) {
   else solo = false;
   refresh();
 }
+function strength(id) {
+  const row = measurement(active);
+  const secondary = active.kind==='heads' && ![row.a,row.b].includes(code(id));
+  return opacity.get(code(id)) ?? (secondary ? 24 : 100);
+}
 function paint() {
   if (!ready) return;
   viewer.style({selected:actual(), hidden:new Set(ids.filter(k=>hidden.has(code(k)))),
-    solo:solo && !!selected, opacity:new Map(ids.map(k=>[k,opacity.get(code(k)) ?? 100])),
+    solo:solo && !!selected, opacity:new Map(ids.map(k=>[k,strength(k)])),
     pierce:false,reveal:false,labels:false,highlight:actual() || null,atlas:true});
 }
 function refresh() {
@@ -513,7 +571,7 @@ function refresh() {
     $('selectionText').textContent = lines.join('\n');
     press($('solo'),solo);
     $('solo').textContent = solo ? '退出单看' : '单看';
-    $('opacity').value = opacity.get(selected) ?? 100;
+    $('opacity').value = strength(selected);
     $('opacityLabel').value = $('opacity').value+'%';
   } else {
     $('selectionTitle').textContent = '点选查看结构';
@@ -579,7 +637,7 @@ function overlay(project) {
     position($('pointTwo'),...b);
     const line = $('measuringLine');
     for (const [k,v] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1]})) line.setAttribute(k,v);
-    const r = active.record;
+    const r = measurement(active);
     const distance = choice==='display' && r.beforePoints ? r.baseline : r.distance;
     label = mm(distance)+' mm';
   }

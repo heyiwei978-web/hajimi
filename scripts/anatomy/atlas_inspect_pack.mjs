@@ -177,6 +177,70 @@ function validateReference(ref) {
   }
 }
 
+export function validateContext(ctx,anchors,indexed,changed) {
+  const key = p=>p.a+'|'+p.b;
+  const targets = new Map(anchors.targets.map(p=>[key(p),p]));
+  const above = new Set(anchors.targets.filter(p=>p.distance>2).map(key));
+  if (ctx.review!=='pending' || !Array.isArray(ctx.comparisons) ||
+      !Array.isArray(ctx.provenance) || ctx.provenance.length!==above.size) throw new Error('Missing distance origins');
+  for (const p of ctx.provenance) {
+    const expected = targets.get(key(p));
+    validateMeasurement(p.raw);
+    if (!above.delete(key(p)) || p.review!=='pending' || key(p.raw)!==key(p) ||
+        expected.distance!==p.distance || Math.abs(expected.source-p.raw.distance)>.00001) {
+      throw new Error('Mismatched raw support');
+    }
+    for (const group of [p.rawSupport,p.trialSupport]) {
+      if (group.length!==2 || group.some(g=>!g.length ||
+          g.some(t=>!Number.isInteger(t.index) || t.index<1 || !Number.isInteger(t.faces) || t.faces<1))) {
+        throw new Error('Unverified connected piece');
+      }
+    }
+    const single = p.rawSupport.some(g=>g.every(t=>t.faces===1));
+    if (single!==!!p.largestSource) throw new Error('Single-triangle support needs separate check');
+    if (single) {
+      validateMeasurement(p.largestSource);
+      if (key(p.largestSource)!==key(p)) throw new Error('Principal pair mismatch');
+    }
+  }
+  const islands = new Set();
+  if (ctx.islands.limit!==32 || ctx.islands.tested!==targets.size || !Array.isArray(ctx.islands.rows)) {
+    throw new Error('Incomplete sensitivity check');
+  }
+  for (const row of ctx.islands.rows) {
+    const pair = key(row);
+    if (islands.has(pair) || row.review!=='pending' || targets.get(pair)?.distance!==row.distance ||
+        row.small.length!==2 || !row.small.some(g=>g.length) ||
+        row.small.flat().some(n=>!Number.isInteger(n) || n<1 || n>ctx.islands.limit) ||
+        !['retainedWitness','measured','noLargePart'].includes(row.status) ||
+        (row.status==='measured')!==!!row.filtered) throw new Error('Invalid sensitivity check');
+    islands.add(pair);
+    if (row.filtered) {
+      validateMeasurement(row.filtered);
+      if (key(row.filtered)!==pair || row.filtered.distance<row.distance-.000003) throw new Error('Changed minimum');
+    }
+  }
+  const groups = new Set();
+  for (const g of ctx.comparisons) {
+    const ids = [g.subject,g.companion,g.bone], parts = ids.map(k=>indexed.get(k));
+    const refs = [[0,2],[0,1],[1,2]];
+    const name = g.subject+'|'+g.bone;
+    if (groups.has(name) || new Set(ids).size!==3 || ids.some(k=>changed.has(k) || k.startsWith('BP3-')) ||
+        parts.some((p,i)=>!p || p.layer!==(i===2?'bone':'muscle') || p.side!==parts[0].side) ||
+        !['left','right'].includes(parts[0].side) || g.review!=='pending' ||
+        !g.note || !g.group || !g.url.startsWith('https://') || g.measures.length!==3) {
+      throw new Error('Invalid muscle head comparison');
+    }
+    groups.add(name);
+    for (const [i,p] of g.measures.entries()) {
+      validateMeasurement(p);
+      const [a,b] = refs[i];
+      if (p.a!==ids[a] || p.b!==ids[b] || p.hits || (i===0)!==(p.distance>2) ||
+          (b===2 && p.distance!==targets.get(key(p))?.distance)) throw new Error('Incorrect head endpoint');
+    }
+  }
+}
+
 export function validateResults(trial, report, anchors) {
   const changed = new Set(trial.models.map(m=>m.id));
   const expected = new Set(trial.actions.flatMap(a=>a.changed));
@@ -252,7 +316,11 @@ export function build(base, trials, study, evidence, selection, dest) {
       if (![row.a,row.b].every(id => indexed.has(id) && id.startsWith('BP3-') === (target === '3.0'))
           || row.review !== 'pending') throw new Error('Unrecognised evidence pair');
     }
-    variants.push({target,trial,report,anchors});
+    const context = json(evidence,'context-' + target + '.json');
+    validateContext(context,anchors,indexed,new Set(trial.models.map(p=>p.id)));
+    if (target==='4.0' && JSON.stringify(context.comparisons.map(({measures,...g})=>g))!==
+        JSON.stringify(json(selection,'attachment-groups.json'))) throw new Error('Unverified comparison list');
+    variants.push({target,trial,report,anchors,context});
   }
   for (const m of ref.models) extra.set('/inspection/' + m.asset,validateObject(study,m));
   const index = {version:1, catalog, viewer, scenes, ref, variants};

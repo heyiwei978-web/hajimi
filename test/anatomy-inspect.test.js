@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateSides, validateIntervals, validateMeasurement, validateNeighbours, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
+import {validateContext, validateSides, validateIntervals, validateMeasurement, validateNeighbours, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
 
 const point = [10,12,17];
 const distance = {a:'x',b:'y',review:'pending',hits:0,distance:5,points:[point,[13,16,17]]};
@@ -104,4 +104,25 @@ test('opposite pieces require isolation and a distinct side record',()=>{
   }
   models[0].objects[0].isolated = false;
   assert.throws(()=>check([{...x,isolated:false},y]));
+});
+
+test('remote measurements cannot be removed or reassigned to the closer muscle head',()=>{
+  const next = {a:'h',b:'y',review:'pending',hits:0,distance:1,points:[[12,16,17],[13,16,17]]};
+  const layers = new Map(['x','h','y'].map(id=>[id,{side:'left',layer:id==='y'?'bone':'muscle'}]));
+  const heads = {...next,a:'x',b:'h'};
+  const compare = {subject:'x',companion:'h',bone:'y',note:'Pending',group:'Two',url:'https://example.org/',
+    review:'pending',measures:[distance,heads,next]};
+  const r = [{faces:400,index:1,closed:true}];
+  const support = {...distance,raw:distance,rawSupport:[r,r],trialSupport:[r,r]};
+  const ctx = {review:'pending',provenance:[support],comparisons:[compare],islands:{limit:32,tested:2,rows:[]}};
+  const check = (patch={},keys=[])=>validateContext({...ctx,...patch},
+    {targets:[{...distance,source:5},next]},layers,new Set(keys));
+  check();
+  assert.throws(()=>check({provenance:[]}));
+  assert.throws(()=>check({provenance:[{...support,rawSupport:[[{faces:1,index:1}],r]}]}));
+  assert.throws(()=>check({comparisons:[{...compare,measures:[next,heads,distance]}]}));
+  assert.throws(()=>check({},['h']));
+  assert.throws(()=>check({islands:{limit:32,tested:1,rows:[]}}));
+  layers.get('h').side = 'right';
+  assert.throws(()=>check());
 });

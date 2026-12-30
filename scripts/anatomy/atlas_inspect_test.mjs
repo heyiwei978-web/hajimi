@@ -214,6 +214,31 @@ async function verify(width,height,mobile) {
         await select('target-'+entry.a+'-'+entry.b,changed?'trial':'display');
         assert.equal(await visible(),true,'Missing anchor '+entry.a+' '+entry.b);
       }
+      for (const {context:detail} of data.variants) {
+        for (const e of detail.provenance.filter(p=>p.largestSource)) {
+          const key = 'target-'+e.a+'-'+e.b;
+          await select(key,'display');
+          await switchTo(key,'source');
+          assert.equal(await visible(),true);
+          assert.match(await page.locator('#why').innerText(),/单张三角面/);
+          await switchTo(key,'display');
+        }
+        for (const g of detail.comparisons) {
+          await group.selectOption('专项超过 2 mm');
+          await select('target-'+g.subject+'-'+g.bone,'display');
+          await click('#compareHead');
+          const key = 'heads-'+g.subject+'-'+g.bone;
+          const d = await wait(key,'direct');
+          assert.equal(d.shown,'3');
+          await click('#locate'); await settle();
+          for (const [i,k] of ['direct','heads','partner'].entries()) {
+            if (i) await switchTo(key,k);
+            assert.equal(await visible(),true);
+            const distance = g.measures[i].distance;
+            assert.equal(await page.locator('#measures dd').first().textContent(),distance.toFixed(distance<.01?6:3));
+          }
+        }
+      }
       await click('[data-tab="cross"]');
       const openPair = data.variants[0].report.pairs.find(p=>p.hits);
       await wait('open-'+openPair.a+'-'+openPair.b,

@@ -164,3 +164,7 @@ dialog::backdrop,#veil{background:#112f3270}
   #model:focus-visible{outline-offset:-3px}
 }
 @media(max-width:380px){#stamp{max-width:76px}.status{padding:2px 4px}#release{letter-spacing:0}}
+#ruler path,#ruler text{filter:drop-shadow(0 0 2px #fff)}
+#ruler text{paint-order:stroke;stroke:#fff;stroke-width:3;stroke-linejoin:round}
+#stamp{padding:3px 6px;background:#fffc;border-radius:5px}
+#compareHead{margin:5px 0 9px;color:var(--teal)}
