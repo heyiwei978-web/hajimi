@@ -457,6 +457,8 @@ async function verify(width,height,mobile) {
         const expected = branch.objects.filter(o=>!o.isolated && (branch.side!=='both'||o.side===side) &&
           (!row.elements?.[owner] || row.elements[owner].includes(o.element))).map(o=>o.id);
         await open(key,'boneBefore'); await click('#locate'); await settle();
+        const sideLabel = side==='left'?'左侧':'右侧';
+        assert.ok((await page.locator('#title').innerText()).startsWith(sideLabel));
         const prior = await scale();
         await switchTo(key,'boneAfter'); await settle();
         assert.deepEqual(await scale(),prior);

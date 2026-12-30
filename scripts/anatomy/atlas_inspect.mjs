@@ -311,7 +311,8 @@ function indexBoneCases({index,report,profiles},routes) {
     if (!ref || ref.distance!==distance || ref.hits!==0) throw Error('分量参照与原测距不符');
     const members = branchPick(owner,row);
     const summary = sideName[side]+' · '+distance.toFixed(6)+' mm · 最近点复测';
-    add('repair','避骨对照 · 分支间距',key,zh(m.id)+' · '+zh(owner),summary,[m.sourceNode,...members],
+    const region = [m.id,owner].map(id=>zh(id).replace(/^(双侧|左侧|右侧)/,'')).join(' · ');
+    add('repair','避骨对照 · 分支间距',key,sideName[side]+' · '+region,summary,[m.sourceNode,...members],
       {branch:true,kind:'branchGuard',choices:compare,url:routes.sources[row.source],
         record:{distance,points,priorPoints,member:m.sourceNode,n:members.length,side}});
   }
