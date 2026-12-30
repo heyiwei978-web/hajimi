@@ -1,0 +1,175 @@
+"""Bounded display-only changes to isolated, closed vessel/bone contacts.
+
+Lock unrelated crossings, contact interiors of closed neighbours, nearby
+witness faces and two distant surface patches per component. The latter
+are geometric guards, not claims about anatomical branch endpoints.
+"""
+from dataclasses import dataclass
+from functools import lru_cache
+
+import igl
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components, dijkstra
+from scipy.spatial import cKDTree
+
+from atlas_bone_context import inside, neighbours, valid
+from atlas_geometry import mesh
+from atlas_landmarks import witness
+from atlas_relax import Sheet, intersect, stored
+from atlas_review import edge_gap
+from atlas_surface_limits import bounded_travel
+from atlas_tubes import nested, normals, plausible, unit
+from atlas_vascular_fit import blend
+
+
+@dataclass(frozen=True)
+class Course:
+    subject: str
+    bone: str
+    hits: int
+    field: str
+    radius: float
+    direction: int
+    step: float
+    slope: float
+
+
+def validate(rule, parts):
+    a, b = rule.subject, rule.bone
+    if (a not in parts or b not in parts or parts[a]["layer"] != "vessel" or parts[b]["layer"] != "bone"
+            or a.startswith("BP3-") or b.startswith("BP3-")
+            or type(rule.hits) is not int or rule.hits <= 0 or rule.field not in ("graph", "compact")
+            or type(rule.direction) is not int or rule.direction not in (0, 1, 2)
+            or not 1. <= rule.radius <= 30. or not 0 < rule.step <= 1.49
+            or not .1 <= rule.slope <= .18):
+        raise ValueError("Invalid vessel/bone rule")
+
+
+def edges(model):
+    u, v = model.edges_unique.T
+    return csr_matrix((model.edges_unique_length, (u, v)), shape=(len(model.vertices),)*2)
+
+
+def tips(m):
+    graph = edges(m)
+    count, labels = connected_components(graph, directed=False)
+    chosen = set()
+
+    def dist(i):
+        return dijkstra(graph, indices=int(i), directed=False)
+
+    for index in range(count):
+        sub = np.flatnonzero(labels == index)
+        if len(sub) < 20:
+            chosen.update(sub)
+            continue
+        left = sub[np.argmax(dist(sub[0])[sub])]
+        first = dist(left)
+        right = sub[np.argmax(first[sub])]
+        chosen.update(np.flatnonzero(np.minimum(first, dist(right)) < 1.25))
+    return np.array(sorted(chosen), dtype=int)
+
+
+def compact_weight(m, seed, fixed, radius):
+    """Limit the spatial falloff to the same surface neighbourhood."""
+    def ramp(dist):
+        v = np.clip(dist, 0., 1.)
+        return v*v*(3. - 2.*v)
+
+    if not len(seed) or not len(fixed) or np.intersect1d(seed, fixed).size:
+        raise ValueError("Compact patch needs separate anchors")
+    x = m.vertices
+    geo = dijkstra(edges(m), indices=np.asarray(seed, dtype=np.int32), directed=False, min_only=True)
+    lo = cKDTree(x[seed]).query(x)[0]
+    hi = cKDTree(x[fixed]).query(x)[0]
+    if not np.all(lo + hi > 0.):
+        raise ValueError("Conflicting patch positions")
+    lock = ramp(hi / np.minimum(.72 * radius, lo + hi))
+    return lock * ramp(1. - lo / radius) * ramp(2. - geo / radius)
+
+
+def stretches(a, b):
+    """Singular values of the linear map between corresponding tangent planes."""
+    def metric(m):
+        vectors = m.triangles[:, 1:] - m.triangles[:, :1]
+        return vectors @ vectors.transpose(0, 2, 1)
+
+    if not np.array_equal(a.faces, b.faces) or a.vertices.shape != b.vertices.shape:
+        raise ValueError("Expected the same triangulation")
+    inverse = np.linalg.inv(np.linalg.cholesky(metric(a)))
+    eigen = np.linalg.eigvalsh(inverse @ metric(b) @ inverse.transpose(0, 2, 1))
+    if not np.isfinite(eigen).all() or eigen.min() <= 0:
+        raise ValueError("Invalid surface metric")
+    return np.sqrt(np.array([eigen.min(), eigen.max()]))
+
+
+def assess(a, b, q, fixed):
+    if not np.array_equal(q.vertices[fixed], a.vertices[fixed]):
+        raise ValueError("Lost protected vessel coordinate")
+    low, high = stretches(a, q)
+    if not plausible(a, q) or low < .8 or high > 1.2:
+        raise ValueError("Tube strain or topology limit")
+    if (intersect(Sheet(q), Sheet(b)) is not None or intersect(Sheet(b), Sheet(q)) is not None
+            or nested(q, b) or edge_gap(q, b) < .01):
+        raise ValueError("Tube is not clear of bone")
+    return dict(principalStretch=[round(float(low), 7), round(float(high), 7)],
+                minimumCosine=round(float((q.face_normals*a.face_normals).sum(1).min()), 7),
+                volumeRatio=round(float(q.volume/a.volume), 9))
+
+
+def fit(rule, parts, source, scene, clean):
+    validate(rule, parts)
+    k, j = rule.subject, rule.bone
+    a, b = scene[k], scene[j]
+    if (k not in source or not np.array_equal(a.vertices, source[k].vertices)
+            or not np.array_equal(a.faces, source[k].faces) or not clean(k) or not clean(j)):
+        raise ValueError("No cumulative edits or uncertain solids")
+    first = Sheet(a)
+    hit = intersect(first, Sheet(b))
+    if hit is None or len(hit[0]) != rule.hits:
+        raise ValueError("Unexpected tube crossing")
+    anchors = tips(a)
+    frozen = set(anchors)
+    controls = []
+    for t in sorted(neighbours(a, {p: m.bounds for p, m in scene.items()}, pad=2.)):
+        if t in (k, j):
+            continue
+        g = scene[t]
+        others = intersect(first, Sheet(g))
+        if others is not None:
+            frozen.update(a.faces[others[0]].ravel().tolist())
+            if clean(t):
+                frozen.update(inside(a, g)[0].tolist())
+            continue
+        mark = witness(a, g)
+        if mark["distance"] > 2.:
+            continue
+        point = np.array([mark["points"][0]])
+        idx = igl.point_mesh_squared_distance(point, a.vertices, a.faces)[1]
+        frozen.update(a.faces[idx].ravel().tolist())
+        controls.append(t)
+    fixed = np.array(sorted(frozen), dtype=int)
+    ids, _ = inside(a, b)
+    if len(np.intersect1d(ids, fixed)):
+        raise ValueError("Protected contact is inside bone")
+    seed = np.union1d(a.faces[hit[0]], ids)
+    u, v = -normals(a, hit[0]), normals(b, hit[1])
+    vector = [v, unit(v+u), u][rule.direction]
+    field = blend if rule.field == "graph" else compact_weight
+    cap = field(a, seed, fixed, rule.radius) * rule.step
+    travel = bounded_travel(a.vertices, a.faces, cap, vector, rule.slope)
+    q = mesh(stored(a.vertices + travel[:, None]*vector), a.faces)
+    detail = dict(**assess(a, b, q, fixed), guards=len(fixed), tipVertices=len(anchors),
+                  protectedSites=controls, seeds=len(seed), vector=vector.tolist())
+    return q, detail, fixed
+
+
+def fit_all(rules, parts, raw, scene):
+    clean = lru_cache(maxsize=None)(lambda k: valid(scene[k]))
+    used = set()
+    for rule in rules:
+        if rule.subject in used:
+            raise ValueError("Only one active adjustment per tube")
+        used.add(rule.subject)
+        yield rule, *fit(rule, parts, raw, scene, clean)
