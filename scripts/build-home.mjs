@@ -1,6 +1,7 @@
 import {readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync} from 'node:fs';
 import {publishAnatomy} from './anatomy-build.mjs';
 import {publishFractures} from './anatomy-fractures.mjs';
+import {verifyAnatomyRelease} from './anatomy-delivery.mjs';
 import {publishLimbAtlas} from './lower-atlas.mjs';
 import {atlasImageUrl,normalizeAtlasAssetBaseUrl,patellaImageName} from './atlas-assets.mjs';
 import {writeErrorReporter} from './error-reporter.mjs';
@@ -120,7 +121,7 @@ export function publishPatellaCards(directory,{assetBaseUrl=null}={}) {
   writeFileSync(page, html);
 }
 
-export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_ENABLED,
+export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_ENABLED, externalModels = false,
   atlasAssetBaseUrl = process.env.ATLAS_ASSET_BASE_URL} = {}) {
   // Empty ATLAS_ASSET_BASE_URL keeps images in dist/assets/ (local mode).
   // Set it (Vercel Production and Preview) to serve atlas images from R2
@@ -154,9 +155,11 @@ export function buildSite(directory, output, {recordsEnabled = RECORD_TEMPLATES_
   if (!recordsEnabled) writePausedLibrary(directory);
   writeErrorReporter(directory);
   writeAssetVersions(directory);
-  publishAnatomy(directory);
+  publishAnatomy(directory, {externalModels});
   publishFractures(directory);
-  assertPublicResources(directory,JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8')),manifest);
+  const config = JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
+  if (externalModels) verifyAnatomyRelease(directory, config);
+  assertPublicResources(directory,config,manifest);
   console.log('Built site in dist/ (record templates '+(recordsEnabled?'enabled':'paused')+')');
   console.log('Built site search index ('+search.documents.length+' entries)');
   if(pdfjs.copied)console.log('Copied PDF.js assets ('+pdfjs.files+' files)');
@@ -171,7 +174,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else {
     writeFileSync(target, output);
     buildSite(new URL('../dist/',import.meta.url), output, {
-      recordsEnabled: RECORD_TEMPLATES_ENABLED || process.argv.includes('--with-record-templates')
+      recordsEnabled: RECORD_TEMPLATES_ENABLED || process.argv.includes('--with-record-templates'),
+      externalModels: process.argv.includes('--external-anatomy')
     });
   }
 }

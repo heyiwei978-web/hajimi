@@ -1,8 +1,6 @@
 import * as T from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {cameraFrame,navigation} from './anatomy-stage.mjs';
-import {procedureSurfaces} from './anatomy-viewer.mjs';
-import {reorder} from './anatomy-transport.mjs';
+import {geometryLoader,procedureSurfaces,readBytes} from './anatomy-viewer.mjs';
 import {lights} from './anatomy-studio.mjs';
 import {fractureRig} from './anatomy-fracture-rig.mjs';
 import {fluoroscope} from './anatomy-fracture-film.mjs';
@@ -10,15 +8,8 @@ import {overlay} from './anatomy-fracture-labels.mjs';
 import {ramp} from './anatomy-fracture-bone.mjs';
 
 async function extraSurfaces(asset,ids,signal) {
-  const response = await fetch(asset.url,{signal});
-  if (!response.ok) throw new Error('Missing fracture source');
-  let buffer = await response.arrayBuffer();
-  if (new DataView(buffer).getUint16(0)===0x1f8b) {
-    buffer = await new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  }
-  if (asset.glbBytes && buffer.byteLength!==asset.glbBytes) throw new Error('Invalid source length');
-  if (asset.packed) buffer = reorder(new Uint8Array(buffer),true,asset.locality).buffer;
-  const {scene} = await new GLTFLoader().parseAsync(buffer,'');
+  const buffer = await readBytes(asset,signal);
+  const {scene} = await geometryLoader().parseAsync(buffer,'');
   signal.throwIfAborted();
   const parts = new Map();
   scene.updateMatrixWorld();

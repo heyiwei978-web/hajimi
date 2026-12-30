@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {reorder} from '../js/anatomy-transport.mjs';
-import {gzipSync, gunzipSync} from 'node:zlib';
+import {gunzipSync} from 'node:zlib';
+import {modelInventory, packLimb, verifyBytes} from './anatomy-models.mjs';
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -177,7 +178,7 @@ function publishContext(emit) {
   function publish(file, locality = false) {
     const raw = readFileSync(new URL(root + file.file, import.meta.url));
     const glb = gunzipSync(raw);
-    const stream = gzipSync(reorder(glb, false, locality), {level: 9});
+    const stream = packLimb(glb, locality);
     if (digest(raw) !== file.sha256 || digest(glb) !== file.glbSha256 ||
         digest(reorder(gunzipSync(stream), true, locality)) !== file.glbSha256) {
       throw new Error('Limb transport round-trip failed');
@@ -218,11 +219,19 @@ function publishContext(emit) {
     skinUrl: emit('um-skin.json', JSON.stringify(skin)), limbUrl: emit('um-limb.json', JSON.stringify(limb)), url, legUrl: emit('um-leg.json', JSON.stringify(extra))};
 }
 
-export function publishAnatomy(directory) {
+export function publishAnatomy(directory, {externalModels = false} = {}) {
   const assets = new URL('assets/', directory);
   mkdirSync(assets, {recursive: true});
+  const models = modelInventory();
+  const produced = new Set();
   function emit(file, bytes) {
     const name = 'anatomy-' + file.replace('.', '-' + digest(bytes).slice(0, 16) + '.');
+    if (/\.(?:glb|bin|gz)$/.test(file)) {
+      if (!models.has(name)) throw new Error('Unregistered model ' + name);
+      verifyBytes(models.get(name), bytes);
+      produced.add(name);
+      if (externalModels) return '/assets/' + name;
+    }
     writeFileSync(new URL(name, assets), bytes);
     return '/assets/' + name;
   }
@@ -296,9 +305,15 @@ export function publishAnatomy(directory) {
     else if (name === 'context') context.model.poster = poster;
     else for (const model of Object.values(knee.models)) model[name === 'original' ? 'poster' : 'illustration'] = poster;
   }
+  if (produced.size !== models.size) throw new Error('Incomplete model inventory');
+  function withDigest(key, value) {
+    const model = typeof value?.url === 'string' && value.url.startsWith('/assets/') &&
+      models.get(value.url.slice('/assets/'.length));
+    return model ? {...value, transportSha256: model.sha256} : value;
+  }
   const data = JSON.stringify({viewer, player, procedures, plates: plates.plates, parts: [...parts, ...knee.parts, ...context.parts], models: manifest.models,
     context: context.model, leg: context.leg,
-    detailed: detail.models, specimen: knee.models}).replaceAll('<', '\\u003c');
+    detailed: detail.models, specimen: knee.models}, withDigest).replaceAll('<', '\\u003c');
   const page = new URL('anatomy.html', directory);
   const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url)
     .replace('<!-- PROCEDURES -->', Object.entries(procedures).map(([id, entry]) =>

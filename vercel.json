@@ -159,6 +159,206 @@
     {
       "source": "/duty/orders/",
       "destination": "/duty-orders.html"
+    },
+    {
+      "source": "/assets/anatomy-body-bone-0200c9c1231233af.glb",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-body-bone-0200c9c1231233af.glb",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-um-contact-22125bc97796eab9.bin.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-um-contact-22125bc97796eab9.bin.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-um-context-e2c9e7f56835f02d.glb.pack.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-um-context-e2c9e7f56835f02d.glb.pack.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-um-leg-45dda947304580c4.glb.pack.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-um-leg-45dda947304580c4.glb.pack.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-um-routes-a8a7df278b348f96.glb.pack.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-um-routes-a8a7df278b348f96.glb.pack.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-um-skin-fa646dcb58465396.glb.pack.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-um-skin-fa646dcb58465396.glb.pack.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-um-support-ecdd03552f2ebc1b.glb.pack.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-um-support-ecdd03552f2ebc1b.glb.pack.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-detail-left-bone-632987557c74aa62.glb",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-detail-left-bone-632987557c74aa62.glb",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-detail-left-fascia-0558f79e57511459.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-detail-left-fascia-0558f79e57511459.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-detail-left-muscle-7755fae497125387.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-detail-left-muscle-7755fae497125387.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-detail-right-bone-0931e589c0278032.glb",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-detail-right-bone-0931e589c0278032.glb",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-detail-right-fascia-0f540d8c65d79a10.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-detail-right-fascia-0f540d8c65d79a10.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-detail-right-muscle-d2f58f8f5566c62e.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-detail-right-muscle-d2f58f8f5566c62e.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-left-bone-4c91478140afc639.glb",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-left-bone-4c91478140afc639.glb",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-left-fascia-af96899bdfeba72a.glb",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-left-fascia-af96899bdfeba72a.glb",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-left-muscle-09d65d973f54f197.glb",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-left-muscle-09d65d973f54f197.glb",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-right-bone-bebf5fd13b57f85c.glb",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-right-bone-bebf5fd13b57f85c.glb",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-right-fascia-d074205a75d63c3b.glb",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-right-fascia-d074205a75d63c3b.glb",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-right-muscle-5ff26293569f6dc8.glb",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-right-muscle-5ff26293569f6dc8.glb",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-edges-mobile-65169e2b7020a7f8.bin.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-edges-mobile-65169e2b7020a7f8.bin.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-edges-native-69b8e6363c49ab2d.bin.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-edges-native-69b8e6363c49ab2d.bin.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-mobile-bone-0fe5c9046d8a145f.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-mobile-bone-0fe5c9046d8a145f.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-mobile-cartilage-94cea53d31c4245a.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-mobile-cartilage-94cea53d31c4245a.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-mobile-ligament-d20b6b407fd4ee28.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-mobile-ligament-d20b6b407fd4ee28.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-mobile-meniscus-db4c5bf7ff7311aa.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-mobile-meniscus-db4c5bf7ff7311aa.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-mobile-muscle-a904495ad458832a.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-mobile-muscle-a904495ad458832a.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-mobile-nerve-d3dd07b8ce8e3653.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-mobile-nerve-d3dd07b8ce8e3653.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-mobile-pad-3ea7819b81054625.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-mobile-pad-3ea7819b81054625.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-mobile-tendon-6875e86f27fecbb0.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-mobile-tendon-6875e86f27fecbb0.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-mobile-vessel-d033db6638359db9.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-mobile-vessel-d033db6638359db9.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-native-bone-7513665469bb26a7.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-native-bone-7513665469bb26a7.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-native-cartilage-891a2a5033bb182b.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-native-cartilage-891a2a5033bb182b.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-native-ligament-d2f70ec522bd3d66.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-native-ligament-d2f70ec522bd3d66.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-native-meniscus-f032a99499cc813f.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-native-meniscus-f032a99499cc813f.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-native-muscle-8286b401faaae118.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-native-muscle-8286b401faaae118.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-native-nerve-23b13e82461e76b0.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-native-nerve-23b13e82461e76b0.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-native-pad-940e771a88594617.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-native-pad-940e771a88594617.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-native-tendon-a7e35aa4bf4a3b7b.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-native-tendon-a7e35aa4bf4a3b7b.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-native-vessel-660431796ae0118e.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-native-vessel-660431796ae0118e.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
+    },
+    {
+      "source": "/assets/anatomy-spl-teaching-3f4acb771fab2c9c.glb.gz",
+      "destination": "https://assets.wdyxzl.icu/anatomy/v1/anatomy-spl-teaching-3f4acb771fab2c9c.glb.gz",
+      "missing": [{"type":"header","key":"cookie"},{"type":"header","key":"authorization"},{"type":"header","key":"referer"}]
     }
   ],
   "headers": [
@@ -340,6 +540,6 @@
       "maxDuration": 60
     }
   },
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build -- --external-anatomy",
   "outputDirectory": "dist"
 }

@@ -1,7 +1,7 @@
 import {contactPositions, reorder} from './anatomy-transport.mjs';
 import {
   Box3, BufferAttribute, DataTexture, FramebufferTexture, LinearFilter, ShaderMaterial, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  OrthographicCamera, PCFSoftShadowMap, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
+  LoadingManager, OrthographicCamera, PCFSoftShadowMap, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
 } from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -683,7 +683,7 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
 
   // Cache by content URL. A model swap replaces every layer in one operation,
   // so a slow muscle request cannot join bones from another source or side.
-  const loader = new GLTFLoader();
+  const loader = geometryLoader();
   const cache = new Map();
   const edges = new Map();
   async function getEdges(asset, signal) {
@@ -885,11 +885,47 @@ export function makeViewer(canvas, onPick, onLoss, onAnchor, onRotate, colorFor,
   return {show, style, orient, zoom, resize, fit, surface, isSurface};
 }
 
-async function readBytes(asset, signal) {
-  const response = await fetch(asset.url, {signal});
-  if (!response.ok) throw new Error('GLB request failed');
-  let bytes = await response.arrayBuffer();
-  // Some static hosts already decode gzip on the wire.
+export function geometryLoader() {
+  // All registered models carry a single embedded buffer, with no linked textures.
+  const manager = new LoadingManager().setURLModifier(() => {
+    throw new Error('Anatomy files cannot load external resources');
+  });
+  return new GLTFLoader(manager);
+}
+
+export async function readBytes(asset, signal) {
+  const name = /^\/assets\/anatomy-[a-z0-9-]+-([a-f0-9]{16})\.(?:glb(?:\.pack\.gz|\.gz)?|bin\.gz)$/.exec(asset.url);
+  if (!name || !/^[a-f0-9]{64}$/.test(asset.transportSha256) ||
+      asset.transportSha256.slice(0, 16) !== name[1] ||
+      !Number.isSafeInteger(asset.bytes) || asset.bytes <= 0 || asset.bytes > 8_000_000) {
+    throw new Error('Unexpected anatomy model URL or digest');
+  }
+  const response = await fetch(asset.url, {signal, mode: 'same-origin', credentials: 'omit',
+    redirect: 'error', referrerPolicy: 'no-referrer'});
+  if (response.status !== 200 || !response.body) throw new Error('GLB request failed');
+  const reader = response.body.getReader();
+  const data = new Uint8Array(asset.bytes);
+  let offset = 0;
+  try {
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      if (value.byteLength > data.length - offset) {
+        await reader.cancel();
+        throw new Error('Invalid anatomy model bytes');
+      }
+      data.set(value, offset);
+      offset += value.byteLength;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  if (offset !== asset.bytes) throw new Error('Invalid anatomy model bytes');
+  let bytes = data.buffer;
+  // Verify the exact transport before passing any geometry to the decoder.
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  const hex = Array.from(digest, n => n.toString(16).padStart(2, '0')).join('');
+  if (hex !== asset.transportSha256) throw new Error('Invalid anatomy model bytes');
   if (new DataView(bytes).getUint16(0) === 0x1f8b) {
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     bytes = await new Response(stream).arrayBuffer();
@@ -911,7 +947,7 @@ function unpackOverlay(data) {
 export async function procedureSurfaces(model, ids, signal, progress) {
   let received = 0;
   const meshes = new Map();
-  const loader = new GLTFLoader();
+  const loader = geometryLoader();
   const [contact, ...groups] = await Promise.all(['contact', 'context', 'extra', 'routes', 'skin'].map(async layer => {
     const bytes = await readBytes(model[layer], signal);
     progress?.(++received, 5);
