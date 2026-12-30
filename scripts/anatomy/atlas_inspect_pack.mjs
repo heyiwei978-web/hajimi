@@ -347,8 +347,67 @@ export function validateScenes(ref, scenes) {
   for (const [id, mode] of modes) if (!used.has(id) && mode !== 'uncertain') throw new Error('Unused segment ' + id);
 }
 
+// Labels may share stored coordinates. The two releases remain separate scenes.
+export function validateShared(groups, main, ref) {
+  const labels = new Map(ref.models.map(q=>[q.id,q]));
+  if (groups.length!==3) throw new Error('Expected three separate cohorts');
+  for (const [i,name] of ['extended','primary','comparison'].entries()) {
+    const group = groups[i];
+    const expected = new Set(i ? ref.network.groups[name].filter(k=>labels.get(k).layer!=='bone') : main);
+    if (group.name!==name || !expected.size || group.labels.length!==expected.size ||
+        new Set(group.labels).size!==expected.size || group.labels.some(k=>!expected.has(k))) {
+      throw new Error('Different tube cohort');
+    }
+    const seen = new Set();
+    for (const r of group.pairs) {
+      const key = r.a+'/'+r.b;
+      if (!expected.has(r.a) || !expected.has(r.b) || r.a>=r.b || seen.has(key) || r.review!=='pending' ||
+          !Number.isSafeInteger(r.vertices) || r.vertices<1 || !Number.isSafeInteger(r.faces) || r.faces<0) {
+        throw new Error('Invalid shared positions');
+      }
+      if (r.faces) {
+        if (r.vertices<3 || [r.same,r.opposite,r.ambiguous].some(n=>!Number.isSafeInteger(n) || n<0) ||
+            r.same+r.opposite+r.ambiguous!==r.faces || !Number.isFinite(r.areaMm2) || r.areaMm2<=0 ||
+            !Array.isArray(r.point) || r.point.length!==3 || !r.point.every(Number.isFinite)) {
+          throw new Error('Invalid common triangle');
+        }
+      } else if (['point','areaMm2','same','opposite','ambiguous'].some(k=>k in r)) {
+        throw new Error('Position match without shared triangle');
+      }
+      seen.add(key);
+    }
+  }
+}
+
+export function validateLinks(rows, selection, ref) {
+  const models = new Map(ref.models.filter(q=>q.region==='leg' && q.layer!=='bone').map(q=>[q.id,q]));
+  const used = new Set();
+  if (rows.length!==selection.models.length || !rows.length || selection.review!=='pending') {
+    throw new Error('Incomplete lower limb index');
+  }
+  for (const [i,r] of rows.entries()) {
+    const m = selection.models[i];
+    if (Object.keys(m).some(k=>m[k]!==r[k]) || r.review!=='pending' || used.has(r.id) ||
+        r.id!=='BP43-'+r.element || !['reference','unsided','side-conflict','group-conflict'].includes(r.status) ||
+        r.sameIndexed!==true || r.sameStored!==true || !/^FMA\d+$/.test(r.older) ||
+        r.conceptChanged!==(r.fma!==r.older) || !/^[a-f0-9]{64}$/.test(r.oldSha256) ||
+        !Number.isSafeInteger(r.sourceTriangles) || r.sourceTriangles<1 || !Number.isSafeInteger(r.vertices) ||
+        r.vertices<3 || typeof r.held!=='boolean' || (r.basePart && r.basePart!==r.older)) {
+      throw new Error('Inconsistent source comparison');
+    }
+    const p = models.get(r.id);
+    if (r.status==='reference') {
+      if (!p || p.mode!=='primary' || p.sha256!==r.sha256 || p.fma!==r.fma || p.en!==r.en || p.zh!==r.zh ||
+          p.objects.reduce((n,o)=>n+o.faces,0)!==r.sourceTriangles) throw new Error('Different lower limb source');
+      models.delete(r.id);
+    } else if (p) throw new Error('Isolated name found in leg collection');
+    used.add(r.id);
+  }
+  if (models.size) throw new Error('Missing cross-check');
+}
+
 export function build(base, trials, study, evidence, selection, dest, ...folders) {
-  if (![0,3,4].includes(folders.length)) throw new Error('Incomplete vessel folders');
+  if (![0,3,4,6].includes(folders.length)) throw new Error('Incomplete vessel folders');
   if (existsSync(dest) || [base,trials,study,evidence,selection,...folders,resolve(code,'../..')].some(d => under(d,dest))) {
     throw new Error('Specify a new, separate output directory');
   }
@@ -396,8 +455,24 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
     index.branches = collectBranches({trials,selection,folders:folders.slice(0,3),indexed,primary:variants[0],
       validateObject,validateMeasurement,extra});
   }
-  if (folders.length === 4) {
+  if (folders.length >= 4) {
     index.neck = collectNeck({folder:folders[3],selection,indexed,variants,validateObject,validateMeasurement,extra});
+  }
+  if (folders.length===6) {
+    const links = json(folders[4],'matches.json');
+    const shared = json(folders[5],'shared.json');
+    if (links.review!=='pending' || links.tree!==ref.mapSHA256 || links.archive!==index.branches.index.archive ||
+        links.definition!==hash(read(selection,'lower-sources.json')) || links.segments!==hash(read(selection,'segments.json')) ||
+        shared.review!=='pending' || shared.branches!==hash(read(folders[0],'index.json')) ||
+        shared.reference!==hash(read(study,'segments.json')) || shared.primary!==hash(read(trials,'candidates-4.0.json'))) {
+      throw new Error('Tube comparisons belong to another study');
+    }
+    validateLinks(links.rows,json(selection,'lower-sources.json'),ref);
+    const ids = [...body.parts,...index.branches.index.models]
+      .filter(p=>!p.id.startsWith('BP3-') && ['nerve','vessel'].includes(p.layer)).map(p=>p.id);
+    validateShared(shared.groups,ids,ref);
+    index.links = links;
+    index.shared = shared;
   }
   extra.set('/inspection.json',Buffer.from(JSON.stringify(index)));
   for (const ext of ['html','css','js']) {
@@ -440,6 +515,10 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
       '“附着”下的中间腱观察保留原名。“前段”和“后段”按三角面中心沿前后轴的跨度各取 20%。',
       '3.0 区分主片和全部分片。4.0 仅右侧有同名对象，画面保留原展示面。几何关系不证明归属。',
       '20 个 3.0 对照结构及 3 个复用骨模型的来源见 site/inspection.json 中的 neck。'] : []),
+    ...(index.shared ? [
+      '“交叉”下的同坐标核查按同一版本可见血管神经分组。仅计精确相同的坐标。标记位于最大同面三角形中心。',
+      '“分段”下的下肢来源对照只显示 4.3 原面。版本间同一文件的编号差异及隔离记录见 site/inspection.json 中的 links。'
+    ] : []),
     ref.credit, ref.licenseUrl, ref.source + '/tree/' + ref.commit, ref.changes,
     '4.3 各文件的名称、署名、版本、独立分量及文件摘要见 site/inspection.json 中的 ref.models。'
   ].join('\r\n') + '\r\n');
@@ -448,6 +527,6 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === file) {
-  if (![8,11,12].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck]]');
+  if (![8,11,12,14].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared]]]');
   build(...process.argv.slice(2).map(p => resolve(p)));
 }

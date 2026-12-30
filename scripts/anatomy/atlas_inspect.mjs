@@ -259,6 +259,28 @@ function indexNeckCases({groups,models,links,contacts}) {
   }
 }
 
+function indexShared(data) {
+  for (const g of data.shared.groups) {
+    const branch = g.name==='extended';
+    for (const x of g.pairs) {
+      const title = x.faces ? '同坐标核查 · 重合面' : '同坐标核查 · 仅顶点';
+      const summary = (branch?'4.0 含补充':'4.3 '+(g.name==='primary'?'参考':'对照'))+
+        ' · '+fmt(x.vertices)+' 点 · '+fmt(x.faces)+' 面';
+      pair('cross',title,'shared-'+g.name,{...x,points:x.faces?[x.point]:undefined},'shared',summary,
+        {branch,choices:branch?['branchSet']:['primary']});
+      for (const key of [x.a+'/'+x.b,x.b+'/'+x.a]) sharedPositions.set(key,x);
+    }
+  }
+  for (const x of data.links.rows.filter(r=>r.status==='reference')) {
+    const group = '下肢来源 · '+(x.conceptChanged?'编号有变化':'编号一致');
+    const note = x.olderName+'（4.0）\n'+x.en+'（4.3）\n同源号网格合并同坐标后，各顶点和有向三角面一致。'+
+      (x.held?'4.0 该元素仍隔离。':'')+'仅显示 4.3 可见分量。不得据几何一致转移名称或侧别。';
+    add('source',group,'matched-'+x.element,x.zh,x.element+' · '+x.older+' → '+x.fma,[x.id],
+      {kind:'matched',link:x,note});
+  }
+}
+const sharedPositions = new Map();
+
 function indexCases(data,catalog) {
   for (const r of data.scenes) add('source','区域图谱',r.id,r.zh,
     r.region + ' · ' + r.parts.length + ' 个源段' + (r.other ? ' · 可对照' : ''),r.parts,{...r,kind:'region'});
@@ -335,6 +357,7 @@ function indexCases(data,catalog) {
       {kind:'piece',note:'名称未标明侧别，未放入任何一侧的路径。'});
   }
   if (data.neck) indexNeckCases(data.neck);
+  if (data.shared) indexShared(data);
   for (const p of [...catalog.parts,...data.ref.models]) {
     const tag = version(p.id);
     add('find',tag+' · '+(tissue[p.vein ? 'vein' : p.layer] || (p.layer === 'artery' ? '动脉' : p.layer)),
@@ -562,7 +585,23 @@ function describe() {
     detail.replaceChildren(...r.options.map(([value,label])=>new Option(label,value)));
     detail.value = r.key;
   }
-  if (r.kind==='neckRegion') {
+  if (r.kind==='shared') {
+    $('units').textContent = '精确坐标';
+    fact('相同顶点',fmt(x.vertices)); fact('重合面',fmt(x.faces));
+    if (x.faces) {
+      fact('同向面',fmt(x.same)); fact('反向面',fmt(x.opposite));
+      if (x.ambiguous) fact('面向混合',fmt(x.ambiguous));
+      fact('同面面积 mm²',x.areaMm2.toFixed(6));
+      points = [x.point];
+      note = '标记为最大重合三角面的中心。相同顶点只计一次，同一三角面不因顶点排列或反向重复计数。';
+    } else note = '存在完全相同的顶点坐标。未找到重合的非退化三角面。';
+    note += '\n比较同版本可见模型的存储坐标。共点、共面均不能证明路径连续。';
+  } else if (r.kind==='matched') {
+    const m = r.link;
+    fact('来源号',m.element); fact('源文件面数',fmt(m.sourceTriangles));
+    fact('4.0 概念号',m.older); fact('4.3 概念号',m.fma);
+    fact('4.0 表示号',m.oldRep); fact('4.3 表示号',m.rep);
+  } else if (r.kind==='neckRegion') {
     fact('中间腱主片',fmt(r.study.principalFaces)+' 面');
     fact('中间腱全体',fmt(r.study.totalFaces)+' 面');
     note += '\n从附着目录选择同侧对照，可分别定位主片、前段、后段和全体的实测点。';
@@ -738,6 +777,11 @@ function describe() {
     fact('可见分量',ids.length);fact('组织',tissue[type(byId.get(ids[0]))] || '结构');
     note ||= p.reviewNote || '按来源展示，命名、形态及邻近关系仍需医学审核。';
   }
+  const common = x && sharedPositions.get(x.a+'/'+x.b);
+  if (common && ['gap','cross','branchPair'].includes(r.kind) && choice!=='source' &&
+      !(choice==='display' && getModes(r).includes('trial'))) {
+    note += '\n同一版可见源面有 '+fmt(common.vertices)+' 个同坐标顶点和 '+fmt(common.faces)+' 个重合三角面。可在“交叉”下查看同坐标核查。';
+  }
   if (choice==='source' && x && !r.origin) {
     points = null;
     note += ' 当前显示原始面，测量标记仅用于对应展示版本。';
@@ -910,7 +954,7 @@ function overlay(project) {
   const [a,b] = screen;
   position($('pointOne'),...a);
   for (const id of ['measuringLine','pointTwo']) $(id).setAttribute('visibility',b?'inherit':'hidden');
-  let label = '表面交会点';
+  let label = active.kind==='shared'?'重合面中心':'表面交会点';
   if (b) {
     position($('pointTwo'),...b);
     const line = $('measuringLine');

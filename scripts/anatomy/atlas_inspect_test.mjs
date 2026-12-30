@@ -420,6 +420,33 @@ async function verify(width,height,mobile) {
         assert.equal(await page.locator('#locate').isVisible(),false);
       }
     }
+    if (data.shared) {
+      for (const group of data.shared.groups) {
+        const faces = group.pairs.filter(p=>p.faces);
+        for (const row of mobile?faces.slice(0,1):group.pairs) {
+          const id = 'shared-'+group.name+'-'+row.a+'-'+row.b;
+          await open(id,group.name==='extended'?'branchSet':'primary');
+          assert.equal(await page.locator('#locate').isVisible(),!!row.faces);
+          if (row.faces) {
+            const metrics = await page.locator('#measures dd').allTextContents();
+            assert.equal(metrics[1].replaceAll(',',''),String(row.faces));
+            await click('#locate'); await settle();
+            assert.equal(await visible(),true);
+          }
+        }
+      }
+      const link = data.links.rows.find(r=>r.status==='reference' && r.held);
+      await open('matched-'+link.element,'primary');
+      const facts = await page.locator('#measures dd').allTextContents();
+      assert.deepEqual(facts.slice(2,6),[link.older,link.fma,link.oldRep,link.rep]);
+      assert.equal(await page.locator('#locate').isVisible(),false);
+      const overlap = data.ref.edges.find(x=>[x.a,x.b].includes(link.id) && data.shared.groups[1].pairs.some(
+        p=>p.faces && [x.a,x.b].includes(p.a) && [x.a,x.b].includes(p.b)));
+      if (overlap) {
+        await open('edge-'+overlap.a+'-'+overlap.b,'primary');
+        assert.match(await page.locator('#why').innerText(),/重合三角面/);
+      }
+    }
     console.log(width+'x'+height,models.size,'unique model URLs');
     assert.deepEqual(errors,[]);
   } finally {
