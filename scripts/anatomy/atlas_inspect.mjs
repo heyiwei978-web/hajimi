@@ -435,7 +435,7 @@ function indexCases(data,catalog) {
     const summary = x.hits ? fmt(x.hits)+' 对相交面' : mm(x.distance)+' mm';
     pair('source',group,'inside',x,'interval',summary + (other?' · 可看邻段':''),{title,other});
   }
-  for (const {target,report,anchors,context:detail,vessels} of data.variants) {
+  for (const {target,report,anchors,context:detail,vessels,lines} of data.variants) {
     for (const x of report.repairs) pair('repair','已分离的结构对','fix',x,'fix',
       target+' · '+x.category+' · '+fmt(x.baseline)+' → 0 对三角面');
     const vesselGroup = {reduced:'局部分离 · 其余仍相交',contact:'血管原接触',protected:'血管间距保护',near:'血管其他近邻'};
@@ -462,8 +462,22 @@ function indexCases(data,catalog) {
       const small = detail.islands.rows.find(matches);
       const c = detail.comparisons.find(t=>t.subject===x.a && t.bone===x.b);
       const suffix = origin?.largestSource ? ' · 原点位于孤片' : c ? ' · 可对照另一头' : '';
+      const line=lines?.rows.find(matches);
+      const traceKey=line ? 'trace-'+x.a+'-'+x.b : null;
       pair('anchor',x.distance > 2 ? '专项超过 2 mm' : '专项 2 mm 内','target',x,'target',
-        target+' · '+mm(x.distance)+' mm · '+x.label+suffix,{origin,small,comparison:c});
+        target+' · '+mm(x.distance)+' mm · '+x.label+suffix,{origin,small,comparison:c,traceKey});
+      if (line) {
+        const states=[line.raw,line.display,line.trial];
+        const guides=[...new Set(states.flatMap(t=>t.others.map(o=>o.id)))];
+        // Use the less foreshortened axis in the worst of all three states.
+        const depth=i=>Math.max(...states.map(m=>Math.abs(m.points[1][i]-m.points[0][i])/m.distance));
+        const orientation=depth(0)<depth(2) ? 'lateral' : 'front';
+        const count=line.trial.others.filter(o=>o.cuts.length).length;
+        add('anchor','测线与邻近组织',traceKey,zh(x.a)+' · '+zh(x.b),
+          target+' · '+mm(line.trial.distance)+' mm · 候选横交 '+count+' 个结构',
+          [x.a,x.b,...guides],{kind:'trace',orientation,choices:['source','display','trial'],record:x,line,origin,
+            guides,sites:states.flatMap(t=>t.points),traceKey:'target-'+x.a+'-'+x.b});
+      }
     }
     for (const x of report.pairs) if (x.hits) pair('cross',target+' · '+x.category,'open',x,'cross',
       target+' · '+x.category+' · '+fmt(x.hits)+' 对三角面');
@@ -589,6 +603,7 @@ function assetFor(id) {
   return base.get((choice==='source'?'source':'display')+id);
 }
 function measurement(r) {
+  if (r.line) return {...r.line[choice==='source'?'raw':choice],a:r.record.a,b:r.record.b};
   if (r.kind==='spinePair') return {...r.record.measurements[choice],a:r.record.a,b:r.record.b};
   if (r.kind==='neckWindow') return r.record[choice];
   if (r.kind==='neckPair' && choice==='whole') return r.all;
@@ -622,7 +637,8 @@ async function choose(r, mode, keep = false) {
   const kinds = getModes(r);
   active = r;
   choice = kinds.includes(mode) ? mode : kinds.includes('trial') ? 'trial' : kinds.includes('display') ? 'display' : kinds[0];
-  const parts = choice === 'other' ? r.other : r.parts;
+  const parts = r.line ? [r.record.a,r.record.b,...measurement(r).others.map(o=>o.id)] :
+    choice === 'other' ? r.other : r.parts;
   ids = renderIds(parts,choice);
   if (!keep) {
     hidden.clear(); opacity.clear(); selected = undefined; solo = false; localized = null;
@@ -661,7 +677,7 @@ async function choose(r, mode, keep = false) {
     const b = btn(label,()=>switchVersion(k)); b.dataset.mode=k;
     press(b,k===choice); $('versions').append(b);
   }
-  if (keep && (r.other || r.kind.startsWith('neck')) && !ids.some(id=>!hidden.has(code(id)))) hidden.clear();
+  if (keep && (r.line || r.other || r.kind.startsWith('neck')) && !ids.some(id=>!hidden.has(code(id)))) hidden.clear();
   $('model').setAttribute('aria-label',r.title+'，可旋转、缩放、点选');
   syncList();
   describe();
@@ -677,7 +693,7 @@ async function choose(r, mode, keep = false) {
     view = set;
     ready = true;
     if (!keep) orient(r.orientation || 'front');
-    if (refocus) locate();
+    if (refocus || (!keep && r.line)) locate();
     refresh();
     const bytes = packs.reduce((n,p)=>n+p.bytes,0);
     $('stamp').textContent = packs.length+' 包 · '+weight(bytes);
@@ -716,7 +732,7 @@ function updateLocator() {
   const all=context===fullExtent;
   $('locate').hidden = !group && !fragments && !points?.length;
   $('locate').textContent = fragments ? all?'聚焦最大片':'查看全部小片' :
-    group ? all?'聚焦椎骨':'查看全段' : '定位测量处';
+    group ? all?'聚焦椎骨':'查看全段' : active.line && localized ? '查看全貌' : '定位测量处';
 }
 function fitAll() {
   if (!ready) return;
@@ -725,6 +741,10 @@ function fitAll() {
 }
 function locate() {
   if (!ready) return;
+  if (active.line && localized) {
+    fitAll();
+    return;
+  }
   if (active.fragmentOverview || active.kind==='spineRegion') {
     context=context===fullExtent ? regionalExtent : fullExtent;
     orient(oriented || 'free');
@@ -739,12 +759,53 @@ function locate() {
     [...x.points,...(x.beforePoints || (x.beforePoint ? [x.beforePoint] : []))]);
   const center = [0,1,2].map(i=>pair.reduce((n,p)=>n+p[i],0)/(1000*pair.length));
   const radius = Math.max(...pair.map(p=>Math.hypot(...p.map((mm,i)=>mm/1000-center[i]))));
-  const minimum = active.kind==='heads' ? (choice==='heads' ? .135 : .078) : .018;
+  const minimum = active.line ? .009 : active.kind==='heads' ? (choice==='heads' ? .135 : .078) : .018;
   const size = Math.min(Math.max(minimum,radius*3.25),Math.max(context.width,context.height));
   localized = {center,width:size,height:size};
   Object.assign(view,{width:size,height:size});
   viewer.orient('free',undefined,undefined,localized);
   $('showMarks').checked = true;
+  updateLocator();
+}
+function drawLineEntries(r,x) {
+  const list=$('traceList');
+  list.replaceChildren();
+  list.hidden=!r.line || !x.others.length;
+  if (list.hidden) return;
+  list.append(el('p','从'+zh(x.a)+'量起，单位 mm。选中一行可在模型上查看对应结构。','muted'));
+  const ns='http://www.w3.org/2000/svg';
+  const meters=x.others.slice().sort((a,b)=>(a.intervals[0]?.[0]??a.cuts[0]??0)-(b.intervals[0]?.[0]??b.cuts[0]??0));
+  for (const item of meters) {
+    const button=btn(null,()=>{
+      const id=ids.find(k=>code(k)===item.id);
+      if (!id || !ready) return;
+      solo=false;
+      pick(selected===item.id ? undefined : id);
+    },'traceEntry');
+    button.dataset.structure=item.id;
+    button.append(el('strong',zh(item.id)));
+    const bar=document.createElementNS(ns,'svg');
+    bar.setAttribute('aria-hidden','true');
+    bar.setAttribute('viewBox','0 0 260 14');
+    bar.setAttribute('preserveAspectRatio','none');
+    const pos=t=>2+256*t/x.distance;
+    const rect=(a,b,y,h,style)=>{
+      const mark=document.createElementNS(ns,'rect');
+      for (const [k,v] of Object.entries({x:a,y,width:Math.max(.7,b-a),height:h,rx:1,class:style})) mark.setAttribute(k,v);
+      bar.append(mark);
+    };
+    rect(2,258,4,6,'traceBase');
+    for (const [a,b] of item.intervals) rect(pos(a),pos(b),3,8,'traceSpan');
+    for (const t of item.cuts) rect(pos(t)-1.1,pos(t)+1.1,0,14,'traceTick');
+    button.append(bar);
+    const detail=item.intervals.map(([a,b])=>mm(a)+'–'+mm(b)).join('、');
+    const cuts=item.cuts.map(n=>mm(n)).join('、');
+    if (detail) button.append(el('span','内部区间 '+detail));
+    if (cuts) button.append(el('span','横交 '+cuts));
+    if (!item.solid) button.append(el('span','仅查表面，内部区间未确认'));
+    if (item.coplanarCandidates) button.append(el('span','有共面候选，需另核'));
+    list.append(button);
+  }
 }
 function describe() {
   const r = active, x = measurement(r);
@@ -761,7 +822,16 @@ function describe() {
     detail.replaceChildren(...r.options.map(([value,label])=>new Option(label,value)));
     detail.value = r.key;
   }
-  if (r.kind==='spineFragment') {
+  drawLineEntries(r,x);
+  if (r.kind==='trace') {
+    fact('OBJ 源面',r.line.obj.distance.toFixed(6));
+    fact('当前测线',x.distance.toFixed(6));
+    fact('横交结构',x.others.filter(o=>o.cuts.length).length);
+    fact('穿过闭合体',x.others.filter(o=>o.intervals.length).length);
+    note = x.others.length ? '浅色显示邻近组织。紫框标交点，靠近测线端点时用空心框。下方绿条标出闭合体内的区间。' :
+      '当前版本未检出与其他结构的横交或明确的闭合体内区间。';
+    note += '\n只检查同版已收录结构，皮肤除外。最短测线不能用于推断肌腱或补画路径。';
+  } else if (r.kind==='spineFragment') {
     const p=r.fragment;
     fact('原分量',p.component); fact('三角面',fmt(p.faces));
     fact('自交面片对',fmt(p.selfIntersections)); fact('几何闭合体',p.closed?'是':'否');
@@ -1068,6 +1138,14 @@ function describe() {
   if (!$('reference').hidden) $('reference').href=url;
   $('viewSlice').hidden = !r.profile || r.kind==='spinePair' && !['cleaned','adjusted'].includes(choice);
   $('viewSlice').onclick = ()=>{if (r.profile) openSlice(r)};
+  $('traceLink').hidden=!r.traceKey;
+  $('traceLink').textContent=r.line ? '返回两端对照' : '查看测线与邻近组织';
+  $('traceLink').onclick=()=>{
+    if (!r.traceKey) return;
+    const item=cases.get(r.traceKey);
+    changeTab('anchor',item.group);
+    choose(item,choice);
+  };
   $('compareHead').hidden = !r.comparison;
   $('compareHead').onclick = () => {
     if (!r.comparison) return;
@@ -1105,6 +1183,7 @@ function paint() {
 }
 function refresh() {
   if (!ready) return;
+  for (const b of $('traceList').querySelectorAll('button')) press(b,selected===b.dataset.structure);
   const types = new Set(ids.map(k=>type(byId.get(k))));
   $('layers').replaceChildren();
   for (const tag of types) {
@@ -1220,11 +1299,29 @@ function overlay(project) {
       }
     }
   }
-  if (!points?.length || !$('showMarks').checked || solo || ids.some(k=>!visible(k))) return;
+  if (!points?.length || !$('showMarks').checked || solo || (active.line?ids.slice(0,2):ids).some(k=>!visible(k))) return;
   const screen = points.map(p=>toScreen(p.map(x=>x/1000)));
   if (screen.some(p=>!p)) return;
   const dots = $('nearMarks'), protectedMarks = [...screen];
   dots.replaceChildren();
+  if (active.line) {
+    const row=measurement(active);
+    for (const item of row.others) {
+      const id=ids.find(k=>code(k)===item.id);
+      if (!id || !visible(id) || (selected && active.guides.includes(selected) && item.id!==selected)) continue;
+      for (const t of item.cuts) {
+        const pos=toScreen(points[0].map((v,i)=>(v+(points[1][i]-v)*t/row.distance)/1000));
+        if (!pos) continue;
+        const box=document.createElementNS('http://www.w3.org/2000/svg','rect');
+        const near=screen.some(p=>Math.hypot(p[0]-pos[0],p[1]-pos[1])<14);
+        const radius=near?11:4;
+        if (near) box.setAttribute('class','outline');
+        for (const [k,v] of Object.entries({x:pos[0]-radius,y:pos[1]-radius,width:radius*2,height:radius*2,rx:1})) box.setAttribute(k,v);
+        protectedMarks.push(pos);
+        dots.append(box);
+      }
+    }
+  }
   if (choice==='other' && (active.context || active.kind==='interval')) {
     const markers = active.context ? active.context.shared.flatMap(m=>m.contacts) : active.record.adjacent;
     for (const e of markers) {
@@ -1445,7 +1542,7 @@ async function boot() {
   bind();
   const params = new URLSearchParams(location.search);
   const r = cases.get(params.get('item')) || entries[0];
-  changeTab(r.tab,['source','cross','branch'].includes(r.tab) ? r.group : '');
+  changeTab(r.tab,r.line || ['source','cross','branch'].includes(r.tab) ? r.group : '');
   await choose(r,params.get('mode'));
 }
 boot().catch(fault);

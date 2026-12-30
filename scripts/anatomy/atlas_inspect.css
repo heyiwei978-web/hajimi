@@ -168,7 +168,15 @@ dialog::backdrop,#veil{background:#112f3270}
 #ruler path,#ruler text{filter:drop-shadow(0 0 2px #fff)}
 #ruler text{paint-order:stroke;stroke:#fff;stroke-width:3;stroke-linejoin:round}
 #stamp{padding:3px 6px;background:#fffc;border-radius:5px}
-#compareHead{margin:5px 0 9px;color:var(--teal)}
+#compareHead,#traceLink{margin:5px 0 9px;color:var(--teal)}
+#traceList{font-size:12px;line-height:1.6;margin:10px 0}
+.traceEntry{width:100%;text-align:left;margin-top:8px;padding:9px 10px;font:inherit;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.traceEntry svg,.traceEntry span{display:block}
+.traceEntry svg{height:14px;width:100%;margin:6px 0}
+.traceEntry[aria-pressed=true]{background:var(--soft);border-color:var(--teal);color:var(--ink)}
+.traceBase{fill:#d3dfdc}
+.traceSpan{fill:#147766}
+.traceTick{fill:#76416f}
 #viewSlice{margin-top:10px;width:100%;background:var(--soft);color:var(--teal);border-color:#acccc2;font-weight:600}
 #viewSlice:hover{border-color:var(--teal)}
 #slice{width:min(944px,94vw);max-height:94dvh;overflow-y:auto;font-variant-numeric:tabular-nums}

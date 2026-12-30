@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateVessels, validateContext, validateSides, validateIntervals, validateMeasurement, validateNeighbours, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
+import {validateGapLines, validateVessels, validateContext, validateSides, validateIntervals, validateMeasurement, validateNeighbours, validateResults, validateScenes} from '../scripts/anatomy/atlas_inspect_pack.mjs';
 
 const point = [10,12,17];
 const distance = {a:'x',b:'y',review:'pending',hits:0,distance:5,points:[point,[13,16,17]]};
@@ -169,4 +169,32 @@ test('partial contact must match both the global residue and the measured local 
     assert.throws(()=>check([{...row,...edit}]));
   }
   assert.throws(()=>check([]));
+});
+
+test('long-distance lines match the original archive, recorded surfaces and interior intervals',()=>{
+  const indexed = new Map(['x','y','bone','skin','BP3-other'].map(k=>[k,{layer:k,elements:[k]}]));
+  const anchors = {targets:[{...distance,source:5,baseline:5}]};
+  const context = {provenance:[{a:'x',b:'y',raw:distance}]};
+  const variant = {indexed,target:'4.0',anchors,trial:{manifest:'m'},context,source:'a',candidates:'b'};
+  const item = {review:'pending',id:'bone',cuts:[1,2,3],intervals:[[1,2],[3,5]],solid:true,coplanarCandidates:0};
+  const m = {hits:0,distance:5,points:distance.points,others:[item]};
+  const inputs = Object.fromEntries(['x','y'].map(k=>[k,[{element:k,sha256:'a'.repeat(64),triangles:3,degenerate:0,duplicate:1}]]));
+  const entry = {a:'x',b:'y',review:'pending',obj:m,raw:m,display:m,trial:m};
+  const data = {edition:'4.0',archive:'ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793',
+    manifest:'m',review:'pending',inputs,anchors:'a',candidates:'b',excludedLayers:['skin'],rows:[entry]};
+  const check = v=>validateGapLines(v,variant);
+  check(data);
+  for (const diff of [{archive:'x'},{manifest:'v'},{inputs:{}},{rows:[]},{edition:'3.0'},{anchors:'x'}]) {
+    assert.throws(()=>check({...data,...diff}));
+  }
+  const change = other=>({...data,rows:[{...entry,trial:{...m,others:other}}]});
+  check(change([{...item,solid:false,intervals:[]}]));
+  check(change([{...item,cuts:[],intervals:[[0,5]]}]));
+  assert.throws(()=>check(change([item,item])));
+  for (const diff of [{id:'y'},{id:'skin'},{id:'gone'},{id:'BP3-other'},{review:'approved'},
+    {cuts:[1,3,2]},{cuts:[1,2,5]},{intervals:[[1,3]]},{solid:false},{intervals:[[3,5],[1,2]]},
+    {intervals:[[0,1],[0,1]]},{coplanarCandidates:1}]) {
+    assert.throws(()=>check(change([{...item,...diff}])));
+  }
+  assert.throws(()=>check({...data,rows:[{...entry,trial:{...m,points:[...m.points].reverse()}}]}));
 });

@@ -60,6 +60,67 @@ export function validateMeasurement(p) {
   if (p.beforePoint) verify([p.beforePoint],0);
 }
 
+export function validateGapLines(data, {target, trial, anchors, context, indexed, source, candidates}) {
+  const archives = {
+    '4.0':'ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793',
+    '3.0':'4d9459548a723f528df26df62e7debf5dc24c58d983dc4f1889e02117dad2ded'
+  };
+  const equal = (a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const match = k=>indexed.has(k) && k.startsWith('BP3-')===(target==='3.0');
+  const list = anchors.targets.filter(x=>x.distance>2);
+  const expected = new Set(list.flatMap(p=>[p.a,p.b]));
+  if (!archives[target] || data.edition!==target || data.archive!==archives[target] ||
+      data.manifest!==trial.manifest || data.anchors!==source || data.candidates!==candidates ||
+      data.review!=='pending' || !equal(data.excludedLayers,['skin']) ||
+      data.rows.length!==list.length || Object.keys(data.inputs).length!==expected.size) {
+    throw new Error('Incorrect measurement sources');
+  }
+  for (const k of expected) {
+    const refs = data.inputs[k];
+    if (!match(k) || !refs?.length || !equal(refs.map(p=>p.element),indexed.get(k).elements) ||
+        refs.some(p=>!/^[a-f0-9]{64}$/.test(p.sha256) ||
+          [p.triangles,p.degenerate,p.duplicate].some(n=>!Number.isSafeInteger(n)||n<0) ||
+          p.triangles<=p.degenerate+p.duplicate)) throw new Error('Unexpected measurement OBJ');
+  }
+  for (const [i,row] of data.rows.entries()) {
+    const {a,b} = list[i], reference = list[i], original = context.provenance.find(p=>p.a===a && p.b===b);
+    if (row.a!==a || row.b!==b || row.review!=='pending' ||
+        !equal(row.raw.points,original?.raw.points) || !equal(row.trial.points,reference.points) ||
+        reference.beforePoints && !equal(row.display.points,reference.beforePoints) ||
+        row.raw.distance!==reference.source || row.display.distance!==reference.baseline ||
+        row.trial.distance!==reference.distance || Math.abs(row.obj.distance-row.raw.distance)>.0003) {
+      throw new Error('Stale gap measurement');
+    }
+    for (const key of ['obj','raw','display','trial']) {
+      const m = row[key];
+      validateMeasurement({...m,a,b,review:row.review});
+      if (m.distance<=2) throw new Error('Unexpected gap threshold');
+      if (key==='obj') continue;
+      const seen = new Set([a,b]);
+      for (const item of m.others) {
+        const {id,cuts,intervals,solid,coplanarCandidates} = item;
+        if (seen.has(id) || !match(id) || indexed.get(id).layer==='skin' || item.review!=='pending' ||
+            !Number.isSafeInteger(coplanarCandidates) || coplanarCandidates<0 || typeof solid!=='boolean' ||
+            solid && coplanarCandidates || !solid && intervals.length ||
+            !cuts.length && !intervals.length && !coplanarCandidates ||
+            cuts.some((x,j)=>!Number.isFinite(x) || x<=0 || x>=m.distance || j>0 && x<=cuts[j-1])) {
+          throw new Error('Invalid gap intersection');
+        }
+        seen.add(id);
+        const edges = [0,...cuts,m.distance];
+        let end = 0;
+        for (const range of intervals) {
+          const [start,stop] = range;
+          const n = edges.indexOf(start);
+          if (range.length!==2 || !Number.isFinite(stop) || n<0 || start<end || stop<=start ||
+              n===edges.length-1 || Math.abs(edges[n+1]-stop)>.000002) throw new Error('Invalid interior interval');
+          end=stop;
+        }
+      }
+    }
+  }
+}
+
 export function validateNeighbours(ref) {
   const gaps = ref.edges.filter(e=>!e.hits);
   const rows = ref.network.neighbours;
@@ -409,7 +470,7 @@ export function validateLinks(rows, selection, ref) {
 }
 
 export function build(base, trials, study, evidence, selection, dest, ...folders) {
-  if (![0,3,4,6,9,10,12,13].includes(folders.length)) throw new Error('Incomplete vessel folders');
+  if (![0,3,4,6,9,10,12,13,14].includes(folders.length)) throw new Error('Incomplete vessel folders');
   if (existsSync(dest) || [base,trials,study,evidence,selection,...folders,resolve(code,'../..')].some(d => under(d,dest))) {
     throw new Error('Specify a new, separate output directory');
   }
@@ -449,7 +510,13 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
         JSON.stringify(json(selection,'attachment-groups.json'))) throw new Error('Unverified comparison list');
     const vessels = json(evidence,'vessels-' + target + '.json');
     validateVessels(vessels,indexed,trial,report,json(selection,'candidates.json').rules);
-    variants.push({target,trial,report,anchors,context,vessels});
+    const variant={target,trial,report,anchors,context,vessels};
+    if (folders.length>=14) {
+      variant.lines=json(folders[13],'gaps-'+target+'.json');
+      validateGapLines(variant.lines,{...variant,indexed,source:hash(read(evidence,'anchors-'+target+'.json')),
+        candidates:hash(read(trials,'candidates-'+target+'.json'))});
+    }
+    variants.push(variant);
   }
   for (const m of ref.models) extra.set('/inspection/' + m.asset,validateObject(study,m));
   const index = {version:1, catalog, viewer, scenes, ref, variants};
@@ -481,7 +548,7 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
       extra,validateObject,validateMeasurement});
   }
   if (folders.length>=12) {
-    index.spine = collectSpine({folders:folders.slice(10),selection,study,ref,extra,validateObject,validateMeasurement});
+    index.spine = collectSpine({folders:folders.slice(10,13),selection,study,ref,extra,validateObject,validateMeasurement});
   }
   extra.set('/inspection.json',Buffer.from(JSON.stringify(index)));
   for (const ext of ['html','css','js']) {
@@ -544,6 +611,10 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
       '原始面自交时不计算实体交集。第 5 颈椎、骶骨交会仍待审核，两份骶骨单独查看。',
       '模式与来源见 site/inspection.json 内的 spine。局部修整与位移均只供形态比较。'
     ] : []),
+    ...(variants.every(r=>r.lines) ? [
+      '“附着”里的“测线与邻近组织”只显示同版两测点之间的几何关系。逐项记录原始面、既有展示和候选面。',
+      '区间只对经检查的闭合体计算。开放面或自交面只标横交。没有横交也不能确定附着或通路。'
+    ] : []),
     ...(index.spine?.profiles ? [
       '第 2 至第 5 腰椎提供同位切面。两图比较修整后的马尾主片与避骨面，原小分量不参与。'
     ] : []),
@@ -555,6 +626,6 @@ export function build(base, trials, study, evidence, selection, dest, ...folders
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === file) {
-  if (![8,11,12,14,17,18,20,21].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared [course audit survey [profiles [spinal study [spinal-sections]]]]]]]');
+  if (![8,11,12,14,17,18,20,21,22].includes(process.argv.length)) throw new Error('Expected base variants reference evidence specs new-directory [branches route-checks isolated [neck [sources shared [course audit survey [profiles [spinal study [spinal-sections [gap-lines]]]]]]]]');
   build(...process.argv.slice(2).map(p => resolve(p)));
 }

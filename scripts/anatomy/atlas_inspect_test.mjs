@@ -717,6 +717,47 @@ async function verify(width,height,mobile) {
         }
       }
     }
+    for (const v of data.variants.filter(t=>t.lines)) {
+      const series = v.lines.rows;
+      const rows = mobile ? series.filter((r,i)=>i===0 || r.trial.others.length>=3) : series;
+      let tested=0;
+      for (const r of rows) {
+        const key='trace-'+r.a+'-'+r.b;
+        for (const mode of ['trial','source','display']) {
+          const m=r[mode==='source'?'raw':mode];
+          const state=mode==='trial' ? (!tested || mobile ? await open(key,mode) : await select(key,mode)) :
+            await switchTo(key,mode);
+          await settle();
+          assert.equal(+state.shown,2+m.others.length,key+' '+mode);
+          assert.equal(await visible(),true,key+' markers '+mode);
+          assert.equal(await page.locator('#traceList button').count(),m.others.length);
+          assert.equal(await page.locator('#nearMarks rect').count(),m.others.flatMap(p=>p.cuts).length);
+          assert.equal(await page.locator('#traceList .traceSpan').count(),m.others.flatMap(p=>p.intervals).length);
+          const line=await page.locator('#measuringLine').evaluate(s=>{
+            const [x,y,u,v]=['x1','y1','x2','y2'].map(k=>Number(s.getAttribute(k)));
+            const w=s.ownerSVGElement.clientWidth, h=s.ownerSVGElement.clientHeight;
+            return {span:Math.hypot(x-u,y-v),edge:Math.min(x,y,u,v,w-x,h-y,w-u,h-v)};
+          });
+          assert.ok(line.edge>13 && line.span>16,key+' '+mode+' '+JSON.stringify(line));
+          tested++;
+        }
+      }
+      const sample=rows.find(t=>t.display.others.length);
+      if (sample) {
+        const key='trace-'+sample.a+'-'+sample.b;
+        await open(key,'display');
+        await click('#traceList button:first-of-type');
+        assert.equal(await page.locator('#traceList button[aria-pressed=true]').count(),1);
+        await click('#locate'); await settle();
+        assert.equal(await page.locator('#locate').innerText(),'定位测量处');
+        await click('#locate'); await settle();
+        assert.equal(await page.locator('#locate').innerText(),'查看全貌');
+        await click('#traceLink'); await wait('target-'+sample.a+'-'+sample.b,'display');
+        assert.equal(await page.locator('#traceList button').count(),0);
+        await click('#traceLink'); await wait(key,'display');
+      }
+      console.log('Attachment measurements',v.target,tested);
+    }
     console.log(width+'x'+height,models.size,'unique model URLs');
     assert.deepEqual(errors,[]);
   } finally {
