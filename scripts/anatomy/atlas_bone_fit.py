@@ -16,8 +16,9 @@ from scipy.spatial import cKDTree
 from atlas_bone_context import inside, neighbours, valid
 from atlas_geometry import mesh
 from atlas_landmarks import witness
-from atlas_relax import Sheet, intersect, stored
+from atlas_relax import Sheet, intersect, self_count, stored
 from atlas_review import edge_gap
+from atlas_segments import components
 from atlas_surface_limits import bounded_travel
 from atlas_tubes import nested, normals, plausible, unit
 from atlas_vascular_fit import blend
@@ -33,6 +34,9 @@ class Course:
     direction: int
     step: float
     slope: float
+    guide: str = ""
+    initial: float = 0.
+    weight: float = 0.
 
 
 def validate(rule, parts):
@@ -44,6 +48,15 @@ def validate(rule, parts):
             or not 1. <= rule.radius <= 30. or not 0 < rule.step <= 1.49
             or not .1 <= rule.slope <= .18):
         raise ValueError("Invalid vessel/bone rule")
+    if rule.guide:
+        g = rule.guide
+        if (g in (a, b) or g not in parts or g.startswith("BP3-")
+                or parts[g]["layer"] != "vessel" or parts[g].get("vein") is not False
+                or parts[a].get("vein") is not True or not 0 < rule.initial <= rule.step
+                or not 0 < rule.weight <= .8):
+            raise ValueError("Invalid arterial guide")
+    elif rule.initial or rule.weight:
+        raise ValueError("Missing artery")
 
 
 def edges(model):
@@ -118,6 +131,35 @@ def assess(a, b, q, fixed):
                 volumeRatio=round(float(q.volume/a.volume), 9))
 
 
+def guide_proof(a, q, vessel):
+    """A guide can contain several named-together, mutually intersecting pieces.
+
+    Each piece must itself be closed and simple, with a positive distance
+    in both states. At an arbitrary point of a linearly swept triangle,
+    displacement is a convex combination of its three vertex motions.
+    The original global distance minus maximum travel therefore bounds
+    the gap to the fixed guide throughout the sweep.
+    """
+    if not np.array_equal(a.faces, q.faces):
+        raise ValueError("Cannot verify a remeshed path")
+    motion = float(np.linalg.norm(a.vertices - q.vertices, axis=1).max())
+    details = []
+    for component in components(vessel):
+        if (not valid(component) or any(
+                intersect(Sheet(m), Sheet(component)) is not None or nested(m, component) for m in (a, q))):
+            raise ValueError("Invalid or enclosed guide component")
+        prior, current = edge_gap(a, component), edge_gap(q, component)
+        if min(prior - motion, current) < .01:
+            raise ValueError("Cannot protect the full guide sweep")
+        details.append(dict(faces=len(component.faces), before=round(prior, 6), after=round(current, 6),
+                            lowerBound=float(np.floor((prior-motion)*1.e6) / 1.e6)))
+    if not details or sum(r["faces"] for r in details) != len(vessel.faces):
+        raise ValueError("Incomplete arterial guide")
+    if abs(edge_gap(a, vessel) - edge_gap(q, vessel)) > .00005:
+        raise ValueError("Arterial guide gap changed")
+    return dict(parts=details, sourceIntersections=self_count(vessel))
+
+
 def fit(rule, parts, source, scene, clean):
     validate(rule, parts)
     k, j = rule.subject, rule.bone
@@ -157,11 +199,28 @@ def fit(rule, parts, source, scene, clean):
     u, v = -normals(a, hit[0]), normals(b, hit[1])
     vector = [v, unit(v+u), u][rule.direction]
     field = blend if rule.field == "graph" else compact_weight
-    cap = field(a, seed, fixed, rule.radius) * rule.step
-    travel = bounded_travel(a.vertices, a.faces, cap, vector, rule.slope)
-    q = mesh(stored(a.vertices + travel[:, None]*vector), a.faces)
+    taper = field(a, seed, fixed, rule.radius)
+
+    def offset(direction, amount):
+        travel = bounded_travel(a.vertices, a.faces, taper * amount, direction, rule.slope)
+        return mesh(stored(a.vertices + travel[:, None]*direction), a.faces)
+
+    if rule.guide:
+        if rule.guide not in controls:
+            raise ValueError("Guide must be an adjacent vessel with a protected gap")
+        vessel = scene[rule.guide]
+        initial = offset(vector, rule.initial)
+        mark = witness(initial, vessel)
+        gap = edge_gap(a, vessel)
+        if mark["hits"] or not .01 <= mark["distance"] < gap:
+            raise ValueError("Guide does not protect a threatened gap")
+        first, second = np.array(mark["points"])
+        vector = unit(vector + rule.weight * unit(first - second))
+    q = offset(vector, rule.step)
     detail = dict(**assess(a, b, q, fixed), guards=len(fixed), tipVertices=len(anchors),
                   protectedSites=controls, seeds=len(seed), vector=vector.tolist())
+    if rule.guide:
+        detail["guide"] = guide_proof(a, q, vessel)
     return q, detail, fixed
 
 

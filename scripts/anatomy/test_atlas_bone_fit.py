@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 import trimesh
 
-from atlas_bone_fit import Course, assess, compact_weight, fit, stretches, tips, validate
+from atlas_bone_fit import Course, assess, compact_weight, fit, guide_proof, stretches, tips, validate
 from atlas_geometry import mesh
 
 
@@ -53,6 +53,28 @@ class VesselBoneFit(unittest.TestCase):
         self.assertFalse(field[fixed].any())
         with self.assertRaises(ValueError):
             compact_weight(model, fixed[:1], fixed, 30.)
+
+    def test_guide_may_include_separate_closed_solids_crossing_each_other(self):
+        a = trimesh.creation.box()
+        b = trimesh.creation.box().apply_translation([2., 0., 0.])
+        c = trimesh.creation.box().apply_translation([2.2, .2, .1])
+        guide = trimesh.util.concatenate([b, c])
+        q = mesh(a.vertices + [0, .2, 0], a.faces)
+        proof = guide_proof(a, q, guide)
+        self.assertGreater(proof["sourceIntersections"], 0)
+        self.assertEqual(len(proof["parts"]), 2)
+        self.assertAlmostEqual(min(r["lowerBound"] for r in proof["parts"]), .8, places=5)
+        with self.assertRaisesRegex(ValueError, "component"):
+            guide_proof(a, q, mesh(guide.vertices, guide.faces[:-1]))
+
+    def test_equal_endpoint_distances_alone_cannot_pass_sweep(self):
+        a = trimesh.creation.box()
+        b = trimesh.creation.box().apply_translation([1.5, 0, 0])
+        other_side = mesh(a.vertices+[3., 0, 0], a.faces)
+        with self.assertRaisesRegex(ValueError, "sweep"):
+            guide_proof(a, other_side, b)
+        with self.assertRaisesRegex(ValueError, "gap changed"):
+            guide_proof(a, mesh(a.vertices+[.01, 0, 0], a.faces), b)
 
     def test_postcondition_protects_positions_and_excludes_enclosure(self):
         a, b = vessel(), trimesh.creation.icosphere(2, radius=15.)
