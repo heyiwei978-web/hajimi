@@ -12,6 +12,7 @@ from atlas_coplanar import Retreat, retreat
 from atlas_geometry import BASE, mesh, write_json
 from atlas_grazing import Grazing, PairedGrazing, paired_shave, shave
 from atlas_margin import departures
+from atlas_local_retreat import Partial, apply_partial
 from atlas_refined import Refined, displacement, refine, setup
 from atlas_regain import Recovery, restore
 from atlas_relax import self_count
@@ -25,7 +26,7 @@ from convert import encode_glb
 RELEASES = {"4.0": ROOT, "3.0": ROOT / "comparison"}
 METHODS = {"clearance": Clearance, "recovery": Recovery, "grazing": Grazing,
            "offset": Offset, "component": ComponentCut, "paired": PairedGrazing,
-           "retreat": Retreat, "refined": Refined}
+           "retreat": Retreat, "refined": Refined, "partial": Partial}
 
 
 def selection(spec, version):
@@ -42,7 +43,7 @@ def selection(spec, version):
             raise ValueError("Unknown candidate method")
         if row["subject"].startswith("BP3-") != (version == "3.0"):
             continue
-        keys = [row.get(k) for k in ("subject", "obstacle", "neighbor", "bone", "peer", "protect")]
+        keys = [row.get(k) for k in ("subject", "obstacle", "neighbor", "bone", "peer", "protect", "envelope")]
         for field in ("targets", "probes", "fixed"):
             keys.extend(row.get(field, []))
         if not all(k in ids for k in keys if k):
@@ -71,6 +72,8 @@ def process(rules, parts, raw, models):
         elif isinstance(task, Refined):
             obj, details = refine(task, parts, raw, scene)
             update = {k: obj}
+        elif isinstance(task, Partial):
+            update, details = apply_partial(task, parts, raw, scene)
         elif isinstance(task, Retreat):
             obj, details = retreat(task, parts, raw, scene)
             update = {k: obj}

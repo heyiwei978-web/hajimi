@@ -62,7 +62,17 @@ def limited(vertices, faces, weight, direction, slope):
     if (not .1 <= slope <= .4 or abs(np.linalg.norm(direction) - 1.) > 1.e-6
             or not np.isfinite(weight).all() or weight.min() < 0. or weight.max() > 1.):
         raise ValueError("Invalid travel field")
-    patch = faces[(weight[faces] > 0.).any(1)]
+    return bounded_travel(vertices, faces, weight * MAX_STEP, direction, slope) / MAX_STEP
+
+
+def bounded_travel(vertices, faces, travel_mm, direction, slope):
+    """Enforce actual edge strain and face gradient over a limited patch."""
+    if (not .1 <= slope <= .4 or not np.isfinite(direction).all()
+            or abs(np.linalg.norm(direction) - 1.) > 1.e-6
+            or travel_mm.shape != (len(vertices),) or not np.isfinite(travel_mm).all()
+            or travel_mm.min() < 0. or travel_mm.max() > 1.5):
+        raise ValueError("Invalid travel caps")
+    patch = faces[(travel_mm[faces] > 0.).any(1)]
     if not len(patch) or len(patch) > 16000:
         raise ValueError("Unexpected travel support")
     ids, local = np.unique(patch, return_inverse=True)
@@ -71,7 +81,7 @@ def limited(vertices, faces, weight, direction, slope):
     grad = gradients(v, f)
     constraints = vstack((grad, edge), format="csr")
     limits = np.concatenate((np.full(grad.shape[0], slope), bound))
-    cap = weight[ids] * MAX_STEP
+    cap = travel_mm[ids]
     result = linprog(-np.ones(len(v)), A_ub=constraints, b_ub=limits,
                      bounds=np.c_[np.zeros(len(v)), cap], method="highs")
     if not result.success or not np.isfinite(result.x).all():
@@ -80,5 +90,5 @@ def limited(vertices, faces, weight, direction, slope):
     if np.max(constraints @ travel - limits) > .000001:
         raise ValueError("Travel bounds exceeded")
     out = np.zeros(len(vertices), dtype=float)
-    out[ids] = travel / MAX_STEP
+    out[ids] = travel
     return out

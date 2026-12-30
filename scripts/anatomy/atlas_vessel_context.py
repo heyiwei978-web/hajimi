@@ -6,11 +6,12 @@ import igl
 import numpy as np
 
 from atlas_candidates import RELEASES, selection
-from atlas_geometry import BASE, write_json, write_rows
+from atlas_geometry import BASE, mesh, write_json, write_rows
 from atlas_landmarks import witness
+from atlas_local_retreat import Partial, inside, verify_pair
 from atlas_recheck import load_trial, read
 from atlas_refined import Refined, displacement, setup
-from atlas_relax import Sheet, intersect, self_count, stored
+from atlas_relax import Sheet, compact, intersect, self_count, stored
 from atlas_review import exported
 from atlas_tubes import nested, plausible
 from atlas_vascular_fit import Offset
@@ -101,13 +102,39 @@ def check_pair(a, b, parts, prior, trial, parents, targets, guards, roots=None):
     return row
 
 
+def check_partial(rule, prior, trial):
+    a, b = rule.subject, rule.neighbor
+    data = verify_pair(prior[a], prior[b], trial[a], trial[b], rule.selected)
+    first = intersect(Sheet(prior[a]), Sheet(prior[b]))
+    if len(first[0]) != rule.expected:
+        raise ValueError("Unexpected initial patch")
+    mask = inside(prior[a].triangles_center[first[0]], rule.window)
+    if int(mask.sum()) != rule.selected:
+        raise ValueError("Changed partial interface")
+    original = witness(prior[a], prior[b], hits=tuple(ids[mask] for ids in first))
+    local = []
+    for key in (a, b):
+        m = trial[key]
+        ids = inside(m.vertices, rule.window)[m.faces].all(1)
+        if not ids.any():
+            raise ValueError("No faces in review window")
+        local.append(mesh(*compact(m.vertices, m.faces[ids])))
+    gap = witness(*local)
+    if gap["hits"] or gap["distance"] <= .001:
+        raise ValueError("Selected patch is still in contact")
+    return dict(a=a, b=b, layer="muscle", same=False, mode="reduced", review="pending",
+                beforePoints=original["points"], beforeHits=rule.expected, baseline=0.,
+                delta=0., window=rule.window, local=gap, **witness(trial[a], trial[b]), **data)
+
+
 def inspect(parts, current, trial, tasks):
-    selected = [r for r in tasks if isinstance(r, (Refined, Offset))]
+    selected = [r for r in tasks if isinstance(r, (Refined, Offset, Partial))]
     ids = {r.subject for r in selected}
     if len(ids) != len(selected):
         raise ValueError("Stacked edits")
-    guards = {frozenset((r.subject, r.protect)) for r in selected if r.protect}
-    targets = {frozenset((r.subject, r.obstacle)) for r in selected}
+    partial = {frozenset((r.subject, r.neighbor)): r for r in selected if isinstance(r, Partial)}
+    guards = {frozenset((r.subject, r.protect)) for r in selected if getattr(r, "protect", "")}
+    targets = {frozenset((r.subject, r.obstacle)) for r in selected if hasattr(r, "obstacle")}
     parents, roots = {}, {}
     for r in selected:
         k = r.subject
@@ -132,12 +159,13 @@ def inspect(parts, current, trial, tasks):
             if (key not in targets and key not in guards
                     and not nearby(current[k], current[j]) and not nearby(trial[k], trial[j])):
                 continue
-            pair = check_pair(k, j, parts, current, trial, parents, targets, guards, roots)
+            pair = (check_partial(partial[key], current, trial) if key in partial else
+                    check_pair(k, j, parts, current, trial, parents, targets, guards, roots))
             if pair:
                 rows.append(pair)
                 seen.add(key)
         print("Vessel", k, "cumulative", len(rows), flush=True)
-    if not (targets | guards).issubset(seen):
+    if not (targets | guards | set(partial)).issubset(seen):
         raise ValueError("Missing vessel control")
     return rows
 
@@ -148,11 +176,12 @@ def run(spec, models, folder, dest, versions):
     for tag in versions:
         _, tasks = selection(spec, tag)
         records = []
-        if any(isinstance(r, (Offset, Refined)) for r in tasks):
+        if any(isinstance(r, (Offset, Refined, Partial)) for r in tasks):
             parts, _, current = exported(models, RELEASES[tag])
             trial, _ = load_trial(folder, current, tag, spec)
             records = inspect(parts, current, trial, tasks)
-        labels = {"contact": "既有接触", "protected": "间距保护", "near": "邻近", "separated": "目标分离"}
+        labels = {"contact": "既有接触", "protected": "间距保护", "near": "邻近", "separated": "目标分离",
+                  "reduced": "局部分离，其余仍相交"}
         table = [["血管 ID", "血管", "邻近 ID", "邻近结构", "层", "几何结果", "原相交面数对", "现相交面数对",
                   "原间距 mm", "现间距 mm", "间距变化 mm", "原血管点距新面 mm", "原邻面点距新面 mm", "限制"]]
         for r in records:
