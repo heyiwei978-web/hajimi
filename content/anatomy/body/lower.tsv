@@ -1,0 +1,258 @@
+id	representation	en	zh	side	layer	region	joint	depth	aliases	elements
+FMA16587	BP8950	left hip bone	左髋骨	left	bone	pelvis	hip		髂骨 坐骨 耻骨 髋臼 同一髋骨表面	FJ3288
+FMA16586	BP8768	right hip bone	右髋骨	right	bone	pelvis	hip		髂骨 坐骨 耻骨 髋臼 同一髋骨表面	FJ3152
+FMA16202	BP9174	sacrum	骶骨	midline	bone	pelvis	pelvis			FJ3393
+FMA24475	BP9042	left femur	左股骨	left	bone	leg	hip			FJ3259
+FMA24474	BP8920	right femur	右股骨	right	bone	leg	hip			FJ3365
+FMA24481	BP8251	left fibula	左腓骨	left	bone	leg	knee			FJ3260
+FMA24480	BP8009	right fibula	右腓骨	right	bone	leg	knee			FJ3366
+FMA24478	BP9202	left tibia	左胫骨	left	bone	leg	knee			FJ3282
+FMA24477	BP8031	right tibia	右胫骨	right	bone	leg	knee			FJ3387
+FMA24487	BP8378	left patella	左髌骨	left	bone	leg	knee			FJ3275
+FMA24486	BP8390	right patella	右髌骨	right	bone	leg	knee			FJ3381
+FMA24483	BP9187	left talus	左距骨	left	bone	leg	ankle			FJ3280
+FMA24482	BP8033	right talus	右距骨	right	bone	leg	ankle			FJ3385
+FMA24498	BP8533	left calcaneus	左跟骨	left	bone	leg	ankle			FJ3256
+FMA24497	BP9040	right calcaneus	右跟骨	right	bone	leg	ankle			FJ3360
+FMA24501	BP8599	navicular bone of left foot	左足舟骨	left	bone	leg	ankle			FJ3307
+FMA24500	BP9133	navicular bone of right foot	右足舟骨	right	bone	leg	ankle			FJ3308
+FMA24529	BP8538	left cuboid bone	左骰骨	left	bone	leg	ankle			FJ3258
+FMA24528	BP8873	right cuboid bone	右骰骨	right	bone	leg	ankle			FJ3364
+FMA24522	BP8774	left medial cuneiform bone	左内侧楔骨	left	bone	leg	ankle			FJ3271
+FMA24521	BP8830	right medial cuneiform bone	右内侧楔骨	right	bone	leg	ankle			FJ3377
+FMA24524	BP8520	left intermediate cuneiform bone	左中间楔骨	left	bone	leg	ankle			FJ3264
+FMA24523	BP9110	right intermediate cuneiform bone	右中间楔骨	right	bone	leg	ankle			FJ3370
+FMA24526	BP8347	left lateral cuneiform bone	左外侧楔骨	left	bone	leg	ankle			FJ3267
+FMA24525	BP8730	right lateral cuneiform bone	右外侧楔骨	right	bone	leg	ankle			FJ3373
+FMA45098	BP8272	sesamoid bone of left foot	左足部籽骨组	left	bone	leg	ankle			FJ3266,FJ3270
+FMA45097	BP8756	sesamoid bone of right foot	右足部籽骨组	right	bone	leg	ankle			FJ3372,FJ3376
+FMA24508	BP8160	left first metatarsal bone	左第1跖骨	left	bone	leg	ankle			FJ3241
+FMA24507	BP8230	right first metatarsal bone	右第1跖骨	right	bone	leg	ankle			FJ3351
+FMA24510	BP8915	left second metatarsal bone	左第2跖骨	left	bone	leg	ankle			FJ3244
+FMA24509	BP8627	right second metatarsal bone	右第2跖骨	right	bone	leg	ankle			FJ3353
+FMA24512	BP8967	left third metatarsal bone	左第3跖骨	left	bone	leg	ankle			FJ3247
+FMA24511	BP8802	right third metatarsal bone	右第3跖骨	right	bone	leg	ankle			FJ3355
+FMA24514	BP8511	left fourth metatarsal bone	左第4跖骨	left	bone	leg	ankle			FJ3250
+FMA24513	BP9130	right fourth metatarsal bone	右第4跖骨	right	bone	leg	ankle			FJ3357
+FMA24516	BP9237	left fifth metatarsal bone	左第5跖骨	left	bone	leg	ankle			FJ3253
+FMA24515	BP7912	right fifth metatarsal bone	右第5跖骨	right	bone	leg	ankle			FJ3359
+FMA43254	BP8653	proximal phalanx of left big toe	左拇趾近节趾骨	left	bone	leg	ankle			FJ3329
+FMA43253	BP8785	proximal phalanx of right big toe	右拇趾近节趾骨	right	bone	leg	ankle			FJ3310
+FMA32635	BP9088	proximal phalanx of left second toe	左第2趾近节趾骨	left	bone	leg	ankle			FJ3328
+FMA32634	BP9196	proximal phalanx of right second toe	右第2趾近节趾骨	right	bone	leg	ankle			FJ3319
+FMA32637	BP8837	proximal phalanx of left third toe	左第3趾近节趾骨	left	bone	leg	ankle			FJ3311
+FMA32636	BP8762	proximal phalanx of right third toe	右第3趾近节趾骨	right	bone	leg	ankle			FJ3320
+FMA32639	BP8346	proximal phalanx of left fourth toe	左第4趾近节趾骨	left	bone	leg	ankle			FJ3312
+FMA32638	BP8281	proximal phalanx of right fourth toe	右第4趾近节趾骨	right	bone	leg	ankle			FJ3321
+FMA32641	BP8594	proximal phalanx of left little toe	左第5趾近节趾骨	left	bone	leg	ankle			FJ3315
+FMA32640	BP8417	proximal phalanx of right little toe	右第5趾近节趾骨	right	bone	leg	ankle			FJ3324
+FMA32643	BP7873	middle phalanx of left second toe	左第2趾中节趾骨	left	bone	leg	ankle			FJ3293
+FMA32642	BP8488	middle phalanx of right second toe	右第2趾中节趾骨	right	bone	leg	ankle			FJ3300
+FMA32645	BP7748	middle phalanx of left third toe	左第3趾中节趾骨	left	bone	leg	ankle			FJ3294
+FMA32644	BP9047	middle phalanx of right third toe	右第3趾中节趾骨	right	bone	leg	ankle			FJ3301
+FMA32647	BP9004	middle phalanx of left fourth toe	左第4趾中节趾骨	left	bone	leg	ankle			FJ3295
+FMA32646	BP8576	middle phalanx of right fourth toe	右第4趾中节趾骨	right	bone	leg	ankle			FJ3302
+FMA230988	BP9035	middle phalanx of left little toe	左第5趾中节趾骨	left	bone	leg	ankle			FJ3298
+FMA230986	BP9234	middle phalanx of right little toe	右第5趾中节趾骨	right	bone	leg	ankle			FJ3305
+FMA32651	BP9247	distal phalanx of left big toe	左拇趾远节趾骨	left	bone	leg	ankle			FJ3182
+FMA32650	BP9282	distal phalanx of right big toe	右拇趾远节趾骨	right	bone	leg	ankle			FJ3192
+FMA32653	BP8108	distal phalanx of left second toe	左第2趾远节趾骨	left	bone	leg	ankle			FJ3179
+FMA32652	BP8472	distal phalanx of right second toe	右第2趾远节趾骨	right	bone	leg	ankle			FJ3189
+FMA32655	BP7955	distal phalanx of left third toe	左第3趾远节趾骨	left	bone	leg	ankle			FJ3180
+FMA32654	BP9005	distal phalanx of right third toe	右第3趾远节趾骨	right	bone	leg	ankle			FJ3190
+FMA32657	BP8789	distal phalanx of left fourth toe	左第4趾远节趾骨	left	bone	leg	ankle			FJ3181
+FMA32656	BP9261	distal phalanx of right fourth toe	右第4趾远节趾骨	right	bone	leg	ankle			FJ3191
+FMA32659	BP8818	distal phalanx of left little toe	左第5趾远节趾骨	left	bone	leg	ankle			FJ3185
+FMA32658	BP8695	distal phalanx of right little toe	右第5趾远节趾骨	right	bone	leg	ankle			FJ3195
+FMA37718	BP9161	first lumbrical of left foot	左第1足蚓状肌	left	muscle	leg	ankle	deep		FJ1383M
+FMA37717	BP5044	first lumbrical of right foot	右第1足蚓状肌	right	muscle	leg	ankle	deep		FJ1383
+FMA37746	BP9251	first plantar interosseous of left foot	左第1足底骨间肌	left	muscle	leg	ankle	deep		FJ1384M
+FMA37745	BP5035	first plantar interosseous of right foot	右第1足底骨间肌	right	muscle	leg	ankle	deep		FJ1384
+FMA37720	BP8179	second lumbrical of left foot	左第2足蚓状肌	left	muscle	leg	ankle	deep		FJ1385M
+FMA37719	BP5040	second lumbrical of right foot	右第2足蚓状肌	right	muscle	leg	ankle	deep		FJ1385
+FMA37744	BP8916	second plantar interosseous of left foot	左第2足底骨间肌	left	muscle	leg	ankle	deep		FJ1386M
+FMA37743	BP5033	second plantar interosseous of right foot	右第2足底骨间肌	right	muscle	leg	ankle	deep		FJ1386
+FMA37486	BP8902	third lumbrical of left foot	左第3足蚓状肌	left	muscle	leg	ankle	deep		FJ1387M
+FMA37485	BP5038	third lumbrical of right foot	右第3足蚓状肌	right	muscle	leg	ankle	deep		FJ1387
+FMA37742	BP9175	third plantar interosseous of left foot	左第3足底骨间肌	left	muscle	leg	ankle	deep		FJ1388M
+FMA37741	BP5031	third plantar interosseous of right foot	右第3足底骨间肌	right	muscle	leg	ankle	deep		FJ1388
+FMA37484	BP8943	fourth lumbrical of left foot	左第4足蚓状肌	left	muscle	leg	ankle	deep		FJ1389M
+FMA37483	BP5042	fourth lumbrical of right foot	右第4足蚓状肌	right	muscle	leg	ankle	deep		FJ1389
+FMA37464	BP9182	abductor digiti minimi of left foot	左小趾展肌	left	muscle	leg	ankle	superficial		FJ1390M
+FMA37463	BP5056	abductor digiti minimi of right foot	右小趾展肌	right	muscle	leg	ankle	superficial		FJ1390
+FMA37472	BP8065	flexor digiti minimi brevis of left foot	左小趾短屈肌	left	muscle	leg	ankle	deep		FJ1391M
+FMA37471	BP5050	flexor digiti minimi brevis of right foot	右小趾短屈肌	right	muscle	leg	ankle	deep		FJ1391
+FMA35193	BP8481	interosseous membrane of left leg	左小腿骨间膜	left	membrane	leg	knee			FJ1392M
+FMA35192	BP4649	interosseous membrane of right leg	右小腿骨间膜	right	membrane	leg	knee			FJ1392
+FMA45974	BP8361	lateral head of left flexor hallucis brevis	左拇短屈肌外侧头（足）	left	muscle	leg	ankle	deep		FJ1393M
+FMA45973	BP5548	lateral head of right flexor hallucis brevis	右拇短屈肌外侧头（足）	right	muscle	leg	ankle	deep		FJ1393
+FMA45961	BP7939	lateral head of left gastrocnemius	左腓肠肌外侧头	left	muscle	leg	knee	superficial		FJ1394M
+FMA45960	BP5541	lateral head of right gastrocnemius	右腓肠肌外侧头	right	muscle	leg	knee	superficial		FJ1394
+FMA45889	BP8331	long head of left biceps femoris	左股二头肌长头	left	muscle	leg	hip	superficial		FJ1395M
+FMA45888	BP5575	long head of right biceps femoris	右股二头肌长头	right	muscle	leg	hip	superficial		FJ1395
+FMA45972	BP8945	medial head of left flexor hallucis brevis	左拇短屈肌内侧头（足）	left	muscle	leg	ankle	deep		FJ1396M
+FMA45971	BP5546	medial head of right flexor hallucis brevis	右拇短屈肌内侧头（足）	right	muscle	leg	ankle	deep		FJ1396
+FMA45958	BP9217	medial head of left gastrocnemius	左腓肠肌内侧头	left	muscle	leg	knee	superficial		FJ1397M
+FMA45957	BP5539	medial head of right gastrocnemius	右腓肠肌内侧头	right	muscle	leg	knee	superficial		FJ1397
+FMA46019	BP8542	oblique head of left adductor hallucis	左拇收肌斜头（足）	left	muscle	leg	ankle	deep		FJ1398M
+FMA46018	BP5578	oblique head of right adductor hallucis	右拇收肌斜头（足）	right	muscle	leg	ankle	deep		FJ1398
+FMA86035	BP9018	opponens digiti minimi of left foot	左小趾对跖肌	left	muscle	leg	ankle	deep		FJ1399M
+FMA86034	BP5046	opponens digiti minimi of right foot	右小趾对跖肌	right	muscle	leg	ankle	deep		FJ1399
+FMA37460	BP9193	left abductor hallucis	左拇展肌（足）	left	muscle	leg	ankle	superficial		FJ1400M
+FMA37459	BP5054	right abductor hallucis	右拇展肌（足）	right	muscle	leg	ankle	superficial		FJ1400
+FMA22454	BP9099	left adductor brevis	左短收肌	left	muscle	leg	hip	deep		FJ1401M
+FMA22452	BP4986	right adductor brevis	右短收肌	right	muscle	leg	hip	deep		FJ1401
+FMA22457	BP8604	left adductor longus	左长收肌	left	muscle	leg	hip	superficial		FJ1402M
+FMA22456	BP4984	right adductor longus	右长收肌	right	muscle	leg	hip	superficial		FJ1402
+FMA22460	BP8972	left adductor magnus	左大收肌	left	muscle	leg	hip	deep		FJ1403M
+FMA22459	BP4982	right adductor magnus	右大收肌	right	muscle	leg	hip	deep		FJ1403
+FMA43887	BP8832	left adductor minimus	左小收肌	left	muscle	leg	hip	deep		FJ1404M
+FMA43886	BP4980	right adductor minimus	右小收肌	right	muscle	leg	hip	deep		FJ1404
+FMA264844	BP8739	left calcaneal tendon	左跟腱	left	tendon	leg	ankle			FJ1405M
+FMA258847	BP5098	right calcaneal tendon	右跟腱	right	tendon	leg	ankle			FJ1405
+FMA22549	BP8162	left extensor digitorum longus	左趾长伸肌	left	muscle	leg	ankle	superficial		FJ1406M
+FMA22548	BP5024	right extensor digitorum longus	右趾长伸肌	right	muscle	leg	ankle	superficial		FJ1406
+FMA51145	BP8118	left extensor hallucis brevis	左拇短伸肌（足）	left	muscle	leg	ankle	deep		FJ1407M
+FMA51144	BP5059	right extensor hallucis brevis	右拇短伸肌（足）	right	muscle	leg	ankle	deep		FJ1407
+FMA22547	BP7858	left extensor hallucis longus	左拇长伸肌（足）	left	muscle	leg	ankle	deep		FJ1408M
+FMA22546	BP5022	right extensor hallucis longus	右拇长伸肌（足）	right	muscle	leg	ankle	deep		FJ1408
+FMA22555	BP8977	left fibularis brevis	左腓骨短肌	left	muscle	leg	ankle	deep		FJ1409M
+FMA22554	BP5015	right fibularis brevis	右腓骨短肌	right	muscle	leg	ankle	deep		FJ1409
+FMA22553	BP8846	left fibularis longus	左腓骨长肌	left	muscle	leg	ankle	superficial		FJ1410M
+FMA22552	BP5013	right fibularis longus	右腓骨长肌	right	muscle	leg	ankle	superficial		FJ1410
+FMA22551	BP9228	left fibularis tertius	左第三腓骨肌	left	muscle	leg	ankle	deep		FJ1411M
+FMA22550	BP5020	right fibularis tertius	右第三腓骨肌	right	muscle	leg	ankle	deep		FJ1411
+FMA37466	BP8992	left flexor accessorius	左足底方肌	left	muscle	leg	ankle	deep		FJ1412M
+FMA37465	BP5052	right flexor accessorius	右足底方肌	right	muscle	leg	ankle	deep		FJ1412
+FMA37462	BP9215	left flexor digitorum brevis	左趾短屈肌	left	muscle	leg	ankle	superficial		FJ1413M
+FMA37461	BP5048	right flexor digitorum brevis	右趾短屈肌	right	muscle	leg	ankle	superficial		FJ1413
+FMA65017	BP8888	left flexor digitorum longus	左趾长屈肌	left	muscle	leg	ankle	deep		FJ1414M
+FMA65016	BP5010	right flexor digitorum longus	右趾长屈肌	right	muscle	leg	ankle	deep		FJ1414
+FMA65015	BP7949	left flexor hallucis longus	左拇长屈肌（足）	left	muscle	leg	ankle	deep		FJ1415M
+FMA65014	BP5008	right flexor hallucis longus	右拇长屈肌（足）	right	muscle	leg	ankle	deep		FJ1415
+FMA22337	BP8454	left gemellus inferior	左下孖肌	left	muscle	leg	hip	deep		FJ1416M
+FMA22336	BP5070	right gemellus inferior	右下孖肌	right	muscle	leg	hip	deep		FJ1416
+FMA22335	BP8028	left gemellus superior	左上孖肌	left	muscle	leg	hip	deep		FJ1417M
+FMA22334	BP5068	right gemellus superior	右上孖肌	right	muscle	leg	hip	deep		FJ1417
+FMA22329	BP8401	left gluteus maximus	左臀大肌	left	muscle	leg	hip	superficial		FJ1418M
+FMA22328	BP5065	right gluteus maximus	右臀大肌	right	muscle	leg	hip	superficial		FJ1418
+FMA22331	BP9213	left gluteus medius	左臀中肌	left	muscle	leg	hip	superficial		FJ1419M
+FMA22330	BP5063	right gluteus medius	右臀中肌	right	muscle	leg	hip	superficial		FJ1419
+FMA22333	BP8623	left gluteus minimus	左臀小肌	left	muscle	leg	hip	deep		FJ1420M
+FMA22332	BP5083	right gluteus minimus	右臀小肌	right	muscle	leg	hip	deep		FJ1420
+FMA43884	BP8926	left gracilis	左股薄肌	left	muscle	leg	hip	superficial		FJ1421M
+FMA43883	BP4976	right gracilis	右股薄肌	right	muscle	leg	hip	superficial		FJ1421
+FMA22323	BP8312	left iliacus	左髂肌	left	muscle	leg	hip	deep		FJ1422M
+FMA22322	BP5085	right iliacus	右髂肌	right	muscle	leg	hip	deep		FJ1422
+FMA58777	BP8856	left iliotibial tract	左髂胫束	left	fascia	leg	hip			FJ1423M
+FMA58776	BP5628	right iliotibial tract	右髂胫束	right	fascia	leg	hip			FJ1423
+FMA44250	BP9273	left long plantar ligament	左足底长韧带	left	ligament	leg	ankle			FJ1424M
+FMA44249	BP5093	right long plantar ligament	右足底长韧带	right	ligament	leg	ankle			FJ1424
+FMA22327	BP8506	left obturator externus	左闭孔外肌	left	muscle	leg	hip	deep		FJ1425M
+FMA22326	BP5081	right obturator externus	右闭孔外肌	right	muscle	leg	hip	deep		FJ1425
+FMA22325	BP7986	left obturator internus	左闭孔内肌	left	muscle	leg	hip	deep		FJ1426M
+FMA22324	BP5079	right obturator internus	右闭孔内肌	right	muscle	leg	hip	deep		FJ1426
+FMA22451	BP8998	left pectineus	左耻骨肌	left	muscle	leg	hip	deep		FJ1427M
+FMA22450	BP4978	right pectineus	右耻骨肌	right	muscle	leg	hip	deep		FJ1427
+FMA22341	BP8131	left piriformis	左梨状肌	left	muscle	leg	hip	deep		FJ1428M
+FMA22340	BP5076	right piriformis	右梨状肌	right	muscle	leg	hip	deep		FJ1428
+FMA22561	BP8852	left plantaris	左跖肌	left	muscle	leg	knee	deep		FJ1429M
+FMA22560	BP5001	right plantaris	右跖肌	right	muscle	leg	knee	deep		FJ1429
+FMA22592	BP9241	left popliteus	左腘肌	left	muscle	leg	knee	deep		FJ1430M
+FMA22591	BP5006	right popliteus	右腘肌	right	muscle	leg	knee	deep		FJ1430
+FMA22343	BP8373	left psoas major	左腰大肌	left	muscle	leg	hip	deep		FJ1431M
+FMA22342	BP4701	right psoas major	右腰大肌	right	muscle	leg	hip	deep		FJ1431
+FMA22339	BP8661	left quadratus femoris	左股方肌	left	muscle	leg	hip	deep		FJ1432M
+FMA22338	BP5074	right quadratus femoris	右股方肌	right	muscle	leg	hip	deep		FJ1432
+FMA38929	BP8094	left rectus femoris	左股直肌	left	muscle	leg	hip	superficial		FJ1433M
+FMA38928	BP5598	right rectus femoris	右股直肌	right	muscle	leg	hip	superficial		FJ1433
+FMA22355	BP8876	left sartorius	左缝匠肌	left	muscle	leg	hip	superficial		FJ1434M
+FMA22354	BP4994	right sartorius	右缝匠肌	right	muscle	leg	hip	superficial		FJ1434
+FMA22449	BP7829	left semimembranosus	左半膜肌	left	muscle	leg	hip	deep		FJ1435M
+FMA22448	BP4989	right semimembranosus	右半膜肌	right	muscle	leg	hip	deep		FJ1435
+FMA22359	BP9066	left semitendinosus	左半腱肌	left	muscle	leg	hip	superficial		FJ1436M
+FMA22358	BP4991	right semitendinosus	右半腱肌	right	muscle	leg	hip	superficial		FJ1436
+FMA22559	BP8819	left soleus	左比目鱼肌	left	muscle	leg	knee	deep		FJ1437M
+FMA22558	BP4999	right soleus	右比目鱼肌	right	muscle	leg	knee	deep		FJ1437
+FMA22426	BP9184	left tensor fasciae latae	左阔筋膜张肌	left	muscle	leg	hip	superficial		FJ1438M
+FMA22425	BP5072	right tensor fasciae latae	右阔筋膜张肌	right	muscle	leg	hip	superficial		FJ1438
+FMA22545	BP8720	left tibialis anterior	左胫骨前肌	left	muscle	leg	ankle	superficial		FJ1439M
+FMA22544	BP5018	right tibialis anterior	右胫骨前肌	right	muscle	leg	ankle	superficial		FJ1439
+FMA65019	BP9159	left tibialis posterior	左胫骨后肌	left	muscle	leg	ankle	deep		FJ1440M
+FMA65018	BP5004	right tibialis posterior	右胫骨后肌	right	muscle	leg	ankle	deep		FJ1440
+FMA38935	BP9207	left vastus intermedius	左股中间肌	left	muscle	leg	knee	deep		FJ1441M
+FMA38934	BP5604	right vastus intermedius	右股中间肌	right	muscle	leg	knee	deep		FJ1441
+FMA38931	BP8754	left vastus lateralis	左股外侧肌	left	muscle	leg	knee	superficial		FJ1442M
+FMA38930	BP5602	right vastus lateralis	右股外侧肌	right	muscle	leg	knee	superficial		FJ1442
+FMA38933	BP9128	left vastus medialis	左股内侧肌	left	muscle	leg	knee	superficial		FJ1443M
+FMA38932	BP5600	right vastus medialis	右股内侧肌	right	muscle	leg	knee	superficial		FJ1443
+FMA45892	BP8616	short head of left biceps femoris	左股二头肌短头	left	muscle	leg	knee	deep		FJ1444M
+FMA45891	BP5573	short head of right biceps femoris	右股二头肌短头	right	muscle	leg	knee	deep		FJ1444
+FMA46021	BP8394	transverse head of left adductor hallucis	左拇收肌横头（足）	left	muscle	leg	ankle	deep		FJ1445M
+FMA46020	BP5580	transverse head of right adductor hallucis	右拇收肌横头（足）	right	muscle	leg	ankle	deep		FJ1445
+FMA14766	BP10347	left common iliac artery	左髂总动脉	left	vessel	pelvis	hip			FJ3464
+FMA14765	BP10297	right common iliac artery	右髂总动脉	right	vessel	pelvis	hip			FJ3565
+FMA21388	BP10352	left common iliac vein	左髂总静脉	left	vessel	pelvis	hip			FJ3465
+FMA21387	BP10313	right common iliac vein	右髂总静脉	right	vessel	pelvis	hip			FJ3566
+FMA18807	BP10599	left external iliac artery	左髂外动脉	left	vessel	pelvis	hip			FJ3466
+FMA18806	BP10614	right external iliac artery	右髂外动脉	right	vessel	pelvis	hip			FJ3567
+FMA18886	BP10318	left external iliac vein	左髂外静脉	left	vessel	pelvis	hip			FJ3484,FJ3522,FJ3523,FJ3524
+FMA18885	BP10294	right external iliac vein	右髂外静脉	right	vessel	pelvis	hip			FJ3568
+FMA18810	BP10328	left internal iliac artery	左髂内动脉	left	vessel	pelvis	hip			FJ3468
+FMA18809	BP10316	right internal iliac artery	右髂内动脉	right	vessel	pelvis	hip			FJ3569
+FMA18888	BP10309	left internal iliac vein	左髂内静脉	left	vessel	pelvis	hip			FJ3469,FJ3470,FJ3471
+FMA18887	BP10327	right internal iliac vein	右髂内静脉	right	vessel	pelvis	hip			FJ3570,FJ3571,FJ3572,FJ3607,FJ3608,FJ3609
+FMA70250	BP6082	left femoral artery	左股动脉	left	vessel	leg				FJ2074
+FMA70249	BP6081	right femoral artery	右股动脉	right	vessel	leg				FJ2143
+FMA21189	BP5880	left femoral vein	左股静脉	left	vessel	leg				FJ2102
+FMA21188	BP5879	right femoral vein	右股静脉	right	vessel	leg				FJ2144
+FMA51043	BP5874	left deep femoral vein	左股深静脉	left	vessel	leg				FJ2099
+FMA51042	BP5873	right deep femoral vein	右股深静脉	right	vessel	leg				FJ2135
+FMA21380	BP5871	left great saphenous vein	左大隐静脉	left	vessel	leg				FJ2103
+FMA21379	BP5870	right great saphenous vein	右大隐静脉	right	vessel	leg				FJ2145
+FMA44335	BP5853	left small saphenous vein	左小隐静脉	left	vessel	leg				FJ2121
+FMA44334	BP5852	right small saphenous vein	右小隐静脉	right	vessel	leg				FJ2176
+FMA77381	BP6079	left popliteal artery	左腘动脉	left	vessel	leg				FJ2086
+FMA77380	BP6078	right popliteal artery	右腘动脉	right	vessel	leg				FJ2170
+FMA44329	BP5862	left popliteal vein	左腘静脉	left	vessel	leg				FJ2117
+FMA44328	BP5861	right popliteal vein	右腘静脉	right	vessel	leg				FJ2171
+FMA43897	BP6073	left anterior tibial artery	左胫前动脉	left	vessel	leg				FJ2065
+FMA43896	BP6072	right anterior tibial artery	右胫前动脉	right	vessel	leg				FJ2130
+FMA44337	BP5850	left anterior tibial vein	左胫前静脉	left	vessel	leg				FJ2097,FJ2183
+FMA44336	BP5849	right anterior tibial vein	右胫前静脉	right	vessel	leg				FJ2132,FJ2193
+FMA43899	BP6076	left posterior tibial artery	左胫后动脉	left	vessel	leg				FJ2087
+FMA43898	BP6075	right posterior tibial artery	右胫后动脉	right	vessel	leg				FJ2172
+FMA44339	BP5847	left posterior tibial vein	左胫后静脉	left	vessel	leg				FJ2118
+FMA44338	BP5846	right posterior tibial vein	右胫后静脉	right	vessel	leg				FJ2173
+FMA44886	BP5859	left fibular vein	左腓静脉	left	vessel	leg				FJ2184,FJ2187
+FMA44885	BP5858	right fibular vein	右腓静脉	right	vessel	leg				FJ2190,FJ2194,FJ2200
+FMA20802	BP6036	left lateral circumflex femoral artery	左旋股外侧动脉	left	vessel	leg				FJ2078
+FMA20801	BP6035	right lateral circumflex femoral artery	右旋股外侧动脉	right	vessel	leg				FJ2158
+FMA22508	BP6039	left descending genicular artery	左膝降动脉	left	vessel	leg				FJ2069
+FMA22507	BP6038	right descending genicular artery	右膝降动脉	right	vessel	leg				FJ2137
+FMA43917	BP6028	left dorsalis pedis artery	左足背动脉	left	vessel	leg				FJ2073
+FMA43916	BP6027	right dorsalis pedis artery	右足背动脉	right	vessel	leg				FJ2055
+FMA43932	BP6066	left lateral plantar artery	左足底外侧动脉	left	vessel	leg				FJ2079
+FMA43931	BP6065	right lateral plantar artery	右足底外侧动脉	right	vessel	leg				FJ2159
+FMA43930	BP6063	left medial plantar artery	左足底内侧动脉	left	vessel	leg				FJ2082
+FMA43929	BP6062	right medial plantar artery	右足底内侧动脉	right	vessel	leg				FJ2164
+FMA43944	BP6015	left plantar arch	左足底弓	left	vessel	leg				FJ2085
+FMA43943	BP6014	right plantar arch	右足底弓	right	vessel	leg				FJ2169
+FMA69491	BP6052	left lateral tarsal artery	左跗外侧动脉	left	vessel	leg				FJ2081
+FMA69490	BP6051	right lateral tarsal artery	右跗外侧动脉	right	vessel	leg				FJ2163
+FMA69515	BP6013	left deep plantar artery	左足底深动脉	left	vessel	leg				FJ2068
+FMA69514	BP6012	right deep plantar artery	右足底深动脉	right	vessel	leg				FJ2136
+FMA22589	BP6156	left lateral superior genicular artery	左膝上外侧动脉	left	vessel	leg				FJ2080
+FMA22588	BP6155	right lateral superior genicular artery	右膝上外侧动脉	right	vessel	leg				FJ2162
+FMA22587	BP6153	left medial superior genicular artery	左膝上内侧动脉	left	vessel	leg				FJ2083
+FMA22586	BP6152	right medial superior genicular artery	右膝上内侧动脉	right	vessel	leg				FJ2166
+FMA43893	BP6149	left inferior lateral genicular artery	左膝下外侧动脉	left	vessel	leg				FJ2076
+FMA43892	BP6148	right inferior lateral genicular artery	右膝下外侧动脉	right	vessel	leg				FJ2150
+FMA43891	BP6146	left inferior medial genicular artery	左膝下内侧动脉	left	vessel	leg				FJ2077
+FMA43890	BP6145	right inferior medial genicular artery	右膝下内侧动脉	right	vessel	leg				FJ2152
+FMA22563	BP6085	left middle genicular artery	左膝中动脉	left	vessel	leg				FJ2084
+FMA22562	BP6084	right middle genicular artery	右膝中动脉	right	vessel	leg				FJ2167
+FMA44884	BP5886	plantar venous arch of left foot	左足底静脉弓	left	vessel	leg				FJ2128
+FMA44883	BP5885	plantar venous arch of right foot	右足底静脉弓	right	vessel	leg				FJ2129
+FMA44882	BP5892	dorsal venous arch of left foot	左足背静脉弓	left	vessel	leg				FJ2059,FJ2060
+FMA44881	BP5891	dorsal venous arch of right foot	右足背静脉弓	right	vessel	leg				FJ2061,FJ2062

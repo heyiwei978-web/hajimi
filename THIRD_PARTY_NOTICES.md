@@ -105,3 +105,56 @@ applicable law or agreed to in writing, software distributed under the License
 is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
 KIND, either express or implied.
 
+## BodyParts3D 3.0
+
+BodyParts3D, Copyright© The Database Center for Life Science, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The [official 20110915 archive](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/) supplies the separate detailed knee scenes and comparison renders. See the [version-specific license](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html#Sec3), [atomic source files and changes](content/anatomy/detail/manifest.json) and [visual comparison](https://github.com/heyiwei978-web/hajimi/blob/00cb13e224825132f69fc7d0dfaf0ff4af98500b/docs/anatomy-detail.md). Changes include vertex merging, coordinate transformation, muscle decimation, per-bone ambient visibility, GLB export, lighting, framing, color and projection. The archive does not endorse this preview.
+
+## BodyParts3D 4.0
+
+BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+
+The [official IS-A archive](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) supplies the anatomy meshes. See the [license](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) and [correction of older OBJ headers](https://dbarchive.biosciencedbc.jp/update_histories/180). Changes include structure selection, vertex merging, simplification, axis and unit conversion, GLB export, shading, highlighting and 2D projection. The screenshots in docs/anatomy-preview use these derivatives. See the [source manifest](content/anatomy/manifest.json) and [conversion notes](https://github.com/heyiwei978-web/hajimi/blob/00cb13e224825132f69fc7d0dfaf0ff4af98500b/docs/anatomy-preview.md).
+
+## Lower-limb teaching views
+
+Jeevaraaj N Vivekanandan and Juliana Binti Usman, 2026.
+[A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male](https://doi.org/10.22452/RD/5T6TZ7), Universiti Malaya,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [source inventory](content/anatomy/context/manifest.json) and
+[long-segment inventory](content/anatomy/context/leg.json) document selection,
+reorientation and reduction of right-side surfaces. The [teaching additions](content/anatomy/context/limb.json)
+include adapted BodyParts3D 3.0 toe templates, estimated paths and tissue interfaces.
+The [skin envelope](content/anatomy/context/skin.json) is estimated.
+The left teaching view and its screenshots reflect those surfaces in the sagittal
+plane, using separate display IDs. They provide no independent left-side measurements.
+
+## Regional BodyParts3D anatomy studies
+
+BodyParts3D, © The Database Center for Life Science licensed under
+[CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The [4.0 IS-A release](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)
+supplies the [regional source manifest](content/anatomy/body/manifest.json).
+The regional selection includes the pelvis, pelvic floor, lower limbs, spine, thoracic cage,
+shoulder girdle, back, abdominal wall, both upper limbs including hands,
+skull, teeth, orbits, external nasal cartilage, throat, neck, named vessels
+and nerves, the skin envelope, brain, ventricular system, ocular structures,
+and separate cardiac, airway, digestive and urinary structures.
+The in-browser views, review bundles and screenshots include bilingual indexing,
+coordinate and unit conversion, vertex merging, exclusion of flagged fragments,
+lossless GLB transport, separate muscle-interface derivatives, bounded local
+adjustments to selected venous surfaces, shape-based illustrative fibre directions
+and surface styling. Source and display versions share the same FMA identifiers. This release does not imply endorsement
+or clinical validation by the authors or the database.
+
+The separate [3.0 comparison](content/anatomy/body/comparison/manifest.json)
+uses the [20110915 OBJ archive](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html)
+already referenced by the toe templates. Attribution for these meshes and their
+screenshots is BodyParts3D, © The Database Center for Life Science, under the
+[current CC BY 4.0 terms](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
+Changes include region and tissue selection, coordinate conversion, merged
+vertices, selective simplification for the web, display-only adjustments of
+muscle surfaces, bilingual labels, materials and shading. The web reference
+is distinct from both the source archive and the adjusted surface. The two
+releases are rendered separately without cross-release registration.

@@ -1,0 +1,15 @@
+source	neighbor	hits	operation	offset	scale	review
+FMA32548	FMA13404	4	inward	0.00075	0.5	pending
+FMA13414	FMA9758	4	bisect	0.00075	3	pending
+FMA9757	FMA13406	6	outward	0.12	1.5	pending
+FMA32535	FMA22877	6	bisect	0.00075	0.5	pending
+FMA74075	FMA9758	6	bisect	0.00075	0.5	pending
+FMA22744	FMA22742	12	outward	0.003	0.5	pending
+FMA9757	FMA13404	6	trim	0.006	0.001	pending
+FMA9757	FMA13405	6	trim	0.006	0.001	pending
+FMA32534	FMA22876	16	trim	0.006	0.001	pending
+FMA38501	FMA42398	23	trim	0.012	0.002	pending
+FMA42404	FMA38501	38	trim	0.006	0.001	pending
+FMA38502	FMA42399	44	trim	0.012	0.002	pending
+FMA42405	FMA38502	38	trim	0.006	0.001	pending
+FMA9757	FMA7487	124	trim	0.045	0.003	pending

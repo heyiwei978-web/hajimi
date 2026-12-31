@@ -1,0 +1,28 @@
+type	terms	targets	note
+missing	尾骨|coccyx|coccygeal bone|coccygeal vertebra		未收录独立尾骨。同名检索可能命中尾骨肌或耻骨尾骨肌。
+missing	臂丛|臂丛神经|brachial plexus|plexus brachialis		未收录臂丛的独立模型，根、干、股、束及主要分支的走行待核。
+missing	肌皮神经|musculocutaneous nerve		未收录肌皮神经的独立路径。
+missing	腋神经|axillary nerve|circumflex nerve		未收录腋神经的独立路径。
+missing	正中神经|median nerve		未收录正中神经的独立路径，腕部结构不能代替神经走行。
+missing	尺神经|ulnar nerve		未收录尺神经的独立路径。
+missing	桡神经|radial nerve|musculospiral nerve		未收录桡神经的独立路径。
+missing	迷走神经|vagus|vagus nerve|vagal nerve|tenth cranial nerve		未收录迷走神经的独立路径，颈部血管也有缺段。
+missing	肋间神经|intercostal nerve|intercostal nerves		仅收录部分肋间血管，缺少独立的肋间神经模型。
+missing	颈外动脉|external carotid|external carotid artery		未收录颈外动脉主干。可分别检索颈总动脉和颈内动脉。
+missing	颈外静脉|external jugular|external jugular vein		源索引有属支概念，未收录完整颈外静脉主干。
+related	颈动脉|carotid artery|carotid arteries	FMA4058 FMA3941 FMA4062 FMA3949	分别列出颈总动脉和颈内动脉，颈外动脉主干缺失，连续性待核。
+related	颈静脉|jugular vein|jugular veins	FMA4762 FMA4754	已收录双侧颈内静脉。颈外静脉主干缺失，连续性待核。
+comparison	肺|肺叶|肺实质|lung|lungs|lung lobe|lung lobes	BP3-FMA7333 BP3-FMA7383 BP3-FMA7337 BP3-FMA7370 BP3-FMA7371	主版提供气道，肺叶在 3.0 对照版独立显示。选中一叶可切换版本。
+comparison	腹直肌|rectus abdominis	BP3-FMA13377 BP3-FMA13378	腹直肌收录在独立的 3.0 腹壁对照版。
+comparison	腹内斜肌|internal oblique|internal abdominal oblique	BP3-FMA13892 BP3-FMA13893	腹内斜肌收录在独立的 3.0 腹壁对照版。
+comparison	腹横肌|transversus abdominis|transverse abdominal	BP3-FMA22344 BP3-FMA22345	腹横肌收录在独立的 3.0 腹壁对照版。
+comparison	腰方肌|quadratus lumborum	BP3-FMA22348 BP3-FMA22349	腰方肌收录在独立的 3.0 腹壁对照版。
+comparison	背阔肌|latissimus dorsi	BP3-FMA13358 BP3-FMA13359	背阔肌收录在独立的 3.0 背部对照版。
+comparison	多裂肌|multifidus	BP3-FMA22878 BP3-FMA22879	多裂肌收录在独立的 3.0 背部对照版。
+leg	腓肠神经|腓肠内侧皮神经|sural nerve|medial sural cutaneous nerve	NRSU	教学层把腓肠神经和腓肠内侧皮神经合组，既有路径曾大幅调整。
+leg	腓肠外侧皮神经|lateral sural cutaneous nerve	NRLC	教学层合并显示腓肠外侧皮神经与交通支。
+leg	坐骨神经|ischiadic nerve	NRSC	主版未收录独立的坐骨神经通路，教学层走行待核。
+leg	股神经|femoral nerve	NRFE	主版未收录独立的股神经通路，教学层走行待核。
+leg	胫神经|tibial nerve	NRTI	主版未收录独立的胫神经通路，教学层走行待核。
+leg	闭孔神经|obturator nerve	NROB	主版未收录独立的闭孔神经通路，教学层走行待核。
+leg	腓总神经|common fibular nerve|common peroneal nerve	NRCF	主版未收录独立的腓总神经通路，教学层走行待核。

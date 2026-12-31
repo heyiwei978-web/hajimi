@@ -1,0 +1,122 @@
+{
+  "review": "pending",
+  "side": "right",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "notice": "Right leg surface envelope for teaching only. Derived external contour, not measured skin, thickness or dermatomes. Inputs: BodyParts3D, Copyright© The Database Center for Life Science, licensed under CC BY 4.0. https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html. Right phalanges and sesamoids adapted as teaching templates. Independent of the original right lower limb scan. Jeevaraaj N Vivekanandan and Juliana Binti Usman, 2026. A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male. Universiti Malaya, https://doi.org/10.22452/RD/5T6TZ7. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Selected right lower limb STL surfaces, reoriented and reduced for teaching. No registration to another subject.",
+  "inputs": {
+    "context.glb.gz": "6c9aa6b90d33a76ae8c939c53bdc65121bd8012e80d7521727a26c592ea81ebb",
+    "leg.glb.gz": "6290b7285f66d4d19d2a8c7cf422ce67e355af216a3a9ae42546280cacbadc15",
+    "support.glb.gz": "24701f113ed7f42bdea11ebc31ad536e9e9c12fc6492f57054045289dc335f1a",
+    "routes.glb.gz": "87cadffeee9f83c27c2093bdf8734e005846e786568065e910638884ee454838"
+  },
+  "source": "context/manifest.json, leg.json and limb.json",
+  "processing": "Exterior surface net enclosing the displayed teaching limb. Adaptive closing, low pass smoothing, toe relief, decimation, open transverse display windows. See scripts/anatomy/skin.py. Coordinates L,S,-P in m. No source edits.",
+  "cellMm": 1.1,
+  "audit": {
+    "vertexAndFaceCentres": 1014645,
+    "outside": 0,
+    "proximalBoundaryEdges": 210,
+    "seamOpenEdges": 0
+  },
+  "model": {
+    "file": "skin.glb.gz",
+    "bytes": 196819,
+    "glbBytes": 239044,
+    "sha256": "7573a3bc20f28c86a8d6918ead35fc741b8fcd66b4109dbd2734a0a201e3a67c",
+    "glbSha256": "ea9e44b7461ecb21489053c3f584fb96c2bb81678528bab6c9c1faa72699323e"
+  },
+  "parts": [
+    {
+      "id": "SKTH",
+      "zh": "大腿皮肤",
+      "en": "Skin of thigh",
+      "zone": "thigh",
+      "layer": "skin",
+      "side": "right",
+      "angle": "front",
+      "review": "pending",
+      "triangles": 5369,
+      "boundsMm": [
+        [
+          -122.043,
+          -247.0,
+          -108.854
+        ],
+        [
+          56.36,
+          116.298,
+          67.392
+        ]
+      ]
+    },
+    {
+      "id": "SKKN",
+      "zh": "膝部皮肤",
+      "en": "Skin of knee",
+      "zone": "knee",
+      "layer": "skin",
+      "side": "right",
+      "angle": "front",
+      "review": "pending",
+      "triangles": 2919,
+      "boundsMm": [
+        [
+          -114.853,
+          -387.0,
+          -105.36
+        ],
+        [
+          18.101,
+          -247.0,
+          43.859
+        ]
+      ]
+    },
+    {
+      "id": "SKCA",
+      "zh": "小腿皮肤",
+      "en": "Skin of leg below knee",
+      "zone": "calf",
+      "layer": "skin",
+      "side": "right",
+      "angle": "front",
+      "review": "pending",
+      "triangles": 3667,
+      "boundsMm": [
+        [
+          -120.979,
+          -661.0,
+          -114.364
+        ],
+        [
+          0.189,
+          -387.0,
+          -0.126
+        ]
+      ]
+    },
+    {
+      "id": "SKFT",
+      "zh": "踝足皮肤",
+      "en": "Skin of ankle and foot",
+      "zone": "foot",
+      "layer": "skin",
+      "side": "right",
+      "angle": "dorsal",
+      "review": "pending",
+      "triangles": 7165,
+      "boundsMm": [
+        [
+          -104.539,
+          -871.892,
+          -112.473
+        ],
+        [
+          -9.767,
+          -661.0,
+          77.058
+        ]
+      ]
+    }
+  ]
+}
