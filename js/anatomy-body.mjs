@@ -64,8 +64,6 @@ const matches = {
   organ: p => p.layer === 'organ'
 };
 const stageName = {lower: '骨盆与下肢', pelvic: '盆底', trunk: '躯干', upper: '上肢', head: '头颈', organs: '内脏', neuro: '颅脑与眼部', surface: '体表', comparison: '3.0 对照'};
-const nav = {spl: '', leg: '?atlas=leg', leftleg: '?atlas=leftleg', context: '?atlas=long',
-  body: '?atlas=skeleton', right: '?structure=FMA24486', left: '?structure=FMA24487'};
 const metric = bytes => (bytes / 1e6).toFixed(2) + ' MB';
 const hex = bytes => [...new Uint8Array(bytes)].map(n => n.toString(16).padStart(2, '0')).join('');
 
@@ -217,13 +215,7 @@ function renderGuide(frag, note, links) {
   frag.append(box);
 }
 
-export async function start(config, viewer, layerNames, palette, atlasPalette) {
-  for (const button of document.querySelectorAll('[data-view]')) {
-    button.setAttribute('aria-pressed','false');
-    button.onclick = () => location.assign('/anatomy' + nav[button.dataset.view]);
-  }
-  $('mri').onclick = () => location.assign('/anatomy?atlas=mri');
-  $('wholeAtlas').setAttribute('aria-pressed','true');
+export async function start(config, viewer, layerNames, palette, atlasPalette, syncLayers) {
   const response = await fetch(config.url);
   if (!response.ok) throw new Error('No catalogue');
   const {parts, packs, joints = [], alternatives = [], lookup} = await response.json();
@@ -492,6 +484,7 @@ export async function start(config, viewer, layerNames, palette, atlasPalette) {
       pressed(button.id,layers.has(button.id));
       button.disabled = layers.size === 1 && layers.has(button.id);
     }
+    syncLayers(layers);
     $('peel').hidden = !enabled || !layers.has('skin');
     $('pierce').hidden = !enabled || !layers.has('bone') || layers.size === 1 || state.solo;
     pressed('pierce', state.pierce);

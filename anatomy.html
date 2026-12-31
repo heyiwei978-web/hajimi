@@ -30,19 +30,42 @@
       </div>
       <p role="note">解剖教学示意，非患者模型，待医学审核</p>
     </div>
-    <div class="ana-views" role="group" aria-label="观察区域">
-      <button data-view="spl" aria-pressed="true">左膝教学</button>
-      <button id="mri" aria-pressed="false">原分割</button>
-      <button data-view="leg" aria-pressed="false">整条右腿</button>
-      <button data-view="leftleg" aria-pressed="false">左腿镜像</button>
-      <button data-view="context" aria-pressed="false">右膝长段</button>
-      <button data-view="body">全身骨架</button>
-      <button id="wholeAtlas" aria-pressed="false" hidden>全身分层</button>
-      <button data-view="right">右膝骨肌</button>
-      <button data-view="left">左膝骨肌</button>
+    <div class="ana-views">
+      <button id="viewPicker" aria-haspopup="dialog" aria-controls="viewMenu" title="切换图谱">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
+        <span id="currentView">左膝教学</span>
+      </button>
       <!-- PROCEDURES -->
     </div>
   </div>
+  <dialog id="viewMenu" aria-labelledby="viewHeading">
+    <div class="ana-choices">
+      <header>
+        <h2 id="viewHeading">切换图谱</h2>
+        <button id="closeViews" aria-label="关闭图谱选择">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <section aria-labelledby="wholeHeading">
+        <h3 id="wholeHeading">全身</h3>
+        <button id="wholeAtlas" data-view="whole" aria-pressed="false" hidden>全身分层</button>
+        <button data-view="body" aria-pressed="false">全身骨架</button>
+      </section>
+      <section aria-labelledby="legHeading">
+        <h3 id="legHeading">下肢</h3>
+        <button data-view="leg" aria-pressed="false">整条右腿</button>
+        <button data-view="leftleg" aria-pressed="false">左腿镜像</button>
+      </section>
+      <section aria-labelledby="kneeHeading">
+        <h3 id="kneeHeading">膝关节</h3>
+        <button data-view="spl" aria-pressed="true">左膝教学</button>
+        <button id="mri" data-view="mri" aria-pressed="false">左膝 MRI 原分割</button>
+        <button data-view="left" aria-pressed="false">左膝骨肌</button>
+        <button data-view="right" aria-pressed="false">右膝骨肌</button>
+        <button data-view="context" aria-pressed="false">右膝长段</button>
+      </section>
+    </div>
+  </dialog>
   <div class="ana-layout">
     <section class="ana-stage" aria-label="解剖观察区">
       <div class="ana-screen">
@@ -221,7 +244,8 @@
           <option data-teaching value="landmark" disabled>表面定位</option>
           <option value="custom" disabled>自定图层</option>
         </select>
-        <div id="layers" role="group" aria-label="模型分层">
+        <button id="layerPicker" aria-controls="layers" aria-expanded="false" hidden>图层 <span id="layerCount"></span></button>
+        <div id="layers" role="group" aria-label="模型分层" hidden>
           <button id="bone" aria-pressed="true">骨骼</button>
           <button id="cartilage" hidden>软骨</button>
           <button id="meniscus" hidden>半月板</button>
@@ -289,7 +313,7 @@
     <p id="finishNote">教学材质示意，非 MRI/组织学测量</p>
   </dialog>
   <footer class="ana-credit">
-    <p>左膝教学版在同一坐标系叠加解剖教学重建（非 MRI 分割）。浅蓝灰示肌腱及髌韧带，紫色示其余韧带，绿色示髌支持带。表面定位仅供导航。教学版对接缝法线与游离软组织毛边作限幅校正，路径、薄层和区域示意并非实测。用「原分割」查看未补建的扫描范围。仅供研究教学，禁用于诊疗、测量或手术规划。<a id="teachingManifest" download href="TEACHING_URL">补建与定位依据</a></p>
+    <p>左膝教学版在同一坐标系叠加解剖教学重建（非 MRI 分割）。浅蓝灰示肌腱及髌韧带，紫色示其余韧带，绿色示髌支持带。表面定位仅供导航。教学版对接缝法线与游离软组织毛边作限幅校正，路径、薄层和区域示意并非实测。选择「左膝 MRI 原分割」查看未补建的扫描范围。仅供研究教学，禁用于诊疗、测量或手术规划。<a id="teachingManifest" download href="TEACHING_URL">补建与定位依据</a></p>
     <p>左膝 MRI · <a href="https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html" target="_blank" rel="noreferrer">SPL Knee Atlas ↗</a>（2015） · Jen Richolt、Marianna Jakab、Ron Kikinis。分割面经坐标转换，轻量版另经简化。独立于下列骨肌模型。<a id="splManifest" download href="SPL_URL">来源与转换清单</a></p>
     <p>结构研读参照《奈特人体解剖学彩色图谱》（人民卫生出版社，2015）图 493–499 等。书中左右侧与体位可不同。图号用于查阅，不代表图中每项均已建模。</p>
     <details><summary>3D Slicer 许可与研究用途限制 · 仅适用于 SPL 图谱衍生数据</summary><pre lang="en">SPL_LICENSE</pre></details>

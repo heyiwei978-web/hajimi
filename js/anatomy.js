@@ -2,7 +2,8 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const {parts, models, detailed, viewer, specimen, context, leg, plates, player, procedures, regional} = JSON.parse($('anatomyData').content.textContent);
-  const procedure = new URLSearchParams(location.search).get('procedure');
+  const params = new URLSearchParams(location.search);
+  const procedure = params.get('procedure');
   if (Object.hasOwn(procedures, procedure)) {
     $('procedure').showModal();
     import(player).then(module => module.start(procedures[procedure].url, leg)).catch(() => {
@@ -27,15 +28,60 @@
     GDDG: 0xfc7d6d, GDPN: 0xfc7d6d, GDPR: 0xffa339, GDCF: 0xffa339};
   const atlasPalette = {...palette, bone: 0xeed9b9, muscle: 0xb85140, tendon: 0x9ab8d4,
     cartilage: 0x83d1e3, ligament: 0x9882bc, retinaculum: 0x74a491, pad: 0xe5a33b};
-  if (regional) {
-    $('wholeAtlas').hidden = false;
-    $('wholeAtlas').onclick = () => location.assign('/anatomy?atlas=whole');
-    if (new URLSearchParams(location.search).get('atlas') === 'whole') {
-      import(regional.module).then(module => module.start(regional, viewer, layers, palette, atlasPalette)).catch(() => {
-        $('stageStatus').textContent = '分区目录加载失败，请刷新重试。';
-      });
-      return;
+  const picker = $('viewPicker'), menu = $('viewMenu'), layerPicker = $('layerPicker');
+  const regionalView = regional && params.get('atlas') === 'whole';
+  const viewRoutes = {spl: '', mri: '?atlas=mri', leg: '?atlas=leg', leftleg: '?atlas=leftleg', context: '?atlas=long',
+    body: '?atlas=skeleton', right: '?structure=FMA24486', left: '?structure=FMA24487', whole: '?atlas=whole'};
+  $('wholeAtlas').hidden = !regional;
+  function markView(view) {
+    if (picker.dataset.current === view) return;
+    picker.dataset.current = view;
+    for (const button of menu.querySelectorAll('[data-view]')) {
+      const selected = button.dataset.view === view;
+      button.setAttribute('aria-pressed', String(selected));
+      if (selected) {
+        $('currentView').textContent = button.textContent;
+        picker.setAttribute('aria-label', '切换图谱，当前为' + button.textContent);
+      }
     }
+    layerPicker.setAttribute('aria-expanded', 'false');
+  }
+  picker.onclick = () => {
+    menu.showModal();
+    menu.querySelector('[aria-pressed="true"]').focus();
+  };
+  menu.onclick = event => {
+    const button = event.target.closest('button');
+    if (!button && event.target !== menu) return;
+    menu.close();
+    const view = button?.dataset.view;
+    if (!view || view === picker.dataset.current) return;
+    if (regionalView || view === 'whole') location.assign('/anatomy' + viewRoutes[view]);
+    else switchView(view);
+  };
+  function syncLayers(selected) {
+    const buttons = $('layers').querySelectorAll('button:not([hidden])');
+    const count = [...buttons].filter(button => selected.has(button.id)).length;
+    layerPicker.hidden = buttons.length <= 3;
+    $('layerCount').textContent = count + '/' + buttons.length;
+    layerPicker.setAttribute('aria-label', '图层，已选 ' + count + ' 层，共 ' + buttons.length + ' 层');
+    $('layers').hidden = !layerPicker.hidden && layerPicker.getAttribute('aria-expanded') !== 'true';
+  }
+  layerPicker.onclick = () => {
+    const panel = $('layers');
+    const opening = panel.hidden;
+    layerPicker.setAttribute('aria-expanded', String(opening));
+    panel.hidden = !opening;
+    const target = opening ? panel : document.querySelector('.ana-stage');
+    target.scrollIntoView({block:'nearest'});
+  };
+  if (regionalView) {
+    markView('whole');
+    $('quality').hidden = true;
+    import(regional.module).then(module => module.start(regional, viewer, layers, palette, atlasPalette, syncLayers)).catch(() => {
+      $('stageStatus').textContent = '分区目录加载失败，请刷新重试。';
+    });
+    return;
   }
   let colors = palette;
   const colorFor = (layer, id) => guideColors[id] || colors[byId.get(id)?.vein || ['SPL72', 'SPL77', 'SPL78'].includes(id) ? 'vein'
@@ -150,12 +196,10 @@
   const plate = $('plate');
   for (const row of plates) plate.add(new Option('图 ' + row.n + ' · ' + row.view, row.n));
   const camera = document.querySelector('.ana-camera');
-  const tabs = document.querySelectorAll('[data-view]');
   const state = {atlas: true, labels: true, hidden: new Set(), opacity: new Map(), layers: new Set()};
   let scene, request, mode, available = true;
   const slow = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
   let flat = slow;
-  const params = new URLSearchParams(location.search);
   const supportsDetail = typeof DecompressionStream === 'function';
   let fine = supportsDetail && !slow && params.get('quality') !== 'lite';
   const specimenView = () => state.view === 'spl';
@@ -355,7 +399,7 @@
     if (mode === 'flat' && dialog.open) dialog.close();
     const target = effectiveId(p);
     const landmark = p.parent ? p : null;
-    $('mri').setAttribute('aria-pressed', String(spl && !teaching));
+    markView(spl && !teaching ? 'mri' : state.view);
     for (const option of $('preset').querySelectorAll('[data-teaching]')) option.hidden = !teaching;
     $('limits').hidden = !spl;
     plate.hidden = !isTeaching;
@@ -416,12 +460,12 @@
     $('fine').disabled = (!supportsDetail && !legView()) || (spl && mode === 'flat');
     $('fine').setAttribute('aria-pressed', String(high));
     $('lite').setAttribute('aria-pressed', String(!high));
-    for (const tab of tabs) tab.setAttribute('aria-pressed', String(state.view === tab.dataset.view && (!spl || teaching)));
     for (const layer of groups) {
       $(layer).hidden = long ? !(teachingLeg() ? withSkin : contextLayers).includes(layer) : spl ? layer === 'skin' || layer === 'sheath' || layer === 'fascia' || (!isTeaching && !allLayers.includes(layer)) : !['bone', 'muscle', 'fascia'].includes(layer);
       $(layer).setAttribute('aria-pressed', String(active && state.layers.has(layer)));
       $(layer).disabled = !active || body;
     }
+    syncLayers(state.layers);
     const textOnly = mode === 'flat' && poster.hidden;
     $('textOnly').hidden = !textOnly;
     $('textName').textContent = displayName(p);
@@ -952,12 +996,11 @@
     }
     render();
   }
-  $('mri').onclick = () => {
-    teaching = false;
-    changeView('spl');
-  };
-  for (const tab of tabs) tab.onclick = () => {
-    const view = tab.dataset.view;
+  function switchView(view) {
+    if (view === 'mri') {
+      teaching = false;
+      return changeView('spl');
+    }
     if (view === 'spl') teaching = true;
     const current = byId.get(state.selected);
     if (current.context || view === 'leg' || view === 'leftleg' || view === 'context' || current.spl || view === 'spl') return changeView(view);
@@ -965,7 +1008,7 @@
       ? current.layer === 'bone' ? current : parts.find(p => p.key === 'patella' && p.side === current.side)
       : parts.find(p => !p.spl && p.key === current.key && p.side === view && knee(p));
     changeView(view, pair);
-  };
+  }
   for (const id of ['fine', 'lite']) $(id).onclick = () => {
     if (legView()) {
       if (original === (id === 'lite')) return;
