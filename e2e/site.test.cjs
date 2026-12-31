@@ -1,13 +1,13 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const http = require('node:http');
 const os = require('node:os');
 const {pathToFileURL} = require('node:url');
 const {test, before, after} = require('node:test');
-const {chromium} = require('playwright');
-const root = path.resolve(__dirname, '..');
-let server, browser, base;
+const {root, config, serveSite, siteOrigin, startSite, stopSite, pageFor, settle} = require('./site-fixture.cjs');
+let browser, base;
+before(async () => { ({browser, base} = await startSite()); });
+after(stopSite);
 
 // The supplement pickers are folded above the record; open them before choosing.
 async function openSupplements(page){
@@ -15,54 +15,6 @@ async function openSupplements(page){
   if(!(await fold.evaluate(el=>el.open)))await fold.locator(':scope > summary').click();
 }
 
-const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json')));
-
-async function serveSite(publicRoot) {
-  const site = http.createServer((req, res) => {
-    const pathname = new URL(req.url, 'http://localhost').pathname;
-    const rewrite = config.rewrites.find(rule => rule.source.endsWith(':path*')
-      ? pathname.startsWith(rule.source.slice(0, -':path*'.length)) : pathname === rule.source);
-    const direct=pathname==='/'?'/index.html':pathname;
-    // Match Vercel's filesystem precedence so the homepage cannot silently
-    // fall back to the much heavier clinical entry point after deployment.
-    const publicFile=/^\/(?:assets\/)?[a-zA-Z0-9_-]+\.(?:html|js|css|json|jpg)$/;
-    const directFile=publicFile.test(direct)&&fs.existsSync(path.join(publicRoot,direct.slice(1)));
-    const target = directFile?direct:rewrite?.destination || pathname;
-    if (!publicFile.test(target)) {res.writeHead(404);res.end();return;}
-    const file = path.join(publicRoot, target.slice(1));
-    if (!fs.existsSync(file)) {res.writeHead(404);res.end();return;}
-    for (const header of config.headers.find(rule=>rule.source==='/(.*)')?.headers || []) res.setHeader(header.key,header.value);
-    const type = target.endsWith('.css') ? 'text/css' : target.endsWith('.js') ? 'application/javascript' : target.endsWith('.json')?'application/json':'text/html';
-    res.setHeader('Content-Type', target.endsWith('.jpg')?'image/jpeg':type+'; charset=utf-8');
-    fs.createReadStream(file).pipe(res);
-  });
-  await new Promise(resolve=>site.listen(0,'127.0.0.1',resolve));
-  return site;
-}
-
-const siteOrigin = site => 'http://127.0.0.1:'+site.address().port;
-before(async () => {
-  server = await serveSite(path.join(root,config.outputDirectory));
-  base = siteOrigin(server);
-  browser = await chromium.launch({headless:true,
-    ...(process.env.CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.CHROMIUM_EXECUTABLE_PATH} : {}),
-    args:['--no-sandbox']});
-});
-after(async()=>{await browser?.close();if(server)await new Promise(resolve=>server.close(resolve));});
-
-async function pageFor(width=1440, options={}) {
-  const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',...options});
-  // Anonymous/read-only content fixtures keep these UI tests independent of private storage.
-  // API authorization is exercised by test/security.test.js, rather than this static server.
-  await context.route('**/api/session',route=>route.fulfill({json:{authenticated:false,user:null}}));
-  await context.route('**/api/content',route=>route.fulfill({json:{version:1,revision:'fixture-v1',templateOverrides:{},cases:[]}}));
-  const page = await context.newPage();
-  const errors=[];
-  page.on('pageerror',error=>errors.push(error.message));
-  // vercel.json 的 CSP 已加到每个响应上：被拦下的内联样式、脚本等只出现在控制台，这里一并当作页面错误。
-  page.on('console',message=>{if(message.type()==='error'&&/Content Security Policy/i.test(message.text()))errors.push('CSP: '+message.text());});
-  return {page, context, errors};
-}
 async function mockNote(page, handler, classify=()=>({route:'separate'})) {
   return page.route('**/api/note-generate', route => {
     if (route.request().method()==='GET') return route.fulfill({json:{defaultModel:'fixture-default',models:[{id:'deepseek-flash',name:'DeepSeek Flash'},{id:'deepseek-v4-pro',name:'DeepSeek Pro'}]}});
@@ -75,7 +27,6 @@ const DOCS='#caseWorkspace .case-file-reader > .record-book-section:not(.record-
 const DOC_COPY=/^(复制本章节|复制这一份)$/;
 const docTitles=page=>page.locator(DOCS).evaluateAll(items=>items.map(item=>item.querySelector('h3,h4').textContent));
 const docBodies=page=>page.locator(DOCS).evaluateAll(items=>items.map(item=>item.querySelector('.record-book-body').textContent));
-async function settle(page) {await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));}
 async function openRecordDirectory(page){
   const panel=page.locator('#caseDirectoryPanel');
   if(await panel.count()&&!await panel.evaluate(element=>element.open))await page.locator('#caseDirectorySummary').click();
@@ -4404,13 +4355,44 @@ test('orthopedic exam shows full editable tibial plateau text on selection and i
   }
 });
 
+// The local build serves the same paths as the production proxy. Verify each
+// file as binary data instead of navigating to a download as a document.
+test('all 40 anatomy resource routes deliver the registered bytes in the local build',async()=>{
+  const {checkAnatomyRoutes}=await import('../scripts/anatomy-delivery.mjs');
+  const {modelInventory}=await import('../scripts/anatomy-models.mjs');
+  const models=modelInventory();
+  const paths=checkAnatomyRoutes(config).map(rule=>rule.source);
+  assert.equal(paths.length,40);
+  const {page,context,errors}=await pageFor(390);
+  try{
+    await page.goto(base+'/study');
+    const delivered=await page.evaluate(async routes=>{
+      const result=[];
+      for(const route of routes){
+        const response=await fetch(route,{mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+        if(response.status!==200)throw new Error('Model did not load '+route);
+        const data=await response.arrayBuffer();
+        const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+        result.push({route,bytes:data.byteLength,sha256:Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')});
+      }
+      return result;
+    },paths);
+    assert.deepEqual(delivered,Array.from(models.values(),({name,bytes,sha256})=>({route:'/assets/'+name,bytes,sha256})));
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+
 // 每个页面在手机和平板宽度下都不能左右滚动，也不能有内容超出屏幕被切掉。
 // 页面清单取自 vercel.json 的路由，新增页面会自动纳入；另加几个由脚本渲染的子页面，等到对应内容出现再检查。
 // 三种宽度各开一个浏览器上下文同时检查：时间几乎都花在等每页网络静下来（networkidle），
 // 同时跑不改变检查内容，只是更快；CI 作业有时间上限（见 .github/workflows/security-smoke.yml）。
 test('every page fits phone and tablet widths: no sideways scrolling and nothing cut off at the edges',async()=>{
-  const pages=[...new Map(config.rewrites.filter(rule=>!/[:*]|.\/$/.test(rule.source)).map(rule=>[rule.destination,[rule.source]])).values()];
-  pages.push(['/404.html'],['/bl/guke','.ortho-disease-card'],['/bl/guke/TKA','#caseWorkspace .record-book-section'],
+  const {checkAnatomyRoutes}=await import('../scripts/anatomy-delivery.mjs');
+  const binary=new Set(checkAnatomyRoutes(config).map(rule=>rule.source));
+  const documents=config.rewrites.filter(rule=>!binary.has(rule.source));
+  assert.ok(documents.every(rule=>rule.destination.startsWith('/')&&rule.destination.endsWith('.html')));
+  const pages=[...new Map(documents.filter(rule=>!/[:*]|.\/$/.test(rule.source)).map(rule=>[rule.destination,[rule.source]])).values()];
+  pages.push(['/anatomy', '#parts button'], ['/404.html'],['/bl/guke','.ortho-disease-card'],['/bl/guke/TKA','#caseWorkspace .record-book-section'],
     ['/classification/guke/femoral-neck','#class-types'],['/pathway?p=tha','#dynamicPathway .pathway-title-card'],
     ['/ecg/atlas'],['/search?q=房颤','section[aria-labelledby="site-search-ecg"] .site-search-hit']);
   const results=await Promise.allSettled([360,390,768].map(async width=>{

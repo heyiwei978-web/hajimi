@@ -9,7 +9,8 @@
     ],
     "devDependencies": [
       "pdfjs-dist",
-      "playwright"
+      "playwright",
+      "three"
     ],
     "optionalDependencies": [],
     "peerDependencies": []

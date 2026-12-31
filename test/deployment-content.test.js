@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
 import {mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -16,7 +17,7 @@ test('the published external build agrees with the source catalogs and contains 
   t.after(() => rmSync(root, {recursive: true, force: true}));
   const dir = pathToFileURL(join(root, 'dist') + '/');
   const output = buildHome(readFileSync(new URL('../index.html', import.meta.url), 'utf8'));
-  buildSite(dir, output, {atlasAssetBaseUrl: baseUrl});
+  buildSite(dir, output, {atlasAssetBaseUrl: baseUrl, externalModels: true});
   const result = checkPublishedContent(dir, baseUrl);
   assert.ok(result.cards > 0 && result.subtypes > 0);
 });
@@ -48,6 +49,20 @@ function fixture() {
   const run = () => checkDeploymentContent({files: new Set(data.keys()), read: f => data.get(f), baseUrl, catalogs, figures});
   return {data, docs, render, run};
 }
+
+test('compressed limb indexes must expand to the original digest and card data', () => {
+  const {data, render, run} = fixture();
+  render();
+  const plain = [...data.keys()].find(name => name.startsWith('assets/upper-atlas-'));
+  const packed = plain + '.gz';
+  data.set('classification.html', data.get('classification.html').replace(plain, packed));
+  data.set(packed, gzipSync(data.get(plain)));
+  assert.deepEqual(run(), {cards: 3, subtypes: 1});
+  data.set(packed, gzipSync('{}'));
+  assert.throws(run, /digest mismatch/);
+  data.set(packed, Buffer.from('uncompressed'));
+  assert.throws(run, /Invalid compressed atlas/);
+});
 
 test('paused bundles reject template chunks and case lists even when the landing page is intact', () => {
   const {data, render, run} = fixture();

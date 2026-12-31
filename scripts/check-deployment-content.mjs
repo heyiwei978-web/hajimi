@@ -1,6 +1,7 @@
 // Complements the inventory in check-deployment-build.mjs. Exercise the real
 // build in deployment-content.test.js and allow inspecting dist/ directly.
 import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
 import {readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
@@ -23,11 +24,16 @@ function checkPaused(files) {
 }
 
 function readIndex(files, read, path, key) {
-  const hash = path?.match(/-([a-f0-9]{12})\.json$/)?.[1];
-  if (!hash || path !== 'assets/' + key + '-' + hash + '.json' || !files.has(path)) {
+  const compressed = path?.endsWith('.json.gz');
+  const hash = path?.match(/-([a-f0-9]{12})\.json(?:\.gz)?$/)?.[1];
+  if (!hash || path !== 'assets/' + key + '-' + hash + (compressed ? '.json.gz' : '.json') || !files.has(path)) {
     throw new ContentError('Missing or mismatched atlas index');
   }
-  const body = read(path);
+  let body = read(path);
+  if (compressed) {
+    try { body = gunzipSync(body, {maxOutputLength: 2_000_000}); }
+    catch { throw new ContentError('Invalid compressed atlas'); }
+  }
   if (createHash('sha256').update(body).digest('hex').slice(0, 12) !== hash) {
     throw new ContentError('Atlas index digest mismatch');
   }
@@ -92,7 +98,7 @@ export function checkPublishedContent(dir, baseUrl) {
   }
   return checkDeploymentContent({
     files: new Set(readdirSync(dir, {recursive: true}).map(path => path.replaceAll('\\', '/'))),
-    read: file => readFileSync(new URL(file, dir), 'utf8'),
+    read: file => readFileSync(new URL(file, dir), file.endsWith('.gz') ? null : 'utf8'),
     baseUrl, catalogs, figures: subtypeFigures
   });
 }
