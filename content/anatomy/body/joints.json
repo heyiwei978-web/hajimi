@@ -1,0 +1,158 @@
+{
+  "review": "pending",
+  "note": "仅预留分组。近侧、远侧及邻近骨清单用于选择整块源表面，不表示所有骨面直接相接，也不构成转轴、绑定或活动范围。",
+  "groups": [
+    {
+      "id": "hip-left",
+      "zh": "左髋关节",
+      "side": "left",
+      "proximal": [
+        "FMA16587"
+      ],
+      "distal": [
+        "FMA24475"
+      ],
+      "context": [],
+      "pivot": null,
+      "axis": null,
+      "review": "pending",
+      "reference": "https://www.ncbi.nlm.nih.gov/books/NBK526019/"
+    },
+    {
+      "id": "hip-right",
+      "zh": "右髋关节",
+      "side": "right",
+      "proximal": [
+        "FMA16586"
+      ],
+      "distal": [
+        "FMA24474"
+      ],
+      "context": [],
+      "pivot": null,
+      "axis": null,
+      "review": "pending",
+      "reference": "https://www.ncbi.nlm.nih.gov/books/NBK526019/"
+    },
+    {
+      "id": "shoulder-left",
+      "zh": "左肩关节",
+      "side": "left",
+      "proximal": [
+        "FMA13396"
+      ],
+      "distal": [
+        "FMA23131"
+      ],
+      "context": [
+        "FMA13323"
+      ],
+      "pivot": null,
+      "axis": null,
+      "review": "pending",
+      "reference": "https://www.ncbi.nlm.nih.gov/books/NBK538309/"
+    },
+    {
+      "id": "shoulder-right",
+      "zh": "右肩关节",
+      "side": "right",
+      "proximal": [
+        "FMA13395"
+      ],
+      "distal": [
+        "FMA23130"
+      ],
+      "context": [
+        "FMA13322"
+      ],
+      "pivot": null,
+      "axis": null,
+      "review": "pending",
+      "reference": "https://www.ncbi.nlm.nih.gov/books/NBK538309/"
+    },
+    {
+      "id": "elbow-left",
+      "zh": "左肘关节",
+      "side": "left",
+      "proximal": [
+        "FMA23131"
+      ],
+      "distal": [
+        "FMA23465",
+        "FMA23468"
+      ],
+      "context": [],
+      "pivot": null,
+      "axis": null,
+      "review": "pending",
+      "reference": "https://www.ncbi.nlm.nih.gov/books/NBK532948/"
+    },
+    {
+      "id": "elbow-right",
+      "zh": "右肘关节",
+      "side": "right",
+      "proximal": [
+        "FMA23130"
+      ],
+      "distal": [
+        "FMA23464",
+        "FMA23467"
+      ],
+      "context": [],
+      "pivot": null,
+      "axis": null,
+      "review": "pending",
+      "reference": "https://www.ncbi.nlm.nih.gov/books/NBK532948/"
+    },
+    {
+      "id": "wrist-left",
+      "zh": "左腕关节",
+      "side": "left",
+      "proximal": [
+        "FMA23465"
+      ],
+      "distal": [
+        "FMA24436",
+        "FMA24438",
+        "FMA24440",
+        "FMA24442",
+        "FMA24444",
+        "FMA24445",
+        "FMA24447",
+        "FMA24449"
+      ],
+      "context": [
+        "FMA23468"
+      ],
+      "pivot": null,
+      "axis": null,
+      "review": "pending",
+      "reference": "https://www.ncbi.nlm.nih.gov/books/NBK535397/"
+    },
+    {
+      "id": "wrist-right",
+      "zh": "右腕关节",
+      "side": "right",
+      "proximal": [
+        "FMA23464"
+      ],
+      "distal": [
+        "FMA24435",
+        "FMA24437",
+        "FMA24439",
+        "FMA24441",
+        "FMA24443",
+        "FMA23725",
+        "FMA24446",
+        "FMA24448"
+      ],
+      "context": [
+        "FMA23467"
+      ],
+      "pivot": null,
+      "axis": null,
+      "review": "pending",
+      "reference": "https://www.ncbi.nlm.nih.gov/books/NBK535397/"
+    }
+  ]
+}

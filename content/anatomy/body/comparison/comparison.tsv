@@ -1,0 +1,277 @@
+id	representation	en	zh	side	layer	region	joint	depth	aliases	elements
+BP3-FMA52740	FMA52740	ethmoid	筛骨	midline	bone	skull3	skull			FMA52740
+BP3-FMA52734	FMA52734	frontal bone	额骨	midline	bone	skull3	skull			FMA52734
+BP3-FMA52748	FMA52748	mandible	下颌骨	midline	bone	skull3	mandible			FMA52748
+BP3-FMA52735	FMA52735	occipital bone	枕骨	midline	bone	skull3	skull			FMA52735
+BP3-FMA52736	FMA52736	sphenoid bone	蝶骨	midline	bone	skull3	skull			FMA52736
+BP3-FMA9710	FMA9710	vomer	犁骨	midline	bone	skull3	skull			FMA9710
+BP3-FMA54738	FMA54738	left inferior nasal concha	左下鼻甲	left	bone	skull3	skull			FMA54738
+BP3-FMA54737	FMA54737	right inferior nasal concha	右下鼻甲	right	bone	skull3	skull			FMA54737
+BP3-FMA53646	FMA53646	left lacrimal bone	左泪骨	left	bone	skull3	skull			FMA53646
+BP3-FMA53645	FMA53645	right lacrimal bone	右泪骨	right	bone	skull3	skull			FMA53645
+BP3-FMA53650	FMA53650	left maxilla	左上颌骨	left	bone	skull3	skull			FMA53650
+BP3-FMA53649	FMA53649	right maxilla	右上颌骨	right	bone	skull3	skull			FMA53649
+BP3-FMA53648	FMA53648	left nasal bone	左鼻骨	left	bone	skull3	skull			FMA53648
+BP3-FMA53647	FMA53647	right nasal bone	右鼻骨	right	bone	skull3	skull			FMA53647
+BP3-FMA53656	FMA53656	left palatine bone	左腭骨	left	bone	skull3	skull			FMA53656
+BP3-FMA53655	FMA53655	right palatine bone	右腭骨	right	bone	skull3	skull			FMA53655
+BP3-FMA52789	FMA52789	left parietal bone	左顶骨	left	bone	skull3	skull			FMA52789
+BP3-FMA52788	FMA52788	right parietal bone	右顶骨	right	bone	skull3	skull			FMA52788
+BP3-FMA52739	FMA52739	left temporal bone	左颞骨	left	bone	skull3	skull			FMA52739
+BP3-FMA52738	FMA52738	right temporal bone	右颞骨	right	bone	skull3	skull			FMA52738
+BP3-FMA52893	FMA52893	left zygomatic bone	左颧骨	left	bone	skull3	skull			FMA52893
+BP3-FMA52892	FMA52892	right zygomatic bone	右颧骨	right	bone	skull3	skull			FMA52892
+BP3-FMA55682	FMA55682	left upper central secondary incisor tooth	左上颌中切牙（恒牙）	left	dental	skull3	teeth			FMA55682
+BP3-FMA55681	FMA55681	right upper central secondary incisor tooth	右上颌中切牙（恒牙）	right	dental	skull3	teeth			FMA55681
+BP3-FMA55683	FMA55683	left upper lateral secondary incisor tooth	左上颌侧切牙（恒牙）	left	dental	skull3	teeth			FMA55683
+BP3-FMA55680	FMA55680	right upper lateral secondary incisor tooth	右上颌侧切牙（恒牙）	right	dental	skull3	teeth			FMA55680
+BP3-FMA55799	FMA55799	left upper secondary canine tooth	左上颌尖牙（恒牙）	left	dental	skull3	teeth			FMA55799
+BP3-FMA55798	FMA55798	right upper secondary canine tooth	右上颌尖牙（恒牙）	right	dental	skull3	teeth			FMA55798
+BP3-FMA55690	FMA55690	left upper first secondary premolar tooth	左上颌第1前磨牙（恒牙）	left	dental	skull3	teeth			FMA55690
+BP3-FMA55689	FMA55689	right upper first secondary premolar tooth	右上颌第1前磨牙（恒牙）	right	dental	skull3	teeth			FMA55689
+BP3-FMA55691	FMA55691	left upper second secondary premolar tooth	左上颌第2前磨牙（恒牙）	left	dental	skull3	teeth			FMA55691
+BP3-FMA55688	FMA55688	right upper second secondary premolar tooth	右上颌第2前磨牙（恒牙）	right	dental	skull3	teeth			FMA55688
+BP3-FMA55699	FMA55699	left upper first secondary molar tooth	左上颌第1磨牙（恒牙）	left	dental	skull3	teeth			FMA55699
+BP3-FMA55698	FMA55698	right upper first secondary molar tooth	右上颌第1磨牙（恒牙）	right	dental	skull3	teeth			FMA55698
+BP3-FMA55700	FMA55700	left upper second secondary molar tooth	左上颌第2磨牙（恒牙）	left	dental	skull3	teeth			FMA55700
+BP3-FMA55697	FMA55697	right upper second secondary molar tooth	右上颌第2磨牙（恒牙）	right	dental	skull3	teeth			FMA55697
+BP3-FMA57143	FMA57143	left lower central secondary incisor tooth	左下颌中切牙（恒牙）	left	dental	skull3	teeth			FMA57143
+BP3-FMA57142	FMA57142	right lower central secondary incisor tooth	右下颌中切牙（恒牙）	right	dental	skull3	teeth			FMA57142
+BP3-FMA57141	FMA57141	left lower lateral secondary incisor tooth	左下颌侧切牙（恒牙）	left	dental	skull3	teeth			FMA57141
+BP3-FMA57140	FMA57140	right lower lateral secondary incisor tooth	右下颌侧切牙（恒牙）	right	dental	skull3	teeth			FMA57140
+BP3-FMA55687	FMA55687	left lower secondary canine tooth	左下颌尖牙（恒牙）	left	dental	skull3	teeth			FMA55687
+BP3-FMA55686	FMA55686	right lower secondary canine tooth	右下颌尖牙（恒牙）	right	dental	skull3	teeth			FMA55686
+BP3-FMA55693	FMA55693	left lower first secondary premolar tooth	左下颌第1前磨牙（恒牙）	left	dental	skull3	teeth			FMA55693
+BP3-FMA55694	FMA55694	right lower first secondary premolar tooth	右下颌第1前磨牙（恒牙）	right	dental	skull3	teeth			FMA55694
+BP3-FMA55692	FMA55692	left lower second secondary premolar tooth	左下颌第2前磨牙（恒牙）	left	dental	skull3	teeth			FMA55692
+BP3-FMA55695	FMA55695	right lower second secondary premolar tooth	右下颌第2前磨牙（恒牙）	right	dental	skull3	teeth			FMA55695
+BP3-FMA55704	FMA55704	left lower first secondary molar tooth	左下颌第1磨牙（恒牙）	left	dental	skull3	teeth			FMA55704
+BP3-FMA55705	FMA55705	right lower first secondary molar tooth	右下颌第1磨牙（恒牙）	right	dental	skull3	teeth			FMA55705
+BP3-FMA55703	FMA55703	left lower second secondary molar tooth	左下颌第2磨牙（恒牙）	left	dental	skull3	teeth			FMA55703
+BP3-FMA55706	FMA55706	right lower second secondary molar tooth	右下颌第2磨牙（恒牙）	right	dental	skull3	teeth			FMA55706
+BP3-FMA59763	FMA59763	gingiva of upper jaw	上颌牙龈	midline	soft	skull3				FMA59763
+BP3-FMA59764	FMA59764	gingiva of lower jaw	下颌牙龈	midline	soft	skull3				FMA59764
+BP3-FMA50875	FMA50875	right optic nerve	右视神经	right	nerve	skull3				FMA50875
+BP3-FMA50878	FMA50878	left optic nerve	左视神经	left	nerve	skull3				FMA50878
+BP3-FMA12513	FMA12513	eyeball	眼球（源分组）	both	soft	face3				FMA12513
+BP3-FMA52780	FMA52780	ear	外耳	both	soft	face3				FMA52780
+BP3-FMA71704	FMA71704	set of nasal cartilages	鼻软骨组	midline	cartilage	face3				FMA71704
+BP3-FMA46759	FMA46759	right frontalis	右枕额肌额腹	right	muscle	face3		superficial		FMA46759
+BP3-FMA46760	FMA46760	left frontalis	左枕额肌额腹	left	muscle	face3		superficial		FMA46760
+BP3-FMA46761	FMA46761	right occipitalis	右枕额肌枕腹	right	muscle	face3		superficial		FMA46761
+BP3-FMA46762	FMA46762	left occipitalis	左枕额肌枕腹	left	muscle	face3		superficial		FMA46762
+BP3-FMA46782	FMA46782	orbital part of right orbicularis oculi	右眼轮匝肌眶部	right	muscle	face3		superficial		FMA46782
+BP3-FMA46783	FMA46783	orbital part of left orbicularis oculi	左眼轮匝肌眶部	left	muscle	face3		superficial		FMA46783
+BP3-FMA46785	FMA46785	palpebral part of right orbicularis oculi	右眼轮匝肌睑部	right	muscle	face3		superficial		FMA46785
+BP3-FMA46786	FMA46786	palpebral part of left orbicularis oculi	左眼轮匝肌睑部	left	muscle	face3		superficial		FMA46786
+BP3-FMA46796	FMA46796	right corrugator supercilii	右皱眉肌	right	muscle	face3		deep		FMA46796
+BP3-FMA46797	FMA46797	left corrugator supercilii	左皱眉肌	left	muscle	face3		deep		FMA46797
+BP3-FMA46803	FMA46803	right levator labii superioris alaeque nasi	右提上唇鼻翼肌	right	muscle	face3		superficial		FMA46803
+BP3-FMA46804	FMA46804	left levator labii superioris alaeque nasi	左提上唇鼻翼肌	left	muscle	face3		superficial		FMA46804
+BP3-FMA46806	FMA46806	right levator labii superioris	右提上唇肌	right	muscle	face3		superficial		FMA46806
+BP3-FMA46807	FMA46807	left levator labii superioris	左提上唇肌	left	muscle	face3		superficial		FMA46807
+BP3-FMA46812	FMA46812	right zygomaticus major	右颧大肌	right	muscle	face3		superficial		FMA46812
+BP3-FMA46813	FMA46813	left zygomaticus major	左颧大肌	left	muscle	face3		superficial		FMA46813
+BP3-FMA46814	FMA46814	right zygomaticus minor	右颧小肌	right	muscle	face3		superficial		FMA46814
+BP3-FMA46815	FMA46815	left zygomaticus minor	左颧小肌	left	muscle	face3		superficial		FMA46815
+BP3-FMA46817	FMA46817	right depressor labii inferioris	右降下唇肌	right	muscle	face3		superficial		FMA46817
+BP3-FMA46818	FMA46818	left depressor labii inferioris	左降下唇肌	left	muscle	face3		superficial		FMA46818
+BP3-FMA46823	FMA46823	right levator anguli oris	右提口角肌	right	muscle	face3		deep		FMA46823
+BP3-FMA46824	FMA46824	left levator anguli oris	左提口角肌	left	muscle	face3		deep		FMA46824
+BP3-FMA46826	FMA46826	right mentalis	右颏肌	right	muscle	face3		deep		FMA46826
+BP3-FMA46827	FMA46827	left mentalis	左颏肌	left	muscle	face3		deep		FMA46827
+BP3-FMA46829	FMA46829	right depressor anguli oris	右降口角肌	right	muscle	face3		superficial		FMA46829
+BP3-FMA46830	FMA46830	left depressor anguli oris	左降口角肌	left	muscle	face3		superficial		FMA46830
+BP3-FMA46835	FMA46835	right buccinator	右颊肌	right	muscle	face3		deep		FMA46835
+BP3-FMA46836	FMA46836	left buccinator	左颊肌	left	muscle	face3		deep		FMA46836
+BP3-FMA46839	FMA46839	right risorius	右笑肌	right	muscle	face3		superficial		FMA46839
+BP3-FMA46840	FMA46840	left risorius	左笑肌	left	muscle	face3		superficial		FMA46840
+BP3-FMA55606	FMA55606	right nasalis	右鼻肌	right	muscle	face3		superficial		FMA55606
+BP3-FMA55607	FMA55607	left nasalis	左鼻肌	left	muscle	face3		superficial		FMA55607
+BP3-FMA55608	FMA55608	right depressor septi nasi	右降鼻中隔肌	right	muscle	face3		deep		FMA55608
+BP3-FMA55609	FMA55609	left depressor septi nasi	左降鼻中隔肌	left	muscle	face3		deep		FMA55609
+BP3-FMA55610	FMA55610	right procerus	右降眉间肌	right	muscle	face3		superficial		FMA55610
+BP3-FMA55611	FMA55611	left procerus	左降眉间肌	left	muscle	face3		superficial		FMA55611
+BP3-FMA46841	FMA46841	orbicularis oris	口轮匝肌	midline	muscle	face3		superficial		FMA46841
+BP3-FMA46768	FMA46768	aponeurosis of epicranius	帽状腱膜	midline	fascia	face3				FMA46768
+BP3-FMA49001	FMA49001	superficial part of right masseter	右咬肌浅部	right	muscle	jaw3		superficial		FMA49001
+BP3-FMA49002	FMA49002	superficial part of left masseter	左咬肌浅部	left	muscle	jaw3		superficial		FMA49002
+BP3-FMA49004	FMA49004	deep part of right masseter	右咬肌深部	right	muscle	jaw3		deep		FMA49004
+BP3-FMA49005	FMA49005	deep part of left masseter	左咬肌深部	left	muscle	jaw3		deep		FMA49005
+BP3-FMA49007	FMA49007	right temporalis	右颞肌	right	muscle	jaw3		superficial		FMA49007
+BP3-FMA49008	FMA49008	left temporalis	左颞肌	left	muscle	jaw3		superficial		FMA49008
+BP3-FMA49012	FMA49012	right medial pterygoid	右翼内肌	right	muscle	jaw3		deep		FMA49012
+BP3-FMA49013	FMA49013	left medial pterygoid	左翼内肌	left	muscle	jaw3		deep		FMA49013
+BP3-FMA49022	FMA49022	lower head of right lateral pterygoid	右翼外肌下头	right	muscle	jaw3		deep		FMA49022
+BP3-FMA49023	FMA49023	lower head of left lateral pterygoid	左翼外肌下头	left	muscle	jaw3		deep		FMA49023
+BP3-FMA49024	FMA49024	upper head of right lateral pterygoid	右翼外肌上头	right	muscle	jaw3		deep		FMA49024
+BP3-FMA49025	FMA49025	upper head of left lateral pterygoid	左翼外肌上头	left	muscle	jaw3		deep		FMA49025
+BP3-FMA12519	FMA12519	atlas	第1颈椎（寰椎）	midline	bone	spine3	cervical		C1	FMA12519
+BP3-FMA12520	FMA12520	axis	第2颈椎（枢椎）	midline	bone	spine3	cervical		C2	FMA12520
+BP3-FMA12521	FMA12521	third cervical vertebra	第3颈椎	midline	bone	spine3	cervical		C3	FMA12521
+BP3-FMA12522	FMA12522	fourth cervical vertebra	第4颈椎	midline	bone	spine3	cervical		C4	FMA12522
+BP3-FMA12523	FMA12523	fifth cervical vertebra	第5颈椎	midline	bone	spine3	cervical		C5	FMA12523
+BP3-FMA12524	FMA12524	sixth cervical vertebra	第6颈椎	midline	bone	spine3	cervical		C6	FMA12524
+BP3-FMA12525	FMA12525	seventh cervical vertebra	第7颈椎	midline	bone	spine3	cervical		C7	FMA12525
+BP3-FMA9165	FMA9165	first thoracic vertebra	第1胸椎	midline	bone	spine3	thoracic		T1	FMA9165
+BP3-FMA9187	FMA9187	second thoracic vertebra	第2胸椎	midline	bone	spine3	thoracic		T2	FMA9187
+BP3-FMA9209	FMA9209	third thoracic vertebra	第3胸椎	midline	bone	spine3	thoracic		T3	FMA9209
+BP3-FMA9248	FMA9248	fourth thoracic vertebra	第4胸椎	midline	bone	spine3	thoracic		T4	FMA9248
+BP3-FMA9922	FMA9922	fifth thoracic vertebra	第5胸椎	midline	bone	spine3	thoracic		T5	FMA9922
+BP3-FMA9945	FMA9945	sixth thoracic vertebra	第6胸椎	midline	bone	spine3	thoracic		T6	FMA9945
+BP3-FMA9968	FMA9968	seventh thoracic vertebra	第7胸椎	midline	bone	spine3	thoracic		T7	FMA9968
+BP3-FMA9991	FMA9991	eighth thoracic vertebra	第8胸椎	midline	bone	spine3	thoracic		T8	FMA9991
+BP3-FMA10014	FMA10014	ninth thoracic vertebra	第9胸椎	midline	bone	spine3	thoracic		T9	FMA10014
+BP3-FMA10037	FMA10037	tenth thoracic vertebra	第10胸椎	midline	bone	spine3	thoracic		T10	FMA10037
+BP3-FMA10059	FMA10059	eleventh thoracic vertebra	第11胸椎	midline	bone	spine3	thoracic		T11	FMA10059
+BP3-FMA10081	FMA10081	twelfth thoracic vertebra	第12胸椎	midline	bone	spine3	thoracic		T12	FMA10081
+BP3-FMA13072	FMA13072	first lumbar vertebra	第1腰椎	midline	bone	spine3	lumbar		L1	FMA13072
+BP3-FMA13073	FMA13073	second lumbar vertebra	第2腰椎	midline	bone	spine3	lumbar		L2	FMA13073
+BP3-FMA13074	FMA13074	third lumbar vertebra	第3腰椎	midline	bone	spine3	lumbar		L3	FMA13074
+BP3-FMA13075	FMA13075	fourth lumbar vertebra	第4腰椎	midline	bone	spine3	lumbar		L4	FMA13075
+BP3-FMA13076	FMA13076	fifth lumbar vertebra	第5腰椎	midline	bone	spine3	lumbar		L5	FMA13076
+BP3-FMA25058	FMA25058	intervertebral disk of axis	C2 椎间盘（源编号）	midline	cartilage	spine3	cervical			FMA25058
+BP3-FMA13896	FMA13896	intervertebral disk of third cervical vertebra	C3 椎间盘（源编号）	midline	cartilage	spine3	cervical			FMA13896
+BP3-FMA13897	FMA13897	intervertebral disk of fourth cervical vertebra	C4 椎间盘（源编号）	midline	cartilage	spine3	cervical			FMA13897
+BP3-FMA13898	FMA13898	intervertebral disk of fifth cervical vertebra	C5 椎间盘（源编号）	midline	cartilage	spine3	cervical			FMA13898
+BP3-FMA13899	FMA13899	intervertebral disk of sixth cervical vertebra	C6 椎间盘（源编号）	midline	cartilage	spine3	cervical			FMA13899
+BP3-FMA13900	FMA13900	intervertebral disk of seventh cervical vertebra	C7 椎间盘（源编号）	midline	cartilage	spine3	cervical			FMA13900
+BP3-FMA10458	FMA10458	intervertebral disk of first thoracic vertebra	T1 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA10458
+BP3-FMA13495	FMA13495	intervertebral disk of second thoracic vertebra	T2 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13495
+BP3-FMA13500	FMA13500	intervertebral disk of third thoracic vertebra	T3 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13500
+BP3-FMA13501	FMA13501	intervertebral disk of fourth thoracic vertebra	T4 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13501
+BP3-FMA13502	FMA13502	intervertebral disk of fifth thoracic vertebra	T5 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13502
+BP3-FMA13503	FMA13503	intervertebral disk of sixth thoracic vertebra	T6 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13503
+BP3-FMA13504	FMA13504	intervertebral disk of seventh thoracic vertebra	T7 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13504
+BP3-FMA13505	FMA13505	intervertebral disk of eighth thoracic vertebra	T8 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13505
+BP3-FMA13506	FMA13506	intervertebral disk of ninth thoracic vertebra	T9 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13506
+BP3-FMA13507	FMA13507	intervertebral disk of tenth thoracic vertebra	T10 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13507
+BP3-FMA13508	FMA13508	intervertebral disk of eleventh thoracic vertebra	T11 椎间盘（源编号）	midline	cartilage	spine3	thoracic			FMA13508
+BP3-FMA16033	FMA16033	intervertebral disk of first lumbar vertebra	L1 椎间盘（源编号）	midline	cartilage	spine3	lumbar			FMA16033
+BP3-FMA16034	FMA16034	intervertebral disk of second lumbar vertebra	L2 椎间盘（源编号）	midline	cartilage	spine3	lumbar			FMA16034
+BP3-FMA16035	FMA16035	intervertebral disk of third lumbar vertebra	L3 椎间盘（源编号）	midline	cartilage	spine3	lumbar			FMA16035
+BP3-FMA16036	FMA16036	intervertebral disk of fourth lumbar vertebra	L4 椎间盘（源编号）	midline	cartilage	spine3	lumbar			FMA16036
+BP3-FMA16037	FMA16037	intervertebral disk of fifth lumbar vertebra	L5 椎间盘（源编号）	midline	cartilage	spine3	lumbar			FMA16037
+BP3-FMA7488	FMA7488	xiphoid process	剑突	midline	bone	thorax3	sternum			FMA7488
+BP3-FMA7487	FMA7487	body of sternum	胸骨体	midline	bone	thorax3	sternum			FMA7487
+BP3-FMA7486	FMA7486	manubrium	胸骨柄	midline	bone	thorax3	sternum			FMA7486
+BP3-FMA7987	FMA7987	left first rib	左第1肋骨	left	bone	thorax3	ribs			FMA7987
+BP3-FMA7857	FMA7857	right first rib	右第1肋骨	right	bone	thorax3	ribs			FMA7857
+BP3-FMA8012	FMA8012	left second rib	左第2肋骨	left	bone	thorax3	ribs			FMA8012
+BP3-FMA7882	FMA7882	right second rib	右第2肋骨	right	bone	thorax3	ribs			FMA7882
+BP3-FMA8039	FMA8039	left third rib	左第3肋骨	left	bone	thorax3	ribs			FMA8039
+BP3-FMA7909	FMA7909	right third rib	右第3肋骨	right	bone	thorax3	ribs			FMA7909
+BP3-FMA8148	FMA8148	left fourth rib	左第4肋骨	left	bone	thorax3	ribs			FMA8148
+BP3-FMA7957	FMA7957	right fourth rib	右第4肋骨	right	bone	thorax3	ribs			FMA7957
+BP3-FMA8093	FMA8093	left fifth rib	左第5肋骨	left	bone	thorax3	ribs			FMA8093
+BP3-FMA8066	FMA8066	right fifth rib	右第5肋骨	right	bone	thorax3	ribs			FMA8066
+BP3-FMA8202	FMA8202	left sixth rib	左第6肋骨	left	bone	thorax3	ribs			FMA8202
+BP3-FMA8175	FMA8175	right sixth rib	右第6肋骨	right	bone	thorax3	ribs			FMA8175
+BP3-FMA8256	FMA8256	left seventh rib	左第7肋骨	left	bone	thorax3	ribs			FMA8256
+BP3-FMA8229	FMA8229	right seventh rib	右第7肋骨	right	bone	thorax3	ribs			FMA8229
+BP3-FMA8310	FMA8310	left eighth rib	左第8肋骨	left	bone	thorax3	ribs			FMA8310
+BP3-FMA8283	FMA8283	right eighth rib	右第8肋骨	right	bone	thorax3	ribs			FMA8283
+BP3-FMA8391	FMA8391	left ninth rib	左第9肋骨	left	bone	thorax3	ribs			FMA8391
+BP3-FMA8364	FMA8364	right ninth rib	右第9肋骨	right	bone	thorax3	ribs			FMA8364
+BP3-FMA8472	FMA8472	left tenth rib	左第10肋骨	left	bone	thorax3	ribs			FMA8472
+BP3-FMA8445	FMA8445	right tenth rib	右第10肋骨	right	bone	thorax3	ribs			FMA8445
+BP3-FMA8532	FMA8532	left eleventh rib	左第11肋骨	left	bone	thorax3	ribs			FMA8532
+BP3-FMA8531	FMA8531	right eleventh rib	右第11肋骨	right	bone	thorax3	ribs			FMA8531
+BP3-FMA8534	FMA8534	left twelfth rib	左第12肋骨	left	bone	thorax3	ribs			FMA8534
+BP3-FMA8533	FMA8533	right twelfth rib	右第12肋骨	right	bone	thorax3	ribs			FMA8533
+BP3-FMA8005	FMA8005	left first costal cartilage	左第1肋软骨	left	cartilage	thorax3	ribs			FMA8005
+BP3-FMA7875	FMA7875	right first costal cartilage	右第1肋软骨	right	cartilage	thorax3	ribs			FMA7875
+BP3-FMA8031	FMA8031	left second costal cartilage	左第2肋软骨	left	cartilage	thorax3	ribs			FMA8031
+BP3-FMA7886	FMA7886	right second costal cartilage	右第2肋软骨	right	cartilage	thorax3	ribs			FMA7886
+BP3-FMA8058	FMA8058	left third costal cartilage	左第3肋软骨	left	cartilage	thorax3	ribs			FMA8058
+BP3-FMA7913	FMA7913	right third costal cartilage	右第3肋软骨	right	cartilage	thorax3	ribs			FMA7913
+BP3-FMA8167	FMA8167	left fourth costal cartilage	左第4肋软骨	left	cartilage	thorax3	ribs			FMA8167
+BP3-FMA7976	FMA7976	right fourth costal cartilage	右第4肋软骨	right	cartilage	thorax3	ribs			FMA7976
+BP3-FMA8112	FMA8112	left fifth costal cartilage	左第5肋软骨	left	cartilage	thorax3	ribs			FMA8112
+BP3-FMA8070	FMA8070	right fifth costal cartilage	右第5肋软骨	right	cartilage	thorax3	ribs			FMA8070
+BP3-FMA8221	FMA8221	left sixth costal cartilage	左第6肋软骨	left	cartilage	thorax3	ribs			FMA8221
+BP3-FMA8194	FMA8194	right sixth costal cartilage	右第6肋软骨	right	cartilage	thorax3	ribs			FMA8194
+BP3-FMA8275	FMA8275	left seventh costal cartilage	左第7肋软骨	left	cartilage	thorax3	ribs			FMA8275
+BP3-FMA8248	FMA8248	right seventh costal cartilage	右第7肋软骨	right	cartilage	thorax3	ribs			FMA8248
+BP3-FMA13323	FMA13323	left clavicle	左锁骨	left	bone	shoulder3	shoulder			FMA13323
+BP3-FMA13322	FMA13322	right clavicle	右锁骨	right	bone	shoulder3	shoulder			FMA13322
+BP3-FMA13396	FMA13396	left scapula	左肩胛骨	left	bone	shoulder3	shoulder			FMA13396
+BP3-FMA13395	FMA13395	right scapula	右肩胛骨	right	bone	shoulder3	shoulder			FMA13395
+BP3-FMA16587	FMA16587	left hip bone	左髋骨	left	bone	pelvis3	hip		髂骨 坐骨 耻骨 髋臼 同一髋骨表面	FMA16587
+BP3-FMA16586	FMA16586	right hip bone	右髋骨	right	bone	pelvis3	hip		髂骨 坐骨 耻骨 髋臼 同一髋骨表面	FMA16586
+BP3-FMA16202	FMA16202	sacrum	骶骨	midline	bone	pelvis3	pelvis			FMA16202
+BP3-FMA23130	FMA23130	right humerus	右肱骨	right	bone	humerus3	shoulder			FMA23130
+BP3-FMA23131	FMA23131	left humerus	左肱骨	left	bone	humerus3	shoulder			FMA23131
+BP3-FMA13358	FMA13358	right latissimus dorsi	右背阔肌	right	muscle	dorsal3		superficial		FMA13358
+BP3-FMA13359	FMA13359	left latissimus dorsi	左背阔肌	left	muscle	dorsal3		superficial		FMA13359
+BP3-FMA22878	FMA22878	right multifidus	右多裂肌	right	muscle	dorsal3		deep		FMA22878
+BP3-FMA22879	FMA22879	left multifidus	左多裂肌	left	muscle	dorsal3		deep		FMA22879
+BP3-FMA22779	FMA22779	right spinalis thoracis	右胸棘肌	right	muscle	dorsal3		deep		FMA22779
+BP3-FMA22780	FMA22780	left spinalis thoracis	左胸棘肌	left	muscle	dorsal3		deep		FMA22780
+BP3-FMA22781	FMA22781	right spinalis cervicis	右颈棘肌	right	muscle	dorsal3		deep		FMA22781
+BP3-FMA22782	FMA22782	left spinalis cervicis	左颈棘肌	left	muscle	dorsal3		deep		FMA22782
+BP3-FMA22740	FMA22740	right iliocostalis lumborum	右腰髂肋肌	right	muscle	dorsal3		deep		FMA22740
+BP3-FMA22741	FMA22741	left iliocostalis lumborum	左腰髂肋肌	left	muscle	dorsal3		deep		FMA22741
+BP3-FMA22742	FMA22742	right iliocostalis thoracis	右胸髂肋肌	right	muscle	dorsal3		deep		FMA22742
+BP3-FMA22743	FMA22743	left iliocostalis thoracis	左胸髂肋肌	left	muscle	dorsal3		deep		FMA22743
+BP3-FMA22744	FMA22744	right iliocostalis cervicis	右颈髂肋肌	right	muscle	dorsal3		deep		FMA22744
+BP3-FMA22745	FMA22745	left iliocostalis cervicis	左颈髂肋肌	left	muscle	dorsal3		deep		FMA22745
+BP3-FMA22751	FMA22751	right longissimus thoracis	右胸最长肌	right	muscle	dorsal3		deep		FMA22751
+BP3-FMA22753	FMA22753	left longissimus thoracis	左胸最长肌	left	muscle	dorsal3		deep		FMA22753
+BP3-FMA22757	FMA22757	right longissimus cervicis	右颈最长肌	right	muscle	dorsal3		deep		FMA22757
+BP3-FMA22758	FMA22758	left longissimus cervicis	左颈最长肌	left	muscle	dorsal3		deep		FMA22758
+BP3-FMA22872	FMA22872	right semispinalis thoracis	右胸半棘肌	right	muscle	dorsal3		deep		FMA22872
+BP3-FMA22873	FMA22873	left semispinalis thoracis	左胸半棘肌	left	muscle	dorsal3		deep		FMA22873
+BP3-FMA22874	FMA22874	right semispinalis cervicis	右颈半棘肌	right	muscle	dorsal3		deep		FMA22874
+BP3-FMA22875	FMA22875	left semispinalis cervicis	左颈半棘肌	left	muscle	dorsal3		deep		FMA22875
+BP3-FMA13381	FMA13381	right rhomboid major	右大菱形肌	right	muscle	dorsal3		deep		FMA13381
+BP3-FMA13382	FMA13382	left rhomboid major	左大菱形肌	left	muscle	dorsal3		deep		FMA13382
+BP3-FMA13383	FMA13383	right rhomboid minor	右小菱形肌	right	muscle	dorsal3		deep		FMA13383
+BP3-FMA13384	FMA13384	left rhomboid minor	左小菱形肌	left	muscle	dorsal3		deep		FMA13384
+BP3-FMA33581	FMA33581	ascending part of right trapezius	右斜方肌升部	right	muscle	dorsal3		superficial		FMA33581
+BP3-FMA33583	FMA33583	ascending part of left trapezius	左斜方肌升部	left	muscle	dorsal3		superficial		FMA33583
+BP3-FMA33586	FMA33586	descending part of right trapezius	右斜方肌降部	right	muscle	dorsal3		superficial		FMA33586
+BP3-FMA33587	FMA33587	descending part of left trapezius	左斜方肌降部	left	muscle	dorsal3		superficial		FMA33587
+BP3-FMA33584	FMA33584	transverse part of right trapezius	右斜方肌横部	right	muscle	dorsal3		superficial		FMA33584
+BP3-FMA33585	FMA33585	transverse part of left trapezius	左斜方肌横部	left	muscle	dorsal3		superficial		FMA33585
+BP3-FMA13336	FMA13336	right external oblique	右腹外斜肌	right	muscle	wall3		superficial		FMA13336
+BP3-FMA13337	FMA13337	left external oblique	左腹外斜肌	left	muscle	wall3		superficial		FMA13337
+BP3-FMA13377	FMA13377	right rectus abdominis	右腹直肌	right	muscle	wall3		superficial		FMA13377
+BP3-FMA13378	FMA13378	left rectus abdominis	左腹直肌	left	muscle	wall3		superficial		FMA13378
+BP3-FMA13892	FMA13892	right internal oblique	右腹内斜肌	right	muscle	wall3		deep		FMA13892
+BP3-FMA13893	FMA13893	left internal oblique	左腹内斜肌	left	muscle	wall3		deep		FMA13893
+BP3-FMA22344	FMA22344	right transversus abdominis	右腹横肌	right	muscle	wall3		deep		FMA22344
+BP3-FMA22345	FMA22345	left transversus abdominis	左腹横肌	left	muscle	wall3		deep		FMA22345
+BP3-FMA22348	FMA22348	right quadratus lumborum	右腰方肌	right	muscle	wall3		deep		FMA22348
+BP3-FMA22349	FMA22349	left quadratus lumborum	左腰方肌	left	muscle	wall3		deep		FMA22349
+BP3-FMA22342	FMA22342	right psoas major	右腰大肌	right	muscle	wall3		deep		FMA22342
+BP3-FMA22343	FMA22343	left psoas major	左腰大肌	left	muscle	wall3		deep		FMA22343
+BP3-FMA22346	FMA22346	right pyramidalis	右锥状肌	right	muscle	wall3		superficial		FMA22346
+BP3-FMA22347	FMA22347	left pyramidalis	左锥状肌	left	muscle	wall3		superficial		FMA22347
+BP3-FMA22322	FMA22322	right iliacus	右髂肌	right	muscle	wall3		deep		FMA22322
+BP3-FMA22323	FMA22323	left iliacus	左髂肌	left	muscle	wall3		deep		FMA22323
+BP3-FMA11336	FMA11336	linea alba	腹白线	midline	fascia	wall3				FMA11336
+BP3-FMA13295	FMA13295	diaphragm	膈肌	midline	muscle	wall3		deep		FMA13295
+BP3-FMA45874	FMA45874	abdominal part of right pectoralis major	右胸大肌腹部	right	muscle	chest3		superficial		FMA45874
+BP3-FMA45875	FMA45875	abdominal part of left pectoralis major	左胸大肌腹部	left	muscle	chest3		superficial		FMA45875
+BP3-FMA34690	FMA34690	clavicular part of right pectoralis major	右胸大肌锁骨部	right	muscle	chest3		superficial		FMA34690
+BP3-FMA34691	FMA34691	clavicular part of left pectoralis major	左胸大肌锁骨部	left	muscle	chest3		superficial		FMA34691
+BP3-FMA79979	FMA79979	sternocostal part of right pectoralis major	右胸大肌胸肋部	right	muscle	chest3		superficial		FMA79979
+BP3-FMA79980	FMA79980	sternocostal part of left pectoralis major	左胸大肌胸肋部	left	muscle	chest3		superficial		FMA79980
+BP3-FMA13375	FMA13375	right pectoralis minor	右胸小肌	right	muscle	chest3		deep		FMA13375
+BP3-FMA13376	FMA13376	left pectoralis minor	左胸小肌	left	muscle	chest3		deep		FMA13376
+BP3-FMA13398	FMA13398	right serratus anterior	右前锯肌	right	muscle	chest3		deep		FMA13398
+BP3-FMA13399	FMA13399	left serratus anterior	左前锯肌	left	muscle	chest3		deep		FMA13399
+BP3-FMA7333	FMA7333	upper lobe of right lung	右肺上叶	right	organ	lungs3				FMA7333
+BP3-FMA7383	FMA7383	middle lobe of lung	右肺中叶	right	organ	lungs3				FMA7383
+BP3-FMA7337	FMA7337	lower lobe of right lung	右肺下叶	right	organ	lungs3				FMA7337
+BP3-FMA7370	FMA7370	upper lobe of left lung	左肺上叶	left	organ	lungs3				FMA7370
+BP3-FMA7371	FMA7371	lower lobe of left lung	左肺下叶	left	organ	lungs3				FMA7371
+BP3-FMA7394	FMA7394	trachea	气管	midline	organ	lungs3				FMA7394
+BP3-FMA7409	FMA7409	bronchus	支气管（源分组）	both	organ	lungs3				FMA7409
+BP3-FMA7197	FMA7197	liver	肝	midline	organ	viscera3				FMA7197
+BP3-FMA7202	FMA7202	gallbladder	胆囊	midline	organ	viscera3				FMA7202
+BP3-FMA7196	FMA7196	spleen	脾	midline	organ	viscera3				FMA7196
+BP3-FMA7148	FMA7148	stomach	胃	midline	organ	viscera3				FMA7148
+BP3-FMA7204	FMA7204	right kidney	右肾	right	organ	viscera3				FMA7204
+BP3-FMA7205	FMA7205	left kidney	左肾	left	organ	viscera3				FMA7205

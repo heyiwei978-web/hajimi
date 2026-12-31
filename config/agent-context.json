@@ -22,6 +22,7 @@
     ".agents/skills/hajimi-fracture-atlas/SKILL.md": "on-demand",
     ".github/pull_request_template.md": "review-template",
     "AGENTS.md": "always",
+    "content/anatomy/focus/LICENSE.md": "on-demand",
     "content/fracture-atlas/lower-limb/README.md": "on-demand",
     "content/fracture-atlas/patella/README.md": "on-demand",
     "content/fracture-atlas/upper-limb/README.md": "on-demand",

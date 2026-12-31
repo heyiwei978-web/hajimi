@@ -1,0 +1,292 @@
+id	representation	en	zh	side	layer	region	joint	depth	aliases	elements
+FMA23131	BP9191	left humerus	左肱骨	left	bone	arm	shoulder			FJ3262
+FMA23130	BP9206	right humerus	右肱骨	right	bone	arm	shoulder			FJ3368
+FMA23465	BP9059	left radius	左桡骨	left	bone	arm	elbow			FJ3277
+FMA23464	BP8464	right radius	右桡骨	right	bone	arm	elbow			FJ3349
+FMA23468	BP9070	left ulna	左尺骨	left	bone	arm	elbow			FJ3286
+FMA23467	BP8233	right ulna	右尺骨	right	bone	arm	elbow			FJ3391
+FMA24436	BP8122	left scaphoid	左手舟骨	left	bone	hand	wrist			FJ3278
+FMA24435	BP8724	right scaphoid	右手舟骨	right	bone	hand	wrist			FJ3383
+FMA24438	BP8493	left lunate	左月骨	left	bone	hand	wrist			FJ3268
+FMA24437	BP9284	right lunate	右月骨	right	bone	hand	wrist			FJ3374
+FMA24440	BP8583	left triquetral	左三角骨	left	bone	hand	wrist			FJ3285
+FMA24439	BP8307	right triquetral	右三角骨	right	bone	hand	wrist			FJ3390
+FMA24442	BP8957	left pisiform	左豌豆骨	left	bone	hand	wrist			FJ3276
+FMA24441	BP8770	right pisiform	右豌豆骨	right	bone	hand	wrist			FJ3382
+FMA24444	BP9024	left trapezium	左大多角骨	left	bone	hand	wrist			FJ3283
+FMA24443	BP8566	right trapezium	右大多角骨	right	bone	hand	wrist			FJ3388
+FMA24445	BP9272	left trapezoid	左小多角骨	left	bone	hand	wrist			FJ3284
+FMA23725	BP7880	right trapezoid	右小多角骨	right	bone	hand	wrist			FJ3389
+FMA24447	BP7959	left capitate	左头状骨	left	bone	hand	wrist			FJ3257
+FMA24446	BP8528	right capitate	右头状骨	right	bone	hand	wrist			FJ3361
+FMA24449	BP8883	left hamate	左钩骨	left	bone	hand	wrist			FJ3261
+FMA24448	BP9266	right hamate	右钩骨	right	bone	hand	wrist			FJ3367
+FMA24465	BP8887	left first metacarpal bone	左第1掌骨	left	bone	hand	wrist			FJ3240
+FMA24464	BP8547	right first metacarpal bone	右第1掌骨	right	bone	hand	wrist			FJ3350
+FMA24467	BP8909	left second metacarpal bone	左第2掌骨	left	bone	hand	wrist			FJ3243
+FMA24466	BP8219	right second metacarpal bone	右第2掌骨	right	bone	hand	wrist			FJ3352
+FMA24469	BP8863	left third metacarpal bone	左第3掌骨	left	bone	hand	wrist			FJ3246
+FMA24468	BP8629	right third metacarpal bone	右第3掌骨	right	bone	hand	wrist			FJ3354
+FMA24471	BP9203	left fourth metacarpal bone	左第4掌骨	left	bone	hand	wrist			FJ3249
+FMA24470	BP8444	right fourth metacarpal bone	右第4掌骨	right	bone	hand	wrist			FJ3356
+FMA24473	BP8000	left fifth metacarpal bone	左第5掌骨	left	bone	hand	wrist			FJ3252
+FMA24472	BP8925	right fifth metacarpal bone	右第5掌骨	right	bone	hand	wrist			FJ3358
+FMA65470	BP7897	proximal phalanx of left thumb	左拇指近节指骨	left	bone	hand	finger			FJ3318
+FMA24450	BP8017	proximal phalanx of right thumb	右拇指近节指骨	right	bone	hand	finger			FJ3327
+FMA71915	BP8328	proximal phalanx of left index finger	左示指近节指骨	left	bone	hand	finger		食指近节指骨	FJ3313
+FMA24451	BP8914	proximal phalanx of right index finger	右示指近节指骨	right	bone	hand	finger		食指近节指骨	FJ3322
+FMA71908	BP8864	proximal phalanx of left middle finger	左中指近节指骨	left	bone	hand	finger			FJ3316
+FMA24452	BP9025	proximal phalanx of right middle finger	右中指近节指骨	right	bone	hand	finger			FJ3325
+FMA71916	BP7936	proximal phalanx of left ring finger	左环指近节指骨	left	bone	hand	finger		无名指近节指骨	FJ3317
+FMA24453	BP8330	proximal phalanx of right ring finger	右环指近节指骨	right	bone	hand	finger		无名指近节指骨	FJ3326
+FMA66791	BP8710	proximal phalanx of left little finger	左小指近节指骨	left	bone	hand	finger			FJ3314
+FMA24454	BP8100	proximal phalanx of right little finger	右小指近节指骨	right	bone	hand	finger			FJ3323
+FMA23938	BP9063	middle phalanx of left index finger	左示指中节指骨	left	bone	hand	finger		食指中节指骨	FJ3296
+FMA24455	BP8523	middle phalanx of right index finger	右示指中节指骨	right	bone	hand	finger		食指中节指骨	FJ3303
+FMA23940	BP8456	middle phalanx of left middle finger	左中指中节指骨	left	bone	hand	finger			FJ3299
+FMA24456	BP9150	middle phalanx of right middle finger	右中指中节指骨	right	bone	hand	finger			FJ3306
+FMA23942	BP8611	middle phalanx of left ring finger	左环指中节指骨	left	bone	hand	finger		无名指中节指骨	FJ3291
+FMA24457	BP8451	middle phalanx of right ring finger	右环指中节指骨	right	bone	hand	finger		无名指中节指骨	FJ3292
+FMA23944	BP8595	middle phalanx of left little finger	左小指中节指骨	left	bone	hand	finger			FJ3297
+FMA24458	BP8491	middle phalanx of right little finger	右小指中节指骨	right	bone	hand	finger			FJ3304
+FMA23951	BP9118	distal phalanx of left thumb	左拇指远节指骨	left	bone	hand	finger			FJ3188
+FMA24459	BP8436	distal phalanx of right thumb	右拇指远节指骨	right	bone	hand	finger			FJ3198
+FMA23953	BP8295	distal phalanx of left index finger	左示指远节指骨	left	bone	hand	finger		食指远节指骨	FJ3183
+FMA24460	BP8939	distal phalanx of right index finger	右示指远节指骨	right	bone	hand	finger		食指远节指骨	FJ3193
+FMA23955	BP8844	distal phalanx of left middle finger	左中指远节指骨	left	bone	hand	finger			FJ3186
+FMA24461	BP8483	distal phalanx of right middle finger	右中指远节指骨	right	bone	hand	finger			FJ3196
+FMA23957	BP9065	distal phalanx of left ring finger	左环指远节指骨	left	bone	hand	finger		无名指远节指骨	FJ3187
+FMA24462	BP7961	distal phalanx of right ring finger	右环指远节指骨	right	bone	hand	finger		无名指远节指骨	FJ3197
+FMA23959	BP8799	distal phalanx of left little finger	左小指远节指骨	left	bone	hand	finger			FJ3184
+FMA24463	BP8637	distal phalanx of right little finger	右小指远节指骨	right	bone	hand	finger			FJ3194
+FMA37397	BP8737	abductor digiti minimi of left hand	左小指展肌	left	muscle	hand	finger	superficial		FJ1466M
+FMA37396	BP7569	abductor digiti minimi of right hand	右小指展肌	right	muscle	hand	finger	superficial		FJ1466
+FMA34683	BP9075	acromial part of left deltoid	左三角肌肩峰部	left	muscle	arm	shoulder	superficial		FJ1467M
+FMA34682	BP7571	acromial part of right deltoid	右三角肌肩峰部	right	muscle	arm	shoulder	superficial		FJ1467
+FMA34681	BP8259	clavicular part of left deltoid	左三角肌锁骨部	left	muscle	arm	shoulder	superficial		FJ1468M
+FMA34680	BP7573	clavicular part of right deltoid	右三角肌锁骨部	right	muscle	arm	shoulder	superficial		FJ1468
+FMA37399	BP8516	flexor digiti minimi brevis of left hand	左小指短屈肌	left	muscle	hand	finger	superficial		FJ1470M
+FMA37398	BP4858	flexor digiti minimi brevis of right hand	右小指短屈肌	right	muscle	hand	finger	superficial		FJ1470
+FMA40121	BP8058	flexor retinaculum of left wrist	左腕屈肌支持带	left	ligament	hand	wrist		腕横韧带	FJ1471M
+FMA40120	BP6527	flexor retinaculum of right wrist	右腕屈肌支持带	right	ligament	hand	wrist		腕横韧带	FJ1471
+FMA38508	BP7970	left extensor carpi ulnaris	左尺侧腕伸肌	left	muscle	arm	wrist	superficial		FJ1472M,FJ1517M
+FMA38507	BP4829	right extensor carpi ulnaris	右尺侧腕伸肌	right	muscle	arm	wrist	superficial		FJ1472,FJ1517
+FMA38618	BP8144	humeral head of left flexor carpi ulnaris	左尺侧腕屈肌肱头	left	muscle	arm	wrist	superficial		FJ1473M
+FMA38617	BP5570	humeral head of right flexor carpi ulnaris	右尺侧腕屈肌肱头	right	muscle	arm	wrist	superficial		FJ1473
+FMA38561	BP8015	humeral head of left pronator teres	左旋前圆肌肱头	left	muscle	arm	elbow	superficial		FJ1474M
+FMA38560	BP5568	humeral head of right pronator teres	右旋前圆肌肱头	right	muscle	arm	elbow	superficial		FJ1474
+FMA38471	BP8284	left flexor digitorum superficialis	左指浅屈肌	left	muscle	arm	wrist	deep		FJ1475M,FJ1499M
+FMA38470	BP4837	right flexor digitorum superficialis	右指浅屈肌	right	muscle	arm	wrist	deep		FJ1475,FJ1499
+FMA23708	BP8263	interosseous membrane of left forearm	左前臂骨间膜	left	membrane	arm	wrist			FJ1476M
+FMA23707	BP4651	interosseous membrane of right forearm	右前臂骨间膜	right	membrane	arm	wrist			FJ1476
+FMA37698	BP8525	lateral head of left triceps brachii	左肱三头肌外侧头	left	muscle	arm	elbow	superficial		FJ1477M
+FMA37697	BP5550	lateral head of right triceps brachii	右肱三头肌外侧头	right	muscle	arm	elbow	superficial		FJ1477
+FMA37687	BP8816	long head of left biceps brachii	左肱二头肌长头	left	muscle	arm	elbow	superficial		FJ1478M
+FMA37686	BP5566	long head of right biceps brachii	右肱二头肌长头	right	muscle	arm	elbow	superficial		FJ1478
+FMA37700	BP8344	long head of left triceps brachii	左肱三头肌长头	left	muscle	arm	elbow	superficial		FJ1479M
+FMA37699	BP5564	long head of right triceps brachii	右肱三头肌长头	right	muscle	arm	elbow	superficial		FJ1479
+FMA37696	BP8257	medial head of left triceps brachii	左肱三头肌内侧头	left	muscle	arm	elbow	deep		FJ1480M
+FMA37695	BP5562	medial head of right triceps brachii	右肱三头肌内侧头	right	muscle	arm	elbow	deep		FJ1480
+FMA46122	BP8248	oblique head of left adductor pollicis	左拇收肌斜头	left	muscle	hand	finger	deep		FJ1481M
+FMA46121	BP5560	oblique head of right adductor pollicis	右拇收肌斜头	right	muscle	hand	finger	deep		FJ1481
+FMA37401	BP8204	opponens digiti minimi of left hand	左小指对掌肌	left	muscle	hand	finger	deep		FJ1482M
+FMA37400	BP4860	opponens digiti minimi of right hand	右小指对掌肌	right	muscle	hand	finger	deep		FJ1482
+FMA37387	BP8706	left abductor pollicis brevis	左拇短展肌	left	muscle	hand	finger	superficial		FJ1483M
+FMA37386	BP4855	right abductor pollicis brevis	右拇短展肌	right	muscle	hand	finger	superficial		FJ1483
+FMA38517	BP9144	left abductor pollicis longus	左拇长展肌	left	muscle	arm	wrist	deep		FJ1484M
+FMA38516	BP4820	right abductor pollicis longus	右拇长展肌	right	muscle	arm	wrist	deep		FJ1484
+FMA37706	BP8962	left anconeus	左肘肌	left	muscle	arm	elbow	superficial		FJ1485M
+FMA37705	BP4802	right anconeus	右肘肌	right	muscle	arm	elbow	superficial		FJ1485
+FMA37669	BP8684	left brachialis	左肱肌	left	muscle	arm	elbow	deep		FJ1486M
+FMA37668	BP4807	right brachialis	右肱肌	right	muscle	arm	elbow	deep		FJ1486
+FMA38487	BP8244	left brachioradialis	左肱桡肌	left	muscle	arm	elbow	superficial		FJ1487M
+FMA38486	BP4833	right brachioradialis	右肱桡肌	right	muscle	arm	elbow	superficial		FJ1487
+FMA37666	BP9055	left coracobrachialis	左喙肱肌	left	muscle	arm	shoulder	deep		FJ1488M
+FMA37665	BP4805	right coracobrachialis	右喙肱肌	right	muscle	arm	shoulder	deep		FJ1488
+FMA38499	BP9287	left extensor carpi radialis brevis	左桡侧腕短伸肌	left	muscle	arm	wrist	superficial		FJ1489M
+FMA38498	BP4823	right extensor carpi radialis brevis	右桡侧腕短伸肌	right	muscle	arm	wrist	superficial		FJ1489
+FMA38496	BP9280	left extensor carpi radialis longus	左桡侧腕长伸肌	left	muscle	arm	wrist	superficial		FJ1490M
+FMA38495	BP4831	right extensor carpi radialis longus	右桡侧腕长伸肌	right	muscle	arm	wrist	superficial		FJ1490
+FMA38505	BP8489	left extensor digiti minimi	左小指伸肌	left	muscle	arm	wrist	superficial		FJ1491M
+FMA38504	BP4825	right extensor digiti minimi	右小指伸肌	right	muscle	arm	wrist	superficial		FJ1491
+FMA38502	BP8560	left extensor digitorum	左指伸肌	left	muscle	arm	wrist	superficial		FJ1492M
+FMA38501	BP4827	right extensor digitorum	右指伸肌	right	muscle	arm	wrist	superficial		FJ1492
+FMA38526	BP8779	left extensor indicis	左示指伸肌	left	muscle	arm	wrist	deep	食指伸肌	FJ1493M
+FMA38525	BP4812	right extensor indicis	右示指伸肌	right	muscle	arm	wrist	deep	食指伸肌	FJ1493
+FMA38520	BP9253	left extensor pollicis brevis	左拇短伸肌	left	muscle	arm	wrist	deep		FJ1494M
+FMA38519	BP4818	right extensor pollicis brevis	右拇短伸肌	right	muscle	arm	wrist	deep		FJ1494
+FMA38523	BP8191	left extensor pollicis longus	左拇长伸肌	left	muscle	arm	wrist	deep		FJ1495M
+FMA38522	BP4816	right extensor pollicis longus	右拇长伸肌	right	muscle	arm	wrist	deep		FJ1495
+FMA38461	BP8940	left flexor carpi radialis	左桡侧腕屈肌	left	muscle	arm	wrist	superficial		FJ1496M
+FMA38460	BP4841	right flexor carpi radialis	右桡侧腕屈肌	right	muscle	arm	wrist	superficial		FJ1496
+FMA38480	BP7826	left flexor digitorum profundus	左指深屈肌	left	muscle	arm	wrist	deep		FJ1497M
+FMA38479	BP4848	right flexor digitorum profundus	右指深屈肌	right	muscle	arm	wrist	deep		FJ1497
+FMA38484	BP9106	left flexor pollicis longus	左拇长屈肌	left	muscle	arm	wrist	deep		FJ1498M
+FMA38482	BP4844	right flexor pollicis longus	右拇长屈肌	right	muscle	arm	wrist	deep		FJ1498
+FMA32548	BP8965	left infraspinatus muscle	左冈下肌	left	muscle	arm	shoulder	deep		FJ1500M
+FMA32547	BP4797	right infraspinatus muscle	右冈下肌	right	muscle	arm	shoulder	deep		FJ1500
+FMA37391	BP8596	left opponens pollicis	左拇对掌肌	left	muscle	hand	finger	deep		FJ1501M
+FMA37390	BP4853	right opponens pollicis	右拇对掌肌	right	muscle	hand	finger	deep		FJ1501
+FMA38464	BP7781	left palmaris longus	左掌长肌	left	muscle	arm	wrist	superficial		FJ1502M
+FMA38463	BP4839	right palmaris longus	右掌长肌	right	muscle	arm	wrist	superficial		FJ1502
+FMA38455	BP7957	left pronator quadratus	左旋前方肌	left	muscle	arm	wrist	deep		FJ1503M
+FMA38454	BP4846	right pronator quadratus	右旋前方肌	right	muscle	arm	wrist	deep		FJ1503
+FMA13415	BP8214	left subscapularis	左肩胛下肌	left	muscle	arm	shoulder	deep		FJ1504M
+FMA13414	BP4795	right subscapularis	右肩胛下肌	right	muscle	arm	shoulder	deep		FJ1504
+FMA38514	BP8499	left supinator	左旋后肌	left	muscle	arm	elbow	deep		FJ1505M
+FMA38513	BP4814	right supinator	右旋后肌	right	muscle	arm	elbow	deep		FJ1505
+FMA32545	BP8376	left supraspinatus	左冈上肌	left	muscle	arm	shoulder	deep		FJ1506M
+FMA32544	BP4791	right supraspinatus	右冈上肌	right	muscle	arm	shoulder	deep		FJ1506
+FMA32552	BP8287	left teres major	左大圆肌	left	muscle	arm	shoulder	deep		FJ1507M
+FMA32551	BP4789	right teres major	右大圆肌	right	muscle	arm	shoulder	deep		FJ1507
+FMA32554	BP9197	left teres minor	左小圆肌	left	muscle	arm	shoulder	deep		FJ1508M
+FMA32553	BP4793	right teres minor	右小圆肌	right	muscle	arm	shoulder	deep		FJ1508
+FMA42405	BP8036	set of dorsal interossei of left hand	左手背侧骨间肌群	left	muscle	hand	finger	deep		FJ1509M
+FMA42404	BP6629	set of dorsal interossei of right hand	右手背侧骨间肌群	right	muscle	hand	finger	deep		FJ1509
+FMA42399	BP8053	set of lumbricals of left hand	左手蚓状肌群	left	muscle	hand	finger	deep		FJ1510M
+FMA42398	BP6633	set of lumbricals of right hand	右手蚓状肌群	right	muscle	hand	finger	deep		FJ1510
+FMA42403	BP8246	set of palmar interossei of left hand	左手掌侧骨间肌群	left	muscle	hand	finger	deep		FJ1511M
+FMA42402	BP6631	set of palmar interossei of right hand	右手掌侧骨间肌群	right	muscle	hand	finger	deep		FJ1511
+FMA37685	BP9153	short head of left biceps brachii	左肱二头肌短头	left	muscle	arm	elbow	superficial		FJ1512M
+FMA37684	BP5558	short head of right biceps brachii	右肱二头肌短头	right	muscle	arm	elbow	superficial		FJ1512
+FMA34685	BP8151	spinal part of left deltoid	左三角肌肩胛冈部	left	muscle	arm	shoulder	superficial		FJ1513M
+FMA34684	BP5607	spinal part of right deltoid	右三角肌肩胛冈部	right	muscle	arm	shoulder	superficial		FJ1513
+FMA65199	BP8722	superficial head of left flexor pollicis brevis	左拇短屈肌浅头	left	muscle	hand	finger	superficial		FJ1514M
+FMA65198	BP5556	superficial head of right flexor pollicis brevis	右拇短屈肌浅头	right	muscle	hand	finger	superficial		FJ1514
+FMA46124	BP8885	transverse head of left adductor pollicis	左拇收肌横头	left	muscle	hand	finger	deep		FJ1515M
+FMA46123	BP5543	transverse head of right adductor pollicis	右拇收肌横头	right	muscle	hand	finger	deep		FJ1515
+FMA38563	BP9043	ulnar head of left pronator teres	左旋前圆肌尺头	left	muscle	arm	elbow	deep		FJ1516M
+FMA38562	BP5552	ulnar head of right pronator teres	右旋前圆肌尺头	right	muscle	arm	elbow	deep		FJ1516
+FMA38620	BP8540	ulnar head of left flexor carpi ulnaris	左尺侧腕屈肌尺头	left	muscle	arm	wrist	superficial		FJ1518M
+FMA38619	BP5554	ulnar head of right flexor carpi ulnaris	右尺侧腕屈肌尺头	right	muscle	arm	wrist	superficial		FJ1518
+FMA23069	BP6326	acromial branch of left thoraco-acromial artery	左胸肩峰动脉肩峰支	left	vessel	arm	shoulder			FJ2211
+FMA23068	BP6325	acromial branch of right thoraco-acromial artery	右胸肩峰动脉肩峰支	right	vessel	arm	shoulder			FJ2263
+FMA22683	BP6343	left anterior circumflex humeral artery	左旋肱前动脉	left	vessel	arm	shoulder			FJ2212
+FMA22682	BP6342	right anterior circumflex humeral artery	右旋肱前动脉	right	vessel	arm	shoulder			FJ2264
+FMA77955	BP5954	left anterior circumflex humeral vein	左旋肱前静脉	left	vessel	arm	shoulder			FJ2213
+FMA77954	BP5953	right anterior circumflex humeral vein	右旋肱前静脉	right	vessel	arm	shoulder			FJ2265
+FMA22656	BP6024	left axillary artery	左腋动脉	left	vessel	arm	shoulder			FJ2216
+FMA22655	BP6023	right axillary artery	右腋动脉	right	vessel	arm	shoulder			FJ2268
+FMA13331	BP5957	left axillary vein	左腋静脉	left	vessel	arm	shoulder			FJ2217
+FMA13330	BP5956	right axillary vein	右腋静脉	right	vessel	arm	shoulder			FJ2269
+FMA23181	BP6245	left circumflex scapular artery	左旋肩胛动脉	left	vessel	arm	shoulder			FJ2221
+FMA23180	BP6244	right circumflex scapular artery	右旋肩胛动脉	right	vessel	arm	shoulder			FJ2273
+FMA77950	BP5941	left circumflex scapular vein	左旋肩胛静脉	left	vessel	arm	shoulder			FJ2222
+FMA77949	BP5940	right circumflex scapular vein	右旋肩胛静脉	right	vessel	arm	shoulder			FJ2274
+FMA23073	BP6322	deltoid branch of left thoraco-acromial artery	左胸肩峰动脉三角肌支	left	vessel	arm	shoulder			FJ2230
+FMA23072	BP6323	deltoid branch of right thoraco-acromial artery	右胸肩峰动脉三角肌支	right	vessel	arm	shoulder			FJ2282
+FMA10552	BP6212	left dorsal scapular artery	左肩胛背动脉	left	vessel	arm	shoulder			FJ2232
+FMA4057	BP6211	right dorsal scapular artery	右肩胛背动脉	right	vessel	arm	shoulder			FJ2284
+FMA71212	BP5917	left lateral thoracic vein	左胸外侧静脉	left	vessel	arm	shoulder			FJ2233
+FMA71211	BP5916	right lateral thoracic vein	右胸外侧静脉	right	vessel	arm	shoulder			FJ2285
+FMA22687	BP6238	left posterior circumflex humeral artery	左旋肱后动脉	left	vessel	arm	shoulder			FJ2239,FJ2240
+FMA22685	BP6237	right posterior circumflex humeral artery	右旋肱后动脉	right	vessel	arm	shoulder			FJ2291,FJ2292
+FMA22679	BP6291	left subscapular artery	左肩胛下动脉	left	vessel	arm	shoulder			FJ2246
+FMA22678	BP6290	right subscapular artery	右肩胛下动脉	right	vessel	arm	shoulder			FJ2298
+FMA23115	BP5914	left subscapular vein	左肩胛下静脉	left	vessel	arm	shoulder			FJ2247
+FMA23114	BP5913	right subscapular vein	右肩胛下静脉	right	vessel	arm	shoulder			FJ2299
+FMA50860	BP5910	left suprascapular vein	左肩胛上静脉	left	vessel	arm	shoulder			FJ2250
+FMA50859	BP5909	right suprascapular vein	右肩胛上静脉	right	vessel	arm	shoulder			FJ2302
+FMA10681	BP6202	left suprascapular artery	左肩胛上动脉	left	vessel	arm	shoulder			FJ2251
+FMA10698	BP6201	right suprascapular artery	右肩胛上动脉	right	vessel	arm	shoulder			FJ2303
+FMA66564	BP6425	trunk of left thoraco-acromial artery	左胸肩峰动脉干	left	vessel	arm	shoulder			FJ2252
+FMA66563	BP6424	trunk of right thoraco-acromial artery	右胸肩峰动脉干	right	vessel	arm	shoulder			FJ2304
+FMA66322	BP6242	left thoracodorsal artery	左胸背动脉	left	vessel	arm	shoulder			FJ2253
+FMA66321	BP6241	right thoracodorsal artery	右胸背动脉	right	vessel	arm	shoulder			FJ2305
+FMA71215	BP5938	left thoracodorsal vein	左胸背静脉	left	vessel	arm	shoulder			FJ2254
+FMA71214	BP5937	right thoracodorsal vein	右胸背静脉	right	vessel	arm	shoulder			FJ2306
+FMA23064	BP6320	pectoral branch of left thoraco-acromial artery	左胸肩峰动脉胸肌支	left	vessel	arm	shoulder			FJ2330
+FMA23063	BP6319	pectoral branch of right thoraco-acromial artery	右胸肩峰动脉胸肌支	right	vessel	arm	shoulder			FJ2361
+FMA23127	BP6273	radial collateral branch of left deep brachial artery	左肱深动脉桡侧副支	left	vessel	arm	elbow			FJ2261
+FMA23126	BP6272	radial collateral branch of right deep brachial artery	右肱深动脉桡侧副支	right	vessel	arm	elbow			FJ2262
+FMA22713	BP6281	left inferior ulnar collateral artery	左尺侧下副动脉	left	vessel	arm	elbow			FJ2215
+FMA22712	BP6282	right inferior ulnar collateral artery	右尺侧下副动脉	right	vessel	arm	elbow			FJ2267
+FMA22910	BP5951	left basilic vein	左贵要静脉	left	vessel	arm	elbow			FJ2218
+FMA22909	BP5950	right basilic vein	右贵要静脉	right	vessel	arm	elbow			FJ2270
+FMA22692	BP6021	left brachial artery	左肱动脉	left	vessel	arm	elbow			FJ2219
+FMA22691	BP6020	right brachial artery	右肱动脉	right	vessel	arm	elbow			FJ2271
+FMA13326	BP5944	left cephalic vein	左头静脉	left	vessel	arm	elbow			FJ2220
+FMA13325	BP5943	right cephalic vein	右头静脉	right	vessel	arm	elbow			FJ2272
+FMA22808	BP6312	left common interosseous artery	左骨间总动脉	left	vessel	arm	elbow			FJ2223
+FMA22807	BP6311	right common interosseous artery	右骨间总动脉	right	vessel	arm	elbow			FJ2275
+FMA22697	BP6285	left deep brachial artery	左肱深动脉	left	vessel	arm	elbow			FJ2225
+FMA22696	BP6284	right deep brachial artery	右肱深动脉	right	vessel	arm	elbow			FJ2277
+FMA22969	BP5935	left median antebrachial vein	左前臂正中静脉	left	vessel	arm	elbow			FJ2234
+FMA22968	BP5934	right median antebrachial vein	右前臂正中静脉	right	vessel	arm	elbow			FJ2286
+FMA22965	BP5932	left median cubital vein	左肘正中静脉	left	vessel	arm	elbow			FJ2235
+FMA22964	BP5931	right median cubital vein	右肘正中静脉	right	vessel	arm	elbow			FJ2287
+FMA22805	BP6302	left posterior ulnar recurrent artery	左尺侧返动脉后支	left	vessel	arm	elbow			FJ2241
+FMA22804	BP6303	right posterior ulnar recurrent artery	右尺侧返动脉后支	right	vessel	arm	elbow			FJ2293
+FMA22766	BP6226	left radial recurrent artery	左桡侧返动脉	left	vessel	arm	elbow			FJ2243
+FMA22764	BP6225	right radial recurrent artery	右桡侧返动脉	right	vessel	arm	elbow			FJ2295
+FMA268669	BP6295	left recurrent interosseous artery	左骨间返动脉	left	vessel	arm	elbow			FJ2245
+FMA268667	BP6296	right recurrent interosseous artery	右骨间返动脉	right	vessel	arm	elbow			FJ2297
+FMA22802	BP6306	left anterior ulnar recurrent artery	左尺侧返动脉前支	left	vessel	arm	elbow			FJ2259
+FMA22801	BP6305	right anterior ulnar recurrent artery	右尺侧返动脉前支	right	vessel	arm	elbow			FJ2311
+FMA22936	BP5948	left medial brachial vein	左肱内侧静脉	left	vessel	arm	elbow			FJ2313
+FMA22935	BP5947	right medial brachial vein	右肱内侧静脉	right	vessel	arm	elbow			FJ2341
+FMA23125	BP6275	middle collateral branch of left deep brachial artery	左肱深动脉中副支	left	vessel	arm	elbow			FJ2331
+FMA23124	BP6276	middle collateral branch of right deep brachial artery	右肱深动脉中副支	right	vessel	arm	elbow			FJ2362
+FMA22708	BP6279	left superior ulnar collateral artery	左尺侧上副动脉	left	vessel	arm	elbow			FJ2374
+FMA22707	BP6278	right superior ulnar collateral artery	右尺侧上副动脉	right	vessel	arm	elbow			FJ2373
+FMA22813	BP6299	left anterior interosseous artery	左骨间前动脉	left	vessel	arm	wrist			FJ2214
+FMA22812	BP6298	right anterior interosseous artery	右骨间前动脉	right	vessel	arm	wrist			FJ2266
+FMA22734	BP6336	left radial artery	左桡动脉	left	vessel	arm	wrist			FJ2242
+FMA22733	BP6335	right radial artery	右桡动脉	right	vessel	arm	wrist			FJ2294
+FMA22949	BP5928	left radial vein	左桡静脉	left	vessel	arm	wrist			FJ2244
+FMA22948	BP5927	right radial vein	右桡静脉	right	vessel	arm	wrist			FJ2296
+FMA22798	BP6316	left ulnar artery	左尺动脉	left	vessel	arm	wrist			FJ2258
+FMA22797	BP6315	right ulnar artery	右尺动脉	right	vessel	arm	wrist			FJ2310
+FMA22952	BP5921	left ulnar vein	左尺静脉	left	vessel	arm	wrist			FJ2260
+FMA22951	BP5920	right ulnar vein	右尺静脉	right	vessel	arm	wrist			FJ2312
+FMA22840	BP6604	left deep palmar arch	左掌深弓	left	vessel	hand	finger			FJ2227
+FMA22839	BP6603	right deep palmar arch	右掌深弓	right	vessel	hand	finger			FJ2279
+FMA62507	BP6661	dorsal venous network of left hand	左手背静脉网	left	vessel	hand	finger			FJ2228
+FMA62506	BP6662	dorsal venous network of right hand	右手背静脉网	right	vessel	hand	finger			FJ2280
+FMA22913	BP6614	left deep palmar venous arch	左掌深静脉弓	left	vessel	hand	finger			FJ2229
+FMA22912	BP6613	right deep palmar venous arch	右掌深静脉弓	right	vessel	hand	finger			FJ2281
+FMA22773	BP6229	dorsal carpal branch of left radial artery	左桡动脉腕背支	left	vessel	hand	finger			FJ2231
+FMA22772	BP6228	dorsal carpal branch of right radial artery	右桡动脉腕背支	right	vessel	hand	finger			FJ2283
+FMA22822	BP6309	left dorsal carpal branch of ulnar artery	左尺动脉腕背支	left	vessel	hand	finger			FJ2236
+FMA22821	BP6308	right dorsal carpal branch of ulnar artery	右尺动脉腕背支	right	vessel	hand	finger			FJ2288
+FMA22865	BP6132	left palmar metacarpal artery	左掌心动脉	left	vessel	hand	finger			FJ2237
+FMA22864	BP6131	right palmar metacarpal artery	右掌心动脉	right	vessel	hand	finger			FJ2289
+FMA22921	BP5925	left palmar metacarpal vein	左掌心静脉	left	vessel	hand	finger			FJ2238,FJ2320,FJ2323
+FMA22920	BP5924	right palmar metacarpal vein	右掌心静脉	right	vessel	hand	finger			FJ2290,FJ2350,FJ2353
+FMA22837	BP6607	left superficial palmar arterial arch	左掌浅弓	left	vessel	hand	finger			FJ2248
+FMA22835	BP6606	right superficial palmar arterial arch	右掌浅弓	right	vessel	hand	finger			FJ2300
+FMA22916	BP6611	left superficial palmar venous arch	左掌浅静脉弓	left	vessel	hand	finger			FJ2249
+FMA22915	BP6610	right superficial palmar venous arch	右掌浅静脉弓	right	vessel	hand	finger			FJ2301
+FMA22778	BP6232	left arteria radialis indicis	左示指桡侧动脉	left	vessel	hand	finger			FJ2314,FJ2332
+FMA22777	BP6231	right arteria radialis indicis	右示指桡侧动脉	right	vessel	hand	finger			FJ2342,FJ2363
+FMA85118	BP6100	left first common palmar digital artery	左第1指掌侧总动脉	left	vessel	hand	finger			FJ2315
+FMA22856	BP6099	right first common palmar digital artery	右第1指掌侧总动脉	right	vessel	hand	finger			FJ2343
+FMA85120	BP6110	left second common palmar digital artery	左第2指掌侧总动脉	left	vessel	hand	finger			FJ2316
+FMA85119	BP6109	right second common palmar digital artery	右第2指掌侧总动脉	right	vessel	hand	finger			FJ2344
+FMA85122	BP6113	left third common palmar digital artery	左第3指掌侧总动脉	left	vessel	hand	finger			FJ2317
+FMA85121	BP6112	right third common palmar digital artery	右第3指掌侧总动脉	right	vessel	hand	finger			FJ2345
+FMA85103	BP5992	proper palmar digital vein of left little finger	左小指掌侧固有静脉	left	vessel	hand	finger			FJ2319,FJ2321,FJ2329
+FMA85102	BP5991	proper palmar digital vein of right little finger	右小指掌侧固有静脉	right	vessel	hand	finger			FJ2349,FJ2351,FJ2360
+FMA85097	BP5995	proper palmar digital vein of left index finger	左示指掌侧固有静脉	left	vessel	hand	finger			FJ2324,FJ2325
+FMA85096	BP5994	proper palmar digital vein of right index finger	右示指掌侧固有静脉	right	vessel	hand	finger			FJ2354,FJ2355
+FMA85099	BP5986	proper palmar digital vein of left middle finger	左中指掌侧固有静脉	left	vessel	hand	finger			FJ2326,FJ2340
+FMA85098	BP5985	proper palmar digital vein of right middle finger	右中指掌侧固有静脉	right	vessel	hand	finger			FJ2356,FJ2357
+FMA85101	BP5989	proper palmar digital vein of left ring finger	左环指掌侧固有静脉	left	vessel	hand	finger			FJ2327,FJ2328
+FMA85100	BP5988	proper palmar digital vein of right ring finger	右环指掌侧固有静脉	right	vessel	hand	finger			FJ2358,FJ2359
+FMA23051	BP6104	medial proper palmar digital artery of left index finger	左示指内侧指掌侧固有动脉	left	vessel	hand	finger			FJ2333
+FMA23050	BP6103	medial proper palmar digital artery of right index finger	右示指内侧指掌侧固有动脉	right	vessel	hand	finger			FJ2364
+FMA22860	BP6107	lateral proper palmar digital artery of left middle finger	左中指外侧指掌侧固有动脉	left	vessel	hand	finger			FJ2334
+FMA22858	BP6106	lateral proper palmar digital artery of right middle finger	右中指外侧指掌侧固有动脉	right	vessel	hand	finger			FJ2365
+FMA85116	BP6126	lateral proper palmar digital artery of left ring finger	左环指外侧指掌侧固有动脉	left	vessel	hand	finger			FJ2335
+FMA85115	BP6125	lateral proper palmar digital artery of right ring finger	右环指外侧指掌侧固有动脉	right	vessel	hand	finger			FJ2366
+FMA85112	BP6128	medial proper palmar digital artery of right middle finger	右中指内侧指掌侧固有动脉	right	vessel	hand	finger			FJ2367
+FMA23055	BP6122	lateral proper palmar digital artery of left little finger	左小指外侧指掌侧固有动脉	left	vessel	hand	finger			FJ2336
+FMA23054	BP6121	lateral proper palmar digital artery of right little finger	右小指外侧指掌侧固有动脉	right	vessel	hand	finger			FJ2368
+FMA23052	BP6119	medial proper palmar digital artery of right ring finger	右环指内侧指掌侧固有动脉	right	vessel	hand	finger			FJ2369
+FMA85124	BP6116	left fourth common palmar digital artery	左第4指掌侧总动脉	left	vessel	hand	finger			FJ2337
+FMA85123	BP6115	right fourth common palmar digital artery	右第4指掌侧总动脉	right	vessel	hand	finger			FJ2370
+FMA22907	BP6235	left arteria princeps pollicis	左拇主要动脉	left	vessel	hand	finger			FJ2338,FJ2339
+FMA22905	BP6234	right arteria princeps pollicis	右拇主要动脉	right	vessel	hand	finger			FJ2371,FJ2372
+FMA70800	BP6651	set of dorsal metacarpal arteries	双侧掌背动脉群	both	vessel	hand	finger			FJ2347,FJ2348
+FMA22923	BP5996	common palmar digital vein	双侧指掌侧总静脉	both	vessel	hand	finger			FJ2322,FJ2352
+FMA70801	BP6647	set of dorsal digital arteries	双侧指背动脉群（仅手部）	both	vessel	hand	finger			FJ2093,FJ2197,FJ2318,FJ2346
