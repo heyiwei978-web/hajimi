@@ -304,7 +304,7 @@ export function publishAnatomy(directory) {
   const page = new URL('anatomy.html', directory);
   const html = readFileSync(page, 'utf8').replace('MANIFEST_URL', url)
     .replace('<!-- PROCEDURES -->', Object.entries(procedures).map(([id, entry]) =>
-      '<a class="ana-movie" href="/anatomy?procedure=' + id + '" aria-label="播放' + entry.title + '手术演示">' + entry.title + '</a>').join(''))
+      '<a class="ana-movie" href="/anatomy?procedure=' + id + '" aria-label="播放' + entry.title + '手术演示">' + entry.title + '演示</a>').join(''))
     .replace('SPL_URL', knee.url)
     .replace('CONTEXT_URL', context.url)
     .replace('LIMB_URL', context.limbUrl)

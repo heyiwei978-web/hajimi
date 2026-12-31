@@ -113,9 +113,12 @@ def pad(data, byte=b'\x00'):
     return data + byte * (-len(data) % 4)
 
 
-def encode_glb(meshes, credit=CREDIT, ambient=None):
-    # One named node and primitive per structure. Normals are recomputed by the
-    # viewer on the indexed triangles. Coordinates are already in glTF space.
+def encode_glb(meshes, credit=CREDIT, ambient=None, *, normals=None):
+    # One named node and primitive per structure. The viewer normally computes
+    # normals from the indexed triangles. Allow an explicit lighting normal
+    # for zero-thickness review sheets with cancelling face normals.
+    if normals:
+        check(set(normals) <= set(meshes), 'Unknown normal source')
     data = bytearray()
     views, accessors, nodes, objects = [], [], [], []
 
@@ -137,6 +140,11 @@ def encode_glb(meshes, credit=CREDIT, ambient=None):
         position = append(np.asarray(mesh.vertices, dtype='<f4'), True)
         indices = append(np.asarray(mesh.faces, dtype='<u2' if len(mesh.vertices) < 65535 else '<u4').reshape(-1), False)
         attributes = {'POSITION': position}
+        if normals and fma in normals:
+            values = np.asarray(normals[fma], dtype='<f4')
+            check(values.shape == (len(mesh.vertices), 3)
+                  and np.allclose(np.linalg.norm(values, axis=1), 1., rtol=1e-6), 'Invalid vertex normals')
+            attributes['NORMAL'] = append(values, True)
         if ambient and fma in ambient:
             shade = ambient[fma]
             check(len(shade) == len(mesh.vertices), 'Ambient attribute size')

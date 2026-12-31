@@ -52,18 +52,23 @@ def edges(m, distances, upper):
     return np.asarray(e[keep]), half[keep]
 
 
-def edge_gap(m, n):
-    a = np.sqrt(igl.point_mesh_squared_distance(m.vertices, n.vertices, n.faces)[0])
-    b = np.sqrt(igl.point_mesh_squared_distance(n.vertices, m.vertices, m.faces)[0])
-    d = min(a.min(), b.min())
+def closest_surfaces(m, n):
+    """For disjoint triangles, return distance and two ordered witnesses in mm."""
+    da, _, to_n = igl.point_mesh_squared_distance(m.vertices, n.vertices, n.faces)
+    db, _, to_m = igl.point_mesh_squared_distance(n.vertices, m.vertices, m.faces)
+    a, b = np.sqrt(da), np.sqrt(db)
+    im, jn = int(a.argmin()), int(b.argmin())
+    d = min(a[im], b[jn])
+    points = (m.vertices[im], to_n[im]) if d == a[im] else (to_m[jn], n.vertices[jn])
     if d == 0:
-        return 0.
+        return 0., points
     e, h = edges(m, a, d)
     f, g = edges(n, b, d)
-    if len(e) > len(f):
+    swapped = len(e) > len(f)
+    if swapped:
         e, f, h, g = f, e, g, h
     if not len(e):
-        return float(d)
+        return float(d), points
     centers = f.mean(1)
     tree = cKDTree(centers)
     radius = g.max()
@@ -82,8 +87,19 @@ def edge_gap(m, n):
         t = (np.cross(r, p)*normal).sum(1)
         ok = (s > 0) & (s < norm) & (t > 0) & (t < norm)
         if ok.any():
-            d = min(d, (np.abs((r[ok]*normal[ok]).sum(1)) / np.sqrt(norm[ok])).min())
-    return float(d)
+            ids = np.flatnonzero(ok)
+            distances = np.abs((r[ok]*normal[ok]).sum(1)) / np.sqrt(norm[ok])
+            best = int(distances.argmin())
+            if distances[best] < d:
+                d, z = distances[best], ids[best]
+                left = x[z, 0] + p[z] * (s[z] / norm[z])
+                right = y[z, 0] + q[z] * (t[z] / norm[z])
+                points = (right, left) if swapped else (left, right)
+    return float(d), points
+
+
+def edge_gap(m, n):
+    return closest_surfaces(m, n)[0]
 
 
 def distance(m, n):

@@ -7,6 +7,69 @@ let base;
 before(async () => { ({base} = await startSite()); });
 after(stopSite);
 
+async function switchAtlas(page, view) {
+  await page.click('#viewPicker');
+  await page.locator('#viewMenu [data-view="' + view + '"]').click();
+  await page.locator('#viewMenu').waitFor({state:'hidden'});
+}
+
+test('图谱选择按部位分组，键盘和触屏可返回当前模型，图层按需展开', async () => {
+  for (const width of [320, 390, 976, 1366]) {
+    const touch = width < 500;
+    const {page, context, errors} = await pageFor(width, {
+      isMobile: touch, hasTouch: touch, viewport: {width, height: width === 320 ? 667 : 844}
+    });
+    try {
+      await page.goto(base + '/anatomy?atlas=mri');
+      await page.locator('#volume').waitFor();
+      const trigger = page.getByRole('button', {name:'切换图谱，当前为左膝 MRI 原分割'});
+      const menu = page.getByRole('dialog', {name:'切换图谱'});
+      const layerPicker = page.locator('#layerPicker');
+      assert.ok(await trigger.isVisible());
+      assert.ok(await menu.isHidden());
+      assert.equal(await page.locator('.ana-views button:visible').count(), 1);
+      assert.ok(await page.locator('.ana-movie').isVisible());
+      assert.ok(await page.locator('#layers').isHidden());
+      assert.equal(await layerPicker.getAttribute('aria-expanded'), 'false');
+      const part = await page.textContent('#partName');
+      if (touch) await trigger.tap();
+      else await trigger.press('Enter');
+      await menu.waitFor();
+      assert.deepEqual(await menu.locator('section h3').allTextContents(), ['全身', '下肢', '膝关节']);
+      assert.equal(await menu.locator('[aria-pressed=true]').count(), 1);
+      assert.ok(await menu.locator('#mri:focus').isVisible());
+      assert.ok(await menu.evaluate(el => el.scrollWidth <= el.clientWidth));
+      if (touch) await page.getByRole('button', {name:'关闭图谱选择'}).tap();
+      else await page.keyboard.press('Escape');
+      await menu.waitFor({state:'hidden'});
+      assert.ok(await trigger.evaluate(el => document.activeElement === el));
+      assert.equal(await page.textContent('#partName'), part);
+      await layerPicker.click();
+      assert.equal(await layerPicker.getAttribute('aria-expanded'), 'true');
+      if (touch) {
+        const bottom = await page.locator('.site-nav').evaluate(nav => nav.getBoundingClientRect().top);
+        assert.ok(await page.locator('#layers').evaluate((el, limit) => el.getBoundingClientRect().bottom <= limit, bottom));
+      }
+      const layers = page.locator('#layers button:visible');
+      const count = await layers.count();
+      assert.ok(count > 3);
+      assert.equal(await page.textContent('#layerCount'), count + '/' + count);
+      await page.click('#ligament');
+      await page.locator('#volume').waitFor();
+      assert.equal(await page.textContent('#layerCount'), (count - 1) + '/' + count);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await layerPicker.click();
+      assert.ok(await page.locator('#layers').isHidden());
+      await switchAtlas(page, 'left');
+      assert.equal(await page.textContent('#currentView'), '左膝骨肌');
+      assert.ok(await layerPicker.isHidden());
+      assert.ok(await page.locator('#muscle').isVisible());
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
 test('学习 → 骨科解剖：独立加载、左右切换、目录与只读分型链接', async () => {
   for (const width of [390, 1366]) {
     const {page, context, errors} = await pageFor(width, {hasTouch: width === 390});
@@ -19,7 +82,7 @@ test('学习 → 骨科解剖：独立加载、左右切换、目录与只读分
       await page.locator('#parts button').first().waitFor();
       assert.equal(await page.locator('.site-nav [aria-current]').getAttribute('href'), '/study');
       assert.equal(await page.locator('#fma').textContent(), 'SPL98');
-      await page.locator('[data-view="right"]').click();
+      await switchAtlas(page, 'right');
       assert.equal(await page.locator('#fma').textContent(), 'FMA24486');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (width === 390) {
@@ -29,10 +92,11 @@ test('学习 → 骨科解剖：独立加载、左右切换、目录与只读分
       }
       assert.equal(await page.locator('#elements').textContent(), 'FMA24486.obj');
       await page.locator('#lite').click();
-      await page.locator('[data-view="left"]').click();
+      await switchAtlas(page, 'left');
       assert.equal(await page.locator('#representation').textContent(), 'BP8378');
       await page.fill('#filter', '右股骨');
       await page.locator('[data-id="FMA24474"]').click();
+      assert.equal(await page.textContent('#currentView'), '右膝骨肌');
       assert.equal(await page.locator('#representation').textContent(), 'BP8920');
       await page.fill('#filter', 'TIBIA');
       await page.locator('[data-id="FMA24478"]').click();
@@ -66,7 +130,7 @@ test('骨科解剖：双侧髌骨源元素、画布点选、肌肉分层与可�
       assert.equal(models.length, 1);
       assert.match(models[0], /right-bone/);
       for (const [view, femur, id, fj] of [['right','FMA24474','FMA24486','FJ3381'], ['left','FMA24475','FMA24487','FJ3275']]) {
-        await page.locator('[data-view="' + view + '"]').click();
+        await switchAtlas(page, view);
         await ready();
         const entry = manifest.parts.find(p => p.id === id);
         const [min, max] = entry.sources[0].bounds;
@@ -103,7 +167,7 @@ test('骨科解剖：双侧髌骨源元素、画布点选、肌肉分层与可�
         await ready();
         assert.equal(await page.locator('#alphaValue').textContent(), '100%');
       }
-      await page.locator('[data-view="body"]').click();
+      await switchAtlas(page, 'body');
       await ready();
       assert.match(models.at(-1), /body-bone/);
       const body = manifest.models.body;
@@ -165,7 +229,7 @@ test('骨科解剖：3.0 按需加载，两层都开启时可以点选双侧髌�
       assert.equal(requests.length, 1);
       assert.match(requests[0], /detail-right-bone/);
       for (const side of ['right', 'left']) {
-        await page.locator('[data-view="' + side + '"]').click();
+        await switchAtlas(page, side);
         await ready();
         const part = key => data.parts.find(p => p.side === side && p.key === key);
         const patella = part('patella');
@@ -203,7 +267,7 @@ test('骨科解剖：3.0 按需加载，两层都开启时可以点选双侧髌�
           assert.doesNotMatch(await page.locator('#stageStatus').textContent(), /局部裁切/);
         }
       }
-      await page.locator('[data-view="body"]').click();
+      await switchAtlas(page, 'body');
       await ready();
       assert.ok(await page.locator('#quality').isHidden());
       assert.match(await page.locator('#dataset').textContent(), /4\.0/);
@@ -264,7 +328,7 @@ test('骨科解剖：标注可见性、筋膜独立来源、三层透视选骨�
         ['right', '右', 'FMA58776', 'FJ1423', 'FMA24474', 'FMA24486'],
         ['left', '左', 'FMA58777', 'FJ1423M', 'FMA24475', 'FMA24487']
       ]) {
-        await page.locator('[data-view="' + side + '"]').click();
+        await switchAtlas(page, side);
         await ready();
         await marker.waitFor({state: 'visible'});
         assert.equal(await marker.locator('text').textContent(), name + '髌骨');
@@ -408,10 +472,11 @@ test('骨科解剖：学习入口打开整膝，按层剥离、同位切换源�
       await page.locator('#restore').click();
       await ready();
       assert.equal(await page.locator('#slice').isVisible(), false);
+      await page.click('#layerPicker');
       await page.locator('#ligament').click();
       await ready();
       assert.equal(await page.locator('#ligament').getAttribute('aria-pressed'), 'false');
-      await page.locator('[data-view="body"]').click();
+      await switchAtlas(page, 'body');
       await ready();
       assert.equal(await page.locator('#preset').isVisible(), false);
       assert.equal(await page.locator('#parts [data-id^="SPL"]').count(), 0);
@@ -436,7 +501,7 @@ test('骨科解剖：整膝原始面失败时保留轻量版，可重试或切�
     await page.locator('#fine').click();
     await page.locator('#volume').waitFor();
     assert.equal(await page.locator('#fine').getAttribute('aria-pressed'), 'true');
-    await page.locator('[data-view="left"]').click();
+    await switchAtlas(page, 'left');
     await page.locator('#volume').waitFor();
     assert.equal(await page.locator('#fma').textContent(), 'FMA24487');
     assert.deepEqual(errors, []);
@@ -477,7 +542,7 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     await ready();
     assert.equal(await page.locator('#parts button').count(), 48);
     assert.ok(files.every(u => u.includes('anatomy-spl-mobile-')));
-    await page.locator('[data-view="spl"]').click();
+    await switchAtlas(page, 'spl');
     await ready();
     await page.fill('#filter', '股四头肌腱');
     await page.locator('[data-id="EDQT"]').click();
@@ -498,7 +563,7 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     assert.equal(await page.locator('#parts [data-id^="ED"]').count(), 0);
     assert.equal(files.filter(url => url.includes('teaching-')).length, 1);
     assert.equal(files.filter(url => url.includes('um-context')).length, 0);
-    await page.locator('[data-view="context"]').click();
+    await switchAtlas(page, 'context');
     await ready();
     assert.equal(await page.locator('#parts button').count(), 32);
     assert.equal(await page.locator('#parts [data-id^="UM"]').count(), 32);
@@ -507,7 +572,7 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     await ready();
     assert.equal(await page.locator('#partName').textContent(), '股二头肌短头');
     assert.equal(files.filter(url => url.includes('um-leg')).length, 0);
-    await page.locator('[data-view="leg"]').click();
+    await switchAtlas(page, 'leg');
     await ready();
     assert.equal(await page.locator('#parts [data-id^="UM"]').count(), 66);
     assert.equal(await page.locator('#parts button').count(), 260);
@@ -536,6 +601,7 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
       assert.equal(await page.locator('#partName').textContent(), name);
       assert.match(await page.locator('#representation').textContent(), /非分割/);
     }
+    await page.click('#layerPicker');
     assert.ok(await page.locator('#sheath').isVisible());
     for (const [query, id, angle] of [['ATFL','LGATF','lateral'], ['胫骨前肌腱鞘','SHTA','front'], ['小趾趾背神经','NRX5','dorsal']]) {
       await page.fill('#filter', query);
@@ -599,10 +665,10 @@ test('骨科解剖：教学重建与原始分割互斥，表面标志和独立�
     assert.equal(files.filter(url => url.includes('um-leg')).length, 1);
     assert.equal(files.filter(url => url.includes('um-support')).length, 1);
     assert.equal(files.filter(url => url.includes('um-routes')).length, 1);
-    await page.locator('[data-view="context"]').click();
+    await switchAtlas(page, 'context');
     await ready();
     assert.equal(await page.locator('#parts button').count(), 32);
-    await page.locator('#mri').click();
+    await switchAtlas(page, 'mri');
     await ready();
     assert.equal(await page.locator('#parts button').count(), 48);
     assert.deepEqual(errors, []);
@@ -647,6 +713,7 @@ test('骨科解剖：点选描边独立于标注，皮肤可剥离且失败时�
     assert.match(await page.locator('#modelInfo').textContent(), /皮肤层加载失败/);
     assert.equal(await page.locator('#fine').getAttribute('aria-pressed'), 'true');
     await page.unroute(pattern);
+    await page.click('#layerPicker');
     await page.click('#skin');
     await ready();
     await page.click('#labels');
@@ -737,7 +804,7 @@ test('骨科解剖：教学方位、关节间隙和血管变异仅在教学层�
     await page.selectOption('#preset', 'section');
     await ready();
     assert.equal(await guides.count(), 0);
-    await page.click('#mri');
+    await switchAtlas(page, 'mri');
     await ready();
     assert.equal(await page.locator('#parts button').count(), 48);
     assert.equal(await guides.count(), 0);
@@ -776,10 +843,10 @@ test('骨科解剖：教学材质与图层纯色同位切换，展开和原分�
     await page.selectOption('#preset', 'section');
     await ready();
     assert.ok(await finish.isHidden());
-    await page.click('#mri');
+    await switchAtlas(page, 'mri');
     await ready();
     assert.ok(await finish.isHidden());
-    await page.locator('[data-view="context"]').click();
+    await switchAtlas(page, 'context');
     await ready();
     assert.ok(await finish.isVisible());
     assert.deepEqual(errors, []);
@@ -796,7 +863,7 @@ test('骨科解剖：补建文件不可用只显示 MRI，恢复教学版后可�
     assert.equal(await page.locator('#parts button').count(), 48);
     assert.match(await page.locator('#modelInfo').textContent(), /补建加载失败/);
     await page.unroute(match);
-    await page.locator('[data-view="spl"]').click();
+    await switchAtlas(page, 'spl');
     await page.locator('#volume').waitFor();
     assert.equal(await page.locator('#parts [data-id^="ED"]').count(), 42);
     assert.deepEqual(errors, []);
@@ -835,7 +902,7 @@ test('左下肢镜像保留侧别、点选与源面，切换右侧不下载另�
     assert.equal(await page.locator('[data-id="L-UM1"]').count(), 1);
     await page.click('#fine');
     await ready();
-    await page.click('[data-view="leg"]');
+    await switchAtlas(page, 'leg');
     await ready();
     assert.equal(await page.textContent('#fma'), 'UM17');
     assert.equal(await page.locator('[data-id="UM1"]').count(), 1);
@@ -862,12 +929,18 @@ test('分区模型无网络时保留双语目录，不影响右腿教学或全�
     assert.ok(await page.locator('#bodyBar').isHidden());
     const file = path.join(root,'content/anatomy/body/manifest.json');
     if (!fs.existsSync(file)) {
+      await page.click('#viewPicker');
       assert.ok(await page.locator('#wholeAtlas').isHidden());
       return;
     }
-    await page.click('#wholeAtlas');
+    await switchAtlas(page, 'whole');
     await page.locator('#openBundle').waitFor({state:'visible'});
     await page.waitForFunction(() => document.querySelector('#modelInfo').textContent.includes('目录仍可'));
+    assert.equal(await page.textContent('#currentView'), '全身分层');
+    await page.click('#viewPicker');
+    assert.ok(await page.locator('#wholeAtlas[aria-pressed=true]').isVisible());
+    await page.keyboard.press('Escape');
+    assert.ok(await page.locator('#viewMenu').isHidden());
     const model = JSON.parse(fs.readFileSync(file));
     assert.ok(hashes.size > 0 && hashes.size < model.models.length);
     assert.ok([...hashes].every(hash => model.models.some(p => p.region === 'pelvis' && p.sha256 === hash)));
@@ -949,8 +1022,9 @@ test('分区模型无网络时保留双语目录，不影响右腿教学或全�
       assert.ok(await page.locator('#contactBar').isHidden());
       assert.ok(await page.locator('#bodyDepth').isVisible());
     }
-    await page.click('[data-view="body"]');
-    await page.locator('[data-view="body"][aria-pressed="true"]').waitFor();
+    await switchAtlas(page, 'body');
+    await page.locator('#viewPicker[data-current="body"]').waitFor();
+    assert.equal(await page.getAttribute('[data-view="body"]','aria-pressed'),'true');
     assert.deepEqual(errors,[]);
   } finally { await context.close(); }
 });

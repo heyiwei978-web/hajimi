@@ -38,7 +38,7 @@ def table(region, root=ROOT):
         return list(csv.DictReader(src, delimiter="\t"))
 
 
-def load(source, archive, regions):
+def load(source, archive, regions, *, selection_root=ROOT, component_sources=None):
     # A real build must still supply the source hold list. Imports for
     # geometry tests on the code-only branch do not require medical data.
     held = json.loads((ROOT / "hold.json").read_text(encoding="utf-8"))
@@ -56,7 +56,7 @@ def load(source, archive, regions):
     deferred = defaultdict(set)
     with zipfile.ZipFile(archive) as z:
         for region in regions:
-            for record in table(region):
+            for record in table(region, selection_root):
                 k = record["id"]
                 if not record["zh"] or k in parts or idx[k] != (record["representation"], record["en"]):
                     raise ValueError("Duplicate, unnamed or changed concept " + k)
@@ -154,6 +154,13 @@ def load(source, archive, regions):
                         if (record["layer"] != "organ" or record["region"] != "heart"
                                 or record["side"] != "right" or cardiac.get(fj) != k):
                             raise ValueError("Contralateral element: " + fj)
+                    if component_sources is not None:
+                        if fields.get("English name", "").casefold() != record["en"].casefold():
+                            raise ValueError("Unmatched supplemental source label " + fj)
+                        if fj in component_sources:
+                            raise ValueError("Repeated output element " + fj)
+                        points = obj.vertices[:, [0, 2, 1]] * [1, 1, -1]
+                        component_sources[fj] = mesh((points/1000).astype("<f4").astype(float)*1000, obj.faces)
                     pieces.append(obj)
                 if not pieces or not any(s["concept"] == k and s["headerVersion"] == "4.0" for s in sources):
                     raise ValueError("No verified elements in " + k)
