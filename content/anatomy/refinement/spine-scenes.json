@@ -1,0 +1,115 @@
+[
+  {
+    "id": "spine-column",
+    "zh": "脊柱与脊髓全景",
+    "parts": [
+      "BP43-FJ3176",
+      "BP43-FJ3177",
+      "BP43-FJ3161",
+      "BP43-FJ3164",
+      "BP43-FJ3167",
+      "BP43-FJ3170",
+      "BP43-FJ3172",
+      "BP43-FJ3158",
+      "BP43-FJ3160",
+      "BP43-FJ3163",
+      "BP43-FJ3166",
+      "BP43-FJ3169",
+      "BP43-FJ3171",
+      "BP43-FJ3173",
+      "BP43-FJ3174",
+      "BP43-FJ3175",
+      "BP43-FJ3154",
+      "BP43-FJ3155",
+      "BP43-FJ3156",
+      "BP43-FJ3157",
+      "BP43-FJ3159",
+      "BP43-FJ3162",
+      "BP43-FJ3165",
+      "BP43-FJ3168",
+      "BP43-FJ3393",
+      "BP43-FJ4426",
+      "BP43-FJ4425"
+    ],
+    "orientation": "back",
+    "bone": 28,
+    "note": "按同一版来源展示颈、胸、腰椎和一份骶骨。两片神经组织可与原面切换。骶骨交集较大，待医学审核。",
+    "review": "pending"
+  },
+  {
+    "id": "spine-lumbar",
+    "zh": "腰椎与马尾",
+    "parts": [
+      "BP43-FJ3157",
+      "BP43-FJ3159",
+      "BP43-FJ3162",
+      "BP43-FJ3165",
+      "BP43-FJ3168",
+      "BP43-FJ4425"
+    ],
+    "orientation": "lateral",
+    "bone": 27,
+    "note": "逐层平移保留横截面的整体形状。第 2 至第 5 腰椎分别提供原位测量。",
+    "review": "pending"
+  },
+  {
+    "id": "spine-cervical",
+    "zh": "颈髓与左侧神经",
+    "parts": [
+      "BP43-FJ3176",
+      "BP43-FJ3177",
+      "BP43-FJ3161",
+      "BP43-FJ3164",
+      "BP43-FJ3167",
+      "BP43-FJ3170",
+      "BP43-FJ3172",
+      "BP43-FJ3158",
+      "BP43-FJ3160",
+      "BP43-FJ4426",
+      "BP43-FJ4260",
+      "BP43-FJ4261",
+      "BP43-FJ4262",
+      "BP43-FJ4263",
+      "BP43-FJ4264",
+      "BP43-FJ4265",
+      "BP43-FJ4266",
+      "BP43-FJ4267",
+      "BP43-FJ4245",
+      "BP43-FJ4248"
+    ],
+    "orientation": "back",
+    "bone": 23,
+    "note": "仅显示有源片的左侧颈神经和两段胸神经。第 5 颈椎的交会保留。",
+    "review": "pending"
+  },
+  {
+    "id": "spine-medulla",
+    "zh": "延髓与脊髓中央管",
+    "parts": [
+      "BP43-FJ3309",
+      "BP43-FJ3176",
+      "BP43-FJ3177",
+      "BP43-FJ4426",
+      "BP43-FJ1737",
+      "BP43-FJ1769",
+      "BP43-FJ1831"
+    ],
+    "orientation": "quarter",
+    "bone": 18,
+    "note": "延髓保留两份不同的原始表面。中央管仅有局部，不能据此推断全程。",
+    "review": "pending"
+  },
+  {
+    "id": "spine-sacral",
+    "zh": "马尾与骶骨",
+    "parts": [
+      "BP43-FJ3168",
+      "BP43-FJ3393",
+      "BP43-FJ4425"
+    ],
+    "orientation": "quarter",
+    "bone": 33,
+    "note": "原片 FJ3393 的大范围交集保留。另一份骶骨仅在单独的交会对照中展示。",
+    "review": "pending"
+  }
+]

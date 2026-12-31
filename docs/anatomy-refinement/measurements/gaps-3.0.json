@@ -1,0 +1,2729 @@
+{
+  "edition": "3.0",
+  "manifest": "908504ce33f21b90cb3cc5d95e310e78d955b52c1f89722cd9360e455b094156",
+  "archive": "4d9459548a723f528df26df62e7debf5dc24c58d983dc4f1889e02117dad2ded",
+  "anchors": "53da51717e9e569b2c151d25639e32f9c3c4c42aabd1be832c7ed77172bd39e4",
+  "candidates": "430f4ab5896df38246bce629dbc968c5b59374f3c3b7d7e09c8777dbe5e403d1",
+  "excludedLayers": [
+    "skin"
+  ],
+  "inputs": {
+    "BP3-FMA10014": [
+      {
+        "element": "FMA10014",
+        "sha256": "3a5ccfbb1d425d3720ecf8b5112e9cfd4b3491eb56f933de7b155d1fef527f37",
+        "triangles": 11286,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA10037": [
+      {
+        "element": "FMA10037",
+        "sha256": "cc9580e54b5109463cd2881eac12986ddfd86808da6c247782b898c7b4bf2968",
+        "triangles": 11928,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA10059": [
+      {
+        "element": "FMA10059",
+        "sha256": "ddd22669bb4adb68d4afe1d3c25ed18003cfcfe055b4924a6f27b18ec996cc94",
+        "triangles": 5652,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA10081": [
+      {
+        "element": "FMA10081",
+        "sha256": "39d7ce14b061c919d03bff01cf5c1af173c917d485f3331d537eff414080a8ad",
+        "triangles": 6038,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA12525": [
+      {
+        "element": "FMA12525",
+        "sha256": "df4ee430b3857375adaadc094fa520e57979cf799a1129a3402d73c478de9dda",
+        "triangles": 5222,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA13381": [
+      {
+        "element": "FMA13381",
+        "sha256": "c02b3dd961e8d62177166b37ac3c05874e7e95bb0804bf610bfc36544762552c",
+        "triangles": 48254,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA13382": [
+      {
+        "element": "FMA13382",
+        "sha256": "b97304ab4e764715e8110ed466635a648ce4a800455a2f58a84ef78bf32ee6ec",
+        "triangles": 48398,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA13383": [
+      {
+        "element": "FMA13383",
+        "sha256": "0c51e14941e50446d4e67698163c83201c9ed7dcc46e440004825e1cf657e6fc",
+        "triangles": 15092,
+        "degenerate": 0,
+        "duplicate": 8
+      }
+    ],
+    "BP3-FMA13384": [
+      {
+        "element": "FMA13384",
+        "sha256": "47a6fb9ad997aaa39975de011868e78c47dffb55bfddc2179925960f44cd3b08",
+        "triangles": 15062,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA16586": [
+      {
+        "element": "FMA16586",
+        "sha256": "cbc4f7f5c773dcd76165aabac13cb71cc3dcf2784efb9c16ba77ed32a5576799",
+        "triangles": 9716,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA16587": [
+      {
+        "element": "FMA16587",
+        "sha256": "b054c18c61f4833199b6df5a58b6505396f74e1ea68927d403c5c44a22ea2fb7",
+        "triangles": 9470,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA22878": [
+      {
+        "element": "FMA22878",
+        "sha256": "f4151cc058ecd343b8d4d14c0009547210c28bc2c63fff4edf16e3839745c4e7",
+        "triangles": 73986,
+        "degenerate": 0,
+        "duplicate": 46
+      }
+    ],
+    "BP3-FMA22879": [
+      {
+        "element": "FMA22879",
+        "sha256": "5498fc0ba0b89b01276318492ae9f23b3699ec6796da8610368e68c8dbf66f5f",
+        "triangles": 71104,
+        "degenerate": 0,
+        "duplicate": 15
+      }
+    ],
+    "BP3-FMA33581": [
+      {
+        "element": "FMA33581",
+        "sha256": "19b84338592750158841c1eda3c6d8eed6a56f5d43dabd17a870474aba18f7c2",
+        "triangles": 69632,
+        "degenerate": 0,
+        "duplicate": 19
+      }
+    ],
+    "BP3-FMA33583": [
+      {
+        "element": "FMA33583",
+        "sha256": "322e6371e6136a77072eb46a2a5ae9f195b282456142d0a38431e50a9f82069e",
+        "triangles": 68048,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA9165": [
+      {
+        "element": "FMA9165",
+        "sha256": "c576555f6746c643c396ef8e89fa5f6ad1d26d145f9cbb2a5e20e2498d7f8fd1",
+        "triangles": 5614,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA9248": [
+      {
+        "element": "FMA9248",
+        "sha256": "657e4868c5094d15c6a747886664d208e5670921995f79fb5908b77cdf2260e7",
+        "triangles": 8930,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA9922": [
+      {
+        "element": "FMA9922",
+        "sha256": "24a4af52d2562ca954475aacdc27ff0b443283f964e0f6a67dda056d31dc3aa7",
+        "triangles": 9834,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA9945": [
+      {
+        "element": "FMA9945",
+        "sha256": "93abbb75494c04072d74963d297beed9d413e4b9d43df221f45399bba350cffb",
+        "triangles": 4896,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA9968": [
+      {
+        "element": "FMA9968",
+        "sha256": "4ab1b447e42653f6aadd5a18c3101eabb41b1488f7788493d241c4a3e3489c73",
+        "triangles": 10740,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "BP3-FMA9991": [
+      {
+        "element": "FMA9991",
+        "sha256": "c11d1e077c38374345d29173840f3e4749dca5424046637b613bf028b2f24af8",
+        "triangles": 5206,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9922",
+      "obj": {
+        "hits": 0,
+        "distance": 9.108103,
+        "points": [
+          [
+            30.856423,
+            1308.370007,
+            6.546049
+          ],
+          [
+            29.1077,
+            1305.21,
+            14.9075
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 9.108123,
+        "points": [
+          [
+            30.856443,
+            1308.370034,
+            6.546044
+          ],
+          [
+            29.107699,
+            1305.209994,
+            14.9075
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA22758",
+            "cuts": [
+              6.313935
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 9.108123,
+        "points": [
+          [
+            30.856443,
+            1308.370034,
+            6.546044
+          ],
+          [
+            29.107699,
+            1305.209994,
+            14.9075
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA22758",
+            "cuts": [
+              6.313935,
+              9.043189
+            ],
+            "intervals": [
+              [
+                6.313935,
+                9.043189
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 9.108123,
+        "points": [
+          [
+            30.856443,
+            1308.370034,
+            6.546044
+          ],
+          [
+            29.107699,
+            1305.209994,
+            14.9075
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA22758",
+            "cuts": [
+              6.313935,
+              9.043189
+            ],
+            "intervals": [
+              [
+                6.313935,
+                9.043189
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA13384",
+      "b": "BP3-FMA9165",
+      "obj": {
+        "hits": 0,
+        "distance": 7.66311,
+        "points": [
+          [
+            2.945,
+            1378.0,
+            14.6578
+          ],
+          [
+            -0.814363,
+            1373.524054,
+            19.613238
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 7.663133,
+        "points": [
+          [
+            2.945,
+            1378.000021,
+            14.6578
+          ],
+          [
+            -0.814197,
+            1373.52419,
+            19.613503
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13382",
+            "cuts": [
+              6.101173
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA33584",
+            "cuts": [
+              2.946502
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 7.663133,
+        "points": [
+          [
+            2.945,
+            1378.000021,
+            14.6578
+          ],
+          [
+            -0.814197,
+            1373.52419,
+            19.613503
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13382",
+            "cuts": [
+              0.054687,
+              6.101173
+            ],
+            "intervals": [
+              [
+                0.054687,
+                6.101173
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 7.663133,
+        "points": [
+          [
+            2.945,
+            1378.000021,
+            14.6578
+          ],
+          [
+            -0.814197,
+            1373.52419,
+            19.613503
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13382",
+            "cuts": [
+              0.054687,
+              6.101173
+            ],
+            "intervals": [
+              [
+                0.054687,
+                6.101173
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9248",
+      "obj": {
+        "hits": 0,
+        "distance": 2.859788,
+        "points": [
+          [
+            0.833659,
+            1304.27,
+            -2.13696
+          ],
+          [
+            -0.66048,
+            1304.307643,
+            0.301178
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 2.859787,
+        "points": [
+          [
+            0.833659,
+            1304.270029,
+            -2.13696
+          ],
+          [
+            -0.660476,
+            1304.307675,
+            0.30118
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13382",
+            "cuts": [
+              1.753753
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 3.747381,
+        "points": [
+          [
+            0.67586,
+            1303.897858,
+            -3.231136
+          ],
+          [
+            -0.899962,
+            1304.19004,
+            0.156235
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13381",
+            "cuts": [
+              2.911071,
+              3.683167
+            ],
+            "intervals": [
+              [
+                2.911071,
+                3.683167
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13382",
+            "cuts": [
+              0.096591,
+              1.962776
+            ],
+            "intervals": [
+              [
+                0.096591,
+                1.962776
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 2.859787,
+        "points": [
+          [
+            0.833659,
+            1304.270029,
+            -2.13696
+          ],
+          [
+            -0.660476,
+            1304.307675,
+            0.30118
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13382",
+            "cuts": [
+              0.011807,
+              1.753753
+            ],
+            "intervals": [
+              [
+                0.011807,
+                1.753753
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9922",
+      "obj": {
+        "hits": 0,
+        "distance": 5.083642,
+        "points": [
+          [
+            1.77966,
+            1273.37,
+            -3.72071
+          ],
+          [
+            0.283392,
+            1273.387061,
+            1.137716
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 5.083642,
+        "points": [
+          [
+            1.77966,
+            1273.370028,
+            -3.72071
+          ],
+          [
+            0.283395,
+            1273.387087,
+            1.137717
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 5.083642,
+        "points": [
+          [
+            1.77966,
+            1273.370028,
+            -3.72071
+          ],
+          [
+            0.283395,
+            1273.387087,
+            1.137717
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 5.083642,
+        "points": [
+          [
+            1.77966,
+            1273.370028,
+            -3.72071
+          ],
+          [
+            0.283395,
+            1273.387087,
+            1.137717
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9945",
+      "obj": {
+        "hits": 0,
+        "distance": 8.177107,
+        "points": [
+          [
+            2.93812,
+            1232.03,
+            -6.31073
+          ],
+          [
+            -0.805843,
+            1232.83,
+            0.914768
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 8.177108,
+        "points": [
+          [
+            2.93812,
+            1232.030034,
+            -6.31073
+          ],
+          [
+            -0.805843,
+            1232.830048,
+            0.914768
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 8.177108,
+        "points": [
+          [
+            2.93812,
+            1232.030034,
+            -6.31073
+          ],
+          [
+            -0.805843,
+            1232.830048,
+            0.914768
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 8.177108,
+        "points": [
+          [
+            2.93812,
+            1232.030034,
+            -6.31073
+          ],
+          [
+            -0.805843,
+            1232.830048,
+            0.914768
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9968",
+      "obj": {
+        "hits": 0,
+        "distance": 9.409424,
+        "points": [
+          [
+            2.413339,
+            1211.87978,
+            -6.04091
+          ],
+          [
+            -0.91559,
+            1212.565612,
+            2.733207
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 9.409422,
+        "points": [
+          [
+            2.413293,
+            1211.879738,
+            -6.040926
+          ],
+          [
+            -0.915593,
+            1212.565605,
+            2.733202
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 9.409422,
+        "points": [
+          [
+            2.413293,
+            1211.879738,
+            -6.040926
+          ],
+          [
+            -0.915593,
+            1212.565605,
+            2.733202
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 9.409422,
+        "points": [
+          [
+            2.413293,
+            1211.879738,
+            -6.040926
+          ],
+          [
+            -0.915593,
+            1212.565605,
+            2.733202
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9991",
+      "obj": {
+        "hits": 0,
+        "distance": 4.547331,
+        "points": [
+          [
+            1.75692,
+            1181.208451,
+            -2.824675
+          ],
+          [
+            -0.849509,
+            1182.01,
+            0.814317
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 4.547336,
+        "points": [
+          [
+            1.756927,
+            1181.208447,
+            -2.824664
+          ],
+          [
+            -0.849509,
+            1182.010055,
+            0.814317
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              2.47768
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              0.670729,
+              3.859435,
+              4.274298
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 4.547336,
+        "points": [
+          [
+            1.756927,
+            1181.208447,
+            -2.824664
+          ],
+          [
+            -0.849509,
+            1182.010055,
+            0.814317
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              2.47768
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              0.670723,
+              3.859435,
+              4.274298,
+              4.517791
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 4.547336,
+        "points": [
+          [
+            1.756927,
+            1181.208447,
+            -2.824664
+          ],
+          [
+            -0.849509,
+            1182.010055,
+            0.814317
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              2.47768
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              0.670723,
+              3.859435,
+              4.274298,
+              4.517791
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10014",
+      "obj": {
+        "hits": 0,
+        "distance": 3.764606,
+        "points": [
+          [
+            2.0041,
+            1158.83,
+            1.40744
+          ],
+          [
+            -0.050516,
+            1159.123872,
+            4.548212
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 3.764605,
+        "points": [
+          [
+            2.0041,
+            1158.830047,
+            1.40744
+          ],
+          [
+            -0.05053,
+            1159.123897,
+            4.548203
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              3.547716
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              1.314022
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 3.764605,
+        "points": [
+          [
+            2.0041,
+            1158.830047,
+            1.40744
+          ],
+          [
+            -0.05053,
+            1159.123897,
+            4.548203
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              3.547716
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              1.314022,
+              3.733418
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 3.764605,
+        "points": [
+          [
+            2.0041,
+            1158.830047,
+            1.40744
+          ],
+          [
+            -0.05053,
+            1159.123897,
+            4.548203
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              3.547716
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              1.314022,
+              3.733418
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10037",
+      "obj": {
+        "hits": 0,
+        "distance": 3.690508,
+        "points": [
+          [
+            1.899237,
+            1118.858843,
+            7.680822
+          ],
+          [
+            -0.815824,
+            1119.77,
+            10.0085
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 3.690522,
+        "points": [
+          [
+            1.899232,
+            1118.858816,
+            7.680824
+          ],
+          [
+            -0.815824,
+            1119.77005,
+            10.0085
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              3.245687
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              2.171409
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 3.690522,
+        "points": [
+          [
+            1.899232,
+            1118.858816,
+            7.680824
+          ],
+          [
+            -0.815824,
+            1119.77005,
+            10.0085
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              3.245687
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              0.030447,
+              2.171409
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 3.690522,
+        "points": [
+          [
+            1.899232,
+            1118.858816,
+            7.680824
+          ],
+          [
+            -0.815824,
+            1119.77005,
+            10.0085
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              3.245687
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              0.030447,
+              2.171409
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10059",
+      "obj": {
+        "hits": 0,
+        "distance": 2.666917,
+        "points": [
+          [
+            0.529462,
+            1093.23,
+            15.0615
+          ],
+          [
+            -0.072847,
+            1093.910764,
+            17.568735
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 2.666909,
+        "points": [
+          [
+            0.529462,
+            1093.230009,
+            15.0615
+          ],
+          [
+            -0.072814,
+            1093.910808,
+            17.568726
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              1.853791,
+              1.984704
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              2.514111
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 2.666909,
+        "points": [
+          [
+            0.529462,
+            1093.230009,
+            15.0615
+          ],
+          [
+            -0.072814,
+            1093.910808,
+            17.568726
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              1.853791,
+              1.984704
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              0.029934,
+              2.514111
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 2.666909,
+        "points": [
+          [
+            0.529462,
+            1093.230009,
+            15.0615
+          ],
+          [
+            -0.072814,
+            1093.910808,
+            17.568726
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              1.853791,
+              1.984704
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              0.112575,
+              2.514111
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10081",
+      "obj": {
+        "hits": 0,
+        "distance": 2.138465,
+        "points": [
+          [
+            0.320352,
+            1072.26,
+            21.154
+          ],
+          [
+            0.006373,
+            1072.146059,
+            23.266219
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 2.138467,
+        "points": [
+          [
+            0.320352,
+            1072.260022,
+            21.153999
+          ],
+          [
+            0.006373,
+            1072.146082,
+            23.26622
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 2.138467,
+        "points": [
+          [
+            0.320352,
+            1072.260022,
+            21.153999
+          ],
+          [
+            0.006373,
+            1072.146082,
+            23.26622
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 2.138467,
+        "points": [
+          [
+            0.320352,
+            1072.260022,
+            21.153999
+          ],
+          [
+            0.006373,
+            1072.146082,
+            23.26622
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9922",
+      "obj": {
+        "hits": 0,
+        "distance": 10.647519,
+        "points": [
+          [
+            -5.385089,
+            1294.164158,
+            -0.263839
+          ],
+          [
+            -0.13879,
+            1290.08,
+            8.05275
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 10.647554,
+        "points": [
+          [
+            -5.385137,
+            1294.164135,
+            -0.263842
+          ],
+          [
+            -0.13879,
+            1290.079951,
+            8.05275
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA22779",
+            "cuts": [
+              2.450873,
+              7.585813
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 10.647554,
+        "points": [
+          [
+            -5.385137,
+            1294.164135,
+            -0.263842
+          ],
+          [
+            -0.13879,
+            1290.079951,
+            8.05275
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA22779",
+            "cuts": [
+              2.450873,
+              7.585813
+            ],
+            "intervals": [
+              [
+                2.450873,
+                7.585813
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 10.647554,
+        "points": [
+          [
+            -5.385137,
+            1294.164135,
+            -0.263842
+          ],
+          [
+            -0.13879,
+            1290.079951,
+            8.05275
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA22779",
+            "cuts": [
+              2.450873,
+              7.585813
+            ],
+            "intervals": [
+              [
+                2.450873,
+                7.585813
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA12525",
+      "obj": {
+        "hits": 0,
+        "distance": 2.472727,
+        "points": [
+          [
+            -0.086097,
+            1391.563137,
+            23.682998
+          ],
+          [
+            -0.382047,
+            1390.220902,
+            25.738527
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 2.472725,
+        "points": [
+          [
+            -0.086093,
+            1391.563111,
+            23.682982
+          ],
+          [
+            -0.381788,
+            1390.220887,
+            25.738552
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13384",
+            "cuts": [
+              0.485691
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA33585",
+            "cuts": [
+              0.216215,
+              0.406827
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 2.486171,
+        "points": [
+          [
+            -0.198996,
+            1391.378164,
+            23.533138
+          ],
+          [
+            -0.495945,
+            1390.054665,
+            25.616696
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA33585",
+            "cuts": [
+              0.057796,
+              0.610288
+            ],
+            "intervals": [
+              [
+                0.057796,
+                0.610288
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 2.478323,
+        "points": [
+          [
+            -0.162745,
+            1391.579467,
+            23.675921
+          ],
+          [
+            -0.459204,
+            1390.226688,
+            25.731203
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA33585",
+            "cuts": [
+              0.40154,
+              0.410517
+            ],
+            "intervals": [
+              [
+                0.40154,
+                0.410517
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA9165",
+      "obj": {
+        "hits": 0,
+        "distance": 6.440216,
+        "points": [
+          [
+            -4.4,
+            1376.4,
+            13.9035
+          ],
+          [
+            -2.658873,
+            1372.701568,
+            18.880091
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 6.440193,
+        "points": [
+          [
+            -4.4,
+            1376.399994,
+            13.9035
+          ],
+          [
+            -2.658795,
+            1372.701639,
+            18.880092
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13381",
+            "cuts": [
+              1.120456
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA33586",
+            "cuts": [
+              0.204315
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 6.440193,
+        "points": [
+          [
+            -4.4,
+            1376.399994,
+            13.9035
+          ],
+          [
+            -2.658795,
+            1372.701639,
+            18.880092
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13381",
+            "cuts": [
+              0.06346,
+              1.120456
+            ],
+            "intervals": [
+              [
+                0.06346,
+                1.120456
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 6.440193,
+        "points": [
+          [
+            -4.4,
+            1376.399994,
+            13.9035
+          ],
+          [
+            -2.658795,
+            1372.701639,
+            18.880092
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13381",
+            "cuts": [
+              0.06346,
+              1.120456
+            ],
+            "intervals": [
+              [
+                0.06346,
+                1.120456
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9248",
+      "obj": {
+        "hits": 0,
+        "distance": 2.033028,
+        "points": [
+          [
+            -0.963036,
+            1304.126657,
+            -1.915505
+          ],
+          [
+            -1.279234,
+            1304.308632,
+            0.084522
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 2.033022,
+        "points": [
+          [
+            -0.963031,
+            1304.126689,
+            -1.915504
+          ],
+          [
+            -1.279234,
+            1304.308663,
+            0.084517
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 2.436731,
+        "points": [
+          [
+            -0.400592,
+            1304.206491,
+            -2.22931
+          ],
+          [
+            -0.940832,
+            1304.222395,
+            0.146726
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13381",
+            "cuts": [
+              0.158039,
+              2.372783
+            ],
+            "intervals": [
+              [
+                0.158039,
+                2.372783
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 2.033022,
+        "points": [
+          [
+            -0.963031,
+            1304.126689,
+            -1.915504
+          ],
+          [
+            -1.279234,
+            1304.308663,
+            0.084517
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13381",
+            "cuts": [
+              0.011454,
+              1.969505
+            ],
+            "intervals": [
+              [
+                0.011454,
+                1.969505
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9922",
+      "obj": {
+        "hits": 0,
+        "distance": 5.108251,
+        "points": [
+          [
+            -1.23165,
+            1273.51,
+            -3.77815
+          ],
+          [
+            0.181558,
+            1273.4722,
+            1.130581
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 5.108251,
+        "points": [
+          [
+            -1.23165,
+            1273.509979,
+            -3.77815
+          ],
+          [
+            0.181559,
+            1273.47218,
+            1.130581
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 5.108251,
+        "points": [
+          [
+            -1.23165,
+            1273.509979,
+            -3.77815
+          ],
+          [
+            0.181559,
+            1273.47218,
+            1.130581
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 5.108251,
+        "points": [
+          [
+            -1.23165,
+            1273.509979,
+            -3.77815
+          ],
+          [
+            0.181559,
+            1273.47218,
+            1.130581
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9945",
+      "obj": {
+        "hits": 0,
+        "distance": 7.313312,
+        "points": [
+          [
+            -2.678199,
+            1236.802801,
+            -5.979593
+          ],
+          [
+            -1.67119,
+            1236.36,
+            1.25051
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 7.313312,
+        "points": [
+          [
+            -2.678135,
+            1236.802716,
+            -5.979604
+          ],
+          [
+            -1.67119,
+            1236.359954,
+            1.25051
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 7.313312,
+        "points": [
+          [
+            -2.678135,
+            1236.802716,
+            -5.979604
+          ],
+          [
+            -1.67119,
+            1236.359954,
+            1.25051
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 7.313312,
+        "points": [
+          [
+            -2.678135,
+            1236.802716,
+            -5.979604
+          ],
+          [
+            -1.67119,
+            1236.359954,
+            1.25051
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9968",
+      "obj": {
+        "hits": 0,
+        "distance": 8.866283,
+        "points": [
+          [
+            -2.12467,
+            1211.98,
+            -6.03095
+          ],
+          [
+            -0.915969,
+            1212.57,
+            2.73272
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 8.866281,
+        "points": [
+          [
+            -2.12467,
+            1211.979985,
+            -6.03095
+          ],
+          [
+            -0.915969,
+            1212.569952,
+            2.73272
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 8.866281,
+        "points": [
+          [
+            -2.12467,
+            1211.979985,
+            -6.03095
+          ],
+          [
+            -0.915969,
+            1212.569952,
+            2.73272
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 8.866281,
+        "points": [
+          [
+            -2.12467,
+            1211.979985,
+            -6.03095
+          ],
+          [
+            -0.915969,
+            1212.569952,
+            2.73272
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9991",
+      "obj": {
+        "hits": 0,
+        "distance": 3.632918,
+        "points": [
+          [
+            -1.874885,
+            1180.800407,
+            -2.594312
+          ],
+          [
+            -1.3446,
+            1181.51,
+            0.928949
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 3.632913,
+        "points": [
+          [
+            -1.874885,
+            1180.800396,
+            -2.594311
+          ],
+          [
+            -1.3446,
+            1181.509972,
+            0.928949
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              0.682935
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 3.632913,
+        "points": [
+          [
+            -1.874885,
+            1180.800396,
+            -2.594311
+          ],
+          [
+            -1.3446,
+            1181.509972,
+            0.928949
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              0.682935
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 3.632913,
+        "points": [
+          [
+            -1.874885,
+            1180.800396,
+            -2.594311
+          ],
+          [
+            -1.3446,
+            1181.509972,
+            0.928949
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              0.682935
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10014",
+      "obj": {
+        "hits": 0,
+        "distance": 3.17618,
+        "points": [
+          [
+            -1.87249,
+            1158.77,
+            1.56672
+          ],
+          [
+            -0.576493,
+            1159.13,
+            4.44403
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 3.176182,
+        "points": [
+          [
+            -1.87249,
+            1158.769965,
+            1.56672
+          ],
+          [
+            -0.576493,
+            1159.129977,
+            4.44403
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              1.179882
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 3.176182,
+        "points": [
+          [
+            -1.87249,
+            1158.769965,
+            1.56672
+          ],
+          [
+            -0.576493,
+            1159.129977,
+            4.44403
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              1.179882
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 3.176182,
+        "points": [
+          [
+            -1.87249,
+            1158.769965,
+            1.56672
+          ],
+          [
+            -0.576493,
+            1159.129977,
+            4.44403
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              1.179882
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10059",
+      "obj": {
+        "hits": 0,
+        "distance": 2.479263,
+        "points": [
+          [
+            -0.153499,
+            1092.99,
+            15.203
+          ],
+          [
+            -0.325117,
+            1093.538587,
+            17.61471
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 2.479257,
+        "points": [
+          [
+            -0.153499,
+            1092.990041,
+            15.203
+          ],
+          [
+            -0.325117,
+            1093.538638,
+            17.614702
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              0.049536
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              1.995303
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 2.479257,
+        "points": [
+          [
+            -0.153499,
+            1092.990041,
+            15.203
+          ],
+          [
+            -0.325117,
+            1093.538638,
+            17.614702
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              0.049536
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              0.024854,
+              1.995303
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 2.479257,
+        "points": [
+          [
+            -0.153499,
+            1092.990041,
+            15.203
+          ],
+          [
+            -0.325117,
+            1093.538638,
+            17.614702
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA13358",
+            "cuts": [
+              0.049536
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "BP3-FMA13359",
+            "cuts": [
+              0.024854,
+              1.995303
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10081",
+      "obj": {
+        "hits": 0,
+        "distance": 2.037874,
+        "points": [
+          [
+            0.155584,
+            1072.14,
+            21.2301
+          ],
+          [
+            -0.02803,
+            1072.028946,
+            23.256644
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 2.037872,
+        "points": [
+          [
+            0.155584,
+            1072.139978,
+            21.2301
+          ],
+          [
+            -0.028038,
+            1072.028923,
+            23.256642
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 2.037872,
+        "points": [
+          [
+            0.155584,
+            1072.139978,
+            21.2301
+          ],
+          [
+            -0.028038,
+            1072.028923,
+            23.256642
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 2.037872,
+        "points": [
+          [
+            0.155584,
+            1072.139978,
+            21.2301
+          ],
+          [
+            -0.028038,
+            1072.028923,
+            23.256642
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "BP3-FMA22878",
+      "b": "BP3-FMA16586",
+      "obj": {
+        "hits": 0,
+        "distance": 5.260759,
+        "points": [
+          [
+            -38.0,
+            896.475,
+            33.75
+          ],
+          [
+            -42.46128,
+            899.058312,
+            32.701637
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 5.260756,
+        "points": [
+          [
+            -37.999999,
+            896.475017,
+            33.750001
+          ],
+          [
+            -42.461274,
+            899.058331,
+            32.701633
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA22348",
+            "cuts": [
+              2.872189
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 5.260756,
+        "points": [
+          [
+            -37.999999,
+            896.475017,
+            33.750001
+          ],
+          [
+            -42.461274,
+            899.058331,
+            32.701633
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA22348",
+            "cuts": [
+              2.872189,
+              5.196446
+            ],
+            "intervals": [
+              [
+                2.872189,
+                5.196446
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 5.260756,
+        "points": [
+          [
+            -37.999999,
+            896.475017,
+            33.750001
+          ],
+          [
+            -42.461274,
+            899.058331,
+            32.701633
+          ]
+        ],
+        "others": [
+          {
+            "id": "BP3-FMA22348",
+            "cuts": [
+              2.872189,
+              5.196446
+            ],
+            "intervals": [
+              [
+                2.872189,
+                5.196446
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "BP3-FMA22879",
+      "b": "BP3-FMA16587",
+      "obj": {
+        "hits": 0,
+        "distance": 8.180807,
+        "points": [
+          [
+            35.9277,
+            896.75,
+            35.5
+          ],
+          [
+            42.889312,
+            900.633263,
+            33.661027
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 8.180822,
+        "points": [
+          [
+            35.927702,
+            896.749973,
+            35.500001
+          ],
+          [
+            42.889327,
+            900.633251,
+            33.661042
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 8.180822,
+        "points": [
+          [
+            35.927702,
+            896.749973,
+            35.500001
+          ],
+          [
+            42.889327,
+            900.633251,
+            33.661042
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 8.180822,
+        "points": [
+          [
+            35.927702,
+            896.749973,
+            35.500001
+          ],
+          [
+            42.889327,
+            900.633251,
+            33.661042
+          ]
+        ],
+        "others": []
+      }
+    }
+  ],
+  "review": "pending"
+}

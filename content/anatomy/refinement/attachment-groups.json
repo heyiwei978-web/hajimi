@@ -1,0 +1,38 @@
+[
+  {
+    "subject": "FMA37684",
+    "companion": "FMA37686",
+    "bone": "FMA23464",
+    "group": "右肱二头肌与桡骨",
+    "note": "文献分别描述两头的远端肌腱附着区。长头模型接近桡骨，仍无法确认短头的远端腱束。",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21813298/",
+    "review": "pending"
+  },
+  {
+    "subject": "FMA37685",
+    "companion": "FMA37687",
+    "bone": "FMA23465",
+    "group": "左肱二头肌与桡骨",
+    "note": "文献分别描述两头的远端肌腱附着区。长头模型接近桡骨，仍无法确认短头的远端腱束。",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21813298/",
+    "review": "pending"
+  },
+  {
+    "subject": "FMA38619",
+    "companion": "FMA38617",
+    "bone": "FMA24441",
+    "group": "右尺侧腕屈肌与豌豆骨",
+    "note": "文献描述两头肌纤维向远端肌腱汇聚。肱头模型接近豌豆骨，尚不能确认尺头与远端肌腱连续。",
+    "url": "https://www.kenhub.com/en/library/anatomy/flexor-carpi-ulnaris-muscle",
+    "review": "pending"
+  },
+  {
+    "subject": "FMA38620",
+    "companion": "FMA38618",
+    "bone": "FMA24442",
+    "group": "左尺侧腕屈肌与豌豆骨",
+    "note": "文献描述两头肌纤维向远端肌腱汇聚。肱头模型接近豌豆骨，尚不能确认尺头与远端肌腱连续。",
+    "url": "https://www.kenhub.com/en/library/anatomy/flexor-carpi-ulnaris-muscle",
+    "review": "pending"
+  }
+]

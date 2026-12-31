@@ -1,0 +1,1458 @@
+{
+  "sources": {
+    "leg": "https://www.ncbi.nlm.nih.gov/books/NBK27342/",
+    "arterial": "https://www.ncbi.nlm.nih.gov/books/NBK544319/",
+    "foot": "https://www.ncbi.nlm.nih.gov/books/NBK560912/",
+    "plantar": "https://pubmed.ncbi.nlm.nih.gov/31549862/",
+    "knee": "https://www.ncbi.nlm.nih.gov/books/NBK537125/",
+    "genicular": "https://pubmed.ncbi.nlm.nih.gov/24025288/",
+    "footVein": "https://www.ncbi.nlm.nih.gov/books/NBK542295/",
+    "veins": "https://www.ncbi.nlm.nih.gov/books/NBK27332/",
+    "thigh": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3036282/",
+    "pelvic": "https://www.ncbi.nlm.nih.gov/books/NBK554574/",
+    "cava": "https://www.ncbi.nlm.nih.gov/books/NBK482353/",
+    "iliolumbar": "https://pubmed.ncbi.nlm.nih.gov/17373712/",
+    "lumbar": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8283341/",
+    "anterior": "https://www.ncbi.nlm.nih.gov/books/NBK532963/",
+    "wall": "https://www.ncbi.nlm.nih.gov/books/NBK537156/",
+    "wallVein": "https://www.ncbi.nlm.nih.gov/books/NBK507909/",
+    "bronchial": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4775257/",
+    "circumflex": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/lateral-circumflex-femoral-veins-right/19295"
+  },
+  "rows": [
+    {
+      "group": "髂股动脉",
+      "side": "right",
+      "a": "FMA3789",
+      "b": "FMA14765",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "left",
+      "a": "FMA3789",
+      "b": "FMA14766",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "right",
+      "a": "FMA14765",
+      "b": "FMA18806",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "left",
+      "a": "FMA14766",
+      "b": "FMA18807",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "right",
+      "a": "FMA14765",
+      "b": "FMA18809",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "left",
+      "a": "FMA14766",
+      "b": "FMA18810",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "right",
+      "a": "FMA18806",
+      "b": "FMA70249",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "left",
+      "a": "FMA18807",
+      "b": "FMA70250",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "right",
+      "a": "FMA70249",
+      "b": "FMA77380",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "left",
+      "a": "FMA70250",
+      "b": "FMA77381",
+      "source": "leg",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "right",
+      "a": "FMA70249",
+      "b": "FMA20801",
+      "source": "leg",
+      "note": "4.0 主清单未单列股深动脉，只作区域参照。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "left",
+      "a": "FMA70250",
+      "b": "FMA20802",
+      "source": "leg",
+      "note": "4.0 主清单未单列股深动脉，只作区域参照。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "right",
+      "a": "FMA20801",
+      "b": "FMA21422",
+      "source": "arterial",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "髂股动脉",
+      "side": "left",
+      "a": "FMA20802",
+      "b": "FMA21423",
+      "source": "arterial",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA77380",
+      "b": "FMA22588",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA77381",
+      "b": "FMA22589",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA77380",
+      "b": "FMA22586",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA77381",
+      "b": "FMA22587",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA77380",
+      "b": "FMA43892",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA77381",
+      "b": "FMA43893",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA77380",
+      "b": "FMA43890",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA77381",
+      "b": "FMA43891",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA77380",
+      "b": "FMA22562",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA77381",
+      "b": "FMA22563",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA77380",
+      "b": "FMA43896",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA77381",
+      "b": "FMA43897",
+      "source": "knee",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA77380",
+      "b": "FMA43898",
+      "source": "knee",
+      "note": "胫腓干未单列，仅作近邻对照。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA77381",
+      "b": "FMA43899",
+      "source": "knee",
+      "note": "胫腓干未单列，仅作近邻对照。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA70249",
+      "b": "FMA22507",
+      "source": "arterial",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA70250",
+      "b": "FMA22508",
+      "source": "arterial",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA43896",
+      "b": "FMA43907",
+      "source": "arterial",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA43897",
+      "b": "FMA43908",
+      "source": "arterial",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA21422",
+      "b": "FMA22588",
+      "source": "genicular",
+      "note": "膝周动脉网关系存在变异，检查对照位置，不假设直接吻合。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA21423",
+      "b": "FMA22589",
+      "source": "genicular",
+      "note": "膝周动脉网关系存在变异，检查对照位置，不假设直接吻合。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA21422",
+      "b": "FMA43907",
+      "source": "genicular",
+      "note": "膝周动脉网关系存在变异，检查对照位置，不假设直接吻合。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA21423",
+      "b": "FMA43908",
+      "source": "genicular",
+      "note": "膝周动脉网关系存在变异，检查对照位置，不假设直接吻合。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA22507",
+      "b": "FMA43907",
+      "source": "genicular",
+      "note": "膝周动脉网关系存在变异，检查对照位置，不假设直接吻合。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA22508",
+      "b": "FMA43908",
+      "source": "genicular",
+      "note": "膝周动脉网关系存在变异，检查对照位置，不假设直接吻合。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "right",
+      "a": "FMA43892",
+      "b": "FMA43907",
+      "source": "genicular",
+      "note": "膝周动脉网关系存在变异，检查对照位置，不假设直接吻合。",
+      "review": "pending"
+    },
+    {
+      "group": "膝与小腿动脉",
+      "side": "left",
+      "a": "FMA43893",
+      "b": "FMA43908",
+      "source": "genicular",
+      "note": "膝周动脉网关系存在变异，检查对照位置，不假设直接吻合。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43896",
+      "b": "FMA43916",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43897",
+      "b": "FMA43917",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43916",
+      "b": "FMA69490",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43917",
+      "b": "FMA69491",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43916",
+      "b": "FMA69494",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43917",
+      "b": "FMA69495",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43916",
+      "b": "FMA69514",
+      "source": "plantar",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43917",
+      "b": "FMA69515",
+      "source": "plantar",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA69514",
+      "b": "FMA43943",
+      "source": "plantar",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA69515",
+      "b": "FMA43944",
+      "source": "plantar",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43898",
+      "b": "FMA43929",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43899",
+      "b": "FMA43930",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43898",
+      "b": "FMA43931",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43899",
+      "b": "FMA43932",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43931",
+      "b": "FMA43943",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43932",
+      "b": "FMA43944",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43929",
+      "b": "FMA43937",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43930",
+      "b": "FMA43938",
+      "source": "foot",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA69494",
+      "b": "FMA44660",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA69495",
+      "b": "FMA44660",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43943",
+      "b": "FMA43956",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43944",
+      "b": "FMA43956",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA43956",
+      "b": "FMA70821",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA43956",
+      "b": "FMA70821",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA70821",
+      "b": "FMA71564",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA70821",
+      "b": "FMA71564",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA69517",
+      "b": "FMA44660",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA69517",
+      "b": "FMA44660",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "right",
+      "a": "FMA69517",
+      "b": "FMA43956",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部动脉",
+      "side": "left",
+      "a": "FMA69517",
+      "b": "FMA43956",
+      "source": "foot",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA10951",
+      "b": "FMA21387",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA10951",
+      "b": "FMA21388",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA21387",
+      "b": "FMA18885",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA21388",
+      "b": "FMA18886",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA21387",
+      "b": "FMA18887",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA21388",
+      "b": "FMA18888",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA18885",
+      "b": "FMA21188",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA18886",
+      "b": "FMA21189",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA21188",
+      "b": "FMA51042",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA21189",
+      "b": "FMA51043",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA21188",
+      "b": "FMA44328",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA21189",
+      "b": "FMA44329",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA44328",
+      "b": "FMA44336",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA44329",
+      "b": "FMA44337",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA44328",
+      "b": "FMA44338",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA44329",
+      "b": "FMA44339",
+      "source": "veins",
+      "note": "核对两组来源表面的邻近关系，不能确认管腔连续。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA44328",
+      "b": "FMA44885",
+      "source": "veins",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA44329",
+      "b": "FMA44886",
+      "source": "veins",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA44328",
+      "b": "FMA44887",
+      "source": "veins",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA44329",
+      "b": "FMA44888",
+      "source": "veins",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA51042",
+      "b": "FMA44918",
+      "source": "veins",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA51043",
+      "b": "FMA44919",
+      "source": "veins",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA51042",
+      "b": "FMA44920",
+      "source": "circumflex",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA51043",
+      "b": "FMA44922",
+      "source": "circumflex",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢浅静脉",
+      "side": "right",
+      "a": "FMA21188",
+      "b": "FMA21379",
+      "source": "thigh",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢浅静脉",
+      "side": "left",
+      "a": "FMA21189",
+      "b": "FMA21380",
+      "source": "thigh",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢浅静脉",
+      "side": "right",
+      "a": "FMA44328",
+      "b": "FMA44334",
+      "source": "thigh",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢浅静脉",
+      "side": "left",
+      "a": "FMA44329",
+      "b": "FMA44335",
+      "source": "thigh",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢浅静脉",
+      "side": "right",
+      "a": "FMA21379",
+      "b": "FMA44881",
+      "source": "thigh",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢浅静脉",
+      "side": "left",
+      "a": "FMA21380",
+      "b": "FMA44882",
+      "source": "thigh",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢浅静脉",
+      "side": "right",
+      "a": "FMA44334",
+      "b": "FMA44881",
+      "source": "thigh",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "下肢浅静脉",
+      "side": "left",
+      "a": "FMA44335",
+      "b": "FMA44882",
+      "source": "thigh",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "right",
+      "a": "FMA44338",
+      "b": "FMA44883",
+      "source": "footVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "left",
+      "a": "FMA44339",
+      "b": "FMA44884",
+      "source": "footVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "right",
+      "a": "FMA44336",
+      "b": "FMA44881",
+      "source": "footVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "left",
+      "a": "FMA44337",
+      "b": "FMA44882",
+      "source": "footVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "right",
+      "a": "FMA44883",
+      "b": "FMA44499",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "left",
+      "a": "FMA44884",
+      "b": "FMA44499",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "right",
+      "a": "FMA44883",
+      "b": "FMA44504",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "left",
+      "a": "FMA44884",
+      "b": "FMA44504",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "right",
+      "a": "FMA44504",
+      "b": "FMA70919",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "left",
+      "a": "FMA44504",
+      "b": "FMA70919",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "right",
+      "a": "FMA44881",
+      "b": "FMA70917",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "left",
+      "a": "FMA44882",
+      "b": "FMA70917",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "right",
+      "a": "FMA70922",
+      "b": "FMA44504",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending",
+      "elements": {
+        "FMA70922": [
+          "FJ2138",
+          "FJ2174"
+        ]
+      }
+    },
+    {
+      "group": "足部与穿静脉",
+      "side": "left",
+      "a": "FMA70922",
+      "b": "FMA44504",
+      "source": "footVein",
+      "note": "按同侧源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending",
+      "elements": {
+        "FMA70922": [
+          "FJ2100",
+          "FJ2119"
+        ]
+      }
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "right",
+      "a": "FMA51042",
+      "b": "FMA70922",
+      "source": "footVein",
+      "note": "仅比较 FJ2192 大腿分量，不计入同名足部穿静脉。",
+      "review": "pending",
+      "elements": {
+        "FMA70922": [
+          "FJ2192"
+        ]
+      }
+    },
+    {
+      "group": "下肢深静脉",
+      "side": "left",
+      "a": "FMA51043",
+      "b": "FMA70922",
+      "source": "footVein",
+      "note": "同侧无大腿段。FJ2190 侧别与源名冲突，独立比较，不据位置改标。",
+      "review": "pending",
+      "elements": {
+        "FMA70922": []
+      }
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "right",
+      "a": "FMA21387",
+      "b": "FMA18903",
+      "source": "iliolumbar",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "left",
+      "a": "FMA21388",
+      "b": "FMA18904",
+      "source": "iliolumbar",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "right",
+      "a": "FMA21387",
+      "b": "FMA18906",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "left",
+      "a": "FMA21388",
+      "b": "FMA18907",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "right",
+      "a": "FMA18887",
+      "b": "FMA18903",
+      "source": "iliolumbar",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "left",
+      "a": "FMA18888",
+      "b": "FMA18904",
+      "source": "iliolumbar",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "right",
+      "a": "FMA18887",
+      "b": "FMA18906",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "left",
+      "a": "FMA18888",
+      "b": "FMA18907",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "right",
+      "a": "FMA18887",
+      "b": "FMA18909",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "left",
+      "a": "FMA18888",
+      "b": "FMA18910",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "right",
+      "a": "FMA18887",
+      "b": "FMA18912",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "left",
+      "a": "FMA18888",
+      "b": "FMA18913",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "right",
+      "a": "FMA18887",
+      "b": "FMA18915",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "left",
+      "a": "FMA18888",
+      "b": "FMA18916",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "right",
+      "a": "FMA18887",
+      "b": "FMA18918",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "left",
+      "a": "FMA18888",
+      "b": "FMA18919",
+      "source": "pelvic",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "right",
+      "a": "FMA21387",
+      "b": "FMA77168",
+      "source": "pelvic",
+      "note": "骶正中静脉按两侧分别对照，不预设汇入口。",
+      "review": "pending"
+    },
+    {
+      "group": "骨盆静脉",
+      "side": "left",
+      "a": "FMA21388",
+      "b": "FMA77168",
+      "source": "pelvic",
+      "note": "骶正中静脉按两侧分别对照，不预设汇入口。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "right",
+      "a": "FMA70249",
+      "b": "FMA20735",
+      "source": "wall",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "left",
+      "a": "FMA70250",
+      "b": "FMA20736",
+      "source": "wall",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "right",
+      "a": "FMA18806",
+      "b": "FMA20688",
+      "source": "wall",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "left",
+      "a": "FMA18807",
+      "b": "FMA20689",
+      "source": "wall",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "right",
+      "a": "FMA3988",
+      "b": "FMA20688",
+      "source": "wall",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "left",
+      "a": "FMA4083",
+      "b": "FMA20689",
+      "source": "wall",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "right",
+      "a": "FMA18885",
+      "b": "FMA21163",
+      "source": "wallVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "left",
+      "a": "FMA18886",
+      "b": "FMA21164",
+      "source": "wallVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "right",
+      "a": "FMA4771",
+      "b": "FMA21163",
+      "source": "wallVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "left",
+      "a": "FMA4785",
+      "b": "FMA21164",
+      "source": "wallVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "right",
+      "a": "FMA21379",
+      "b": "FMA44340",
+      "source": "wallVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "left",
+      "a": "FMA21380",
+      "b": "FMA44341",
+      "source": "wallVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "right",
+      "a": "FMA21188",
+      "b": "FMA44340",
+      "source": "wallVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腹壁血管",
+      "side": "left",
+      "a": "FMA21189",
+      "b": "FMA44341",
+      "source": "wallVein",
+      "note": "邻近结构可能经中间段相连，也可能存在变异。仅比较两组表面。",
+      "review": "pending"
+    },
+    {
+      "group": "腰部血管",
+      "side": "all",
+      "a": "FMA10951",
+      "b": "FMA15370",
+      "source": "cava",
+      "note": "按全部源分组测量，分组内逐段另列。最近一处不能代表所有分支。",
+      "review": "pending"
+    },
+    {
+      "group": "腰部血管",
+      "side": "all",
+      "a": "FMA3789",
+      "b": "FMA14735",
+      "source": "lumbar",
+      "note": "腰动脉分组有跨中线分量，按源分量逐段核对，不据坐标改侧。",
+      "review": "pending"
+    },
+    {
+      "group": "颅颈交界",
+      "side": "right",
+      "a": "FMA3958",
+      "b": "FMA50532",
+      "source": "anterior",
+      "note": "按源名分侧，局部跨中线。不可外推至整条脊髓前动脉。",
+      "review": "pending"
+    },
+    {
+      "group": "颅颈交界",
+      "side": "left",
+      "a": "FMA4066",
+      "b": "FMA50533",
+      "source": "anterior",
+      "note": "按源名分侧，局部跨中线。不可外推至整条脊髓前动脉。",
+      "review": "pending"
+    },
+    {
+      "group": "颅颈交界",
+      "side": "all",
+      "a": "FMA50532",
+      "b": "FMA50533",
+      "source": "anterior",
+      "note": "按原表面核对近段，仅筛查两侧分量的接近关系。",
+      "review": "pending"
+    },
+    {
+      "group": "胸部血管",
+      "side": "all",
+      "a": "FMA3768",
+      "b": "FMA14177",
+      "source": "bronchial",
+      "note": "源名来自主动脉弓。与弓、胸主动脉降段分别比较，起源变异待审核。",
+      "review": "pending"
+    },
+    {
+      "group": "胸部血管",
+      "side": "all",
+      "a": "FMA87217",
+      "b": "FMA14177",
+      "source": "bronchial",
+      "note": "源名来自主动脉弓。与弓、胸主动脉降段分别比较，起源变异待审核。",
+      "review": "pending"
+    }
+  ],
+  "review": "pending"
+}

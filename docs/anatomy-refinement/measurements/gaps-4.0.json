@@ -1,0 +1,4150 @@
+{
+  "edition": "4.0",
+  "manifest": "de54a1719bd1595d3a647fabe4f8934ed2d1927b3c6407d9547c7741d85c3bc2",
+  "archive": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+  "anchors": "5b9e3b6465776527e666c95de37b04156f464d56941588eed5da06adef0bd638",
+  "candidates": "e0aa01bc6eb712e2934ed151b09268f6a3c1cbeb9892c28a3e51d0c3e2750e55",
+  "excludedLayers": [
+    "skin"
+  ],
+  "inputs": {
+    "FMA13348": [
+      {
+        "element": "FJ1586",
+        "sha256": "7038f6d6c21c4fc1bf833066aea9be5933558ca6b1428664080113979b92200f",
+        "triangles": 5414,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA13349": [
+      {
+        "element": "FJ1565",
+        "sha256": "e3f422cffd575414d5db25a9e713261a94c3df387f8f9ef96e76dd04c8bd88c6",
+        "triangles": 5358,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA13381": [
+      {
+        "element": "FJ1536",
+        "sha256": "5f0ce8806e00106110dc5289c5775ceafa7474f7b5fdfb373e948f6e516038c2",
+        "triangles": 7202,
+        "degenerate": 0,
+        "duplicate": 3
+      }
+    ],
+    "FMA13382": [
+      {
+        "element": "FJ1536M",
+        "sha256": "0ec7dfc29317121876263d3341d2ed7a05a2c7d35df823600f5927a2e417ecca",
+        "triangles": 7202,
+        "degenerate": 0,
+        "duplicate": 3
+      }
+    ],
+    "FMA13383": [
+      {
+        "element": "FJ1537",
+        "sha256": "75a0553212606d20aae280e6fdece8d612ab9852b52c62b524453e0d2056cca8",
+        "triangles": 2206,
+        "degenerate": 0,
+        "duplicate": 1
+      }
+    ],
+    "FMA13384": [
+      {
+        "element": "FJ1537M",
+        "sha256": "d4ee3fdd7574a1f78a709e7f0cbfc779c0bac965e3d764271546f031c524a256",
+        "triangles": 2206,
+        "degenerate": 0,
+        "duplicate": 1
+      }
+    ],
+    "FMA13395": [
+      {
+        "element": "FJ3384",
+        "sha256": "08014176403e58447e7f86b4fabb54a73748e098ffb33daf7a0b804c49ec1ffc",
+        "triangles": 26172,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA13396": [
+      {
+        "element": "FJ3279",
+        "sha256": "b283897f55658f79e4836696759d81c00abe28297f4503c28f75ee9a8a9beb79",
+        "triangles": 28106,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA13399": [
+      {
+        "element": "FJ1459M",
+        "sha256": "9b0b1b1ed5c51fcc8239a4340db2ba19661162f5f00d4c8be3d79811b85d8357",
+        "triangles": 49212,
+        "degenerate": 0,
+        "duplicate": 3
+      }
+    ],
+    "FMA23464": [
+      {
+        "element": "FJ3349",
+        "sha256": "d3458b34bb7a3160dab00283885bb2371ce1500ac33e9d0a0ea0dad2e1e2b65b",
+        "triangles": 672,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA23465": [
+      {
+        "element": "FJ3277",
+        "sha256": "953d12e4add2557ea32b762f84ce14a386de9e31b01851dead5fe3613efdd946",
+        "triangles": 632,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA24441": [
+      {
+        "element": "FJ3382",
+        "sha256": "5be66695e3fbbc4d11b4ffd5d499796f8d690413c232802c046fdf4959f150f2",
+        "triangles": 190,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA24442": [
+      {
+        "element": "FJ3276",
+        "sha256": "1e680aa00db47f30263a9d96a89dd7fa5f1b639f0454e59211c7db6e1441bec0",
+        "triangles": 210,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA24443": [
+      {
+        "element": "FJ3388",
+        "sha256": "d3d640e0624f9f0a6215f37b01ba6ad673de2244b476f59f18503393116b915b",
+        "triangles": 434,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA24444": [
+      {
+        "element": "FJ3283",
+        "sha256": "ed2802e23014d8f62769f3a32ca57a53fa514f3f87c20606c4d2d5ea722d035d",
+        "triangles": 356,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA24450": [
+      {
+        "element": "FJ3327",
+        "sha256": "1e0ec95aea3ec2ae4050cbdf4cbf576603d8900d5dc1646250d1c62b65fe6ad6",
+        "triangles": 318,
+        "degenerate": 0,
+        "duplicate": 1
+      }
+    ],
+    "FMA37386": [
+      {
+        "element": "FJ1483",
+        "sha256": "4049db7313e504d62429c68bee237d95fddf396c932968f9e1ef518ad979a33e",
+        "triangles": 744,
+        "degenerate": 0,
+        "duplicate": 2
+      }
+    ],
+    "FMA37387": [
+      {
+        "element": "FJ1483M",
+        "sha256": "d06a19008c014afe5b2a09ad681252c2e10d1d57112df83e5b3ecd91cb2a3d0f",
+        "triangles": 744,
+        "degenerate": 0,
+        "duplicate": 2
+      }
+    ],
+    "FMA37684": [
+      {
+        "element": "FJ1512",
+        "sha256": "99d47f1c3dfbcdf1745144e403e2d5c9e9aeeb413abeed81945a4118e8d594fd",
+        "triangles": 1856,
+        "degenerate": 0,
+        "duplicate": 7
+      }
+    ],
+    "FMA37685": [
+      {
+        "element": "FJ1512M",
+        "sha256": "c877c2be5e2c19b829f585feb678c2e8b435429686ce033e2db53726d421e964",
+        "triangles": 1856,
+        "degenerate": 0,
+        "duplicate": 7
+      }
+    ],
+    "FMA38619": [
+      {
+        "element": "FJ1518",
+        "sha256": "b72e53771b2ccbdf9700dc549dafd5a65ce50746f221120fe811cdce76cb60f7",
+        "triangles": 1538,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA38620": [
+      {
+        "element": "FJ1518M",
+        "sha256": "005f954faec8b8c93404de28aaed4dfa34ab7d82e9df6c1d121ad4c3825fdedf",
+        "triangles": 1538,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA65198": [
+      {
+        "element": "FJ1514",
+        "sha256": "d863a68ba4c6463102d2c4890bac9bf9fc9f7678071fdd556ce74956814abdbc",
+        "triangles": 726,
+        "degenerate": 0,
+        "duplicate": 11
+      }
+    ],
+    "FMA65199": [
+      {
+        "element": "FJ1514M",
+        "sha256": "ecc2aa1749111b24f4adb8468dc5e1fbc1d7cffffc6108cdcecd68ae8659abb9",
+        "triangles": 726,
+        "degenerate": 0,
+        "duplicate": 11
+      }
+    ],
+    "FMA65470": [
+      {
+        "element": "FJ3318",
+        "sha256": "6d31da1efe221311dc7f22a958255cea315d7df8cef5437ea2d0710a724dac98",
+        "triangles": 346,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA7857": [
+      {
+        "element": "FJ3334",
+        "sha256": "b3254e2f14c2a1fc1d50f0bf6c7e9e129660f25041bf718b25d65207d0449546",
+        "triangles": 3276,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA7882": [
+      {
+        "element": "FJ3336",
+        "sha256": "cfa4f94f9073bb985b6e6148e731c9c3d02dea45357f7e39224fcb306a320b16",
+        "triangles": 5594,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA7987": [
+      {
+        "element": "FJ3228",
+        "sha256": "06fcc4eb9401d9b51aa74da542472f2e802972e195884139b6120de081b100e3",
+        "triangles": 3276,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA8012": [
+      {
+        "element": "FJ3229",
+        "sha256": "7395bf5d26a1566fcde38d41760d524f35984b6ed079d1f9c191820ad12c3dc8",
+        "triangles": 5594,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA8533": [
+      {
+        "element": "FJ3332",
+        "sha256": "e21989baa411409bea7a0640c27b434d0b766dc14cf1e43460a6790d6060311e",
+        "triangles": 2818,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA8534": [
+      {
+        "element": "FJ3227",
+        "sha256": "eb3a33c153323c7d37498e46a8c899357e0ea8834b094f47fb7d39f60af22b07",
+        "triangles": 2818,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA9165": [
+      {
+        "element": "FJ3158",
+        "sha256": "f34077d619b91edf22712aa7b5471484ac320d7743568a1ce51ee7cd5c47e4b5",
+        "triangles": 1700,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ],
+    "FMA9756": [
+      {
+        "element": "FJ1451",
+        "sha256": "bb304a78b5dcc836dc6234593cc03d19b35859e5711467ad4ac28ab1727aa5f2",
+        "triangles": 98928,
+        "degenerate": 0,
+        "duplicate": 117
+      },
+      {
+        "element": "FJ1451M",
+        "sha256": "c97c3fc98c52487b05c8020b0043ff3a94ab0632d49a7f2b38b273c11fb28cd3",
+        "triangles": 98928,
+        "degenerate": 0,
+        "duplicate": 117
+      }
+    ],
+    "FMA9757": [
+      {
+        "element": "FJ1455",
+        "sha256": "0975f969f37dcc9a45a204b3dff894d3d28ac5668c4cb7952eb3500f4119850f",
+        "triangles": 89838,
+        "degenerate": 0,
+        "duplicate": 17
+      },
+      {
+        "element": "FJ1455M",
+        "sha256": "72f279aae7dca5c759b647becbe09166ef9015b218bddafb75ae10cccd56723f",
+        "triangles": 89838,
+        "degenerate": 0,
+        "duplicate": 17
+      }
+    ],
+    "FMA9758": [
+      {
+        "element": "FJ1454",
+        "sha256": "6c0de1e81ba036f5af442cf7f5a5c5751beb63d0d43cdb48c881c1c9e35e6541",
+        "triangles": 87218,
+        "degenerate": 0,
+        "duplicate": 41
+      },
+      {
+        "element": "FJ1454M",
+        "sha256": "e15652c9042b728594bf23fcb574f80b46cc99000227654ef27761b2273913f8",
+        "triangles": 87218,
+        "degenerate": 0,
+        "duplicate": 41
+      }
+    ],
+    "FMA9922": [
+      {
+        "element": "FJ3169",
+        "sha256": "6b2fa54b0dd7c41403f7b64a53264e23f48f41e8dea00a2993cacee5f3e6ec9b",
+        "triangles": 2280,
+        "degenerate": 0,
+        "duplicate": 0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "a": "FMA13382",
+      "b": "FMA9922",
+      "obj": {
+        "hits": 0,
+        "distance": 8.593524,
+        "points": [
+          [
+            32.706255,
+            1284.974037,
+            8.796694
+          ],
+          [
+            31.6197,
+            1282.71,
+            17.0151
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 8.593538,
+        "points": [
+          [
+            32.706292,
+            1284.973975,
+            8.796679
+          ],
+          [
+            31.619702,
+            1282.709956,
+            17.0151
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA22758",
+            "cuts": [
+              7.209056
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 8.593538,
+        "points": [
+          [
+            32.706292,
+            1284.973975,
+            8.796679
+          ],
+          [
+            31.619702,
+            1282.709956,
+            17.0151
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA22758",
+            "cuts": [
+              7.209056,
+              8.528754
+            ],
+            "intervals": [
+              [
+                7.209056,
+                8.528754
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 8.593538,
+        "points": [
+          [
+            32.706292,
+            1284.973975,
+            8.796679
+          ],
+          [
+            31.619702,
+            1282.709956,
+            17.0151
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA22758",
+            "cuts": [
+              7.209056,
+              8.528754
+            ],
+            "intervals": [
+              [
+                7.209056,
+                8.528754
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA13384",
+      "b": "FMA9165",
+      "obj": {
+        "hits": 0,
+        "distance": 7.998655,
+        "points": [
+          [
+            5.503794,
+            1361.523015,
+            15.903339
+          ],
+          [
+            1.00713,
+            1357.18,
+            20.893
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 7.998635,
+        "points": [
+          [
+            5.503857,
+            1361.522865,
+            15.903297
+          ],
+          [
+            1.00713,
+            1357.179999,
+            20.893
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13382",
+            "cuts": [
+              4.054823,
+              4.42589,
+              4.938094,
+              5.726363,
+              6.542161,
+              7.256413
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA13404",
+            "cuts": [
+              0.636257,
+              5.422705,
+              6.928868,
+              7.094727
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA22729",
+            "cuts": [
+              2.229315,
+              6.551046
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 7.998635,
+        "points": [
+          [
+            5.503857,
+            1361.522865,
+            15.903297
+          ],
+          [
+            1.00713,
+            1357.179999,
+            20.893
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13382",
+            "cuts": [
+              5.523073,
+              5.72615,
+              6.542463,
+              6.743579,
+              7.220626,
+              7.256083
+            ],
+            "intervals": [
+              [
+                5.523073,
+                5.72615
+              ],
+              [
+                6.542463,
+                6.743579
+              ],
+              [
+                7.220626,
+                7.256083
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA13404",
+            "cuts": [
+              0.636257,
+              5.422705,
+              6.928868,
+              7.094727
+            ],
+            "intervals": [
+              [
+                0.636257,
+                5.422705
+              ],
+              [
+                6.928868,
+                7.094727
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA22729",
+            "cuts": [
+              5.820684,
+              6.311765
+            ],
+            "intervals": [
+              [
+                5.820684,
+                6.311765
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 7.998635,
+        "points": [
+          [
+            5.503857,
+            1361.522865,
+            15.903297
+          ],
+          [
+            1.00713,
+            1357.179999,
+            20.893
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13382",
+            "cuts": [
+              5.523073,
+              5.72615,
+              6.542463,
+              6.743579,
+              7.220626,
+              7.256083
+            ],
+            "intervals": [
+              [
+                5.523073,
+                5.72615
+              ],
+              [
+                6.542463,
+                6.743579
+              ],
+              [
+                7.220626,
+                7.256083
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA13404",
+            "cuts": [
+              0.636257,
+              5.422705,
+              6.928868,
+              7.094727
+            ],
+            "intervals": [
+              [
+                0.636257,
+                5.422705
+              ],
+              [
+                6.928868,
+                7.094727
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA22729",
+            "cuts": [
+              5.820684,
+              6.311765
+            ],
+            "intervals": [
+              [
+                5.820684,
+                6.311765
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9756",
+      "b": "FMA8534",
+      "obj": {
+        "hits": 0,
+        "distance": 22.65022,
+        "points": [
+          [
+            81.4656,
+            1065.91,
+            33.4177
+          ],
+          [
+            64.198397,
+            1051.278245,
+            34.305323
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 22.650186,
+        "points": [
+          [
+            81.465602,
+            1065.909982,
+            33.417702
+          ],
+          [
+            64.198461,
+            1051.278205,
+            34.305332
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA70839",
+            "cuts": [
+              7.32646,
+              8.370108
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8532",
+            "cuts": [
+              0.546207,
+              9.074049
+            ],
+            "intervals": [
+              [
+                0.546207,
+                9.074049
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              15.103573,
+              21.685393
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 22.650788,
+        "points": [
+          [
+            81.463814,
+            1065.912962,
+            33.416685
+          ],
+          [
+            64.196199,
+            1051.280858,
+            34.305051
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA70839",
+            "cuts": [
+              7.326918,
+              8.370325
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8532",
+            "cuts": [
+              0.546295,
+              9.073158
+            ],
+            "intervals": [
+              [
+                0.546295,
+                9.073158
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              15.107443,
+              21.698286
+            ],
+            "intervals": [
+              [
+                15.107443,
+                21.698286
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 22.650788,
+        "points": [
+          [
+            81.463814,
+            1065.912962,
+            33.416685
+          ],
+          [
+            64.196199,
+            1051.280858,
+            34.305051
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA70839",
+            "cuts": [
+              7.326918,
+              8.370325
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8532",
+            "cuts": [
+              0.546295,
+              9.073158
+            ],
+            "intervals": [
+              [
+                0.546295,
+                9.073158
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              15.107443,
+              21.698286
+            ],
+            "intervals": [
+              [
+                15.107443,
+                21.698286
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9757",
+      "b": "FMA7987",
+      "obj": {
+        "hits": 0,
+        "distance": 50.233684,
+        "points": [
+          [
+            90.2,
+            1312.33,
+            54.4
+          ],
+          [
+            65.731421,
+            1336.527117,
+            90.995235
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 50.23366,
+        "points": [
+          [
+            90.2,
+            1312.330008,
+            54.400001
+          ],
+          [
+            65.731941,
+            1336.525987,
+            90.996302
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8039",
+            "cuts": [
+              9.813345
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.813345
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 50.23366,
+        "points": [
+          [
+            90.2,
+            1312.330008,
+            54.400001
+          ],
+          [
+            65.731941,
+            1336.525987,
+            90.996302
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8039",
+            "cuts": [
+              9.813345
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.813345
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 51.930807,
+        "points": [
+          [
+            91.232501,
+            1313.210487,
+            52.191805
+          ],
+          [
+            65.283798,
+            1337.470055,
+            90.072498
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8012",
+            "cuts": [
+              35.653462,
+              40.888094
+            ],
+            "intervals": [
+              [
+                35.653462,
+                40.888094
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8039",
+            "cuts": [
+              0.035687,
+              11.368352
+            ],
+            "intervals": [
+              [
+                0.035687,
+                11.368352
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9757",
+      "b": "FMA8012",
+      "obj": {
+        "hits": 0,
+        "distance": 25.6396,
+        "points": [
+          [
+            88.8,
+            1263.32,
+            141.6
+          ],
+          [
+            72.867609,
+            1283.180617,
+            138.582731
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 25.639623,
+        "points": [
+          [
+            88.799998,
+            1263.319969,
+            141.599998
+          ],
+          [
+            72.867801,
+            1283.180735,
+            138.582487
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13376",
+            "cuts": [
+              5.058964
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8039",
+            "cuts": [
+              10.984019
+            ],
+            "intervals": [
+              [
+                0.0,
+                10.984019
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 25.639623,
+        "points": [
+          [
+            88.799998,
+            1263.319969,
+            141.599998
+          ],
+          [
+            72.867801,
+            1283.180735,
+            138.582487
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8039",
+            "cuts": [
+              10.984019
+            ],
+            "intervals": [
+              [
+                0.0,
+                10.984019
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 26.621911,
+        "points": [
+          [
+            89.575119,
+            1262.682438,
+            141.655788
+          ],
+          [
+            72.974531,
+            1283.245963,
+            138.448285
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8039",
+            "cuts": [
+              0.055599,
+              12.033798
+            ],
+            "intervals": [
+              [
+                0.055599,
+                12.033798
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9758",
+      "b": "FMA7987",
+      "obj": {
+        "hits": 0,
+        "distance": 50.2857,
+        "points": [
+          [
+            88.2517,
+            1313.73,
+            52.1576
+          ],
+          [
+            65.2838,
+            1337.47,
+            90.0725
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 50.285726,
+        "points": [
+          [
+            88.251702,
+            1313.730001,
+            52.157599
+          ],
+          [
+            65.283798,
+            1337.470055,
+            90.072498
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8039",
+            "cuts": [
+              9.974334
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.974334
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 50.285726,
+        "points": [
+          [
+            88.251702,
+            1313.730001,
+            52.157599
+          ],
+          [
+            65.283798,
+            1337.470055,
+            90.072498
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8039",
+            "cuts": [
+              9.974334
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.974334
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 50.285726,
+        "points": [
+          [
+            88.251702,
+            1313.730001,
+            52.157599
+          ],
+          [
+            65.283798,
+            1337.470055,
+            90.072498
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8039",
+            "cuts": [
+              9.974334
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.974334
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9758",
+      "b": "FMA8012",
+      "obj": {
+        "hits": 0,
+        "distance": 23.077792,
+        "points": [
+          [
+            76.6466,
+            1259.96,
+            153.436
+          ],
+          [
+            63.886838,
+            1278.62884,
+            148.826511
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 23.077738,
+        "points": [
+          [
+            76.646604,
+            1259.960055,
+            153.436005
+          ],
+          [
+            63.886883,
+            1278.628845,
+            148.826467
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13376",
+            "cuts": [
+              1.805196
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8039",
+            "cuts": [
+              4.455058
+            ],
+            "intervals": [
+              [
+                0.0,
+                4.455058
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 23.077738,
+        "points": [
+          [
+            76.646604,
+            1259.960055,
+            153.436005
+          ],
+          [
+            63.886883,
+            1278.628845,
+            148.826467
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8039",
+            "cuts": [
+              4.455058
+            ],
+            "intervals": [
+              [
+                0.0,
+                4.455058
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 23.077738,
+        "points": [
+          [
+            76.646604,
+            1259.960055,
+            153.436005
+          ],
+          [
+            63.886883,
+            1278.628845,
+            148.826467
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8039",
+            "cuts": [
+              4.455058
+            ],
+            "intervals": [
+              [
+                0.0,
+                4.455058
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9758",
+      "b": "FMA8534",
+      "obj": {
+        "hits": 0,
+        "distance": 19.51424,
+        "points": [
+          [
+            77.5073,
+            1065.76,
+            34.0682
+          ],
+          [
+            62.633649,
+            1053.144134,
+            34.716241
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 19.514264,
+        "points": [
+          [
+            77.507302,
+            1065.760016,
+            34.068201
+          ],
+          [
+            62.63369,
+            1053.144017,
+            34.715287
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13295",
+            "cuts": [
+              10.321668
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8532",
+            "cuts": [
+              3.042959
+            ],
+            "intervals": [
+              [
+                0.0,
+                3.042959
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              15.489008
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 19.514264,
+        "points": [
+          [
+            77.507302,
+            1065.760016,
+            34.068201
+          ],
+          [
+            62.63369,
+            1053.144017,
+            34.715287
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13295",
+            "cuts": [
+              10.321668,
+              15.234153
+            ],
+            "intervals": [
+              [
+                10.321668,
+                15.234153
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8532",
+            "cuts": [
+              3.042959
+            ],
+            "intervals": [
+              [
+                0.0,
+                3.042959
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              15.489011,
+              19.482689
+            ],
+            "intervals": [
+              [
+                15.489011,
+                19.482689
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 22.094873,
+        "points": [
+          [
+            79.772525,
+            1067.059755,
+            36.474522
+          ],
+          [
+            63.072768,
+            1052.645026,
+            35.242809
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13295",
+            "cuts": [
+              8.170159,
+              20.073154
+            ],
+            "intervals": [
+              [
+                8.170159,
+                20.073154
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8532",
+            "cuts": [
+              0.035429,
+              2.18381
+            ],
+            "intervals": [
+              [
+                0.035429,
+                2.18381
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              20.271309,
+              22.062998
+            ],
+            "intervals": [
+              [
+                20.271309,
+                22.062998
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA13381",
+      "b": "FMA9922",
+      "obj": {
+        "hits": 0,
+        "distance": 8.748862,
+        "points": [
+          [
+            -34.969368,
+            1284.69715,
+            9.009662
+          ],
+          [
+            -34.007969,
+            1282.486335,
+            17.41981
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 8.748877,
+        "points": [
+          [
+            -34.969392,
+            1284.697147,
+            9.009657
+          ],
+          [
+            -34.007967,
+            1282.486301,
+            17.41981
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA22757",
+            "cuts": [
+              7.959902
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 8.748877,
+        "points": [
+          [
+            -34.969392,
+            1284.697147,
+            9.009657
+          ],
+          [
+            -34.007967,
+            1282.486301,
+            17.41981
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA22757",
+            "cuts": [
+              7.959902,
+              8.686209
+            ],
+            "intervals": [
+              [
+                7.959902,
+                8.686209
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 8.748877,
+        "points": [
+          [
+            -34.969392,
+            1284.697147,
+            9.009657
+          ],
+          [
+            -34.007967,
+            1282.486301,
+            17.41981
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA22757",
+            "cuts": [
+              7.959902,
+              8.686209
+            ],
+            "intervals": [
+              [
+                7.959902,
+                8.686209
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA13383",
+      "b": "FMA9165",
+      "obj": {
+        "hits": 0,
+        "distance": 7.217342,
+        "points": [
+          [
+            -6.500921,
+            1360.063469,
+            15.510098
+          ],
+          [
+            -2.148835,
+            1355.96903,
+            19.557931
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 7.217342,
+        "points": [
+          [
+            -6.500846,
+            1360.063551,
+            15.510124
+          ],
+          [
+            -2.148841,
+            1355.96907,
+            19.558001
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13381",
+            "cuts": [
+              3.878954
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA13403",
+            "cuts": [
+              0.707243
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA22728",
+            "cuts": [
+              2.35917,
+              7.088044
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 7.217342,
+        "points": [
+          [
+            -6.500846,
+            1360.063551,
+            15.510124
+          ],
+          [
+            -2.148841,
+            1355.96907,
+            19.558001
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13403",
+            "cuts": [
+              0.707243,
+              7.155011
+            ],
+            "intervals": [
+              [
+                0.707243,
+                7.155011
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 7.217342,
+        "points": [
+          [
+            -6.500846,
+            1360.063551,
+            15.510124
+          ],
+          [
+            -2.148841,
+            1355.96907,
+            19.558001
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13403",
+            "cuts": [
+              0.707243,
+              7.155011
+            ],
+            "intervals": [
+              [
+                0.707243,
+                7.155011
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9756",
+      "b": "FMA8533",
+      "obj": {
+        "hits": 0,
+        "distance": 21.619455,
+        "points": [
+          [
+            -81.4656,
+            1065.91,
+            33.4177
+          ],
+          [
+            -64.940542,
+            1052.003103,
+            34.377654
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 21.619424,
+        "points": [
+          [
+            -81.465602,
+            1065.909982,
+            33.417702
+          ],
+          [
+            -64.940554,
+            1052.003121,
+            34.377653
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA70839",
+            "cuts": [
+              7.324067,
+              8.351909
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8531",
+            "cuts": [
+              7.424188
+            ],
+            "intervals": [
+              [
+                0.0,
+                7.424188
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              15.328656
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 22.353641,
+        "points": [
+          [
+            -85.533381,
+            1062.326431,
+            36.887456
+          ],
+          [
+            -68.517944,
+            1047.851435,
+            36.090781
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA70839",
+            "cuts": [
+              8.39664,
+              9.394519
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8531",
+            "cuts": [
+              0.070452,
+              8.791326
+            ],
+            "intervals": [
+              [
+                0.070452,
+                8.791326
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              16.499784,
+              21.600302
+            ],
+            "intervals": [
+              [
+                16.499784,
+                21.600302
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 22.353641,
+        "points": [
+          [
+            -85.533381,
+            1062.326431,
+            36.887456
+          ],
+          [
+            -68.517944,
+            1047.851435,
+            36.090781
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA70839",
+            "cuts": [
+              8.39664,
+              9.394519
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA8531",
+            "cuts": [
+              0.070452,
+              8.791326
+            ],
+            "intervals": [
+              [
+                0.070452,
+                8.791326
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              16.499784,
+              21.600302
+            ],
+            "intervals": [
+              [
+                16.499784,
+                21.600302
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9757",
+      "b": "FMA7857",
+      "obj": {
+        "hits": 0,
+        "distance": 49.593598,
+        "points": [
+          [
+            -90.2,
+            1312.33,
+            54.4
+          ],
+          [
+            -66.942,
+            1337.03,
+            90.5732
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 49.59362,
+        "points": [
+          [
+            -90.2,
+            1312.330008,
+            54.400001
+          ],
+          [
+            -66.941999,
+            1337.030053,
+            90.573199
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA7909",
+            "cuts": [
+              9.119659
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.119659
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 49.59362,
+        "points": [
+          [
+            -90.2,
+            1312.330008,
+            54.400001
+          ],
+          [
+            -66.941999,
+            1337.030053,
+            90.573199
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA7909",
+            "cuts": [
+              9.119659
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.119659
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 51.227574,
+        "points": [
+          [
+            -89.526519,
+            1310.800791,
+            52.807745
+          ],
+          [
+            -66.941999,
+            1337.030053,
+            90.573199
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA70839",
+            "cuts": [
+              0.22553,
+              2.04994
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA7909",
+            "cuts": [
+              0.060587,
+              10.068127
+            ],
+            "intervals": [
+              [
+                0.060587,
+                10.068127
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9758",
+            "cuts": [
+              0.35213
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9757",
+      "b": "FMA7882",
+      "obj": {
+        "hits": 0,
+        "distance": 24.851169,
+        "points": [
+          [
+            -88.8,
+            1263.32,
+            141.6
+          ],
+          [
+            -74.094075,
+            1283.131857,
+            138.632394
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 24.851236,
+        "points": [
+          [
+            -88.799998,
+            1263.319969,
+            141.599998
+          ],
+          [
+            -74.094059,
+            1283.131903,
+            138.632413
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA13375",
+            "cuts": [
+              5.381558
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA7909",
+            "cuts": [
+              9.827397
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.827397
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 24.851236,
+        "points": [
+          [
+            -88.799998,
+            1263.319969,
+            141.599998
+          ],
+          [
+            -74.094059,
+            1283.131903,
+            138.632413
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA7909",
+            "cuts": [
+              9.827397
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.827397
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 26.45996,
+        "points": [
+          [
+            -104.978614,
+            1292.651653,
+            77.604771
+          ],
+          [
+            -96.114397,
+            1312.719941,
+            92.397302
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA70839",
+            "cuts": [
+              1.374167
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA7909",
+            "cuts": [
+              0.039824,
+              14.149652
+            ],
+            "intervals": [
+              [
+                0.039824,
+                14.149652
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9758",
+      "b": "FMA7857",
+      "obj": {
+        "hits": 0,
+        "distance": 49.688377,
+        "points": [
+          [
+            -89.2466,
+            1313.36,
+            53.0047
+          ],
+          [
+            -66.746923,
+            1337.326792,
+            90.264494
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 49.688413,
+        "points": [
+          [
+            -89.246601,
+            1313.359976,
+            53.004701
+          ],
+          [
+            -66.746873,
+            1337.326921,
+            90.264413
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA7909",
+            "cuts": [
+              9.322468
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.322468
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 49.688413,
+        "points": [
+          [
+            -89.246601,
+            1313.359976,
+            53.004701
+          ],
+          [
+            -66.746873,
+            1337.326921,
+            90.264413
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA7909",
+            "cuts": [
+              9.322468
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.322468
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 49.688413,
+        "points": [
+          [
+            -89.246601,
+            1313.359976,
+            53.004701
+          ],
+          [
+            -66.746873,
+            1337.326921,
+            90.264413
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA7909",
+            "cuts": [
+              9.322468
+            ],
+            "intervals": [
+              [
+                0.0,
+                9.322468
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9758",
+      "b": "FMA7882",
+      "obj": {
+        "hits": 0,
+        "distance": 22.354353,
+        "points": [
+          [
+            -78.4466,
+            1260.61,
+            150.656
+          ],
+          [
+            -66.504767,
+            1279.183819,
+            147.174198
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 22.354335,
+        "points": [
+          [
+            -78.446597,
+            1260.609984,
+            150.656
+          ],
+          [
+            -66.505416,
+            1279.183998,
+            147.17311
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA7909",
+            "cuts": [
+              1.151431
+            ],
+            "intervals": [
+              [
+                0.0,
+                1.151431
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 22.354335,
+        "points": [
+          [
+            -78.446597,
+            1260.609984,
+            150.656
+          ],
+          [
+            -66.505416,
+            1279.183998,
+            147.17311
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA7909",
+            "cuts": [
+              1.151431
+            ],
+            "intervals": [
+              [
+                0.0,
+                1.151431
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 22.354335,
+        "points": [
+          [
+            -78.446597,
+            1260.609984,
+            150.656
+          ],
+          [
+            -66.505416,
+            1279.183998,
+            147.17311
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA7909",
+            "cuts": [
+              1.151431
+            ],
+            "intervals": [
+              [
+                0.0,
+                1.151431
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA9758",
+      "b": "FMA8533",
+      "obj": {
+        "hits": 0,
+        "distance": 18.476408,
+        "points": [
+          [
+            -77.5073,
+            1065.77,
+            34.0682
+          ],
+          [
+            -63.361038,
+            1053.899312,
+            34.657847
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 18.476406,
+        "points": [
+          [
+            -77.507302,
+            1065.77003,
+            34.068201
+          ],
+          [
+            -63.36103,
+            1053.899357,
+            34.657847
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8531",
+            "cuts": [
+              1.171244
+            ],
+            "intervals": [
+              [
+                0.0,
+                1.171244
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              15.476178
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 18.476406,
+        "points": [
+          [
+            -77.507302,
+            1065.77003,
+            34.068201
+          ],
+          [
+            -63.36103,
+            1053.899357,
+            34.657847
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8531",
+            "cuts": [
+              1.171244
+            ],
+            "intervals": [
+              [
+                0.0,
+                1.171244
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              15.476163,
+              18.456427
+            ],
+            "intervals": [
+              [
+                15.476163,
+                18.456427
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 18.476406,
+        "points": [
+          [
+            -77.507302,
+            1065.77003,
+            34.068201
+          ],
+          [
+            -63.36103,
+            1053.899357,
+            34.657847
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA8531",
+            "cuts": [
+              1.171244
+            ],
+            "intervals": [
+              [
+                0.0,
+                1.171244
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          },
+          {
+            "id": "FMA9757",
+            "cuts": [
+              15.476163,
+              18.456427
+            ],
+            "intervals": [
+              [
+                15.476163,
+                18.456427
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA13399",
+      "b": "FMA7987",
+      "obj": {
+        "hits": 0,
+        "distance": 2.218019,
+        "points": [
+          [
+            66.0,
+            1327.21,
+            109.8
+          ],
+          [
+            65.542241,
+            1325.399647,
+            108.603052
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 2.218006,
+        "points": [
+          [
+            66.0,
+            1327.209949,
+            109.800003
+          ],
+          [
+            65.542245,
+            1325.399592,
+            108.603084
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 2.218006,
+        "points": [
+          [
+            66.0,
+            1327.209949,
+            109.800003
+          ],
+          [
+            65.542245,
+            1325.399592,
+            108.603084
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 2.218006,
+        "points": [
+          [
+            66.0,
+            1327.209949,
+            109.800003
+          ],
+          [
+            65.542245,
+            1325.399592,
+            108.603084
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "FMA37685",
+      "b": "FMA23465",
+      "obj": {
+        "hits": 0,
+        "distance": 36.329181,
+        "points": [
+          [
+            208.323,
+            1065.24,
+            84.0145
+          ],
+          [
+            223.885,
+            1033.18,
+            76.9583
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 36.329204,
+        "points": [
+          [
+            208.323002,
+            1065.240026,
+            84.014498
+          ],
+          [
+            223.885,
+            1033.179998,
+            76.958299
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA37669",
+            "cuts": [
+              32.204498
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 36.329204,
+        "points": [
+          [
+            208.323002,
+            1065.240026,
+            84.014498
+          ],
+          [
+            223.885,
+            1033.179998,
+            76.958299
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA37669",
+            "cuts": [
+              0.040243,
+              32.204498
+            ],
+            "intervals": [
+              [
+                0.040243,
+                32.204498
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 36.329204,
+        "points": [
+          [
+            208.323002,
+            1065.240026,
+            84.014498
+          ],
+          [
+            223.885,
+            1033.179998,
+            76.958299
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA37669",
+            "cuts": [
+              0.040243,
+              32.204498
+            ],
+            "intervals": [
+              [
+                0.040243,
+                32.204498
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA38620",
+      "b": "FMA24442",
+      "obj": {
+        "hits": 0,
+        "distance": 34.104486,
+        "points": [
+          [
+            229.402,
+            830.478,
+            113.887
+          ],
+          [
+            234.617,
+            800.689,
+            129.652
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 34.104509,
+        "points": [
+          [
+            229.402006,
+            830.478013,
+            113.886997
+          ],
+          [
+            234.616995,
+            800.688982,
+            129.651994
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA38618",
+            "cuts": [
+              0.094026,
+              30.360037
+            ],
+            "intervals": [
+              [
+                0.094026,
+                30.360037
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 34.104509,
+        "points": [
+          [
+            229.402006,
+            830.478013,
+            113.886997
+          ],
+          [
+            234.616995,
+            800.688982,
+            129.651994
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA38618",
+            "cuts": [
+              0.094027,
+              30.360037
+            ],
+            "intervals": [
+              [
+                0.094027,
+                30.360037
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 34.104509,
+        "points": [
+          [
+            229.402006,
+            830.478013,
+            113.886997
+          ],
+          [
+            234.616995,
+            800.688982,
+            129.651994
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA38618",
+            "cuts": [
+              0.094027,
+              30.360037
+            ],
+            "intervals": [
+              [
+                0.094027,
+                30.360037
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA65199",
+      "b": "FMA24444",
+      "obj": {
+        "hits": 0,
+        "distance": 5.698544,
+        "points": [
+          [
+            263.629,
+            795.413,
+            137.091
+          ],
+          [
+            267.9921,
+            797.286632,
+            133.940403
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 5.69853,
+        "points": [
+          [
+            263.628989,
+            795.413017,
+            137.090996
+          ],
+          [
+            267.992091,
+            797.286674,
+            133.94044
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 5.69853,
+        "points": [
+          [
+            263.628989,
+            795.413017,
+            137.090996
+          ],
+          [
+            267.992091,
+            797.286674,
+            133.94044
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 5.69853,
+        "points": [
+          [
+            263.628989,
+            795.413017,
+            137.090996
+          ],
+          [
+            267.992091,
+            797.286674,
+            133.94044
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "FMA65199",
+      "b": "FMA65470",
+      "obj": {
+        "hits": 0,
+        "distance": 3.097015,
+        "points": [
+          [
+            301.23,
+            766.879,
+            153.576
+          ],
+          [
+            302.790228,
+            764.392656,
+            152.588435
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 3.097007,
+        "points": [
+          [
+            301.230013,
+            766.879022,
+            153.576002
+          ],
+          [
+            302.790196,
+            764.392666,
+            152.588422
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 3.183244,
+        "points": [
+          [
+            301.42799,
+            767.068028,
+            153.683007
+          ],
+          [
+            303.027007,
+            764.500472,
+            152.69112
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 3.183244,
+        "points": [
+          [
+            301.42799,
+            767.068028,
+            153.683007
+          ],
+          [
+            303.027007,
+            764.500472,
+            152.69112
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "FMA37387",
+      "b": "FMA65470",
+      "obj": {
+        "hits": 0,
+        "distance": 4.968382,
+        "points": [
+          [
+            302.397,
+            770.146,
+            152.312
+          ],
+          [
+            305.201382,
+            766.047888,
+            152.472422
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 4.968376,
+        "points": [
+          [
+            302.397013,
+            770.146012,
+            152.311996
+          ],
+          [
+            305.201327,
+            766.047861,
+            152.472423
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA24465",
+            "cuts": [
+              0.315904
+            ],
+            "intervals": [
+              [
+                0.315904,
+                4.968376
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 4.968376,
+        "points": [
+          [
+            302.397013,
+            770.146012,
+            152.311996
+          ],
+          [
+            305.201327,
+            766.047861,
+            152.472423
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA24465",
+            "cuts": [
+              0.315904
+            ],
+            "intervals": [
+              [
+                0.315904,
+                4.968376
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 4.968376,
+        "points": [
+          [
+            302.397013,
+            770.146012,
+            152.311996
+          ],
+          [
+            305.201327,
+            766.047861,
+            152.472423
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA24465",
+            "cuts": [
+              0.315904
+            ],
+            "intervals": [
+              [
+                0.315904,
+                4.968376
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA37684",
+      "b": "FMA23464",
+      "obj": {
+        "hits": 0,
+        "distance": 36.419984,
+        "points": [
+          [
+            -208.323,
+            1065.24,
+            84.0145
+          ],
+          [
+            -224.564,
+            1033.31,
+            77.4479
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 36.419957,
+        "points": [
+          [
+            -208.323002,
+            1065.240026,
+            84.014498
+          ],
+          [
+            -224.564001,
+            1033.310056,
+            77.447899
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA37668",
+            "cuts": [
+              33.302468
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 36.419957,
+        "points": [
+          [
+            -208.323002,
+            1065.240026,
+            84.014498
+          ],
+          [
+            -224.564001,
+            1033.310056,
+            77.447899
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA37668",
+            "cuts": [
+              0.040357,
+              33.302469
+            ],
+            "intervals": [
+              [
+                0.040357,
+                33.302469
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 36.419957,
+        "points": [
+          [
+            -208.323002,
+            1065.240026,
+            84.014498
+          ],
+          [
+            -224.564001,
+            1033.310056,
+            77.447899
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA37668",
+            "cuts": [
+              0.040357,
+              33.302469
+            ],
+            "intervals": [
+              [
+                0.040357,
+                33.302469
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA38619",
+      "b": "FMA24441",
+      "obj": {
+        "hits": 0,
+        "distance": 34.255117,
+        "points": [
+          [
+            -229.402,
+            830.478,
+            113.887
+          ],
+          [
+            -234.589,
+            800.951,
+            130.46
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 34.255121,
+        "points": [
+          [
+            -229.402006,
+            830.478013,
+            113.886997
+          ],
+          [
+            -234.588996,
+            800.951004,
+            130.459994
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA38617",
+            "cuts": [
+              0.086011,
+              34.165607
+            ],
+            "intervals": [
+              [
+                0.086011,
+                34.165607
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 34.255121,
+        "points": [
+          [
+            -229.402006,
+            830.478013,
+            113.886997
+          ],
+          [
+            -234.588996,
+            800.951004,
+            130.459994
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA38617",
+            "cuts": [
+              0.09828,
+              34.165604
+            ],
+            "intervals": [
+              [
+                0.09828,
+                34.165604
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 34.255121,
+        "points": [
+          [
+            -229.402006,
+            830.478013,
+            113.886997
+          ],
+          [
+            -234.588996,
+            800.951004,
+            130.459994
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA38617",
+            "cuts": [
+              0.09828,
+              34.165604
+            ],
+            "intervals": [
+              [
+                0.09828,
+                34.165604
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA65198",
+      "b": "FMA24443",
+      "obj": {
+        "hits": 0,
+        "distance": 5.639355,
+        "points": [
+          [
+            -263.629,
+            795.413,
+            137.091
+          ],
+          [
+            -267.690137,
+            797.225189,
+            133.623225
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 5.639344,
+        "points": [
+          [
+            -263.628989,
+            795.413017,
+            137.090996
+          ],
+          [
+            -267.690123,
+            797.225234,
+            133.623249
+          ]
+        ],
+        "others": []
+      },
+      "display": {
+        "hits": 0,
+        "distance": 5.639344,
+        "points": [
+          [
+            -263.628989,
+            795.413017,
+            137.090996
+          ],
+          [
+            -267.690123,
+            797.225234,
+            133.623249
+          ]
+        ],
+        "others": []
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 5.639344,
+        "points": [
+          [
+            -263.628989,
+            795.413017,
+            137.090996
+          ],
+          [
+            -267.690123,
+            797.225234,
+            133.623249
+          ]
+        ],
+        "others": []
+      }
+    },
+    {
+      "a": "FMA65198",
+      "b": "FMA24450",
+      "obj": {
+        "hits": 0,
+        "distance": 3.156617,
+        "points": [
+          [
+            -301.995,
+            767.258,
+            153.854
+          ],
+          [
+            -304.044879,
+            765.16875,
+            152.671941
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 3.156618,
+        "points": [
+          [
+            -301.995009,
+            767.257988,
+            153.853998
+          ],
+          [
+            -304.044883,
+            765.168714,
+            152.671972
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA24464",
+            "cuts": [
+              0.144767,
+              2.461699
+            ],
+            "intervals": [
+              [
+                0.144767,
+                2.461699
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 3.335076,
+        "points": [
+          [
+            -301.42799,
+            767.068028,
+            153.683007
+          ],
+          [
+            -303.593753,
+            764.860638,
+            152.434156
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA24464",
+            "cuts": [
+              0.224822,
+              2.468629
+            ],
+            "intervals": [
+              [
+                0.224822,
+                2.468629
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 3.335076,
+        "points": [
+          [
+            -301.42799,
+            767.068028,
+            153.683007
+          ],
+          [
+            -303.593753,
+            764.860638,
+            152.434156
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA24464",
+            "cuts": [
+              0.224822,
+              2.468629
+            ],
+            "intervals": [
+              [
+                0.224822,
+                2.468629
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA37386",
+      "b": "FMA24450",
+      "obj": {
+        "hits": 0,
+        "distance": 4.994404,
+        "points": [
+          [
+            -302.397,
+            770.146,
+            152.312
+          ],
+          [
+            -305.185689,
+            766.013968,
+            152.617942
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 4.994414,
+        "points": [
+          [
+            -302.397013,
+            770.146012,
+            152.311996
+          ],
+          [
+            -305.185781,
+            766.01402,
+            152.617902
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA24464",
+            "cuts": [
+              0.350214,
+              4.984886
+            ],
+            "intervals": [
+              [
+                0.350214,
+                4.984886
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 4.994414,
+        "points": [
+          [
+            -302.397013,
+            770.146012,
+            152.311996
+          ],
+          [
+            -305.185781,
+            766.01402,
+            152.617902
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA24464",
+            "cuts": [
+              0.350214,
+              4.984886
+            ],
+            "intervals": [
+              [
+                0.350214,
+                4.984886
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 4.994414,
+        "points": [
+          [
+            -302.397013,
+            770.146012,
+            152.311996
+          ],
+          [
+            -305.185781,
+            766.01402,
+            152.617902
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA24464",
+            "cuts": [
+              0.350214,
+              4.984886
+            ],
+            "intervals": [
+              [
+                0.350214,
+                4.984886
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA13349",
+      "b": "FMA13396",
+      "obj": {
+        "hits": 0,
+        "distance": 4.490316,
+        "points": [
+          [
+            98.916397,
+            1329.179141,
+            46.670033
+          ],
+          [
+            96.361983,
+            1325.697588,
+            47.901575
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 4.49036,
+        "points": [
+          [
+            98.916407,
+            1329.179167,
+            46.670001
+          ],
+          [
+            96.361983,
+            1325.697577,
+            47.901576
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA32545",
+            "cuts": [
+              3.267911
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 4.49036,
+        "points": [
+          [
+            98.916407,
+            1329.179167,
+            46.670001
+          ],
+          [
+            96.361983,
+            1325.697577,
+            47.901576
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA32545",
+            "cuts": [
+              0.063392,
+              3.26789
+            ],
+            "intervals": [
+              [
+                0.063392,
+                3.26789
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 4.49036,
+        "points": [
+          [
+            98.916407,
+            1329.179167,
+            46.670001
+          ],
+          [
+            96.361983,
+            1325.697577,
+            47.901576
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA32545",
+            "cuts": [
+              0.063392,
+              3.26789
+            ],
+            "intervals": [
+              [
+                0.063392,
+                3.26789
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "a": "FMA13348",
+      "b": "FMA13395",
+      "obj": {
+        "hits": 0,
+        "distance": 5.224071,
+        "points": [
+          [
+            -100.034382,
+            1329.519393,
+            47.132549
+          ],
+          [
+            -97.177064,
+            1325.399033,
+            48.598595
+          ]
+        ]
+      },
+      "review": "pending",
+      "raw": {
+        "hits": 0,
+        "distance": 5.224055,
+        "points": [
+          [
+            -100.034379,
+            1329.519433,
+            47.13258
+          ],
+          [
+            -97.177069,
+            1325.399078,
+            48.598599
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA32544",
+            "cuts": [
+              3.526519
+            ],
+            "intervals": [],
+            "solid": false,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "display": {
+        "hits": 0,
+        "distance": 5.224055,
+        "points": [
+          [
+            -100.034379,
+            1329.519433,
+            47.13258
+          ],
+          [
+            -97.177069,
+            1325.399078,
+            48.598599
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA32544",
+            "cuts": [
+              0.063675,
+              3.52652
+            ],
+            "intervals": [
+              [
+                0.063675,
+                3.52652
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      },
+      "trial": {
+        "hits": 0,
+        "distance": 5.224055,
+        "points": [
+          [
+            -100.034379,
+            1329.519433,
+            47.13258
+          ],
+          [
+            -97.177069,
+            1325.399078,
+            48.598599
+          ]
+        ],
+        "others": [
+          {
+            "id": "FMA32544",
+            "cuts": [
+              0.063675,
+              3.52652
+            ],
+            "intervals": [
+              [
+                0.063675,
+                3.52652
+              ]
+            ],
+            "solid": true,
+            "coplanarCandidates": 0,
+            "review": "pending"
+          }
+        ]
+      }
+    }
+  ],
+  "review": "pending"
+}

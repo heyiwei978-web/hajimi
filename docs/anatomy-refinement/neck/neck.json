@@ -1,0 +1,6203 @@
+{
+  "review": "pending",
+  "manifests": {
+    "4.0": "de54a1719bd1595d3a647fabe4f8934ed2d1927b3c6407d9547c7741d85c3bc2",
+    "3.0": "908504ce33f21b90cb3cc5d95e310e78d955b52c1f89722cd9360e455b094156"
+  },
+  "study": "35412d1065528e7cc124efe8720cbd5440d00487ca735d876154c6da566cc3c9",
+  "labels": "66ec5b05409ed9b433521821fd8a5cfcbbc9654af920b36dc946c4fc1e52d90e",
+  "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International https://creativecommons.org/licenses/by/4.0/ BodyParts3D 3.0. Axes converted to X/Z/-Y, millimetres to metres, repeated positions merged, duplicate or degenerate faces omitted and disconnected groups separated. No inferred attachments or mirrored parts.",
+  "origin": {
+    "version": "1.0",
+    "dataset": "BodyParts3D 3.0",
+    "tree": "20110915",
+    "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html",
+    "review": "pending",
+    "inputs": {
+      "README_e.html": "6b555cb60621ab5ceaeab9b6dd0eda8cdf1828b993b77e7289684450656daf43",
+      "parts_list_e.txt": "824a34ed939a53375037d0d68b88ad2b63b1f0ae15a585632af2a63c2ab2e4af",
+      "composite_parts.txt": "17cd3611eb6b46558f983f890273fdb19f93806150ed95f6611acf4b81e90bc2",
+      "BodyParts3D_3.0_obj_95.zip": "4d9459548a723f528df26df62e7debf5dc24c58d983dc4f1889e02117dad2ded"
+    }
+  },
+  "links": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK544352/",
+    "https://pubmed.ncbi.nlm.nih.gov/31669207/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2664130/"
+  ],
+  "models": [
+    {
+      "id": "BP3-FMA258850",
+      "element": "FMA258850",
+      "zh": "右中间腱（原名未注明所属肌）",
+      "en": "right intermediate tendon",
+      "side": "right",
+      "layer": "tendon",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA258850.obj",
+      "sourceSha256": "219c957bd71fcf51fd8787d87389576d323fb59e337ebaec6b74aaf43d18feab",
+      "originalFaces": 2518,
+      "faces": 2514,
+      "selfPairs": 14,
+      "closed": false,
+      "asset": "888e1ab7db221c3ddffa2853a340576c8923e8d221a51690c7bf48f8da3329a9.glb.gz",
+      "glbSha256": "a705bc37452607a06448f5035ffee2d1983a322eeaac85466c7cf4ae9405d6c6",
+      "glbBytes": 35356,
+      "gzipSha256": "888e1ab7db221c3ddffa2853a340576c8923e8d221a51690c7bf48f8da3329a9",
+      "gzipBytes": 22853,
+      "objects": [
+        {
+          "id": "BP3-FMA258850",
+          "isolated": false,
+          "faces": 2454,
+          "selfPairs": 6,
+          "closed": true,
+          "bounds": [
+            [
+              -0.016802,
+              1.438420057,
+              0.128892004
+            ],
+            [
+              -0.00912693,
+              1.445749998,
+              0.135812998
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA258850-piece-2",
+          "isolated": true,
+          "faces": 26,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0135516,
+              1.439440012,
+              0.130562007
+            ],
+            [
+              -0.0131286,
+              1.43975997,
+              0.130656004
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA258850-piece-3",
+          "isolated": true,
+          "faces": 14,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0146632,
+              1.439829946,
+              0.129151002
+            ],
+            [
+              -0.014534,
+              1.439970016,
+              0.129324004
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA258850-piece-4",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 8,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0144883,
+              1.439730048,
+              0.129186004
+            ],
+            [
+              -0.0144869,
+              1.439730048,
+              0.129188001
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA258850-piece-5",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0144322,
+              1.439689994,
+              0.129454002
+            ],
+            [
+              -0.0142978,
+              1.439779997,
+              0.129541993
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA258850-piece-6",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0142137,
+              1.439720035,
+              0.129721999
+            ],
+            [
+              -0.014179,
+              1.439730048,
+              0.129823998
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA258850-piece-7",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0140354,
+              1.43975997,
+              0.130150005
+            ],
+            [
+              -0.0139483,
+              1.439820051,
+              0.130156994
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA258850-piece-8",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0138818,
+              1.439710021,
+              0.130253002
+            ],
+            [
+              -0.0138743,
+              1.439710021,
+              0.130257994
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA258850-piece-9",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0138358,
+              1.439730048,
+              0.130365998
+            ],
+            [
+              -0.0137507,
+              1.43979001,
+              0.130379006
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.016802,
+          1.438420057,
+          0.128892004
+        ],
+        [
+          -0.00912693,
+          1.445749998,
+          0.135812998
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA264840",
+      "element": "FMA264840",
+      "zh": "左中间腱（原名未注明所属肌）",
+      "en": "left intermediate tendon",
+      "side": "left",
+      "layer": "tendon",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA264840.obj",
+      "sourceSha256": "f67087a875ff7aaff894d71b1426251a6a3d7efd10ce3b9e1c74cb0a38b77d27",
+      "originalFaces": 2310,
+      "faces": 2310,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "cc39550ef2634cd6f3bd489e3dfdfa37b5e4ff582f06ab94e7703734e5d8c26b.glb.gz",
+      "glbSha256": "7ffcdf9cf9e512bf4bd7edfb41c1e9d952642abe0771c3f52b1ed4f07d98089e",
+      "glbBytes": 28780,
+      "gzipSha256": "cc39550ef2634cd6f3bd489e3dfdfa37b5e4ff582f06ab94e7703734e5d8c26b",
+      "gzipBytes": 20256,
+      "objects": [
+        {
+          "id": "BP3-FMA264840",
+          "isolated": false,
+          "faces": 2310,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              0.00785724,
+              1.438459992,
+              0.128912002
+            ],
+            [
+              0.0155158,
+              1.445739985,
+              0.135804996
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          0.00785724,
+          1.438459992,
+          0.128912002
+        ],
+        [
+          0.0155158,
+          1.445739985,
+          0.135804996
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA46304",
+      "element": "FMA46304",
+      "zh": "右二腹肌前腹",
+      "en": "anterior belly of right digastric",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA46304.obj",
+      "sourceSha256": "7dac23a59010aa44877bd03d6045f5589a202e927902b0ff7b9cd71d9853156a",
+      "originalFaces": 3928,
+      "faces": 3928,
+      "selfPairs": 4,
+      "closed": true,
+      "asset": "90254d9cdc14753645a9cb2d0e997b6efee5759d07f8a7c0e31b1408e6715ac0.glb.gz",
+      "glbSha256": "c39c21467866ddace72f49fd9744dc04e84871cb49a111c865e2e55e6a8abdbd",
+      "glbBytes": 48196,
+      "gzipSha256": "90254d9cdc14753645a9cb2d0e997b6efee5759d07f8a7c0e31b1408e6715ac0",
+      "gzipBytes": 32876,
+      "objects": [
+        {
+          "id": "BP3-FMA46304",
+          "isolated": false,
+          "faces": 3928,
+          "selfPairs": 4,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0153788,
+              1.438500047,
+              0.130596995
+            ],
+            [
+              -0.00379071,
+              1.444769979,
+              0.165212005
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.0153788,
+          1.438500047,
+          0.130596995
+        ],
+        [
+          -0.00379071,
+          1.444769979,
+          0.165212005
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA46305",
+      "element": "FMA46305",
+      "zh": "左二腹肌前腹",
+      "en": "anterior belly of left digastric",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA46305.obj",
+      "sourceSha256": "bcce54e8046da37c209a9db9f64e433efea67241fd6f7e3527393948d8625dba",
+      "originalFaces": 3822,
+      "faces": 3822,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "1fbc6618c357bc722036d8b7366e15fd06addf3d6475b6594874d980bf43c707.glb.gz",
+      "glbSha256": "76c759d3a4cd9991f242ec4ddc9b38de7d98cafe7534eddba501159f2cfd765c",
+      "glbBytes": 46924,
+      "gzipSha256": "1fbc6618c357bc722036d8b7366e15fd06addf3d6475b6594874d980bf43c707",
+      "gzipBytes": 32049,
+      "objects": [
+        {
+          "id": "BP3-FMA46305",
+          "isolated": false,
+          "faces": 3822,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              0.00251189,
+              1.438509941,
+              0.130606994
+            ],
+            [
+              0.0140658,
+              1.444730043,
+              0.165123999
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          0.00251189,
+          1.438509941,
+          0.130606994
+        ],
+        [
+          0.0140658,
+          1.444730043,
+          0.165123999
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA46306",
+      "element": "FMA46306",
+      "zh": "右二腹肌后腹",
+      "en": "posterior belly of right digastric",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA46306.obj",
+      "sourceSha256": "76cc6a208d8b8a607070529022ecc4f69b3b40e7258e26bb659d1fb924fcc95f",
+      "originalFaces": 13056,
+      "faces": 13045,
+      "selfPairs": 22,
+      "closed": false,
+      "asset": "42286d97e45bb1b36a6bd59b807c6b0b5b2f04c0002064c3c485a98b2276784e.glb.gz",
+      "glbSha256": "c2be6d6ce01c2c1c85f6305bcb5b23217d87c9858f0a7becd9221664d301c6ad",
+      "glbBytes": 166996,
+      "gzipSha256": "42286d97e45bb1b36a6bd59b807c6b0b5b2f04c0002064c3c485a98b2276784e",
+      "gzipBytes": 92899,
+      "objects": [
+        {
+          "id": "BP3-FMA46306",
+          "isolated": false,
+          "faces": 12982,
+          "selfPairs": 13,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0576711,
+              1.441859961,
+              0.072717398
+            ],
+            [
+              -0.0122031,
+              1.503900051,
+              0.133846
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-2",
+          "isolated": true,
+          "faces": 10,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.056366902,
+              1.50019002,
+              0.081420399
+            ],
+            [
+              -0.0562905,
+              1.500270009,
+              0.081618696
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-3",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.057688199,
+              1.503389955,
+              0.073662899
+            ],
+            [
+              -0.057676401,
+              1.503399968,
+              0.073674701
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-4",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.057262599,
+              1.503360033,
+              0.072885796
+            ],
+            [
+              -0.057197601,
+              1.503419995,
+              0.072990797
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-5",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.054877799,
+              1.501379967,
+              0.0845754
+            ],
+            [
+              -0.054783698,
+              1.501489997,
+              0.084686399
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-6",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.054126199,
+              1.503739953,
+              0.073032402
+            ],
+            [
+              -0.054043598,
+              1.503880024,
+              0.073191099
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-7",
+          "isolated": true,
+          "faces": 6,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0547304,
+              1.501610041,
+              0.085068703
+            ],
+            [
+              -0.054622099,
+              1.501799941,
+              0.085138597
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-8",
+          "isolated": true,
+          "faces": 4,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0555824,
+              1.500890017,
+              0.083659701
+            ],
+            [
+              -0.055456199,
+              1.500990033,
+              0.083850898
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-9",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.057682399,
+              1.50308001,
+              0.074175
+            ],
+            [
+              -0.057662599,
+              1.503090024,
+              0.074268699
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-10",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.057682399,
+              1.503229976,
+              0.073959097
+            ],
+            [
+              -0.057670601,
+              1.503239989,
+              0.073968701
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-11",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.057560701,
+              1.503209949,
+              0.073818699
+            ],
+            [
+              -0.0575324,
+              1.503239989,
+              0.073852301
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-12",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0570824,
+              1.501430035,
+              0.076193698
+            ],
+            [
+              -0.057061501,
+              1.501440048,
+              0.076218702
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-13",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.056940299,
+              1.503229976,
+              0.072768703
+            ],
+            [
+              -0.056932401,
+              1.503239989,
+              0.072783701
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-14",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0566324,
+              1.50067997,
+              0.0775543
+            ],
+            [
+              -0.056590699,
+              1.500689983,
+              0.077568702
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-15",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.056182399,
+              1.499860048,
+              0.081018701
+            ],
+            [
+              -0.056104999,
+              1.499940038,
+              0.081168696
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-16",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.055882402,
+              1.500390053,
+              0.082518697
+            ],
+            [
+              -0.055876698,
+              1.500390053,
+              0.082523197
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-17",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0546824,
+              1.501569986,
+              0.0849187
+            ],
+            [
+              -0.054665901,
+              1.501590014,
+              0.0850062
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-18",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0542324,
+              1.50383997,
+              0.072918698
+            ],
+            [
+              -0.0542279,
+              1.50383997,
+              0.072924502
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46306-piece-19",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.053407401,
+              1.503620028,
+              0.074118704
+            ],
+            [
+              -0.0533324,
+              1.503690004,
+              0.074173898
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.0576711,
+          1.441859961,
+          0.072717398
+        ],
+        [
+          -0.0122031,
+          1.503900051,
+          0.133846
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA46307",
+      "element": "FMA46307",
+      "zh": "左二腹肌后腹",
+      "en": "posterior belly of left digastric",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA46307.obj",
+      "sourceSha256": "2d62477468815a78eb7dd4782ca7a6809c8bf463256fb5f57904eb2a855a7728",
+      "originalFaces": 12906,
+      "faces": 12906,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "ce8eebfb6de521c8aff7f536e46b2b8c407e6168d17cc964f388aed61fee3c6f.glb.gz",
+      "glbSha256": "0a904be9ae868bc48ba69b1bec70c806567ff1fce7211ff1ef95f4b68b07c6ff",
+      "glbBytes": 155932,
+      "gzipSha256": "ce8eebfb6de521c8aff7f536e46b2b8c407e6168d17cc964f388aed61fee3c6f",
+      "gzipBytes": 88645,
+      "objects": [
+        {
+          "id": "BP3-FMA46307",
+          "isolated": false,
+          "faces": 12906,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              0.010911,
+              1.441890001,
+              0.0727254
+            ],
+            [
+              0.056317698,
+              1.50383997,
+              0.133843005
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          0.010911,
+          1.441890001,
+          0.0727254
+        ],
+        [
+          0.056317698,
+          1.50383997,
+          0.133843005
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA45826",
+      "element": "FMA45826",
+      "zh": "右茎突舌骨肌",
+      "en": "right stylohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA45826.obj",
+      "sourceSha256": "817df12458e5855427c17fc5fba9c716a735bab5ac0f080c515f30fe8fa6bb19",
+      "originalFaces": 7378,
+      "faces": 7375,
+      "selfPairs": 3,
+      "closed": false,
+      "asset": "4dbf44bf1597e899df9570a9df824e7063979351f1902091ea41c75a073351a2.glb.gz",
+      "glbSha256": "f3c6b4c5486f6b819ffe538b8a45e7225a0211fb39159d1fd8f88c7687c5fe71",
+      "glbBytes": 92536,
+      "gzipSha256": "4dbf44bf1597e899df9570a9df824e7063979351f1902091ea41c75a073351a2",
+      "gzipBytes": 64119,
+      "objects": [
+        {
+          "id": "BP3-FMA45826",
+          "isolated": false,
+          "faces": 7328,
+          "selfPairs": 3,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0407134,
+              1.438240051,
+              0.091472298
+            ],
+            [
+              -0.0100956,
+              1.49909997,
+              0.130955994
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA45826-piece-2",
+          "isolated": true,
+          "faces": 24,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0389838,
+              1.498729944,
+              0.091418602
+            ],
+            [
+              -0.038486902,
+              1.499060035,
+              0.091504
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA45826-piece-3",
+          "isolated": true,
+          "faces": 16,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.039317101,
+              1.499050021,
+              0.091455303
+            ],
+            [
+              -0.039128501,
+              1.499230027,
+              0.091497302
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA45826-piece-4",
+          "isolated": true,
+          "faces": 4,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0113157,
+              1.439970016,
+              0.125909001
+            ],
+            [
+              -0.0111748,
+              1.440070033,
+              0.125955999
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA45826-piece-5",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.039883599,
+              1.49909997,
+              0.091611601
+            ],
+            [
+              -0.039865401,
+              1.49921,
+              0.091629699
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA45826-piece-6",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0375605,
+              1.497249961,
+              0.0922153
+            ],
+            [
+              -0.037552498,
+              1.497259974,
+              0.092221402
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA45826-piece-7",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0100253,
+              1.440569997,
+              0.128692001
+            ],
+            [
+              -0.0100154,
+              1.44058001,
+              0.128708005
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.0407134,
+          1.438240051,
+          0.091472298
+        ],
+        [
+          -0.0100956,
+          1.49909997,
+          0.130955994
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA45827",
+      "element": "FMA45827",
+      "zh": "左茎突舌骨肌",
+      "en": "left stylohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA45827.obj",
+      "sourceSha256": "a28371eebe4872f67de12245439eb2024329a9245b40de6283827fbb481d7acc",
+      "originalFaces": 7132,
+      "faces": 7132,
+      "selfPairs": 9,
+      "closed": true,
+      "asset": "9cf4504242b64ca57d489226cf9761b4ff9b81218301bffde944541892c0659e.glb.gz",
+      "glbSha256": "1e60298f9517b87156c5ae7e783de42e1d14fc3fe163b7bdcf2e6e15f9b2b401",
+      "glbBytes": 86596,
+      "gzipSha256": "9cf4504242b64ca57d489226cf9761b4ff9b81218301bffde944541892c0659e",
+      "gzipBytes": 61773,
+      "objects": [
+        {
+          "id": "BP3-FMA45827",
+          "isolated": false,
+          "faces": 7132,
+          "selfPairs": 9,
+          "closed": true,
+          "bounds": [
+            [
+              0.00889247,
+              1.438269973,
+              0.0915244
+            ],
+            [
+              0.0393999,
+              1.498849988,
+              0.130935997
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          0.00889247,
+          1.438269973,
+          0.0915244
+        ],
+        [
+          0.0393999,
+          1.498849988,
+          0.130935997
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA52749",
+      "element": "FMA52749",
+      "zh": "舌骨",
+      "en": "hyoid bone",
+      "side": "midline",
+      "layer": "bone",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA52749.obj",
+      "sourceSha256": "26b9aaf408a69e24d1f687e53cdb2a98a1a1e71a1f58514bf61a20de761b261f",
+      "originalFaces": 5534,
+      "faces": 5534,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "9da5716f4d1874785af1a9dc0114c843a3d36c81439935a4cc7df53efdb3e06f.glb.gz",
+      "glbSha256": "079bb54a4379155046321fd7874a93a39a6da3cd6152ab4d4a5ded8efeadd94d",
+      "glbBytes": 67468,
+      "gzipSha256": "9da5716f4d1874785af1a9dc0114c843a3d36c81439935a4cc7df53efdb3e06f",
+      "gzipBytes": 48386,
+      "objects": [
+        {
+          "id": "BP3-FMA52749",
+          "isolated": false,
+          "faces": 5534,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0216181,
+              1.431040049,
+              0.100809
+            ],
+            [
+              0.0203146,
+              1.44994998,
+              0.135656998
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.0216181,
+          1.431040049,
+          0.100809
+        ],
+        [
+          0.0203146,
+          1.44994998,
+          0.135656998
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13348",
+      "element": "FMA13348",
+      "zh": "右肩胛舌骨肌",
+      "en": "right omohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA13348.obj",
+      "sourceSha256": "a029b14f9f0ea0711be1ba91594fb45e07d2ef3f13f4db315128f9fb8a86428b",
+      "originalFaces": 27096,
+      "faces": 27095,
+      "selfPairs": 0,
+      "closed": false,
+      "asset": "9a96d32ad4618289c0a7a1fbaecb622cb7529e7e226105e6b4f362ee2d375ab6.glb.gz",
+      "glbSha256": "70064cdbb754444fcbf2217e9a11db083fbc3131ebef279849ef1352438c5cda",
+      "glbBytes": 326732,
+      "gzipSha256": "9a96d32ad4618289c0a7a1fbaecb622cb7529e7e226105e6b4f362ee2d375ab6",
+      "gzipBytes": 184326,
+      "objects": [
+        {
+          "id": "BP3-FMA13348",
+          "isolated": false,
+          "faces": 27087,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.100474998,
+              1.334110022,
+              0.0400027
+            ],
+            [
+              -0.0125004,
+              1.437299967,
+              0.130509004
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13348-piece-2",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.020819901,
+              1.409980059,
+              0.116729997
+            ],
+            [
+              -0.020776801,
+              1.410019994,
+              0.116769999
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.100474998,
+          1.334110022,
+          0.0400027
+        ],
+        [
+          -0.0125004,
+          1.437299967,
+          0.130509004
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13349",
+      "element": "FMA13349",
+      "zh": "左肩胛舌骨肌",
+      "en": "left omohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA13349.obj",
+      "sourceSha256": "ef2f3e21ec94c3ca0f4cf5785c222e96e0a78421b46f1bd9baade3414f4de131",
+      "originalFaces": 26960,
+      "faces": 26960,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "659ab9d09c3a78f42ba834878705ff0fd324ae3ba2b7ec4bacdb53e0db87f9ec.glb.gz",
+      "glbSha256": "11b9a4c12c9fcf3f93031520dac5583630ea7ec1a47fe27be6c52e6d3571e0e9",
+      "glbBytes": 324584,
+      "gzipSha256": "659ab9d09c3a78f42ba834878705ff0fd324ae3ba2b7ec4bacdb53e0db87f9ec",
+      "gzipBytes": 183074,
+      "objects": [
+        {
+          "id": "BP3-FMA13349",
+          "isolated": false,
+          "faces": 26960,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              0.0112309,
+              1.334120035,
+              0.040014502
+            ],
+            [
+              0.099175401,
+              1.437260032,
+              0.130503997
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          0.0112309,
+          1.334120035,
+          0.040014502
+        ],
+        [
+          0.099175401,
+          1.437260032,
+          0.130503997
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA46321",
+      "element": "FMA46321",
+      "zh": "右下颌舌骨肌",
+      "en": "right mylohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA46321.obj",
+      "sourceSha256": "70b13759aff7854b89abac34641f57c14625b7224aeeeb23ff666210d2c08a2e",
+      "originalFaces": 11258,
+      "faces": 11256,
+      "selfPairs": 5,
+      "closed": false,
+      "asset": "e4906cf98b6ce8c9e7cec996440700a3c45ff731ec88f2d50a94879464719e9d.glb.gz",
+      "glbSha256": "52f11d488ecf4642371436500545a239a1d564a4aa6d5321243cd6f60931abfd",
+      "glbBytes": 137164,
+      "gzipSha256": "e4906cf98b6ce8c9e7cec996440700a3c45ff731ec88f2d50a94879464719e9d",
+      "gzipBytes": 77583,
+      "objects": [
+        {
+          "id": "BP3-FMA46321",
+          "isolated": false,
+          "faces": 11254,
+          "selfPairs": 5,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0268603,
+              1.440340042,
+              0.128793001
+            ],
+            [
+              -0.000656052,
+              1.464720011,
+              0.165466994
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46321-piece-2",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0268603,
+              1.464810014,
+              0.132243007
+            ],
+            [
+              -0.0268496,
+              1.464830041,
+              0.132254004
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46321-piece-3",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.00886035,
+              1.440529943,
+              0.128793001
+            ],
+            [
+              -0.00871035,
+              1.44054997,
+              0.128885999
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.0268603,
+          1.440340042,
+          0.128793001
+        ],
+        [
+          -0.000656052,
+          1.464720011,
+          0.165466994
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA46322",
+      "element": "FMA46322",
+      "zh": "左下颌舌骨肌",
+      "en": "left mylohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA46322.obj",
+      "sourceSha256": "01bc92b53d63005e3a1d52011a6e825d46e24dea26cb6044a2a812eff0de6f70",
+      "originalFaces": 11162,
+      "faces": 11160,
+      "selfPairs": 0,
+      "closed": false,
+      "asset": "a13c922a2f628587a0041b0a721e6098a4f1715c73403bf4d86fd3d9a72ebaef.glb.gz",
+      "glbSha256": "ab10bf2eb336e9dd1a06de0a04332da6c2e1b4f5dc67165fdc2d18163daac374",
+      "glbBytes": 136540,
+      "gzipSha256": "a13c922a2f628587a0041b0a721e6098a4f1715c73403bf4d86fd3d9a72ebaef",
+      "gzipBytes": 76161,
+      "objects": [
+        {
+          "id": "BP3-FMA46322",
+          "isolated": false,
+          "faces": 11150,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.000639646,
+              1.440350056,
+              0.128760993
+            ],
+            [
+              0.025529601,
+              1.464679956,
+              0.165462002
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46322-piece-2",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              0.025445599,
+              1.464349985,
+              0.132360995
+            ],
+            [
+              0.0255403,
+              1.464529991,
+              0.132431999
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46322-piece-3",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              0.00538965,
+              1.440379977,
+              0.129392996
+            ],
+            [
+              0.00542715,
+              1.440510035,
+              0.129427001
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46322-piece-4",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              0.00747978,
+              1.440529943,
+              0.128793001
+            ],
+            [
+              0.00748965,
+              1.44054997,
+              0.128885999
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.000639646,
+          1.440350056,
+          0.128760993
+        ],
+        [
+          0.025529601,
+          1.464679956,
+          0.165462002
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA46326",
+      "element": "FMA46326",
+      "zh": "右颏舌骨肌",
+      "en": "right geniohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA46326.obj",
+      "sourceSha256": "c163d22575b14f5267339021b8d38d5b53dfd0468ef7e2d9d4b52b7e4da0c0df",
+      "originalFaces": 5320,
+      "faces": 5320,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "f2cb9ce32ee0fb6c673bb6f509bee60b8315065d0647e96d346cfb5aa1bb1d5a.glb.gz",
+      "glbSha256": "f0d31937d869db551c9840ea12b33b9fca54afd9193152280acd30e515321d64",
+      "glbBytes": 64904,
+      "gzipSha256": "f2cb9ce32ee0fb6c673bb6f509bee60b8315065d0647e96d346cfb5aa1bb1d5a",
+      "gzipBytes": 36491,
+      "objects": [
+        {
+          "id": "BP3-FMA46326",
+          "isolated": false,
+          "faces": 5320,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0115348,
+              1.439849973,
+              0.126699999
+            ],
+            [
+              -0.000666797,
+              1.449740052,
+              0.165481001
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.0115348,
+          1.439849973,
+          0.126699999
+        ],
+        [
+          -0.000666797,
+          1.449740052,
+          0.165481001
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA46327",
+      "element": "FMA46327",
+      "zh": "左颏舌骨肌",
+      "en": "left geniohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA46327.obj",
+      "sourceSha256": "c37bb7e92774ba27818e4c11ecbbc4f06e35dbc46f9505cd91305e1154368888",
+      "originalFaces": 5190,
+      "faces": 5189,
+      "selfPairs": 0,
+      "closed": false,
+      "asset": "32664dd8cf262acf758af7ff1d648b56a6ac5fc91119e109bea34c23615cdd39.glb.gz",
+      "glbSha256": "a9467ad79579aa95f07c562a0e0146392c2b8663ab9934acc6fc9bc592991636",
+      "glbBytes": 63852,
+      "gzipSha256": "32664dd8cf262acf758af7ff1d648b56a6ac5fc91119e109bea34c23615cdd39",
+      "gzipBytes": 36057,
+      "objects": [
+        {
+          "id": "BP3-FMA46327",
+          "isolated": false,
+          "faces": 5188,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.00063164,
+              1.439929962,
+              0.126719996
+            ],
+            [
+              0.0102387,
+              1.449720025,
+              0.165481001
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA46327-piece-2",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              0.00899871,
+              1.440150023,
+              0.126699999
+            ],
+            [
+              0.009,
+              1.440160036,
+              0.126704007
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.00063164,
+          1.439929962,
+          0.126719996
+        ],
+        [
+          0.0102387,
+          1.449720025,
+          0.165481001
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13346",
+      "element": "FMA13346",
+      "zh": "右胸骨舌骨肌",
+      "en": "right sternohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA13346.obj",
+      "sourceSha256": "ba9209bacf5e27dcf56bbd549c76dc2fafbbe469ef192fe60adf56dc17725777",
+      "originalFaces": 13946,
+      "faces": 13946,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "c13d71224c9c5fe623bbc8b81857deb9c8a0fccc6e62ce83ac5ddd09cdac5b91.glb.gz",
+      "glbSha256": "7f787c48993eb856dfe96061417f227320a6e960383920325ce21b1e2f800fe8",
+      "glbBytes": 168392,
+      "gzipSha256": "c13d71224c9c5fe623bbc8b81857deb9c8a0fccc6e62ce83ac5ddd09cdac5b91",
+      "gzipBytes": 94653,
+      "objects": [
+        {
+          "id": "BP3-FMA13346",
+          "isolated": false,
+          "faces": 13946,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0271524,
+              1.332360029,
+              0.115471996
+            ],
+            [
+              -0.00411491,
+              1.437019944,
+              0.133561999
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.0271524,
+          1.332360029,
+          0.115471996
+        ],
+        [
+          -0.00411491,
+          1.437019944,
+          0.133561999
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13347",
+      "element": "FMA13347",
+      "zh": "左胸骨舌骨肌",
+      "en": "left sternohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA13347.obj",
+      "sourceSha256": "df4578129b3f20e1cc8ec2698b8f19d9d476c3c86ec58148fe6e4dbe3e8c6111",
+      "originalFaces": 13764,
+      "faces": 13764,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "b61efe3a7208e0b34b4c93a37bcf1b0a0aebdfdc1c1d3235d12c2c0d46ada17a.glb.gz",
+      "glbSha256": "bb340e0aaeed6ddf49ca5afea598815506c3866d1983f18c702377fd5e856028",
+      "glbBytes": 166228,
+      "gzipSha256": "b61efe3a7208e0b34b4c93a37bcf1b0a0aebdfdc1c1d3235d12c2c0d46ada17a",
+      "gzipBytes": 93353,
+      "objects": [
+        {
+          "id": "BP3-FMA13347",
+          "isolated": false,
+          "faces": 13764,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              0.00281009,
+              1.332319975,
+              0.115471996
+            ],
+            [
+              0.0258632,
+              1.436959982,
+              0.133550003
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          0.00281009,
+          1.332319975,
+          0.115471996
+        ],
+        [
+          0.0258632,
+          1.436959982,
+          0.133550003
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13352",
+      "element": "FMA13352",
+      "zh": "右甲状舌骨肌",
+      "en": "right thyrohyoid",
+      "side": "right",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA13352.obj",
+      "sourceSha256": "0ab74ff3be99c85b788bec4bb889683c681ea1c4c44b585b98c18f36798ba67d",
+      "originalFaces": 7288,
+      "faces": 7277,
+      "selfPairs": 13,
+      "closed": false,
+      "asset": "f02a9d8e45008096dfc6010d0b2824ed2985b1506a72d6315cf7f72c0e157ecb.glb.gz",
+      "glbSha256": "067129c627cc41f6e1ee833bcc67ee4c682e461d360c3d8993650ec287fa9d54",
+      "glbBytes": 95696,
+      "gzipSha256": "f02a9d8e45008096dfc6010d0b2824ed2985b1506a72d6315cf7f72c0e157ecb",
+      "gzipBytes": 52437,
+      "objects": [
+        {
+          "id": "BP3-FMA13352",
+          "isolated": false,
+          "faces": 7244,
+          "selfPairs": 3,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0198128,
+              1.406829953,
+              0.104676999
+            ],
+            [
+              -0.00788662,
+              1.436679959,
+              0.129006997
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-2",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.00966973,
+              1.406999946,
+              0.115874998
+            ],
+            [
+              -0.00956238,
+              1.407140017,
+              0.116022997
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-3",
+          "isolated": true,
+          "faces": 8,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.00916874,
+              1.40673995,
+              0.116071001
+            ],
+            [
+              -0.00915693,
+              1.406759977,
+              0.116083004
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-4",
+          "isolated": true,
+          "faces": 6,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0184837,
+              1.421409965,
+              0.105254002
+            ],
+            [
+              -0.018462799,
+              1.421470046,
+              0.105324
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-5",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.019075699,
+              1.423079967,
+              0.104827002
+            ],
+            [
+              -0.0190628,
+              1.423099995,
+              0.104910001
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-6",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0187806,
+              1.422350049,
+              0.104827002
+            ],
+            [
+              -0.018762801,
+              1.422369957,
+              0.104874
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-7",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.018325699,
+              1.421129942,
+              0.105277002
+            ],
+            [
+              -0.018312801,
+              1.421149969,
+              0.105304003
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-8",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0181628,
+              1.420699954,
+              0.105426997
+            ],
+            [
+              -0.0181519,
+              1.420709968,
+              0.105452001
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-9",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0106783,
+              1.407349944,
+              0.114877
+            ],
+            [
+              -0.0106628,
+              1.407430053,
+              0.114904001
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-10",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0105391,
+              1.407349944,
+              0.115027003
+            ],
+            [
+              -0.0105128,
+              1.407389998,
+              0.115080997
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-11",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0102197,
+              1.407199979,
+              0.115327001
+            ],
+            [
+              -0.0102128,
+              1.407220006,
+              0.115337998
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-12",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.0100878,
+              1.407199979,
+              0.115477003
+            ],
+            [
+              -0.0100628,
+              1.40723002,
+              0.115518004
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-13",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.00948485,
+              1.406900048,
+              0.115927003
+            ],
+            [
+              -0.00946279,
+              1.406919956,
+              0.115953997
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-14",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.00886941,
+              1.406749964,
+              0.116526999
+            ],
+            [
+              -0.00886279,
+              1.406759977,
+              0.116535001
+            ]
+          ]
+        },
+        {
+          "id": "BP3-FMA13352-piece-15",
+          "isolated": true,
+          "faces": 1,
+          "selfPairs": 0,
+          "closed": false,
+          "bounds": [
+            [
+              -0.00872488,
+              1.406749964,
+              0.116677001
+            ],
+            [
+              -0.00871279,
+              1.406769991,
+              0.116690002
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.0198128,
+          1.406829953,
+          0.104676999
+        ],
+        [
+          -0.00788662,
+          1.436679959,
+          0.129006997
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13353",
+      "element": "FMA13353",
+      "zh": "左甲状舌骨肌",
+      "en": "left thyrohyoid",
+      "side": "left",
+      "layer": "muscle",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA13353.obj",
+      "sourceSha256": "215d9784a315d0b499af7ca1f512118fb00b947713089f4b57aeb61e0fbf34cd",
+      "originalFaces": 7244,
+      "faces": 7244,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "a5acfe4e611b31ec82a5f937a6f52c1481f6f3e521679a4d56c9c490275c2f8f.glb.gz",
+      "glbSha256": "d30515320c7ddb13a88a19548af090302bc6e69bc4d6e3c94664d5633fc8ade0",
+      "glbBytes": 87988,
+      "gzipSha256": "a5acfe4e611b31ec82a5f937a6f52c1481f6f3e521679a4d56c9c490275c2f8f",
+      "gzipBytes": 49954,
+      "objects": [
+        {
+          "id": "BP3-FMA13353",
+          "isolated": false,
+          "faces": 7244,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              0.00660713,
+              1.40684998,
+              0.104796998
+            ],
+            [
+              0.0185204,
+              1.436679959,
+              0.128996998
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          0.00660713,
+          1.40684998,
+          0.104796998
+        ],
+        [
+          0.0185204,
+          1.436679959,
+          0.128996998
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA55099",
+      "element": "FMA55099",
+      "zh": "甲状软骨",
+      "en": "thyroid cartilage",
+      "side": "midline",
+      "layer": "cartilage",
+      "reuse": false,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA55099.obj",
+      "sourceSha256": "d1c710a877c5e27d332100e7ec9c7719aae9eb30c5842eb879fb455616169295",
+      "originalFaces": 23146,
+      "faces": 23146,
+      "selfPairs": 0,
+      "closed": true,
+      "asset": "4ff3cbe3403959ff5a101d3a8c11ba3c2ed4cda54e3658452017ea35cbf2c175.glb.gz",
+      "glbSha256": "566dfe50e12337404685d9b6654f4a11c602769dea2bf1ad1842942de9831b30",
+      "glbBytes": 278820,
+      "gzipSha256": "4ff3cbe3403959ff5a101d3a8c11ba3c2ed4cda54e3658452017ea35cbf2c175",
+      "gzipBytes": 196128,
+      "objects": [
+        {
+          "id": "BP3-FMA55099",
+          "isolated": false,
+          "faces": 23146,
+          "selfPairs": 0,
+          "closed": true,
+          "bounds": [
+            [
+              -0.0199486,
+              1.402770042,
+              0.097448297
+            ],
+            [
+              0.018637,
+              1.438030005,
+              0.129179999
+            ]
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.0199486,
+          1.402770042,
+          0.097448297
+        ],
+        [
+          0.018637,
+          1.438030005,
+          0.129179999
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA52748",
+      "element": "FMA52748",
+      "zh": "下颌骨",
+      "en": "mandible",
+      "side": "midline",
+      "layer": "bone",
+      "reuse": true,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA52748.obj",
+      "sourceSha256": "5220001afcb8c4c0afe3b4a3e1fa0865dcde0561a4f9c7234198be26683a1ff9",
+      "originalFaces": 21658,
+      "faces": 21658,
+      "selfPairs": 0,
+      "closed": true
+    },
+    {
+      "id": "BP3-FMA52738",
+      "element": "FMA52738",
+      "zh": "右颞骨",
+      "en": "right temporal bone",
+      "side": "right",
+      "layer": "bone",
+      "reuse": true,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA52738.obj",
+      "sourceSha256": "dc814361e60fc700c8044f6bfbc0c3193ea73cc27a64b231c6799888d6665c3a",
+      "originalFaces": 11274,
+      "faces": 11274,
+      "selfPairs": 11,
+      "closed": true
+    },
+    {
+      "id": "BP3-FMA52739",
+      "element": "FMA52739",
+      "zh": "左颞骨",
+      "en": "left temporal bone",
+      "side": "left",
+      "layer": "bone",
+      "reuse": true,
+      "review": "pending",
+      "file": "BodyParts3D_3.0_obj_95/FMA52739.obj",
+      "sourceSha256": "0b2d3825c416674e3eec6db1addedc1a0df5e0cafbb01c2b194a746f58ac5b8f",
+      "originalFaces": 11208,
+      "faces": 11208,
+      "selfPairs": 0,
+      "closed": true
+    }
+  ],
+  "groups": [
+    {
+      "side": "right",
+      "release": "3.0",
+      "subject": "BP3-FMA258850",
+      "neighbors": [
+        "BP3-FMA46304",
+        "BP3-FMA46306",
+        "BP3-FMA45826",
+        "BP3-FMA52749",
+        "BP3-FMA13348",
+        "BP3-FMA46321",
+        "BP3-FMA46326",
+        "BP3-FMA13346",
+        "BP3-FMA13352",
+        "BP3-FMA55099",
+        "BP3-FMA52748",
+        "BP3-FMA52738"
+      ],
+      "controls": [
+        [
+          "BP3-FMA46304",
+          "BP3-FMA52748"
+        ],
+        [
+          "BP3-FMA46306",
+          "BP3-FMA52738"
+        ],
+        [
+          "BP3-FMA46304",
+          "BP3-FMA46306"
+        ],
+        [
+          "BP3-FMA45826",
+          "BP3-FMA52749"
+        ],
+        [
+          "BP3-FMA13348",
+          "BP3-FMA52749"
+        ]
+      ],
+      "review": "pending",
+      "rows": [
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA46304",
+          "review": "pending",
+          "principal": {
+            "hits": 310,
+            "distance": 0.0,
+            "points": [
+              [
+                -13.624,
+                1443.941,
+                133.194
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 310,
+            "distance": 0.0,
+            "points": [
+              [
+                -13.624,
+                1443.941,
+                133.194
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 98,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.124,
+                1443.313,
+                135.087
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 0.438604,
+            "points": [
+              [
+                -13.9253,
+                1444.169998,
+                130.432993
+              ],
+              [
+                -14.131688,
+                1443.980596,
+                130.770489
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA46306",
+          "review": "pending",
+          "principal": {
+            "hits": 243,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.283,
+                1444.578,
+                131.365
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 243,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.283,
+                1444.578,
+                131.365
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 0.610855,
+            "points": [
+              [
+                -13.356,
+                1443.689942,
+                134.247005
+              ],
+              [
+                -13.34202,
+                1443.278073,
+                133.796104
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 54,
+            "distance": 0.0,
+            "points": [
+              [
+                -15.546,
+                1445.611,
+                129.74
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA45826",
+          "review": "pending",
+          "principal": {
+            "hits": 117,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.646,
+                1440.88,
+                129.819
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 123,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.646,
+                1440.88,
+                129.819
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 3.81398,
+            "points": [
+              [
+                -12.6931,
+                1440.420032,
+                134.384006
+              ],
+              [
+                -12.3503,
+                1438.789964,
+                130.952999
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 114,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.646,
+                1440.88,
+                129.819
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA52749",
+          "review": "pending",
+          "principal": {
+            "hits": 347,
+            "distance": 0.0,
+            "points": [
+              [
+                -11.423,
+                1440.464,
+                130.241
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 356,
+            "distance": 0.0,
+            "points": [
+              [
+                -11.423,
+                1440.464,
+                130.241
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 3.388736,
+            "points": [
+              [
+                -13.688,
+                1440.700054,
+                134.221002
+              ],
+              [
+                -13.477894,
+                1440.740364,
+                130.839026
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 212,
+            "distance": 0.0,
+            "points": [
+              [
+                -11.749,
+                1441.377,
+                129.892
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA13348",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 2.640196,
+            "points": [
+              [
+                -12.4598,
+                1439.010024,
+                130.760998
+              ],
+              [
+                -13.0,
+                1436.92536,
+                129.233583
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 2.640196,
+            "points": [
+              [
+                -12.4598,
+                1439.010024,
+                130.760998
+              ],
+              [
+                -13.0,
+                1436.92536,
+                129.233583
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 6.03758,
+            "points": [
+              [
+                -12.737,
+                1440.330029,
+                134.428993
+              ],
+              [
+                -12.7,
+                1436.078118,
+                130.142705
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 2.803917,
+            "points": [
+              [
+                -14.2964,
+                1439.800024,
+                129.612997
+              ],
+              [
+                -13.451734,
+                1437.269467,
+                128.749996
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA46321",
+          "review": "pending",
+          "principal": {
+            "hits": 139,
+            "distance": 0.0,
+            "points": [
+              [
+                -12.502,
+                1443.72,
+                132.834
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 139,
+            "distance": 0.0,
+            "points": [
+              [
+                -12.502,
+                1443.72,
+                132.834
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 0.101523,
+            "points": [
+              [
+                -13.0115,
+                1444.049954,
+                134.320006
+              ],
+              [
+                -12.987925,
+                1444.141988,
+                134.284215
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 0.10313,
+            "points": [
+              [
+                -13.0498,
+                1443.910003,
+                130.715996
+              ],
+              [
+                -12.989523,
+                1443.933554,
+                130.796294
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA46326",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 0.786194,
+            "points": [
+              [
+                -11.1541,
+                1440.870047,
+                129.029006
+              ],
+              [
+                -10.428753,
+                1440.965637,
+                128.741194
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 0.786194,
+            "points": [
+              [
+                -11.1541,
+                1440.870047,
+                129.029006
+              ],
+              [
+                -10.428753,
+                1440.965637,
+                128.741194
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 3.573256,
+            "points": [
+              [
+                -13.0115,
+                1444.049954,
+                134.320006
+              ],
+              [
+                -9.766328,
+                1445.464531,
+                133.834213
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 0.786194,
+            "points": [
+              [
+                -11.1541,
+                1440.870047,
+                129.029006
+              ],
+              [
+                -10.428753,
+                1440.965637,
+                128.741194
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA13346",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 2.575842,
+            "points": [
+              [
+                -11.353235,
+                1438.561885,
+                131.476532
+              ],
+              [
+                -11.8977,
+                1436.159968,
+                130.722001
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 2.575842,
+            "points": [
+              [
+                -11.353235,
+                1438.561885,
+                131.476532
+              ],
+              [
+                -11.8977,
+                1436.159968,
+                130.722001
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 5.642306,
+            "points": [
+              [
+                -12.737,
+                1440.330029,
+                134.428993
+              ],
+              [
+                -11.8977,
+                1436.159968,
+                130.722001
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 3.152493,
+            "points": [
+              [
+                -14.2964,
+                1439.800024,
+                129.612997
+              ],
+              [
+                -13.2899,
+                1436.959982,
+                128.685996
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA13352",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 6.489123,
+            "points": [
+              [
+                -11.203531,
+                1438.49395,
+                131.584767
+              ],
+              [
+                -10.6628,
+                1433.380008,
+                127.627
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 6.489123,
+            "points": [
+              [
+                -11.203531,
+                1438.49395,
+                131.584767
+              ],
+              [
+                -10.6628,
+                1433.380008,
+                127.627
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 9.94345,
+            "points": [
+              [
+                -12.737,
+                1440.330029,
+                134.428993
+              ],
+              [
+                -10.6628,
+                1433.380008,
+                127.627
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 6.904181,
+            "points": [
+              [
+                -14.2964,
+                1439.800024,
+                129.612997
+              ],
+              [
+                -12.3128,
+                1434.090018,
+                126.277
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA55099",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 11.571102,
+            "points": [
+              [
+                -11.1949,
+                1438.490033,
+                131.591007
+              ],
+              [
+                -9.21056,
+                1429.299951,
+                124.845996
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 11.571102,
+            "points": [
+              [
+                -11.1949,
+                1438.490033,
+                131.591007
+              ],
+              [
+                -9.21056,
+                1429.299951,
+                124.845996
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 15.025617,
+            "points": [
+              [
+                -12.737,
+                1440.330029,
+                134.428993
+              ],
+              [
+                -9.213215,
+                1429.210162,
+                124.95795
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 12.230143,
+            "points": [
+              [
+                -10.85754,
+                1440.088199,
+                130.383005
+              ],
+              [
+                -9.21022,
+                1429.389954,
+                124.690004
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA52748",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 13.401511,
+            "points": [
+              [
+                -14.766,
+                1443.120003,
+                135.573
+              ],
+              [
+                -23.77483,
+                1448.18919,
+                144.102058
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 13.401511,
+            "points": [
+              [
+                -14.766,
+                1443.120003,
+                135.573
+              ],
+              [
+                -23.77483,
+                1448.18919,
+                144.102058
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 13.401511,
+            "points": [
+              [
+                -14.766,
+                1443.120003,
+                135.573
+              ],
+              [
+                -23.77483,
+                1448.18919,
+                144.102058
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 14.768946,
+            "points": [
+              [
+                -16.353199,
+                1445.20998,
+                130.418003
+              ],
+              [
+                -26.070289,
+                1452.132043,
+                139.123458
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA258850",
+          "b": "BP3-FMA52738",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 55.985161,
+            "points": [
+              [
+                -15.9247,
+                1445.629954,
+                129.877001
+              ],
+              [
+                -37.594199,
+                1486.940026,
+                98.921403
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 55.985161,
+            "points": [
+              [
+                -15.9247,
+                1445.629954,
+                129.877001
+              ],
+              [
+                -37.594199,
+                1486.940026,
+                98.921403
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 59.901198,
+            "points": [
+              [
+                -15.1274,
+                1444.079995,
+                134.225994
+              ],
+              [
+                -37.594199,
+                1486.940026,
+                98.921403
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 55.985161,
+            "points": [
+              [
+                -15.9247,
+                1445.629954,
+                129.877001
+              ],
+              [
+                -37.594199,
+                1486.940026,
+                98.921403
+              ]
+            ]
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "BP3-FMA46304",
+          "b": "BP3-FMA52748",
+          "review": "pending",
+          "hits": 276,
+          "distance": 0.0,
+          "points": [
+            [
+              -9.459,
+              1439.785,
+              161.694
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46306",
+          "b": "BP3-FMA52738",
+          "review": "pending",
+          "hits": 534,
+          "distance": 0.0,
+          "points": [
+            [
+              -55.251,
+              1500.264,
+              78.459
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46304",
+          "b": "BP3-FMA46306",
+          "review": "pending",
+          "hits": 244,
+          "distance": 0.0,
+          "points": [
+            [
+              -14.3,
+              1442.849,
+              131.55
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45826",
+          "b": "BP3-FMA52749",
+          "review": "pending",
+          "hits": 520,
+          "distance": 0.0,
+          "points": [
+            [
+              -14.194,
+              1440.294,
+              128.252
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA52749",
+          "review": "pending",
+          "hits": 89,
+          "distance": 0.0,
+          "points": [
+            [
+              -15.976,
+              1436.084,
+              124.564
+            ]
+          ]
+        }
+      ],
+      "windowFaces": {
+        "anterior": 317,
+        "posterior": 594
+      },
+      "principalFaces": 2454,
+      "totalFaces": 2514
+    },
+    {
+      "side": "left",
+      "release": "3.0",
+      "subject": "BP3-FMA264840",
+      "neighbors": [
+        "BP3-FMA46305",
+        "BP3-FMA46307",
+        "BP3-FMA45827",
+        "BP3-FMA52749",
+        "BP3-FMA13349",
+        "BP3-FMA46322",
+        "BP3-FMA46327",
+        "BP3-FMA13347",
+        "BP3-FMA13353",
+        "BP3-FMA55099",
+        "BP3-FMA52748",
+        "BP3-FMA52739"
+      ],
+      "controls": [
+        [
+          "BP3-FMA46305",
+          "BP3-FMA52748"
+        ],
+        [
+          "BP3-FMA46307",
+          "BP3-FMA52739"
+        ],
+        [
+          "BP3-FMA46305",
+          "BP3-FMA46307"
+        ],
+        [
+          "BP3-FMA45827",
+          "BP3-FMA52749"
+        ],
+        [
+          "BP3-FMA13349",
+          "BP3-FMA52749"
+        ]
+      ],
+      "review": "pending",
+      "rows": [
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA46305",
+          "review": "pending",
+          "principal": {
+            "hits": 201,
+            "distance": 0.0,
+            "points": [
+              [
+                12.386,
+                1444.037,
+                133.016
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 201,
+            "distance": 0.0,
+            "points": [
+              [
+                12.386,
+                1444.037,
+                133.016
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 46,
+            "distance": 0.0,
+            "points": [
+              [
+                12.77,
+                1443.204,
+                135.322
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 0.319063,
+            "points": [
+              [
+                13.0017,
+                1444.620013,
+                130.693004
+              ],
+              [
+                13.00809,
+                1444.467204,
+                130.973021
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA46307",
+          "review": "pending",
+          "principal": {
+            "hits": 221,
+            "distance": 0.0,
+            "points": [
+              [
+                12.673,
+                1444.286,
+                131.334
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 221,
+            "distance": 0.0,
+            "points": [
+              [
+                12.673,
+                1444.286,
+                131.334
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 0.624193,
+            "points": [
+              [
+                11.6178,
+                1443.680048,
+                134.259999
+              ],
+              [
+                11.7677,
+                1443.390012,
+                133.727998
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 55,
+            "distance": 0.0,
+            "points": [
+              [
+                14.082,
+                1445.692,
+                129.751
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA45827",
+          "review": "pending",
+          "principal": {
+            "hits": 105,
+            "distance": 0.0,
+            "points": [
+              [
+                13.405,
+                1440.929,
+                129.801
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 105,
+            "distance": 0.0,
+            "points": [
+              [
+                13.405,
+                1440.929,
+                129.801
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 3.820062,
+            "points": [
+              [
+                11.5022,
+                1440.310001,
+                134.399995
+              ],
+              [
+                11.2135,
+                1438.730001,
+                130.934
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 99,
+            "distance": 0.0,
+            "points": [
+              [
+                13.405,
+                1440.929,
+                129.801
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA52749",
+          "review": "pending",
+          "principal": {
+            "hits": 218,
+            "distance": 0.0,
+            "points": [
+              [
+                10.046,
+                1440.73,
+                129.94
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 218,
+            "distance": 0.0,
+            "points": [
+              [
+                10.046,
+                1440.73,
+                129.94
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 3.569825,
+            "points": [
+              [
+                11.5022,
+                1440.310001,
+                134.399995
+              ],
+              [
+                11.790663,
+                1440.360117,
+                130.842197
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 146,
+            "distance": 0.0,
+            "points": [
+              [
+                10.274,
+                1441.376,
+                129.485
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA13349",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 2.686541,
+            "points": [
+              [
+                11.131779,
+                1439.042442,
+                130.789373
+              ],
+              [
+                11.45,
+                1436.699986,
+                129.512995
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 2.686541,
+            "points": [
+              [
+                11.131779,
+                1439.042442,
+                130.789373
+              ],
+              [
+                11.45,
+                1436.699986,
+                129.512995
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 5.990406,
+            "points": [
+              [
+                11.5022,
+                1440.310001,
+                134.399995
+              ],
+              [
+                11.45,
+                1436.300039,
+                129.950002
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 2.72104,
+            "points": [
+              [
+                13.0649,
+                1439.720035,
+                129.494995
+              ],
+              [
+                12.2,
+                1437.250018,
+                128.749996
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA46322",
+          "review": "pending",
+          "principal": {
+            "hits": 124,
+            "distance": 0.0,
+            "points": [
+              [
+                11.268,
+                1443.749,
+                132.72
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 124,
+            "distance": 0.0,
+            "points": [
+              [
+                11.268,
+                1443.749,
+                132.72
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 0.102745,
+            "points": [
+              [
+                12.1715,
+                1444.270015,
+                134.415001
+              ],
+              [
+                12.128461,
+                1444.359494,
+                134.388592
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 0.220467,
+            "points": [
+              [
+                11.1011,
+                1442.989945,
+                130.425006
+              ],
+              [
+                10.947105,
+                1443.091131,
+                130.546056
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA46327",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 0.841373,
+            "points": [
+              [
+                9.82761,
+                1440.96005,
+                129.200995
+              ],
+              [
+                9.072728,
+                1440.965929,
+                128.829474
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 0.841373,
+            "points": [
+              [
+                9.82761,
+                1440.96005,
+                129.200995
+              ],
+              [
+                9.072728,
+                1440.965929,
+                128.829474
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 3.473135,
+            "points": [
+              [
+                11.4964,
+                1443.760037,
+                134.222001
+              ],
+              [
+                8.372466,
+                1445.165611,
+                133.649234
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 0.841373,
+            "points": [
+              [
+                9.82761,
+                1440.96005,
+                129.200995
+              ],
+              [
+                9.072728,
+                1440.965929,
+                128.829474
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA13347",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 2.587154,
+            "points": [
+              [
+                10.206,
+                1438.609958,
+                131.360993
+              ],
+              [
+                10.5023,
+                1436.130047,
+                130.686
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 2.587154,
+            "points": [
+              [
+                10.206,
+                1438.609958,
+                131.360993
+              ],
+              [
+                10.5023,
+                1436.130047,
+                130.686
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 5.68028,
+            "points": [
+              [
+                11.5022,
+                1440.310001,
+                134.399995
+              ],
+              [
+                10.5023,
+                1436.130047,
+                130.686
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 3.046791,
+            "points": [
+              [
+                13.0649,
+                1439.720035,
+                129.494995
+              ],
+              [
+                12.311145,
+                1436.944759,
+                128.488697
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA13353",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 6.48699,
+            "points": [
+              [
+                10.206,
+                1438.609958,
+                131.360993
+              ],
+              [
+                9.658948,
+                1433.497819,
+                127.405261
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 6.48699,
+            "points": [
+              [
+                10.206,
+                1438.609958,
+                131.360993
+              ],
+              [
+                9.658948,
+                1433.497819,
+                127.405261
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 9.928732,
+            "points": [
+              [
+                11.5022,
+                1440.310001,
+                134.399995
+              ],
+              [
+                9.43721,
+                1433.349967,
+                127.627
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 6.805234,
+            "points": [
+              [
+                13.0649,
+                1439.720035,
+                129.494995
+              ],
+              [
+                11.114,
+                1434.049964,
+                126.277
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA55099",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 11.606471,
+            "points": [
+              [
+                10.206,
+                1438.609958,
+                131.360993
+              ],
+              [
+                7.89019,
+                1429.239988,
+                124.914996
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 11.606471,
+            "points": [
+              [
+                10.206,
+                1438.609958,
+                131.360993
+              ],
+              [
+                7.89019,
+                1429.239988,
+                124.914996
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 15.018555,
+            "points": [
+              [
+                11.5022,
+                1440.310001,
+                134.399995
+              ],
+              [
+                7.89019,
+                1429.239988,
+                124.914996
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 12.201633,
+            "points": [
+              [
+                9.47474,
+                1439.98003,
+                130.532995
+              ],
+              [
+                7.89084,
+                1429.399967,
+                124.665
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA52748",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 13.37454,
+            "points": [
+              [
+                13.3595,
+                1443.410039,
+                135.523006
+              ],
+              [
+                22.447922,
+                1448.433372,
+                143.951829
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 13.37454,
+            "points": [
+              [
+                13.3595,
+                1443.410039,
+                135.523006
+              ],
+              [
+                22.447922,
+                1448.433372,
+                143.951829
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 13.37454,
+            "points": [
+              [
+                13.3595,
+                1443.410039,
+                135.523006
+              ],
+              [
+                22.447922,
+                1448.433372,
+                143.951829
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 14.718675,
+            "points": [
+              [
+                15.2474,
+                1445.000052,
+                130.343005
+              ],
+              [
+                24.719179,
+                1451.61783,
+                139.46056
+              ]
+            ]
+          }
+        },
+        {
+          "a": "BP3-FMA264840",
+          "b": "BP3-FMA52739",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 55.962844,
+            "points": [
+              [
+                14.7121,
+                1445.600033,
+                129.907995
+              ],
+              [
+                36.6458,
+                1486.909986,
+                99.179499
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 55.962844,
+            "points": [
+              [
+                14.7121,
+                1445.600033,
+                129.907995
+              ],
+              [
+                36.6458,
+                1486.909986,
+                99.179499
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 59.713813,
+            "points": [
+              [
+                13.7397,
+                1444.210052,
+                134.075999
+              ],
+              [
+                36.6458,
+                1486.909986,
+                99.179499
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 55.962844,
+            "points": [
+              [
+                14.7121,
+                1445.600033,
+                129.907995
+              ],
+              [
+                36.6458,
+                1486.909986,
+                99.179499
+              ]
+            ]
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "BP3-FMA46305",
+          "b": "BP3-FMA52748",
+          "review": "pending",
+          "hits": 320,
+          "distance": 0.0,
+          "points": [
+            [
+              8.173,
+              1440.324,
+              161.499
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46307",
+          "b": "BP3-FMA52739",
+          "review": "pending",
+          "hits": 468,
+          "distance": 0.0,
+          "points": [
+            [
+              53.016,
+              1501.868,
+              76.636
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46305",
+          "b": "BP3-FMA46307",
+          "review": "pending",
+          "hits": 227,
+          "distance": 0.0,
+          "points": [
+            [
+              12.779,
+              1442.771,
+              131.632
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45827",
+          "b": "BP3-FMA52749",
+          "review": "pending",
+          "hits": 286,
+          "distance": 0.0,
+          "points": [
+            [
+              13.012,
+              1439.964,
+              128.258
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA52749",
+          "review": "pending",
+          "hits": 16,
+          "distance": 0.0,
+          "points": [
+            [
+              14.427,
+              1434.624,
+              123.544
+            ]
+          ]
+        }
+      ],
+      "windowFaces": {
+        "anterior": 272,
+        "posterior": 520
+      },
+      "principalFaces": 2310,
+      "totalFaces": 2310
+    },
+    {
+      "side": "right",
+      "release": "4.0",
+      "subject": "FMA258850",
+      "neighbors": [
+        "FMA46292",
+        "FMA45826",
+        "FMA52749",
+        "FMA13348",
+        "FMA46321",
+        "FMA46326",
+        "FMA13346",
+        "FMA13352",
+        "FMA55099",
+        "FMA52748",
+        "FMA52738"
+      ],
+      "controls": [
+        [
+          "FMA46292",
+          "FMA52748"
+        ],
+        [
+          "FMA46292",
+          "FMA52738"
+        ],
+        [
+          "FMA45826",
+          "FMA52749"
+        ],
+        [
+          "FMA13348",
+          "FMA52749"
+        ]
+      ],
+      "review": "pending",
+      "rows": [
+        {
+          "a": "FMA258850",
+          "b": "FMA46292",
+          "review": "pending",
+          "principal": {
+            "hits": 97,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.036,
+                1433.79,
+                125.235
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 97,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.036,
+                1433.79,
+                125.235
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 46,
+            "distance": 0.0,
+            "points": [
+              [
+                -13.992,
+                1433.555,
+                126.031
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 0.136252,
+            "points": [
+              [
+                -15.1354,
+                1435.780048,
+                121.698998
+              ],
+              [
+                -15.213587,
+                1435.859165,
+                121.777686
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA45826",
+          "review": "pending",
+          "principal": {
+            "hits": 209,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.045,
+                1431.322,
+                121.394
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 209,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.045,
+                1431.322,
+                121.394
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 1.314276,
+            "points": [
+              [
+                -12.248495,
+                1430.300394,
+                125.192302
+              ],
+              [
+                -13.014128,
+                1430.138707,
+                124.136373
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 103,
+            "distance": 0.0,
+            "points": [
+              [
+                -13.991,
+                1431.21,
+                121.339
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA52749",
+          "review": "pending",
+          "principal": {
+            "hits": 159,
+            "distance": 0.0,
+            "points": [
+              [
+                -13.79,
+                1430.792,
+                123.055
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 159,
+            "distance": 0.0,
+            "points": [
+              [
+                -13.79,
+                1430.792,
+                123.055
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 1,
+            "distance": 0.0,
+            "points": [
+              [
+                -11.591,
+                1429.868,
+                124.759
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 44,
+            "distance": 0.0,
+            "points": [
+              [
+                -14.0,
+                1430.714,
+                121.029
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA13348",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 2.965016,
+            "points": [
+              [
+                -12.0201,
+                1429.049969,
+                122.394003
+              ],
+              [
+                -12.946462,
+                1426.381299,
+                121.493241
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 2.965016,
+            "points": [
+              [
+                -12.0201,
+                1429.049969,
+                122.394003
+              ],
+              [
+                -12.946462,
+                1426.381299,
+                121.493241
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 4.907677,
+            "points": [
+              [
+                -11.528,
+                1429.810047,
+                124.716997
+              ],
+              [
+                -12.908863,
+                1426.284881,
+                121.594223
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 3.492343,
+            "points": [
+              [
+                -14.072369,
+                1430.463596,
+                121.012088
+              ],
+              [
+                -13.919423,
+                1427.018285,
+                120.461725
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA46321",
+          "review": "pending",
+          "principal": {
+            "hits": 30,
+            "distance": 0.0,
+            "points": [
+              [
+                -13.203,
+                1435.124,
+                124.998
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 30,
+            "distance": 0.0,
+            "points": [
+              [
+                -13.203,
+                1435.124,
+                124.998
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 4,
+            "distance": 0.0,
+            "points": [
+              [
+                -12.936,
+                1435.006,
+                125.165
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 1.77423,
+            "points": [
+              [
+                -10.509502,
+                1430.795592,
+                121.88764
+              ],
+              [
+                -9.41933,
+                1431.922127,
+                122.718506
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA46326",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 2.31564,
+            "points": [
+              [
+                -9.32799,
+                1429.669976,
+                123.237997
+              ],
+              [
+                -7.840707,
+                1428.321661,
+                124.392216
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 2.31564,
+            "points": [
+              [
+                -9.32799,
+                1429.669976,
+                123.237997
+              ],
+              [
+                -7.840707,
+                1428.321661,
+                124.392216
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 3.641144,
+            "points": [
+              [
+                -11.528,
+                1429.810047,
+                124.716997
+              ],
+              [
+                -8.07368,
+                1429.069996,
+                125.598997
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 3.710758,
+            "points": [
+              [
+                -10.1811,
+                1430.240035,
+                122.210003
+              ],
+              [
+                -7.86192,
+                1428.120017,
+                124.183998
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA13346",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 2.450454,
+            "points": [
+              [
+                -11.2597,
+                1428.730011,
+                123.048998
+              ],
+              [
+                -11.928386,
+                1426.388144,
+                122.778356
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 2.450454,
+            "points": [
+              [
+                -11.2597,
+                1428.730011,
+                123.048998
+              ],
+              [
+                -11.928386,
+                1426.388144,
+                122.778356
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 3.953234,
+            "points": [
+              [
+                -11.528,
+                1429.810047,
+                124.716997
+              ],
+              [
+                -11.928386,
+                1426.388144,
+                122.778356
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 2.8972,
+            "points": [
+              [
+                -14.3542,
+                1430.549979,
+                120.393001
+              ],
+              [
+                -15.047984,
+                1428.202987,
+                118.842497
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA13352",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 4.457377,
+            "points": [
+              [
+                -11.856169,
+                1428.980991,
+                122.53521
+              ],
+              [
+                -12.200469,
+                1424.843311,
+                120.913707
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 4.457377,
+            "points": [
+              [
+                -11.856169,
+                1428.980991,
+                122.53521
+              ],
+              [
+                -12.200469,
+                1424.843311,
+                120.913707
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 6.291717,
+            "points": [
+              [
+                -11.528,
+                1429.810047,
+                124.716997
+              ],
+              [
+                -12.200469,
+                1424.843311,
+                120.913707
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 4.791339,
+            "points": [
+              [
+                -14.3542,
+                1430.549979,
+                120.393001
+              ],
+              [
+                -14.785726,
+                1426.200032,
+                118.431196
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA55099",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 10.848149,
+            "points": [
+              [
+                -12.0201,
+                1429.049969,
+                122.394003
+              ],
+              [
+                -10.366459,
+                1420.374684,
+                116.094221
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 10.848149,
+            "points": [
+              [
+                -12.0201,
+                1429.049969,
+                122.394003
+              ],
+              [
+                -10.366459,
+                1420.374684,
+                116.094221
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 12.748589,
+            "points": [
+              [
+                -11.528,
+                1429.810047,
+                124.716997
+              ],
+              [
+                -9.184752,
+                1420.006105,
+                116.911971
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 11.396229,
+            "points": [
+              [
+                -10.3276,
+                1430.170059,
+                121.978998
+              ],
+              [
+                -9.696506,
+                1420.165723,
+                116.557834
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA52748",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 14.378618,
+            "points": [
+              [
+                -14.4406,
+                1433.859944,
+                126.405001
+              ],
+              [
+                -25.002745,
+                1438.329166,
+                135.077474
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 14.378618,
+            "points": [
+              [
+                -14.4406,
+                1433.859944,
+                126.405001
+              ],
+              [
+                -25.002745,
+                1438.329166,
+                135.077474
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 14.378618,
+            "points": [
+              [
+                -14.4406,
+                1433.859944,
+                126.405001
+              ],
+              [
+                -25.002745,
+                1438.329166,
+                135.077474
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 15.888061,
+            "points": [
+              [
+                -15.4422,
+                1435.189962,
+                121.953003
+              ],
+              [
+                -26.8564,
+                1440.906281,
+                131.411873
+              ]
+            ]
+          }
+        },
+        {
+          "a": "FMA258850",
+          "b": "FMA52738",
+          "review": "pending",
+          "principal": {
+            "hits": 0,
+            "distance": 56.683851,
+            "points": [
+              [
+                -14.5058,
+                1436.51998,
+                120.830998
+              ],
+              [
+                -39.963461,
+                1475.962911,
+                89.062749
+              ]
+            ]
+          },
+          "whole": {
+            "hits": 0,
+            "distance": 56.683851,
+            "points": [
+              [
+                -14.5058,
+                1436.51998,
+                120.830998
+              ],
+              [
+                -39.963461,
+                1475.962911,
+                89.062749
+              ]
+            ]
+          },
+          "anterior": {
+            "hits": 0,
+            "distance": 60.08181,
+            "points": [
+              [
+                -14.3558,
+                1435.039997,
+                124.834999
+              ],
+              [
+                -40.128991,
+                1476.024471,
+                89.256362
+              ]
+            ]
+          },
+          "posterior": {
+            "hits": 0,
+            "distance": 56.683851,
+            "points": [
+              [
+                -14.5058,
+                1436.51998,
+                120.830998
+              ],
+              [
+                -39.963461,
+                1475.962911,
+                89.062749
+              ]
+            ]
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "FMA46292",
+          "b": "FMA52748",
+          "review": "pending",
+          "hits": 0,
+          "distance": 0.225439,
+          "points": [
+            [
+              -13.4421,
+              1429.890037,
+              152.097002
+            ],
+            [
+              -13.616016,
+              1429.855387,
+              152.236198
+            ]
+          ]
+        },
+        {
+          "a": "FMA46292",
+          "b": "FMA52738",
+          "review": "pending",
+          "hits": 0,
+          "distance": 0.054197,
+          "points": [
+            [
+              -51.087865,
+              1492.27655,
+              72.417098
+            ],
+            [
+              -51.119516,
+              1492.317913,
+              72.432088
+            ]
+          ]
+        },
+        {
+          "a": "FMA45826",
+          "b": "FMA52749",
+          "review": "pending",
+          "hits": 0,
+          "distance": 0.051274,
+          "points": [
+            [
+              -11.373549,
+              1431.91278,
+              121.186867
+            ],
+            [
+              -11.380512,
+              1431.887474,
+              121.230914
+            ]
+          ]
+        },
+        {
+          "a": "FMA13348",
+          "b": "FMA52749",
+          "review": "pending",
+          "hits": 0,
+          "distance": 0.063738,
+          "points": [
+            [
+              -13.919423,
+              1427.018285,
+              120.461725
+            ],
+            [
+              -13.869155,
+              1427.030374,
+              120.424449
+            ]
+          ]
+        }
+      ],
+      "windowFaces": {
+        "anterior": 76,
+        "posterior": 164
+      },
+      "principalFaces": 466,
+      "totalFaces": 467
+    }
+  ],
+  "contacts": {
+    "whole": {
+      "metrics": {
+        "肌肉-肌肉": {
+          "tested": 1848,
+          "contacts": 20
+        },
+        "肌肉-骨骼": {
+          "tested": 1436,
+          "contacts": 27
+        },
+        "肌肉-血管神经": {
+          "tested": 32,
+          "contacts": 0
+        },
+        "管-管": {
+          "tested": 0,
+          "contacts": 0
+        }
+      },
+      "pairs": [
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA13348",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 878,
+          "distance": 0.0,
+          "points": [
+            [
+              -15.402,
+              1433.538,
+              127.951
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA13352",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 518,
+          "distance": 0.0,
+          "points": [
+            [
+              -11.612,
+              1429.204,
+              126.791
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA13349",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 804,
+          "distance": 0.0,
+          "points": [
+            [
+              14.082,
+              1434.108,
+              127.82
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA13353",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 417,
+          "distance": 0.0,
+          "points": [
+            [
+              10.787,
+              1430.099,
+              126.537
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA13352",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 57,
+          "distance": 0.0,
+          "points": [
+            [
+              -15.609,
+              1433.562,
+              123.491
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA13398",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 636,
+          "distance": 0.0,
+          "points": [
+            [
+              -85.867,
+              1356.9,
+              75.001
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA33586",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 478,
+          "distance": 0.0,
+          "points": [
+            [
+              -77.597,
+              1362.223,
+              88.358
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA13353",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 55,
+          "distance": 0.0,
+          "points": [
+            [
+              14.862,
+              1434.002,
+              122.524
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA13399",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 529,
+          "distance": 0.0,
+          "points": [
+            [
+              85.077,
+              1356.749,
+              73.566
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA33587",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 443,
+          "distance": 0.0,
+          "points": [
+            [
+              72.081,
+              1367.73,
+              79.875
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45826",
+          "b": "BP3-FMA46306",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 715,
+          "distance": 0.0,
+          "points": [
+            [
+              -17.89,
+              1447.715,
+              126.089
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45826",
+          "b": "BP3-FMA46326",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 77,
+          "distance": 0.0,
+          "points": [
+            [
+              -10.608,
+              1440.515,
+              128.009
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45827",
+          "b": "BP3-FMA46307",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 616,
+          "distance": 0.0,
+          "points": [
+            [
+              16.588,
+              1446.844,
+              126.274
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45827",
+          "b": "BP3-FMA46327",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 76,
+          "distance": 0.0,
+          "points": [
+            [
+              9.185,
+              1440.52,
+              128.142
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46304",
+          "b": "BP3-FMA46306",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 244,
+          "distance": 0.0,
+          "points": [
+            [
+              -14.3,
+              1442.849,
+              131.55
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46304",
+          "b": "BP3-FMA46321",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 721,
+          "distance": 0.0,
+          "points": [
+            [
+              -8.213,
+              1442.152,
+              156.817
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46305",
+          "b": "BP3-FMA46307",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 227,
+          "distance": 0.0,
+          "points": [
+            [
+              12.779,
+              1442.771,
+              131.632
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46305",
+          "b": "BP3-FMA46322",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 641,
+          "distance": 0.0,
+          "points": [
+            [
+              7.053,
+              1442.143,
+              156.941
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46321",
+          "b": "BP3-FMA46326",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 2089,
+          "distance": 0.0,
+          "points": [
+            [
+              -5.077,
+              1442.7,
+              131.126
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46322",
+          "b": "BP3-FMA46327",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 1867,
+          "distance": 0.0,
+          "points": [
+            [
+              3.745,
+              1442.571,
+              130.971
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA13322",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 505,
+          "distance": 0.0,
+          "points": [
+            [
+              -13.967,
+              1339.621,
+              123.787
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 546,
+          "distance": 0.0,
+          "points": [
+            [
+              -10.784,
+              1433.556,
+              130.5
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA7486",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 207,
+          "distance": 0.0,
+          "points": [
+            [
+              -7.958,
+              1335.329,
+              129.201
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA13323",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 457,
+          "distance": 0.0,
+          "points": [
+            [
+              12.299,
+              1339.782,
+              123.682
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 394,
+          "distance": 0.0,
+          "points": [
+            [
+              9.233,
+              1433.305,
+              130.606
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA7486",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 168,
+          "distance": 0.0,
+          "points": [
+            [
+              6.557,
+              1334.373,
+              129.049
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA13395",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 309,
+          "distance": 0.0,
+          "points": [
+            [
+              -98.036,
+              1338.033,
+              43.923
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 89,
+          "distance": 0.0,
+          "points": [
+            [
+              -15.976,
+              1436.084,
+              124.564
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA13396",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 307,
+          "distance": 0.0,
+          "points": [
+            [
+              96.551,
+              1338.441,
+              43.597
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 16,
+          "distance": 0.0,
+          "points": [
+            [
+              14.427,
+              1434.624,
+              123.544
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13352",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 262,
+          "distance": 0.0,
+          "points": [
+            [
+              -13.682,
+              1434.268,
+              124.05
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13353",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 271,
+          "distance": 0.0,
+          "points": [
+            [
+              12.343,
+              1434.215,
+              124.089
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45826",
+          "b": "BP3-FMA52738",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 302,
+          "distance": 0.0,
+          "points": [
+            [
+              -39.489,
+              1490.832,
+              94.489
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45826",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 524,
+          "distance": 0.0,
+          "points": [
+            [
+              -14.194,
+              1440.294,
+              128.252
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45827",
+          "b": "BP3-FMA52739",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 224,
+          "distance": 0.0,
+          "points": [
+            [
+              38.097,
+              1492.397,
+              93.757
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45827",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 286,
+          "distance": 0.0,
+          "points": [
+            [
+              13.012,
+              1439.964,
+              128.258
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46304",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 276,
+          "distance": 0.0,
+          "points": [
+            [
+              -9.459,
+              1439.785,
+              161.694
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46305",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 320,
+          "distance": 0.0,
+          "points": [
+            [
+              8.173,
+              1440.324,
+              161.499
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46306",
+          "b": "BP3-FMA52738",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 555,
+          "distance": 0.0,
+          "points": [
+            [
+              -55.251,
+              1500.264,
+              78.459
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46307",
+          "b": "BP3-FMA52739",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 468,
+          "distance": 0.0,
+          "points": [
+            [
+              53.016,
+              1501.868,
+              76.636
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46321",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 466,
+          "distance": 0.0,
+          "points": [
+            [
+              -17.097,
+              1447.614,
+              151.918
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46321",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 243,
+          "distance": 0.0,
+          "points": [
+            [
+              -2.856,
+              1440.692,
+              130.902
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46322",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 548,
+          "distance": 0.0,
+          "points": [
+            [
+              16.819,
+              1446.855,
+              151.115
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46322",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 219,
+          "distance": 0.0,
+          "points": [
+            [
+              1.262,
+              1440.789,
+              131.427
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46326",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 8,
+          "distance": 0.0,
+          "points": [
+            [
+              -2.241,
+              1443.44,
+              165.398
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46326",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 190,
+          "distance": 0.0,
+          "points": [
+            [
+              -6.55,
+              1440.288,
+              129.216
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46327",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 192,
+          "distance": 0.0,
+          "points": [
+            [
+              6.071,
+              1440.429,
+              129.158
+            ]
+          ]
+        }
+      ]
+    },
+    "principal": {
+      "metrics": {
+        "肌肉-肌肉": {
+          "tested": 1848,
+          "contacts": 20
+        },
+        "肌肉-骨骼": {
+          "tested": 1436,
+          "contacts": 27
+        },
+        "肌肉-血管神经": {
+          "tested": 32,
+          "contacts": 0
+        },
+        "管-管": {
+          "tested": 0,
+          "contacts": 0
+        }
+      },
+      "pairs": [
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA13348",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 878,
+          "distance": 0.0,
+          "points": [
+            [
+              -15.402,
+              1433.538,
+              127.951
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA13352",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 518,
+          "distance": 0.0,
+          "points": [
+            [
+              -11.612,
+              1429.204,
+              126.791
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA13349",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 804,
+          "distance": 0.0,
+          "points": [
+            [
+              14.082,
+              1434.108,
+              127.82
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA13353",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 417,
+          "distance": 0.0,
+          "points": [
+            [
+              10.787,
+              1430.099,
+              126.537
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA13352",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 57,
+          "distance": 0.0,
+          "points": [
+            [
+              -15.609,
+              1433.562,
+              123.491
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA13398",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 636,
+          "distance": 0.0,
+          "points": [
+            [
+              -85.867,
+              1356.9,
+              75.001
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA33586",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 478,
+          "distance": 0.0,
+          "points": [
+            [
+              -77.597,
+              1362.223,
+              88.358
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA13353",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 55,
+          "distance": 0.0,
+          "points": [
+            [
+              14.862,
+              1434.002,
+              122.524
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA13399",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 529,
+          "distance": 0.0,
+          "points": [
+            [
+              85.077,
+              1356.749,
+              73.566
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA33587",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 443,
+          "distance": 0.0,
+          "points": [
+            [
+              72.081,
+              1367.73,
+              79.875
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45826",
+          "b": "BP3-FMA46306",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 715,
+          "distance": 0.0,
+          "points": [
+            [
+              -17.89,
+              1447.715,
+              126.089
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45826",
+          "b": "BP3-FMA46326",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 77,
+          "distance": 0.0,
+          "points": [
+            [
+              -10.608,
+              1440.515,
+              128.009
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45827",
+          "b": "BP3-FMA46307",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 616,
+          "distance": 0.0,
+          "points": [
+            [
+              16.588,
+              1446.844,
+              126.274
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45827",
+          "b": "BP3-FMA46327",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 76,
+          "distance": 0.0,
+          "points": [
+            [
+              9.185,
+              1440.52,
+              128.142
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46304",
+          "b": "BP3-FMA46306",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 244,
+          "distance": 0.0,
+          "points": [
+            [
+              -14.3,
+              1442.849,
+              131.55
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46304",
+          "b": "BP3-FMA46321",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 721,
+          "distance": 0.0,
+          "points": [
+            [
+              -8.213,
+              1442.152,
+              156.817
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46305",
+          "b": "BP3-FMA46307",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 227,
+          "distance": 0.0,
+          "points": [
+            [
+              12.779,
+              1442.771,
+              131.632
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46305",
+          "b": "BP3-FMA46322",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 641,
+          "distance": 0.0,
+          "points": [
+            [
+              7.053,
+              1442.143,
+              156.941
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46321",
+          "b": "BP3-FMA46326",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 2089,
+          "distance": 0.0,
+          "points": [
+            [
+              -5.077,
+              1442.7,
+              131.126
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46322",
+          "b": "BP3-FMA46327",
+          "category": "肌肉-肌肉",
+          "review": "pending",
+          "hits": 1866,
+          "distance": 0.0,
+          "points": [
+            [
+              3.745,
+              1442.571,
+              130.971
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA13322",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 505,
+          "distance": 0.0,
+          "points": [
+            [
+              -13.967,
+              1339.621,
+              123.787
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 546,
+          "distance": 0.0,
+          "points": [
+            [
+              -10.784,
+              1433.556,
+              130.5
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13346",
+          "b": "BP3-FMA7486",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 207,
+          "distance": 0.0,
+          "points": [
+            [
+              -7.958,
+              1335.329,
+              129.201
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA13323",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 457,
+          "distance": 0.0,
+          "points": [
+            [
+              12.299,
+              1339.782,
+              123.682
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 394,
+          "distance": 0.0,
+          "points": [
+            [
+              9.233,
+              1433.305,
+              130.606
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13347",
+          "b": "BP3-FMA7486",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 168,
+          "distance": 0.0,
+          "points": [
+            [
+              6.557,
+              1334.373,
+              129.049
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA13395",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 309,
+          "distance": 0.0,
+          "points": [
+            [
+              -98.036,
+              1338.033,
+              43.923
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13348",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 89,
+          "distance": 0.0,
+          "points": [
+            [
+              -15.976,
+              1436.084,
+              124.564
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA13396",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 307,
+          "distance": 0.0,
+          "points": [
+            [
+              96.551,
+              1338.441,
+              43.597
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13349",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 16,
+          "distance": 0.0,
+          "points": [
+            [
+              14.427,
+              1434.624,
+              123.544
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13352",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 262,
+          "distance": 0.0,
+          "points": [
+            [
+              -13.682,
+              1434.268,
+              124.05
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA13353",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 271,
+          "distance": 0.0,
+          "points": [
+            [
+              12.343,
+              1434.215,
+              124.089
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45826",
+          "b": "BP3-FMA52738",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 302,
+          "distance": 0.0,
+          "points": [
+            [
+              -39.489,
+              1490.832,
+              94.489
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45826",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 520,
+          "distance": 0.0,
+          "points": [
+            [
+              -14.194,
+              1440.294,
+              128.252
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45827",
+          "b": "BP3-FMA52739",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 224,
+          "distance": 0.0,
+          "points": [
+            [
+              38.097,
+              1492.397,
+              93.757
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA45827",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 286,
+          "distance": 0.0,
+          "points": [
+            [
+              13.012,
+              1439.964,
+              128.258
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46304",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 276,
+          "distance": 0.0,
+          "points": [
+            [
+              -9.459,
+              1439.785,
+              161.694
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46305",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 320,
+          "distance": 0.0,
+          "points": [
+            [
+              8.173,
+              1440.324,
+              161.499
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46306",
+          "b": "BP3-FMA52738",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 534,
+          "distance": 0.0,
+          "points": [
+            [
+              -55.251,
+              1500.264,
+              78.459
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46307",
+          "b": "BP3-FMA52739",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 468,
+          "distance": 0.0,
+          "points": [
+            [
+              53.016,
+              1501.868,
+              76.636
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46321",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 466,
+          "distance": 0.0,
+          "points": [
+            [
+              -17.097,
+              1447.614,
+              151.918
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46321",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 243,
+          "distance": 0.0,
+          "points": [
+            [
+              -2.856,
+              1440.692,
+              130.902
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46322",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 548,
+          "distance": 0.0,
+          "points": [
+            [
+              16.819,
+              1446.855,
+              151.115
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46322",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 219,
+          "distance": 0.0,
+          "points": [
+            [
+              1.262,
+              1440.789,
+              131.427
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46326",
+          "b": "BP3-FMA52748",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 8,
+          "distance": 0.0,
+          "points": [
+            [
+              -2.241,
+              1443.44,
+              165.398
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46326",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 190,
+          "distance": 0.0,
+          "points": [
+            [
+              -6.55,
+              1440.288,
+              129.216
+            ]
+          ]
+        },
+        {
+          "a": "BP3-FMA46327",
+          "b": "BP3-FMA52749",
+          "category": "肌肉-骨骼",
+          "review": "pending",
+          "hits": 192,
+          "distance": 0.0,
+          "points": [
+            [
+              6.071,
+              1440.429,
+              129.158
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

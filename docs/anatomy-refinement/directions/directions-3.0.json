@@ -1,0 +1,159 @@
+{
+  "edition": "3.0",
+  "review": "pending",
+  "report": "2603903bee62d6701d6a4a89207022de2a90633d7053803dd18a65acd4ab227f",
+  "checks": {
+    "source": {
+      "metrics": {
+        "肌肉-肌肉": {
+          "tested": 5778,
+          "forward": 245,
+          "reverse": 245,
+          "regular": 245,
+          "forwardFaces": 501410,
+          "reverseFaces": 501410
+        },
+        "肌肉-骨骼": {
+          "tested": 8856,
+          "forward": 527,
+          "reverse": 527,
+          "regular": 527,
+          "forwardFaces": 199942,
+          "reverseFaces": 199942
+        },
+        "肌肉-血管神经": {
+          "tested": 216,
+          "forward": 0,
+          "reverse": 0,
+          "regular": 0,
+          "forwardFaces": 0,
+          "reverseFaces": 0
+        },
+        "管-管": {
+          "tested": 1,
+          "forward": 0,
+          "reverse": 0,
+          "regular": 0,
+          "forwardFaces": 0,
+          "reverseFaces": 0
+        }
+      },
+      "zeroAreaIndices": {},
+      "exceptions": []
+    },
+    "baseline": {
+      "metrics": {
+        "肌肉-肌肉": {
+          "tested": 5778,
+          "forward": 46,
+          "reverse": 46,
+          "regular": 46,
+          "forwardFaces": 148676,
+          "reverseFaces": 148681
+        },
+        "肌肉-骨骼": {
+          "tested": 8856,
+          "forward": 34,
+          "reverse": 35,
+          "regular": 34,
+          "forwardFaces": 22540,
+          "reverseFaces": 22545
+        },
+        "肌肉-血管神经": {
+          "tested": 216,
+          "forward": 0,
+          "reverse": 0,
+          "regular": 0,
+          "forwardFaces": 0,
+          "reverseFaces": 0
+        },
+        "管-管": {
+          "tested": 1,
+          "forward": 0,
+          "reverse": 0,
+          "regular": 0,
+          "forwardFaces": 0,
+          "reverseFaces": 0
+        }
+      },
+      "zeroAreaIndices": {
+        "BP3-FMA13377": [
+          179365,
+          179375
+        ],
+        "BP3-FMA49022": [
+          1899,
+          1907
+        ]
+      },
+      "exceptions": [
+        {
+          "category": "肌肉-肌肉",
+          "a": "BP3-FMA13377",
+          "b": "BP3-FMA13892",
+          "review": "pending",
+          "forward": 17,
+          "reverse": 22,
+          "regular": 16,
+          "reverseRegular": 16,
+          "disagreement": 0,
+          "flat": 1,
+          "reverseFlat": 6,
+          "flatDisagreement": 5
+        },
+        {
+          "category": "肌肉-骨骼",
+          "a": "BP3-FMA49022",
+          "b": "BP3-FMA52736",
+          "review": "pending",
+          "forward": 0,
+          "reverse": 5,
+          "regular": 0,
+          "reverseRegular": 0,
+          "disagreement": 0,
+          "flat": 0,
+          "reverseFlat": 5,
+          "flatDisagreement": 5
+        }
+      ]
+    },
+    "candidate": {
+      "metrics": {
+        "肌肉-肌肉": {
+          "tested": 5778,
+          "forward": 41,
+          "reverse": 41,
+          "regular": 41,
+          "forwardFaces": 148269,
+          "reverseFaces": 148269
+        },
+        "肌肉-骨骼": {
+          "tested": 8856,
+          "forward": 34,
+          "reverse": 34,
+          "regular": 34,
+          "forwardFaces": 22540,
+          "reverseFaces": 22540
+        },
+        "肌肉-血管神经": {
+          "tested": 216,
+          "forward": 0,
+          "reverse": 0,
+          "regular": 0,
+          "forwardFaces": 0,
+          "reverseFaces": 0
+        },
+        "管-管": {
+          "tested": 1,
+          "forward": 0,
+          "reverse": 0,
+          "regular": 0,
+          "forwardFaces": 0,
+          "reverseFaces": 0
+        }
+      },
+      "zeroAreaIndices": {},
+      "exceptions": []
+    }
+  }
+}

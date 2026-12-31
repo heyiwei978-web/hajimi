@@ -1,0 +1,1891 @@
+{
+  "dataset": "BodyParts3D 4.0",
+  "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "review": "pending",
+  "manifest": "de54a1719bd1595d3a647fabe4f8934ed2d1927b3c6407d9547c7741d85c3bc2",
+  "models": [
+    {
+      "id": "FMA13346",
+      "node": "TRY-FMA13346",
+      "zh": "右胸骨舌骨肌",
+      "en": "right sternohyoid",
+      "asset": "91baf61052bb8c2c0a3a22dc6b260810feddd7d63d773edfd346d5037fc7082e.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "neck",
+      "bounds": [
+        [
+          -26.234699,
+          1314.756155,
+          107.832998
+        ],
+        [
+          -3.76191,
+          1428.253174,
+          134.565711
+        ]
+      ],
+      "glbSha256": "eab7c9392831a4d86f6b28071a1933de33b5474ebbb597830f2a02c3e75d78a0",
+      "glbBytes": 48972,
+      "gzipSha256": "91baf61052bb8c2c0a3a22dc6b260810feddd7d63d773edfd346d5037fc7082e",
+      "gzipBytes": 36597,
+      "triangles": [
+        3858,
+        4002
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        5013.048242,
+        4577.183977,
+        4521.308701
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.168856,
+          1.25998,
+          0,
+          5789
+        ],
+        [
+          0.28187,
+          1.117266,
+          0,
+          6005
+        ]
+      ]
+    },
+    {
+      "id": "FMA13350",
+      "node": "TRY-FMA13350",
+      "zh": "右胸骨甲状肌",
+      "en": "right sternothyroid",
+      "asset": "7e86596c089d48e73767d82e53303f00ba7232b44b52f2f77da439a2efe8e803.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "neck",
+      "bounds": [
+        [
+          -22.975801,
+          1303.081751,
+          96.565202
+        ],
+        [
+          -4.045194,
+          1415.640354,
+          137.144253
+        ]
+      ],
+      "glbSha256": "e372221d33fdbda0a47dbf90de58f1c0380fb111f44bc4d964df1a18cc3399e4",
+      "glbBytes": 40264,
+      "gzipSha256": "7e86596c089d48e73767d82e53303f00ba7232b44b52f2f77da439a2efe8e803",
+      "gzipBytes": 29970,
+      "triangles": [
+        2870,
+        3278
+      ],
+      "components": 1,
+      "euler": [
+        0,
+        0
+      ],
+      "volumeMm3": [
+        4763.25349,
+        4335.523507,
+        4321.744545
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          1.347962,
+          2.416945,
+          11,
+          4305
+        ],
+        [
+          0.273205,
+          0.510054,
+          0,
+          4917
+        ]
+      ]
+    },
+    {
+      "id": "FMA13381",
+      "node": "TRY-FMA13381",
+      "zh": "右大菱形肌",
+      "en": "right rhomboid major",
+      "asset": "1eabe496c145fc6c52bb8269686568e6bbf5c73fbeb1e943222698d9ee5cca05.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "back",
+      "bounds": [
+        [
+          -89.503601,
+          1188.189983,
+          -6.09221
+        ],
+        [
+          0.776757,
+          1361.660004,
+          22.0981
+        ]
+      ],
+      "glbSha256": "030a8a4d5fe0456fcfba3cd63f703b6f34cf4b949d6058df8ee7fa9f34e54dc9",
+      "glbBytes": 147136,
+      "gzipSha256": "1eabe496c145fc6c52bb8269686568e6bbf5c73fbeb1e943222698d9ee5cca05",
+      "gzipBytes": 109907,
+      "triangles": [
+        11924,
+        12182
+      ],
+      "components": 6,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        20436.586644,
+        19612.326072,
+        19604.235615
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.909486,
+          0,
+          17888
+        ],
+        [
+          0.161691,
+          1.45858,
+          0,
+          18275
+        ]
+      ]
+    },
+    {
+      "id": "FMA14765",
+      "node": "TRY-FMA14765",
+      "zh": "右髂总动脉",
+      "en": "right common iliac artery",
+      "asset": "503eb1b122f57b31d37c5c2cce0302c9ed8d31b9617b2b2948c41beeb92fd53d.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "pelvis",
+      "bounds": [
+        [
+          -37.5029,
+          903.461993,
+          105.044
+        ],
+        [
+          10.1767,
+          964.664996,
+          130.066007
+        ]
+      ],
+      "glbSha256": "920a522bdf3c2f7478318152e1eb69b53d3dcc70689cd1241fc9fa95316b92b3",
+      "glbBytes": 7640,
+      "gzipSha256": "503eb1b122f57b31d37c5c2cce0302c9ed8d31b9617b2b2948c41beeb92fd53d",
+      "gzipBytes": 5827,
+      "triangles": [
+        220,
+        558
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        5157.181808,
+        5157.181808,
+        5157.072267
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          1e-05,
+          1.1e-05,
+          0,
+          332
+        ],
+        [
+          0.036193,
+          0.038564,
+          0,
+          839
+        ]
+      ],
+      "routeShiftMm": 0.040005,
+      "movedVertices": 165,
+      "insertedVertices": 169,
+      "movedOriginalVertices": 0,
+      "originalVertexShiftMm": 0.0
+    },
+    {
+      "id": "FMA22323",
+      "node": "TRY-FMA22323",
+      "zh": "左髂肌",
+      "en": "left iliacus",
+      "asset": "b0669547ede532a80a651e9813d97fa0725bea4a04916fb1947c8f3f68cfad93.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          72.749101,
+          733.983994,
+          51.643386
+        ],
+        [
+          127.253994,
+          957.991004,
+          129.129127
+        ]
+      ],
+      "glbSha256": "82d3034e6d14c7f2323570180b01a64c5186afef6f2f1cf9eab4555770a0db95",
+      "glbBytes": 37740,
+      "gzipSha256": "b0669547ede532a80a651e9813d97fa0725bea4a04916fb1947c8f3f68cfad93",
+      "gzipBytes": 27771,
+      "triangles": [
+        3068,
+        3066
+      ],
+      "components": 3,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        122583.703587,
+        116964.49864,
+        116964.49864
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.0,
+          0,
+          4604
+        ],
+        [
+          0.0,
+          0.0,
+          0,
+          4601
+        ]
+      ]
+    },
+    {
+      "id": "FMA22912",
+      "node": "TRY-FMA22912",
+      "zh": "右掌深静脉弓",
+      "en": "right deep palmar venous arch",
+      "asset": "5bfc3b712d931e271045ace76d342e759e90c0016b34792071fbbe140cec4c97.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "hand",
+      "bounds": [
+        [
+          -284.830004,
+          770.886004,
+          120.909996
+        ],
+        [
+          -235.841006,
+          819.279015,
+          138.844997
+        ]
+      ],
+      "glbSha256": "21c12844b94d5c71a93c5ea72f80f55868ed59ad5bf738cc0a2b8b072831e2d4",
+      "glbBytes": 28476,
+      "gzipSha256": "5bfc3b712d931e271045ace76d342e759e90c0016b34792071fbbe140cec4c97",
+      "gzipBytes": 21037,
+      "triangles": [
+        1942,
+        2294
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        225.674963,
+        225.674963,
+        225.477229
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          1.8e-05,
+          0.136551,
+          0,
+          2915
+        ],
+        [
+          0.11572,
+          0.135928,
+          0,
+          3443
+        ]
+      ],
+      "routeShiftMm": 0.138008,
+      "movedVertices": 170,
+      "insertedVertices": 176,
+      "movedOriginalVertices": 5,
+      "originalVertexShiftMm": 0.138001
+    },
+    {
+      "id": "FMA22913",
+      "node": "TRY-FMA22913",
+      "zh": "左掌深静脉弓",
+      "en": "left deep palmar venous arch",
+      "asset": "b5abbdc2beadb4c8639ed986417034d5cf106bba69dd8ddc7574042eee225e41.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "hand",
+      "bounds": [
+        [
+          235.869005,
+          770.889997,
+          120.904997
+        ],
+        [
+          284.81999,
+          819.267988,
+          138.852999
+        ]
+      ],
+      "glbSha256": "d7b09f2b3a5bd5dfa3bbda239ecf7ac09d224a5ec7a80bc2c5112b70f31aa3c7",
+      "glbBytes": 29816,
+      "gzipSha256": "b5abbdc2beadb4c8639ed986417034d5cf106bba69dd8ddc7574042eee225e41",
+      "gzipBytes": 21688,
+      "triangles": [
+        1940,
+        2406
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        224.16398,
+        224.16398,
+        223.971729
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          1.4e-05,
+          0.119795,
+          0,
+          2912
+        ],
+        [
+          0.109652,
+          0.119747,
+          0,
+          3611
+        ]
+      ],
+      "routeShiftMm": 0.120006,
+      "movedVertices": 229,
+      "insertedVertices": 233,
+      "movedOriginalVertices": 5,
+      "originalVertexShiftMm": 0.120003
+    },
+    {
+      "id": "FMA33583",
+      "node": "TRY-FMA33583",
+      "zh": "左斜方肌升部",
+      "en": "ascending part of left trapezius",
+      "asset": "ebaa7b6ac3afc5c700ff8e74401735f77aeba331227631955ab4525b4365286f.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "back",
+      "bounds": [
+        [
+          -3.25436,
+          1054.800034,
+          -24.546601
+        ],
+        [
+          144.095823,
+          1342.970014,
+          43.439467
+        ]
+      ],
+      "glbSha256": "56fb385e4061004bdce3eb21268f76fbba77daeacafcafd346560591758a3edc",
+      "glbBytes": 245780,
+      "gzipSha256": "ebaa7b6ac3afc5c700ff8e74401735f77aeba331227631955ab4525b4365286f",
+      "gzipBytes": 187197,
+      "triangles": [
+        20056,
+        20418
+      ],
+      "components": 9,
+      "euler": [
+        -14,
+        -14
+      ],
+      "volumeMm3": [
+        139746.148916,
+        125016.253774,
+        125024.578232
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.724539,
+          0,
+          30070
+        ],
+        [
+          0.052229,
+          1.761818,
+          0,
+          30613
+        ]
+      ]
+    },
+    {
+      "id": "FMA3736",
+      "node": "TRY-FMA3736",
+      "zh": "升主动脉",
+      "en": "ascending aorta",
+      "asset": "2684b17da14cf0245e2929e289a566d29673f84b75080fb8bbd9ea5344a56887.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "thorax",
+      "bounds": [
+        [
+          -6.82218,
+          1234.060049,
+          106.661998
+        ],
+        [
+          28.943,
+          1281.900048,
+          137.438998
+        ]
+      ],
+      "glbSha256": "e7236263acbce09b70c3103bc454ef0efc31e813629f2ceca10938c62e3468b7",
+      "glbBytes": 10496,
+      "gzipSha256": "2684b17da14cf0245e2929e289a566d29673f84b75080fb8bbd9ea5344a56887",
+      "gzipBytes": 7915,
+      "triangles": [
+        396,
+        796
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        21495.392989,
+        21495.392989,
+        21494.868753
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          7e-06,
+          0.103166,
+          0,
+          596
+        ],
+        [
+          0.117362,
+          0.119629,
+          0,
+          1196
+        ]
+      ],
+      "routeShiftMm": 0.119998,
+      "movedVertices": 196,
+      "insertedVertices": 200,
+      "movedOriginalVertices": 2,
+      "originalVertexShiftMm": 0.103166
+    },
+    {
+      "id": "FMA3768",
+      "node": "TRY-FMA3768",
+      "zh": "主动脉弓",
+      "en": "arch of aorta",
+      "asset": "63b3b63a80c75cbc8c4ecc8bee9e15f3b59596a61a36d78bea7897234a4826d8.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "thorax",
+      "bounds": [
+        [
+          -6.602723,
+          1281.900048,
+          49.844898
+        ],
+        [
+          34.837801,
+          1317.090034,
+          137.162998
+        ]
+      ],
+      "glbSha256": "ae7ed3c4fe681447dfc8fca451659ef11835f628755c721c2e9c3f60e4d30070",
+      "glbBytes": 8980,
+      "gzipSha256": "63b3b63a80c75cbc8c4ecc8bee9e15f3b59596a61a36d78bea7897234a4826d8",
+      "gzipBytes": 6817,
+      "triangles": [
+        670,
+        670
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        36383.517952,
+        36383.517952,
+        36318.553893
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.276385,
+          0.27994,
+          0,
+          1007
+        ],
+        [
+          0.268133,
+          0.27973,
+          0,
+          1007
+        ]
+      ],
+      "routeShiftMm": 0.27994,
+      "movedVertices": 34
+    },
+    {
+      "id": "FMA38455",
+      "node": "TRY-FMA38455",
+      "zh": "左旋前方肌",
+      "en": "left pronator quadratus",
+      "asset": "fd3fd4378d381fe0aaefc18b7bf3f91f40cb1435321b9b210f261565f1073114.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "arm",
+      "bounds": [
+        [
+          226.31,
+          820.455015,
+          102.550998
+        ],
+        [
+          271.768004,
+          870.45598,
+          126.181006
+        ]
+      ],
+      "glbSha256": "d39b3fd43506bc17369c0ffe9bcdafb9022a06b3e3eff1fb150b98b24b2fed70",
+      "glbBytes": 28808,
+      "gzipSha256": "fd3fd4378d381fe0aaefc18b7bf3f91f40cb1435321b9b210f261565f1073114",
+      "gzipBytes": 21282,
+      "triangles": [
+        2348,
+        2346
+      ],
+      "components": 5,
+      "euler": [
+        -22,
+        -22
+      ],
+      "volumeMm3": [
+        6558.211279,
+        6404.253649,
+        6404.253649
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.0,
+          0,
+          3500
+        ],
+        [
+          0.0,
+          0.0,
+          0,
+          3497
+        ]
+      ]
+    },
+    {
+      "id": "FMA38501",
+      "node": "TRY-FMA38501",
+      "zh": "右指伸肌",
+      "en": "right extensor digitorum",
+      "asset": "d110d87f9b4495f37715e72f8dc55067880ad9a875806de6830b3b13eebc9dee.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "arm",
+      "bounds": [
+        [
+          -305.014014,
+          677.981019,
+          45.312699
+        ],
+        [
+          -222.476006,
+          1059.960008,
+          162.529007
+        ]
+      ],
+      "glbSha256": "67f8f73df6c8af19702ce6ab4ccfacd1793977f6949183b6a54c8a03718b0419",
+      "glbBytes": 100788,
+      "gzipSha256": "d110d87f9b4495f37715e72f8dc55067880ad9a875806de6830b3b13eebc9dee",
+      "gzipBytes": 74983,
+      "triangles": [
+        8260,
+        8344
+      ],
+      "components": 2,
+      "euler": [
+        -22,
+        -22
+      ],
+      "volumeMm3": [
+        29117.410508,
+        28586.862996,
+        28586.486639
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.155662,
+          0,
+          12368
+        ],
+        [
+          1e-06,
+          0.200994,
+          0,
+          12494
+        ]
+      ]
+    },
+    {
+      "id": "FMA38502",
+      "node": "TRY-FMA38502",
+      "zh": "左指伸肌",
+      "en": "left extensor digitorum",
+      "asset": "59c014f5f8934356c2ad01f84eae8530059ed0926b0c82ff9fe83f74b62effee.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "arm",
+      "bounds": [
+        [
+          222.477004,
+          677.981019,
+          45.312699
+        ],
+        [
+          305.054009,
+          1059.960008,
+          162.529007
+        ]
+      ],
+      "glbSha256": "d045918fa37d712951b4d9c789296190b07dbf4617f6e6265be2fba485bcf34c",
+      "glbBytes": 102300,
+      "gzipSha256": "59c014f5f8934356c2ad01f84eae8530059ed0926b0c82ff9fe83f74b62effee",
+      "gzipBytes": 75360,
+      "triangles": [
+        8376,
+        8464
+      ],
+      "components": 2,
+      "euler": [
+        -16,
+        -16
+      ],
+      "volumeMm3": [
+        29116.252204,
+        28585.024737,
+        28584.662108
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.138884,
+          0,
+          12548
+        ],
+        [
+          1e-06,
+          0.221025,
+          0,
+          12680
+        ]
+      ]
+    },
+    {
+      "id": "FMA43916",
+      "node": "TRY-FMA43916",
+      "zh": "右足背动脉",
+      "en": "right dorsalis pedis artery",
+      "asset": "34885fe17f430be2fc6bced5bbc2ee123de20da72d5bdb3ad0d724e331ec9d3a.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          -92.482872,
+          -23.987601,
+          88.311702
+        ],
+        [
+          -67.783698,
+          7.97549,
+          148.21668
+        ]
+      ],
+      "glbSha256": "94997a2c681acd207a7008c71d78f94ed23407e15afcf1615137b1a2cf238095",
+      "glbBytes": 14172,
+      "gzipSha256": "34885fe17f430be2fc6bced5bbc2ee123de20da72d5bdb3ad0d724e331ec9d3a",
+      "gzipBytes": 10985,
+      "triangles": [
+        1102,
+        1102
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        786.866851,
+        786.866851,
+        778.645095
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.641808,
+          0.673853,
+          0,
+          1655
+        ],
+        [
+          0.616933,
+          0.6723,
+          0,
+          1655
+        ]
+      ],
+      "routeShiftMm": 0.673853,
+      "movedVertices": 139
+    },
+    {
+      "id": "FMA43917",
+      "node": "TRY-FMA43917",
+      "zh": "左足背动脉",
+      "en": "left dorsalis pedis artery",
+      "asset": "c95948ca62fa9f110c78dd88186a061aba89222a815b2a1bb79a592419848b1d.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          67.795403,
+          -23.974147,
+          88.315502
+        ],
+        [
+          92.438869,
+          7.97179,
+          148.194328
+        ]
+      ],
+      "glbSha256": "f71071cc931545bdc6db142c6e0baf1d9f91be1aa92b4e06dde915870a28692f",
+      "glbBytes": 14720,
+      "gzipSha256": "c95948ca62fa9f110c78dd88186a061aba89222a815b2a1bb79a592419848b1d",
+      "gzipBytes": 11309,
+      "triangles": [
+        1148,
+        1148
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        786.353355,
+        786.353355,
+        779.020094
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.632526,
+          0.664794,
+          0,
+          1724
+        ],
+        [
+          0.604668,
+          0.661283,
+          0,
+          1724
+        ]
+      ],
+      "routeShiftMm": 0.664855,
+      "movedVertices": 144
+    },
+    {
+      "id": "FMA45739",
+      "node": "TRY-FMA45739",
+      "zh": "右颈阔肌",
+      "en": "right platysma",
+      "asset": "fac8e2e49f87ec4122ff3a419069e16f67cf99911f8f10076bbb1d6a3dc7abbc.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "neck",
+      "bounds": [
+        [
+          -147.094995,
+          1319.440007,
+          49.7678
+        ],
+        [
+          1.988304,
+          1468.15002,
+          173.535004
+        ]
+      ],
+      "glbSha256": "ad5be0f9c4e36dfcd3d48097cb5f02e65ef959281670651d99f3f2d38b29d0d8",
+      "glbBytes": 210448,
+      "gzipSha256": "fac8e2e49f87ec4122ff3a419069e16f67cf99911f8f10076bbb1d6a3dc7abbc",
+      "gzipBytes": 156902,
+      "triangles": [
+        17364,
+        17480
+      ],
+      "components": 1,
+      "euler": [
+        -20,
+        -20
+      ],
+      "volumeMm3": [
+        40304.56268,
+        37295.152709,
+        37295.234001
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.052009,
+          0,
+          26026
+        ],
+        [
+          0.0,
+          0.053159,
+          0,
+          26200
+        ]
+      ]
+    },
+    {
+      "id": "FMA46635",
+      "node": "TRY-FMA46635",
+      "zh": "右咽下缩肌",
+      "en": "right inferior pharyngeal constrictor",
+      "asset": "2b7f9cb056eb9ddbfbe6b8d0f7f155aaf78db883252e7bcfb05a59554815a20e.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "throat",
+      "bounds": [
+        [
+          -20.145601,
+          1387.082934,
+          86.315304
+        ],
+        [
+          -0.609809,
+          1450.379968,
+          102.753997
+        ]
+      ],
+      "glbSha256": "1eb538491fb81cfdc74ec52ad23007472d9bc0bcccd3737964e302d9e78de5ec",
+      "glbBytes": 112000,
+      "gzipSha256": "2b7f9cb056eb9ddbfbe6b8d0f7f155aaf78db883252e7bcfb05a59554815a20e",
+      "gzipBytes": 83082,
+      "triangles": [
+        9604,
+        9254
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        3175.576455,
+        2993.75511,
+        2933.699356
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.670647,
+          1.036725,
+          0,
+          14408
+        ],
+        [
+          0.449091,
+          1.343345,
+          0,
+          13883
+        ]
+      ]
+    },
+    {
+      "id": "FMA46698",
+      "node": "TRY-FMA46698",
+      "zh": "右颏舌肌",
+      "en": "right genioglossus",
+      "asset": "6195b8683a526874f24ce1f71492d294d7d13d4177fd145d03dc23a73376bf94.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "throat",
+      "bounds": [
+        [
+          -8.58361,
+          1430.448174,
+          117.241003
+        ],
+        [
+          -0.650703,
+          1456.179976,
+          164.541006
+        ]
+      ],
+      "glbSha256": "1b54e28bb9c543b2c6d943265613cc42ecd2cc6f549a246dff5e86cd5faa8ff8",
+      "glbBytes": 97840,
+      "gzipSha256": "6195b8683a526874f24ce1f71492d294d7d13d4177fd145d03dc23a73376bf94",
+      "gzipBytes": 71460,
+      "triangles": [
+        7716,
+        8074
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        4852.395327,
+        4796.276719,
+        4501.109793
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          1.728244,
+          2.745032,
+          48,
+          11576
+        ],
+        [
+          1.705803,
+          3.467498,
+          88,
+          12113
+        ]
+      ]
+    },
+    {
+      "id": "FMA49870",
+      "node": "TRY-FMA49870",
+      "zh": "左眼动脉",
+      "en": "left ophthalmic artery",
+      "asset": "1afbeaed46ecab1a494417e6a6db921ed063e1e51141fd287943d6b35ed9e820.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "orbit",
+      "bounds": [
+        [
+          10.401,
+          1528.890014,
+          110.954002
+        ],
+        [
+          13.6731,
+          1544.37995,
+          165.397003
+        ]
+      ],
+      "glbSha256": "aafc7d864d46738369d287549c7dd387b0f7b8bd99f7a3c88247fd92c47699a3",
+      "glbBytes": 29868,
+      "gzipSha256": "1afbeaed46ecab1a494417e6a6db921ed063e1e51141fd287943d6b35ed9e820",
+      "gzipBytes": 20958,
+      "triangles": [
+        2410,
+        2410
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        109.827262,
+        109.827262,
+        109.670929
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.020667,
+          0.051297,
+          0,
+          3617
+        ],
+        [
+          0.019666,
+          0.051201,
+          0,
+          3617
+        ]
+      ],
+      "routeShiftMm": 0.051298,
+      "movedVertices": 24
+    },
+    {
+      "id": "FMA62506",
+      "node": "TRY-FMA62506",
+      "zh": "右手背静脉网",
+      "en": "dorsal venous network of right hand",
+      "asset": "0246a3eb6ac342980a019d32bbd3c7abccbeb0bc6a69356695e81625095c312d.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "hand",
+      "bounds": [
+        [
+          -289.751828,
+          721.686006,
+          112.121001
+        ],
+        [
+          -229.863003,
+          791.518986,
+          132.726997
+        ]
+      ],
+      "glbSha256": "fd3bb6f5178d291c3a163e46db26ac2f65a413e01a33d93dabf455154134afe5",
+      "glbBytes": 52908,
+      "gzipSha256": "0246a3eb6ac342980a019d32bbd3c7abccbeb0bc6a69356695e81625095c312d",
+      "gzipBytes": 38828,
+      "triangles": [
+        4330,
+        4330
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        1055.088423,
+        1055.088423,
+        1065.087228
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          1.288576,
+          1.479689,
+          0,
+          6497
+        ],
+        [
+          1.382849,
+          1.485604,
+          0,
+          6497
+        ]
+      ],
+      "routeShiftMm": 1.490001,
+      "movedVertices": 410
+    },
+    {
+      "id": "FMA62507",
+      "node": "TRY-FMA62507",
+      "zh": "左手背静脉网",
+      "en": "dorsal venous network of left hand",
+      "asset": "8fff7e22b7e551da8d2fe222db9342ee2632c0e5f0c66d7c8937d5f131b5abd5.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "hand",
+      "bounds": [
+        [
+          229.854003,
+          721.691012,
+          112.121999
+        ],
+        [
+          289.741814,
+          791.512012,
+          132.727996
+        ]
+      ],
+      "glbSha256": "9591811916f58b2cb1e34886fa31bc405e3bbde6a2483f775cec9b1cf52bab2b",
+      "glbBytes": 52592,
+      "gzipSha256": "8fff7e22b7e551da8d2fe222db9342ee2632c0e5f0c66d7c8937d5f131b5abd5",
+      "gzipBytes": 38476,
+      "triangles": [
+        4304,
+        4304
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        1055.345641,
+        1055.345641,
+        1061.923099
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          1.354129,
+          1.471917,
+          0,
+          6458
+        ],
+        [
+          1.417253,
+          1.488696,
+          0,
+          6458
+        ]
+      ],
+      "routeShiftMm": 1.490001,
+      "movedVertices": 399
+    },
+    {
+      "id": "FMA9757",
+      "node": "TRY-FMA9757",
+      "zh": "双侧肋间内肌群",
+      "en": "internal intercostal muscle",
+      "asset": "2d43bee55eb87704a5b15fade208fb1e22867097b1ad57af73b8d88e2c7bcb03.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "thorax",
+      "bounds": [
+        [
+          -132.914007,
+          1018.582821,
+          4.90956
+        ],
+        [
+          132.914007,
+          1313.409328,
+          209.310994
+        ]
+      ],
+      "glbSha256": "5436cfcd40d134b946b8d1848fe02d849ae404a723d0fa90388a52aa38b4ea5a",
+      "glbBytes": 3778412,
+      "gzipSha256": "2d43bee55eb87704a5b15fade208fb1e22867097b1ad57af73b8d88e2c7bcb03",
+      "gzipBytes": 1862537,
+      "triangles": [
+        207134,
+        209884
+      ],
+      "components": 29,
+      "euler": [
+        -36,
+        -36
+      ],
+      "volumeMm3": [
+        130651.992367,
+        118521.919273,
+        117766.629579
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.763656,
+          4.013335,
+          1073,
+          310665
+        ],
+        [
+          0.011677,
+          1.437578,
+          0,
+          314790
+        ]
+      ]
+    },
+    {
+      "id": "FMA9758",
+      "node": "TRY-FMA9758",
+      "zh": "双侧肋间最内肌群",
+      "en": "innermost intercostal muscle",
+      "asset": "d7e4ac83fc5e699b5f8b20e368ea096e938c93f3d7651b4ee2de6ae01ad27d43.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "thorax",
+      "bounds": [
+        [
+          -134.625003,
+          1019.160032,
+          6.30278
+        ],
+        [
+          134.625003,
+          1314.990044,
+          193.372995
+        ]
+      ],
+      "glbSha256": "6a0186ddfa88baf0dad4b447feb748b54bef1fe5537fde6e4200d31b5dfdb395",
+      "glbBytes": 3317940,
+      "gzipSha256": "d7e4ac83fc5e699b5f8b20e368ea096e938c93f3d7651b4ee2de6ae01ad27d43",
+      "gzipBytes": 1632747,
+      "triangles": [
+        183394,
+        184294
+      ],
+      "components": 32,
+      "euler": [
+        -26,
+        -24
+      ],
+      "volumeMm3": [
+        127790.147998,
+        115634.3445,
+        115177.175579
+      ],
+      "selfIntersections": [
+        5,
+        5
+      ],
+      "samples": [
+        [
+          0.046009,
+          3.533479,
+          387,
+          275065
+        ],
+        [
+          0.03973,
+          0.990723,
+          0,
+          276417
+        ]
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "kind": "Clearance",
+      "subject": "FMA13346",
+      "changed": [
+        "FMA13346"
+      ]
+    },
+    {
+      "kind": "Clearance",
+      "subject": "FMA13350",
+      "changed": [
+        "FMA13350"
+      ]
+    },
+    {
+      "kind": "Clearance",
+      "subject": "FMA46635",
+      "changed": [
+        "FMA46635"
+      ]
+    },
+    {
+      "kind": "Clearance",
+      "subject": "FMA46698",
+      "changed": [
+        "FMA46698"
+      ]
+    },
+    {
+      "kind": "Recovery",
+      "subject": "FMA33583",
+      "changed": [
+        "FMA13381",
+        "FMA33583"
+      ]
+    },
+    {
+      "kind": "Recovery",
+      "subject": "FMA45739",
+      "changed": [
+        "FMA45739"
+      ]
+    },
+    {
+      "kind": "Offset",
+      "subject": "FMA49870",
+      "changed": [
+        "FMA49870"
+      ]
+    },
+    {
+      "kind": "Offset",
+      "subject": "FMA43916",
+      "changed": [
+        "FMA43916"
+      ]
+    },
+    {
+      "kind": "Offset",
+      "subject": "FMA43917",
+      "changed": [
+        "FMA43917"
+      ]
+    },
+    {
+      "kind": "ComponentCut",
+      "subject": "FMA9757",
+      "changed": [
+        "FMA9757"
+      ],
+      "components": [
+        {
+          "sourceComponent": 7,
+          "bones": [
+            "FMA7909"
+          ],
+          "before": 7879.66535191047,
+          "after": 7404.093264928131,
+          "euler": [
+            -2,
+            -2
+          ]
+        },
+        {
+          "sourceComponent": 11,
+          "bones": [
+            "FMA8039"
+          ],
+          "before": 7073.4701398324605,
+          "after": 6793.752533316526,
+          "euler": [
+            0,
+            0
+          ]
+        }
+      ],
+      "tubes": {
+        "FMA63822": {
+          "samples": 109562,
+          "before": 14490,
+          "after": 14436,
+          "added": 0
+        },
+        "FMA70839": {
+          "samples": 115075,
+          "before": 4665,
+          "after": 4183,
+          "added": 0
+        }
+      },
+      "sourceMeasure": {
+        "loops": 34,
+        "maxEdgeMm": 0.244433,
+        "estimateMm3": 130644.95792163145
+      }
+    },
+    {
+      "kind": "ComponentCut",
+      "subject": "FMA9758",
+      "changed": [
+        "FMA9758"
+      ],
+      "components": [
+        {
+          "sourceComponent": 16,
+          "bones": [
+            "FMA8532"
+          ],
+          "before": 3295.3786776313773,
+          "after": 2975.163322437986,
+          "euler": [
+            0,
+            2
+          ]
+        }
+      ],
+      "tubes": {
+        "FMA63822": {
+          "samples": 109562,
+          "before": 16588,
+          "after": 16588,
+          "added": 0
+        },
+        "FMA70839": {
+          "samples": 115075,
+          "before": 13438,
+          "after": 13438,
+          "added": 0
+        }
+      },
+      "sourceMeasure": {
+        "loops": 82,
+        "maxEdgeMm": 0.234901,
+        "estimateMm3": 127780.20065646042
+      }
+    },
+    {
+      "kind": "Retreat",
+      "subject": "FMA9758",
+      "changed": [
+        "FMA9758"
+      ],
+      "peer": "FMA9757",
+      "residual": true,
+      "affectedVertices": 5982,
+      "fixedVertices": 45729,
+      "maxShiftMm": 0.092386,
+      "contacts": [
+        113889,
+        111529
+      ],
+      "estimateMm3": [
+        19724.896948,
+        19627.514909
+      ],
+      "outsideMm3": 0.00016682,
+      "selfIntersections": [
+        5,
+        0
+      ],
+      "tested": 292,
+      "preserved": {
+        "FMA63822": 25334,
+        "FMA70839": 20057,
+        "FMA8310": 3054,
+        "FMA8256": 3304,
+        "FMA8202": 3936,
+        "FMA8148": 2075,
+        "FMA8039": 972,
+        "FMA8112": 9,
+        "FMA8531": 899,
+        "FMA8283": 3077,
+        "FMA8229": 3196,
+        "FMA7909": 894,
+        "FMA8070": 57
+      },
+      "tubes": {
+        "FMA63822": {
+          "samples": 109562,
+          "before": 16588,
+          "after": 16588,
+          "added": 0
+        },
+        "FMA70839": {
+          "samples": 115075,
+          "before": 13438,
+          "after": 13438,
+          "added": 0
+        }
+      },
+      "sourceMeasure": {
+        "loops": 82,
+        "maxEdgeMm": 0.234901,
+        "estimateMm3": 127780.20065646042
+      }
+    },
+    {
+      "kind": "Offset",
+      "subject": "FMA3768",
+      "changed": [
+        "FMA3768"
+      ]
+    },
+    {
+      "kind": "Refined",
+      "subject": "FMA14765",
+      "changed": [
+        "FMA14765"
+      ],
+      "lockedVertices": 101,
+      "neighbours": 5,
+      "minNormalDot": 0.997883,
+      "stretch": [
+        0.984679,
+        1.008261
+      ],
+      "volumeRatio": 0.99997876
+    },
+    {
+      "kind": "Refined",
+      "subject": "FMA3736",
+      "changed": [
+        "FMA3736"
+      ],
+      "lockedVertices": 167,
+      "neighbours": 7,
+      "minNormalDot": 0.967436,
+      "stretch": [
+        0.869569,
+        1.00595
+      ],
+      "volumeRatio": 0.99997561
+    },
+    {
+      "kind": "Refined",
+      "subject": "FMA22912",
+      "changed": [
+        "FMA22912"
+      ],
+      "lockedVertices": 283,
+      "neighbours": 7,
+      "minNormalDot": 0.944159,
+      "stretch": [
+        0.866196,
+        1.128611
+      ],
+      "volumeRatio": 0.99912381
+    },
+    {
+      "kind": "Refined",
+      "subject": "FMA22913",
+      "changed": [
+        "FMA22913"
+      ],
+      "lockedVertices": 311,
+      "neighbours": 7,
+      "minNormalDot": 0.959403,
+      "stretch": [
+        0.878438,
+        1.111364
+      ],
+      "volumeRatio": 0.99914236
+    },
+    {
+      "kind": "Partial",
+      "subject": "FMA62506",
+      "changed": [
+        "FMA38501",
+        "FMA62506"
+      ],
+      "overlapMm3": [
+        70.19134,
+        56.007151
+      ],
+      "overlapComponents": [
+        4,
+        3
+      ],
+      "point": [
+        -283.689,
+        726.426,
+        126.632
+      ],
+      "lockedVertices": 458,
+      "boneChecks": [
+        "FMA23130",
+        "FMA24472",
+        "FMA24470",
+        "FMA24468",
+        "FMA24466",
+        "FMA24458",
+        "FMA24457",
+        "FMA24456",
+        "FMA24455",
+        "FMA24454",
+        "FMA24453",
+        "FMA24452",
+        "FMA24451",
+        "FMA24448",
+        "FMA24446",
+        "FMA24437",
+        "FMA23725"
+      ],
+      "veinContacts": 7,
+      "muscleContacts": 1,
+      "sections": {
+        "longest": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "count": 147,
+          "minimum": {
+            "fraction": 0.9615004,
+            "beforeMm2": 7.0869993,
+            "afterMm2": 6.8141528,
+            "positionMm": 725.960194,
+            "contours": 1
+          },
+          "aboveOne": {
+            "fraction": 0.9615004,
+            "beforeMm2": 7.0869993,
+            "afterMm2": 6.8141528,
+            "positionMm": 725.960194,
+            "contours": 1
+          },
+          "split": 0,
+          "lost": 0
+        },
+        "longitudinal": {
+          "axis": [
+            0.069516982,
+            0.955304757,
+            -0.287332927
+          ],
+          "count": 157,
+          "minimum": {
+            "fraction": 0.9568756,
+            "beforeMm2": 6.6130605,
+            "afterMm2": 6.3278762,
+            "positionMm": 637.299782,
+            "contours": 1
+          },
+          "aboveOne": {
+            "fraction": 0.9568756,
+            "beforeMm2": 6.6130605,
+            "afterMm2": 6.3278762,
+            "positionMm": 637.299782,
+            "contours": 1
+          },
+          "split": 0,
+          "lost": 0
+        }
+      }
+    },
+    {
+      "kind": "Partial",
+      "subject": "FMA62507",
+      "changed": [
+        "FMA38502",
+        "FMA62507"
+      ],
+      "overlapMm3": [
+        70.236097,
+        56.025826
+      ],
+      "overlapComponents": [
+        4,
+        3
+      ],
+      "point": [
+        285.134,
+        727.028,
+        126.071
+      ],
+      "lockedVertices": 441,
+      "boneChecks": [
+        "FMA23131",
+        "FMA71916",
+        "FMA71915",
+        "FMA71908",
+        "FMA66791",
+        "FMA24473",
+        "FMA24471",
+        "FMA24469",
+        "FMA24467",
+        "FMA24449",
+        "FMA24447",
+        "FMA24445",
+        "FMA24438",
+        "FMA23944",
+        "FMA23942",
+        "FMA23940",
+        "FMA23938"
+      ],
+      "veinContacts": 7,
+      "muscleContacts": 1,
+      "sections": {
+        "longest": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "count": 147,
+          "minimum": {
+            "fraction": 0.9635916,
+            "beforeMm2": 7.0815053,
+            "afterMm2": 6.8236793,
+            "positionMm": 725.823196,
+            "contours": 1
+          },
+          "aboveOne": {
+            "fraction": 0.9635916,
+            "beforeMm2": 7.0815053,
+            "afterMm2": 6.8236793,
+            "positionMm": 725.823196,
+            "contours": 1
+          },
+          "split": 0,
+          "lost": 0
+        },
+        "longitudinal": {
+          "axis": [
+            -0.069518031,
+            0.955306425,
+            -0.287327128
+          ],
+          "count": 157,
+          "minimum": {
+            "fraction": 0.9593884,
+            "beforeMm2": 6.6012264,
+            "afterMm2": 6.3331399,
+            "positionMm": 637.208913,
+            "contours": 1
+          },
+          "aboveOne": {
+            "fraction": 0.9593884,
+            "beforeMm2": 6.6012264,
+            "afterMm2": 6.3331399,
+            "positionMm": 637.208913,
+            "contours": 1
+          },
+          "split": 0,
+          "lost": 0
+        }
+      }
+    },
+    {
+      "kind": "CoincidentEdge",
+      "subject": "FMA45739",
+      "changed": [
+        "FMA45739"
+      ],
+      "collapsedEdge": [
+        4293,
+        4294
+      ],
+      "zeroAreaFaces": [
+        8620,
+        8622
+      ]
+    },
+    {
+      "kind": "CoincidentEdge",
+      "subject": "FMA22323",
+      "changed": [
+        "FMA22323"
+      ],
+      "collapsedEdge": [
+        45,
+        46
+      ],
+      "zeroAreaFaces": [
+        83,
+        85
+      ]
+    },
+    {
+      "kind": "CoincidentEdge",
+      "subject": "FMA38455",
+      "changed": [
+        "FMA38455"
+      ],
+      "collapsedEdge": [
+        988,
+        989
+      ],
+      "zeroAreaFaces": [
+        2015,
+        2018
+      ]
+    }
+  ]
+}

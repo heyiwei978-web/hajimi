@@ -1,0 +1,437 @@
+{
+  "manifests": {
+    "4.0": "de54a1719bd1595d3a647fabe4f8934ed2d1927b3c6407d9547c7741d85c3bc2",
+    "3.0": "908504ce33f21b90cb3cc5d95e310e78d955b52c1f89722cd9360e455b094156"
+  },
+  "review": "pending",
+  "rules": [
+    {
+      "kind": "clearance",
+      "subject": "FMA13346",
+      "obstacle": "FMA13352",
+      "triangles": 144,
+      "offset": 0.025,
+      "tolerance": 0.0002,
+      "method": "normals"
+    },
+    {
+      "kind": "clearance",
+      "subject": "FMA13350",
+      "obstacle": "FMA13352",
+      "triangles": 256,
+      "offset": 0.035,
+      "tolerance": 0.0002,
+      "method": "normals"
+    },
+    {
+      "kind": "clearance",
+      "subject": "FMA46635",
+      "obstacle": "FMA46613",
+      "triangles": 754,
+      "offset": 0.16,
+      "tolerance": 0.0002,
+      "method": "overlap"
+    },
+    {
+      "kind": "clearance",
+      "subject": "FMA46698",
+      "obstacle": "FMA46321",
+      "triangles": 601,
+      "offset": 0.036,
+      "tolerance": 0.00075,
+      "method": "normals"
+    },
+    {
+      "kind": "recovery",
+      "subject": "FMA33583",
+      "bone": "FMA9209",
+      "neighbor": "FMA13381",
+      "fixed": [
+        "FMA13382"
+      ],
+      "radius": 2.3,
+      "tolerance": 0.00004,
+      "offset": 0.012
+    },
+    {
+      "kind": "recovery",
+      "subject": "FMA45739",
+      "bone": "FMA7486",
+      "neighbor": "",
+      "fixed": [
+        "FMA13322"
+      ],
+      "radius": 1.2,
+      "tolerance": 0.00025,
+      "offset": 0.012
+    },
+    {
+      "kind": "recovery",
+      "subject": "BP3-FMA33585",
+      "bone": "BP3-FMA9165",
+      "neighbor": "BP3-FMA13382",
+      "fixed": [
+        "BP3-FMA13381"
+      ],
+      "radius": 1.8,
+      "tolerance": 0.00025,
+      "offset": 0.012
+    },
+    {
+      "kind": "recovery",
+      "subject": "BP3-FMA33583",
+      "bone": "BP3-FMA9248",
+      "neighbor": "BP3-FMA13382",
+      "fixed": [],
+      "radius": 2.8,
+      "tolerance": 0.00025,
+      "offset": 0.012
+    },
+    {
+      "kind": "recovery",
+      "subject": "BP3-FMA33581",
+      "bone": "BP3-FMA9248",
+      "neighbor": "BP3-FMA13381",
+      "fixed": [],
+      "radius": 1.2,
+      "tolerance": 0.00025,
+      "offset": 0.012
+    },
+    {
+      "kind": "recovery",
+      "subject": "BP3-FMA13383",
+      "bone": "BP3-FMA12525",
+      "neighbor": "",
+      "fixed": [
+        "BP3-FMA13384"
+      ],
+      "radius": 0.35,
+      "tolerance": 0.00025,
+      "offset": 0.012
+    },
+    {
+      "kind": "grazing",
+      "subject": "BP3-FMA33581",
+      "targets": [
+        "BP3-FMA13359"
+      ],
+      "baseline": [
+        20
+      ],
+      "padding": 0.015,
+      "tolerance": 0.0002
+    },
+    {
+      "kind": "paired",
+      "subject": "BP3-FMA33583",
+      "targets": [
+        "BP3-FMA13359"
+      ],
+      "baseline": [
+        64
+      ],
+      "padding": 0.16,
+      "tolerance": 0.0002,
+      "cavity_padding": 0.003,
+      "remaining": 60
+    },
+    {
+      "kind": "grazing",
+      "subject": "BP3-FMA45874",
+      "targets": [
+        "BP3-FMA13377"
+      ],
+      "baseline": [
+        46
+      ],
+      "padding": 0.04,
+      "tolerance": 0.0002
+    },
+    {
+      "kind": "offset",
+      "subject": "FMA49870",
+      "obstacle": "FMA52577",
+      "triangles": 15,
+      "radius": 1.2,
+      "direction": 0,
+      "step": 0.0513
+    },
+    {
+      "kind": "offset",
+      "subject": "FMA43916",
+      "obstacle": "FMA21379",
+      "triangles": 73,
+      "radius": 12,
+      "direction": 1,
+      "step": 0.616,
+      "protect": "FMA69514",
+      "lift": -0.45,
+      "correction": -0.0665328125
+    },
+    {
+      "kind": "offset",
+      "subject": "FMA43917",
+      "obstacle": "FMA21380",
+      "triangles": 71,
+      "radius": 12,
+      "direction": 0,
+      "step": 0.609,
+      "protect": "FMA69515",
+      "lift": 0.45,
+      "correction": -0.0629666748046875
+    },
+    {
+      "kind": "component",
+      "subject": "FMA9757",
+      "targets": [
+        "FMA7909",
+        "FMA8039"
+      ],
+      "baseline": [
+        1660,
+        1353
+      ],
+      "probes": [
+        "FMA63822",
+        "FMA70839"
+      ],
+      "offset": 0.025,
+      "tolerance": 0.00025
+    },
+    {
+      "kind": "component",
+      "subject": "FMA9758",
+      "targets": [
+        "FMA8532"
+      ],
+      "baseline": [
+        773
+      ],
+      "probes": [
+        "FMA63822",
+        "FMA70839"
+      ],
+      "offset": 0.025,
+      "tolerance": 0.00025
+    },
+    {
+      "kind": "retreat",
+      "subject": "FMA9758",
+      "peer": "FMA9757",
+      "expected": 113889,
+      "probes": [
+        "FMA63822",
+        "FMA70839"
+      ],
+      "radius": 0.13,
+      "width": 1.1,
+      "step": 0.095
+    },
+    {
+      "kind": "offset",
+      "subject": "FMA3768",
+      "obstacle": "FMA4720",
+      "triangles": 26,
+      "radius": 8,
+      "direction": 0,
+      "step": 0.28,
+      "protect": "FMA3736",
+      "correction": -0.00581396484375
+    },
+    {
+      "kind": "refined",
+      "subject": "FMA14765",
+      "obstacle": "FMA21388",
+      "triangles": 10,
+      "margin": 1.46,
+      "precision": 1,
+      "radius": 1.45,
+      "plateau": 0.4,
+      "step": 0.04
+    },
+    {
+      "kind": "refined",
+      "subject": "FMA3736",
+      "obstacle": "FMA4720",
+      "triangles": 10,
+      "margin": 2.22,
+      "precision": 1.35,
+      "radius": 2.2,
+      "plateau": 0.85,
+      "step": 0.12,
+      "protect": "FMA3768",
+      "gap": 0.18,
+      "fixed_original": false
+    },
+    {
+      "kind": "refined",
+      "subject": "FMA22912",
+      "obstacle": "FMA22835",
+      "triangles": 28,
+      "margin": 1.17,
+      "precision": 0.7,
+      "radius": 1.15,
+      "plateau": 0.68,
+      "step": 0.138,
+      "slope": 0.4,
+      "fixed_original": false
+    },
+    {
+      "kind": "refined",
+      "subject": "FMA22913",
+      "obstacle": "FMA22837",
+      "triangles": 22,
+      "margin": 1.17,
+      "precision": 0.55,
+      "radius": 1.15,
+      "plateau": 0.68,
+      "step": 0.12,
+      "slope": 0.4,
+      "fixed_original": false
+    },
+    {
+      "kind": "partial",
+      "subject": "FMA62506",
+      "neighbor": "FMA38501",
+      "envelope": "FMA7163",
+      "expected": 627,
+      "selected": 126,
+      "window": [
+        [
+          -293,
+          719,
+          121
+        ],
+        [
+          -279,
+          734,
+          133
+        ]
+      ],
+      "direction": [
+        0.15,
+        -0.3,
+        -1
+      ],
+      "step": 1.49,
+      "radius": 6,
+      "slope": 0.32,
+      "padding": 0.018,
+      "tolerance": 0.0002
+    },
+    {
+      "kind": "partial",
+      "subject": "FMA62507",
+      "neighbor": "FMA38502",
+      "envelope": "FMA7163",
+      "expected": 624,
+      "selected": 129,
+      "window": [
+        [
+          279,
+          719,
+          121
+        ],
+        [
+          293,
+          734,
+          133
+        ]
+      ],
+      "direction": [
+        -0.15,
+        -0.3,
+        -1
+      ],
+      "step": 1.49,
+      "radius": 6,
+      "slope": 0.32,
+      "padding": 0.018,
+      "tolerance": 0.0002
+    },
+    {
+      "kind": "grazing",
+      "subject": "BP3-FMA13377",
+      "targets": [
+        "BP3-FMA13892"
+      ],
+      "baseline": [
+        17
+      ],
+      "padding": 0.005,
+      "tolerance": 0.0001
+    },
+    {
+      "kind": "local",
+      "subject": "BP3-FMA22346",
+      "obstacle": "BP3-FMA13377",
+      "triangles": 263,
+      "regions": 31,
+      "offsets": [
+        0.015,
+        0.012,
+        0.007
+      ],
+      "tolerance": 0.00028
+    },
+    {
+      "kind": "coincident",
+      "subject": "FMA45739",
+      "faces": [
+        8620,
+        8622
+      ]
+    },
+    {
+      "kind": "coincident",
+      "subject": "FMA22323",
+      "faces": [
+        83,
+        85
+      ]
+    },
+    {
+      "kind": "coincident",
+      "subject": "FMA38455",
+      "faces": [
+        2015,
+        2018
+      ]
+    },
+    {
+      "kind": "coincident",
+      "subject": "BP3-FMA49022",
+      "faces": [
+        1899,
+        1907
+      ]
+    }
+  ],
+  "screenOnly": [
+    {
+      "subject": "FMA9757",
+      "bone": "FMA7857",
+      "obstacle": "FMA7909"
+    },
+    {
+      "subject": "FMA9757",
+      "bone": "FMA7882",
+      "obstacle": "FMA7909"
+    },
+    {
+      "subject": "FMA9757",
+      "bone": "FMA7987",
+      "obstacle": "FMA8039"
+    },
+    {
+      "subject": "FMA9757",
+      "bone": "FMA8012",
+      "obstacle": "FMA8039"
+    },
+    {
+      "subject": "FMA9758",
+      "bone": "FMA8534",
+      "obstacle": "FMA8532"
+    }
+  ]
+}

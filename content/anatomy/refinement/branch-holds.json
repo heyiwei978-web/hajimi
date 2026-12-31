@@ -1,0 +1,15 @@
+[
+  {
+    "id": "HOLD-FJ2190",
+    "element": "FJ2190",
+    "source": "FMA44885",
+    "other": "FMA70922",
+    "otherElement": "FJ2192",
+    "leftControl": "FMA51043",
+    "rightControl": "FMA51042",
+    "zh": "FJ2190 · 原名右腓静脉（侧别冲突）",
+    "counts": 4,
+    "review": "pending",
+    "note": "FJ2190 源名为右腓静脉，坐标在左侧大腿。本项仅对照两种来源名称和原坐标，反射只用于离线测距，不改标、不归入左侧穿静脉组。"
+  }
+]

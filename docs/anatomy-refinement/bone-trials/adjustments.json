@@ -1,0 +1,2401 @@
+{
+  "review": "pending",
+  "primary": "e0aa01bc6eb712e2934ed151b09268f6a3c1cbeb9892c28a3e51d0c3e2750e55",
+  "manifest": "de54a1719bd1595d3a647fabe4f8934ed2d1927b3c6407d9547c7741d85c3bc2",
+  "branches": "66e0fb3a5f02334144992aeb2f57b7f146167cf4e9cb3c575af1c1167c49016d",
+  "screen": "a4af340b6895ab1c74d094fbf9b94a140f9a2504f66903afb6eae2ec8aafe0d0",
+  "definition": "c0e24280ce706107d620717aeafe487d2363ffd4b21a86db70f0f239aed8d31e",
+  "branchRoutes": "71a32be9038b97ea117c361c6080b4a25bbf98a7e04db288f286bfe0cf39188e",
+  "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "dataset": "BodyParts3D 4.0",
+  "variants": [
+    {
+      "id": "FMA71564",
+      "node": "TRY-FMA71564-FJ2205-5",
+      "zh": "双侧趾底固有动脉组",
+      "en": "set of plantar digital arteries proper",
+      "asset": "5f8c5b351ef4a1dbee1693773460d05fc5e7a7b26597e3174d1ce06163599cb0.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          -114.937,
+          -72.755501,
+          178.250998
+        ],
+        [
+          -81.413001,
+          -61.234899,
+          235.266998
+        ]
+      ],
+      "glbSha256": "12a21196de13504b8c23ecd2f9902aa71733ad8cdcd63895df6f4bff76a9f3bd",
+      "glbBytes": 12164,
+      "gzipSha256": "5f8c5b351ef4a1dbee1693773460d05fc5e7a7b26597e3174d1ce06163599cb0",
+      "gzipBytes": 9059,
+      "triangles": [
+        934,
+        934
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        90.178352,
+        90.178352,
+        90.178336
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.25968,
+          0.303011,
+          0,
+          1403
+        ],
+        [
+          0.255189,
+          0.294581,
+          0,
+          1403
+        ]
+      ],
+      "routeShiftMm": 0.305002,
+      "movedVertices": 85,
+      "sourceNode": "FMA71564-FJ2205-5",
+      "originalAsset": "3a9150a2e26695314fccbee8408b988cc33e8a630d6e63aee24991625a75665e.glb.gz",
+      "proof": {
+        "principalStretch": [
+          0.8460826,
+          1.1561324
+        ],
+        "minimumCosine": 0.98903,
+        "volumeRatio": 0.999999983,
+        "guards": 2061,
+        "tipVertices": 955,
+        "protectedSites": [
+          "FMA230986",
+          "FMA24507",
+          "FMA24508",
+          "FMA24509",
+          "FMA24510",
+          "FMA24511",
+          "FMA24512",
+          "FMA24513",
+          "FMA24514",
+          "FMA24515",
+          "FMA24516",
+          "FMA32634",
+          "FMA32640",
+          "FMA32642",
+          "FMA32646",
+          "FMA32650",
+          "FMA32652",
+          "FMA32656",
+          "FMA32658",
+          "FMA37461",
+          "FMA37483",
+          "FMA37485",
+          "FMA37717",
+          "FMA44249",
+          "FMA44250",
+          "FMA44499",
+          "FMA44883",
+          "FMA45971",
+          "FMA45973",
+          "FMA46018",
+          "FMA46019",
+          "FMA65016",
+          "FMA70917",
+          "FMA70919",
+          "FMA86034"
+        ],
+        "seeds": 6,
+        "vector": [
+          -0.04051282179523545,
+          -0.9559947405535595,
+          0.29057317031019925
+        ],
+        "balance": {
+          "initialChangeMm3": -0.278424679,
+          "solvedChangeMm3": 0.0
+        },
+        "component": {
+          "principalStretch": [
+            0.8460826,
+            1.1561324
+          ],
+          "minimumCosine": 0.98903,
+          "volumeRatio": 0.999999827,
+          "routeGuard": {
+            "owner": "FMA70821",
+            "side": "right",
+            "distance": 19.715707,
+            "priorPoints": [
+              [
+                -89.244773,
+                -65.237781,
+                195.742656
+              ],
+              [
+                -105.971999,
+                -67.7476,
+                185.613006
+              ]
+            ],
+            "points": [
+              [
+                -89.249314,
+                -65.496518,
+                195.810727
+              ],
+              [
+                -105.971999,
+                -67.7476,
+                185.613006
+              ]
+            ]
+          }
+        }
+      },
+      "rule": {
+        "subject": "FMA71564",
+        "bone": "FMA43253",
+        "hits": 16,
+        "sourceNode": "FMA71564-FJ2205-5",
+        "field": "compact",
+        "radius": 5,
+        "direction": 0,
+        "slope": 0.15,
+        "step": 0.305,
+        "recover": 1,
+        "padding": 0,
+        "region": "足趾",
+        "note": "仅调整与右拇趾近节趾骨接触的 FJ2205 第 5 片。复算同侧趾底总动脉组的间距，保留缺段标记。其余分支及隔离片不动。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9810995/",
+        "review": "pending",
+        "routeGuard": {
+          "owner": "FMA70821",
+          "side": "right",
+          "distance": 19.715707,
+          "weight": 0.652080217
+        }
+      },
+      "before": {
+        "hits": 16,
+        "distance": 0.0,
+        "points": [
+          [
+            -89.385,
+            -64.656,
+            196.207
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.020688,
+        "points": [
+          [
+            -90.199232,
+            -64.538506,
+            197.600463
+          ],
+          [
+            -90.208647,
+            -64.523249,
+            197.59014
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.107579816
+    },
+    {
+      "id": "FMA18909",
+      "node": "TRY-FMA18909-FJ3616-1",
+      "zh": "右臀上静脉",
+      "en": "right superior gluteal vein",
+      "asset": "d795b5feab76404f5de55a655eb305802504201c696f96af784288bbee0cdc7c.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "pelvis",
+      "bounds": [
+        [
+          -67.444399,
+          849.740982,
+          41.789699
+        ],
+        [
+          -23.8507,
+          897.385001,
+          78.742899
+        ]
+      ],
+      "glbSha256": "51555c8861b4d62ea6633f7e939fc4fd120b3f6d56ecea5080f37acf0f3bf2d0",
+      "glbBytes": 4912,
+      "gzipSha256": "d795b5feab76404f5de55a655eb305802504201c696f96af784288bbee0cdc7c",
+      "gzipBytes": 3734,
+      "triangles": [
+        330,
+        330
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        1316.679548,
+        1316.679548,
+        1316.679627
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.147802,
+          0.156502,
+          0,
+          497
+        ],
+        [
+          0.145007,
+          0.157199,
+          0,
+          497
+        ]
+      ],
+      "routeShiftMm": 0.157199,
+      "movedVertices": 22,
+      "sourceNode": "FMA18909-FJ3616-1",
+      "originalAsset": "60bd241144deb50b36a9cf952aac7e07f30b7f377585404edd536c31c4c13537.glb.gz",
+      "proof": {
+        "principalStretch": [
+          0.9148741,
+          1.0661128
+        ],
+        "minimumCosine": 0.9971441,
+        "volumeRatio": 1.00000006,
+        "guards": 56,
+        "tipVertices": 4,
+        "protectedSites": [
+          "FMA14544",
+          "FMA18885"
+        ],
+        "seeds": 7,
+        "vector": [
+          0.5543655122235187,
+          -0.07579280854836262,
+          0.828815014963838
+        ],
+        "balance": {
+          "initialChangeMm3": -2.596202935,
+          "solvedChangeMm3": -0.0
+        },
+        "component": {
+          "principalStretch": [
+            0.9148741,
+            1.0661128
+          ],
+          "minimumCosine": 0.9971441,
+          "volumeRatio": 1.00000006
+        }
+      },
+      "rule": {
+        "subject": "FMA18909",
+        "bone": "FMA16586",
+        "hits": 16,
+        "sourceNode": "FMA18909-FJ3616-1",
+        "field": "graph",
+        "radius": 5,
+        "direction": 1,
+        "slope": 0.1,
+        "step": 0.157199,
+        "recover": 1,
+        "padding": 0,
+        "region": "骨盆",
+        "note": "对照右髋骨及同侧髂内静脉等相邻结构。源面位置与个体变异仍需核实。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31660194/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 16,
+        "distance": 0.0,
+        "points": [
+          [
+            -60.147,
+            869.674,
+            70.086
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.028134,
+        "points": [
+          [
+            -60.286741,
+            870.1253,
+            70.399654
+          ],
+          [
+            -60.304314,
+            870.125467,
+            70.377685
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.092580009
+    },
+    {
+      "id": "FMA77168",
+      "node": "TRY-FMA77168-FJ3541-1",
+      "zh": "骶正中静脉",
+      "en": "median sacral vein",
+      "asset": "a10e67217688294890f8a2dfaf142b136bc807a2b1f8a1f2f86c64482bd71ec5.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "pelvis",
+      "bounds": [
+        [
+          -4.21917,
+          797.105014,
+          12.0689
+        ],
+        [
+          1.04899,
+          929.98898,
+          108.335003
+        ]
+      ],
+      "glbSha256": "0645b89d35d33bb1175e210288bfd86ec45f4bab1fa29927f51685b5cb7bbad8",
+      "glbBytes": 56952,
+      "gzipSha256": "a10e67217688294890f8a2dfaf142b136bc807a2b1f8a1f2f86c64482bd71ec5",
+      "gzipBytes": 42856,
+      "triangles": [
+        4666,
+        4666
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        261.126222,
+        261.126222,
+        261.762856
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.780252,
+          0.891288,
+          0,
+          7001
+        ],
+        [
+          0.665531,
+          0.87488,
+          0,
+          7001
+        ]
+      ],
+      "routeShiftMm": 0.891393,
+      "movedVertices": 324,
+      "sourceNode": "FMA77168-FJ3541-1",
+      "originalAsset": "c270d7ca1d7344d0e57491e74426fe8855145d60e3abddb3131513b9c3d4cd01.glb.gz",
+      "proof": {
+        "principalStretch": [
+          0.8112334,
+          1.1879425
+        ],
+        "minimumCosine": 0.9814832,
+        "volumeRatio": 1.002438032,
+        "guards": 558,
+        "tipVertices": 104,
+        "protectedSites": [
+          "FMA13076",
+          "FMA16037"
+        ],
+        "seeds": 85,
+        "vector": [
+          -0.02280908422213923,
+          -0.9114659215858374,
+          0.41074276556578243
+        ],
+        "component": {
+          "principalStretch": [
+            0.8112334,
+            1.1879425
+          ],
+          "minimumCosine": 0.9814832,
+          "volumeRatio": 1.002438032
+        }
+      },
+      "rule": {
+        "subject": "FMA77168",
+        "bone": "FMA16202",
+        "hits": 88,
+        "sourceNode": "FMA77168-FJ3541-1",
+        "field": "compact",
+        "radius": 10,
+        "direction": 0,
+        "slope": 0.18,
+        "step": 0.891406,
+        "region": "骨盆",
+        "note": "核对骶前静脉丛和骶孔周边。保留原相邻血管关系，未补画任何穿支。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15300413/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 88,
+        "distance": 0.0,
+        "points": [
+          [
+            -3.357,
+            880.363,
+            53.436
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.026758,
+        "points": [
+          [
+            -2.712791,
+            878.137366,
+            49.56756
+          ],
+          [
+            -2.711227,
+            878.161435,
+            49.555975
+          ]
+        ]
+      },
+      "initialOverlapMm3": 6.682470477
+    },
+    {
+      "id": "FMA18903",
+      "node": "TRY-FMA18903-FJ3603-1",
+      "zh": "右髂腰静脉",
+      "en": "right iliolumbar vein",
+      "asset": "0884f1b1e7c11c7d7a06982f7e4cba34bcf4708b444f0d34aedfa5dad7a2082b.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "pelvis",
+      "bounds": [
+        [
+          -128.538996,
+          882.125974,
+          46.836
+        ],
+        [
+          -24.347,
+          960.33603,
+          133.863002
+        ]
+      ],
+      "glbSha256": "9cd9b929c0a830680b38a5ec19cd276d6474d70775ef89a09a04ee11e55aa604",
+      "glbBytes": 128276,
+      "gzipSha256": "0884f1b1e7c11c7d7a06982f7e4cba34bcf4708b444f0d34aedfa5dad7a2082b",
+      "gzipBytes": 93471,
+      "triangles": [
+        10610,
+        10610
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        1080.976512,
+        1080.976512,
+        1080.976509
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.016008,
+          0.048079,
+          0,
+          15917
+        ],
+        [
+          0.016398,
+          0.048079,
+          0,
+          15917
+        ]
+      ],
+      "routeShiftMm": 0.048087,
+      "movedVertices": 242,
+      "sourceNode": "FMA18903-FJ3603-1",
+      "originalAsset": "1ba6144b3d5ddf5ce4a240949c13c8419935cc39d67ecfb74b5ff077d0ed3842.glb.gz",
+      "proof": {
+        "principalStretch": [
+          0.9571078,
+          1.0254366
+        ],
+        "minimumCosine": 0.9948076,
+        "volumeRatio": 0.999999997,
+        "guards": 1169,
+        "tipVertices": 86,
+        "protectedSites": [
+          "FMA14545",
+          "FMA16202"
+        ],
+        "seeds": 6,
+        "vector": [
+          0.6086699474574846,
+          0.5703524938259726,
+          0.5515604480459027
+        ],
+        "balance": {
+          "initialChangeMm3": -0.760183724,
+          "solvedChangeMm3": -0.0
+        },
+        "component": {
+          "principalStretch": [
+            0.9571078,
+            1.0254366
+          ],
+          "minimumCosine": 0.9948076,
+          "volumeRatio": 0.999999997
+        }
+      },
+      "rule": {
+        "subject": "FMA18903",
+        "bone": "FMA16586",
+        "hits": 8,
+        "sourceNode": "FMA18903-FJ3603-1",
+        "field": "graph",
+        "radius": 5,
+        "direction": 1,
+        "slope": 0.1,
+        "step": 0.048098,
+        "recover": 1,
+        "padding": 2,
+        "region": "骨盆",
+        "note": "核对右髂腰静脉与髋骨的局部交会。分支数及汇入关系待核实。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12358370/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 8,
+        "distance": 0.0,
+        "points": [
+          [
+            -71.186,
+            947.635,
+            48.992
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.029179,
+        "points": [
+          [
+            -71.46471,
+            947.92823,
+            49.078448
+          ],
+          [
+            -71.482242,
+            947.911624,
+            49.062069
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.001411813
+    },
+    {
+      "id": "FMA18904",
+      "node": "TRY-FMA18904-FJ3510-1",
+      "zh": "左髂腰静脉",
+      "en": "left iliolumbar vein",
+      "asset": "85f6d0533bc62dad58a67b125a06857c1bac3390f3d58a4a3a3feb4a8986a399.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "pelvis",
+      "bounds": [
+        [
+          13.8454,
+          882.441998,
+          46.8321
+        ],
+        [
+          127.229005,
+          960.328996,
+          133.863002
+        ]
+      ],
+      "glbSha256": "7e947597d200ab7df9500347ab2194d54bd977aabcb9dea100e958210a54134c",
+      "glbBytes": 129260,
+      "gzipSha256": "85f6d0533bc62dad58a67b125a06857c1bac3390f3d58a4a3a3feb4a8986a399",
+      "gzipBytes": 93073,
+      "triangles": [
+        10692,
+        10692
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        1103.803108,
+        1103.803108,
+        1103.803007
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.544015,
+          0.714929,
+          0,
+          16040
+        ],
+        [
+          0.546141,
+          0.715863,
+          0,
+          16040
+        ]
+      ],
+      "routeShiftMm": 0.717156,
+      "movedVertices": 513,
+      "sourceNode": "FMA18904-FJ3510-1",
+      "originalAsset": "bfebb8f0a99c6cb94de5e4e2069a9fc5404ab48f336d41711be8a1716eebb80d.glb.gz",
+      "proof": {
+        "principalStretch": [
+          0.8214002,
+          1.1867839
+        ],
+        "minimumCosine": 0.9812806,
+        "volumeRatio": 0.999999908,
+        "guards": 915,
+        "tipVertices": 99,
+        "protectedSites": [
+          "FMA16587"
+        ],
+        "seeds": 69,
+        "vector": [
+          0.035340565995608,
+          0.4278313113781616,
+          0.9031674337571924
+        ],
+        "balance": {
+          "initialChangeMm3": -15.540121159,
+          "solvedChangeMm3": 0.0
+        },
+        "component": {
+          "principalStretch": [
+            0.8214002,
+            1.1867839
+          ],
+          "minimumCosine": 0.9812806,
+          "volumeRatio": 0.999999908
+        }
+      },
+      "rule": {
+        "subject": "FMA18904",
+        "bone": "FMA16202",
+        "hits": 64,
+        "sourceNode": "FMA18904-FJ3510-1",
+        "field": "compact",
+        "radius": 5,
+        "direction": 0,
+        "slope": 0.18,
+        "step": 0.717143,
+        "recover": 1,
+        "padding": 2,
+        "region": "骨盆",
+        "note": "核对左髂腰静脉与骶骨的局部交会。原有汇入关系保留，分支归属待核实。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18816450/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 64,
+        "distance": 0.0,
+        "points": [
+          [
+            40.791,
+            896.81,
+            61.57
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.014471,
+        "points": [
+          [
+            39.049155,
+            896.595915,
+            61.844533
+          ],
+          [
+            39.048526,
+            896.589223,
+            61.831718
+          ]
+        ]
+      },
+      "initialOverlapMm3": 5.731123527
+    },
+    {
+      "id": "FMA14735",
+      "node": "TRY-FMA14735-FJ3632-3",
+      "zh": "双侧腰动脉组",
+      "en": "lumbar artery",
+      "asset": "ff320be66175606aef9ed113c20f6e2069654d117ab02b3884b78be9fc3e443d.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "abdomen",
+      "bounds": [
+        [
+          3.2961,
+          950.532973,
+          55.013701
+        ],
+        [
+          92.738703,
+          960.596025,
+          123.173997
+        ]
+      ],
+      "glbSha256": "bc1e51c7029ef35b5fc51582be1701070109c1142210092125ba2727d1f394ac",
+      "glbBytes": 36860,
+      "gzipSha256": "ff320be66175606aef9ed113c20f6e2069654d117ab02b3884b78be9fc3e443d",
+      "gzipBytes": 26439,
+      "triangles": [
+        2992,
+        2992
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        199.636275,
+        199.636275,
+        199.635987
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.865154,
+          0.90813,
+          0,
+          4490
+        ],
+        [
+          0.723143,
+          0.834405,
+          0,
+          4490
+        ]
+      ],
+      "routeShiftMm": 0.90813,
+      "movedVertices": 335,
+      "sourceNode": "FMA14735-FJ3632-3",
+      "originalAsset": "2875558e02f63dd39051bb61a103fcc821357182f5b806c12ec8383e0162e242.glb.gz",
+      "proof": {
+        "principalStretch": [
+          0.8396564,
+          1.1496001
+        ],
+        "minimumCosine": 0.9876069,
+        "volumeRatio": 0.999999806,
+        "guards": 3811,
+        "tipVertices": 837,
+        "protectedSites": [
+          "FMA13073",
+          "FMA13295",
+          "FMA13337",
+          "FMA16035",
+          "FMA21387",
+          "FMA4951",
+          "FMA8534",
+          "FMA9757"
+        ],
+        "seeds": 111,
+        "vector": [
+          0.9396653259481713,
+          0.16535854115313936,
+          0.2994755884515838
+        ],
+        "balance": {
+          "initialChangeMm3": -5.150550202,
+          "solvedChangeMm3": 0.0
+        },
+        "component": {
+          "principalStretch": [
+            0.8396564,
+            1.1496001
+          ],
+          "minimumCosine": 0.9876069,
+          "volumeRatio": 0.999998557
+        }
+      },
+      "rule": {
+        "subject": "FMA14735",
+        "bone": "FMA13075",
+        "hits": 69,
+        "sourceNode": "FMA14735-FJ3632-3",
+        "field": "graph",
+        "radius": 5,
+        "direction": 2,
+        "slope": 0.15,
+        "step": 0.908135,
+        "recover": 1,
+        "padding": 2,
+        "region": "腰椎",
+        "note": "仅调整 FJ3632 第 3 片与第 4 腰椎的交会。同组另有椎体交会，节段分支与腰椎的对应关系待核实。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30817735/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 69,
+        "distance": 0.0,
+        "points": [
+          [
+            18.924,
+            954.833,
+            91.228
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.028743,
+        "points": [
+          [
+            19.261044,
+            955.322146,
+            89.539558
+          ],
+          [
+            19.234291,
+            955.314393,
+            89.532463
+          ]
+        ]
+      },
+      "initialOverlapMm3": 6.632367814
+    },
+    {
+      "id": "FMA69490",
+      "node": "TRY-FMA69490",
+      "zh": "右跗外侧动脉",
+      "en": "right lateral tarsal artery",
+      "asset": "de9b3f05bd6f11437b7fdc565a04504dad83f288d026b61400689bcc960353a6.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          -116.696998,
+          -42.772599,
+          92.985563
+        ],
+        [
+          -71.933702,
+          2.07703,
+          101.411998
+        ]
+      ],
+      "glbSha256": "08376ba9f952665cf19b24d9c0150b966905c96537625914cc09239f225df703",
+      "glbBytes": 21352,
+      "gzipSha256": "de9b3f05bd6f11437b7fdc565a04504dad83f288d026b61400689bcc960353a6",
+      "gzipBytes": 16391,
+      "triangles": [
+        1700,
+        1700
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        373.275278,
+        373.275278,
+        373.275274
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.105893,
+          0.188574,
+          0,
+          2552
+        ],
+        [
+          0.107086,
+          0.187368,
+          0,
+          2552
+        ]
+      ],
+      "routeShiftMm": 0.19071,
+      "movedVertices": 128,
+      "proof": {
+        "principalStretch": [
+          0.9004966,
+          1.0995972
+        ],
+        "minimumCosine": 0.9948696,
+        "volumeRatio": 0.999999989,
+        "guards": 476,
+        "tipVertices": 107,
+        "protectedSites": [
+          "FMA22550",
+          "FMA24515",
+          "FMA51144"
+        ],
+        "seeds": 8,
+        "vector": [
+          -0.4198852550054982,
+          0.8855415026582538,
+          -0.19877781490581242
+        ],
+        "balance": {
+          "initialChangeMm3": -2.528093556,
+          "solvedChangeMm3": -0.0
+        }
+      },
+      "rule": {
+        "subject": "FMA69490",
+        "bone": "FMA24482",
+        "hits": 12,
+        "field": "compact",
+        "radius": 4,
+        "direction": 0,
+        "step": 0.190708,
+        "slope": 0.1,
+        "region": "足背",
+        "note": "只针对距骨，另有骰骨交会。需核查跗外侧动脉分支和真实走行。",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK560912/",
+        "review": "pending",
+        "padding": 6,
+        "recover": 1
+      },
+      "before": {
+        "hits": 12,
+        "distance": 0.0,
+        "points": [
+          [
+            -84.887,
+            -6.374,
+            94.99
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.013752,
+        "points": [
+          [
+            -84.304057,
+            -5.854697,
+            95.026467
+          ],
+          [
+            -84.297937,
+            -5.866705,
+            95.029203
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.084389712
+    },
+    {
+      "id": "FMA85097",
+      "node": "TRY-FMA85097",
+      "zh": "左示指掌侧固有静脉",
+      "en": "proper palmar digital vein of left index finger",
+      "asset": "8128266de3656deafd9df3117abbb989d77e18e4b48cccd88f3dd786f9a1a845.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "hand",
+      "bounds": [
+        [
+          274.962008,
+          663.55598,
+          136.609003
+        ],
+        [
+          312.207997,
+          724.177003,
+          185.743004
+        ]
+      ],
+      "glbSha256": "430ceec82653aa28edacb06e729034d29f51f64763233f02a6cd5bea55886f5c",
+      "glbBytes": 17500,
+      "gzipSha256": "8128266de3656deafd9df3117abbb989d77e18e4b48cccd88f3dd786f9a1a845",
+      "gzipBytes": 12864,
+      "triangles": [
+        1378,
+        1378
+      ],
+      "components": 2,
+      "euler": [
+        4,
+        4
+      ],
+      "volumeMm3": [
+        103.70264,
+        103.70264,
+        103.702672
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.267215,
+          0.411084,
+          0,
+          2071
+        ],
+        [
+          0.310633,
+          0.411511,
+          0,
+          2071
+        ]
+      ],
+      "routeShiftMm": 0.411511,
+      "movedVertices": 59,
+      "proof": {
+        "principalStretch": [
+          0.8182064,
+          1.1809833
+        ],
+        "minimumCosine": 0.9835334,
+        "volumeRatio": 1.000000308,
+        "guards": 342,
+        "tipVertices": 130,
+        "protectedSites": [
+          "FMA22778",
+          "FMA22860",
+          "FMA38471",
+          "FMA42399",
+          "FMA42403",
+          "FMA42405",
+          "FMA70801",
+          "FMA71908",
+          "FMA85103"
+        ],
+        "seeds": 16,
+        "vector": [
+          0.8221098438968113,
+          -0.37071529689206156,
+          -0.4320944031322219
+        ],
+        "balance": {
+          "initialChangeMm3": -0.298306362,
+          "solvedChangeMm3": -0.0
+        },
+        "guide": {
+          "parts": [
+            {
+              "faces": 750,
+              "before": 5.227113,
+              "after": 5.227113,
+              "lowerBound": 4.815602
+            },
+            {
+              "faces": 732,
+              "before": 0.54196,
+              "after": 0.54196,
+              "lowerBound": 0.130449
+            }
+          ],
+          "sourceIntersections": 80
+        }
+      },
+      "rule": {
+        "subject": "FMA85097",
+        "bone": "FMA23953",
+        "hits": 39,
+        "field": "compact",
+        "radius": 17,
+        "direction": 1,
+        "step": 0.41152,
+        "slope": 0.18,
+        "guide": "FMA22778",
+        "initial": 0.388226,
+        "weight": 0.55,
+        "region": "示指",
+        "note": "只处理远节指骨邻近区域，保留其余分支交会，静脉分组仍待核查。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2237308/",
+        "review": "pending",
+        "recover": 1
+      },
+      "before": {
+        "hits": 39,
+        "distance": 0.0,
+        "points": [
+          [
+            310.199,
+            673.101,
+            173.525
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.016146,
+        "points": [
+          [
+            310.0291,
+            673.598204,
+            172.237839
+          ],
+          [
+            310.013521,
+            673.599825,
+            172.241759
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.282820257
+    },
+    {
+      "id": "FMA85096",
+      "node": "TRY-FMA85096",
+      "zh": "右示指掌侧固有静脉",
+      "en": "proper palmar digital vein of right index finger",
+      "asset": "4e65fef7cd6feea540f3d08a07399e70f4d0eef93eddb14b58cb7aba16122398.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "hand",
+      "bounds": [
+        [
+          -312.204987,
+          663.538992,
+          136.535004
+        ],
+        [
+          -274.964005,
+          724.157989,
+          185.747996
+        ]
+      ],
+      "glbSha256": "551108b085f90ebf24e9db51a41251df6f964853a6174de6b1a3900aeb0ab828",
+      "glbBytes": 17696,
+      "gzipSha256": "4e65fef7cd6feea540f3d08a07399e70f4d0eef93eddb14b58cb7aba16122398",
+      "gzipBytes": 13049,
+      "triangles": [
+        1394,
+        1394
+      ],
+      "components": 2,
+      "euler": [
+        4,
+        4
+      ],
+      "volumeMm3": [
+        104.109397,
+        104.109397,
+        104.109422
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.31856,
+          0.419821,
+          0,
+          2095
+        ],
+        [
+          0.301779,
+          0.422681,
+          0,
+          2095
+        ]
+      ],
+      "routeShiftMm": 0.424566,
+      "movedVertices": 48,
+      "proof": {
+        "principalStretch": [
+          0.8205728,
+          1.1836672
+        ],
+        "minimumCosine": 0.982488,
+        "volumeRatio": 1.000000239,
+        "guards": 376,
+        "tipVertices": 129,
+        "protectedSites": [
+          "FMA22777",
+          "FMA22858",
+          "FMA24452",
+          "FMA38470",
+          "FMA42398",
+          "FMA42402",
+          "FMA42404",
+          "FMA70801"
+        ],
+        "seeds": 18,
+        "vector": [
+          -0.8297224760357258,
+          -0.4246331318304399,
+          -0.3622807145198553
+        ],
+        "balance": {
+          "initialChangeMm3": -0.340925653,
+          "solvedChangeMm3": -0.0
+        },
+        "guide": {
+          "parts": [
+            {
+              "faces": 742,
+              "before": 5.157071,
+              "after": 5.157071,
+              "lowerBound": 4.732504
+            },
+            {
+              "faces": 726,
+              "before": 0.523682,
+              "after": 0.523682,
+              "lowerBound": 0.099115
+            }
+          ],
+          "sourceIntersections": 74
+        }
+      },
+      "rule": {
+        "subject": "FMA85096",
+        "bone": "FMA24460",
+        "hits": 37,
+        "field": "graph",
+        "radius": 10,
+        "direction": 0,
+        "step": 0.424548,
+        "slope": 0.18,
+        "guide": "FMA22777",
+        "initial": 0.400517,
+        "weight": 0.28,
+        "region": "示指",
+        "note": "只处理远节指骨邻近区域，保留其余分支交会，静脉分组仍待核查。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2237308/",
+        "review": "pending",
+        "recover": 1,
+        "guard_band": true
+      },
+      "before": {
+        "hits": 37,
+        "distance": 0.0,
+        "points": [
+          [
+            -309.954,
+            674.073,
+            172.283
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.02154,
+        "points": [
+          [
+            -310.08695,
+            673.332474,
+            172.483053
+          ],
+          [
+            -310.066482,
+            673.335172,
+            172.489198
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.261616511
+    },
+    {
+      "id": "FMA43932",
+      "node": "TRY-FMA43932",
+      "zh": "左足底外侧动脉",
+      "en": "left lateral plantar artery",
+      "asset": "1fef66450503174addcf1e74ab403e81a4417c423f1f682b84b758eb951fe6db.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          66.854097,
+          -59.858501,
+          85.583203
+        ],
+        [
+          113.586001,
+          -39.363299,
+          103.266001
+        ]
+      ],
+      "glbSha256": "2d2d2a993d82624c355ff5398cf0787147aa3155ed48376f788e72c02752477c",
+      "glbBytes": 11748,
+      "gzipSha256": "1fef66450503174addcf1e74ab403e81a4417c423f1f682b84b758eb951fe6db",
+      "gzipBytes": 8823,
+      "triangles": [
+        900,
+        900
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        131.393056,
+        131.393056,
+        130.455463
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.122594,
+          0.147659,
+          0,
+          1352
+        ],
+        [
+          0.117812,
+          0.145074,
+          0,
+          1352
+        ]
+      ],
+      "routeShiftMm": 0.147807,
+      "movedVertices": 57,
+      "proof": {
+        "principalStretch": [
+          0.8390831,
+          1.154219
+        ],
+        "minimumCosine": 0.9855521,
+        "volumeRatio": 0.992864216,
+        "guards": 325,
+        "tipVertices": 113,
+        "protectedSites": [
+          "FMA22553",
+          "FMA24516",
+          "FMA37466",
+          "FMA37472",
+          "FMA44339",
+          "FMA44499",
+          "FMA44884",
+          "FMA65015",
+          "FMA65017",
+          "FMA86035"
+        ],
+        "seeds": 12,
+        "vector": [
+          -0.12287010917273952,
+          -0.9882658373469194,
+          0.0907390269116405
+        ],
+        "balance": {
+          "initialChangeMm3": -2.343943093,
+          "solvedChangeMm3": -0.937577237
+        }
+      },
+      "rule": {
+        "subject": "FMA43932",
+        "bone": "FMA24529",
+        "hits": 20,
+        "field": "graph",
+        "radius": 4,
+        "direction": 2,
+        "step": 0.147807,
+        "slope": 0.16,
+        "region": "足底",
+        "note": "骰骨旁表面间距供复核，未指定新的分支或止点。",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK560912/",
+        "review": "pending",
+        "padding": 2,
+        "recover": 0.6
+      },
+      "before": {
+        "hits": 20,
+        "distance": 0.0,
+        "points": [
+          [
+            94.675,
+            -51.246,
+            94.159
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.017993,
+        "points": [
+          [
+            94.046908,
+            -51.245964,
+            93.512615
+          ],
+          [
+            94.048947,
+            -51.228122,
+            93.511511
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.096086037
+    },
+    {
+      "id": "FMA69491",
+      "node": "TRY-FMA69491",
+      "zh": "左跗外侧动脉",
+      "en": "left lateral tarsal artery",
+      "asset": "d30446afe63b6e8e1a9c3c4ab1a9fb4615d18cf586e8864df81eca194397cdc6.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          71.936801,
+          -42.768601,
+          93.001202
+        ],
+        [
+          116.696,
+          2.0834,
+          101.414002
+        ]
+      ],
+      "glbSha256": "ef3dbd10e5d9bc097f3c3214551b362be4e9e6e6670d5a524c94ac2206573458",
+      "glbBytes": 20244,
+      "gzipSha256": "d30446afe63b6e8e1a9c3c4ab1a9fb4615d18cf586e8864df81eca194397cdc6",
+      "gzipBytes": 15575,
+      "triangles": [
+        1608,
+        1608
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        372.264556,
+        372.264556,
+        371.28742
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.026929,
+          0.081521,
+          0,
+          2414
+        ],
+        [
+          0.025975,
+          0.081347,
+          0,
+          2414
+        ]
+      ],
+      "routeShiftMm": 0.081831,
+      "movedVertices": 16,
+      "proof": {
+        "principalStretch": [
+          0.9150976,
+          1.0506713
+        ],
+        "minimumCosine": 0.995421,
+        "volumeRatio": 0.997375157,
+        "guards": 468,
+        "tipVertices": 96,
+        "protectedSites": [
+          "FMA22551",
+          "FMA24516",
+          "FMA51145"
+        ],
+        "seeds": 6,
+        "vector": [
+          0.4651429059818479,
+          0.8556398206650283,
+          -0.22698584605010105
+        ],
+        "balance": {
+          "initialChangeMm3": -1.302850703,
+          "solvedChangeMm3": -0.977138027
+        }
+      },
+      "rule": {
+        "subject": "FMA69491",
+        "bone": "FMA24483",
+        "hits": 12,
+        "field": "compact",
+        "radius": 2.5,
+        "direction": 2,
+        "step": 0.081829,
+        "slope": 0.1,
+        "region": "足背",
+        "note": "只针对距骨，另有骰骨交会。需核查跗外侧动脉分支和真实走行。",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK560912/",
+        "review": "pending",
+        "padding": 2,
+        "recover": 0.25
+      },
+      "before": {
+        "hits": 12,
+        "distance": 0.0,
+        "points": [
+          [
+            84.009,
+            -5.71,
+            95.465
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.023285,
+        "points": [
+          [
+            83.913072,
+            -5.771744,
+            94.93725
+          ],
+          [
+            83.902131,
+            -5.791575,
+            94.942657
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.026413591
+    },
+    {
+      "id": "FMA3958",
+      "node": "TRY-FMA3958",
+      "zh": "右椎动脉",
+      "en": "right vertebral artery",
+      "asset": "19d4910a7167baad8d73baee13f9c6a4e3da5644889b7f6cf0ff12a0a8fd92a0.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "neck",
+      "bounds": [
+        [
+          -33.665098,
+          1398.409963,
+          58.5749
+        ],
+        [
+          0.384026,
+          1506.039977,
+          86.871199
+        ]
+      ],
+      "glbSha256": "5b6af609f62127c73f904c660332c429394b5a9cf2f231cc9ac086c6ecc994f1",
+      "glbBytes": 10544,
+      "gzipSha256": "19d4910a7167baad8d73baee13f9c6a4e3da5644889b7f6cf0ff12a0a8fd92a0",
+      "gzipBytes": 7890,
+      "triangles": [
+        800,
+        800
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        841.854859,
+        841.854859,
+        837.32027
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.040349,
+          0.109988,
+          0,
+          1202
+        ],
+        [
+          0.036933,
+          0.107046,
+          0,
+          1202
+        ]
+      ],
+      "routeShiftMm": 0.109989,
+      "movedVertices": 9,
+      "proof": {
+        "principalStretch": [
+          0.900179,
+          1.0432057
+        ],
+        "minimumCosine": 0.9948646,
+        "volumeRatio": 0.994613574,
+        "guards": 200,
+        "tipVertices": 22,
+        "protectedSites": [
+          "FMA12522",
+          "FMA13897",
+          "FMA22757",
+          "FMA46317",
+          "FMA71442",
+          "FMA71443"
+        ],
+        "seeds": 5,
+        "vector": [
+          -0.9511754142621138,
+          -0.23219840129024055,
+          -0.20334510995239685
+        ],
+        "balance": {
+          "initialChangeMm3": -6.046689078,
+          "solvedChangeMm3": -4.535016809
+        }
+      },
+      "rule": {
+        "subject": "FMA3958",
+        "bone": "FMA12521",
+        "hits": 6,
+        "field": "graph",
+        "radius": 2.5,
+        "direction": 2,
+        "step": 0.109996,
+        "slope": 0.1,
+        "region": "颈段",
+        "note": "仅复核 C3 横突孔附近间隙。其余颈椎和枕骨交会仍在，走行与骨孔待核。",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK27430/",
+        "review": "pending",
+        "padding": 5,
+        "recover": 0.25
+      },
+      "before": {
+        "hits": 6,
+        "distance": 0.0,
+        "points": [
+          [
+            -16.817,
+            1437.695,
+            76.675
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.015985,
+        "points": [
+          [
+            -16.853287,
+            1437.6742,
+            76.589599
+          ],
+          [
+            -16.83823,
+            1437.677981,
+            76.593407
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.008429169
+    },
+    {
+      "id": "FMA43898",
+      "node": "TRY-FMA43898",
+      "zh": "右胫后动脉",
+      "en": "right posterior tibial artery",
+      "asset": "fb0e06820ae8fc252b857719c1c6449a37cca81b7bd92a9d5f1d449bca36fca5.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          -91.1327,
+          -41.331299,
+          50.3475
+        ],
+        [
+          -44.478402,
+          289.766014,
+          86.775199
+        ]
+      ],
+      "glbSha256": "7afdd4deae80987f04b4f0c0b69c1ae0ec289f614ceb94d97fe47031028bf6d0",
+      "glbBytes": 158516,
+      "gzipSha256": "fb0e06820ae8fc252b857719c1c6449a37cca81b7bd92a9d5f1d449bca36fca5",
+      "gzipBytes": 118676,
+      "triangles": [
+        13130,
+        13130
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        5050.959127,
+        5050.959127,
+        5046.603736
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.746876,
+          0.794431,
+          0,
+          19697
+        ],
+        [
+          0.704449,
+          0.794354,
+          0,
+          19697
+        ]
+      ],
+      "routeShiftMm": 0.794431,
+      "movedVertices": 966,
+      "proof": {
+        "principalStretch": [
+          0.8945234,
+          1.1043152
+        ],
+        "minimumCosine": 0.9945358,
+        "volumeRatio": 0.99913771,
+        "guards": 1154,
+        "tipVertices": 109,
+        "protectedSites": [
+          "FMA22558",
+          "FMA22560",
+          "FMA24477",
+          "FMA24497",
+          "FMA258847",
+          "FMA44338",
+          "FMA65014",
+          "FMA65016",
+          "FMA65018"
+        ],
+        "seeds": 146,
+        "vector": [
+          0.4025503371676239,
+          0.5513868005847709,
+          -0.73070228012996
+        ]
+      },
+      "rule": {
+        "subject": "FMA43898",
+        "bone": "FMA24482",
+        "hits": 81,
+        "field": "compact",
+        "radius": 12,
+        "direction": 0,
+        "step": 0.79443,
+        "slope": 0.1,
+        "region": "踝内侧",
+        "note": "踝管附近只做局部避骨，注意核对同侧神经和伴行静脉。",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 81,
+        "distance": 0.0,
+        "points": [
+          [
+            -55.479,
+            -10.074,
+            60.973
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.023527,
+        "points": [
+          [
+            -54.306004,
+            -10.280361,
+            61.384607
+          ],
+          [
+            -54.317431,
+            -10.292887,
+            61.400918
+          ]
+        ]
+      },
+      "initialOverlapMm3": 4.490332253
+    },
+    {
+      "id": "FMA43899",
+      "node": "TRY-FMA43899",
+      "zh": "左胫后动脉",
+      "en": "left posterior tibial artery",
+      "asset": "ee3d19401df6bf906e03104cfbc8b2096f94ddb8283dfdcf70ea6ff2b581ad8d.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          44.474799,
+          -41.340198,
+          50.349399
+        ],
+        [
+          91.131397,
+          289.765,
+          86.769499
+        ]
+      ],
+      "glbSha256": "4260667d37ad12471017342f9f7301ab4134d0929c7b92cf885f802baf4269e8",
+      "glbBytes": 159568,
+      "gzipSha256": "ee3d19401df6bf906e03104cfbc8b2096f94ddb8283dfdcf70ea6ff2b581ad8d",
+      "gzipBytes": 118562,
+      "triangles": [
+        13218,
+        13218
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        5049.195414,
+        5049.195414,
+        5044.531111
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.733398,
+          0.778967,
+          0,
+          19829
+        ],
+        [
+          0.690677,
+          0.778805,
+          0,
+          19829
+        ]
+      ],
+      "routeShiftMm": 0.778968,
+      "movedVertices": 1022,
+      "proof": {
+        "principalStretch": [
+          0.8980788,
+          1.1014292
+        ],
+        "minimumCosine": 0.9944936,
+        "volumeRatio": 0.999076228,
+        "guards": 1229,
+        "tipVertices": 127,
+        "protectedSites": [
+          "FMA22559",
+          "FMA22561",
+          "FMA24478",
+          "FMA24498",
+          "FMA264844",
+          "FMA44339",
+          "FMA65015",
+          "FMA65017",
+          "FMA65019"
+        ],
+        "seeds": 133,
+        "vector": [
+          -0.3813559389851836,
+          0.4755934744620422,
+          -0.7927032829816284
+        ]
+      },
+      "rule": {
+        "subject": "FMA43899",
+        "bone": "FMA24483",
+        "hits": 74,
+        "field": "compact",
+        "radius": 12,
+        "direction": 1,
+        "step": 0.778968,
+        "slope": 0.1,
+        "region": "踝内侧",
+        "note": "踝管附近只做局部避骨，注意核对同侧神经和伴行静脉。",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK536981/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 74,
+        "distance": 0.0,
+        "points": [
+          [
+            53.525,
+            -9.688,
+            62.313
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.023602,
+        "points": [
+          [
+            54.266657,
+            -10.234355,
+            61.458345
+          ],
+          [
+            54.275593,
+            -10.246359,
+            61.476596
+          ]
+        ]
+      },
+      "initialOverlapMm3": 4.26938403
+    },
+    {
+      "id": "FMA22733",
+      "node": "TRY-FMA22733",
+      "zh": "右桡动脉",
+      "en": "right radial artery",
+      "asset": "a3dceb312d00f953afae3083eb4a897faff7b26d3fece59021d13a1c6b373ad4.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "arm",
+      "bounds": [
+        [
+          -279.513001,
+          791.181982,
+          83.151497
+        ],
+        [
+          -213.611007,
+          1024.449944,
+          127.122998
+        ]
+      ],
+      "glbSha256": "60f7fa16d536da21a42bc4201e3f62925ac09350233136264cd6b5ef65de1d1a",
+      "glbBytes": 90612,
+      "gzipSha256": "a3dceb312d00f953afae3083eb4a897faff7b26d3fece59021d13a1c6b373ad4",
+      "gzipBytes": 66601,
+      "triangles": [
+        7472,
+        7472
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        1994.763289,
+        1994.763289,
+        1993.962467
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.001113,
+          0.07043,
+          0,
+          11210
+        ],
+        [
+          0.001094,
+          0.069704,
+          0,
+          11210
+        ]
+      ],
+      "routeShiftMm": 0.070445,
+      "movedVertices": 38,
+      "proof": {
+        "principalStretch": [
+          0.9245422,
+          1.0266209
+        ],
+        "minimumCosine": 0.9950373,
+        "volumeRatio": 0.999598538,
+        "guards": 1229,
+        "tipVertices": 152,
+        "protectedSites": [
+          "FMA13325",
+          "FMA22912",
+          "FMA22920",
+          "FMA37668",
+          "FMA37686",
+          "FMA38454",
+          "FMA38482",
+          "FMA38486",
+          "FMA38495",
+          "FMA38498",
+          "FMA38513",
+          "FMA38522",
+          "FMA38560",
+          "FMA38562",
+          "FMA7163"
+        ],
+        "seeds": 7,
+        "vector": [
+          -0.2108809041622067,
+          0.4134304006704939,
+          -0.8857790627809878
+        ]
+      },
+      "rule": {
+        "subject": "FMA22733",
+        "bone": "FMA24443",
+        "hits": 9,
+        "field": "graph",
+        "radius": 2.5,
+        "direction": 2,
+        "step": 0.070437,
+        "slope": 0.1,
+        "region": "腕部",
+        "note": "大多角骨邻近试验。与桡骨处仍有独立交会，须另核查。",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK546583/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 9,
+        "distance": 0.0,
+        "points": [
+          [
+            -277.512,
+            800.67,
+            123.06
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.022948,
+        "points": [
+          [
+            -277.365169,
+            800.636541,
+            122.948045
+          ],
+          [
+            -277.359989,
+            800.626756,
+            122.968146
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.002416615
+    },
+    {
+      "id": "FMA43931",
+      "node": "TRY-FMA43931",
+      "zh": "右足底外侧动脉",
+      "en": "right lateral plantar artery",
+      "asset": "513e4b4403de03601aa56989f402b2d1f8add7e3a8c47401c6a646ec544c86e0.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "leg",
+      "bounds": [
+        [
+          -113.589004,
+          -59.864499,
+          85.585199
+        ],
+        [
+          -66.8642,
+          -39.343901,
+          103.266001
+        ]
+      ],
+      "glbSha256": "f6a1ecf3ae92040875c3bfa6c6cbdd512db9b917d525679427f80267ea701eea",
+      "glbBytes": 12180,
+      "gzipSha256": "513e4b4403de03601aa56989f402b2d1f8add7e3a8c47401c6a646ec544c86e0",
+      "gzipBytes": 9116,
+      "triangles": [
+        936,
+        936
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        131.530353,
+        131.530353,
+        131.108779
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.032973,
+          0.051446,
+          0,
+          1406
+        ],
+        [
+          0.031227,
+          0.051425,
+          0,
+          1406
+        ]
+      ],
+      "routeShiftMm": 0.051595,
+      "movedVertices": 22,
+      "proof": {
+        "principalStretch": [
+          0.9290489,
+          1.0315355
+        ],
+        "minimumCosine": 0.9951712,
+        "volumeRatio": 0.996794854,
+        "guards": 327,
+        "tipVertices": 118,
+        "protectedSites": [
+          "FMA22552",
+          "FMA24515",
+          "FMA37465",
+          "FMA37471",
+          "FMA44338",
+          "FMA44499",
+          "FMA44883",
+          "FMA65014",
+          "FMA65016",
+          "FMA86034"
+        ],
+        "seeds": 7,
+        "vector": [
+          0.2130568729119672,
+          -0.9758674728540765,
+          0.04784813821218176
+        ]
+      },
+      "rule": {
+        "subject": "FMA43931",
+        "bone": "FMA24528",
+        "hits": 10,
+        "field": "compact",
+        "radius": 2.5,
+        "direction": 1,
+        "step": 0.051598,
+        "slope": 0.1,
+        "region": "足底",
+        "note": "骰骨旁表面间距供复核，未指定新的分支或止点。",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK560912/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 10,
+        "distance": 0.0,
+        "points": [
+          [
+            -93.358,
+            -51.058,
+            93.489
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.0216,
+        "points": [
+          [
+            -93.168663,
+            -51.067468,
+            93.088391
+          ],
+          [
+            -93.171336,
+            -51.046036,
+            93.088116
+          ]
+        ]
+      },
+      "initialOverlapMm3": 0.000869526
+    },
+    {
+      "id": "FMA5011",
+      "node": "TRY-FMA5011",
+      "zh": "副半奇静脉",
+      "en": "accessory hemiazygos vein",
+      "asset": "08ff00b8a30008f85e278afed3410f92a7df8a7cd88f24047abe68d3a721083d.glb.gz",
+      "layer": "vessel",
+      "review": "pending",
+      "region": "thorax",
+      "bounds": [
+        [
+          -14.9005,
+          1199.07999,
+          42.876899
+        ],
+        [
+          31.911999,
+          1327.739954,
+          131.814003
+        ]
+      ],
+      "glbSha256": "45f1ae350ff1bf0b36ce6874b4af8b3727279c6d86bec19ddc0b8a4ac73786e3",
+      "glbBytes": 55332,
+      "gzipSha256": "08ff00b8a30008f85e278afed3410f92a7df8a7cd88f24047abe68d3a721083d",
+      "gzipBytes": 41664,
+      "triangles": [
+        4532,
+        4532
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        1617.000863,
+        1617.000863,
+        1616.589311
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.004901,
+          0.02966,
+          0,
+          6800
+        ],
+        [
+          0.003828,
+          0.029433,
+          0,
+          6800
+        ]
+      ],
+      "routeShiftMm": 0.029662,
+      "movedVertices": 43,
+      "proof": {
+        "principalStretch": [
+          0.9812273,
+          1.0093606
+        ],
+        "minimumCosine": 0.9972642,
+        "volumeRatio": 0.999745484,
+        "guards": 974,
+        "tipVertices": 68,
+        "protectedSites": [
+          "FMA13347",
+          "FMA13350",
+          "FMA13351",
+          "FMA3768",
+          "FMA4694",
+          "FMA4720",
+          "FMA7486",
+          "FMA8093",
+          "FMA8256"
+        ],
+        "seeds": 5,
+        "vector": [
+          -0.616504958024265,
+          -0.19775937070438518,
+          0.7621107977388226
+        ]
+      },
+      "rule": {
+        "subject": "FMA5011",
+        "bone": "FMA8202",
+        "hits": 10,
+        "field": "graph",
+        "radius": 4,
+        "direction": 1,
+        "step": 0.029667,
+        "slope": 0.1,
+        "region": "胸段",
+        "note": "仅针对左第六肋。沿锁骨及椎体仍有可疑交会，源段归属和走行待核。",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK554430/",
+        "review": "pending"
+      },
+      "before": {
+        "hits": 10,
+        "distance": 0.0,
+        "points": [
+          [
+            15.91,
+            1255.373,
+            46.198
+          ]
+        ]
+      },
+      "after": {
+        "hits": 0,
+        "distance": 0.023181,
+        "points": [
+          [
+            15.882736,
+            1255.335149,
+            46.203544
+          ],
+          [
+            15.897799,
+            1255.33998,
+            46.1866
+          ]
+        ]
+      },
+      "initialOverlapMm3": 3.4844e-05
+    }
+  ]
+}

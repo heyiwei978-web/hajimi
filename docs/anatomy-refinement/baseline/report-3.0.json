@@ -1,0 +1,1671 @@
+{
+  "metrics": {
+    "肌肉-肌肉": {
+      "tested": 5778,
+      "source": 245,
+      "baseline": 46,
+      "candidate": 41,
+      "sourceFaces": 501410,
+      "baselineFaces": 148676,
+      "candidateFaces": 148269
+    },
+    "肌肉-骨骼": {
+      "tested": 8856,
+      "source": 527,
+      "baseline": 34,
+      "candidate": 34,
+      "sourceFaces": 199942,
+      "baselineFaces": 22540,
+      "candidateFaces": 22540
+    },
+    "肌肉-血管神经": {
+      "tested": 216,
+      "source": 0,
+      "baseline": 0,
+      "candidate": 0,
+      "sourceFaces": 0,
+      "baselineFaces": 0,
+      "candidateFaces": 0
+    },
+    "管-管": {
+      "tested": 1,
+      "source": 0,
+      "baseline": 0,
+      "candidate": 0,
+      "sourceFaces": 0,
+      "baselineFaces": 0,
+      "candidateFaces": 0
+    }
+  },
+  "repairs": [
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA33581",
+      "category": "肌肉-肌肉",
+      "source": 481,
+      "baseline": 20,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.003621,
+      "points": [
+        [
+          -0.185285,
+          1086.017214,
+          15.934046
+        ],
+        [
+          -0.188747,
+          1086.017132,
+          15.932987
+        ]
+      ],
+      "subject": "BP3-FMA33581",
+      "obstacle": "BP3-FMA13359",
+      "method": "Grazing",
+      "beforePoint": [
+        -0.08,
+        1085.987,
+        15.736
+      ]
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA33583",
+      "category": "肌肉-肌肉",
+      "source": 7512,
+      "baseline": 64,
+      "review": "pending",
+      "hits": 0,
+      "distance": 2e-05,
+      "points": [
+        [
+          -0.081524,
+          1072.420324,
+          18.990894
+        ],
+        [
+          -0.081529,
+          1072.420305,
+          18.990889
+        ]
+      ],
+      "subject": "BP3-FMA33583",
+      "obstacle": "BP3-FMA13359",
+      "method": "PairedGrazing",
+      "beforePoint": [
+        0.35,
+        1081.909,
+        17.246
+      ]
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA13892",
+      "category": "肌肉-肌肉",
+      "source": 40329,
+      "baseline": 17,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.000867,
+      "points": [
+        [
+          -8.899254,
+          972.547531,
+          182.745084
+        ],
+        [
+          -8.898936,
+          972.548321,
+          182.745244
+        ]
+      ],
+      "subject": "BP3-FMA13377",
+      "obstacle": "BP3-FMA13892",
+      "method": "Grazing",
+      "beforePoint": [
+        -8.77,
+        976.813,
+        184.244
+      ],
+      "overlapMm3": [
+        6e-06,
+        0.0
+      ]
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA22346",
+      "category": "肌肉-肌肉",
+      "source": 2662,
+      "baseline": 263,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.00037,
+      "points": [
+        [
+          -4.288155,
+          862.184237,
+          163.203648
+        ],
+        [
+          -4.287849,
+          862.184193,
+          163.203443
+        ]
+      ],
+      "subject": "BP3-FMA22346",
+      "obstacle": "BP3-FMA13377",
+      "method": "LocalClearance",
+      "beforePoint": [
+        -13.59,
+        813.372,
+        149.789
+      ],
+      "overlapMm3": [
+        0.000794,
+        0.0
+      ]
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA45874",
+      "category": "肌肉-肌肉",
+      "source": 544,
+      "baseline": 46,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.000406,
+      "points": [
+        [
+          -55.99998,
+          1134.945361,
+          203.91301
+        ],
+        [
+          -56.000002,
+          1134.945298,
+          203.91261
+        ]
+      ],
+      "subject": "BP3-FMA45874",
+      "obstacle": "BP3-FMA13377",
+      "method": "Grazing",
+      "beforePoint": [
+        -56.458,
+        1134.462,
+        203.496
+      ],
+      "overlapMm3": [
+        0.002444,
+        0.0
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA13358",
+      "category": "肌肉-肌肉",
+      "source": 213,
+      "baseline": 278,
+      "review": "pending",
+      "hits": 278,
+      "distance": 0.0,
+      "points": [
+        [
+          -79.874,
+          1044.639,
+          44.592
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA22344",
+      "category": "肌肉-肌肉",
+      "source": 6943,
+      "baseline": 7694,
+      "review": "pending",
+      "hits": 7694,
+      "distance": 0.0,
+      "points": [
+        [
+          -114.721,
+          1067.317,
+          118.359
+        ]
+      ],
+      "note": "表面仍相交，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA22345",
+      "category": "肌肉-肌肉",
+      "source": 5193,
+      "baseline": 6301,
+      "review": "pending",
+      "hits": 6301,
+      "distance": 0.0,
+      "points": [
+        [
+          113.602,
+          1054.408,
+          101.663
+        ]
+      ],
+      "note": "表面仍相交，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA13358",
+      "category": "肌肉-肌肉",
+      "source": 3673,
+      "baseline": 3538,
+      "review": "pending",
+      "hits": 3538,
+      "distance": 0.0,
+      "points": [
+        [
+          -94.044,
+          1026.839,
+          53.147
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA13359",
+      "category": "肌肉-肌肉",
+      "source": 1785,
+      "baseline": 1810,
+      "review": "pending",
+      "hits": 1810,
+      "distance": 0.0,
+      "points": [
+        [
+          112.813,
+          1077.832,
+          54.291
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA13376",
+      "category": "肌肉-肌肉",
+      "source": 226,
+      "baseline": 226,
+      "review": "pending",
+      "hits": 226,
+      "distance": 0.0,
+      "points": [
+        [
+          111.115,
+          1213.407,
+          158.894
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA13378",
+      "category": "肌肉-肌肉",
+      "source": 1349,
+      "baseline": 1369,
+      "review": "pending",
+      "hits": 1369,
+      "distance": 0.0,
+      "points": [
+        [
+          43.014,
+          1166.969,
+          210.252
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA13399",
+      "category": "肌肉-肌肉",
+      "source": 8349,
+      "baseline": 8108,
+      "review": "pending",
+      "hits": 8108,
+      "distance": 0.0,
+      "points": [
+        [
+          130.25,
+          1188.892,
+          129.453
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA13893",
+      "category": "肌肉-肌肉",
+      "source": 61429,
+      "baseline": 60883,
+      "review": "pending",
+      "hits": 60883,
+      "distance": 0.0,
+      "points": [
+        [
+          22.136,
+          1004.028,
+          200.793
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA45875",
+      "category": "肌肉-肌肉",
+      "source": 1592,
+      "baseline": 1591,
+      "review": "pending",
+      "hits": 1591,
+      "distance": 0.0,
+      "points": [
+        [
+          88.052,
+          1153.446,
+          206.211
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA79980",
+      "category": "肌肉-肌肉",
+      "source": 2613,
+      "baseline": 2689,
+      "review": "pending",
+      "hits": 2689,
+      "distance": 0.0,
+      "points": [
+        [
+          62.369,
+          1173.426,
+          210.295
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA13359",
+      "category": "肌肉-肌肉",
+      "source": 2240,
+      "baseline": 2174,
+      "review": "pending",
+      "hits": 2174,
+      "distance": 0.0,
+      "points": [
+        [
+          -0.578,
+          1071.368,
+          19.058
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA13398",
+      "category": "肌肉-肌肉",
+      "source": 1473,
+      "baseline": 1473,
+      "review": "pending",
+      "hits": 1473,
+      "distance": 0.0,
+      "points": [
+        [
+          -123.677,
+          1147.69,
+          45.637
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA13892",
+      "category": "肌肉-肌肉",
+      "source": 142,
+      "baseline": 135,
+      "review": "pending",
+      "hits": 135,
+      "distance": 0.0,
+      "points": [
+        [
+          -78.583,
+          962.716,
+          55.223
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA22740",
+      "category": "肌肉-肌肉",
+      "source": 1342,
+      "baseline": 1343,
+      "review": "pending",
+      "hits": 1343,
+      "distance": 0.0,
+      "points": [
+        [
+          -55.16,
+          988.014,
+          32.298
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA22751",
+      "category": "肌肉-肌肉",
+      "source": 283,
+      "baseline": 283,
+      "review": "pending",
+      "hits": 283,
+      "distance": 0.0,
+      "points": [
+        [
+          -8.427,
+          904.624,
+          21.117
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA33581",
+      "category": "肌肉-肌肉",
+      "source": 4185,
+      "baseline": 4181,
+      "review": "pending",
+      "hits": 4181,
+      "distance": 0.0,
+      "points": [
+        [
+          -7.389,
+          1131.38,
+          4.052
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA33583",
+      "category": "肌肉-肌肉",
+      "source": 64,
+      "baseline": 19,
+      "review": "pending",
+      "hits": 22,
+      "distance": 0.0,
+      "points": [
+        [
+          0.004,
+          1072.176,
+          19.293
+        ]
+      ],
+      "note": "面数变化，保留交叉，待医学审核"
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA33581",
+      "category": "肌肉-肌肉",
+      "source": 481,
+      "baseline": 20,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.003621,
+      "points": [
+        [
+          -0.185285,
+          1086.017214,
+          15.934046
+        ],
+        [
+          -0.188747,
+          1086.017132,
+          15.932987
+        ]
+      ],
+      "note": "仅限独立候选，待医学审核"
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA33583",
+      "category": "肌肉-肌肉",
+      "source": 7512,
+      "baseline": 64,
+      "review": "pending",
+      "hits": 0,
+      "distance": 2e-05,
+      "points": [
+        [
+          -0.081524,
+          1072.420324,
+          18.990894
+        ],
+        [
+          -0.081529,
+          1072.420305,
+          18.990889
+        ]
+      ],
+      "note": "仅限独立候选，待医学审核"
+    },
+    {
+      "a": "BP3-FMA13375",
+      "b": "BP3-FMA79979",
+      "category": "肌肉-肌肉",
+      "source": 2622,
+      "baseline": 2698,
+      "review": "pending",
+      "hits": 2698,
+      "distance": 0.0,
+      "points": [
+        [
+          -114.893,
+          1251.975,
+          150.391
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA13892",
+      "category": "肌肉-肌肉",
+      "source": 40329,
+      "baseline": 17,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.000867,
+      "points": [
+        [
+          -8.899254,
+          972.547531,
+          182.745084
+        ],
+        [
+          -8.898936,
+          972.548321,
+          182.745244
+        ]
+      ],
+      "note": "仅限独立候选，待医学审核"
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA22346",
+      "category": "肌肉-肌肉",
+      "source": 2662,
+      "baseline": 263,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.00037,
+      "points": [
+        [
+          -4.288155,
+          862.184237,
+          163.203648
+        ],
+        [
+          -4.287849,
+          862.184193,
+          163.203443
+        ]
+      ],
+      "note": "仅限独立候选，待医学审核"
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA45874",
+      "category": "肌肉-肌肉",
+      "source": 544,
+      "baseline": 46,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.000406,
+      "points": [
+        [
+          -55.99998,
+          1134.945361,
+          203.91301
+        ],
+        [
+          -56.000002,
+          1134.945298,
+          203.91261
+        ]
+      ],
+      "note": "仅限独立候选，待医学审核"
+    },
+    {
+      "a": "BP3-FMA22740",
+      "b": "BP3-FMA22878",
+      "category": "肌肉-肌肉",
+      "source": 1411,
+      "baseline": 1495,
+      "review": "pending",
+      "hits": 1495,
+      "distance": 0.0,
+      "points": [
+        [
+          -19.522,
+          872.433,
+          18.772
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22741",
+      "b": "BP3-FMA22879",
+      "category": "肌肉-肌肉",
+      "source": 880,
+      "baseline": 1235,
+      "review": "pending",
+      "hits": 1235,
+      "distance": 0.0,
+      "points": [
+        [
+          16.755,
+          877.132,
+          19.757
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22751",
+      "b": "BP3-FMA22878",
+      "category": "肌肉-肌肉",
+      "source": 4491,
+      "baseline": 4436,
+      "review": "pending",
+      "hits": 4436,
+      "distance": 0.0,
+      "points": [
+        [
+          -15.118,
+          939.274,
+          45.752
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22753",
+      "b": "BP3-FMA22879",
+      "category": "肌肉-肌肉",
+      "source": 2941,
+      "baseline": 2830,
+      "review": "pending",
+      "hits": 2830,
+      "distance": 0.0,
+      "points": [
+        [
+          14.538,
+          937.041,
+          45.539
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22779",
+      "b": "BP3-FMA22878",
+      "category": "肌肉-肌肉",
+      "source": 433,
+      "baseline": 443,
+      "review": "pending",
+      "hits": 443,
+      "distance": 0.0,
+      "points": [
+        [
+          -6.172,
+          1226.035,
+          7.352
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22780",
+      "b": "BP3-FMA22879",
+      "category": "肌肉-肌肉",
+      "source": 381,
+      "baseline": 382,
+      "review": "pending",
+      "hits": 382,
+      "distance": 0.0,
+      "points": [
+        [
+          5.299,
+          1223.873,
+          7.688
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22872",
+      "b": "BP3-FMA22878",
+      "category": "肌肉-肌肉",
+      "source": 11360,
+      "baseline": 11173,
+      "review": "pending",
+      "hits": 11173,
+      "distance": 0.0,
+      "points": [
+        [
+          -14.945,
+          1229.791,
+          7.781
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22872",
+      "b": "BP3-FMA22879",
+      "category": "肌肉-肌肉",
+      "source": 36,
+      "baseline": 56,
+      "review": "pending",
+      "hits": 56,
+      "distance": 0.0,
+      "points": [
+        [
+          0.131,
+          1271.375,
+          9.791
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22873",
+      "b": "BP3-FMA22879",
+      "category": "肌肉-肌肉",
+      "source": 9046,
+      "baseline": 8497,
+      "review": "pending",
+      "hits": 8497,
+      "distance": 0.0,
+      "points": [
+        [
+          10.592,
+          1228.064,
+          7.289
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22874",
+      "b": "BP3-FMA22878",
+      "category": "肌肉-肌肉",
+      "source": 2175,
+      "baseline": 2239,
+      "review": "pending",
+      "hits": 2239,
+      "distance": 0.0,
+      "points": [
+        [
+          -18.947,
+          1370.281,
+          34.6
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22875",
+      "b": "BP3-FMA22879",
+      "category": "肌肉-肌肉",
+      "source": 1922,
+      "baseline": 1974,
+      "review": "pending",
+      "hits": 1974,
+      "distance": 0.0,
+      "points": [
+        [
+          18.314,
+          1373.128,
+          36.936
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46759",
+      "b": "BP3-FMA49007",
+      "category": "肌肉-肌肉",
+      "source": 418,
+      "baseline": 414,
+      "review": "pending",
+      "hits": 414,
+      "distance": 0.0,
+      "points": [
+        [
+          -54.943,
+          1572.905,
+          149.784
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46782",
+      "b": "BP3-FMA46785",
+      "category": "肌肉-肌肉",
+      "source": 1800,
+      "baseline": 1800,
+      "review": "pending",
+      "hits": 1800,
+      "distance": 0.0,
+      "points": [
+        [
+          -33.644,
+          1516.548,
+          167.877
+        ]
+      ],
+      "note": "表面仍相交，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46786",
+      "b": "BP3-FMA46797",
+      "category": "肌肉-肌肉",
+      "source": 347,
+      "baseline": 175,
+      "review": "pending",
+      "hits": 175,
+      "distance": 0.0,
+      "points": [
+        [
+          12.398,
+          1543.249,
+          176.638
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46812",
+      "b": "BP3-FMA46829",
+      "category": "肌肉-肌肉",
+      "source": 499,
+      "baseline": 547,
+      "review": "pending",
+      "hits": 547,
+      "distance": 0.0,
+      "points": [
+        [
+          -29.3,
+          1470.151,
+          165.827
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46813",
+      "b": "BP3-FMA46818",
+      "category": "肌肉-肌肉",
+      "source": 147,
+      "baseline": 130,
+      "review": "pending",
+      "hits": 130,
+      "distance": 0.0,
+      "points": [
+        [
+          27.972,
+          1465.789,
+          163.907
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46817",
+      "b": "BP3-FMA46829",
+      "category": "肌肉-肌肉",
+      "source": 761,
+      "baseline": 834,
+      "review": "pending",
+      "hits": 834,
+      "distance": 0.0,
+      "points": [
+        [
+          -20.813,
+          1448.188,
+          168.008
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46818",
+      "b": "BP3-FMA46827",
+      "category": "肌肉-肌肉",
+      "source": 138,
+      "baseline": 138,
+      "review": "pending",
+      "hits": 138,
+      "distance": 0.0,
+      "points": [
+        [
+          10.317,
+          1446.022,
+          173.221
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46818",
+      "b": "BP3-FMA46830",
+      "category": "肌肉-肌肉",
+      "source": 732,
+      "baseline": 732,
+      "review": "pending",
+      "hits": 732,
+      "distance": 0.0,
+      "points": [
+        [
+          18.919,
+          1447.634,
+          168.516
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46818",
+      "b": "BP3-FMA46836",
+      "category": "肌肉-肌肉",
+      "source": 181,
+      "baseline": 12,
+      "review": "pending",
+      "hits": 12,
+      "distance": 0.0,
+      "points": [
+        [
+          26.011,
+          1462.643,
+          160.858
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46818",
+      "b": "BP3-FMA46841",
+      "category": "肌肉-肌肉",
+      "source": 678,
+      "baseline": 1427,
+      "review": "pending",
+      "hits": 1427,
+      "distance": 0.0,
+      "points": [
+        [
+          17.681,
+          1455.505,
+          171.948
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46829",
+      "b": "BP3-FMA46839",
+      "category": "肌肉-肌肉",
+      "source": 504,
+      "baseline": 504,
+      "review": "pending",
+      "hits": 504,
+      "distance": 0.0,
+      "points": [
+        [
+          -32.133,
+          1470.246,
+          163.874
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA16587",
+      "category": "肌肉-骨骼",
+      "source": 1110,
+      "baseline": 1110,
+      "review": "pending",
+      "hits": 1110,
+      "distance": 0.0,
+      "points": [
+        [
+          116.889,
+          956.897,
+          102.379
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA7487",
+      "category": "肌肉-骨骼",
+      "source": 170,
+      "baseline": 170,
+      "review": "pending",
+      "hits": 170,
+      "distance": 0.0,
+      "points": [
+        [
+          14.403,
+          1193.83,
+          204.445
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA7488",
+      "category": "肌肉-骨骼",
+      "source": 142,
+      "baseline": 142,
+      "review": "pending",
+      "hits": 142,
+      "distance": 0.0,
+      "points": [
+        [
+          6.816,
+          1183.144,
+          204.042
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8532",
+      "category": "肌肉-骨骼",
+      "source": 235,
+      "baseline": 235,
+      "review": "pending",
+      "hits": 235,
+      "distance": 0.0,
+      "points": [
+        [
+          98.507,
+          1044.055,
+          58.022
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8534",
+      "category": "肌肉-骨骼",
+      "source": 164,
+      "baseline": 164,
+      "review": "pending",
+      "hits": 164,
+      "distance": 0.0,
+      "points": [
+        [
+          76.053,
+          1030.436,
+          46.626
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA10014",
+      "category": "肌肉-骨骼",
+      "source": 168,
+      "baseline": 168,
+      "review": "pending",
+      "hits": 168,
+      "distance": 0.0,
+      "points": [
+        [
+          -2.187,
+          1157.402,
+          7.137
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA10037",
+      "category": "肌肉-骨骼",
+      "source": 169,
+      "baseline": 169,
+      "review": "pending",
+      "hits": 169,
+      "distance": 0.0,
+      "points": [
+        [
+          -2.421,
+          1124.481,
+          10.296
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA10059",
+      "category": "肌肉-骨骼",
+      "source": 58,
+      "baseline": 58,
+      "review": "pending",
+      "hits": 58,
+      "distance": 0.0,
+      "points": [
+        [
+          -0.712,
+          1094.379,
+          17.471
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA13395",
+      "category": "肌肉-骨骼",
+      "source": 430,
+      "baseline": 430,
+      "review": "pending",
+      "hits": 430,
+      "distance": 0.0,
+      "points": [
+        [
+          -103.347,
+          1217.465,
+          5.269
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA16586",
+      "category": "肌肉-骨骼",
+      "source": 808,
+      "baseline": 808,
+      "review": "pending",
+      "hits": 808,
+      "distance": 0.0,
+      "points": [
+        [
+          -55.225,
+          939.412,
+          29.813
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA23130",
+      "category": "肌肉-骨骼",
+      "source": 989,
+      "baseline": 989,
+      "review": "pending",
+      "hits": 989,
+      "distance": 0.0,
+      "points": [
+        [
+          -172.21,
+          1267.677,
+          73.49
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA8445",
+      "category": "肌肉-骨骼",
+      "source": 1395,
+      "baseline": 1395,
+      "review": "pending",
+      "hits": 1395,
+      "distance": 0.0,
+      "points": [
+        [
+          -108.628,
+          1089.472,
+          47.513
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA8531",
+      "category": "肌肉-骨骼",
+      "source": 478,
+      "baseline": 478,
+      "review": "pending",
+      "hits": 478,
+      "distance": 0.0,
+      "points": [
+        [
+          -94.212,
+          1061.359,
+          46.129
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA8533",
+      "category": "肌肉-骨骼",
+      "source": 782,
+      "baseline": 782,
+      "review": "pending",
+      "hits": 782,
+      "distance": 0.0,
+      "points": [
+        [
+          -73.798,
+          1040.826,
+          41.839
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA9991",
+      "category": "肌肉-骨骼",
+      "source": 108,
+      "baseline": 108,
+      "review": "pending",
+      "hits": 108,
+      "distance": 0.0,
+      "points": [
+        [
+          -1.996,
+          1183.479,
+          2.515
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA23131",
+      "category": "肌肉-骨骼",
+      "source": 978,
+      "baseline": 451,
+      "review": "pending",
+      "hits": 451,
+      "distance": 0.0,
+      "points": [
+        [
+          172.832,
+          1261.134,
+          70.993
+        ]
+      ],
+      "note": "表面仍相交，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA13375",
+      "b": "BP3-FMA13395",
+      "category": "肌肉-骨骼",
+      "source": 507,
+      "baseline": 507,
+      "review": "pending",
+      "hits": 507,
+      "distance": 0.0,
+      "points": [
+        [
+          -124.922,
+          1340.835,
+          91.21
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22878",
+      "b": "BP3-FMA16202",
+      "category": "肌肉-骨骼",
+      "source": 1201,
+      "baseline": 1197,
+      "review": "pending",
+      "hits": 1197,
+      "distance": 0.0,
+      "points": [
+        [
+          -12.864,
+          884.234,
+          22.178
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22879",
+      "b": "BP3-FMA13076",
+      "category": "肌肉-骨骼",
+      "source": 547,
+      "baseline": 546,
+      "review": "pending",
+      "hits": 546,
+      "distance": 0.0,
+      "points": [
+        [
+          18.017,
+          935.304,
+          48.493
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22879",
+      "b": "BP3-FMA16202",
+      "category": "肌肉-骨骼",
+      "source": 1027,
+      "baseline": 1027,
+      "review": "pending",
+      "hits": 1027,
+      "distance": 0.0,
+      "points": [
+        [
+          13.978,
+          876.322,
+          17.554
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA22879",
+      "b": "BP3-FMA9187",
+      "category": "肌肉-骨骼",
+      "source": 203,
+      "baseline": 203,
+      "review": "pending",
+      "hits": 203,
+      "distance": 0.0,
+      "points": [
+        [
+          24.045,
+          1376.905,
+          46.988
+        ]
+      ],
+      "note": "仅最大闭合分量局部修整，其余分量保留，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46797",
+      "b": "BP3-FMA52734",
+      "category": "肌肉-骨骼",
+      "source": 658,
+      "baseline": 658,
+      "review": "pending",
+      "hits": 658,
+      "distance": 0.0,
+      "points": [
+        [
+          21.127,
+          1548.469,
+          175.442
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46818",
+      "b": "BP3-FMA52748",
+      "category": "肌肉-骨骼",
+      "source": 483,
+      "baseline": 483,
+      "review": "pending",
+      "hits": 483,
+      "distance": 0.0,
+      "points": [
+        [
+          21.908,
+          1449.356,
+          162.821
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46827",
+      "b": "BP3-FMA52748",
+      "category": "肌肉-骨骼",
+      "source": 198,
+      "baseline": 198,
+      "review": "pending",
+      "hits": 198,
+      "distance": 0.0,
+      "points": [
+        [
+          3.306,
+          1442.155,
+          175.689
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA46829",
+      "b": "BP3-FMA52748",
+      "category": "肌肉-骨骼",
+      "source": 541,
+      "baseline": 541,
+      "review": "pending",
+      "hits": 541,
+      "distance": 0.0,
+      "points": [
+        [
+          -29.331,
+          1444.591,
+          151.522
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA49007",
+      "b": "BP3-FMA52734",
+      "category": "肌肉-骨骼",
+      "source": 1208,
+      "baseline": 1208,
+      "review": "pending",
+      "hits": 1208,
+      "distance": 0.0,
+      "points": [
+        [
+          -53.017,
+          1558.449,
+          140.956
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA49007",
+      "b": "BP3-FMA52736",
+      "category": "肌肉-骨骼",
+      "source": 255,
+      "baseline": 255,
+      "review": "pending",
+      "hits": 255,
+      "distance": 0.0,
+      "points": [
+        [
+          -50.015,
+          1543.91,
+          133.16
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA49007",
+      "b": "BP3-FMA52738",
+      "category": "肌肉-骨骼",
+      "source": 2520,
+      "baseline": 2520,
+      "review": "pending",
+      "hits": 2520,
+      "distance": 0.0,
+      "points": [
+        [
+          -62.75,
+          1536.358,
+          99.397
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA49007",
+      "b": "BP3-FMA52748",
+      "category": "肌肉-骨骼",
+      "source": 1803,
+      "baseline": 1803,
+      "review": "pending",
+      "hits": 1803,
+      "distance": 0.0,
+      "points": [
+        [
+          -42.382,
+          1495.433,
+          140.045
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA49007",
+      "b": "BP3-FMA52788",
+      "category": "肌肉-骨骼",
+      "source": 3043,
+      "baseline": 3043,
+      "review": "pending",
+      "hits": 3043,
+      "distance": 0.0,
+      "points": [
+        [
+          -67.534,
+          1560.529,
+          102.96
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA49007",
+      "b": "BP3-FMA52892",
+      "category": "肌肉-骨骼",
+      "source": 68,
+      "baseline": 68,
+      "review": "pending",
+      "hits": 68,
+      "distance": 0.0,
+      "points": [
+        [
+          -42.027,
+          1520.109,
+          149.158
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA49013",
+      "b": "BP3-FMA52736",
+      "category": "肌肉-骨骼",
+      "source": 192,
+      "baseline": 192,
+      "review": "pending",
+      "hits": 192,
+      "distance": 0.0,
+      "points": [
+        [
+          15.043,
+          1509.21,
+          122.243
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA49013",
+      "b": "BP3-FMA52748",
+      "category": "肌肉-骨骼",
+      "source": 324,
+      "baseline": 324,
+      "review": "pending",
+      "hits": 324,
+      "distance": 0.0,
+      "points": [
+        [
+          33.665,
+          1472.114,
+          113.776
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    },
+    {
+      "a": "BP3-FMA49013",
+      "b": "BP3-FMA53650",
+      "category": "肌肉-骨骼",
+      "source": 110,
+      "baseline": 110,
+      "review": "pending",
+      "hits": 110,
+      "distance": 0.0,
+      "points": [
+        [
+          22.803,
+          1489.307,
+          136.42
+        ]
+      ],
+      "note": "源网格无法构造可靠闭合体，待修及医学审核"
+    }
+  ]
+}

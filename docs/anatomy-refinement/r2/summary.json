@@ -1,0 +1,88 @@
+{
+  "commit": "814749dc2e26c5278122633efe525a2948ed60b8",
+  "release": "03a698cfe01e714a0cdbddb69d9dfd94e211336779bb227363a094ca1f211f46",
+  "runs": [
+    "52716848054",
+    "52716999316",
+    "52717287184"
+  ],
+  "objects": 368,
+  "bytes": 134847982,
+  "glbBytes": 310691352,
+  "created": 368,
+  "overwritten": 0,
+  "conflicts": 0,
+  "origin": 368,
+  "public": 368,
+  "firstPublicRequest": "2026-12-30T09:04:28.388Z",
+  "lastPublicRequest": "2026-12-30T09:05:47.500Z",
+  "stages": {
+    "trunk": {
+      "n": 52,
+      "bytes": 24050902,
+      "glbBytes": 52333212
+    },
+    "organs": {
+      "n": 12,
+      "bytes": 2208393,
+      "glbBytes": 4266428
+    },
+    "upper": {
+      "n": 39,
+      "bytes": 6513382,
+      "glbBytes": 12903264
+    },
+    "neuro": {
+      "n": 18,
+      "bytes": 3053570,
+      "glbBytes": 5759904
+    },
+    "head": {
+      "n": 70,
+      "bytes": 10720809,
+      "glbBytes": 20946876
+    },
+    "pelvic": {
+      "n": 5,
+      "bytes": 432206,
+      "glbBytes": 822980
+    },
+    "lower": {
+      "n": 31,
+      "bytes": 8340018,
+      "glbBytes": 15627232
+    },
+    "surface": {
+      "n": 1,
+      "bytes": 1483547,
+      "glbBytes": 3661728
+    },
+    "comparison": {
+      "n": 140,
+      "bytes": 78045155,
+      "glbBytes": 194369728
+    }
+  },
+  "receipts": [
+    {
+      "file": "origin-before-1798621265913.json",
+      "sha256": "4406d129cb4dee2f4c25739aa3861070b4c910e00e1a8b44db8558f753383bcd"
+    },
+    {
+      "file": "origin-before-1798621318690.json",
+      "sha256": "ad859e8eca5c03002c938397e4f7758271fe7b4cf65148e25d2955f40c19dbcf"
+    },
+    {
+      "file": "conditional-transfer-1798621398943.json",
+      "sha256": "ab0928be8f3c81ad71e7848d26ce20e5231c0fdb7b7e55827a062634bee5faa0"
+    },
+    {
+      "file": "origin-after-1798621468386.json",
+      "sha256": "40816501fbea68028cd520508f174b8d46656ffaced496956ff19c265b54ed49"
+    },
+    {
+      "file": "public-readback-1798621549534.json",
+      "sha256": "c063a70e37e2b054a4271756b2b0e1bae40857ad1ff6d84bfd9a6c41789508e2"
+    }
+  ]
+}

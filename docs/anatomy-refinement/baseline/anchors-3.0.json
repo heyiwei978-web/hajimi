@@ -1,0 +1,5588 @@
+{
+  "nearby": [
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA12525",
+      "beforePoints": [
+        [
+          -0.198996,
+          1391.378164,
+          23.533138
+        ],
+        [
+          -0.495945,
+          1390.054665,
+          25.616696
+        ]
+      ],
+      "baseline": 2.486171,
+      "label": "整面邻近筛查，不代表起止点",
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.478323,
+      "points": [
+        [
+          -0.162745,
+          1391.579467,
+          23.675921
+        ],
+        [
+          -0.459204,
+          1390.226688,
+          25.731203
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22349",
+      "b": "BP3-FMA8533",
+      "beforePoints": [
+        [
+          17.271247,
+          1091.526389,
+          46.299778
+        ],
+        [
+          -20.260612,
+          1097.292329,
+          63.999934
+        ]
+      ],
+      "baseline": 41.894892,
+      "label": "整面邻近筛查，不代表起止点",
+      "review": "pending",
+      "hits": 0,
+      "distance": 41.894892,
+      "points": [
+        [
+          17.271247,
+          1091.526389,
+          46.299778
+        ],
+        [
+          -20.260612,
+          1097.292329,
+          63.999934
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9248",
+      "beforePoints": [
+        [
+          -0.400592,
+          1304.206491,
+          -2.22931
+        ],
+        [
+          -0.940832,
+          1304.222395,
+          0.146726
+        ]
+      ],
+      "baseline": 2.436731,
+      "label": "整面邻近筛查，不代表起止点",
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.033022,
+      "points": [
+        [
+          -0.963031,
+          1304.126689,
+          -1.915504
+        ],
+        [
+          -1.279234,
+          1304.308663,
+          0.084517
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9248",
+      "beforePoints": [
+        [
+          0.67586,
+          1303.897858,
+          -3.231136
+        ],
+        [
+          -0.899962,
+          1304.19004,
+          0.156235
+        ]
+      ],
+      "baseline": 3.747381,
+      "label": "整面邻近筛查，不代表起止点",
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.859787,
+      "points": [
+        [
+          0.833659,
+          1304.270029,
+          -2.13696
+        ],
+        [
+          -0.660476,
+          1304.307675,
+          0.30118
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33585",
+      "b": "BP3-FMA9165",
+      "beforePoints": [
+        [
+          -0.314184,
+          1369.998813,
+          15.261238
+        ],
+        [
+          -1.35299,
+          1369.636229,
+          17.235083
+        ]
+      ],
+      "baseline": 2.25979,
+      "label": "整面邻近筛查，不代表起止点",
+      "review": "pending",
+      "hits": 0,
+      "distance": 1.784441,
+      "points": [
+        [
+          -0.055,
+          1370.700002,
+          16.1281
+        ],
+        [
+          -0.920455,
+          1370.143721,
+          17.586103
+        ]
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8093",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.700202,
+      "baseline": 0.700202,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.700202,
+      "points": [
+        [
+          124.338999,
+          1225.600004,
+          118.000001
+        ],
+        [
+          123.696343,
+          1225.867682,
+          118.074999
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8202",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.619958,
+      "baseline": 0.619958,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.619958,
+      "points": [
+        [
+          131.597996,
+          1192.000031,
+          112.400003
+        ],
+        [
+          131.148255,
+          1192.402245,
+          112.5425
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8256",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.611964,
+      "baseline": 0.611964,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.611964,
+      "points": [
+        [
+          132.801995,
+          1166.599989,
+          95.200002
+        ],
+        [
+          132.330367,
+          1166.893637,
+          95.456593
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8310",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.835676,
+      "baseline": 0.835676,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.835676,
+      "points": [
+        [
+          122.077003,
+          1144.600034,
+          71.599998
+        ],
+        [
+          121.364366,
+          1144.786058,
+          71.994836
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8391",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.786879,
+      "baseline": 0.786879,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.786879,
+      "points": [
+        [
+          114.656234,
+          1120.629913,
+          50.265735
+        ],
+        [
+          114.032809,
+          1120.783886,
+          50.7205
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8472",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.505042,
+      "baseline": 0.505042,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.505042,
+      "points": [
+        [
+          122.746702,
+          1042.749182,
+          92.81304
+        ],
+        [
+          122.432933,
+          1043.039155,
+          93.082358
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8532",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 235,
+      "distance": 0.0,
+      "points": [
+        [
+          98.507,
+          1044.055,
+          58.022
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA8534",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 164,
+      "distance": 0.0,
+      "points": [
+        [
+          76.053,
+          1030.436,
+          46.626
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA16587",
+      "label": "髂嵴与腱膜止区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1110,
+      "distance": 0.0,
+      "points": [
+        [
+          116.889,
+          956.897,
+          102.379
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13337",
+      "b": "BP3-FMA11336",
+      "label": "髂嵴与腱膜止区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 740,
+      "distance": 0.0,
+      "points": [
+        [
+          5.517,
+          1124.009,
+          208.088
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9187",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.137705,
+      "baseline": 0.137705,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.137705,
+      "points": [
+        [
+          0.145001,
+          1354.599953,
+          14.2953
+        ],
+        [
+          0.027602,
+          1354.576659,
+          14.3634
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9209",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.028823,
+      "baseline": 0.028823,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.028823,
+      "points": [
+        [
+          -0.254999,
+          1324.896004,
+          1.061271
+        ],
+        [
+          -0.27093,
+          1324.888773,
+          1.084178
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9248",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.345832,
+      "baseline": 0.345832,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.345832,
+      "points": [
+        [
+          -0.054999,
+          1303.636869,
+          0.354583
+        ],
+        [
+          -0.270412,
+          1303.654983,
+          0.624525
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9922",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 9.108123,
+      "baseline": 9.108123,
+      "review": "pending",
+      "hits": 0,
+      "distance": 9.108123,
+      "points": [
+        [
+          30.856443,
+          1308.370034,
+          6.546044
+        ],
+        [
+          29.107699,
+          1305.209994,
+          14.9075
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13384",
+      "b": "BP3-FMA12525",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 1.292779,
+      "baseline": 1.292779,
+      "review": "pending",
+      "hits": 0,
+      "distance": 1.292779,
+      "points": [
+        [
+          0.138618,
+          1391.000032,
+          24.800001
+        ],
+        [
+          -0.236401,
+          1390.231272,
+          25.769354
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13384",
+      "b": "BP3-FMA9165",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 7.663133,
+      "baseline": 7.663133,
+      "review": "pending",
+      "hits": 0,
+      "distance": 7.663133,
+      "points": [
+        [
+          2.945,
+          1378.000021,
+          14.6578
+        ],
+        [
+          -0.814197,
+          1373.52419,
+          19.613503
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA13396",
+      "label": "肩胛骨内侧缘区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.0,
+      "baseline": 0.055991,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.055991,
+      "points": [
+        [
+          69.930941,
+          1233.895995,
+          -9.955326
+        ],
+        [
+          69.973153,
+          1233.918953,
+          -9.926584
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13384",
+      "b": "BP3-FMA13396",
+      "label": "肩胛骨内侧缘区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.0,
+      "baseline": 0.05904,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.05904,
+      "points": [
+        [
+          58.328401,
+          1305.213575,
+          -0.468813
+        ],
+        [
+          58.384366,
+          1305.195006,
+          -0.465844
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33587",
+      "b": "BP3-FMA13323",
+      "label": "锁骨外侧区",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 0.0,
+      "baseline": 0.060814,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060814,
+      "points": [
+        [
+          117.871056,
+          1361.909351,
+          52.344953
+        ],
+        [
+          117.891441,
+          1361.87612,
+          52.391627
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33585",
+      "b": "BP3-FMA13396",
+      "label": "肩峰与肩胛冈区",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 0.0,
+      "baseline": 0.062226,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.062226,
+      "points": [
+        [
+          143.828331,
+          1354.022739,
+          43.909717
+        ],
+        [
+          143.855448,
+          1353.966896,
+          43.913989
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA13396",
+      "label": "肩胛冈区",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 0.0,
+      "baseline": 0.043555,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.043555,
+      "points": [
+        [
+          125.53154,
+          1343.449884,
+          21.598224
+        ],
+        [
+          125.550121,
+          1343.413115,
+          21.58409
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9248",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 2.859787,
+      "baseline": 3.747381,
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.859787,
+      "points": [
+        [
+          0.833659,
+          1304.270029,
+          -2.13696
+        ],
+        [
+          -0.660476,
+          1304.307675,
+          0.30118
+        ]
+      ],
+      "beforePoints": [
+        [
+          0.67586,
+          1303.897858,
+          -3.231136
+        ],
+        [
+          -0.899962,
+          1304.19004,
+          0.156235
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9922",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 5.083642,
+      "baseline": 5.083642,
+      "review": "pending",
+      "hits": 0,
+      "distance": 5.083642,
+      "points": [
+        [
+          1.77966,
+          1273.370028,
+          -3.72071
+        ],
+        [
+          0.283395,
+          1273.387087,
+          1.137717
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9945",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 8.177108,
+      "baseline": 8.177108,
+      "review": "pending",
+      "hits": 0,
+      "distance": 8.177108,
+      "points": [
+        [
+          2.93812,
+          1232.030034,
+          -6.31073
+        ],
+        [
+          -0.805843,
+          1232.830048,
+          0.914768
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9968",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 9.409422,
+      "baseline": 9.409422,
+      "review": "pending",
+      "hits": 0,
+      "distance": 9.409422,
+      "points": [
+        [
+          2.413293,
+          1211.879738,
+          -6.040926
+        ],
+        [
+          -0.915593,
+          1212.565605,
+          2.733202
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9991",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 4.547336,
+      "baseline": 4.547336,
+      "review": "pending",
+      "hits": 0,
+      "distance": 4.547336,
+      "points": [
+        [
+          1.756927,
+          1181.208447,
+          -2.824664
+        ],
+        [
+          -0.849509,
+          1182.010055,
+          0.814317
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10014",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 3.764605,
+      "baseline": 3.764605,
+      "review": "pending",
+      "hits": 0,
+      "distance": 3.764605,
+      "points": [
+        [
+          2.0041,
+          1158.830047,
+          1.40744
+        ],
+        [
+          -0.05053,
+          1159.123897,
+          4.548203
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10037",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 3.690522,
+      "baseline": 3.690522,
+      "review": "pending",
+      "hits": 0,
+      "distance": 3.690522,
+      "points": [
+        [
+          1.899232,
+          1118.858816,
+          7.680824
+        ],
+        [
+          -0.815824,
+          1119.77005,
+          10.0085
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10059",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 2.666909,
+      "baseline": 2.666909,
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.666909,
+      "points": [
+        [
+          0.529462,
+          1093.230009,
+          15.0615
+        ],
+        [
+          -0.072814,
+          1093.910808,
+          17.568726
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA10081",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 2.138467,
+      "baseline": 2.138467,
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.138467,
+      "points": [
+        [
+          0.320352,
+          1072.260022,
+          21.153999
+        ],
+        [
+          0.006373,
+          1072.146082,
+          23.26622
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13376",
+      "b": "BP3-FMA8039",
+      "label": "肋骨起区",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/",
+      "source": 0.559309,
+      "baseline": 0.559309,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.559309,
+      "points": [
+        [
+          78.599997,
+          1279.999971,
+          148.910999
+        ],
+        [
+          78.237935,
+          1279.847499,
+          148.512892
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13376",
+      "b": "BP3-FMA8148",
+      "label": "肋骨起区",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/",
+      "source": 0.570824,
+      "baseline": 0.570824,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.570824,
+      "points": [
+        [
+          97.868393,
+          1253.822822,
+          153.771667
+        ],
+        [
+          97.539893,
+          1253.533432,
+          153.405359
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13376",
+      "b": "BP3-FMA8093",
+      "label": "肋骨起区",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/",
+      "source": 0.515909,
+      "baseline": 0.515909,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.515909,
+      "points": [
+        [
+          101.981997,
+          1216.400027,
+          169.0
+        ],
+        [
+          101.69739,
+          1216.169676,
+          168.636545
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13376",
+      "b": "BP3-FMA13396",
+      "label": "喙突区",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/",
+      "source": 0.0,
+      "baseline": 0.061732,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061732,
+      "points": [
+        [
+          129.065736,
+          1333.629588,
+          98.732585
+        ],
+        [
+          129.09388,
+          1333.646271,
+          98.680236
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA8066",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.060896,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060896,
+      "points": [
+        [
+          -111.048412,
+          1213.827595,
+          160.03161
+        ],
+        [
+          -110.996421,
+          1213.821585,
+          160.000479
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA8175",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.060873,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060873,
+      "points": [
+        [
+          -132.889393,
+          1191.017435,
+          120.143651
+        ],
+        [
+          -132.829717,
+          1191.017822,
+          120.131643
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA8229",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.059431,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059431,
+      "points": [
+        [
+          -136.834009,
+          1157.941829,
+          121.840906
+        ],
+        [
+          -136.774949,
+          1157.9461,
+          121.835842
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA8283",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.060125,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060125,
+      "points": [
+        [
+          -125.741605,
+          1141.651229,
+          76.99961
+        ],
+        [
+          -125.686286,
+          1141.658467,
+          77.022025
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA8364",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.060088,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060088,
+      "points": [
+        [
+          -129.72088,
+          1092.684889,
+          98.507785
+        ],
+        [
+          -129.660849,
+          1092.683951,
+          98.510236
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA8445",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.05587,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.05587,
+      "points": [
+        [
+          -124.354595,
+          1036.367098,
+          121.008305
+        ],
+        [
+          -124.354372,
+          1036.376127,
+          120.95317
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA8531",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.060091,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060091,
+      "points": [
+        [
+          -97.892397,
+          1047.087338,
+          55.383772
+        ],
+        [
+          -97.927031,
+          1047.131964,
+          55.404267
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA8533",
+      "label": "肋骨起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.061316,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061316,
+      "points": [
+        [
+          -71.06664,
+          1031.539764,
+          41.648688
+        ],
+        [
+          -71.046234,
+          1031.563541,
+          41.701394
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA16586",
+      "label": "髂嵴与腱膜止区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.059129,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059129,
+      "points": [
+        [
+          -82.077153,
+          961.992204,
+          57.996061
+        ],
+        [
+          -82.050483,
+          961.966852,
+          58.042345
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13336",
+      "b": "BP3-FMA11336",
+      "label": "髂嵴与腱膜止区",
+      "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 879,
+      "distance": 0.0,
+      "points": [
+        [
+          -7.107,
+          1121.2,
+          207.8
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9187",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.0,
+      "baseline": 0.055545,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.055545,
+      "points": [
+        [
+          -2.133898,
+          1349.932556,
+          11.71526
+        ],
+        [
+          -2.099399,
+          1349.915422,
+          11.755278
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9209",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.0,
+      "baseline": 0.057855,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.057855,
+      "points": [
+        [
+          -0.84676,
+          1329.72271,
+          2.281332
+        ],
+        [
+          -0.86933,
+          1329.698917,
+          2.328994
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9248",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.0,
+      "baseline": 0.059567,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059567,
+      "points": [
+        [
+          -2.107238,
+          1300.640837,
+          0.966563
+        ],
+        [
+          -2.056927,
+          1300.657039,
+          0.994031
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9922",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 10.647554,
+      "baseline": 10.647554,
+      "review": "pending",
+      "hits": 0,
+      "distance": 10.647554,
+      "points": [
+        [
+          -5.385137,
+          1294.164135,
+          -0.263842
+        ],
+        [
+          -0.13879,
+          1290.079951,
+          8.05275
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA12525",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 2.472725,
+      "baseline": 2.486171,
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.478323,
+      "points": [
+        [
+          -0.162745,
+          1391.579467,
+          23.675921
+        ],
+        [
+          -0.459204,
+          1390.226688,
+          25.731203
+        ]
+      ],
+      "beforePoints": [
+        [
+          -0.198996,
+          1391.378164,
+          23.533138
+        ],
+        [
+          -0.495945,
+          1390.054665,
+          25.616696
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA9165",
+      "label": "棘突及韧带起区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 6.440193,
+      "baseline": 6.440193,
+      "review": "pending",
+      "hits": 0,
+      "distance": 6.440193,
+      "points": [
+        [
+          -4.4,
+          1376.399994,
+          13.9035
+        ],
+        [
+          -2.658795,
+          1372.701639,
+          18.880092
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA13395",
+      "label": "肩胛骨内侧缘区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.0,
+      "baseline": 0.040742,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.040742,
+      "points": [
+        [
+          -66.513142,
+          1253.40099,
+          -9.676179
+        ],
+        [
+          -66.549867,
+          1253.403783,
+          -9.658761
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA13395",
+      "label": "肩胛骨内侧缘区",
+      "url": "https://www.kenhub.com/en/library/anatomy/rhomboid-muscles",
+      "source": 0.0,
+      "baseline": 0.055017,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.055017,
+      "points": [
+        [
+          -59.514293,
+          1304.821532,
+          -0.480399
+        ],
+        [
+          -59.552893,
+          1304.815888,
+          -0.441603
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33586",
+      "b": "BP3-FMA13322",
+      "label": "锁骨外侧区",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 0.0,
+      "baseline": 0.053537,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.053537,
+      "points": [
+        [
+          -91.101782,
+          1362.851774,
+          87.618336
+        ],
+        [
+          -91.117621,
+          1362.800687,
+          87.620669
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33584",
+      "b": "BP3-FMA13395",
+      "label": "肩峰与肩胛冈区",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 0.0,
+      "baseline": 0.058991,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.058991,
+      "points": [
+        [
+          -158.843386,
+          1357.562275,
+          55.637289
+        ],
+        [
+          -158.842595,
+          1357.50362,
+          55.643524
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA13395",
+      "label": "肩胛冈区",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 0.0,
+      "baseline": 0.056963,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.056963,
+      "points": [
+        [
+          -124.392319,
+          1342.075922,
+          19.899614
+        ],
+        [
+          -124.426224,
+          1342.037239,
+          19.87514
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9248",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 2.033022,
+      "baseline": 2.436731,
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.033022,
+      "points": [
+        [
+          -0.963031,
+          1304.126689,
+          -1.915504
+        ],
+        [
+          -1.279234,
+          1304.308663,
+          0.084517
+        ]
+      ],
+      "beforePoints": [
+        [
+          -0.400592,
+          1304.206491,
+          -2.22931
+        ],
+        [
+          -0.940832,
+          1304.222395,
+          0.146726
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9922",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 5.108251,
+      "baseline": 5.108251,
+      "review": "pending",
+      "hits": 0,
+      "distance": 5.108251,
+      "points": [
+        [
+          -1.23165,
+          1273.509979,
+          -3.77815
+        ],
+        [
+          0.181559,
+          1273.47218,
+          1.130581
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9945",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 7.313312,
+      "baseline": 7.313312,
+      "review": "pending",
+      "hits": 0,
+      "distance": 7.313312,
+      "points": [
+        [
+          -2.678135,
+          1236.802716,
+          -5.979604
+        ],
+        [
+          -1.67119,
+          1236.359954,
+          1.25051
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9968",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 8.866281,
+      "baseline": 8.866281,
+      "review": "pending",
+      "hits": 0,
+      "distance": 8.866281,
+      "points": [
+        [
+          -2.12467,
+          1211.979985,
+          -6.03095
+        ],
+        [
+          -0.915969,
+          1212.569952,
+          2.73272
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9991",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 3.632913,
+      "baseline": 3.632913,
+      "review": "pending",
+      "hits": 0,
+      "distance": 3.632913,
+      "points": [
+        [
+          -1.874885,
+          1180.800396,
+          -2.594311
+        ],
+        [
+          -1.3446,
+          1181.509972,
+          0.928949
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10014",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 3.176182,
+      "baseline": 3.176182,
+      "review": "pending",
+      "hits": 0,
+      "distance": 3.176182,
+      "points": [
+        [
+          -1.87249,
+          1158.769965,
+          1.56672
+        ],
+        [
+          -0.576493,
+          1159.129977,
+          4.44403
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10037",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 1.937283,
+      "baseline": 1.937283,
+      "review": "pending",
+      "hits": 0,
+      "distance": 1.937283,
+      "points": [
+        [
+          -1.629317,
+          1119.320929,
+          7.638923
+        ],
+        [
+          -1.597818,
+          1119.677881,
+          9.542777
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10059",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 2.479257,
+      "baseline": 2.479257,
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.479257,
+      "points": [
+        [
+          -0.153499,
+          1092.990041,
+          15.203
+        ],
+        [
+          -0.325117,
+          1093.538638,
+          17.614702
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10081",
+      "label": "棘突及韧带起区（仅核对相邻范围）",
+      "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+      "source": 2.037872,
+      "baseline": 2.037872,
+      "review": "pending",
+      "hits": 0,
+      "distance": 2.037872,
+      "points": [
+        [
+          0.155584,
+          1072.139978,
+          21.2301
+        ],
+        [
+          -0.028038,
+          1072.028923,
+          23.256642
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13375",
+      "b": "BP3-FMA7909",
+      "label": "肋骨起区",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/",
+      "source": 0.0,
+      "baseline": 0.014386,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.014386,
+      "points": [
+        [
+          -78.419288,
+          1276.457,
+          151.59363
+        ],
+        [
+          -78.409368,
+          1276.454223,
+          151.583589
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13375",
+      "b": "BP3-FMA7957",
+      "label": "肋骨起区",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/",
+      "source": 0.0,
+      "baseline": 0.013409,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.013409,
+      "points": [
+        [
+          -109.782977,
+          1262.975496,
+          135.408713
+        ],
+        [
+          -109.77503,
+          1262.967717,
+          135.401222
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13375",
+      "b": "BP3-FMA8066",
+      "label": "肋骨起区",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/",
+      "source": 0.0,
+      "baseline": 0.014494,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.014494,
+      "points": [
+        [
+          -103.880386,
+          1212.371417,
+          170.247935
+        ],
+        [
+          -103.869284,
+          1212.369335,
+          170.238852
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13375",
+      "b": "BP3-FMA13395",
+      "label": "喙突区",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291263/",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 507,
+      "distance": 0.0,
+      "points": [
+        [
+          -124.922,
+          1340.835,
+          91.21
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA34691",
+      "b": "BP3-FMA23131",
+      "label": "止区（各部共腱，非独立端点）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.062706,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.062706,
+      "points": [
+        [
+          188.495308,
+          1266.619682,
+          82.519621
+        ],
+        [
+          188.484185,
+          1266.616801,
+          82.457977
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA79980",
+      "b": "BP3-FMA23131",
+      "label": "止区（各部共腱，非独立端点）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.061592,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061592,
+      "points": [
+        [
+          183.362741,
+          1272.941015,
+          83.125393
+        ],
+        [
+          183.374187,
+          1272.946992,
+          83.06517
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA45875",
+      "b": "BP3-FMA23131",
+      "label": "止区（各部共腱，非独立端点）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.06302,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.06302,
+      "points": [
+        [
+          178.67449,
+          1276.138879,
+          82.788689
+        ],
+        [
+          178.674251,
+          1276.141208,
+          82.725713
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13399",
+      "b": "BP3-FMA13396",
+      "label": "肩胛内侧缘区",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.058509,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.058509,
+      "points": [
+        [
+          81.750059,
+          1316.634735,
+          16.38826
+        ],
+        [
+          81.778108,
+          1316.650213,
+          16.339301
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13399",
+      "b": "BP3-FMA7987",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.032912,
+      "baseline": 0.032912,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.032912,
+      "points": [
+        [
+          63.615175,
+          1353.974753,
+          101.92565
+        ],
+        [
+          63.613497,
+          1353.950024,
+          101.903997
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13399",
+      "b": "BP3-FMA8012",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.059789,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059789,
+      "points": [
+        [
+          78.231507,
+          1356.476039,
+          77.572814
+        ],
+        [
+          78.221471,
+          1356.444382,
+          77.523096
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13399",
+      "b": "BP3-FMA8039",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.622582,
+      "baseline": 0.622582,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.622582,
+      "points": [
+        [
+          84.454596,
+          1340.554209,
+          47.180357
+        ],
+        [
+          84.064111,
+          1340.099018,
+          47.34748
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13399",
+      "b": "BP3-FMA8148",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.54686,
+      "baseline": 0.54686,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.54686,
+      "points": [
+        [
+          115.174314,
+          1269.753198,
+          120.508137
+        ],
+        [
+          114.804469,
+          1269.458055,
+          120.233983
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13399",
+      "b": "BP3-FMA8093",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.376634,
+      "baseline": 0.434548,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.434548,
+      "points": [
+        [
+          84.234476,
+          1289.358549,
+          16.628666
+        ],
+        [
+          84.041689,
+          1289.182057,
+          16.975819
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13399",
+      "b": "BP3-FMA8202",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.434911,
+      "baseline": 0.434911,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.434911,
+      "points": [
+        [
+          87.45114,
+          1250.167403,
+          10.409382
+        ],
+        [
+          87.259044,
+          1250.317757,
+          10.769437
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13399",
+      "b": "BP3-FMA8256",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.58906,
+      "baseline": 0.58906,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.58906,
+      "points": [
+        [
+          88.773109,
+          1228.971958,
+          9.700906
+        ],
+        [
+          88.460732,
+          1228.774446,
+          10.159602
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13399",
+      "b": "BP3-FMA8310",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.632355,
+      "baseline": 0.632355,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.632355,
+      "points": [
+        [
+          92.17917,
+          1178.627777,
+          16.188536
+        ],
+        [
+          91.809186,
+          1178.770963,
+          16.680961
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA34690",
+      "b": "BP3-FMA23130",
+      "label": "止区（各部共腱，非独立端点）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.061049,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061049,
+      "points": [
+        [
+          -188.403503,
+          1255.79417,
+          82.677447
+        ],
+        [
+          -188.413393,
+          1255.795515,
+          82.61722
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA79979",
+      "b": "BP3-FMA23130",
+      "label": "止区（各部共腱，非独立端点）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.06055,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.06055,
+      "points": [
+        [
+          -179.239315,
+          1273.804748,
+          82.727978
+        ],
+        [
+          -179.245356,
+          1273.810048,
+          82.667964
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA45874",
+      "b": "BP3-FMA23130",
+      "label": "止区（各部共腱，非独立端点）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.062368,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.062368,
+      "points": [
+        [
+          -180.362543,
+          1278.740251,
+          82.815107
+        ],
+        [
+          -180.366493,
+          1278.738075,
+          82.752902
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13398",
+      "b": "BP3-FMA13395",
+      "label": "肩胛内侧缘区",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.060057,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060057,
+      "points": [
+        [
+          -113.027439,
+          1247.303562,
+          23.285987
+        ],
+        [
+          -113.038953,
+          1247.325177,
+          23.23115
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13398",
+      "b": "BP3-FMA7857",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.062894,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.062894,
+      "points": [
+        [
+          -65.364559,
+          1358.260372,
+          97.596768
+        ],
+        [
+          -65.348307,
+          1358.223285,
+          97.548642
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13398",
+      "b": "BP3-FMA7882",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.061343,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061343,
+      "points": [
+        [
+          -96.123103,
+          1337.511603,
+          88.270727
+        ],
+        [
+          -96.065402,
+          1337.499976,
+          88.288002
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13398",
+      "b": "BP3-FMA7909",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.060754,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060754,
+      "points": [
+        [
+          -105.856309,
+          1295.40774,
+          110.626657
+        ],
+        [
+          -105.805536,
+          1295.397859,
+          110.594789
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13398",
+      "b": "BP3-FMA7957",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.060575,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060575,
+      "points": [
+        [
+          -97.701305,
+          1313.00004,
+          42.143614
+        ],
+        [
+          -97.655577,
+          1312.966111,
+          42.164279
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13398",
+      "b": "BP3-FMA8066",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.061009,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061009,
+      "points": [
+        [
+          -125.917957,
+          1254.596112,
+          84.885034
+        ],
+        [
+          -125.858469,
+          1254.582574,
+          84.885366
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13398",
+      "b": "BP3-FMA8175",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.06211,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.06211,
+      "points": [
+        [
+          -126.803945,
+          1190.887944,
+          138.670408
+        ],
+        [
+          -126.749167,
+          1190.873559,
+          138.64491
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13398",
+      "b": "BP3-FMA8229",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.060515,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060515,
+      "points": [
+        [
+          -121.300225,
+          1206.616177,
+          42.800203
+        ],
+        [
+          -121.248122,
+          1206.617758,
+          42.830942
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13398",
+      "b": "BP3-FMA8283",
+      "label": "肋骨邻域（整组）",
+      "url": "https://www.kenhub.com/en/library/anatomy/shoulder-muscles",
+      "source": 0.0,
+      "baseline": 0.062712,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.062712,
+      "points": [
+        [
+          -130.374004,
+          1137.724304,
+          95.58183
+        ],
+        [
+          -130.312942,
+          1137.710399,
+          95.578532
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA16586",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.029222,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.029222,
+      "points": [
+        [
+          -8.063412,
+          810.598481,
+          146.634924
+        ],
+        [
+          -8.082124,
+          810.582548,
+          146.619114
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA7488",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.030468,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.030468,
+      "points": [
+        [
+          -8.953068,
+          1180.377922,
+          201.789083
+        ],
+        [
+          -8.926543,
+          1180.387964,
+          201.777952
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA8070",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 532,
+      "distance": 0.0,
+      "points": [
+        [
+          -60.406,
+          1190.401,
+          201.751
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA8194",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1029,
+      "distance": 0.0,
+      "points": [
+        [
+          -53.327,
+          1178.129,
+          200.162
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA8248",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1707,
+      "distance": 0.0,
+      "points": [
+        [
+          -44.947,
+          1157.517,
+          205.275
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13378",
+      "b": "BP3-FMA16587",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.060283,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060283,
+      "points": [
+        [
+          13.563298,
+          812.280463,
+          149.216907
+        ],
+        [
+          13.584533,
+          812.237623,
+          149.180194
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13378",
+      "b": "BP3-FMA7488",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.060264,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060264,
+      "points": [
+        [
+          7.367454,
+          1178.969395,
+          200.677442
+        ],
+        [
+          7.32588,
+          1179.007995,
+          200.657111
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13378",
+      "b": "BP3-FMA8112",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 453,
+      "distance": 0.0,
+      "points": [
+        [
+          58.407,
+          1190.308,
+          201.544
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13378",
+      "b": "BP3-FMA8221",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 915,
+      "distance": 0.0,
+      "points": [
+        [
+          52.172,
+          1178.038,
+          200.164
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13378",
+      "b": "BP3-FMA8275",
+      "label": "耻骨所在骨面、剑突与肋软骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/rectus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1577,
+      "distance": 0.0,
+      "points": [
+        [
+          46.203,
+          1153.848,
+          205.009
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13892",
+      "b": "BP3-FMA16586",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.060269,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060269,
+      "points": [
+        [
+          -103.857717,
+          964.334281,
+          83.094819
+        ],
+        [
+          -103.886959,
+          964.294597,
+          83.060142
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13892",
+      "b": "BP3-FMA11336",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 4183,
+      "distance": 0.0,
+      "points": [
+        [
+          -9.378,
+          1006.703,
+          196.247
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13892",
+      "b": "BP3-FMA8445",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.051007,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.051007,
+      "points": [
+        [
+          -117.505789,
+          1025.435878,
+          115.137334
+        ],
+        [
+          -117.519905,
+          1025.484234,
+          115.129326
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13892",
+      "b": "BP3-FMA8531",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.060956,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060956,
+      "points": [
+        [
+          -105.676152,
+          1035.257627,
+          67.575542
+        ],
+        [
+          -105.700655,
+          1035.30531,
+          67.604552
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13892",
+      "b": "BP3-FMA8533",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.061175,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061175,
+      "points": [
+        [
+          -80.315832,
+          1022.855383,
+          50.899098
+        ],
+        [
+          -80.2719,
+          1022.869945,
+          50.939102
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13893",
+      "b": "BP3-FMA16587",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.059424,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059424,
+      "points": [
+        [
+          79.191235,
+          963.047557,
+          57.272365
+        ],
+        [
+          79.205023,
+          962.991154,
+          57.285009
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13893",
+      "b": "BP3-FMA11336",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 2967,
+      "distance": 0.0,
+      "points": [
+        [
+          7.972,
+          1002.656,
+          195.965
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13893",
+      "b": "BP3-FMA8472",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.054106,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.054106,
+      "points": [
+        [
+          115.374133,
+          1025.371909,
+          115.106091
+        ],
+        [
+          115.364394,
+          1025.424743,
+          115.099677
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13893",
+      "b": "BP3-FMA8532",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.060519,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060519,
+      "points": [
+        [
+          100.904334,
+          1038.699607,
+          63.76725
+        ],
+        [
+          100.945572,
+          1038.740327,
+          63.784679
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13893",
+      "b": "BP3-FMA8534",
+      "label": "髂嵴所在骨面、腹白线与下部肋骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle",
+      "source": 0.0,
+      "baseline": 0.057655,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.057655,
+      "points": [
+        [
+          81.49597,
+          1024.086833,
+          58.024466
+        ],
+        [
+          81.451358,
+          1024.068642,
+          57.992796
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22344",
+      "b": "BP3-FMA16586",
+      "label": "髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）",
+      "url": "https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.058752,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.058752,
+      "points": [
+        [
+          -119.12938,
+          927.488377,
+          136.768386
+        ],
+        [
+          -119.126158,
+          927.455112,
+          136.720067
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22344",
+      "b": "BP3-FMA11336",
+      "label": "髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）",
+      "url": "https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 2572,
+      "distance": 0.0,
+      "points": [
+        [
+          -7.7,
+          952.062,
+          176.031
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22344",
+      "b": "BP3-FMA8248",
+      "label": "髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）",
+      "url": "https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 626,
+      "distance": 0.0,
+      "points": [
+        [
+          -25.788,
+          1158.851,
+          197.364
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22345",
+      "b": "BP3-FMA16587",
+      "label": "髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）",
+      "url": "https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.06078,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.06078,
+      "points": [
+        [
+          113.322512,
+          894.181741,
+          147.142496
+        ],
+        [
+          113.370037,
+          894.214284,
+          147.123092
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22345",
+      "b": "BP3-FMA11336",
+      "label": "髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）",
+      "url": "https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1660,
+      "distance": 0.0,
+      "points": [
+        [
+          5.999,
+          952.517,
+          175.573
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22345",
+      "b": "BP3-FMA8275",
+      "label": "髂嵴所在骨面、白线及第 7 肋软骨（部分邻域）",
+      "url": "https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 426,
+      "distance": 0.0,
+      "points": [
+        [
+          24.573,
+          1158.707,
+          197.362
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22346",
+      "b": "BP3-FMA16586",
+      "label": "耻骨所在骨面与腹白线",
+      "url": "https://www.kenhub.com/en/library/anatomy/pyramidalis-muscle",
+      "source": 0.0,
+      "baseline": 0.060459,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060459,
+      "points": [
+        [
+          -21.876918,
+          811.199367,
+          147.547215
+        ],
+        [
+          -21.867695,
+          811.145747,
+          147.520849
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22346",
+      "b": "BP3-FMA11336",
+      "label": "耻骨所在骨面与腹白线",
+      "url": "https://www.kenhub.com/en/library/anatomy/pyramidalis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 798,
+      "distance": 0.0,
+      "points": [
+        [
+          -4.375,
+          835.133,
+          155.098
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22347",
+      "b": "BP3-FMA16587",
+      "label": "耻骨所在骨面与腹白线",
+      "url": "https://www.kenhub.com/en/library/anatomy/pyramidalis-muscle",
+      "source": 0.0,
+      "baseline": 0.063094,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.063094,
+      "points": [
+        [
+          18.319394,
+          813.180447,
+          147.157595
+        ],
+        [
+          18.307463,
+          813.123125,
+          147.134083
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22347",
+      "b": "BP3-FMA11336",
+      "label": "耻骨所在骨面与腹白线",
+      "url": "https://www.kenhub.com/en/library/anatomy/pyramidalis-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1011,
+      "distance": 0.0,
+      "points": [
+        [
+          2.82,
+          835.57,
+          154.86
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22348",
+      "b": "BP3-FMA16586",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.0,
+      "baseline": 0.057085,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.057085,
+      "points": [
+        [
+          -46.15325,
+          928.892725,
+          36.310539
+        ],
+        [
+          -46.182741,
+          928.887175,
+          36.261978
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22348",
+      "b": "BP3-FMA8533",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.0,
+      "baseline": 0.058872,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.058872,
+      "points": [
+        [
+          -63.773112,
+          1039.605305,
+          38.664052
+        ],
+        [
+          -63.823813,
+          1039.634946,
+          38.659972
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22348",
+      "b": "BP3-FMA13072",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.0,
+      "baseline": 0.06082,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.06082,
+      "points": [
+        [
+          -35.124825,
+          1061.605825,
+          55.552469
+        ],
+        [
+          -35.096326,
+          1061.621578,
+          55.603838
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22348",
+      "b": "BP3-FMA13073",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.0,
+      "baseline": 0.04761,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.04761,
+      "points": [
+        [
+          -27.505144,
+          1035.427222,
+          59.934714
+        ],
+        [
+          -27.474663,
+          1035.399612,
+          59.958701
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22348",
+      "b": "BP3-FMA13074",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.0,
+      "baseline": 0.061571,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061571,
+      "points": [
+        [
+          -32.015559,
+          1003.973922,
+          68.27946
+        ],
+        [
+          -32.014375,
+          1003.988497,
+          68.339269
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22348",
+      "b": "BP3-FMA13075",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.989004,
+      "baseline": 0.989004,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.989004,
+      "points": [
+        [
+          -27.376912,
+          982.901922,
+          55.089747
+        ],
+        [
+          -26.587101,
+          982.784986,
+          55.673402
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22349",
+      "b": "BP3-FMA16587",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.911801,
+      "baseline": 0.911801,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.911801,
+      "points": [
+        [
+          43.019954,
+          922.721922,
+          35.142463
+        ],
+        [
+          43.55633,
+          922.509406,
+          34.436404
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22349",
+      "b": "BP3-FMA8534",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.0,
+      "baseline": 0.060352,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060352,
+      "points": [
+        [
+          57.14893,
+          1048.06093,
+          35.327786
+        ],
+        [
+          57.193723,
+          1048.097438,
+          35.345195
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22349",
+      "b": "BP3-FMA13072",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.0,
+      "baseline": 0.059513,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059513,
+      "points": [
+        [
+          30.006361,
+          1059.330431,
+          54.281586
+        ],
+        [
+          30.02078,
+          1059.373312,
+          54.320252
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22349",
+      "b": "BP3-FMA13073",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.0,
+      "baseline": 0.053898,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.053898,
+      "points": [
+        [
+          23.592001,
+          1034.717679,
+          59.082448
+        ],
+        [
+          23.56385,
+          1034.730548,
+          59.126572
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22349",
+      "b": "BP3-FMA13074",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.0,
+      "baseline": 0.056525,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.056525,
+      "points": [
+        [
+          32.112584,
+          1002.123492,
+          66.172821
+        ],
+        [
+          32.097815,
+          1002.174634,
+          66.153811
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22349",
+      "b": "BP3-FMA13075",
+      "label": "腰椎、末肋与髂嵴所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+      "source": 0.738277,
+      "baseline": 0.738277,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.738277,
+      "points": [
+        [
+          26.350431,
+          958.661567,
+          53.5
+        ],
+        [
+          25.641259,
+          958.628986,
+          53.702647
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22342",
+      "b": "BP3-FMA10081",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.0539,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.0539,
+      "points": [
+        [
+          -21.639493,
+          1085.810062,
+          79.914121
+        ],
+        [
+          -21.611404,
+          1085.85586,
+          79.909797
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22342",
+      "b": "BP3-FMA13072",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.059659,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059659,
+      "points": [
+        [
+          -13.60211,
+          1054.929642,
+          97.19549
+        ],
+        [
+          -13.611122,
+          1054.986859,
+          97.181201
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22342",
+      "b": "BP3-FMA13073",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.051446,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.051446,
+      "points": [
+        [
+          -19.886437,
+          1022.513345,
+          105.469131
+        ],
+        [
+          -19.854611,
+          1022.549943,
+          105.451975
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22342",
+      "b": "BP3-FMA13074",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.059753,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059753,
+      "points": [
+        [
+          -16.570164,
+          988.296102,
+          96.674733
+        ],
+        [
+          -16.573731,
+          988.354879,
+          96.684885
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22342",
+      "b": "BP3-FMA13075",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.058708,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.058708,
+      "points": [
+        [
+          -22.75057,
+          978.413694,
+          96.370008
+        ],
+        [
+          -22.692951,
+          978.416306,
+          96.359058
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22342",
+      "b": "BP3-FMA13076",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.060036,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060036,
+      "points": [
+        [
+          -44.937116,
+          953.303967,
+          71.483899
+        ],
+        [
+          -44.926266,
+          953.269659,
+          71.435841
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22343",
+      "b": "BP3-FMA10081",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.054343,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.054343,
+      "points": [
+        [
+          20.865815,
+          1085.819256,
+          80.226946
+        ],
+        [
+          20.824845,
+          1085.853871,
+          80.218206
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22343",
+      "b": "BP3-FMA13072",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.061262,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061262,
+      "points": [
+        [
+          19.28295,
+          1054.537631,
+          94.86166
+        ],
+        [
+          19.242715,
+          1054.579469,
+          94.842069
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22343",
+      "b": "BP3-FMA13073",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.05811,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.05811,
+      "points": [
+        [
+          20.580361,
+          1022.531925,
+          100.641711
+        ],
+        [
+          20.570643,
+          1022.588889,
+          100.635586
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22343",
+      "b": "BP3-FMA13074",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.059966,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059966,
+      "points": [
+        [
+          20.892522,
+          1016.200099,
+          98.835516
+        ],
+        [
+          20.865915,
+          1016.147562,
+          98.824212
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22343",
+      "b": "BP3-FMA13075",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.060282,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060282,
+      "points": [
+        [
+          20.097667,
+          954.321962,
+          101.864975
+        ],
+        [
+          20.05333,
+          954.358541,
+          101.846807
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22343",
+      "b": "BP3-FMA13076",
+      "label": "胸腰椎邻域，未含股骨端",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.060632,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060632,
+      "points": [
+        [
+          25.413421,
+          947.603584,
+          86.284105
+        ],
+        [
+          25.358441,
+          947.628604,
+          86.278864
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22322",
+      "b": "BP3-FMA16586",
+      "label": "髂窝所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.053921,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.053921,
+      "points": [
+        [
+          -112.629617,
+          886.110899,
+          140.29113
+        ],
+        [
+          -112.630159,
+          886.16285,
+          140.276699
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22323",
+      "b": "BP3-FMA16587",
+      "label": "髂窝所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+      "source": 0.0,
+      "baseline": 0.062166,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.062166,
+      "points": [
+        [
+          63.855971,
+          833.772677,
+          123.185577
+        ],
+        [
+          63.849977,
+          833.763402,
+          123.124399
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA7488",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.027303,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.027303,
+      "points": [
+        [
+          0.087151,
+          1178.520083,
+          193.245415
+        ],
+        [
+          0.083677,
+          1178.523392,
+          193.272294
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8248",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 239,
+      "distance": 0.0,
+      "points": [
+        [
+          -38.425,
+          1156.144,
+          194.204
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8229",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.018928,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.018928,
+      "points": [
+        [
+          -102.863334,
+          1128.015876,
+          170.928165
+        ],
+        [
+          -102.880971,
+          1128.013787,
+          170.934711
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8283",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.017292,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.017292,
+      "points": [
+        [
+          -109.829728,
+          1102.286646,
+          158.727092
+        ],
+        [
+          -109.832814,
+          1102.28375,
+          158.710326
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8364",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.026338,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.026338,
+      "points": [
+        [
+          -115.590198,
+          1059.157216,
+          128.311665
+        ],
+        [
+          -115.60651,
+          1059.164682,
+          128.292382
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8445",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.0279,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.0279,
+      "points": [
+        [
+          -116.225025,
+          1032.544326,
+          110.872802
+        ],
+        [
+          -116.251417,
+          1032.538877,
+          110.880028
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8531",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.027419,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.027419,
+      "points": [
+        [
+          -94.268306,
+          1055.965922,
+          55.71364
+        ],
+        [
+          -94.292236,
+          1055.970895,
+          55.701214
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8533",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.02665,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.02665,
+      "points": [
+        [
+          -82.987197,
+          1023.297453,
+          58.560382
+        ],
+        [
+          -82.984782,
+          1023.282984,
+          58.538133
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA13072",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.027543,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.027543,
+      "points": [
+        [
+          -9.955688,
+          1082.484772,
+          103.308583
+        ],
+        [
+          -9.944848,
+          1082.486993,
+          103.28336
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA13073",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.026048,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.026048,
+      "points": [
+        [
+          12.603234,
+          1051.141785,
+          105.87119
+        ],
+        [
+          12.600135,
+          1051.115974,
+          105.869543
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8275",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 322,
+      "distance": 0.0,
+      "points": [
+        [
+          36.746,
+          1143.266,
+          196.138
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8256",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.690569,
+      "baseline": 0.690569,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.690569,
+      "points": [
+        [
+          100.336158,
+          1128.560379,
+          170.127564
+        ],
+        [
+          100.843431,
+          1128.49957,
+          170.592174
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8310",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.667936,
+      "baseline": 0.667936,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.667936,
+      "points": [
+        [
+          108.062466,
+          1090.587321,
+          153.073273
+        ],
+        [
+          108.600542,
+          1090.521812,
+          153.463557
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8391",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.020045,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.020045,
+      "points": [
+        [
+          113.449605,
+          1061.497032,
+          129.532589
+        ],
+        [
+          113.461211,
+          1061.491251,
+          129.517302
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8472",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.026336,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.026336,
+      "points": [
+        [
+          113.979428,
+          1026.530926,
+          114.27224
+        ],
+        [
+          114.00335,
+          1026.533119,
+          114.261445
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8532",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.026479,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.026479,
+      "points": [
+        [
+          106.78079,
+          1037.343489,
+          82.770496
+        ],
+        [
+          106.795996,
+          1037.330031,
+          82.753502
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13295",
+      "b": "BP3-FMA8534",
+      "label": "膈肌腰、肋、胸骨部邻域（非分束）",
+      "url": "https://www.kenhub.com/en/library/anatomy/diaphragm",
+      "source": 0.0,
+      "baseline": 0.027175,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.027175,
+      "points": [
+        [
+          81.359331,
+          1024.00466,
+          58.093089
+        ],
+        [
+          81.356951,
+          1023.988455,
+          58.071405
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA16586",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 808,
+      "distance": 0.0,
+      "points": [
+        [
+          -55.225,
+          939.412,
+          29.813
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA23130",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 989,
+      "distance": 0.0,
+      "points": [
+        [
+          -172.21,
+          1267.677,
+          73.49
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA8445",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1395,
+      "distance": 0.0,
+      "points": [
+        [
+          -108.628,
+          1089.472,
+          47.513
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA8531",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 478,
+      "distance": 0.0,
+      "points": [
+        [
+          -94.212,
+          1061.359,
+          46.129
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13358",
+      "b": "BP3-FMA8533",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 782,
+      "distance": 0.0,
+      "points": [
+        [
+          -73.798,
+          1040.826,
+          41.839
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA16587",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.0,
+      "baseline": 0.028255,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.028255,
+      "points": [
+        [
+          81.554442,
+          962.152344,
+          57.247731
+        ],
+        [
+          81.544723,
+          962.135711,
+          57.268401
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA23131",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 451,
+      "distance": 0.0,
+      "points": [
+        [
+          172.832,
+          1261.134,
+          70.993
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA8472",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.0,
+      "baseline": 0.026789,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.026789,
+      "points": [
+        [
+          96.712123,
+          1091.801813,
+          38.210957
+        ],
+        [
+          96.715135,
+          1091.820973,
+          38.229436
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA8532",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.729,
+      "baseline": 0.729,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.729,
+      "points": [
+        [
+          90.087978,
+          1063.564679,
+          42.782333
+        ],
+        [
+          89.547878,
+          1063.571636,
+          43.271909
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA8534",
+      "label": "髂嵴、下位肋与肱骨邻域，腱膜未另分割",
+      "url": "https://www.kenhub.com/en/library/anatomy/latissimus-dorsi-muscle",
+      "source": 0.0,
+      "baseline": 0.027313,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.027313,
+      "points": [
+        [
+          70.741123,
+          1038.793465,
+          40.010626
+        ],
+        [
+          70.723354,
+          1038.796408,
+          40.031159
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22878",
+      "b": "BP3-FMA16202",
+      "label": "骶髂邻域，腰背肌束未单列",
+      "url": "https://www.kenhub.com/en/library/anatomy/multifidus-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1197,
+      "distance": 0.0,
+      "points": [
+        [
+          -12.864,
+          884.234,
+          22.178
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22878",
+      "b": "BP3-FMA16586",
+      "label": "骶髂邻域，腰背肌束未单列",
+      "url": "https://www.kenhub.com/en/library/anatomy/multifidus-muscle",
+      "source": 5.260756,
+      "baseline": 5.260756,
+      "review": "pending",
+      "hits": 0,
+      "distance": 5.260756,
+      "points": [
+        [
+          -37.999999,
+          896.475017,
+          33.750001
+        ],
+        [
+          -42.461274,
+          899.058331,
+          32.701633
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22879",
+      "b": "BP3-FMA16202",
+      "label": "骶髂邻域，腰背肌束未单列",
+      "url": "https://www.kenhub.com/en/library/anatomy/multifidus-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1027,
+      "distance": 0.0,
+      "points": [
+        [
+          13.978,
+          876.322,
+          17.554
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA22879",
+      "b": "BP3-FMA16587",
+      "label": "骶髂邻域，腰背肌束未单列",
+      "url": "https://www.kenhub.com/en/library/anatomy/multifidus-muscle",
+      "source": 8.180822,
+      "baseline": 8.180822,
+      "review": "pending",
+      "hits": 0,
+      "distance": 8.180822,
+      "points": [
+        [
+          35.927702,
+          896.749973,
+          35.500001
+        ],
+        [
+          42.889327,
+          900.633251,
+          33.661042
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49001",
+      "b": "BP3-FMA52892",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.298584,
+      "baseline": 0.298584,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.298584,
+      "points": [
+        [
+          -58.6164,
+          1507.640004,
+          129.371002
+        ],
+        [
+          -58.551976,
+          1507.690034,
+          129.658229
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49001",
+      "b": "BP3-FMA52738",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.054843,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.054843,
+      "points": [
+        [
+          -58.021536,
+          1511.679698,
+          120.251547
+        ],
+        [
+          -58.049482,
+          1511.7266,
+          120.256737
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49001",
+      "b": "BP3-FMA52748",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.053956,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.053956,
+      "points": [
+        [
+          -46.264029,
+          1497.12496,
+          109.926811
+        ],
+        [
+          -46.214608,
+          1497.130036,
+          109.905761
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49002",
+      "b": "BP3-FMA52893",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.273782,
+      "baseline": 0.273782,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.273782,
+      "points": [
+        [
+          57.183702,
+          1507.640004,
+          129.336998
+        ],
+        [
+          57.114314,
+          1507.685446,
+          129.597914
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49002",
+      "b": "BP3-FMA52739",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.055003,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.055003,
+      "points": [
+        [
+          56.628362,
+          1511.885959,
+          119.557501
+        ],
+        [
+          56.621844,
+          1511.936424,
+          119.578384
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49002",
+      "b": "BP3-FMA52748",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.060147,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060147,
+      "points": [
+        [
+          43.786051,
+          1493.933543,
+          112.970641
+        ],
+        [
+          43.727361,
+          1493.931878,
+          112.957588
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49004",
+      "b": "BP3-FMA52892",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.048421,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.048421,
+      "points": [
+        [
+          -53.625064,
+          1501.968165,
+          140.72559
+        ],
+        [
+          -53.613432,
+          1502.01049,
+          140.746031
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49004",
+      "b": "BP3-FMA52738",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.054214,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.054214,
+      "points": [
+        [
+          -60.483195,
+          1509.259956,
+          130.178068
+        ],
+        [
+          -60.470451,
+          1509.310936,
+          130.164735
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49004",
+      "b": "BP3-FMA52748",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.061347,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061347,
+      "points": [
+        [
+          -40.908013,
+          1463.239587,
+          118.294289
+        ],
+        [
+          -40.847028,
+          1463.233664,
+          118.291247
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49005",
+      "b": "BP3-FMA52893",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.052229,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.052229,
+      "points": [
+        [
+          55.454217,
+          1505.506158,
+          134.466752
+        ],
+        [
+          55.479118,
+          1505.54964,
+          134.481487
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49005",
+      "b": "BP3-FMA52739",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.055862,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.055862,
+      "points": [
+        [
+          59.292484,
+          1509.672523,
+          130.566567
+        ],
+        [
+          59.247524,
+          1509.702158,
+          130.551704
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49005",
+      "b": "BP3-FMA52748",
+      "label": "颧弓所在骨与下颌骨",
+      "url": "https://www.kenhub.com/en/library/anatomy/masseter-muscle",
+      "source": 0.0,
+      "baseline": 0.056938,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.056938,
+      "points": [
+        [
+          39.068463,
+          1459.21829,
+          123.425749
+        ],
+        [
+          39.014308,
+          1459.235872,
+          123.426053
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49007",
+      "b": "BP3-FMA52738",
+      "label": "颞窝及下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/temporal-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 2520,
+      "distance": 0.0,
+      "points": [
+        [
+          -62.75,
+          1536.358,
+          99.397
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49007",
+      "b": "BP3-FMA52748",
+      "label": "颞窝及下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/temporal-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 1803,
+      "distance": 0.0,
+      "points": [
+        [
+          -42.382,
+          1495.433,
+          140.045
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49008",
+      "b": "BP3-FMA52739",
+      "label": "颞窝及下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/temporal-muscle",
+      "source": 0.0,
+      "baseline": 0.005389,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.005389,
+      "points": [
+        [
+          67.394507,
+          1557.788,
+          98.313271
+        ],
+        [
+          67.396624,
+          1557.784245,
+          98.310037
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49008",
+      "b": "BP3-FMA52748",
+      "label": "颞窝及下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/temporal-muscle",
+      "source": 0.0,
+      "baseline": 0.049258,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.049258,
+      "points": [
+        [
+          41.704288,
+          1501.142653,
+          137.631319
+        ],
+        [
+          41.66787,
+          1501.126209,
+          137.660122
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49012",
+      "b": "BP3-FMA52736",
+      "label": "蝶骨及下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/medial-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.058765,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.058765,
+      "points": [
+        [
+          -17.232274,
+          1509.799505,
+          122.994326
+        ],
+        [
+          -17.238252,
+          1509.847046,
+          123.028346
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49012",
+      "b": "BP3-FMA52748",
+      "label": "蝶骨及下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/medial-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.061885,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061885,
+      "points": [
+        [
+          -35.049824,
+          1478.641471,
+          109.886284
+        ],
+        [
+          -35.108658,
+          1478.649552,
+          109.903689
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49013",
+      "b": "BP3-FMA52736",
+      "label": "蝶骨及下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/medial-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 192,
+      "distance": 0.0,
+      "points": [
+        [
+          15.043,
+          1509.21,
+          122.243
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49013",
+      "b": "BP3-FMA52748",
+      "label": "蝶骨及下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/medial-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 324,
+      "distance": 0.0,
+      "points": [
+        [
+          33.665,
+          1472.114,
+          113.776
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49022",
+      "b": "BP3-FMA52736",
+      "label": "翼外肌与邻近骨面，未测关节盘",
+      "url": "https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.051465,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.051465,
+      "points": [
+        [
+          -28.440056,
+          1495.219199,
+          123.099115
+        ],
+        [
+          -28.407357,
+          1495.254562,
+          123.117251
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49022",
+      "b": "BP3-FMA52748",
+      "label": "翼外肌与邻近骨面，未测关节盘",
+      "url": "https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.061467,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061467,
+      "points": [
+        [
+          -42.273539,
+          1513.174756,
+          108.327667
+        ],
+        [
+          -42.29213,
+          1513.146877,
+          108.276136
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49023",
+      "b": "BP3-FMA52736",
+      "label": "翼外肌与邻近骨面，未测关节盘",
+      "url": "https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.050934,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.050934,
+      "points": [
+        [
+          26.971944,
+          1503.567338,
+          119.603299
+        ],
+        [
+          26.95404,
+          1503.528426,
+          119.630859
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49023",
+      "b": "BP3-FMA52748",
+      "label": "翼外肌与邻近骨面，未测关节盘",
+      "url": "https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.062598,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.062598,
+      "points": [
+        [
+          38.358203,
+          1513.394858,
+          107.838316
+        ],
+        [
+          38.363547,
+          1513.360023,
+          107.786581
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49024",
+      "b": "BP3-FMA52736",
+      "label": "翼外肌与邻近骨面，未测关节盘",
+      "url": "https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.056448,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.056448,
+      "points": [
+        [
+          -37.572768,
+          1511.432988,
+          113.877403
+        ],
+        [
+          -37.518198,
+          1511.445146,
+          113.885184
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49024",
+      "b": "BP3-FMA52748",
+      "label": "翼外肌与邻近骨面，未测关节盘",
+      "url": "https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.250069,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.250069,
+      "points": [
+        [
+          -38.285986,
+          1511.602521,
+          108.205996
+        ],
+        [
+          -38.425737,
+          1511.58467,
+          107.999393
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49025",
+      "b": "BP3-FMA52736",
+      "label": "翼外肌与邻近骨面，未测关节盘",
+      "url": "https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.060416,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060416,
+      "points": [
+        [
+          36.84907,
+          1512.137406,
+          116.050574
+        ],
+        [
+          36.803025,
+          1512.17651,
+          116.049628
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA49025",
+      "b": "BP3-FMA52748",
+      "label": "翼外肌与邻近骨面，未测关节盘",
+      "url": "https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle",
+      "source": 0.0,
+      "baseline": 0.259514,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.259514,
+      "points": [
+        [
+          36.934651,
+          1511.553884,
+          108.203769
+        ],
+        [
+          37.075566,
+          1511.535236,
+          107.986644
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46812",
+      "b": "BP3-FMA52892",
+      "label": "颧骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.057047,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.057047,
+      "points": [
+        [
+          -43.208338,
+          1494.421639,
+          158.13746
+        ],
+        [
+          -43.217793,
+          1494.472417,
+          158.11324
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46813",
+      "b": "BP3-FMA52893",
+      "label": "颧骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.059481,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059481,
+      "points": [
+        [
+          47.859893,
+          1496.476917,
+          151.267401
+        ],
+        [
+          47.807654,
+          1496.504334,
+          151.259824
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46814",
+      "b": "BP3-FMA52892",
+      "label": "颧骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.061884,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061884,
+      "points": [
+        [
+          -48.679921,
+          1510.631677,
+          157.392634
+        ],
+        [
+          -48.625143,
+          1510.628689,
+          157.363996
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46815",
+      "b": "BP3-FMA52893",
+      "label": "颧骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.062556,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.062556,
+      "points": [
+        [
+          32.620276,
+          1503.525407,
+          167.076285
+        ],
+        [
+          32.638834,
+          1503.553054,
+          167.023328
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46803",
+      "b": "BP3-FMA53649",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.054223,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.054223,
+      "points": [
+        [
+          -13.873782,
+          1501.418829,
+          177.776441
+        ],
+        [
+          -13.844071,
+          1501.436395,
+          177.734622
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46804",
+      "b": "BP3-FMA53650",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.052834,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.052834,
+      "points": [
+        [
+          12.407756,
+          1501.396835,
+          177.827466
+        ],
+        [
+          12.383836,
+          1501.414866,
+          177.783944
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46806",
+      "b": "BP3-FMA53649",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.060699,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.060699,
+      "points": [
+        [
+          -29.000875,
+          1504.078008,
+          167.680374
+        ],
+        [
+          -28.986285,
+          1504.070044,
+          167.621995
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46807",
+      "b": "BP3-FMA53650",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.056917,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.056917,
+      "points": [
+        [
+          27.545459,
+          1503.893475,
+          167.731885
+        ],
+        [
+          27.530742,
+          1503.880866,
+          167.678369
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46823",
+      "b": "BP3-FMA53649",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.061193,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.061193,
+      "points": [
+        [
+          -26.727075,
+          1496.954618,
+          165.752888
+        ],
+        [
+          -26.708112,
+          1496.956049,
+          165.694725
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46824",
+      "b": "BP3-FMA53650",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.059255,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059255,
+      "points": [
+        [
+          21.246461,
+          1485.259384,
+          171.816097
+        ],
+        [
+          21.201143,
+          1485.24512,
+          171.780685
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA55606",
+      "b": "BP3-FMA53649",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.045461,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.045461,
+      "points": [
+        [
+          -6.301264,
+          1527.378678,
+          181.394756
+        ],
+        [
+          -6.298368,
+          1527.356756,
+          181.355035
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA55607",
+      "b": "BP3-FMA53650",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.037478,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.037478,
+      "points": [
+        [
+          5.498992,
+          1523.296647,
+          183.414767
+        ],
+        [
+          5.51279,
+          1523.27627,
+          183.386501
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA55608",
+      "b": "BP3-FMA53649",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.04194,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.04194,
+      "points": [
+        [
+          -2.859222,
+          1490.374108,
+          182.124125
+        ],
+        [
+          -2.867357,
+          1490.338731,
+          182.14513
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA55609",
+      "b": "BP3-FMA53650",
+      "label": "上颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.050296,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.050296,
+      "points": [
+        [
+          1.842195,
+          1490.419034,
+          181.766223
+        ],
+        [
+          1.822761,
+          1490.381495,
+          181.738967
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46817",
+      "b": "BP3-FMA52748",
+      "label": "下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.05578,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.05578,
+      "points": [
+        [
+          -21.836353,
+          1448.499219,
+          164.164949
+        ],
+        [
+          -21.798672,
+          1448.458644,
+          164.158221
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46818",
+      "b": "BP3-FMA52748",
+      "label": "下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 483,
+      "distance": 0.0,
+      "points": [
+        [
+          21.908,
+          1449.356,
+          162.821
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46826",
+      "b": "BP3-FMA52748",
+      "label": "下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.06107,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.06107,
+      "points": [
+        [
+          -5.128298,
+          1440.151309,
+          175.40221
+        ],
+        [
+          -5.091253,
+          1440.150711,
+          175.353663
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46827",
+      "b": "BP3-FMA52748",
+      "label": "下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 198,
+      "distance": 0.0,
+      "points": [
+        [
+          3.306,
+          1442.155,
+          175.689
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46829",
+      "b": "BP3-FMA52748",
+      "label": "下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 541,
+      "distance": 0.0,
+      "points": [
+        [
+          -29.331,
+          1444.591,
+          151.522
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46830",
+      "b": "BP3-FMA52748",
+      "label": "下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.029789,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.029789,
+      "points": [
+        [
+          23.820323,
+          1442.310675,
+          156.425262
+        ],
+        [
+          23.797973,
+          1442.325376,
+          156.412157
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46835",
+      "b": "BP3-FMA53649",
+      "label": "上下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.062329,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.062329,
+      "points": [
+        [
+          -31.190062,
+          1485.566009,
+          144.428839
+        ],
+        [
+          -31.128348,
+          1485.569206,
+          144.436965
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46835",
+      "b": "BP3-FMA52748",
+      "label": "上下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.06107,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.06107,
+      "points": [
+        [
+          -25.277977,
+          1461.194072,
+          160.164738
+        ],
+        [
+          -25.223214,
+          1461.197672,
+          160.13795
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46836",
+      "b": "BP3-FMA53650",
+      "label": "上下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.059886,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.059886,
+      "points": [
+        [
+          29.394631,
+          1488.732935,
+          142.059168
+        ],
+        [
+          29.33687,
+          1488.735154,
+          142.074823
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46836",
+      "b": "BP3-FMA52748",
+      "label": "上下颌骨邻域",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.056838,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.056838,
+      "points": [
+        [
+          30.584384,
+          1467.589855,
+          145.911887
+        ],
+        [
+          30.593016,
+          1467.546356,
+          145.876336
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46796",
+      "b": "BP3-FMA52734",
+      "label": "眶上缘所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.050114,
+      "review": "pending",
+      "hits": 0,
+      "distance": 0.050114,
+      "points": [
+        [
+          -15.770958,
+          1546.158801,
+          175.161724
+        ],
+        [
+          -15.769424,
+          1546.198881,
+          175.191769
+        ]
+      ]
+    },
+    {
+      "a": "BP3-FMA46797",
+      "b": "BP3-FMA52734",
+      "label": "眶上缘所在骨面",
+      "url": "https://www.kenhub.com/en/library/anatomy/the-facial-muscles",
+      "source": 0.0,
+      "baseline": 0.0,
+      "review": "pending",
+      "hits": 658,
+      "distance": 0.0,
+      "points": [
+        [
+          21.127,
+          1548.469,
+          175.442
+        ]
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA10014",
+      "distance": 0.026851
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA10037",
+      "distance": 0.290377
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA10059",
+      "distance": 0.029075
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA10081",
+      "distance": 1.975101
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA13396",
+      "distance": 0.027323
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA16587",
+      "distance": 0.028255
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA23131",
+      "distance": 0.0
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA8391",
+      "distance": 1.077244
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA8472",
+      "distance": 0.026789
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA8532",
+      "distance": 0.729
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA8534",
+      "distance": 0.027313
+    },
+    {
+      "a": "BP3-FMA13359",
+      "b": "BP3-FMA9991",
+      "distance": 0.028357
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA16586",
+      "distance": 0.029222
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA7488",
+      "distance": 0.030468
+    },
+    {
+      "a": "BP3-FMA13377",
+      "b": "BP3-FMA8066",
+      "distance": 1.750278
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA13395",
+      "distance": 0.040742
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9165",
+      "distance": 0.059521
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9187",
+      "distance": 0.055545
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9209",
+      "distance": 0.057855
+    },
+    {
+      "a": "BP3-FMA13381",
+      "b": "BP3-FMA9248",
+      "distance": 0.059567
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA13396",
+      "distance": 0.055991
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9165",
+      "distance": 0.221525
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9187",
+      "distance": 0.137705
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9209",
+      "distance": 0.028823
+    },
+    {
+      "a": "BP3-FMA13382",
+      "b": "BP3-FMA9248",
+      "distance": 0.345832
+    },
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA12524",
+      "distance": 0.915679
+    },
+    {
+      "a": "BP3-FMA13383",
+      "b": "BP3-FMA13395",
+      "distance": 0.055017
+    },
+    {
+      "a": "BP3-FMA22346",
+      "b": "BP3-FMA16586",
+      "distance": 0.060459
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA10037",
+      "distance": 1.937283
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA13395",
+      "distance": 0.056963
+    },
+    {
+      "a": "BP3-FMA33581",
+      "b": "BP3-FMA9209",
+      "distance": 0.062284
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA13396",
+      "distance": 0.043555
+    },
+    {
+      "a": "BP3-FMA33583",
+      "b": "BP3-FMA9209",
+      "distance": 0.190679
+    },
+    {
+      "a": "BP3-FMA33585",
+      "b": "BP3-FMA12525",
+      "distance": 1.686854
+    },
+    {
+      "a": "BP3-FMA33585",
+      "b": "BP3-FMA13323",
+      "distance": 0.061677
+    },
+    {
+      "a": "BP3-FMA33585",
+      "b": "BP3-FMA13396",
+      "distance": 0.062226
+    },
+    {
+      "a": "BP3-FMA33585",
+      "b": "BP3-FMA9187",
+      "distance": 1.509173
+    },
+    {
+      "a": "BP3-FMA33585",
+      "b": "BP3-FMA9209",
+      "distance": 0.372715
+    },
+    {
+      "a": "BP3-FMA45874",
+      "b": "BP3-FMA23130",
+      "distance": 0.062368
+    },
+    {
+      "a": "BP3-FMA49022",
+      "b": "BP3-FMA52736",
+      "distance": 0.051465
+    },
+    {
+      "a": "BP3-FMA49022",
+      "b": "BP3-FMA52738",
+      "distance": 0.056296
+    },
+    {
+      "a": "BP3-FMA49022",
+      "b": "BP3-FMA52748",
+      "distance": 0.061467
+    }
+  ]
+}

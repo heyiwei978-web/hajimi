@@ -1,0 +1,7454 @@
+{
+  "dataset": "BodyParts3D 4.3",
+  "source": "https://github.com/olivercase/body_parts_3d_api",
+  "commit": "fd527e6f4daf732fd814314d9257df5877b844bc",
+  "license": "CC BY-SA 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+  "credit": "BodyParts3D, © The Database Center for Life Science (DBCLS). CC BY-SA 2.1 Japan.",
+  "review": "pending",
+  "sources": {
+    "cervical": "https://www.ncbi.nlm.nih.gov/books/NBK538136/",
+    "spinal": "https://www.ncbi.nlm.nih.gov/books/NBK559056/",
+    "cauda": "https://www.ncbi.nlm.nih.gov/books/NBK513251/"
+  },
+  "mapSHA256": "a199eb9cb258266768b7690f4ac2591f67d4b146c95e14046c46091c35c09385",
+  "models": [
+    {
+      "id": "BP43-FJ4426",
+      "element": "FJ4426",
+      "rep": "BP29816",
+      "fma": "FMA242005",
+      "zh": "脊髓神经组织",
+      "en": "Neural tissue of spinal cord",
+      "layer": "nerve",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "保留源表面，另列主片自交处理。不能从外形确定内部传导束。",
+      "file": "meshes/FJ4426_BP29816_FMA242005_Neural tissue of spinal cord.obj",
+      "bytes": 852923,
+      "sha256": "16a3dbf5a0fbc6334df956071a8e27b4f538a9d1f18178919984df0856aa7053",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 4,
+      "scheme": "FMA 3.0 part_of",
+      "views": {
+        "original": {
+          "node": "BP43-FJ4426",
+          "asset": "5cdbd90150010e91d9c42f1cd86e27d661bc1be1d8f83a6799d83ea5e7fab804.glb.gz",
+          "layer": "nerve",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 119692,
+          "glbSha256": "b13d64c992e09ac80b343c07d3f0493c4f52d4531f9849cab8fc86ed36342c2a",
+          "gzipBytes": 87448,
+          "gzipSha256": "5cdbd90150010e91d9c42f1cd86e27d661bc1be1d8f83a6799d83ea5e7fab804",
+          "bounds": [
+            [
+              -0.0094261,
+              1.030560017,
+              0.025713401
+            ],
+            [
+              0.00812147,
+              1.482390046,
+              0.073142298
+            ]
+          ],
+          "faces": 9948
+        },
+        "cleaned": {
+          "node": "BP43-FJ4426",
+          "asset": "b6ec1c26577fe21757b099d44e067b8f247ef92501857800b540ffa9c8a45b0f.glb.gz",
+          "layer": "nerve",
+          "view": "cleaned",
+          "review": "pending",
+          "glbBytes": 119836,
+          "glbSha256": "f30204975908c7e98fa7c7851cf88e96f96b2779610e09f5a49f4adc3c2be1ed",
+          "gzipBytes": 90315,
+          "gzipSha256": "b6ec1c26577fe21757b099d44e067b8f247ef92501857800b540ffa9c8a45b0f",
+          "bounds": [
+            [
+              -0.0094261,
+              1.030560017,
+              0.025713401
+            ],
+            [
+              0.00812147,
+              1.482390046,
+              0.073142298
+            ]
+          ],
+          "faces": 9948
+        }
+      },
+      "geometry": {
+        "original": {
+          "vertices": 4906,
+          "faces": 9948,
+          "areaMm2": 14184.690501747,
+          "signedVolumeMm3": 27948.799364708,
+          "selfIntersections": 77,
+          "closed": false,
+          "coincidentVertices": 0,
+          "euler": -63,
+          "components": 1,
+          "minFaceMm2": 0.0
+        },
+        "principal": {
+          "vertices": 4906,
+          "faces": 9948,
+          "areaMm2": 14184.690501747,
+          "signedVolumeMm3": 27948.799364708,
+          "selfIntersections": 77,
+          "closed": false,
+          "coincidentVertices": 0,
+          "euler": -63,
+          "components": 1,
+          "minFaceMm2": 0.0
+        },
+        "cleaned": {
+          "vertices": 4918,
+          "faces": 9948,
+          "areaMm2": 14184.51509564,
+          "signedVolumeMm3": 27948.799341497,
+          "selfIntersections": 0,
+          "closed": true,
+          "coincidentVertices": 6,
+          "euler": -56,
+          "components": 1,
+          "minFaceMm2": 1.6157095193009008e-06
+        },
+        "forward": {
+          "count": 29771,
+          "maximum": 0.101736966,
+          "p999": 0.001138176,
+          "sites": [
+            [
+              -0.447744998,
+              1042.770028114,
+              70.252500474
+            ],
+            [
+              -0.346582005,
+              1042.760014534,
+              70.248477161
+            ]
+          ]
+        },
+        "reverse": {
+          "count": 29788,
+          "maximum": 0.000336917,
+          "p999": 6.707e-06,
+          "sites": [
+            [
+              -0.746652455,
+              1105.000019073,
+              45.392937958
+            ],
+            [
+              -0.746879592,
+              1104.999924687,
+              45.393168203
+            ]
+          ]
+        }
+      },
+      "fragments": null,
+      "repair": {
+        "sourceFaces": 9948,
+        "mainFaces": 9948,
+        "sourceSelf": 77,
+        "mainSelf": 77,
+        "fragments": 0,
+        "resultFaces": 9948,
+        "resultEuler": -56,
+        "tolerance": 0.001,
+        "resultSHA256": "24f64106c72c872a520d2b66151ec2dbabe1f21bc2a87415975aa1f55b4c39e4"
+      }
+    },
+    {
+      "id": "BP43-FJ4425",
+      "element": "FJ4425",
+      "rep": "BP29628",
+      "fma": "FMA52590",
+      "zh": "马尾",
+      "en": "Cauda equina",
+      "layer": "nerve",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "集合表面。小分量不作神经根认定，未补绘离开椎管的路径。",
+      "file": "meshes/FJ4425_BP29628_FMA52590_Cauda equina.obj",
+      "bytes": 747869,
+      "sha256": "69c07f328df07098ecaa77c29d9b65f33b928678ae2eb69e984681ffc2e8e339",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ4425",
+          "asset": "6a85587c98c95692afda92dcec6b815e4cb92e8dcd2f95c301782b839a738c95.glb.gz",
+          "layer": "nerve",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 85424,
+          "glbSha256": "786fe05718bf17872ab6ad33e4988c2d47a500d1a1ac90e5e9a998a89b860b46",
+          "gzipBytes": 65931,
+          "gzipSha256": "6a85587c98c95692afda92dcec6b815e4cb92e8dcd2f95c301782b839a738c95",
+          "bounds": [
+            [
+              -0.00966777,
+              0.838917017,
+              0.000969532
+            ],
+            [
+              0.00851286,
+              1.063750029,
+              0.0800668
+            ]
+          ],
+          "faces": 6716
+        },
+        "principal": {
+          "node": "BP43-FJ4425",
+          "asset": "5d0a8e130f51ce46d038ce3d3206463194f16485984f9087a0aea38905f1b6bb.glb.gz",
+          "layer": "nerve",
+          "view": "principal",
+          "review": "pending",
+          "glbBytes": 64088,
+          "glbSha256": "d8661c9c9ac0436c7b75228a2b83d101cbfbc110f907ece487f84e5bdf675355",
+          "gzipBytes": 49391,
+          "gzipSha256": "5d0a8e130f51ce46d038ce3d3206463194f16485984f9087a0aea38905f1b6bb",
+          "bounds": [
+            [
+              -0.00966777,
+              0.838917017,
+              0.000969532
+            ],
+            [
+              0.00851286,
+              1.062739968,
+              0.0800668
+            ]
+          ],
+          "faces": 5262
+        },
+        "fragments": {
+          "node": "BP43-FJ4425",
+          "asset": "9f3d1423f980b30871dab0dcdc7c84a09db0b2414bf32bf169a62cc0aa8a1833.glb.gz",
+          "layer": "nerve",
+          "view": "fragments",
+          "review": "pending",
+          "glbBytes": 22472,
+          "glbSha256": "2514118e8993bc7ee0f877e829b3c357414c5820ca70069070edff483d2ef9f5",
+          "gzipBytes": 15086,
+          "gzipSha256": "9f3d1423f980b30871dab0dcdc7c84a09db0b2414bf32bf169a62cc0aa8a1833",
+          "bounds": [
+            [
+              -0.00660839,
+              0.842557013,
+              0.00242442
+            ],
+            [
+              0.00566889,
+              1.063750029,
+              0.077856198
+            ]
+          ],
+          "faces": 1454
+        },
+        "cleaned": {
+          "node": "BP43-FJ4425",
+          "asset": "a0f3406aa4d3b12306b12acf023218de31f4c08bce8efd18de996198cf3e09ea.glb.gz",
+          "layer": "nerve",
+          "view": "cleaned",
+          "review": "pending",
+          "glbBytes": 64472,
+          "glbSha256": "c165e02f26a49998cc97db8762a53eb6d4d8a6ab15d7309e07cb51ffd74c2c97",
+          "gzipBytes": 50672,
+          "gzipSha256": "a0f3406aa4d3b12306b12acf023218de31f4c08bce8efd18de996198cf3e09ea",
+          "bounds": [
+            [
+              -0.00966777,
+              0.838917017,
+              0.000969532
+            ],
+            [
+              0.00851286,
+              1.062739968,
+              0.0800668
+            ]
+          ],
+          "faces": 5296
+        }
+      },
+      "geometry": {
+        "original": {
+          "vertices": 3666,
+          "faces": 6716,
+          "areaMm2": 8552.10123874,
+          "signedVolumeMm3": 17385.156646726,
+          "selfIntersections": 61,
+          "closed": true,
+          "coincidentVertices": 0,
+          "euler": 308,
+          "components": 163,
+          "minFaceMm2": 8.292914965846165e-07
+        },
+        "principal": {
+          "vertices": 2615,
+          "faces": 5262,
+          "areaMm2": 8543.084100581,
+          "signedVolumeMm3": 17385.631199389,
+          "selfIntersections": 19,
+          "closed": true,
+          "coincidentVertices": 0,
+          "euler": -16,
+          "components": 1,
+          "minFaceMm2": 1.404373845505758e-06
+        },
+        "cleaned": {
+          "vertices": 2630,
+          "faces": 5296,
+          "areaMm2": 8542.792073283,
+          "signedVolumeMm3": 17385.630186236,
+          "selfIntersections": 0,
+          "closed": true,
+          "coincidentVertices": 1,
+          "euler": -18,
+          "components": 1,
+          "minFaceMm2": 1.404373845505758e-06
+        },
+        "forward": {
+          "count": 15770,
+          "maximum": 0.104748975,
+          "p999": 1.4397e-05,
+          "sites": [
+            [
+              4.672083383,
+              1046.203374863,
+              69.128801425
+            ],
+            [
+              4.613717503,
+              1046.169845578,
+              69.048542103
+            ]
+          ]
+        },
+        "reverse": {
+          "count": 15870,
+          "maximum": 3.4527e-05,
+          "p999": 1.3155e-05,
+          "sites": [
+            [
+              4.575488158,
+              1046.31169637,
+              68.973809481
+            ],
+            [
+              4.575494905,
+              1046.311662543,
+              68.973810975
+            ]
+          ]
+        }
+      },
+      "fragments": {
+        "vertices": 1051,
+        "faces": 1454,
+        "areaMm2": 9.017138159,
+        "signedVolumeMm3": -0.474552663,
+        "selfIntersections": 42,
+        "closed": false,
+        "coincidentVertices": 0,
+        "euler": 324,
+        "components": 162,
+        "minFaceMm2": 8.292914965846165e-07,
+        "deviation": {
+          "count": 4686,
+          "maximum": 4.096005327,
+          "p999": 4.09554269,
+          "sites": [
+            [
+              -0.655687996,
+              949.564993382,
+              64.878098667
+            ],
+            [
+              -2.780903203,
+              948.473927859,
+              68.205304099
+            ]
+          ]
+        }
+      },
+      "repair": {
+        "sourceFaces": 6716,
+        "mainFaces": 5262,
+        "sourceSelf": 61,
+        "mainSelf": 19,
+        "fragments": 162,
+        "resultFaces": 5296,
+        "resultEuler": -18,
+        "tolerance": 0,
+        "resultSHA256": "bd5dad6e71532cb43eb3ac87e06dea584024c32bb880a06f20315aa53209ba20"
+      }
+    },
+    {
+      "id": "BP43-FJ1737",
+      "element": "FJ1737",
+      "rep": "BP21401",
+      "fma": "FMA78497",
+      "zh": "脊髓中央管（局部）",
+      "en": "Central canal of spinal cord",
+      "layer": "organ",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "只显示原有局部表面，与脊髓外形的交会单列。",
+      "file": "meshes/FJ1737_BP21401_FMA78497_Central canal of spinal cord.obj",
+      "bytes": 46544,
+      "sha256": "eacfd3749020d68189afe623f850f937a9b6d1d8860c4ba72fcb8be087988c44",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ1737",
+          "asset": "3e653206e6ef201c3066455f32404c871f163f02cbea83541d1fc027722bcd34.glb.gz",
+          "layer": "organ",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 9888,
+          "glbSha256": "10725be9f8ad95fb7a77238029f3ff2f01692d201436933823a3abf270eb7f84",
+          "gzipBytes": 7415,
+          "gzipSha256": "3e653206e6ef201c3066455f32404c871f163f02cbea83541d1fc027722bcd34",
+          "bounds": [
+            [
+              -0.00176275,
+              1.458600044,
+              0.051865399
+            ],
+            [
+              0.000456541,
+              1.494189978,
+              0.064996198
+            ]
+          ],
+          "faces": 728
+        }
+      },
+      "geometry": {
+        "vertices": 366,
+        "faces": 728,
+        "areaMm2": 197.457832812,
+        "signedVolumeMm3": 78.327303501,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": 2,
+        "components": 1,
+        "minFaceMm2": 0.003201498305758035
+      }
+    },
+    {
+      "id": "BP43-FJ1769",
+      "element": "FJ1769",
+      "rep": "BP23201",
+      "fma": "FMA62004",
+      "zh": "延髓（原片 FJ1769）",
+      "en": "Medulla oblongata",
+      "layer": "organ",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "来源标注延髓，保留两个源片编号。",
+      "file": "meshes/FJ1769_BP23201_FMA62004_Medulla oblongata.obj",
+      "bytes": 391855,
+      "sha256": "6d898f913df68a12422df564f54ddf6ee4d73c6a412808b456f23f1b2c9330eb",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ1769",
+          "asset": "b5aa46696ec7f42f47827121973959ca84229819aab5938d2cbccd0afdca9f30.glb.gz",
+          "layer": "organ",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 73592,
+          "glbSha256": "8a1780874a6fbe06a7094a9f9afe10f02a51ad98dbeb978a34551fe248635c9e",
+          "gzipBytes": 54163,
+          "gzipSha256": "b5aa46696ec7f42f47827121973959ca84229819aab5938d2cbccd0afdca9f30",
+          "bounds": [
+            [
+              -0.00065468,
+              1.46449995,
+              0.051239599
+            ],
+            [
+              0.0127131,
+              1.505779982,
+              0.084439501
+            ]
+          ],
+          "faces": 6036
+        }
+      },
+      "geometry": {
+        "vertices": 3020,
+        "faces": 6036,
+        "areaMm2": 2179.520645028,
+        "signedVolumeMm3": 5264.755049689,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": 2,
+        "components": 1,
+        "minFaceMm2": 0.0026202451413184754
+      }
+    },
+    {
+      "id": "BP43-FJ1831",
+      "element": "FJ1831",
+      "rep": "BP23201",
+      "fma": "FMA62004",
+      "zh": "延髓（原片 FJ1831）",
+      "en": "Medulla oblongata",
+      "layer": "organ",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "来源标注延髓，保留两个源片编号。",
+      "file": "meshes/FJ1831_BP23201_FMA62004_Medulla oblongata.obj",
+      "bytes": 400940,
+      "sha256": "eab7e3bcb83eea47987673233d3965ea29a9b9e3d00bab9393c5ed12823f286e",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ1831",
+          "asset": "737778ba76ab6b64d715e5a8b37bc172955ebf001cd31f45583d7bb3efe34d85.glb.gz",
+          "layer": "organ",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 73880,
+          "glbSha256": "e0bac7ec9e6e41075183dd6cbbaff9b56e10d56d11b0b0d09db536da5837da48",
+          "gzipBytes": 54416,
+          "gzipSha256": "737778ba76ab6b64d715e5a8b37bc172955ebf001cd31f45583d7bb3efe34d85",
+          "bounds": [
+            [
+              -0.0140204,
+              1.46449995,
+              0.051239099
+            ],
+            [
+              -0.000632494,
+              1.505779982,
+              0.0844381
+            ]
+          ],
+          "faces": 6060
+        }
+      },
+      "geometry": {
+        "vertices": 3032,
+        "faces": 6060,
+        "areaMm2": 2179.113610924,
+        "signedVolumeMm3": 5269.134676733,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": 2,
+        "components": 1,
+        "minFaceMm2": 0.00021974731531303405
+      }
+    },
+    {
+      "id": "BP43-FJ3157",
+      "element": "FJ3157",
+      "rep": "BP23647",
+      "fma": "FMA13072",
+      "zh": "第 1 腰椎",
+      "en": "First lumbar vertebra",
+      "layer": "bone",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "",
+      "file": "meshes/FJ3157_BP23647_FMA13072_First lumbar vertebra.obj",
+      "bytes": 193434,
+      "sha256": "3d5c43595140cf7e17d3698ec8d03568cacfeb6352b82d9cf2ed3a6ab097868f",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ3157",
+          "asset": "e372172b546de5cd891b9fbc9a094e98c92550482e9b8be3cd86565a31fd0ab6.glb.gz",
+          "layer": "bone",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 36796,
+          "glbSha256": "8f78d4864e9021fa51d4a55af9b9536ab5146fa725d1d1c85cd33df390237371",
+          "gzipBytes": 27426,
+          "gzipSha256": "e372172b546de5cd891b9fbc9a094e98c92550482e9b8be3cd86565a31fd0ab6",
+          "bounds": [
+            [
+              -0.0357798,
+              1.015200019,
+              0.029222401
+            ],
+            [
+              0.034461401,
+              1.07198,
+              0.109480001
+            ]
+          ],
+          "faces": 2972
+        }
+      },
+      "geometry": {
+        "vertices": 1486,
+        "faces": 2972,
+        "areaMm2": 10909.800225405,
+        "signedVolumeMm3": 41344.343677009,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": 0,
+        "components": 1,
+        "minFaceMm2": 0.11102660101250131
+      }
+    },
+    {
+      "id": "BP43-FJ3159",
+      "element": "FJ3159",
+      "rep": "BP23671",
+      "fma": "FMA13073",
+      "zh": "第 2 腰椎",
+      "en": "Second lumbar vertebra",
+      "layer": "bone",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "",
+      "file": "meshes/FJ3159_BP23671_FMA13073_Second lumbar vertebra.obj",
+      "bytes": 213652,
+      "sha256": "f754ca81497dbf3d52a96d4243c74c692c6d3b4a5027db4d950bf6934e5a728a",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ3159",
+          "asset": "a104d35b054196869ee7b2559045dd1b0ff179a2947e0a54e9d4b4d3dfd0a15d.glb.gz",
+          "layer": "bone",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 39700,
+          "glbSha256": "fcbb071a189148c64f0b6baf2a1b4bdef265ba71da8e9a9ed15ee1d83df3774b",
+          "gzipBytes": 29668,
+          "gzipSha256": "a104d35b054196869ee7b2559045dd1b0ff179a2947e0a54e9d4b4d3dfd0a15d",
+          "bounds": [
+            [
+              -0.040350899,
+              0.992316008,
+              0.034348801
+            ],
+            [
+              0.039060801,
+              1.039759994,
+              0.114720002
+            ]
+          ],
+          "faces": 3214
+        }
+      },
+      "geometry": {
+        "vertices": 1607,
+        "faces": 3214,
+        "areaMm2": 11636.777378156,
+        "signedVolumeMm3": 43863.724413995,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": 0,
+        "components": 1,
+        "minFaceMm2": 0.04391168138382101
+      }
+    },
+    {
+      "id": "BP43-FJ3162",
+      "element": "FJ3162",
+      "rep": "BP23454",
+      "fma": "FMA13074",
+      "zh": "第 3 腰椎",
+      "en": "Third lumbar vertebra",
+      "layer": "bone",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "",
+      "file": "meshes/FJ3162_BP23454_FMA13074_Third lumbar vertebra.obj",
+      "bytes": 213996,
+      "sha256": "eefd71864836c9138d817d757932c987f94b0aff72fd825d92153052d4bf25b4",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ3162",
+          "asset": "03f8d03dd38f31c4310ab77599f6601eb7a58a2ffd87f678c6327f59a15cfa05.glb.gz",
+          "layer": "bone",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 40396,
+          "glbSha256": "c0cb934e6f381cd5bc4c5010e040489bb9c33ab2aeee622dc5e26651647374db",
+          "gzipBytes": 30552,
+          "gzipSha256": "03f8d03dd38f31c4310ab77599f6601eb7a58a2ffd87f678c6327f59a15cfa05",
+          "bounds": [
+            [
+              -0.040202901,
+              0.967692971,
+              0.029514
+            ],
+            [
+              0.038841002,
+              1.009729981,
+              0.115353003
+            ]
+          ],
+          "faces": 3272
+        }
+      },
+      "geometry": {
+        "vertices": 1636,
+        "faces": 3272,
+        "areaMm2": 11834.427315333,
+        "signedVolumeMm3": 47571.460936043,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": 0,
+        "components": 1,
+        "minFaceMm2": 0.061394402127205004
+      }
+    },
+    {
+      "id": "BP43-FJ3165",
+      "element": "FJ3165",
+      "rep": "BP23680",
+      "fma": "FMA13075",
+      "zh": "第 4 腰椎",
+      "en": "Fourth lumbar vertebra",
+      "layer": "bone",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "",
+      "file": "meshes/FJ3165_BP23680_FMA13075_Fourth lumbar vertebra.obj",
+      "bytes": 229439,
+      "sha256": "819bc08eef893a233a1292d76e9ba3c8d12151097526bca0624935dd10a95808",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ3165",
+          "asset": "3ab9e76aa7a747fb94310b62afb5b7ae0f21aaf7fe3158babcc9f786f27fabb6.glb.gz",
+          "layer": "bone",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 43276,
+          "glbSha256": "81f556f782d47c5c886d98ebb6b214fbabe02793ecae9598f606f7840a3e953a",
+          "gzipBytes": 32892,
+          "gzipSha256": "3ab9e76aa7a747fb94310b62afb5b7ae0f21aaf7fe3158babcc9f786f27fabb6",
+          "bounds": [
+            [
+              -0.042766102,
+              0.938664019,
+              0.0261562
+            ],
+            [
+              0.041415401,
+              0.983402014,
+              0.110404998
+            ]
+          ],
+          "faces": 3512
+        }
+      },
+      "geometry": {
+        "vertices": 1756,
+        "faces": 3512,
+        "areaMm2": 12263.541317649,
+        "signedVolumeMm3": 46478.131246139,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": 0,
+        "components": 1,
+        "minFaceMm2": 0.0709789271232467
+      }
+    },
+    {
+      "id": "BP43-FJ3168",
+      "element": "FJ3168",
+      "rep": "BP23617",
+      "fma": "FMA13076",
+      "zh": "第 5 腰椎",
+      "en": "Fifth lumbar vertebra",
+      "layer": "bone",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "",
+      "file": "meshes/FJ3168_BP23617_FMA13076_Fifth lumbar vertebra.obj",
+      "bytes": 251770,
+      "sha256": "91a45192b217738af6e18cd979907d858b8dc5ae30831c3d0edcc7c83bf112b0",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ3168",
+          "asset": "e90d6b69e1f41a2b28086704b0df0e62adb44e9eba20a545335aafdddfdb566b.glb.gz",
+          "layer": "bone",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 47840,
+          "glbSha256": "e1b9ec4ae18d4d7141e98b7e5073aff60c929ef820c50d0bb137b393ec42ee52",
+          "gzipBytes": 36539,
+          "gzipSha256": "e90d6b69e1f41a2b28086704b0df0e62adb44e9eba20a545335aafdddfdb566b",
+          "bounds": [
+            [
+              -0.051000699,
+              0.904595017,
+              0.018245
+            ],
+            [
+              0.0495736,
+              0.954832971,
+              0.099076502
+            ]
+          ],
+          "faces": 3892
+        }
+      },
+      "geometry": {
+        "vertices": 1946,
+        "faces": 3892,
+        "areaMm2": 13448.88347326,
+        "signedVolumeMm3": 52321.840255379,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": 0,
+        "components": 1,
+        "minFaceMm2": 0.06436309099789568
+      }
+    },
+    {
+      "id": "BP43-FJ3393",
+      "element": "FJ3393",
+      "rep": "BP22840",
+      "fma": "FMA16202",
+      "zh": "骶骨（原片 FJ3393）",
+      "en": "Sacrum",
+      "layer": "bone",
+      "region": "spine",
+      "mode": "primary",
+      "review": "pending",
+      "note": "保留源形态。与马尾表面存在大范围交会，限复核。",
+      "file": "meshes/FJ3393_BP22840_FMA16202_Sacrum.obj",
+      "bytes": 654514,
+      "sha256": "075790fa7c698f2128c83c9321167a19f67d09830cbc93b465619b4ac86bd7e6",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ3393",
+          "asset": "7b738c343535338527afede17f3e790759fffc97c9a46e53a93d01246060ff44.glb.gz",
+          "layer": "bone",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 120032,
+          "glbSha256": "c09c493da291247bd8602b82648b01f22cdddb79a07adf0d16519561ca703585",
+          "gzipBytes": 92544,
+          "gzipSha256": "7b738c343535338527afede17f3e790759fffc97c9a46e53a93d01246060ff44",
+          "bounds": [
+            [
+              -0.0595912,
+              0.782836974,
+              -0.00725375
+            ],
+            [
+              0.0582029,
+              0.927200019,
+              0.081396401
+            ]
+          ],
+          "faces": 9922
+        }
+      },
+      "geometry": {
+        "vertices": 4947,
+        "faces": 9922,
+        "areaMm2": 34103.342139207,
+        "signedVolumeMm3": 179596.148819015,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": -14,
+        "components": 1,
+        "minFaceMm2": 0.02346384083698133
+      }
+    },
+    {
+      "id": "BP43-FJ6484",
+      "element": "FJ6484",
+      "rep": "BP22840",
+      "fma": "FMA16202",
+      "zh": "骶骨（另片 FJ6484）",
+      "en": "Sacrum",
+      "layer": "bone",
+      "region": "spine",
+      "mode": "comparison",
+      "review": "pending",
+      "note": "只作同版另一表示的独立对照。不能与 FJ3393 同时使用。",
+      "file": "meshes/FJ6484_BP22840_FMA16202_Sacrum.obj",
+      "bytes": 649248,
+      "sha256": "0eecd1b0e4ba5a249742741af529ed8d27f64400adf4bd1688a13ce6e8146ddb",
+      "isolateFaces": [],
+      "repeatedIndexFaces": 0,
+      "scheme": "FMA 3.0 is_a",
+      "views": {
+        "original": {
+          "node": "BP43-FJ6484",
+          "asset": "cd13b0071b488fe8f35c5b403d517e5ab169cfead5c83a6c32e1b0d993ac5a9c.glb.gz",
+          "layer": "bone",
+          "view": "original",
+          "review": "pending",
+          "glbBytes": 119096,
+          "glbSha256": "567fb37d499f98c650b53b7cdb4c16adfe641a7cfdaae2fe674f715eea415022",
+          "gzipBytes": 91815,
+          "gzipSha256": "cd13b0071b488fe8f35c5b403d517e5ab169cfead5c83a6c32e1b0d993ac5a9c",
+          "bounds": [
+            [
+              -0.059698001,
+              0.782836974,
+              -0.00724601
+            ],
+            [
+              0.058279902,
+              0.927200019,
+              0.0813656
+            ]
+          ],
+          "faces": 9844
+        }
+      },
+      "geometry": {
+        "vertices": 4908,
+        "faces": 9844,
+        "areaMm2": 34088.651961829,
+        "signedVolumeMm3": 179620.661799228,
+        "selfIntersections": 0,
+        "closed": true,
+        "coincidentVertices": 0,
+        "euler": -14,
+        "components": 1,
+        "minFaceMm2": 0.04827397251809827
+      }
+    }
+  ],
+  "changes": "Independent 4.3 review. Coordinates converted to metres, axes X/Z/-Y, equal positions indexed, repeated-index faces omitted. Comparisons separate the main source component and fragments. Cleaned versions resolve self-intersections by union, retaining separate coincident vertices. No paths interpolated.",
+  "fragments": [
+    {
+      "component": 2,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 0.046341838,
+      "signedVolumeMm3": 0.00052099,
+      "selfIntersections": 0,
+      "closed": true,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.003968005347785593,
+      "bounds": [
+        [
+          -1.98853,
+          1037.099957,
+          71.538098
+        ],
+        [
+          -1.88185,
+          1037.410021,
+          71.623199
+        ]
+      ],
+      "maximum": 0.471795637,
+      "sites": [
+        [
+          -1.881849952,
+          1037.220001221,
+          71.566097438
+        ],
+        [
+          -2.35137896,
+          1037.177409078,
+          71.583973216
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 3,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 0.023070853,
+      "signedVolumeMm3": 0.000161146,
+      "selfIntersections": 0,
+      "closed": true,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.0008916364244160313,
+      "bounds": [
+        [
+          1.35081,
+          1041.260004,
+          70.329003
+        ],
+        [
+          1.42186,
+          1041.479945,
+          70.387401
+        ]
+      ],
+      "maximum": 0.924163825,
+      "sites": [
+        [
+          1.350810053,
+          1041.470050812,
+          70.365197957
+        ],
+        [
+          2.213880043,
+          1041.246613012,
+          70.121754908
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 4,
+      "vertices": 5,
+      "faces": 6,
+      "areaMm2": 0.01430704,
+      "signedVolumeMm3": 6.3861e-05,
+      "selfIntersections": 0,
+      "closed": true,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.0004290291200920345,
+      "bounds": [
+        [
+          5.60494,
+          1063.519955,
+          62.763304
+        ],
+        [
+          5.66889,
+          1063.750029,
+          62.802903
+        ]
+      ],
+      "maximum": 1.066010721,
+      "sites": [
+        [
+          5.619559903,
+          1063.75002861,
+          62.763303518
+        ],
+        [
+          5.577370059,
+          1062.7399683,
+          63.101500273
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 5,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 9.831e-06,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 5,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.374351559425897e-07,
+      "bounds": [
+        [
+          -0.660991,
+          1024.739981,
+          74.161798
+        ],
+        [
+          -0.658013,
+          1024.739981,
+          74.164897
+        ]
+      ],
+      "maximum": 1.718151909,
+      "sites": [
+        [
+          -0.659125973,
+          1024.739980698,
+          74.164897203
+        ],
+        [
+          -0.69751824,
+          1024.356470327,
+          72.490534097
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 6,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 9.754e-06,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 5,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.824243419303102e-07,
+      "bounds": [
+        [
+          -0.657099,
+          1004.85003,
+          76.340802
+        ],
+        [
+          -0.654144,
+          1004.85003,
+          76.343901
+        ]
+      ],
+      "maximum": 3.328718255,
+      "sites": [
+        [
+          -0.656003016,
+          1004.850029945,
+          76.340802014
+        ],
+        [
+          0.199551913,
+          1004.687940648,
+          79.553607337
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 7,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 9.45e-06,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 5,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.292914965846165e-07,
+      "bounds": [
+        [
+          -0.657058,
+          1010.439992,
+          77.853203
+        ],
+        [
+          -0.654102,
+          1010.439992,
+          77.856198
+        ]
+      ],
+      "maximum": 1.8340212,
+      "sites": [
+        [
+          -0.65596198,
+          1010.439991951,
+          77.85320282
+        ],
+        [
+          -0.29429685,
+          1010.538071008,
+          79.648533596
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 8,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 9.826e-06,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 5,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.406940508326466e-07,
+      "bounds": [
+        [
+          -0.656934,
+          1012.130022,
+          74.998602
+        ],
+        [
+          -0.653956,
+          1012.130022,
+          75.001702
+        ]
+      ],
+      "maximum": 1.910589493,
+      "sites": [
+        [
+          -0.655074022,
+          1012.130022049,
+          75.001701713
+        ],
+        [
+          -0.530892519,
+          1012.229504662,
+          73.097749409
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 9,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 9.519e-06,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 5,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.412808210483957e-07,
+      "bounds": [
+        [
+          -0.656893,
+          1017.719984,
+          76.511003
+        ],
+        [
+          -0.653914,
+          1017.719984,
+          76.513998
+        ]
+      ],
+      "maximum": 2.504784562,
+      "sites": [
+        [
+          -0.655774027,
+          1017.719984055,
+          76.511003077
+        ],
+        [
+          0.356191185,
+          1017.993027116,
+          78.785935955
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 10,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 9.824e-06,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 5,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.45449361561168e-07,
+      "bounds": [
+        [
+          -0.656612,
+          1006.839991,
+          75.316697
+        ],
+        [
+          -0.653633,
+          1006.839991,
+          75.319797
+        ]
+      ],
+      "maximum": 2.43281975,
+      "sites": [
+        [
+          -0.654752017,
+          1006.839990616,
+          75.319796801
+        ],
+        [
+          -0.689920197,
+          1006.867731624,
+          72.887389439
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 11,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 9.824e-06,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 5,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.45449361561168e-07,
+      "bounds": [
+        [
+          -0.656571,
+          1012.429953,
+          76.829001
+        ],
+        [
+          -0.653592,
+          1012.429953,
+          76.832101
+        ]
+      ],
+      "maximum": 2.730232901,
+      "sites": [
+        [
+          -0.655452022,
+          1012.429952621,
+          76.829001307
+        ],
+        [
+          -0.090545125,
+          1012.572907001,
+          79.496325048
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 12,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 9.528e-06,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 5,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.356293088040978e-07,
+      "bounds": [
+        [
+          -0.654395,
+          1007.809997,
+          74.3929
+        ],
+        [
+          -0.651417,
+          1007.809997,
+          74.395902
+        ]
+      ],
+      "maximum": 1.500325316,
+      "sites": [
+        [
+          -0.652535004,
+          1007.809996605,
+          74.395902455
+        ],
+        [
+          -0.756519093,
+          1007.821314789,
+          72.89922772
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 13,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 0.000177809,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.890450528542537e-05,
+      "bounds": [
+        [
+          -6.60839,
+          1061.800003,
+          63.638799
+        ],
+        [
+          -6.59349,
+          1061.800003,
+          63.653097
+        ]
+      ],
+      "maximum": 0.208913597,
+      "sites": [
+        [
+          -6.593490019,
+          1061.800003052,
+          63.649900258
+        ],
+        [
+          -6.697999698,
+          1061.731281615,
+          63.482568306
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 14,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 0.007784755,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.003892377260607994,
+      "bounds": [
+        [
+          -5.21492,
+          1052.479982,
+          66.670001
+        ],
+        [
+          -5.14615,
+          1052.639961,
+          66.706203
+        ]
+      ],
+      "maximum": 0.134065238,
+      "sites": [
+        [
+          -5.186350085,
+          1052.639961243,
+          66.670000553
+        ],
+        [
+          -5.301065097,
+          1052.578410724,
+          66.637977313
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 15,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 0.002989959,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.0014949795518778193,
+      "bounds": [
+        [
+          -2.44562,
+          888.436019,
+          27.9634
+        ],
+        [
+          -2.41135,
+          888.529003,
+          27.9851
+        ]
+      ],
+      "maximum": 0.225623811,
+      "sites": [
+        [
+          -2.445620019,
+          888.522982597,
+          27.963399887
+        ],
+        [
+          -2.488207364,
+          888.391526509,
+          28.141758287
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 16,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 4.1368e-05,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.0684183821887268e-05,
+      "bounds": [
+        [
+          -0.656847,
+          954.854012,
+          64.556502
+        ],
+        [
+          -0.651172,
+          954.859018,
+          64.5613
+        ]
+      ],
+      "maximum": 2.433130331,
+      "sites": [
+        [
+          -0.651172013,
+          954.855024815,
+          64.560398459
+        ],
+        [
+          -0.576557573,
+          955.718753648,
+          62.286958688
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 17,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 4.0957e-05,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.047839289110607e-05,
+      "bounds": [
+        [
+          -0.655974,
+          957.140982,
+          65.3629
+        ],
+        [
+          -0.650298,
+          957.145989,
+          65.367602
+        ]
+      ],
+      "maximum": 2.383427429,
+      "sites": [
+        [
+          -0.650298025,
+          957.14199543,
+          65.366700292
+        ],
+        [
+          -0.653186749,
+          957.954037292,
+          63.125873216
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 18,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 4.4691e-05,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.2345588020246726e-05,
+      "bounds": [
+        [
+          -0.6551,
+          959.426999,
+          66.169202
+        ],
+        [
+          -0.649425,
+          959.433019,
+          66.173904
+        ]
+      ],
+      "maximum": 2.357709848,
+      "sites": [
+        [
+          -0.649425026,
+          959.42902565,
+          66.173002124
+        ],
+        [
+          -0.625623534,
+          960.241075787,
+          63.959677975
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 19,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 0.000742692,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.0003713459636886067,
+      "bounds": [
+        [
+          -0.574181,
+          1033.220053,
+          72.4691
+        ],
+        [
+          -0.550409,
+          1033.239961,
+          72.489001
+        ]
+      ],
+      "maximum": 0.324661328,
+      "sites": [
+        [
+          -0.574180973,
+          1033.23996067,
+          72.472602129
+        ],
+        [
+          -0.311885828,
+          1033.158237243,
+          72.64559784
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 20,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 0.041131594,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.02056579685002523,
+      "bounds": [
+        [
+          -0.28661,
+          842.557013,
+          2.8407
+        ],
+        [
+          -0.205407,
+          842.764974,
+          3.03464
+        ]
+      ],
+      "maximum": 0.247142587,
+      "sites": [
+        [
+          -0.286610011,
+          842.746019363,
+          2.841609996
+        ],
+        [
+          -0.446711706,
+          842.587127724,
+          2.942606791
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 21,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 0.000176946,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.84730352842577e-05,
+      "bounds": [
+        [
+          0.183924,
+          960.071981,
+          71.480401
+        ],
+        [
+          0.194357,
+          960.087001,
+          71.487397
+        ]
+      ],
+      "maximum": 1.400530504,
+      "sites": [
+        [
+          0.184819,
+          960.071980953,
+          71.48040086
+        ],
+        [
+          0.911061536,
+          959.745256787,
+          72.632489742
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 22,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 0.000298573,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.00014928658948971482,
+      "bounds": [
+        [
+          3.91256,
+          917.653024,
+          54.332599
+        ],
+        [
+          3.92033,
+          917.671025,
+          54.347001
+        ]
+      ],
+      "maximum": 0.420428294,
+      "sites": [
+        [
+          3.9203302,
+          917.671024799,
+          54.332599044
+        ],
+        [
+          4.224536269,
+          917.524953101,
+          54.583361237
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 23,
+      "vertices": 3,
+      "faces": 2,
+      "areaMm2": 0.002535822,
+      "signedVolumeMm3": 0.0,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.001267910933064786,
+      "bounds": [
+        [
+          4.13766,
+          909.075975,
+          49.956199
+        ],
+        [
+          4.15765,
+          909.123003,
+          50.0044
+        ]
+      ],
+      "maximum": 0.311073291,
+      "sites": [
+        [
+          4.157649819,
+          909.123003483,
+          49.956198782
+        ],
+        [
+          4.4171874,
+          909.044461717,
+          50.108639024
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 24,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6363e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.3493524440180956e-06,
+      "bounds": [
+        [
+          -0.656949,
+          927.20902,
+          58.8287
+        ],
+        [
+          -0.653993,
+          927.212,
+          58.831699
+        ]
+      ],
+      "maximum": 1.344337102,
+      "sites": [
+        [
+          -0.655853015,
+          927.209973335,
+          58.828700334
+        ],
+        [
+          -0.319744177,
+          926.689718194,
+          60.021850652
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 25,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6316e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.3997117210242232e-06,
+      "bounds": [
+        [
+          -0.657013,
+          894.544005,
+          34.9935
+        ],
+        [
+          -0.654057,
+          894.546986,
+          34.996498
+        ]
+      ],
+      "maximum": 1.963706633,
+      "sites": [
+        [
+          -0.655852025,
+          894.546985626,
+          34.994900227
+        ],
+        [
+          -1.839652863,
+          893.262795974,
+          35.892461509
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 26,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6447e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.3497430078139688e-06,
+      "bounds": [
+        [
+          -0.656379,
+          940.374017,
+          60.8293
+        ],
+        [
+          -0.6534,
+          940.376997,
+          60.832299
+        ]
+      ],
+      "maximum": 3.528362094,
+      "sites": [
+        [
+          -0.654519012,
+          940.374970436,
+          60.832299292
+        ],
+        [
+          -0.703053621,
+          941.706400733,
+          57.565148114
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 27,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6448e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.3497430078139688e-06,
+      "bounds": [
+        [
+          -0.656462,
+          929.196,
+          57.804599
+        ],
+        [
+          -0.653483,
+          929.19898,
+          57.807598
+        ]
+      ],
+      "maximum": 3.022509851,
+      "sites": [
+        [
+          -0.655342999,
+          929.198026657,
+          57.804599404
+        ],
+        [
+          0.100339687,
+          928.028322803,
+          60.487191876
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 28,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6448e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.3484369925837345e-06,
+      "bounds": [
+        [
+          -0.656866,
+          923.309028,
+          54.4618
+        ],
+        [
+          -0.653887,
+          923.312008,
+          54.464798
+        ]
+      ],
+      "maximum": 3.695719308,
+      "sites": [
+        [
+          -0.655747019,
+          923.309981823,
+          54.461799562
+        ],
+        [
+          -0.080483205,
+          921.74510133,
+          57.760066044
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 29,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6571e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4195662238173374e-06,
+      "bounds": [
+        [
+          -0.656907,
+          932.797015,
+          60.341001
+        ],
+        [
+          -0.653952,
+          932.799995,
+          60.3441
+        ]
+      ],
+      "maximum": 2.084833794,
+      "sites": [
+        [
+          -0.655811979,
+          932.798981667,
+          60.341000557
+        ],
+        [
+          -0.711353892,
+          932.023511896,
+          62.275449749
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 30,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6577e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.418916389277775e-06,
+      "bounds": [
+        [
+          -0.656925,
+          912.131011,
+          51.437002
+        ],
+        [
+          -0.65397,
+          912.133992,
+          51.440101
+        ]
+      ],
+      "maximum": 1.579167984,
+      "sites": [
+        [
+          -0.655830023,
+          912.132978439,
+          51.437001675
+        ],
+        [
+          -0.243119109,
+          911.37275377,
+          52.758175273
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 31,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6613e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.401536007979569e-06,
+      "bounds": [
+        [
+          -0.656748,
+          975.817978,
+          75.294502
+        ],
+        [
+          -0.653769,
+          975.821018,
+          75.297497
+        ]
+      ],
+      "maximum": 1.709192064,
+      "sites": [
+        [
+          -0.653769006,
+          975.818991661,
+          75.295597315
+        ],
+        [
+          -1.807847538,
+          975.664504492,
+          76.546826298
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 32,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6619e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4009717057301504e-06,
+      "bounds": [
+        [
+          -0.656631,
+          900.430977,
+          38.336299
+        ],
+        [
+          -0.653653,
+          900.434017,
+          38.339298
+        ]
+      ],
+      "maximum": 2.291130134,
+      "sites": [
+        [
+          -0.654837,
+          900.430977345,
+          38.337901235
+        ],
+        [
+          -0.896076162,
+          901.983590408,
+          36.670426007
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 33,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6613e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4252815756232417e-06,
+      "bounds": [
+        [
+          -0.656402,
+          871.143997,
+          8.79194
+        ],
+        [
+          -0.653423,
+          871.146977,
+          8.79501
+        ]
+      ],
+      "maximum": 2.899729069,
+      "sites": [
+        [
+          -0.654542004,
+          871.145009995,
+          8.795009926
+        ],
+        [
+          -0.649415973,
+          872.401929659,
+          6.181859461
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 34,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6622e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.425114604830855e-06,
+      "bounds": [
+        [
+          -0.656889,
+          854.079008,
+          2.42442
+        ],
+        [
+          -0.65391,
+          854.081988,
+          2.42749
+        ]
+      ],
+      "maximum": 1.306037376,
+      "sites": [
+        [
+          -0.655029027,
+          854.080021381,
+          2.427489962
+        ],
+        [
+          -0.507343809,
+          854.178721633,
+          1.133588512
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 35,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6679e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.3680135585509866e-06,
+      "bounds": [
+        [
+          -0.656244,
+          843.500018,
+          3.06059
+        ],
+        [
+          -0.653265,
+          843.502998,
+          3.06366
+        ]
+      ],
+      "maximum": 0.48733651,
+      "sites": [
+        [
+          -0.655059994,
+          843.502998352,
+          3.062050091
+        ],
+        [
+          -0.711014029,
+          843.095004559,
+          3.322639968
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 36,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6705e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.3844381037245531e-06,
+      "bounds": [
+        [
+          -0.656314,
+          888.731003,
+          25.2355
+        ],
+        [
+          -0.653336,
+          888.733983,
+          25.2386
+        ]
+      ],
+      "maximum": 3.032962643,
+      "sites": [
+        [
+          -0.655194977,
+          888.733029366,
+          25.235500187
+        ],
+        [
+          -2.01670633,
+          887.094711846,
+          27.394450148
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 37,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6664e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4003398833116549e-06,
+      "bounds": [
+        [
+          -0.656907,
+          890.644014,
+          30.6265
+        ],
+        [
+          -0.653952,
+          890.646994,
+          30.629599
+        ]
+      ],
+      "maximum": 1.601375178,
+      "sites": [
+        [
+          -0.656906981,
+          890.645027161,
+          30.628500506
+        ],
+        [
+          0.749787431,
+          890.124237602,
+          31.189206784
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 38,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6655e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4343225065760733e-06,
+      "bounds": [
+        [
+          -0.656519,
+          988.683999,
+          75.464599
+        ],
+        [
+          -0.65354,
+          988.686979,
+          75.467698
+        ]
+      ],
+      "maximum": 2.85317847,
+      "sites": [
+        [
+          -0.655399985,
+          988.685011864,
+          75.464598835
+        ],
+        [
+          0.371206613,
+          988.363415369,
+          78.107188846
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 39,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6665e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4722917880597395e-06,
+      "bounds": [
+        [
+          -0.657118,
+          898.443997,
+          39.3604
+        ],
+        [
+          -0.654163,
+          898.446977,
+          39.3635
+        ]
+      ],
+      "maximum": 2.512240411,
+      "sites": [
+        [
+          -0.655958022,
+          898.446977139,
+          39.361800998
+        ],
+        [
+          -2.132347298,
+          896.770786301,
+          40.511588312
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 40,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6655e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4343225065760733e-06,
+      "bounds": [
+        [
+          -0.656843,
+          908.23102,
+          47.070101
+        ],
+        [
+          -0.653864,
+          908.234,
+          47.0732
+        ]
+      ],
+      "maximum": 3.385076474,
+      "sites": [
+        [
+          -0.655724027,
+          908.232986927,
+          47.070100904
+        ],
+        [
+          -0.957125653,
+          906.582004209,
+          50.009855291
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 41,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6655e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4343225065760733e-06,
+      "bounds": [
+        [
+          -0.656338,
+          945.962012,
+          62.341601
+        ],
+        [
+          -0.653359,
+          945.964992,
+          62.3447
+        ]
+      ],
+      "maximum": 3.06895714,
+      "sites": [
+        [
+          -0.654477975,
+          945.963978767,
+          62.344700098
+        ],
+        [
+          -0.752182114,
+          946.950258628,
+          59.440185704
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 42,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6719e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4039491503297872e-06,
+      "bounds": [
+        [
+          -0.657077,
+          904.031992,
+          40.872701
+        ],
+        [
+          -0.654122,
+          904.034972,
+          40.8758
+        ]
+      ],
+      "maximum": 1.696861023,
+      "sites": [
+        [
+          -0.655305979,
+          904.031991959,
+          40.874399245
+        ],
+        [
+          -0.833972972,
+          905.181891107,
+          39.639430668
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 43,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6713e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.3851132047373662e-06,
+      "bounds": [
+        [
+          -0.656825,
+          886.744022,
+          26.259599
+        ],
+        [
+          -0.653846,
+          886.747003,
+          26.262701
+        ]
+      ],
+      "maximum": 1.401938847,
+      "sites": [
+        [
+          -0.653846015,
+          886.744976044,
+          26.26080066
+        ],
+        [
+          -1.796684553,
+          886.16581033,
+          26.829940082
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 44,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6715e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.3857367937901893e-06,
+      "bounds": [
+        [
+          -0.65642,
+          892.630994,
+          29.602399
+        ],
+        [
+          -0.653441,
+          892.633975,
+          29.6055
+        ]
+      ],
+      "maximum": 3.134032245,
+      "sites": [
+        [
+          -0.655236014,
+          892.633974552,
+          29.603900388
+        ],
+        [
+          0.78286801,
+          889.873027802,
+          29.966099188
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 45,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6742e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4695601023054068e-06,
+      "bounds": [
+        [
+          -0.65683,
+          964.640021,
+          72.2697
+        ],
+        [
+          -0.653852,
+          964.643002,
+          72.2728
+        ]
+      ],
+      "maximum": 2.253220164,
+      "sites": [
+        [
+          -0.655711978,
+          964.641988277,
+          72.269700468
+        ],
+        [
+          0.512691224,
+          964.116343547,
+          74.123219468
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 46,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.68e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4164315278657117e-06,
+      "bounds": [
+        [
+          -0.6568,
+          999.562025,
+          76.658897
+        ],
+        [
+          -0.653821,
+          999.565005,
+          76.661997
+        ]
+      ],
+      "maximum": 2.66146264,
+      "sites": [
+        [
+          -0.655681011,
+          999.562978745,
+          76.658897102
+        ],
+        [
+          -1.648099977,
+          999.292016029,
+          79.11349833
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 47,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6741e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4696373792805139e-06,
+      "bounds": [
+        [
+          -0.656356,
+          925.296009,
+          53.437602
+        ],
+        [
+          -0.653377,
+          925.298989,
+          53.440701
+        ]
+      ],
+      "maximum": 2.036142331,
+      "sites": [
+        [
+          -0.65449602,
+          925.29797554,
+          53.440701216
+        ],
+        [
+          -0.692342616,
+          926.079396277,
+          51.560854186
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 48,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6749e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4009717057301504e-06,
+      "bounds": [
+        [
+          -0.656737,
+          904.331028,
+          42.7032
+        ],
+        [
+          -0.653758,
+          904.334009,
+          42.7063
+        ]
+      ],
+      "maximum": 2.769303453,
+      "sites": [
+        [
+          -0.654942996,
+          904.331028461,
+          42.704798281
+        ],
+        [
+          -0.454792536,
+          906.319933385,
+          40.78822879
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 49,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6749e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4009717057301504e-06,
+      "bounds": [
+        [
+          -0.656208,
+          884.831011,
+          20.868599
+        ],
+        [
+          -0.65323,
+          884.833992,
+          20.871701
+        ]
+      ],
+      "maximum": 2.681877604,
+      "sites": [
+        [
+          -0.653230003,
+          884.832978249,
+          20.869700238
+        ],
+        [
+          -3.041990101,
+          884.214997292,
+          21.920600906
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 50,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.675e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.405921337915099e-06,
+      "bounds": [
+        [
+          -0.657053,
+          846.800983,
+          3.76663
+        ],
+        [
+          -0.654098,
+          846.804023,
+          3.7697
+        ]
+      ],
+      "maximum": 2.059863246,
+      "sites": [
+        [
+          -0.654097996,
+          846.80300951,
+          3.767780028
+        ],
+        [
+          -2.099180314,
+          847.416569615,
+          5.101315811
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 51,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6752e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4723868450206588e-06,
+      "bounds": [
+        [
+          -0.656485,
+          944.274008,
+          65.196201
+        ],
+        [
+          -0.653506,
+          944.276989,
+          65.199301
+        ]
+      ],
+      "maximum": 1.84849265,
+      "sites": [
+        [
+          -0.655365991,
+          944.275021553,
+          65.196201205
+        ],
+        [
+          -0.703039557,
+          943.587427626,
+          66.911388338
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 52,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6752e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4749471324631474e-06,
+      "bounds": [
+        [
+          -0.656444,
+          949.862003,
+          66.708498
+        ],
+        [
+          -0.653465,
+          949.864984,
+          66.711597
+        ]
+      ],
+      "maximum": 2.524209516,
+      "sites": [
+        [
+          -0.655325013,
+          949.86397028,
+          66.708497703
+        ],
+        [
+          -0.720425661,
+          948.925026252,
+          69.050671843
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 53,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6758e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4693535983075533e-06,
+      "bounds": [
+        [
+          -0.655299,
+          970.604002,
+          69.197401
+        ],
+        [
+          -0.652321,
+          970.606983,
+          69.200501
+        ]
+      ],
+      "maximum": 1.805044984,
+      "sites": [
+        [
+          -0.653440016,
+          970.605015755,
+          69.200500846
+        ],
+        [
+          -0.754737717,
+          971.033759813,
+          67.45004242
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 54,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6757e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4651973237956647e-06,
+      "bounds": [
+        [
+          -0.654995,
+          944.648027,
+          60.611401
+        ],
+        [
+          -0.652016,
+          944.651008,
+          60.6145
+        ]
+      ],
+      "maximum": 1.854800618,
+      "sites": [
+        [
+          -0.653135008,
+          944.649994373,
+          60.614500195
+        ],
+        [
+          -0.773407981,
+          945.245809005,
+          58.862123332
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 55,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6891e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4009685391561284e-06,
+      "bounds": [
+        [
+          -0.65714,
+          999.262989,
+          74.828401
+        ],
+        [
+          -0.654185,
+          999.266028,
+          74.831501
+        ]
+      ],
+      "maximum": 2.276715321,
+      "sites": [
+        [
+          -0.655304,
+          999.264001846,
+          74.831500649
+        ],
+        [
+          -0.788449522,
+          999.438961847,
+          72.565426088
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 56,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6885e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4343268186778968e-06,
+      "bounds": [
+        [
+          -0.656725,
+          960.73997,
+          67.902803
+        ],
+        [
+          -0.653746,
+          960.74301,
+          67.905903
+        ]
+      ],
+      "maximum": 3.574920311,
+      "sites": [
+        [
+          -0.654864998,
+          960.741996765,
+          67.905902863
+        ],
+        [
+          -0.905003084,
+          961.829510568,
+          64.509610782
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 57,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6885e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4349763874778293e-06,
+      "bounds": [
+        [
+          -0.656719,
+          882.843971,
+          21.8927
+        ],
+        [
+          -0.65374,
+          882.847011,
+          21.8958
+        ]
+      ],
+      "maximum": 1.404097902,
+      "sites": [
+        [
+          -0.655535026,
+          882.847011089,
+          21.894199774
+        ],
+        [
+          0.435516493,
+          882.17791553,
+          22.471615249
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 58,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6888e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4320455833833772e-06,
+      "bounds": [
+        [
+          -0.656484,
+          859.96598,
+          5.76722
+        ],
+        [
+          -0.653505,
+          859.96902,
+          5.7703
+        ]
+      ],
+      "maximum": 1.531380796,
+      "sites": [
+        [
+          -0.655365002,
+          859.968006611,
+          5.767220166
+        ],
+        [
+          -0.315359309,
+          859.553298052,
+          7.201632966
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 59,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6972e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4009685391561284e-06,
+      "bounds": [
+        [
+          -0.656642,
+          971.917987,
+          70.927501
+        ],
+        [
+          -0.653664,
+          971.921027,
+          70.9306
+        ]
+      ],
+      "maximum": 3.175224878,
+      "sites": [
+        [
+          -0.654782983,
+          971.919000149,
+          70.930600166
+        ],
+        [
+          -0.662745808,
+          972.665304991,
+          67.844337264
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 60,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6977e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4696373792805139e-06,
+      "bounds": [
+        [
+          -0.656526,
+          896.530986,
+          33.969302
+        ],
+        [
+          -0.653547,
+          896.534026,
+          33.972401
+        ]
+      ],
+      "maximum": 2.746240013,
+      "sites": [
+        [
+          -0.654731004,
+          896.530985832,
+          33.971000463
+        ],
+        [
+          -0.995090872,
+          898.68149808,
+          32.297296056
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 61,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6973e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4343225065760733e-06,
+      "bounds": [
+        [
+          -0.656601,
+          977.505982,
+          72.439902
+        ],
+        [
+          -0.653623,
+          977.509022,
+          72.443001
+        ]
+      ],
+      "maximum": 3.221589685,
+      "sites": [
+        [
+          -0.654742005,
+          977.50800848,
+          72.443000972
+        ],
+        [
+          -0.758762232,
+          978.335958071,
+          69.331358421
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 62,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6982e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4679459511919198e-06,
+      "bounds": [
+        [
+          -0.658449,
+          941.088974,
+          58.898501
+        ],
+        [
+          -0.65547,
+          941.092014,
+          58.901601
+        ]
+      ],
+      "maximum": 1.4703732,
+      "sites": [
+        [
+          -0.656588993,
+          941.091001034,
+          58.90160054
+        ],
+        [
+          -0.676814805,
+          941.645847553,
+          57.54008168
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 63,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.698e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.471651433630693e-06,
+      "bounds": [
+        [
+          -0.656572,
+          884.531975,
+          19.0381
+        ],
+        [
+          -0.653593,
+          884.535015,
+          19.041199
+        ]
+      ],
+      "maximum": 2.893168586,
+      "sites": [
+        [
+          -0.654776988,
+          884.531974792,
+          19.039800391
+        ],
+        [
+          -1.274550514,
+          886.64794932,
+          17.166579357
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 64,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6985e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.4729003898175767e-06,
+      "bounds": [
+        [
+          -0.656613,
+          878.94398,
+          17.5258
+        ],
+        [
+          -0.653634,
+          878.94702,
+          17.528901
+        ]
+      ],
+      "maximum": 1.600602053,
+      "sites": [
+        [
+          -0.653634022,
+          878.944993019,
+          17.526900396
+        ],
+        [
+          -1.82726957,
+          878.149001234,
+          18.269129208
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 65,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6969e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.6325768108911238e-06,
+      "bounds": [
+        [
+          -0.657047,
+          981.106997,
+          74.9764
+        ],
+        [
+          -0.654092,
+          981.109977,
+          74.979402
+        ]
+      ],
+      "maximum": 2.53999328,
+      "sites": [
+        [
+          -0.655950978,
+          981.109023094,
+          74.976399541
+        ],
+        [
+          -1.722112058,
+          980.753929374,
+          77.254287788
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 66,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.6961e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.6742800380530524e-06,
+      "bounds": [
+        [
+          -0.656397,
+          919.708014,
+          51.925302
+        ],
+        [
+          -0.653418,
+          919.710994,
+          51.9283
+        ]
+      ],
+      "maximum": 2.782605578,
+      "sites": [
+        [
+          -0.654536998,
+          919.709026814,
+          51.928300411
+        ],
+        [
+          -0.708382684,
+          920.775932696,
+          49.358921831
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 67,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7045e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.6328934079494155e-06,
+      "bounds": [
+        [
+          -0.656884,
+          902.643025,
+          45.557801
+        ],
+        [
+          -0.653905,
+          902.646005,
+          45.5608
+        ]
+      ],
+      "maximum": 1.331473797,
+      "sites": [
+        [
+          -0.655699987,
+          902.646005154,
+          45.55920139
+        ],
+        [
+          -0.665490092,
+          901.815676955,
+          46.600009589
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 68,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7023e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.6741362636807476e-06,
+      "bounds": [
+        [
+          -0.656678,
+          888.432026,
+          23.405099
+        ],
+        [
+          -0.653699,
+          888.435006,
+          23.4081
+        ]
+      ],
+      "maximum": 2.649869474,
+      "sites": [
+        [
+          -0.654882984,
+          888.432025909,
+          23.4066993
+        ],
+        [
+          -0.983299008,
+          890.507072786,
+          21.791728214
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 69,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7054e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.6333922923586292e-06,
+      "bounds": [
+        [
+          -0.656478,
+          994.271994,
+          76.977
+        ],
+        [
+          -0.653499,
+          994.274974,
+          76.980002
+        ]
+      ],
+      "maximum": 2.115658431,
+      "sites": [
+        [
+          -0.655359006,
+          994.274020195,
+          76.97699964
+        ],
+        [
+          0.149915273,
+          994.155237406,
+          78.929801366
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 70,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7156e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7427440445517216e-06,
+      "bounds": [
+        [
+          -0.657006,
+          986.696005,
+          76.488703
+        ],
+        [
+          -0.654051,
+          986.698985,
+          76.491803
+        ]
+      ],
+      "maximum": 1.716855626,
+      "sites": [
+        [
+          -0.65591,
+          986.697018147,
+          76.488703489
+        ],
+        [
+          0.231180338,
+          986.513697213,
+          77.947146977
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 71,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7244e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.6748170202779828e-06,
+      "bounds": [
+        [
+          -0.656766,
+          955.151975,
+          66.390499
+        ],
+        [
+          -0.653787,
+          955.155015,
+          66.393502
+        ]
+      ],
+      "maximum": 4.040265556,
+      "sites": [
+        [
+          -0.654905976,
+          955.152988434,
+          66.393502057
+        ],
+        [
+          -0.531007085,
+          956.587228849,
+          62.61840613
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 72,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7246e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7192650981647276e-06,
+      "bounds": [
+        [
+          -0.656972,
+          900.132,
+          36.5058
+        ],
+        [
+          -0.654016,
+          900.134981,
+          36.508899
+        ]
+      ],
+      "maximum": 1.395905321,
+      "sites": [
+        [
+          -0.655199983,
+          900.132000446,
+          36.507401615
+        ],
+        [
+          -0.943898392,
+          901.229193586,
+          35.69415374
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 73,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7267e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.681540148888943e-06,
+      "bounds": [
+        [
+          -0.656847,
+          859.667003,
+          3.93678
+        ],
+        [
+          -0.653869,
+          859.669983,
+          3.93985
+        ]
+      ],
+      "maximum": 2.162168928,
+      "sites": [
+        [
+          -0.654987991,
+          859.669029713,
+          3.93984979
+        ],
+        [
+          -0.601277141,
+          860.006309478,
+          1.804824737
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 74,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7237e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7569941081519362e-06,
+      "bounds": [
+        [
+          -0.65632,
+          966.628015,
+          71.245603
+        ],
+        [
+          -0.653342,
+          966.630995,
+          71.248703
+        ]
+      ],
+      "maximum": 3.561954334,
+      "sites": [
+        [
+          -0.655200973,
+          966.629981995,
+          71.245603263
+        ],
+        [
+          1.070094159,
+          965.769241464,
+          74.240599277
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 75,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7239e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7578065682854224e-06,
+      "bounds": [
+        [
+          -0.656924,
+          982.796013,
+          72.121799
+        ],
+        [
+          -0.653945,
+          982.798994,
+          72.124898
+        ]
+      ],
+      "maximum": 2.028288147,
+      "sites": [
+        [
+          -0.65506401,
+          982.797026634,
+          72.124898434
+        ],
+        [
+          -0.755545844,
+          983.115278481,
+          70.124255544
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 76,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.724e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7605254642711583e-06,
+      "bounds": [
+        [
+          -0.656889,
+          896.232009,
+          32.138899
+        ],
+        [
+          -0.65391,
+          896.234989,
+          32.141998
+        ]
+      ],
+      "maximum": 1.864712664,
+      "sites": [
+        [
+          -0.655094977,
+          896.232008934,
+          32.140500844
+        ],
+        [
+          -0.886201272,
+          897.69221904,
+          31.004045986
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 77,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7241e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.757855943170967e-06,
+      "bounds": [
+        [
+          -0.656331,
+          995.96101,
+          74.122399
+        ],
+        [
+          -0.653352,
+          995.963991,
+          74.125499
+        ]
+      ],
+      "maximum": 1.95275638,
+      "sites": [
+        [
+          -0.65447099,
+          995.962023735,
+          74.125498533
+        ],
+        [
+          -0.650071433,
+          996.265953839,
+          72.196544254
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 78,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7297e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7623056295240197e-06,
+      "bounds": [
+        [
+          -0.656807,
+          949.563026,
+          64.878099
+        ],
+        [
+          -0.653829,
+          949.566007,
+          64.881198
+        ]
+      ],
+      "maximum": 4.096005327,
+      "sites": [
+        [
+          -0.655687996,
+          949.564993382,
+          64.878098667
+        ],
+        [
+          -2.780903203,
+          948.473927859,
+          68.205304099
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 79,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7301e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7605029087700598e-06,
+      "bounds": [
+        [
+          -0.656825,
+          928.897023,
+          55.9741
+        ],
+        [
+          -0.653846,
+          928.900003,
+          55.977199
+        ]
+      ],
+      "maximum": 3.23240218,
+      "sites": [
+        [
+          -0.654964999,
+          928.898990154,
+          55.977199227
+        ],
+        [
+          -0.523553057,
+          930.044023182,
+          52.957256492
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 80,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7329e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7186841806906317e-06,
+      "bounds": [
+        [
+          -0.656144,
+          875.343025,
+          14.9893
+        ],
+        [
+          -0.653165,
+          875.346005,
+          14.9924
+        ]
+      ],
+      "maximum": 1.294048657,
+      "sites": [
+        [
+          -0.653164985,
+          875.344991684,
+          14.990500174
+        ],
+        [
+          -1.471137297,
+          874.715340469,
+          15.770899156
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 81,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7208e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8599387290215961e-06,
+      "bounds": [
+        [
+          -0.65713,
+          969.929993,
+          71.951702
+        ],
+        [
+          -0.654174,
+          969.932973,
+          71.954697
+        ]
+      ],
+      "maximum": 3.662624457,
+      "sites": [
+        [
+          -0.654174015,
+          969.932019711,
+          71.952797472
+        ],
+        [
+          -2.460062315,
+          969.191639185,
+          75.052059003
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 82,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7325e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.761084554905552e-06,
+      "bounds": [
+        [
+          -0.656503,
+          923.608005,
+          56.292199
+        ],
+        [
+          -0.653524,
+          923.610985,
+          56.295302
+        ]
+      ],
+      "maximum": 2.188733581,
+      "sites": [
+        [
+          -0.655383978,
+          923.609018326,
+          56.292198598
+        ],
+        [
+          -0.314692729,
+          922.682241641,
+          58.245546786
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 83,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7195e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8940168840661307e-06,
+      "bounds": [
+        [
+          -0.656965,
+          977.207005,
+          70.609502
+        ],
+        [
+          -0.653986,
+          977.209985,
+          70.612498
+        ]
+      ],
+      "maximum": 1.530398926,
+      "sites": [
+        [
+          -0.655104988,
+          977.208971977,
+          70.612497628
+        ],
+        [
+          -0.70451924,
+          977.602284996,
+          69.134328499
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 84,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7214e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.899582306932439e-06,
+      "bounds": [
+        [
+          -0.65683,
+          880.333006,
+          12.8408
+        ],
+        [
+          -0.653851,
+          880.335987,
+          12.8438
+        ]
+      ],
+      "maximum": 1.329575273,
+      "sites": [
+        [
+          -0.655035023,
+          880.333006382,
+          12.842399999
+        ],
+        [
+          -0.777384198,
+          881.1103604,
+          11.770708898
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 85,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7369e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.673741867965224e-06,
+      "bounds": [
+        [
+          -0.656783,
+          892.332017,
+          27.772
+        ],
+        [
+          -0.653805,
+          892.334998,
+          27.7751
+        ]
+      ],
+      "maximum": 2.257291069,
+      "sites": [
+        [
+          -0.65498898,
+          892.332017422,
+          27.773600072
+        ],
+        [
+          -0.93475014,
+          894.099645913,
+          26.3978871
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 86,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.741e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7044098930101527e-06,
+      "bounds": [
+        [
+          -0.65636,
+          876.731992,
+          10.3043
+        ],
+        [
+          -0.653382,
+          876.734972,
+          10.3074
+        ]
+      ],
+      "maximum": 1.390508823,
+      "sites": [
+        [
+          -0.654501026,
+          876.734018326,
+          10.307399556
+        ],
+        [
+          -0.782457382,
+          877.546997961,
+          9.186593564
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 87,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7422e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7229446335741235e-06,
+      "bounds": [
+        [
+          -0.656279,
+          972.217023,
+          72.757997
+        ],
+        [
+          -0.6533,
+          972.220004,
+          72.761104
+        ]
+      ],
+      "maximum": 3.306616221,
+      "sites": [
+        [
+          -0.653300027,
+          972.218990326,
+          72.759099305
+        ],
+        [
+          -2.360314684,
+          971.810364697,
+          75.561390669
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 88,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7423e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7229935061233805e-06,
+      "bounds": [
+        [
+          -0.656872,
+          959.052026,
+          70.757397
+        ],
+        [
+          -0.653893,
+          959.055007,
+          70.760503
+        ]
+      ],
+      "maximum": 2.144732689,
+      "sites": [
+        [
+          -0.655753014,
+          959.052979946,
+          70.757396519
+        ],
+        [
+          -1.117340673,
+          958.3136301,
+          72.717033462
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 89,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7285e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8599387290215961e-06,
+      "bounds": [
+        [
+          -0.65656,
+          983.09499,
+          73.952302
+        ],
+        [
+          -0.653581,
+          983.09797,
+          73.955297
+        ]
+      ],
+      "maximum": 3.670161225,
+      "sites": [
+        [
+          -0.655441021,
+          983.096003532,
+          73.952302337
+        ],
+        [
+          0.496119301,
+          982.836128292,
+          77.427422061
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 90,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7299e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8616127762410896e-06,
+      "bounds": [
+        [
+          -0.656802,
+          913.820028,
+          48.582502
+        ],
+        [
+          -0.653823,
+          913.823009,
+          48.585501
+        ]
+      ],
+      "maximum": 2.313919941,
+      "sites": [
+        [
+          -0.654942007,
+          913.821995258,
+          48.585500568
+        ],
+        [
+          -0.368348379,
+          914.978940376,
+          46.602178209
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 91,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7468e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7234895511927396e-06,
+      "bounds": [
+        [
+          -0.656525,
+          854.377985,
+          4.25487
+        ],
+        [
+          -0.653547,
+          854.381025,
+          4.25794
+        ]
+      ],
+      "maximum": 1.755806963,
+      "sites": [
+        [
+          -0.65540598,
+          854.37899828,
+          4.254870117
+        ],
+        [
+          0.450124633,
+          854.096811609,
+          5.58942279
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 92,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7403e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8987842363077876e-06,
+      "bounds": [
+        [
+          -0.65642,
+          934.785008,
+          59.3169
+        ],
+        [
+          -0.653442,
+          934.787989,
+          59.319999
+        ]
+      ],
+      "maximum": 3.774171858,
+      "sites": [
+        [
+          -0.655300973,
+          934.786021709,
+          59.316899627
+        ],
+        [
+          -0.755848426,
+          933.382189809,
+          62.81883044
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 93,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7405e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8970992443386931e-06,
+      "bounds": [
+        [
+          -0.656403,
+          955.451012,
+          68.220899
+        ],
+        [
+          -0.653424,
+          955.453992,
+          68.223998
+        ]
+      ],
+      "maximum": 3.199497026,
+      "sites": [
+        [
+          -0.655283977,
+          955.452024937,
+          68.220898509
+        ],
+        [
+          -0.737800633,
+          954.261890519,
+          71.189661263
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 94,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7516e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.759157018382466e-06,
+      "bounds": [
+        [
+          -0.656466,
+          880.631983,
+          14.6712
+        ],
+        [
+          -0.653488,
+          880.635023,
+          14.6743
+        ]
+      ],
+      "maximum": 2.563331817,
+      "sites": [
+        [
+          -0.654671981,
+          880.63198328,
+          14.672799967
+        ],
+        [
+          -0.181529759,
+          882.251108063,
+          12.742711529
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 95,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7408e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8987842363077876e-06,
+      "bounds": [
+        [
+          -0.656438,
+          914.119005,
+          50.412901
+        ],
+        [
+          -0.653459,
+          914.121985,
+          50.416
+        ]
+      ],
+      "maximum": 3.347323383,
+      "sites": [
+        [
+          -0.653458992,
+          914.120972157,
+          50.414100289
+        ],
+        [
+          -1.781615828,
+          912.658925108,
+          53.205919484
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 96,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7527e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7610620907190519e-06,
+      "bounds": [
+        [
+          -0.656673,
+          894.842982,
+          36.823899
+        ],
+        [
+          -0.653694,
+          894.846022,
+          36.827002
+        ]
+      ],
+      "maximum": 1.323364013,
+      "sites": [
+        [
+          -0.653693976,
+          894.84500885,
+          36.825101823
+        ],
+        [
+          -1.451470691,
+          893.979578983,
+          37.429978478
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 97,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7416e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8994018425357222e-06,
+      "bounds": [
+        [
+          -0.657534,
+          948.965013,
+          61.2172
+        ],
+        [
+          -0.654555,
+          948.967993,
+          61.220299
+        ]
+      ],
+      "maximum": 1.040244431,
+      "sites": [
+        [
+          -0.65566902,
+          948.96697998,
+          61.220299453
+        ],
+        [
+          -0.722906121,
+          949.301138128,
+          60.237484119
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 98,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7533e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.7643146872967241e-06,
+      "bounds": [
+        [
+          -0.653634,
+          963.999987,
+          67.7853
+        ],
+        [
+          -0.650656,
+          964.003026,
+          67.7884
+        ]
+      ],
+      "maximum": 2.478147245,
+      "sites": [
+        [
+          -0.651774986,
+          964.002013206,
+          67.788399756
+        ],
+        [
+          -0.648347857,
+          964.743533328,
+          65.423796209
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 99,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7408e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.9192595264406633e-06,
+      "bounds": [
+        [
+          -0.656806,
+          865.256011,
+          5.44914
+        ],
+        [
+          -0.653828,
+          865.258992,
+          5.45221
+        ]
+      ],
+      "maximum": 2.238571279,
+      "sites": [
+        [
+          -0.654947013,
+          865.257978439,
+          5.452210084
+        ],
+        [
+          -0.601279291,
+          865.998621863,
+          3.340393693
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 100,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7588e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.6708317008126205e-06,
+      "bounds": [
+        [
+          -0.656778,
+          898.742974,
+          41.190799
+        ],
+        [
+          -0.6538,
+          898.746014,
+          41.193899
+        ]
+      ],
+      "maximum": 1.723850756,
+      "sites": [
+        [
+          -0.653799972,
+          898.745000362,
+          41.191998869
+        ],
+        [
+          -1.225039421,
+          897.512068116,
+          42.2527651
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 101,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7489e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8598931172350615e-06,
+      "bounds": [
+        [
+          -0.656913,
+          953.463018,
+          69.245003
+        ],
+        [
+          -0.653934,
+          953.465998,
+          69.248103
+        ]
+      ],
+      "maximum": 1.509726266,
+      "sites": [
+        [
+          -0.655793992,
+          953.463971615,
+          69.245003164
+        ],
+        [
+          -0.694730601,
+          952.902390474,
+          70.64585432
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 102,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.76e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.6760517811808447e-06,
+      "bounds": [
+        [
+          -0.656173,
+          968.316972,
+          68.391003
+        ],
+        [
+          -0.653195,
+          968.320012,
+          68.394102
+        ]
+      ],
+      "maximum": 1.728998758,
+      "sites": [
+        [
+          -0.654314004,
+          968.317985535,
+          68.394102156
+        ],
+        [
+          -0.603342871,
+          968.884805063,
+          66.761449631
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 103,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7512e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.881265354741337e-06,
+      "bounds": [
+        [
+          -0.656912,
+          884.232998,
+          17.207701
+        ],
+        [
+          -0.653957,
+          884.235978,
+          17.2108
+        ]
+      ],
+      "maximum": 1.90056912,
+      "sites": [
+        [
+          -0.655141019,
+          884.232997894,
+          17.209300771
+        ],
+        [
+          -1.040000487,
+          885.604194407,
+          15.950783274
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 104,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7496e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8777254373658935e-06,
+      "bounds": [
+        [
+          -0.656912,
+          869.156003,
+          9.81606
+        ],
+        [
+          -0.653933,
+          869.158983,
+          9.81913
+        ]
+      ],
+      "maximum": 1.719789799,
+      "sites": [
+        [
+          -0.655793003,
+          869.157016277,
+          9.816059843
+        ],
+        [
+          0.132656327,
+          868.3209762,
+          11.095536921
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 105,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7495e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8987842363077876e-06,
+      "bounds": [
+        [
+          -0.657188,
+          928.597987,
+          54.143701
+        ],
+        [
+          -0.65421,
+          928.601027,
+          54.1467
+        ]
+      ],
+      "maximum": 1.583340832,
+      "sites": [
+        [
+          -0.655328971,
+          928.600013256,
+          54.146699607
+        ],
+        [
+          -0.522669605,
+          929.074112262,
+          52.641840872
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 106,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.75e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8995444248180549e-06,
+      "bounds": [
+        [
+          -0.656784,
+          934.485972,
+          57.486501
+        ],
+        [
+          -0.653805,
+          934.489012,
+          57.489499
+        ]
+      ],
+      "maximum": 2.647453465,
+      "sites": [
+        [
+          -0.654924021,
+          934.487998486,
+          57.48949945
+        ],
+        [
+          -0.622410271,
+          935.48701293,
+          55.037985051
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 107,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7511e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.900470020178287e-06,
+      "bounds": [
+        [
+          -0.657171,
+          949.26399,
+          63.0477
+        ],
+        [
+          -0.654192,
+          949.26703,
+          63.050702
+        ]
+      ],
+      "maximum": 2.676062915,
+      "sites": [
+        [
+          -0.655310985,
+          949.266016483,
+          63.050702214
+        ],
+        [
+          -0.712634468,
+          950.125957968,
+          60.517220936
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 108,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7518e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.9012323405494653e-06,
+      "bounds": [
+        [
+          -0.656091,
+          979.493976,
+          71.415797
+        ],
+        [
+          -0.653112,
+          979.497015,
+          71.418799
+        ]
+      ],
+      "maximum": 1.852822705,
+      "sites": [
+        [
+          -0.654231,
+          979.496002197,
+          71.41879946
+        ],
+        [
+          -0.849048284,
+          979.788372653,
+          69.599591468
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 109,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7598e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.862602830201826e-06,
+      "bounds": [
+        [
+          -0.656789,
+          970.22903,
+          73.782101
+        ],
+        [
+          -0.653811,
+          970.23201,
+          73.785201
+        ]
+      ],
+      "maximum": 2.212247768,
+      "sites": [
+        [
+          -0.65567001,
+          970.22998333,
+          73.782101274
+        ],
+        [
+          0.094550813,
+          969.726973784,
+          75.801554244
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 110,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7564e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.900470020178287e-06,
+      "bounds": [
+        [
+          -0.656332,
+          910.219014,
+          46.046
+        ],
+        [
+          -0.653354,
+          910.221994,
+          46.049099
+        ]
+      ],
+      "maximum": 1.94032912,
+      "sites": [
+        [
+          -0.654473028,
+          910.220980644,
+          46.049099416
+        ],
+        [
+          -0.414150987,
+          911.191132749,
+          44.38599169
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 111,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7616e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.9011858227630904e-06,
+      "bounds": [
+        [
+          -0.656841,
+          993.973017,
+          75.146496
+        ],
+        [
+          -0.653862,
+          993.975997,
+          75.149603
+        ]
+      ],
+      "maximum": 3.273645465,
+      "sites": [
+        [
+          -0.654981006,
+          993.974983692,
+          75.149603188
+        ],
+        [
+          -0.647605487,
+          994.484499072,
+          71.915860108
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 112,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7615e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8820239253613049e-06,
+      "bounds": [
+        [
+          -0.657018,
+          888.132989,
+          21.5746
+        ],
+        [
+          -0.654062,
+          888.136029,
+          21.577699
+        ]
+      ],
+      "maximum": 1.768388915,
+      "sites": [
+        [
+          -0.655246025,
+          888.132989407,
+          21.576199681
+        ],
+        [
+          -0.874414276,
+          889.517770782,
+          20.498449627
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 113,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7647e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8625571878093446e-06,
+      "bounds": [
+        [
+          -0.656907,
+          917.72002,
+          52.949399
+        ],
+        [
+          -0.653929,
+          917.723,
+          52.952498
+        ]
+      ],
+      "maximum": 2.678919778,
+      "sites": [
+        [
+          -0.655787997,
+          917.720973492,
+          52.949398756
+        ],
+        [
+          -0.238795937,
+          916.586636992,
+          55.340216504
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 114,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7652e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.860870697550646e-06,
+      "bounds": [
+        [
+          -0.656889,
+          938.386023,
+          61.853401
+        ],
+        [
+          -0.653911,
+          938.389003,
+          61.856501
+        ]
+      ],
+      "maximum": 2.760024788,
+      "sites": [
+        [
+          -0.655771,
+          938.386976719,
+          61.853401363
+        ],
+        [
+          -0.729300631,
+          937.360364527,
+          64.414338229
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 115,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7653e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.863378830867204e-06,
+      "bounds": [
+        [
+          -0.656315,
+          930.885017,
+          54.949999
+        ],
+        [
+          -0.653336,
+          930.887997,
+          54.953098
+        ]
+      ],
+      "maximum": 1.572394272,
+      "sites": [
+        [
+          -0.654454983,
+          930.886983871,
+          54.953098297
+        ],
+        [
+          -0.533980248,
+          931.44317401,
+          53.487300864
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 116,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7661e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8633796177975432e-06,
+      "bounds": [
+        [
+          -0.656297,
+          951.55102,
+          63.854001
+        ],
+        [
+          -0.653318,
+          951.554,
+          63.857101
+        ]
+      ],
+      "maximum": 2.815848246,
+      "sites": [
+        [
+          -0.654436997,
+          951.552987099,
+          63.857100904
+        ],
+        [
+          -0.657288337,
+          952.284200828,
+          61.137851064
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 117,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7673e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.8671971302447335e-06,
+      "bounds": [
+        [
+          -0.657047,
+          966.030002,
+          67.584701
+        ],
+        [
+          -0.654068,
+          966.032982,
+          67.5878
+        ]
+      ],
+      "maximum": 1.687080197,
+      "sites": [
+        [
+          -0.655181997,
+          966.032028198,
+          67.587800324
+        ],
+        [
+          -0.491748885,
+          966.521533229,
+          65.981589244
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 118,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7692e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.914771084641841e-06,
+      "bounds": [
+        [
+          -0.656566,
+          848.788977,
+          2.74251
+        ],
+        [
+          -0.653588,
+          848.792017,
+          2.74558
+        ]
+      ],
+      "maximum": 1.651170222,
+      "sites": [
+        [
+          -0.654707022,
+          848.791003227,
+          2.745579928
+        ],
+        [
+          -0.517976087,
+          848.763172338,
+          1.100316061
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 119,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7698e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.915644913344288e-06,
+      "bounds": [
+        [
+          -0.656443,
+          865.554988,
+          7.27958
+        ],
+        [
+          -0.653464,
+          865.558028,
+          7.28265
+        ]
+      ],
+      "maximum": 2.190332091,
+      "sites": [
+        [
+          -0.653463998,
+          865.557014942,
+          7.280730177
+        ],
+        [
+          -1.696149764,
+          864.923947656,
+          9.099957175
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 120,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.778e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.9003873962446103e-06,
+      "bounds": [
+        [
+          -0.657124,
+          892.032981,
+          25.9415
+        ],
+        [
+          -0.654168,
+          892.036021,
+          25.9446
+        ]
+      ],
+      "maximum": 1.375870675,
+      "sites": [
+        [
+          -0.655352022,
+          892.032980919,
+          25.943199173
+        ],
+        [
+          -0.825872864,
+          893.110391023,
+          25.104670566
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 121,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.7884e-05,
+      "signedVolumeMm3": -5e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.9012305651458046e-06,
+      "bounds": [
+        [
+          -0.656684,
+          966.328979,
+          69.415197
+        ],
+        [
+          -0.653705,
+          966.332018,
+          69.418304
+        ]
+      ],
+      "maximum": 3.344322702,
+      "sites": [
+        [
+          -0.65482402,
+          966.331005096,
+          69.418303668
+        ],
+        [
+          -0.422217256,
+          967.310984317,
+          66.229255354
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 122,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.9857e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.3110515332634087e-06,
+      "bounds": [
+        [
+          -0.657059,
+          882.543981,
+          20.062299
+        ],
+        [
+          -0.654104,
+          882.547975,
+          20.0653
+        ]
+      ],
+      "maximum": 2.021423437,
+      "sites": [
+        [
+          -0.655898009,
+          882.547974586,
+          20.063700154
+        ],
+        [
+          0.917542198,
+          881.703106032,
+          21.010608678
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 123,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.9939e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.327484788810488e-06,
+      "bounds": [
+        [
+          -0.656479,
+          908.529997,
+          48.900601
+        ],
+        [
+          -0.653501,
+          908.53399,
+          48.903599
+        ]
+      ],
+      "maximum": 1.96753542,
+      "sites": [
+        [
+          -0.655359996,
+          908.53202343,
+          48.900600523
+        ],
+        [
+          -0.141150394,
+          907.58483543,
+          50.546692563
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 124,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.995e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.327506579431288e-06,
+      "bounds": [
+        [
+          -0.656361,
+          961.039007,
+          69.733299
+        ],
+        [
+          -0.653383,
+          961.043,
+          69.736302
+        ]
+      ],
+      "maximum": 3.499376355,
+      "sites": [
+        [
+          -0.655242009,
+          961.040973663,
+          69.733299315
+        ],
+        [
+          1.15935321,
+          960.224618133,
+          72.61191751
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 125,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 1.995e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.327484788810488e-06,
+      "bounds": [
+        [
+          -0.656882,
+          988.384008,
+          73.6342
+        ],
+        [
+          -0.653904,
+          988.388002,
+          73.637202
+        ]
+      ],
+      "maximum": 2.649561503,
+      "sites": [
+        [
+          -0.655022974,
+          988.385975361,
+          73.637202382
+        ],
+        [
+          -0.649053515,
+          988.798357321,
+          71.019936319
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 126,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0141e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.330251093433323e-06,
+      "bounds": [
+        [
+          -0.657088,
+          975.517988,
+          73.463999
+        ],
+        [
+          -0.654133,
+          975.521982,
+          73.467098
+        ]
+      ],
+      "maximum": 3.120061799,
+      "sites": [
+        [
+          -0.655993004,
+          975.520014763,
+          73.463998735
+        ],
+        [
+          -2.124883948,
+          975.109614698,
+          76.185894547
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 127,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0187e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.356060887936832e-06,
+      "bounds": [
+        [
+          -0.656765,
+          870.844007,
+          6.9615
+        ],
+        [
+          -0.653786,
+          870.848,
+          6.96457
+        ]
+      ],
+      "maximum": 1.379688949,
+      "sites": [
+        [
+          -0.654904987,
+          870.845973492,
+          6.964569911
+        ],
+        [
+          -0.653313003,
+          871.443856038,
+          5.721157059
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 128,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0233e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.348111970724111e-06,
+      "bounds": [
+        [
+          -0.656871,
+          874.743998,
+          11.3284
+        ],
+        [
+          -0.653892,
+          874.747992,
+          11.3315
+        ]
+      ],
+      "maximum": 3.280983644,
+      "sites": [
+        [
+          -0.653891999,
+          874.746024609,
+          11.329599656
+        ],
+        [
+          -2.434353969,
+          873.134181681,
+          13.56494554
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 129,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0233e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.3485119073356577e-06,
+      "bounds": [
+        [
+          -0.656743,
+          940.074027,
+          58.998801
+        ],
+        [
+          -0.653764,
+          940.07802,
+          59.0019
+        ]
+      ],
+      "maximum": 1.946284919,
+      "sites": [
+        [
+          -0.654882984,
+          940.075993538,
+          59.001900256
+        ],
+        [
+          -0.68165523,
+          940.81042573,
+          57.199702268
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 130,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0245e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.3736378690827006e-06,
+      "bounds": [
+        [
+          -0.656953,
+          878.64399,
+          15.6953
+        ],
+        [
+          -0.653998,
+          878.647983,
+          15.698399
+        ]
+      ],
+      "maximum": 2.474682093,
+      "sites": [
+        [
+          -0.653997995,
+          878.646016121,
+          15.696499497
+        ],
+        [
+          -2.171617018,
+          877.424896599,
+          17.22285171
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 131,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0242e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.3478478097082253e-06,
+      "bounds": [
+        [
+          -0.656132,
+          973.905027,
+          69.903404
+        ],
+        [
+          -0.653153,
+          973.90902,
+          69.906503
+        ]
+      ],
+      "maximum": 1.698835733,
+      "sites": [
+        [
+          -0.654271978,
+          973.906993866,
+          69.906502962
+        ],
+        [
+          -0.633230041,
+          974.347904761,
+          68.266015941
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 132,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0244e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.3485119073356577e-06,
+      "bounds": [
+        [
+          -0.656268,
+          900.730014,
+          40.166698
+        ],
+        [
+          -0.653289,
+          900.734007,
+          40.169802
+        ]
+      ],
+      "maximum": 3.420679624,
+      "sites": [
+        [
+          -0.654473028,
+          900.730013847,
+          40.168300271
+        ],
+        [
+          -1.014645448,
+          903.048080285,
+          37.678743502
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 133,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0254e-05,
+      "signedVolumeMm3": -6e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.3455443843211736e-06,
+      "bounds": [
+        [
+          -0.651459,
+          959.384024,
+          65.349102
+        ],
+        [
+          -0.64848,
+          959.388018,
+          65.352201
+        ]
+      ],
+      "maximum": 1.602046444,
+      "sites": [
+        [
+          -0.649593014,
+          959.385991096,
+          65.352201462
+        ],
+        [
+          -0.632680043,
+          959.937977065,
+          63.848346997
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 134,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0333e-05,
+      "signedVolumeMm3": -7e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.3880907805600273e-06,
+      "bounds": [
+        [
+          -0.656162,
+          896.830022,
+          35.799801
+        ],
+        [
+          -0.653184,
+          896.834016,
+          35.802901
+        ]
+      ],
+      "maximum": 3.080920822,
+      "sites": [
+        [
+          -0.654977979,
+          896.834015846,
+          35.801198334
+        ],
+        [
+          -2.403210166,
+          894.771786179,
+          37.278684758
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 135,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0335e-05,
+      "signedVolumeMm3": -7e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.327484788810488e-06,
+      "bounds": [
+        [
+          -0.656848,
+          943.974018,
+          63.365698
+        ],
+        [
+          -0.65387,
+          943.978012,
+          63.368797
+        ]
+      ],
+      "maximum": 3.435744185,
+      "sites": [
+        [
+          -0.655728974,
+          943.97598505,
+          63.365697861
+        ],
+        [
+          -0.744338565,
+          942.697972484,
+          66.553670622
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 136,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0337e-05,
+      "signedVolumeMm3": -7e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.326728496497075e-06,
+      "bounds": [
+        [
+          -0.656374,
+          904.630005,
+          44.533599
+        ],
+        [
+          -0.653395,
+          904.633999,
+          44.536699
+        ]
+      ],
+      "maximum": 3.312782505,
+      "sites": [
+        [
+          -0.655189971,
+          904.633998871,
+          44.53510046
+        ],
+        [
+          -1.490893262,
+          902.707881292,
+          47.097560022
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 137,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0343e-05,
+      "signedVolumeMm3": -7e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.3283566277653103e-06,
+      "bounds": [
+        [
+          -0.657006,
+          971.617997,
+          69.097102
+        ],
+        [
+          -0.654027,
+          971.62199,
+          69.100201
+        ]
+      ],
+      "maximum": 1.467020919,
+      "sites": [
+        [
+          -0.655139971,
+          971.620023251,
+          69.10020113
+        ],
+        [
+          -0.702120671,
+          971.966962407,
+          67.675569103
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 138,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 2.0372e-05,
+      "signedVolumeMm3": -7e-09,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.4045285722036986e-06,
+      "bounds": [
+        [
+          -0.658836,
+          955.866992,
+          64.459696
+        ],
+        [
+          -0.655857,
+          955.870986,
+          64.462803
+        ]
+      ],
+      "maximum": 1.982163886,
+      "sites": [
+        [
+          -0.65697002,
+          955.869019032,
+          64.462803304
+        ],
+        [
+          -0.596184929,
+          956.572660789,
+          62.610732268
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 139,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 4.9075e-05,
+      "signedVolumeMm3": -1.6e-08,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.987793148618195e-07,
+      "bounds": [
+        [
+          -0.656383,
+          1019.70005,
+          75.486802
+        ],
+        [
+          -0.653404,
+          1019.709945,
+          75.489901
+        ]
+      ],
+      "maximum": 2.317950891,
+      "sites": [
+        [
+          -0.654523028,
+          1019.709944725,
+          75.489901006
+        ],
+        [
+          -0.65748608,
+          1019.685616222,
+          73.172079685
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 140,
+      "vertices": 5,
+      "faces": 6,
+      "areaMm2": 0.000138285,
+      "signedVolumeMm3": -8.9e-08,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.2158248723326898e-05,
+      "bounds": [
+        [
+          -0.658319,
+          965.016007,
+          67.681603
+        ],
+        [
+          -0.649383,
+          965.022027,
+          67.691498
+        ]
+      ],
+      "maximum": 2.083512542,
+      "sites": [
+        [
+          -0.652664981,
+          965.017020702,
+          67.691497505
+        ],
+        [
+          -0.569957801,
+          965.633561596,
+          65.70301533
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 141,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 0.000182967,
+      "signedVolumeMm3": -1.79e-07,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.216874841283187e-05,
+      "bounds": [
+        [
+          -0.659193,
+          962.72397,
+          66.875197
+        ],
+        [
+          -0.650257,
+          962.734997,
+          66.885203
+        ]
+      ],
+      "maximum": 2.000669134,
+      "sites": [
+        [
+          -0.653539028,
+          962.729990482,
+          66.885203123
+        ],
+        [
+          -0.772201961,
+          963.337313459,
+          64.982637777
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 142,
+      "vertices": 8,
+      "faces": 12,
+      "areaMm2": 0.00156946,
+      "signedVolumeMm3": -2.72e-07,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.106180902085696e-06,
+      "bounds": [
+        [
+          -0.660898,
+          1006.579995,
+          74.309804
+        ],
+        [
+          -0.64971,
+          1006.800056,
+          74.494302
+        ]
+      ],
+      "maximum": 1.608049978,
+      "sites": [
+        [
+          -0.649710011,
+          1006.800055504,
+          74.494302273
+        ],
+        [
+          -0.686408443,
+          1006.817449267,
+          72.886765208
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 143,
+      "vertices": 9,
+      "faces": 14,
+      "areaMm2": 0.002215645,
+      "signedVolumeMm3": -6.99e-07,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.321430521189657e-06,
+      "bounds": [
+        [
+          -0.662635,
+          972.675025,
+          69.820397
+        ],
+        [
+          -0.651447,
+          972.891986,
+          70.005603
+        ]
+      ],
+      "maximum": 2.047782657,
+      "sites": [
+        [
+          -0.654425996,
+          972.89198637,
+          70.005603135
+        ],
+        [
+          -0.622939997,
+          973.371290782,
+          68.014952557
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 144,
+      "vertices": 9,
+      "faces": 14,
+      "areaMm2": 0.003307161,
+      "signedVolumeMm3": -1.46e-06,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.4857232853231916e-06,
+      "bounds": [
+        [
+          -0.657503,
+          958.150983,
+          65.267302
+        ],
+        [
+          -0.646774,
+          958.37301,
+          65.452501
+        ]
+      ],
+      "maximum": 2.049087329,
+      "sites": [
+        [
+          -0.647893001,
+          958.370983601,
+          65.452501178
+        ],
+        [
+          -0.51408222,
+          959.095421455,
+          63.540422897
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 145,
+      "vertices": 4,
+      "faces": 4,
+      "areaMm2": 0.001346057,
+      "signedVolumeMm3": -2.356e-06,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.000315609490456698,
+      "bounds": [
+        [
+          0.113933,
+          960.658014,
+          71.634501
+        ],
+        [
+          0.135419,
+          960.682988,
+          71.667798
+        ]
+      ],
+      "maximum": 1.4518954,
+      "sites": [
+        [
+          0.113932998,
+          960.677981377,
+          71.634501219
+        ],
+        [
+          0.866810706,
+          960.339274499,
+          72.828843322
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 146,
+      "vertices": 9,
+      "faces": 14,
+      "areaMm2": 0.004278672,
+      "signedVolumeMm3": -4.347e-06,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.6664012849834743e-06,
+      "bounds": [
+        [
+          -0.660554,
+          943.377018,
+          59.7017
+        ],
+        [
+          -0.646387,
+          943.594992,
+          59.891298
+        ]
+      ],
+      "maximum": 1.512026426,
+      "sites": [
+        [
+          -0.647505978,
+          943.593025208,
+          59.891298413
+        ],
+        [
+          -0.787949368,
+          944.078127032,
+          58.466105167
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 147,
+      "vertices": 10,
+      "faces": 16,
+      "areaMm2": 0.004549764,
+      "signedVolumeMm3": -4.848e-06,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.5610132453936033e-06,
+      "bounds": [
+        [
+          -0.66229,
+          952.309012,
+          62.7468
+        ],
+        [
+          -0.648123,
+          952.53098,
+          62.932797
+        ]
+      ],
+      "maximum": 1.671370349,
+      "sites": [
+        [
+          -0.651595008,
+          952.520012856,
+          62.931999564
+        ],
+        [
+          -0.653287445,
+          952.954030899,
+          61.317966009
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 148,
+      "vertices": 11,
+      "faces": 18,
+      "areaMm2": 0.005628697,
+      "signedVolumeMm3": -5.183e-06,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.1129191089809422e-05,
+      "bounds": [
+        [
+          -0.662171,
+          1005.56004,
+          74.406803
+        ],
+        [
+          -0.648004,
+          1005.789995,
+          74.596502
+        ]
+      ],
+      "maximum": 1.722811235,
+      "sites": [
+        [
+          -0.649122987,
+          1005.779981613,
+          74.596501887
+        ],
+        [
+          -0.615607795,
+          1005.803704142,
+          72.874180045
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 149,
+      "vertices": 8,
+      "faces": 12,
+      "areaMm2": 0.006270166,
+      "signedVolumeMm3": -7.236e-06,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.9133853467275053e-06,
+      "bounds": [
+        [
+          -0.665298,
+          960.225999,
+          65.889001
+        ],
+        [
+          -0.648152,
+          960.443974,
+          66.075802
+        ]
+      ],
+      "maximum": 1.933492954,
+      "sites": [
+        [
+          -0.663046027,
+          960.440993309,
+          66.075801849
+        ],
+        [
+          -0.877411752,
+          961.0371993,
+          64.249061377
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 150,
+      "vertices": 11,
+      "faces": 18,
+      "areaMm2": 0.006942189,
+      "signedVolumeMm3": -1.0083e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.1974511852697966e-05,
+      "bounds": [
+        [
+          -0.662688,
+          953.576982,
+          63.649997
+        ],
+        [
+          -0.645543,
+          953.803003,
+          63.839503
+        ]
+      ],
+      "maximum": 2.136007815,
+      "sites": [
+        [
+          -0.649015012,
+          953.791975975,
+          63.838601112
+        ],
+        [
+          -0.583512139,
+          954.550230276,
+          61.842783191
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 151,
+      "vertices": 9,
+      "faces": 14,
+      "areaMm2": 0.006918442,
+      "signedVolumeMm3": -1.2401e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.9771388697851944e-06,
+      "bounds": [
+        [
+          -0.661785,
+          947.950006,
+          61.317101
+        ],
+        [
+          -0.644639,
+          948.16798,
+          61.503999
+        ]
+      ],
+      "maximum": 1.565976278,
+      "sites": [
+        [
+          -0.645752996,
+          948.167026043,
+          61.503998935
+        ],
+        [
+          -0.730763396,
+          948.670194358,
+          60.023500175
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 152,
+      "vertices": 13,
+      "faces": 22,
+      "areaMm2": 0.01086086,
+      "signedVolumeMm3": -1.3813e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.1339840108933263e-05,
+      "bounds": [
+        [
+          -0.66852,
+          948.792994,
+          61.8589
+        ],
+        [
+          -0.64729,
+          949.229002,
+          62.226798
+        ]
+      ],
+      "maximum": 1.910575157,
+      "sites": [
+        [
+          -0.650762988,
+          949.218988419,
+          62.22590059
+        ],
+        [
+          -0.716282757,
+          949.832998167,
+          60.417863915
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 153,
+      "vertices": 12,
+      "faces": 20,
+      "areaMm2": 0.015977291,
+      "signedVolumeMm3": -2.1787e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 1.9248361119095376e-06,
+      "bounds": [
+        [
+          -0.670541,
+          946.50501,
+          61.0511
+        ],
+        [
+          -0.645185,
+          946.946979,
+          61.421301
+        ]
+      ],
+      "maximum": 1.882962453,
+      "sites": [
+        [
+          -0.660079008,
+          946.934998035,
+          61.421301216
+        ],
+        [
+          -0.744836673,
+          947.540101895,
+          59.640230454
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 154,
+      "vertices": 9,
+      "faces": 14,
+      "areaMm2": 0.010710316,
+      "signedVolumeMm3": -2.237e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.720631673358975e-05,
+      "bounds": [
+        [
+          -0.659858,
+          961.44402,
+          65.963
+        ],
+        [
+          -0.644628,
+          961.673975,
+          66.158101
+        ]
+      ],
+      "maximum": 1.636292566,
+      "sites": [
+        [
+          -0.647964014,
+          961.667001247,
+          66.1572963
+        ],
+        [
+          -0.838240087,
+          962.168711249,
+          64.611484069
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 155,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 0.009471831,
+      "signedVolumeMm3": -2.3785e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.00012280433366365444,
+      "bounds": [
+        [
+          0.234598,
+          959.053993,
+          71.138799
+        ],
+        [
+          0.287479,
+          959.262013,
+          71.159497
+        ]
+      ],
+      "maximum": 1.459570647,
+      "sites": [
+        [
+          0.244825991,
+          959.262013435,
+          71.14110142
+        ],
+        [
+          1.001683685,
+          958.92151603,
+          72.34175725
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 156,
+      "vertices": 4,
+      "faces": 4,
+      "areaMm2": 0.015049674,
+      "signedVolumeMm3": -2.6466e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.0001978508715605997,
+      "bounds": [
+        [
+          3.76914,
+          901.391029,
+          43.989301
+        ],
+        [
+          3.83958,
+          901.628017,
+          44.369299
+        ]
+      ],
+      "maximum": 0.482401702,
+      "sites": [
+        [
+          3.769139992,
+          901.391029358,
+          43.996401131
+        ],
+        [
+          4.221693517,
+          901.3144316,
+          44.144858173
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 157,
+      "vertices": 9,
+      "faces": 14,
+      "areaMm2": 0.015031681,
+      "signedVolumeMm3": -4.7004e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 8.240867923106695e-05,
+      "bounds": [
+        [
+          -0.669121,
+          950.021982,
+          61.9401
+        ],
+        [
+          -0.643039,
+          950.25301,
+          62.138099
+        ]
+      ],
+      "maximum": 1.499549109,
+      "sites": [
+        [
+          -0.650382019,
+          950.240015984,
+          62.138099223
+        ],
+        [
+          -0.705485989,
+          950.699985027,
+          60.711901635
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 158,
+      "vertices": 15,
+      "faces": 26,
+      "areaMm2": 0.028285768,
+      "signedVolumeMm3": -7.9389e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.9033520736687313e-05,
+      "bounds": [
+        [
+          -0.668616,
+          945.438027,
+          60.3217
+        ],
+        [
+          -0.642534,
+          945.886016,
+          60.697202
+        ]
+      ],
+      "maximum": 1.538278983,
+      "sites": [
+        [
+          -0.651469978,
+          945.878982544,
+          60.697201639
+        ],
+        [
+          -0.759370396,
+          946.373035338,
+          59.244421007
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 159,
+      "vertices": 9,
+      "faces": 14,
+      "areaMm2": 0.024246753,
+      "signedVolumeMm3": -8.9139e-05,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 3.6912115598023614e-05,
+      "bounds": [
+        [
+          -0.589025,
+          873.807013,
+          12.6171
+        ],
+        [
+          -0.552751,
+          874.041975,
+          12.8378
+        ]
+      ],
+      "maximum": 1.981087991,
+      "sites": [
+        [
+          -0.569968019,
+          873.808979988,
+          12.61710003
+        ],
+        [
+          0.707432138,
+          872.837228891,
+          13.778417503
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 160,
+      "vertices": 6,
+      "faces": 8,
+      "areaMm2": 0.023579811,
+      "signedVolumeMm3": -0.000249428,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.0027638035799550154,
+      "bounds": [
+        [
+          0.163771,
+          959.585011,
+          71.269698
+        ],
+        [
+          0.266289,
+          959.733009,
+          71.3588
+        ]
+      ],
+      "maximum": 1.466059961,
+      "sites": [
+        [
+          0.206013006,
+          959.657013416,
+          71.269698441
+        ],
+        [
+          0.966235722,
+          959.315002145,
+          72.475692438
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 161,
+      "vertices": 12,
+      "faces": 20,
+      "areaMm2": 0.054795862,
+      "signedVolumeMm3": -0.000259555,
+      "selfIntersections": 2,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.00041049137812269475,
+      "bounds": [
+        [
+          -0.655229,
+          886.031985,
+          24.2563
+        ],
+        [
+          -0.548213,
+          886.445999,
+          24.6423
+        ]
+      ],
+      "maximum": 2.1311978,
+      "sites": [
+        [
+          -0.655169017,
+          886.445999146,
+          24.43289943
+        ],
+        [
+          1.030959178,
+          885.445720365,
+          25.268613577
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 162,
+      "vertices": 5,
+      "faces": 6,
+      "areaMm2": 0.076732426,
+      "signedVolumeMm3": -0.000557046,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 0.0032801492273577555,
+      "bounds": [
+        [
+          2.95545,
+          961.664021,
+          71.588702
+        ],
+        [
+          3.12744,
+          962.256014,
+          71.6739
+        ]
+      ],
+      "maximum": 1.029537227,
+      "sites": [
+        [
+          2.955449978,
+          962.256014347,
+          71.637101471
+        ],
+        [
+          3.21788922,
+          961.704303424,
+          72.46576763
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    },
+    {
+      "component": 163,
+      "vertices": 58,
+      "faces": 112,
+      "areaMm2": 8.547215702,
+      "signedVolumeMm3": -0.473859099,
+      "selfIntersections": 0,
+      "closed": false,
+      "coincidentVertices": 0,
+      "euler": 2,
+      "components": 1,
+      "minFaceMm2": 2.3888276459235113e-06,
+      "bounds": [
+        [
+          -0.875062,
+          874.863982,
+          13.1589
+        ],
+        [
+          -0.330376,
+          881.901026,
+          19.513899
+        ]
+      ],
+      "maximum": 2.270548912,
+      "sites": [
+        [
+          -0.655322976,
+          875.047028065,
+          13.160300441
+        ],
+        [
+          -2.010073415,
+          873.913674809,
+          14.587028869
+        ]
+      ],
+      "review": "pending",
+      "owner": "BP43-FJ4425"
+    }
+  ],
+  "definition": "34626898b79856dcadb30a30250d40d863cd406273e48397313a3b23d58d69d5",
+  "reference": "9ec7f573b9432611206f7eb7f5a94ade430a0376071fc27c3e7ff2b8f7f1b476"
+}

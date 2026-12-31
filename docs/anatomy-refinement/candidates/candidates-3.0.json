@@ -1,0 +1,769 @@
+{
+  "dataset": "BodyParts3D 3.0",
+  "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "review": "pending",
+  "manifest": "908504ce33f21b90cb3cc5d95e310e78d955b52c1f89722cd9360e455b094156",
+  "models": [
+    {
+      "id": "BP3-FMA13359",
+      "node": "TRY-BP3-FMA13359",
+      "zh": "左背阔肌",
+      "en": "left latissimus dorsi",
+      "asset": "8d10eb042ddea052451809bac286c7998770f9a176f46fd42d1f7f3c7ca17359.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "dorsal3",
+      "bounds": [
+        [
+          -0.92813,
+          888.84598,
+          -18.322701
+        ],
+        [
+          178.818002,
+          1286.159992,
+          81.3336
+        ]
+      ],
+      "glbSha256": "3bede06b174453fcb263264f4414901433e4dac4956865b3b07e5fcc6590a6ec",
+      "glbBytes": 3038836,
+      "gzipSha256": "8d10eb042ddea052451809bac286c7998770f9a176f46fd42d1f7f3c7ca17359",
+      "gzipBytes": 1441938,
+      "triangles": [
+        168080,
+        168780
+      ],
+      "components": 16,
+      "euler": [
+        -14,
+        -12
+      ],
+      "volumeMm3": [
+        370268.097911,
+        359915.388037,
+        359915.197341
+      ],
+      "selfIntersections": [
+        24,
+        18
+      ],
+      "samples": [
+        [
+          0.0,
+          0.172238,
+          0,
+          252106
+        ],
+        [
+          0.0,
+          0.155164,
+          0,
+          253158
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13377",
+      "node": "TRY-BP3-FMA13377",
+      "zh": "右腹直肌",
+      "en": "right rectus abdominis",
+      "asset": "d37954fa5098471b28e2aa6b4fbccc02232510edb3d0dfcd35eff15c798341de.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "wall3",
+      "bounds": [
+        [
+          -79.727732,
+          809.360862,
+          141.484067
+        ],
+        [
+          -3.546631,
+          1205.185413,
+          213.782936
+        ]
+      ],
+      "glbSha256": "a2084e39d84da48aeab632a3f7cfa8dd5bc02f523ff2f1e2b80f76987706119c",
+      "glbBytes": 3517036,
+      "gzipSha256": "d37954fa5098471b28e2aa6b4fbccc02232510edb3d0dfcd35eff15c798341de",
+      "gzipBytes": 1684790,
+      "triangles": [
+        195200,
+        195316
+      ],
+      "components": 28,
+      "euler": [
+        34,
+        34
+      ],
+      "volumeMm3": [
+        231102.821503,
+        227964.585948,
+        227964.585861
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.0042,
+          0,
+          292834
+        ],
+        [
+          0.0,
+          0.006399,
+          0,
+          293008
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13381",
+      "node": "TRY-BP3-FMA13381",
+      "zh": "右大菱形肌",
+      "en": "right rhomboid major",
+      "asset": "44923f179dcb3b9ae35ca13f157ff4d9d30e04a552fb8c8ff38e44f53af3db00.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "dorsal3",
+      "bounds": [
+        [
+          -85.405715,
+          1206.290007,
+          -11.9578
+        ],
+        [
+          0.364064,
+          1380.599976,
+          17.999999
+        ]
+      ],
+      "glbSha256": "693efa1fe1a956bfb7a134dd0570d6e77b41e04307f11dc5eef8adf73c1b2688",
+      "glbBytes": 624340,
+      "gzipSha256": "44923f179dcb3b9ae35ca13f157ff4d9d30e04a552fb8c8ff38e44f53af3db00",
+      "gzipBytes": 377415,
+      "triangles": [
+        51720,
+        51948
+      ],
+      "components": 2,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        19504.78877,
+        19463.531446,
+        19462.001789
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.587023,
+          0,
+          77582
+        ],
+        [
+          0.0,
+          1.142378,
+          0,
+          77924
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13382",
+      "node": "TRY-BP3-FMA13382",
+      "zh": "左大菱形肌",
+      "en": "left rhomboid major",
+      "asset": "30531bd8d695f8583236ae701b6e88227d3fa283f28666f9c0d967ef83a47a21.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "dorsal3",
+      "bounds": [
+        [
+          -0.592397,
+          1206.78997,
+          -11.9578
+        ],
+        [
+          83.792903,
+          1380.439997,
+          20.907801
+        ]
+      ],
+      "glbSha256": "ea3430b0dce7a11201270a2f49738a585d4c473d7d9cf03acd8d1ca88868606f",
+      "glbBytes": 632500,
+      "gzipSha256": "30531bd8d695f8583236ae701b6e88227d3fa283f28666f9c0d967ef83a47a21",
+      "gzipBytes": 386648,
+      "triangles": [
+        51974,
+        52624
+      ],
+      "components": 3,
+      "euler": [
+        6,
+        6
+      ],
+      "volumeMm3": [
+        19548.191727,
+        19289.806631,
+        19272.619557
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.973108,
+          0,
+          77967
+        ],
+        [
+          2.4e-05,
+          1.749449,
+          0,
+          78942
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA13383",
+      "node": "TRY-BP3-FMA13383",
+      "zh": "右小菱形肌",
+      "en": "right rhomboid minor",
+      "asset": "3c154d63bc177c82a8234ab7a5695d5c633c3bc57432b1e53170051bef201390.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "dorsal3",
+      "bounds": [
+        [
+          -62.781222,
+          1303.425074,
+          -1.27344
+        ],
+        [
+          0.501564,
+          1401.190042,
+          32.2484
+        ]
+      ],
+      "glbSha256": "c42f4851365e5810d61eb55efb929ebd856c2ac75e0db1dad9d7e943d2a70015",
+      "glbBytes": 191784,
+      "gzipSha256": "3c154d63bc177c82a8234ab7a5695d5c633c3bc57432b1e53170051bef201390",
+      "gzipBytes": 114962,
+      "triangles": [
+        15782,
+        15902
+      ],
+      "components": 2,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        5458.063469,
+        5450.837832,
+        5450.846275
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.05187,
+          0,
+          23675
+        ],
+        [
+          0.0,
+          0.071012,
+          0,
+          23855
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA22346",
+      "node": "TRY-BP3-FMA22346",
+      "zh": "右锥状肌",
+      "en": "right pyramidalis",
+      "asset": "8f67c11b04ee731897110dc394853e6dd1156be31d77b15c95c5722a9e980c16.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "wall3",
+      "bounds": [
+        [
+          -30.6828,
+          810.286403,
+          144.135997
+        ],
+        [
+          -3.68281,
+          879.599988,
+          170.367002
+        ]
+      ],
+      "glbSha256": "fd24c5aa5bb5438702e38fa817d28985ce2916383ae0494fc9a648918f60fde3",
+      "glbBytes": 155420,
+      "gzipSha256": "8f67c11b04ee731897110dc394853e6dd1156be31d77b15c95c5722a9e980c16",
+      "gzipBytes": 90983,
+      "triangles": [
+        11354,
+        12898
+      ],
+      "components": 1,
+      "euler": [
+        -24,
+        -24
+      ],
+      "volumeMm3": [
+        1972.720703,
+        1971.527325,
+        1971.523443
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.040142,
+          0,
+          17007
+        ],
+        [
+          0.010534,
+          0.025383,
+          0,
+          19323
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA33581",
+      "node": "TRY-BP3-FMA33581",
+      "zh": "右斜方肌升部",
+      "en": "ascending part of right trapezius",
+      "asset": "4cfa1b94c971aa03d66152ccb2d1661280a479d889abffe6193675b70ee9bf27.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "dorsal3",
+      "bounds": [
+        [
+          -133.693412,
+          1071.460009,
+          -28.1663
+        ],
+        [
+          0.819775,
+          1356.149435,
+          31.169999
+        ]
+      ],
+      "glbSha256": "4914b1acb8ec04e7d5d9a1784225b185a576396e686c50a28e24d583ff41f306",
+      "glbBytes": 886896,
+      "gzipSha256": "4cfa1b94c971aa03d66152ccb2d1661280a479d889abffe6193675b70ee9bf27",
+      "gzipBytes": 659356,
+      "triangles": [
+        73438,
+        73754
+      ],
+      "components": 46,
+      "euler": [
+        76,
+        76
+      ],
+      "volumeMm3": [
+        126989.2778,
+        118785.492465,
+        118787.042122
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.449529,
+          0,
+          110233
+        ],
+        [
+          0.0,
+          1.192966,
+          0,
+          110707
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA33583",
+      "node": "TRY-BP3-FMA33583",
+      "zh": "左斜方肌升部",
+      "en": "ascending part of left trapezius",
+      "asset": "d3fe5365d8d5df0e9f8f4ee268583a52092bc5a69ea4ad8a1dce43a1fd4d7274.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "dorsal3",
+      "bounds": [
+        [
+          -0.493499,
+          1071.536422,
+          -28.162099
+        ],
+        [
+          132.353082,
+          1356.223345,
+          30.761356
+        ]
+      ],
+      "glbSha256": "ec1cb5bb9bf825800bae3a59655f676dda5f5ecdcfa3fe22dde681a2d1eea9a0",
+      "glbBytes": 851472,
+      "gzipSha256": "d3fe5365d8d5df0e9f8f4ee268583a52092bc5a69ea4ad8a1dce43a1fd4d7274",
+      "gzipBytes": 638583,
+      "triangles": [
+        70408,
+        70840
+      ],
+      "components": 24,
+      "euler": [
+        38,
+        38
+      ],
+      "volumeMm3": [
+        127033.818122,
+        118508.797683,
+        118522.700056
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.787452,
+          0,
+          105650
+        ],
+        [
+          0.0,
+          1.8019,
+          0,
+          106298
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA33585",
+      "node": "TRY-BP3-FMA33585",
+      "zh": "左斜方肌横部",
+      "en": "transverse part of left trapezius",
+      "asset": "99170231f028da6abd975fd10cc7eaf88fb6a57489bacc36e15bd116d6608292.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "dorsal3",
+      "bounds": [
+        [
+          -1.11468,
+          1312.849998,
+          -10.882
+        ],
+        [
+          162.544996,
+          1391.77084,
+          66.7805
+        ]
+      ],
+      "glbSha256": "f554bd210a27fabef8dcdfd807b061facfed74054590a0df4647f5559b4cbf91",
+      "glbBytes": 473204,
+      "gzipSha256": "99170231f028da6abd975fd10cc7eaf88fb6a57489bacc36e15bd116d6608292",
+      "gzipBytes": 302334,
+      "triangles": [
+        39108,
+        39370
+      ],
+      "components": 9,
+      "euler": [
+        -14,
+        -14
+      ],
+      "volumeMm3": [
+        42894.90531,
+        41939.135379,
+        41942.619036
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.030984,
+          0,
+          58648
+        ],
+        [
+          0.0,
+          1.814399,
+          0,
+          59041
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA45874",
+      "node": "TRY-BP3-FMA45874",
+      "zh": "右胸大肌腹部",
+      "en": "abdominal part of right pectoralis major",
+      "asset": "4f28dac42fca4e04682cf2da1bc94747a7ad67a189c03210c769496d463770e1.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "chest3",
+      "bounds": [
+        [
+          -180.895999,
+          1121.500015,
+          81.646584
+        ],
+        [
+          -51.880199,
+          1292.71996,
+          210.379004
+        ]
+      ],
+      "glbSha256": "da971e18a5889e8d3fbc25f452279cc681c7ff0a3ac22348321e8668e876fad9",
+      "glbBytes": 96760,
+      "gzipSha256": "4f28dac42fca4e04682cf2da1bc94747a7ad67a189c03210c769496d463770e1",
+      "gzipBytes": 57992,
+      "triangles": [
+        7692,
+        7984
+      ],
+      "components": 1,
+      "euler": [
+        2,
+        2
+      ],
+      "volumeMm3": [
+        25224.67362,
+        25215.982344,
+        25215.885552
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.041599,
+          0,
+          11540
+        ],
+        [
+          0.002122,
+          0.033823,
+          0,
+          11978
+        ]
+      ]
+    },
+    {
+      "id": "BP3-FMA49022",
+      "node": "TRY-BP3-FMA49022",
+      "zh": "右翼外肌下头",
+      "en": "lower head of right lateral pterygoid",
+      "asset": "0cfbabac3d2c34346039eb30b457f8b4d4e5610c8584d3f232d9aca9120e8ebe.glb.gz",
+      "layer": "muscle",
+      "review": "pending",
+      "region": "jaw3",
+      "bounds": [
+        [
+          -42.350248,
+          1492.699981,
+          107.209027
+        ],
+        [
+          -25.217799,
+          1514.420033,
+          127.592996
+        ]
+      ],
+      "glbSha256": "0b18e93c419a2ffddd86d0348e098e777dda7afa9a329237506eb88d510eb6b7",
+      "glbBytes": 35320,
+      "gzipSha256": "0cfbabac3d2c34346039eb30b457f8b4d4e5610c8584d3f232d9aca9120e8ebe",
+      "gzipBytes": 23071,
+      "triangles": [
+        2872,
+        2870
+      ],
+      "components": 1,
+      "euler": [
+        -4,
+        -4
+      ],
+      "volumeMm3": [
+        427.53261,
+        398.041124,
+        398.041124
+      ],
+      "selfIntersections": [
+        0,
+        0
+      ],
+      "samples": [
+        [
+          0.0,
+          0.0,
+          0,
+          4304
+        ],
+        [
+          0.0,
+          0.0,
+          0,
+          4301
+        ]
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "kind": "Recovery",
+      "subject": "BP3-FMA33585",
+      "changed": [
+        "BP3-FMA13382",
+        "BP3-FMA33585"
+      ]
+    },
+    {
+      "kind": "Recovery",
+      "subject": "BP3-FMA33583",
+      "changed": [
+        "BP3-FMA13382",
+        "BP3-FMA33583"
+      ]
+    },
+    {
+      "kind": "Recovery",
+      "subject": "BP3-FMA33581",
+      "changed": [
+        "BP3-FMA13381",
+        "BP3-FMA33581"
+      ]
+    },
+    {
+      "kind": "Recovery",
+      "subject": "BP3-FMA13383",
+      "changed": [
+        "BP3-FMA13383"
+      ]
+    },
+    {
+      "kind": "Grazing",
+      "subject": "BP3-FMA33581",
+      "changed": [
+        "BP3-FMA33581"
+      ]
+    },
+    {
+      "kind": "PairedGrazing",
+      "subject": "BP3-FMA33583",
+      "changed": [
+        "BP3-FMA13359",
+        "BP3-FMA33583"
+      ]
+    },
+    {
+      "kind": "Grazing",
+      "subject": "BP3-FMA45874",
+      "changed": [
+        "BP3-FMA45874"
+      ]
+    },
+    {
+      "kind": "Grazing",
+      "subject": "BP3-FMA13377",
+      "changed": [
+        "BP3-FMA13377"
+      ]
+    },
+    {
+      "kind": "LocalClearance",
+      "subject": "BP3-FMA22346",
+      "changed": [
+        "BP3-FMA22346"
+      ],
+      "overlaps": 31,
+      "patches": 26,
+      "marginsMm": [
+        0.015,
+        0.015,
+        0.007,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.007,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.007,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.012,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.015,
+        0.015
+      ],
+      "overlapMm3": 0.0007943694,
+      "removedMm3": 0.0038889727,
+      "outsideMm3": 7.1151e-06
+    },
+    {
+      "kind": "CoincidentEdge",
+      "subject": "BP3-FMA49022",
+      "changed": [
+        "BP3-FMA49022"
+      ],
+      "collapsedEdge": [
+        937,
+        938
+      ],
+      "zeroAreaFaces": [
+        1899,
+        1907
+      ]
+    }
+  ]
+}
