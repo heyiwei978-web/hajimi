@@ -61,6 +61,34 @@ test('missing, redirected, truncated, overlong or substituted R2 objects fail cl
   }
 });
 
+test('model transfer can exceed twelve seconds only while advancing, with a fixed overall limit', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  async function simulate(delays) {
+    const handler = createAnatomyModelHandler({objects:[entry], request:async (url, {signal}) => {
+      async function* chunks() {
+        for (const [i, delay] of delays.entries()) {
+          t.mock.timers.tick(delay);
+          signal.throwIfAborted();
+          yield i === delays.length - 1 ? payload.subarray(i) : payload.subarray(i, i + 1);
+        }
+      }
+      return {status:200, headers:new Headers(), body:chunks()};
+    }});
+    const res = response();
+    await handler({method:'GET', query:{sha:sha256}, headers:{}}, res);
+    return res;
+  }
+  const steady = await simulate([8000, 8000, 8000]);
+  assert.equal(steady.code, 200);
+  assert.deepEqual(steady.data, payload);
+  for (const delays of [[13000], [3000, 13000], [10000, 10000, 10000, 10000, 6000]]) {
+    const res = await simulate(delays);
+    assert.equal(res.code, 502);
+    assert.equal(res.data, undefined);
+    assert.equal(res.headers['Cache-Control'], 'no-store');
+  }
+});
+
 test('local review bundle is data-only, byte-counted, SHA-256 verified and never uploaded', async () => {
   const header = Buffer.from(JSON.stringify([[sha256,payload.length]]));
   const prefix = Buffer.alloc(8);
