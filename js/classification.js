@@ -19,7 +19,33 @@ const isAtlas=department==='guke'&&(slug==='upper-limb'||slug==='lower-limb');
 const isDossier=department==='guke'&&!!detailFile(slug);
 const needed=isAtlas?['classification-lower-atlas.js']:department!=='guke'?[]:!slug?Object.keys(DETAIL_FILES):isDossier?[detailFile(slug),TREATMENT_FILE,'classification-lower-atlas.js']:[];
 const figureIndex=isDossier&&document.querySelector('meta[name="subtypes-'+slug+'"]')?.content;
-const figuresReady=figureIndex?fetch(figureIndex,{credentials:'same-origin'}).then(response=>response.ok?response.json():null).catch(()=>null):null;
+async function readAtlasIndex(url){
+ const response=await fetch(url,{credentials:'same-origin',mode:'same-origin',redirect:'error'});
+ if(response.status!==200)throw new Error('Catalog unavailable');
+ if(!url.endsWith('.json.gz'))return response.json();
+ let bytes=new Uint8Array(await response.arrayBuffer());
+ // A server may already have decoded the response via Content-Encoding.
+ if(bytes[0]===31&&bytes[1]===139){
+  const length=new DataView(bytes.buffer).getUint32(bytes.length-4,true);
+  if(!length||length>2_000_000)throw new Error('Invalid catalog size');
+  if(typeof DecompressionStream==='function'){
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+   bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+  }else{
+   const path=document.querySelector('meta[name="atlas-inflate"]')?.content;
+   if(!/^\/assets\/atlas-inflate-[a-f0-9]{12}\.js$/.test(path))throw new Error('Missing local decoder');
+   const {gunzipSync}=await import(path);
+   bytes=gunzipSync(bytes,{out:new Uint8Array(length)});
+  }
+  if(bytes.length!==length)throw new Error('Truncated catalog');
+ }
+ if(!bytes.length||bytes.length>2_000_000)throw new Error('Invalid catalog size');
+ const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+ const key=Array.from(hash.subarray(0,6),b=>b.toString(16).padStart(2,'0')).join('');
+ if(!url.endsWith('-'+key+'.json.gz'))throw new Error('Catalog digest mismatch');
+ return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+}
+const figuresReady=figureIndex?readAtlasIndex(figureIndex).catch(()=>null):null;
 // 按顺序执行（async=false）；加载失败时照常显示已有内容，与原先 defer 脚本失败时的表现一致。
 const loadScript=file=>new Promise(resolve=>{const script=document.createElement('script');script.src=lazyUrls[file]||'/'+file;script.async=false;script.onload=script.onerror=()=>resolve();document.head.appendChild(script);});
 const loads=needed.map(loadScript);
@@ -179,7 +205,7 @@ function render(){
 if(isAtlas){
  const upper=slug==='upper-limb';
  setCrumbs('<span>›</span><a href="/classification/guke">骨科</a><span>›</span><span>'+(upper?'上肢':'下肢')+'骨折图谱</span>');
- if(window.mountLimbAtlas)window.mountLimbAtlas(app,upper?'upper':'lower');
+ if(window.mountLimbAtlas)window.mountLimbAtlas(app,upper?'upper':'lower',readAtlasIndex);
  else app.textContent='图谱脚本暂未加载，请刷新重试。';
 }
 else if(!department)departments();

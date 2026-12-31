@@ -158,7 +158,7 @@
     }
     root.append(reader.dialog);
   };
-  window.mountLimbAtlas=async (root,limb)=>{
+  window.mountLimbAtlas=async (root,limb,readIndex)=>{
     const upper=limb==='upper';
     const name=upper?'上肢':'下肢';
     const anchor='#'+limb+'-';
@@ -170,9 +170,7 @@
     let model;
     try {
       if(!meta?.content)throw new Error('Missing catalog');
-      const response=await fetch(meta.content,{credentials:'same-origin'});
-      if(!response.ok)throw new Error('Catalog unavailable');
-      model=await response.json();
+      model=await readIndex(meta.content);
     } catch {
       busy.textContent='图谱暂时无法加载。请刷新重试，或返回骨科目录。';
       root.append(linkTo('/classification/guke','返回骨科目录'));

@@ -5,6 +5,10 @@
       "important": 1,
       "colorLiterals": 46
     },
+    "anatomy.css": {
+      "important": 0,
+      "colorLiterals": 0
+    },
     "case-workspace-preview.css": {
       "important": 15,
       "colorLiterals": 61
